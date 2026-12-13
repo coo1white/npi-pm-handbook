@@ -1,0 +1,24 @@
+#separator:tab
+#html:true
+#tags column:3
+MIL 是什么？	Master Issue List，问题总清单：所有问题一张表，一人一题负责到关闭。	quality mil
+MIL 会上只过哪三类？	新增、逾期、申请关闭。	quality mil
+MIL 关闭标准	有永久对策、已落地、有验证数据（N 天/N 片无复发）、涉及客户的经客户确认。	quality mil
+已关闭问题复发怎么办？	重开原条目并标记复发，不新开；复发率衡量对策质量。	quality mil
+问题推不动的三种常见原因	负责人不清、跨部门扯皮、长期挂着未升级。	quality mil
+FACA 是什么？	Failure Analysis & Corrective Action，失效分析与纠正措施报告。	quality faca
+FACA 根因必须包含哪两种？	发生原因（为什么产生）+ 流出原因（为什么没拦住）。	quality faca
+为什么「加强培训」通常不合格？	没改系统，依赖人记得；应改防呆、参数、点检、标准。	quality faca
+失效分析最强的证据	复现：能做出不良，加对策后做不出来。	quality faca
+FACA 问题描述用什么框架？	5W2H：What/Where/When/Who/Why + How/How many。	quality faca
+FACA 与 8D 的对应	问题描述 D2；围堵 D3；分析与根因 D4；对策与验证 D5–D6；预防 D7。	quality faca
+4M1E 是什么？	人、机、料、法、环（加测）。处理异常先找变化点。	quality 异常
+异常通知客户要说清哪四件事？	现象、影响范围、已做动作、下次更新时间。	quality 异常
+停线标准为什么要提前约定？	现场压力下临时决定容易争议或拖延，提前约定可快速、无争议地止血。	quality 异常
+判断是否到根因的标准	消除它，问题是否不再发生？	quality 根因
+根因停在「人」上怎么办？	继续问：系统为什么允许他做错还不报警？	quality 根因
+鱼骨图和 5 Why 各自作用	鱼骨图：发散不遗漏；5 Why：纵深挖到底。	quality 根因
+闭环五步	发现记录 → 分析根因 → 对策落地 → 数据验证 → 标准化。	quality 闭环
+检验真闭环的三个问题	根因和证据？对策还在执行吗？换个人来会知道这么做吗？	quality 闭环
+OEE 公式	可用率 × 性能率 × 良品率。爬坡卡住先看最低的那个。	quality 指标
+过杀和漏杀	过杀：好品判 NG，伤产能成本；漏杀：不良判 OK，伤客户，通常要求 0。	quality 指标

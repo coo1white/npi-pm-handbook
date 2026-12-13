@@ -1,0 +1,9 @@
+site/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# 个人材料、真实客户资料永远不进仓库
+private/
+*.xlsx
+*.pptx

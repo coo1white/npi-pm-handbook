@@ -1,0 +1,63 @@
+site_name: 3C 自动化产线 NPI 项目经理手册
+site_description: 消费电子自动化产线 NPI 项目管理：从导入到量产的流程、模板、案例与自测卡
+site_url: https://coo1white.github.io/npi-pm-handbook/
+repo_url: https://github.com/coo1white/npi-pm-handbook
+repo_name: npi-pm-handbook
+edit_uri: edit/main/docs/
+copyright: 内容 CC BY-SA 4.0 · 脚本 MIT
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.action.edit
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle: {icon: material/weather-night, name: 切换到深色}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle: {icon: material/weather-sunny, name: 切换到浅色}
+
+plugins:
+  - search:
+      lang: [zh, en]
+      separator: '[\s​\-]'
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.mark
+
+nav:
+  - 首页: index.md
+  - 关于本项目: about.md
+  - 自测:
+      - practice/index.md

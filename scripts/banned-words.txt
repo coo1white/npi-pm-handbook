@@ -1,0 +1,31 @@
+# 脱敏审计词表：出现在 docs/ 或 README 里就让 CI 失败。
+# 一行一个，不分大小写。客户和代工厂一律写成「A 客户」「代工厂 F」这类代号。
+# 新增客户名、项目代号、内部系统名时，先加到这里再写内容。
+apple
+苹果
+iphone
+ipad
+airpods
+macbook
+foxconn
+富士康
+鸿海
+hon hai
+luxshare
+立讯
+pegatron
+和硕
+wistron
+纬创
+jabil
+捷普
+byd
+比亚迪
+desay
+德赛
+goertek
+歌尔
+lens tech
+蓝思
+taowine
+道元

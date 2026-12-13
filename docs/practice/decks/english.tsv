@@ -1,0 +1,24 @@
+#separator:tab
+#html:true
+#tags column:3
+开场：今天会议目标是…	Let's get started. The goal of today's meeting is to …	english 会议
+确认议程：今天三个议题	We have three items today: schedule, top issues, and one decision we need from you.	english 会议
+拉回主题	That's a good point. Can we take it offline and come back to the agenda?	english 会议
+收尾复述行动项	To recap the action items: … Did I miss anything?	english 会议
+进度正常：FAT 按计划 12/20	We're on track for FAT on Dec 20.	english 进度
+有风险：SAT 日期有风险	There is a risk to the SAT date. The main reason is … Our mitigation plan is …	english 进度
+已延误：SAT 推迟三天到 18 号	SAT will slip by three days, to the 18th. The cause is … To recover, we've added a second shift.	english 进度
+数据先说：良率 98.6%，目标 99%	Yield is 98.6% against a target of 99%. The gap is mainly from …	english 进度
+描述不良：2000 片里 12 片螺丝松	We found 12 units with loose screws out of 2,000, about 0.6%, all from station 2.	english faca
+围堵：已隔离可疑批次并全检	We've quarantined the suspect lot and are doing 100% inspection.	english faca
+根因（发生+流出）	The root cause is wear on the bit. It wasn't detected because there was no bit life counter.	english faca
+验证：对策后三天 5000 片零复发	After the fix, we ran 5,000 units over three days with zero recurrence.	english faca
+还没定论时	Our current hypothesis is X. We're verifying Y and will share the conclusion by Thursday.	english faca
+要客户决定，否则 FAT 延误	We need your decision on A or B by Friday. Otherwise FAT will be delayed.	english 决策
+提方案并推荐	We see two options. Option A … Option B … We recommend A because …	english 决策
+确认理解	Just to make sure I understand, you'd like us to … Is that correct?	english 澄清
+不能当场答应日期	Let me check with the team and get back to you by tomorrow noon.	english 澄清
+超出范围	This is outside the original scope. We're happy to support it. Let us send you an estimate of time and cost.	english 澄清
+责任在来料	Based on the data, the issue comes from incoming material. Here's the evidence. Could your SQE team help follow up?	english 澄清
+纪要邮件结尾	Please let me know by EOD if anything is missing or incorrect.	english 邮件
+给客户一个最晚通知点	If we're not at 580 by Wednesday, I'll let you know immediately so you have time to prepare a backup.	english 进度
