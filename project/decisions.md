@@ -6,6 +6,7 @@
 - 2026-12-13 结构：Diátaxis 四分法（教程 / 操作指南 / 参考 / 原理）+ 案例 + 自测卡。教程用虚构项目「Falcon 线」贯穿。
 - 2026-12-13 流程参照维护者另一个项目的做法：main 只走 PR，CI 当护栏（脱敏审计、卡组检查、`mkdocs build --strict`），决策一行一条，事故 5 行复盘，发布写 CHANGELOG。
 - 2026-12-13 自测卡用 Tab 分隔的 `.tsv`，Anki 可直接导入，不引入额外依赖。
-- 2026-12-13 许可：内容 CC BY-SA 4.0，脚本 MIT。
+- 2026-12-13 许可：内容 CC BY-SA 4.0（根目录 LICENSE 放标准全文，便于 GitHub 识别），脚本和配置 MIT（scripts/LICENSE）。
+- 2026-12-13 PR 一律开 auto-merge：CI 通过即自动合并（Nick 定）。
 - 2026-12-13 依赖只有 mkdocs 和 mkdocs-material；新增依赖先在这里记一行。
 - 2026-12-13 Material for MkDocs 2027-05-05 停止维护，官方后继是 Zensical（兼容 mkdocs.yml）。2027 年 Q1 评估迁移。
