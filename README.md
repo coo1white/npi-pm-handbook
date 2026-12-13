@@ -60,4 +60,6 @@ mkdocs build --strict     # 和 CI 一样的严格构建
 
 ## 许可
 
-文字内容 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)（转载注明出处、相同方式共享），脚本 MIT。见 [LICENSE](LICENSE)。
+文字内容（`docs/`、`project/`、各 Markdown 文件和卡组）采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)：可以转载、改编、商用，须注明出处，改编作品以相同许可公开。全文见 [LICENSE](LICENSE)。
+
+脚本和配置（`scripts/`、`.github/`、`mkdocs.yml`）采用 MIT，见 [scripts/LICENSE](scripts/LICENSE)。
