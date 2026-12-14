@@ -1,0 +1,19 @@
+id: q078
+dim: comms
+type: single
+difficulty: 基础
+lang: zh
+stem: 给客户产线的作业员和技术员培训设备操作，下面哪种方式效果最好？
+options:
+  A: 发一份说明书让他们自己看
+  B: 在会议室讲 2 小时 PPT
+  C: 按岗位分层（作业员、技术员、工程师），在设备上实操，每个人考核通过才能独立上岗，并留下培训记录和技能矩阵
+  D: 只培训班长，由班长转教
+answer:
+- C
+explanation: 分层、实操、考核、留记录。只讲不练、只教班长都会让技能在第二个班次就走样。
+followup: 技能矩阵里要记录什么？
+pages:
+- how-to/team-and-training.md
+source: handbook
+status: 待校验

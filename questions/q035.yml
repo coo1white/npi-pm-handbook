@@ -1,0 +1,22 @@
+id: q035
+dim: ai
+type: single
+difficulty: 基础
+lang: zh
+stem: 72 颗 GPU 一柜的液冷 AI 整柜（行业公开资料里的旗舰机柜），功耗大约是多少？
+options:
+  A: 约 120 kW 级别，所以必须用液冷
+  B: 约 5 kW
+  C: 约 20 kW
+  D: 约 1 MW
+answer:
+- A
+explanation: 这一级整柜约 120 kW 级，传统机柜约 10 到 20 kW，风冷带不走，所以必须液冷。数字以厂商公开规格为准。
+followup: 这么高的功耗对工厂的测试线有什么要求？
+standards:
+- OCP
+- ASHRAE TC 9.9
+pages:
+- extension/ai-server.md
+source: notion
+status: 待校验

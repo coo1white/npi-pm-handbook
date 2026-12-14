@@ -1,0 +1,20 @@
+id: q070
+dim: supply
+type: single
+difficulty: 基础
+lang: zh
+stem: 客户中途要求加一个检测功能，不在原合同范围内。你怎么做？
+options:
+  A: 先做了再说，维护客户关系
+  B: 直接拒绝
+  C: 评估对成本、进度、验收标准的影响，走变更流程（ECR/ECN），书面确认费用和交期调整后再做
+  D: 口头答应，最后结算时再谈
+answer:
+- C
+explanation: 范围变更要走正式流程：评估影响、书面确认费用和交期。口头答应、先做再说都会变成最后结算时的扯皮。
+followup: 客户说这个功能「本来就应该有」，你怎么回？
+pages:
+- reference/materials-and-changes.md
+- how-to/build-schedule.md
+source: handbook
+status: 待校验

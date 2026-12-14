@@ -1,0 +1,21 @@
+id: q049
+dim: ai
+type: single
+difficulty: 进阶
+lang: zh
+stem: 一台 AI 服务器整柜（L11）跑了 8 小时 burn-in 后，有一张 GPU 识别不到。如果直接拿一张按「单板序号」设计的问题追踪表来管这类问题，最大的缺口是什么？
+options:
+  A: 没有缺口，直接能用
+  B: 追溯性：整柜失效需要跨层级的谱系（柜 SN、tray/板 SN、GPU SN、线别、固件版本），才能把 L11 的失效追回 L6/L10 的工站和供应商，要改成父子序号结构
+  C: 条件格式的颜色不对
+  D: 需要用 Python 重写
+answer:
+- B
+explanation: 整柜问题要靠父子序号（genealogy）追溯到下一层级的工站、物料批次和供应商。工具用什么写不是重点。
+followup: 父子序号的数据从哪个系统来？
+standards:
+- OCP
+pages:
+- extension/ai-server.md
+source: notion
+status: 待校验

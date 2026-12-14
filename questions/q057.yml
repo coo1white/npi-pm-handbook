@@ -1,0 +1,20 @@
+id: q057
+dim: npi
+type: single
+difficulty: 进阶
+lang: zh
+stem: 项目立项时，客户的需求只有一句「UPH 1000，良率 99.5%」。你最先补齐什么？
+options:
+  A: 马上开始做方案，边做边问
+  B: 先报价，需求以后再确认
+  C: 补齐需求规格：来料状态和公差、产品型号和换型次数、检测项和判定标准、工作时间口径、验收方法和样本量，并让客户书面确认
+  D: 按以前类似项目的规格做
+answer:
+- C
+explanation: 需求不清是后面所有扯皮的根源。UPH 和良率要配上口径、来料条件、判定标准和验收方法才有意义，而且要书面确认。
+followup: 客户说「先做，规格以后再定」，你怎么回？
+pages:
+- tutorial/01-kickoff.md
+- reference/checklists/tech-review.md
+source: handbook
+status: 待校验

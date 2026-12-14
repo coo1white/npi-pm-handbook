@@ -1,0 +1,19 @@
+id: q040
+dim: english
+type: single
+difficulty: 压力
+lang: zh
+stem: 面试官问：「项目需要你去海外工厂驻场 3 个月，你能接受吗？」而你确实不能接受这么长的外派。最好的回答是：
+options:
+  A: 先答应下来，拿到 offer 再说
+  B: 「不行，我不出差。」
+  C: 清楚而礼貌地说明自己的边界和原因，同时给出能接受的范围，比如短期出差、分段驻场
+  D: 「看公司安排吧。」
+answer:
+- C
+explanation: 讲清边界，同时给出可以接受的范围。先答应再反悔，伤害的是信任；含糊其辞会被理解成同意。
+followup: 如果项目确实必须有人长驻 3 个月，你怎么办？
+pages:
+- how-to/english-customer-meeting.md
+source: notion
+status: 待校验

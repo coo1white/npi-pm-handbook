@@ -1,0 +1,19 @@
+id: q002
+dim: npi
+type: single
+difficulty: 基础
+lang: zh
+stem: 离 PVT build 还有 2 周。下面哪一项最容易让 build 当天开不了线？
+options:
+  A: 治具和测试程序没有验证完
+  B: 长交期物料或 ECN 后的新版物料没到齐
+  C: 作业员培训和 SOP/WI 没有签核
+  D: build 计划和 build matrix 没有和客户对齐
+answer:
+- B
+explanation: 长交期物料和 ECN 后的新版物料到不了是补不回来的，其他项还能在 build 前几天补救。
+followup: 你怎么提前发现物料要出问题？shortage list 怎么追？
+pages:
+- how-to/build-schedule.md
+source: notion
+status: 待校验

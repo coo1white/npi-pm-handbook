@@ -1,0 +1,16 @@
+id: q086
+dim: quality
+type: open
+difficulty: 基础
+lang: zh
+stem: 开放题：解释 Cpk 和 Ppk 的区别，以及什么情况下 Cpk 好看但产品还是会出问题。
+reference: 参考要点：Cpk 用组内变差估计（短期能力），Ppk 用全部数据的总变差（长期表现）。Cpk 高 Ppk 低，说明组间有漂移（批次、班次、换线）。Cpk 好看但出问题的情况：样本量太少或只取了稳定时段；过程不稳定（SPC 有失控点时 Cpk 没有意义）；量具 GR&R 不合格，数据本身不可信；数据不是正态分布。
+followup: 样本量取多少才够算 Cpk？
+standards:
+- AIAG SPC
+- AIAG MSA
+pages:
+- reference/metrics.md
+- reference/quality-tools.md
+source: handbook
+status: 待校验

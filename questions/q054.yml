@@ -1,0 +1,20 @@
+id: q054
+dim: npi
+type: single
+difficulty: 进阶
+lang: zh
+stem: 客户要求设备验收 OEE ≥ 85%。下面哪种算法最容易在验收时扯皮？
+options:
+  A: 合同里写清楚计划时间扣不扣午休和换型、理论 CT 用哪个值、不良由谁判定
+  B: 按客户 MES 的数据算
+  C: 只在合同里写「OEE ≥ 85%」，不写算法和数据来源
+  D: 双方共同记录验收期间的停机原因
+answer:
+- C
+explanation: OEE 三个因子每个都有口径问题：计划时间怎么算、理论 CT 取哪个、来料不良算不算。只写一个数字，验收时一定扯皮。
+followup: 来料不良导致的停机，算在可用率里吗？
+pages:
+- reference/metrics.md
+- explanation/cost-structure.md
+source: handbook
+status: 待校验

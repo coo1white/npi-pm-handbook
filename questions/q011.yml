@@ -1,0 +1,22 @@
+id: q011
+dim: quality
+type: single
+difficulty: 基础
+lang: zh
+stem: PFMEA 里有两条失效模式：甲 S=9、O=2、D=2（RPN 36）；乙 S=4、O=6、D=6（RPN 144）。资源只够先处理一条，先处理哪条？
+options:
+  A: 乙，RPN 高的先处理
+  B: 甲，严重度 9 涉及安全或法规，不管 RPN 多少都优先
+  C: 两条同时处理，平分资源
+  D: 哪条改起来便宜先改哪条
+answer:
+- B
+explanation: 先看严重度 S，再看 AP（Action Priority），RPN 只作参考。S=9 到 10 涉及安全或法规，不管 RPN 多少都优先。
+followup: AIAG-VDA 新版和旧版 FMEA 有什么区别？
+standards:
+- AIAG-VDA FMEA
+pages:
+- reference/quality-tools.md
+- how-to/mass-production-risk-report.md
+source: notion
+status: 待校验

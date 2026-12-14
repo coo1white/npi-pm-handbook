@@ -1,0 +1,21 @@
+id: q026
+dim: npi
+type: single
+difficulty: 进阶
+lang: zh
+stem: build 前有三项并行的任务：治具 10 天、物料 15 天、软件 8 天，三项全部完成后才能开始 build（2 天）。现在治具延误了 4 天。build 日期会受什么影响？
+options:
+  A: 延误 4 天
+  B: 没有影响：治具第 14 天完成，物料第 15 天才到，治具不在关键路径上
+  C: 延误 2 天
+  D: 信息不够，无法判断
+answer:
+- B
+explanation: 关键路径是物料（15 天）。治具有 5 天浮动时间，延误 4 天被吸收，build 日期不变。
+followup: 浮动时间只剩 1 天了，你会做什么？
+standards:
+- PMBOK
+pages:
+- how-to/build-schedule.md
+source: notion
+status: 待校验

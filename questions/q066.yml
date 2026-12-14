@@ -1,0 +1,24 @@
+id: q066
+dim: quality
+type: single
+difficulty: 基础
+lang: zh
+stem: 客户审核时问：「这个关键尺寸你们怎么保证每一件都在规格内？」最好的回答是：
+options:
+  A: 「我们的作业员很有经验。」
+  B: 「我们会抽检。」
+  C: 「最终出货前会全检外观。」
+  D: 讲清控制链：PFMEA 识别为关键特性，Control Plan 规定了在线测量的方法和频率，SPC 监控 Cpk ≥ 1.67，失控时有反应计划，量具 GR&R 合格
+answer:
+- D
+explanation: 客户要听的是一条完整的控制链：识别（PFMEA）、控制（Control Plan）、监控（SPC）、测量可信（MSA）、失控怎么办（反应计划）。
+followup: 失控时的反应计划具体写了什么？
+standards:
+- AIAG APQP
+- AIAG SPC
+- AIAG MSA
+pages:
+- reference/quality-tools.md
+- reference/metrics.md
+source: handbook
+status: 待校验

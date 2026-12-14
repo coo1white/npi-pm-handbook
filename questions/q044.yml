@@ -1,0 +1,22 @@
+id: q044
+dim: english
+type: single
+difficulty: 基础
+lang: en
+stem: 'Customer email: "Please advise the root cause and CA by EOD." What do they want?'
+options:
+  A: Advice on whether a root cause analysis is needed
+  B: A meeting to give advice on the case
+  C: The root cause and CA by the end of design
+  D: The root cause and corrective action by the end of the day, usually in the sender's time zone
+answer:
+- D
+explanation: CA = corrective action，EOD = end of day，通常按发件人的时区算。
+followup: 如果今天给不出根因，你怎么回？
+standards:
+- 8D
+pages:
+- reference/english-phrases.md
+- how-to/write-faca.md
+source: notion
+status: 待校验

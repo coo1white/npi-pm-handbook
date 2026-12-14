@@ -1,0 +1,20 @@
+id: q072
+dim: supply
+type: single
+difficulty: 进阶
+lang: zh
+stem: 一颗定制零件交期 8 周，项目计划只留了 6 周。下面哪个做法最合理？
+options:
+  A: 等设计全部冻结再下单
+  B: 先按当前版本下长交期部分（毛坯、材料）的订单，同时推动设计在 2 周内冻结关键尺寸，并找可加急的备选供应商
+  C: 把交期问题告诉客户，让客户承担延误
+  D: 催供应商，相信他能 6 周交
+answer:
+- B
+explanation: 长交期件要提前锁定：先下材料和毛坯，推动关键尺寸冻结，并准备备选。等全部冻结再下单一定来不及。
+followup: 提前下单如果后来设计变了，损失谁承担？
+pages:
+- how-to/build-schedule.md
+- reference/materials-and-changes.md
+source: handbook
+status: 待校验

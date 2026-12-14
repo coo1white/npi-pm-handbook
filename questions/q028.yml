@@ -1,0 +1,20 @@
+id: q028
+dim: supply
+type: single
+difficulty: 进阶
+lang: zh
+stem: NPI build 500 台，良率 85%，有 75 台报废。报废的费用由谁承担？
+options:
+  A: 看合同和报价：NPI build 通常有约定的 NRE 或 build 报价，含报废额度；超出部分按根因划分责任（设计归客户，制程归工厂）
+  B: 一律由工厂承担
+  C: 一律由客户承担
+  D: 双方五五分
+answer:
+- A
+explanation: 看合同和报价：NRE 或 build 报价含报废额度，超出部分按根因划分责任。
+followup: 报废额度一般给多少？超了怎么跟客户谈？
+pages:
+- how-to/cost-down.md
+- explanation/cost-structure.md
+source: notion
+status: 待校验

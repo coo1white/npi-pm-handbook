@@ -1,0 +1,19 @@
+id: q042
+dim: english
+type: single
+difficulty: 基础
+lang: en
+stem: 'In a meeting, the customer says: "Let''s take this offline." What do they mean?'
+options:
+  A: Disconnect the call
+  B: Discuss it separately after the meeting, with only the people involved
+  C: Post it on the online system
+  D: Cancel the action item
+answer:
+- B
+explanation: take this offline = 会后找相关的人单独谈，不占大会的时间。会后要主动约时间并把结论发邮件。
+followup: 会后你第一封邮件怎么写？
+pages:
+- reference/english-phrases.md
+source: notion
+status: 待校验

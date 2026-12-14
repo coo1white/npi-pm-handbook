@@ -1,0 +1,21 @@
+id: q024
+dim: comms
+type: single
+difficulty: 压力
+lang: zh
+stem: 产线连续 3 pcs fail，触发了红灯规则，品质要求停线。生产说今天必须出货，客户也在催。你作为 PM 怎么做？
+options:
+  A: 支持停线；同时马上组织快速 FA，评估已测试合格的成品能不能先出，并提前通知客户可能少交
+  B: 继续生产但加 100% 全检，由品质和生产经理书面签核，事后再全面复查
+  C: 让厂长决定
+  D: 打电话问客户的意见
+answer:
+- A
+explanation: 规则事先定好就执行；同时快速 FA、评估已测合格成品能否先出、提前通知客户可能少交。B 是看着周全的错误选项：带病生产。
+followup: 讲一次真实的停线经历。
+standards:
+- IPC-A-610
+pages:
+- how-to/handle-line-abnormality.md
+source: notion
+status: 待校验

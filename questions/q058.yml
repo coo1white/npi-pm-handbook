@@ -1,0 +1,20 @@
+id: q058
+dim: npi
+type: single
+difficulty: 基础
+lang: zh
+stem: 设备 SOP 交给客户产线时，下面哪一项最能说明 SOP 写得合格？
+options:
+  A: 页数多、内容全
+  B: 由工程师写好直接发出
+  C: 一个没受过培训的作业员按 SOP 能独立完成操作，并且关键步骤有图片、有判定标准、有异常处理
+  D: 全部用英文写
+answer:
+- C
+explanation: SOP 的检验标准是：新人照着做能做对。关键步骤要有图、有判定标准、有异常时怎么办。
+followup: SOP 写好后怎么验证？谁来签？
+pages:
+- how-to/write-sop.md
+- reference/templates/sop.md
+source: handbook
+status: 待校验

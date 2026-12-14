@@ -1,0 +1,25 @@
+id: q008
+dim: quality
+type: multi
+difficulty: 进阶
+lang: zh
+stem: （多选）根因确认是钢网开孔设计问题，纠正措施是换新钢网。怎么证明 CA 有效，可以关闭？
+options:
+  A: 换钢网后跑 1 个 lot，没有再出现不良，就关闭
+  B: 连续跑几个 lot，量够大，不良率和改善前基线对比有明显下降；条件允许做 on/off 验证
+  C: 工程主管签字确认
+  D: 更新 PFMEA 和 Control Plan，同类产品横向展开
+answer:
+- B
+- D
+explanation: 签字是审批，不是有效性的证据。证明有效要数据：对比基线、on/off 验证；再固化到 PFMEA 和 Control Plan 并横向展开。
+followup: 验证要跑多少量才算够？
+standards:
+- IPC-7525
+- 8D
+- AIAG-VDA FMEA
+pages:
+- how-to/run-mil.md
+- explanation/closed-loop.md
+source: notion
+status: 待校验

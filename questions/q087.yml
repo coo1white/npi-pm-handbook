@@ -1,0 +1,13 @@
+id: q087
+dim: supply
+type: open
+difficulty: 进阶
+lang: zh
+stem: 开放题：客户要求设备单价降 10%，你会怎么准备这次谈判？
+reference: 参考要点：先拆自己的成本结构（材料、加工、人工、现场调试、管理费、利润），找出真实可降的空间；准备有条件的让步（比如数量承诺、付款条件、标准化选项、减少定制）；用降本路线图代替一次性降价；明确底线和需要老板批准的范围；准备好客户可能的反驳和数据。
+followup: 客户拿竞争对手的报价压你，你怎么回？
+pages:
+- how-to/cost-down.md
+- explanation/cost-structure.md
+source: handbook
+status: 待校验

@@ -1,0 +1,19 @@
+id: q077
+dim: comms
+type: single
+difficulty: 进阶
+lang: zh
+stem: 你带的小团队里，一个资深工程师能力强但经常不按流程，比如改了程序不记录。你怎么处理？
+options:
+  A: 能力强就不管了
+  B: 当众批评，以儆效尤
+  C: 私下沟通，讲清楚不记录造成的具体风险（举一次真实的例子），一起把记录步骤简化到他愿意做，之后检查执行
+  D: 直接调走
+answer:
+- C
+explanation: 讲具体后果、一起简化流程、再检查执行。流程太繁琐也是人不遵守的原因之一。
+followup: 如果沟通后还是不改，你怎么办？
+pages:
+- how-to/team-and-training.md
+source: handbook
+status: 待校验

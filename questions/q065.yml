@@ -1,0 +1,23 @@
+id: q065
+dim: quality
+type: multi
+difficulty: 基础
+lang: zh
+stem: （多选）现场出现批量不良，下面哪些属于「止血」（围堵）动作？
+options:
+  A: 隔离可疑批次，挂牌标识
+  B: 追溯并筛选已流出的产品
+  C: 修改设计图纸
+  D: 临时加严检验或加全检
+answer:
+- A
+- B
+- D
+explanation: 止血是先控制住影响范围：隔离、追溯筛选、临时加检。改设计是永久对策，要在根因确认后做。
+followup: 临时加的全检什么时候可以撤？
+standards:
+- 8D
+pages:
+- how-to/handle-line-abnormality.md
+source: handbook
+status: 待校验

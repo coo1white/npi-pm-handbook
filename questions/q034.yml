@@ -1,0 +1,21 @@
+id: q034
+dim: ai
+type: single
+difficulty: 基础
+lang: zh
+stem: PCIe Gen5/Gen6、112G/224G SerDes 这类高速板，在 PCB 层面最关键的是什么？
+options:
+  A: 丝印字体大小
+  B: 阻焊颜色
+  C: 信号完整性：低损耗板材、背钻去掉过孔残桩、控制阻抗，并用 TDR coupon 验证
+  D: 零件高度
+answer:
+- C
+explanation: 信号完整性：低损耗板材、背钻、阻抗控制、TDR 验证。
+followup: 高速板的来料检验和普通板有什么不同？
+standards:
+- IPC-6012
+pages:
+- extension/ai-server.md
+source: notion
+status: 待校验
