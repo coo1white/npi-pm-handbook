@@ -1,0 +1,19 @@
+id: q073
+dim: comms
+type: single
+difficulty: 基础
+lang: zh
+stem: MIL 会上，一个问题已经逾期 3 次，owner 每次都说「在跟」。你作为 PM 怎么做？
+options:
+  A: 再给一次机会
+  B: 会后单独找 owner，问清卡在哪：资源、技术还是优先级；需要升级的，带着数据和明确的请求去找他的主管
+  C: 在会上当众批评
+  D: 自己接过来做
+answer:
+- B
+explanation: 逾期多次说明不是态度问题，而是卡住了。先私下问清卡点，需要升级就带数据和具体请求，不要把升级变成告状。
+followup: 升级时你会怎么说第一句话？
+pages:
+- how-to/run-mil.md
+source: handbook
+status: 待校验

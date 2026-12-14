@@ -1,0 +1,22 @@
+id: q062
+dim: quality
+type: single
+difficulty: 进阶
+lang: zh
+stem: FA 报告的根因写「治具磨损导致定位偏移」，对策是「更换治具」。作为 PM 你最该追问什么？
+options:
+  A: 治具多少钱
+  B: 谁负责换
+  C: 为什么磨损没有被提前发现：有没有寿命管理和点检；其他同类治具是否也有同样风险；换了之后怎么验证
+  D: 换治具要停线多久
+answer:
+- C
+explanation: 「换治具」只是修正（correction），不是纠正措施（corrective action）。要追到为什么系统没提前发现：寿命管理、点检，再横向展开。
+followup: 治具寿命管理怎么定周期？
+standards:
+- 8D
+pages:
+- how-to/write-faca.md
+- explanation/root-cause-thinking.md
+source: handbook
+status: 待校验

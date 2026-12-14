@@ -1,0 +1,20 @@
+id: q059
+dim: npi
+type: single
+difficulty: 进阶
+lang: zh
+stem: 设备进入量产 2 周，客户产线反映换型要 90 分钟，合同写的是 30 分钟。你最先做什么？
+options:
+  A: 到现场实地看一次换型，把内部作业和外部作业分开记录时间（SMED），找出最长的几步
+  B: 让客户多派人一起换
+  C: 跟客户说合同的 30 分钟是理想值
+  D: 要求客户减少换型次数
+answer:
+- A
+explanation: 先去现场看，用 SMED 的思路把停机时必须做的（内部作业）和可以提前做的（外部作业）分开，再看哪一步最耗时。
+followup: 哪些换型动作最容易改成外部作业？
+pages:
+- tutorial/06-ramp.md
+- how-to/team-and-training.md
+source: handbook
+status: 待校验

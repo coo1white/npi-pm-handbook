@@ -1,0 +1,20 @@
+id: q064
+dim: quality
+type: single
+difficulty: 进阶
+lang: zh
+stem: 同一个不良，夜班的比例是白班的 3 倍。下面哪个方向最值得先查？
+options:
+  A: 夜班作业员态度不好
+  B: 白夜班之间有什么不同：人员和培训、换线和交接、环境温度、来料批次、设备保养时间点
+  C: 直接给夜班加检验员
+  D: 白班数据有问题
+answer:
+- B
+explanation: 有对比就有线索：找出白夜班之间的所有差异（4M1E），逐个对照数据验证。不要一开始就归因到人。
+followup: 你怎么设计一个实验确认是哪个差异？
+pages:
+- explanation/root-cause-thinking.md
+- how-to/handle-line-abnormality.md
+source: handbook
+status: 待校验

@@ -1,0 +1,20 @@
+id: q074
+dim: comms
+type: single
+difficulty: 进阶
+lang: zh
+stem: 项目周报给客户管理层看，下面哪种写法最好？
+options:
+  A: 按部门列出本周做的所有事
+  B: 开头一句结论（整体状态红黄绿），然后列 Top 3 风险和需要客户决策或支持的事项，细节放附件
+  C: 只写好消息
+  D: 把 MIL 全表贴进去
+answer:
+- B
+explanation: 管理层只有一分钟：先给结论和状态，再给需要他们做的决定。细节放附件，不要把流水账当周报。
+followup: 黄灯和红灯的标准你怎么定？
+pages:
+- reference/templates/weekly-report.md
+- how-to/english-customer-meeting.md
+source: handbook
+status: 待校验

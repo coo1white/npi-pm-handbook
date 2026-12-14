@@ -1,0 +1,19 @@
+id: q038
+dim: english
+type: single
+difficulty: 基础
+lang: zh
+stem: 面试官说：「讲一次你失败的经历。」最好的回答是：
+options:
+  A: 讲一个其实是优点的「失败」，比如「我太追求完美了」
+  B: 讲一次别人造成、你被连累的失败
+  C: 说自己没有失败过
+  D: 讲一次真实的、你要负责的失败：发生了什么、你的责任在哪、造成了什么影响、你之后改了什么流程、有什么证据说明改了之后有效
+answer:
+- D
+explanation: 面试官想看的是复盘能力：承认责任、讲清影响、讲清你改了什么、拿出改善有效的证据。
+followup: 如果再来一次，你最早可以在哪个时间点发现问题？
+pages:
+- explanation/closed-loop.md
+source: notion
+status: 待校验

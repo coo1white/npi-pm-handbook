@@ -1,0 +1,19 @@
+id: q060
+dim: npi
+type: single
+difficulty: 基础
+lang: zh
+stem: 项目结案时，下面哪一项最不应该省略？
+options:
+  A: 庆功宴
+  B: 把 MIL 里所有还开着的问题列出 owner 和关闭日期，正式移交给维护或量产团队，并做一次复盘，把教训写进检查表
+  C: 把项目文件全部打包压缩
+  D: 给客户发感谢邮件
+answer:
+- B
+explanation: 结案最怕的是问题没移交就散伙。开着的问题要有人接，教训要写进下一个项目会用的检查表，不然复盘白做。
+followup: 复盘会怎么开才不变成互相指责？
+pages:
+- tutorial/07-closeout.md
+source: handbook
+status: 待校验

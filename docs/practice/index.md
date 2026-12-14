@@ -1,6 +1,7 @@
-# 自测
+# Anki 卡组（可选）
 
-看过不等于记住。这里用 **Anki 间隔重复卡组** + 每章末尾的自测题，帮你把关键概念记牢。
+!!! tip "不用装 Anki 也能复习"
+    [在线做题与复习](../quiz/index.md) 已经包含下面全部卡片和整个题库，打开网页就能按间隔重复刷。这一页留给习惯用 Anki 的人。
 
 ## 卡组下载
 
@@ -10,6 +11,7 @@
 | 计划、成本、风险、SOP、团队 | 进度、EAC、风险报告、SOP、培训 | [pm.tsv](decks/pm.tsv) |
 | MIL、FACA、异常与根因 | 闭环、8D、4M1E、根因 | [quality.tsv](decks/quality.tsv) |
 | 英文客户沟通 | 会议、进度、FACA、澄清句式（正面中文场景，背面英文） | [english.tsv](decks/english.tsv) |
+| 题库（全部题目） | 单选、多选、开放题，背面是答案、要点和面试官追问 | [question-bank.tsv](decks/question-bank.tsv) |
 
 ## 导入 Anki
 

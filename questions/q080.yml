@@ -1,0 +1,20 @@
+id: q080
+dim: english
+type: single
+difficulty: 基础
+lang: en
+stem: 'The customer says: "We need the buy-off report before we can release the PO for the next phase." What do they need?'
+options:
+  A: A report on what to buy
+  B: The acceptance report signed off, before they issue the purchase order for the next phase
+  C: A price quotation
+  D: A list of open issues only
+answer:
+- B
+explanation: buy-off = 验收签核；release the PO = 下采购订单。验收报告是下一阶段付款和订单的前提。
+followup: What do you put in a buy-off report?
+pages:
+- reference/english-phrases.md
+- reference/checklists/buyoff.md
+source: handbook
+status: 待校验

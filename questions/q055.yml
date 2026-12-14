@@ -1,0 +1,22 @@
+id: q055
+dim: npi
+type: multi
+difficulty: 进阶
+lang: zh
+stem: （多选）DFM 检讨时，下面哪些是自动化设备视角最该提的问题？
+options:
+  A: 产品有没有可靠的定位基准，能不能被治具和机械手稳定抓取
+  B: 来料公差叠加后，视觉和压装还能不能稳定作业
+  C: 外壳颜色是否符合品牌规范
+  D: 零件能不能单方向组装，避免翻转和多次换夹
+answer:
+- A
+- B
+- D
+explanation: 自动化视角看的是定位基准、公差叠加、组装方向、可抓取性和可检测性。颜色是外观规范，不是 DFM 的自动化问题。
+followup: DFM 提了问题客户不改，你怎么办？
+pages:
+- how-to/dfm-dfa-review.md
+- tutorial/02-design-review.md
+source: handbook
+status: 待校验

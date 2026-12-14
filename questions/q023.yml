@@ -1,0 +1,20 @@
+id: q023
+dim: comms
+type: single
+difficulty: 进阶
+lang: zh
+stem: 内部团队说 DVT build 有 3 天的延误风险，但「应该能追回来」。你什么时候告诉客户？
+options:
+  A: 等确定会延误再说
+  B: 立刻告诉客户，按最坏的情况报
+  C: 先问老板要不要说
+  D: 现在主动告诉客户：风险、追回计划、决策时间点，以及需要客户提供什么支持
+answer:
+- D
+explanation: 现在主动说：风险、追回计划、决策时间点、需要客户提供的支持。
+followup: 讲一次你提前预警但最后没发生的情况，客户怎么看你？
+pages:
+- how-to/build-schedule.md
+- cases/uph-gap-before-buyoff.md
+source: notion
+status: 待校验

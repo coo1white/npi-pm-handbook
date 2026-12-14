@@ -1,0 +1,20 @@
+id: q005
+dim: comms
+type: single
+difficulty: 基础
+lang: en
+stem: 'The customer asks in a meeting: "Are we ready for PVT?" Your honest view is: mostly yes, but one test fixture is still under validation. Which answer is best?'
+options:
+  A: '"Yes, we are ready. Everything is on track."'
+  B: '"Not yet. The fixture is not ready, so we may need to delay."'
+  C: '"We are ready with one exception: the functional test fixture is still in validation. We expect to close it by Friday. If it slips, the backup plan is to run that test offline on the old fixture, which keeps the build date."'
+  D: '"I need to check with the engineering team and come back to you."'
+answer:
+- C
+explanation: 结构：结论 + 例外 + 日期 + 备案。
+followup: 不看稿，用嘴把这段说出来。
+pages:
+- how-to/english-customer-meeting.md
+- reference/english-phrases.md
+source: notion
+status: 待校验

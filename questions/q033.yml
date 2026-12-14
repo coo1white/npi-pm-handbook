@@ -1,0 +1,21 @@
+id: q033
+dim: ai
+type: single
+difficulty: 基础
+lang: zh
+stem: 液冷整柜里，冷板回路在产线上最常用哪种方法做漏液测试？
+options:
+  A: 灌水后目视检查有没有滴漏
+  B: 压降测试（pressure decay）或氦气检漏
+  C: 红外热成像
+  D: X-ray 检查
+answer:
+- B
+explanation: 压降测试和氦气检漏是主流，还要管快接头和冷却液洁净度。
+followup: 漏液测试的判定标准谁定？漏了之后整柜怎么处理？
+standards:
+- ASHRAE TC 9.9
+pages:
+- extension/ai-server.md
+source: notion
+status: 待校验

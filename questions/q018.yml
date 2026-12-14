@@ -1,0 +1,20 @@
+id: q018
+dim: supply
+type: single
+difficulty: 基础
+lang: zh
+stem: 一个关键连接器供应商晚交 2 周，眼看要影响 build。你怎么做？
+options:
+  A: 直接找供应商的总经理施压
+  B: 让采购和 SQE 拿到供应商按日的恢复计划，评估分批交货和备选供应商，同时尽早把影响报给内部管理层和客户
+  C: 等供应商交货，先把其他准备工作做好
+  D: 马上换供应商
+answer:
+- B
+explanation: 拿到按日的恢复计划，评估分批交货和备选供应商，尽早把影响报给内部和客户。
+followup: 讲一次你处理供应商延误的真实经历。
+pages:
+- how-to/build-schedule.md
+- reference/materials-and-changes.md
+source: notion
+status: 待校验

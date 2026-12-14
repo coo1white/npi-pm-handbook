@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """脱敏审计：公开内容里不能出现真实客户名、代工厂名、项目代号。
 
-用法：python scripts/audit.py            # 扫 docs/ 和根目录的 *.md
+用法：python scripts/audit.py            # 扫 docs/、根目录的 *.md 和题库 questions/*.yml
 退出码非 0 表示有命中，CI 会失败。词表见 scripts/banned-words.txt。
 """
 import pathlib
@@ -15,7 +15,7 @@ WORDS = [
     if w.strip() and not w.startswith("#")
 ]
 TARGETS = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"), *(ROOT / "docs").rglob("*.tsv"),
-           *(ROOT / "project").rglob("*.md"), ROOT / "mkdocs.yml"]
+           *(ROOT / "project").rglob("*.md"), *(ROOT / "questions").glob("*.yml"), ROOT / "mkdocs.yml"]
 
 
 def pattern(word: str) -> re.Pattern:

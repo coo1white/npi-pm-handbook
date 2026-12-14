@@ -1,0 +1,22 @@
+id: q001
+dim: npi
+type: single
+difficulty: 进阶
+lang: zh
+stem: DVT exit review 时还剩 2 个 open issue：一个外观 cosmetic，一个功能间歇性 fail，约 0.3%，根因还没找到。客户要求按期进 PVT。你会怎么做？
+options:
+  A: 两个都关掉才进 PVT
+  B: 按期进 PVT，两个 issue 列进 open list 继续追
+  C: 有条件放行：cosmetic 带着走；0.3% 那个必须有 containment、owner 和关闭日期，并让客户书面确认风险
+  D: 跟客户争取推迟 PVT 1 到 2 周，先找根因
+answer:
+- C
+explanation: 有条件放行（conditional exit）：cosmetic 带着走；0.3% 的功能问题要有围堵、负责人、关闭日期，客户书面确认风险。
+followup: 0.3% 的 containment 具体怎么做？加在哪个站、怎么抽样、什么条件下撤掉？
+standards:
+- IPC-A-610
+pages:
+- explanation/npi-phases.md
+- how-to/run-mil.md
+source: notion
+status: 待校验

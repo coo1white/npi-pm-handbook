@@ -1,0 +1,19 @@
+id: q020
+dim: comms
+type: single
+difficulty: 基础
+lang: en
+stem: A supplier has missed the delivery date 3 times. You write to their account manager. Which opening is best?
+options:
+  A: '"This is unacceptable. If you miss again, we will stop all business with you."'
+  B: '"We have seen 3 missed commitments in the last 4 weeks (dates attached). This puts our PVT build on Dec 15 at risk. I need a recovery plan with daily quantities by Wednesday, and I would like a call with your operations lead this week."'
+  C: '"Hi, just checking if there is any update on the delivery? Thanks!"'
+  D: '"We understand you are busy, but please try to deliver as soon as possible."'
+answer:
+- B
+explanation: 升级邮件的结构：事实、影响、要求、截止时间。
+followup: 如果对方还是不回，下一步升级给谁？
+pages:
+- reference/english-phrases.md
+source: notion
+status: 待校验

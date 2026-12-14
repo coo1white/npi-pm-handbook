@@ -1,0 +1,21 @@
+id: q015
+dim: quality
+type: single
+difficulty: 基础
+lang: zh
+stem: 一个新量具的 GR&R 结果是 35%。怎么判断？
+options:
+  A: 可以接受
+  B: 勉强可以接受，看应用场合再定
+  C: 不可接受，要先改善测量系统，再用它的数据做判断
+  D: GR&R 只对客户审核有用，内部不用管
+answer:
+- C
+explanation: 小于 10% 可接受，10% 到 30% 看情况，大于 30% 不可接受。
+followup: GR&R 不过关，一般从哪几个方向改善？
+standards:
+- AIAG MSA
+pages:
+- reference/metrics.md
+source: notion
+status: 待校验

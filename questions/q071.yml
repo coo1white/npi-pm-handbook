@@ -1,0 +1,22 @@
+id: q071
+dim: supply
+type: multi
+difficulty: 进阶
+lang: zh
+stem: （多选）设备降本，下面哪些做法通常有效且风险可控？
+options:
+  A: 标准化：同类机构用统一模块，减少非标件
+  B: 把关键检测站的传感器换成更便宜但没验证过的型号
+  C: 在 DFM 阶段推动产品设计便于自动化，减少工站数
+  D: 复用上一个项目已验证的机构和程序
+answer:
+- A
+- C
+- D
+explanation: 标准化、前移到 DFM、复用验证过的设计，是风险可控的降本。关键站换未验证的元件，省的钱可能还不够一次客诉。
+followup: 降本方案怎么跟客户谈分成？
+pages:
+- how-to/cost-down.md
+- how-to/dfm-dfa-review.md
+source: handbook
+status: 待校验

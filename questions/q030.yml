@@ -1,0 +1,23 @@
+id: q030
+dim: npi
+type: single
+difficulty: 基础
+lang: zh
+stem: 你需要把进度压缩 1 周。下面哪种做法的质量风险最大？
+options:
+  A: 赶工（crashing）：加资源，比如加班、多开一条线
+  B: 快速跟进（fast tracking）：DVT 的可靠性测试还没做完，就先开始 PVT
+  C: 提前下物料订单
+  D: FA 多派人手，并行分析
+answer:
+- B
+explanation: 快速跟进（阶段重叠）质量风险最大；提前下料是成本风险。读题要读到限定词「质量风险」。
+followup: 你做过阶段重叠吗？怎么控制风险的？
+standards:
+- PMBOK
+- JEDEC JESD22
+pages:
+- how-to/build-schedule.md
+- explanation/npi-phases.md
+source: notion
+status: 待校验

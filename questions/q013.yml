@@ -1,0 +1,21 @@
+id: q013
+dim: quality
+type: single
+difficulty: 基础
+lang: zh
+stem: 客户要求提交 PPAP Level 3。下面哪个说法正确？
+options:
+  A: 只交 PSW
+  B: 交 PSW 加产品样件，并把完整的支持资料提交给客户
+  C: 所有资料留在供应商处，客户要的时候再提供
+  D: 和 Level 5 一样，客户要来现场审核
+answer:
+- B
+explanation: Level 3：PSW 加产品样件，完整支持资料提交给客户。Level 1 只交 PSW；Level 5 是资料和样件在供应商现场供审核。
+followup: PPAP 18 个要素里，最常被客户打回来的是哪一项？
+standards:
+- AIAG PPAP
+pages:
+- reference/quality-tools.md
+source: notion
+status: 待校验

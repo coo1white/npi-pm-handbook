@@ -30,6 +30,15 @@ theme:
       primary: indigo
       toggle: {icon: material/weather-sunny, name: 切换到浅色}
 
+hooks:
+  - scripts/qb/hook.py   # 构建时从 questions/*.yml 生成题库页面和数据
+
+extra_css:
+  - assets/quiz.css
+
+extra_javascript:
+  - assets/quiz.js       # 只在在线做题页生效
+
 plugins:
   - search:
       lang: [zh, en]
@@ -84,6 +93,10 @@ nav:
       - 指标速查: reference/metrics.md
       - 术语中英对照: reference/glossary.md
       - 英文客户沟通句式: reference/english-phrases.md
+      - 质量工具速查: reference/quality-tools.md
+      - SMT 与测试站速查: reference/smt-inspection.md
+      - 物料与变更管理速查: reference/materials-and-changes.md
+      - 行业标准速查: reference/standards.md
       - 模板:
           - reference/templates/index.md
           - MIL 问题清单: reference/templates/mil.md
@@ -109,7 +122,11 @@ nav:
       - 良率卡在 92%: cases/yield-stuck-at-92.md
       - FA 结论被推翻: cases/fa-conclusion-overturned.md
       - 验收前一周的 UPH 缺口: cases/uph-gap-before-buyoff.md
-  - 自测:
-      - practice/index.md
+  - 练习:
+      - 在线做题与复习: quiz/index.md
+      - 全部题目: quiz/all.md
+      - Anki 卡组（可选）: practice/index.md
+  - 扩展:
+      - AI 服务器: extension/ai-server.md
   - 关于本项目:
       - about.md

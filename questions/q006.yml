@@ -1,0 +1,22 @@
+id: q006
+dim: quality
+type: single
+difficulty: 进阶
+lang: zh
+stem: 客户反馈 3 台市场退货，都是同一个功能失效。8D 启动后的前 24 小时，你最优先做什么？
+options:
+  A: 组织 FA，尽快找到根因
+  B: 围堵：锁住在库品、在制品和在途品，评估要不要筛选，当天给客户初步回复
+  C: 成立 8D 团队，明确 owner
+  D: 调出这 3 台的生产履历，先判断是不是个例
+answer:
+- B
+explanation: 先止血再查：锁在库、在制、在途，评估筛选，当天回复客户。查履历是为了确定围堵范围，不是围堵之前的步骤。
+followup: 查的这两天里，在途的货流到客户那边怎么办？
+standards:
+- 8D
+pages:
+- how-to/write-faca.md
+- how-to/handle-line-abnormality.md
+source: notion
+status: 待校验

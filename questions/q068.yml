@@ -1,0 +1,20 @@
+id: q068
+dim: supply
+type: single
+difficulty: 基础
+lang: zh
+stem: 一台设备报价里，下面哪一项最容易被低估，导致项目亏钱？
+options:
+  A: 标准件采购成本
+  B: 现场调试和驻厂的人力与差旅，尤其是 SAT 延期和反复改机
+  C: 包装材料
+  D: 设备说明书印刷
+answer:
+- B
+explanation: 设备项目亏钱最常见的原因是现场：调试周期拉长、驻厂人员和差旅、反复改机。报价时要按历史项目估现场天数并留余量。
+followup: 你怎么估一个新类型项目的现场调试天数？
+pages:
+- explanation/cost-structure.md
+- how-to/cost-down.md
+source: handbook
+status: 待校验

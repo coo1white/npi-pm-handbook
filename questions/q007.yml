@@ -1,0 +1,24 @@
+id: q007
+dim: quality
+type: multi
+difficulty: 进阶
+lang: zh
+stem: （选 2 个）ICT 在一颗 BGA 上测出大量开路，X-ray 看到 head-in-pillow。你会先查哪两个方向？
+options:
+  A: ICT 治具的探针接触不良
+  B: SMT 段的锡膏印刷量（SPI 数据）和回流曲线
+  C: 这批 BGA 来料的翘曲和焊球氧化
+  D: AOI 程序漏检
+answer:
+- B
+- C
+explanation: head-in-pillow 是焊接问题，方向是锡膏/回流和来料。AOI 是光学检测，看不到 BGA 底部焊点，要用 X-ray（AXI），所以 D 不是方向。题目说选 2 个就选 2 个。
+followup: SPI、AOI、AXI、ICT、FCT 各自能查什么、查不到什么？
+standards:
+- IPC-7095
+- J-STD-001
+- IPC-A-610
+pages:
+- reference/smt-inspection.md
+source: notion
+status: 待校验

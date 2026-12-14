@@ -1,0 +1,21 @@
+id: q092
+dim: ai
+type: single
+difficulty: 进阶
+lang: zh
+stem: AI 服务器整柜在工厂做完测试，运到客户机房后有几台节点开不了机。下面哪个方向最该先查？
+options:
+  A: 客户机房的空调
+  B: 运输：振动和冲击导致的连接器、线缆、散热模组松动，以及液冷回路在运输中的状态；对照出厂测试记录和运输监测数据
+  C: 操作系统版本
+  D: 机柜颜色
+answer:
+- B
+explanation: 出厂好、到现场坏，先查中间环节：运输振动冲击、包装、连接器和线缆、液冷回路状态。整柜运输要有振动和冲击监测记录。
+followup: 整柜运输前你会加哪些检查和防护？
+standards:
+- OCP
+pages:
+- extension/ai-server.md
+source: handbook
+status: 待校验

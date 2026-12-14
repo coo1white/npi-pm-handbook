@@ -1,0 +1,21 @@
+id: q027
+dim: npi
+type: single
+difficulty: 基础
+lang: zh
+stem: 下面哪一条风险登记（risk register）最有用？
+options:
+  A: 「供应商风险：高」
+  B: 「物料可能会晚到，需要密切跟进」
+  C: 「所有风险每周和全部干系人一起评审，用 5×5 矩阵评级，按颜色分级，红色的升级到 VP」
+  D: 「如果连接器供应商的新模具在 12/5 前没有承认，PVT build 会延误 1 周；概率中；owner：SQE；缓解措施：第二供应商样品在评估；应急方案：用旧模具空运，费用 3,000 美元」
+answer:
+- D
+explanation: 一条好的风险登记：触发点、影响、概率、负责人、缓解措施、应急方案（含费用）。C 是流程，不是一条风险。
+followup: 给我看你上一个项目的 Top 3 风险。
+standards:
+- PMBOK
+pages:
+- how-to/mass-production-risk-report.md
+source: notion
+status: 待校验

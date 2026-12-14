@@ -1,0 +1,15 @@
+id: q085
+dim: quality
+type: open
+difficulty: 进阶
+lang: zh
+stem: 开放题：讲一份你写过的 FA/8D 报告：问题、根因、对策，以及你怎么证明对策有效。
+reference: 参考要点：问题描述用 5W2H 和数据；围堵做了什么、范围多大；根因要分发生原因和流出原因，并有验证（复现或 on/off）；对策区分临时和永久；有效性用改善前后的数据对比，且量够大、时间够长；最后固化到 PFMEA、Control Plan、SOP 并横向展开。
+followup: 根因你是怎么复现出来的？
+standards:
+- 8D
+pages:
+- how-to/write-faca.md
+- reference/templates/faca.md
+source: handbook
+status: 待校验

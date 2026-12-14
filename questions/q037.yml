@@ -1,0 +1,19 @@
+id: q037
+dim: english
+type: single
+difficulty: 进阶
+lang: zh
+stem: 简历上有一段几个月的空窗期，面试官问你这段时间在做什么。最好的回答是：
+options:
+  A: 讲清楚这是有计划的过渡：做了什么、有什么可以看的成果，再把话题拉回到你要应聘的 NPI 岗位
+  B: 「就是休息，没做什么。」
+  C: 「市场不好，一直找不到工作。」
+  D: 花五分钟详细讲你学了哪些软件和技术栈
+answer:
+- A
+explanation: 空窗本身不是问题，说不清楚才是问题。有计划、有证据、能回到岗位需要上，三句话就够。D 的问题是跑题。
+followup: 你在空窗期做的东西，现在能打开给我看吗？
+pages:
+- how-to/english-customer-meeting.md
+source: notion
+status: 待校验

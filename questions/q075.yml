@@ -1,0 +1,20 @@
+id: q075
+dim: comms
+type: single
+difficulty: 进阶
+lang: zh
+stem: 机构工程师说是电气的问题，电气工程师说是机构的问题，问题拖了一周。你怎么做？
+options:
+  A: 让两个人自己商量好再来
+  B: 自己判断是谁的问题
+  C: 把两个人叫到现场，一起定一个能区分两种原因的验证方法（比如换件对比、记录信号），按数据定责任，并给出验证的截止时间
+  D: 报告给老板
+answer:
+- C
+explanation: 争论谁的问题不如设计一个能区分的实验：换件、对调、记录信号。用数据结束争论，并定下时间。
+followup: 验证结果出来了，输的一方不服怎么办？
+pages:
+- how-to/run-mil.md
+- explanation/root-cause-thinking.md
+source: handbook
+status: 待校验

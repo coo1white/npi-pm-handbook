@@ -1,0 +1,13 @@
+id: q084
+dim: npi
+type: open
+difficulty: 基础
+lang: zh
+stem: 开放题：用 2 分钟向一个外行讲清楚 NPI 的几个阶段，以及每个阶段 PM 最关注什么。
+reference: 参考要点：EVT（工程验证，设计能不能做出来、功能对不对）→ DVT（设计验证，可靠性和规格是否满足，设计冻结）→ PVT（生产验证，用量产的线、治具、人员跑出量产良率和产能）→ MP（量产爬坡）。每阶段 PM 关注：进出阶段的标准（exit criteria）、开着的问题和风险、物料和资源是否到位。说清楚「每个阶段回答一个问题」最容易让外行听懂。
+followup: DVT 没结束就进 PVT，会有什么后果？
+pages:
+- explanation/npi-phases.md
+- tutorial/05-trial-run.md
+source: handbook
+status: 待校验

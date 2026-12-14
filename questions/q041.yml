@@ -1,0 +1,19 @@
+id: q041
+dim: english
+type: single
+difficulty: 基础
+lang: en
+stem: 'The customer asks: "Can you give me an ETA on the fixture?" What does ETA mean here?'
+options:
+  A: Estimated time of arrival or completion
+  B: Engineering test approval
+  C: Extra testing allowance
+  D: Estimated total amount
+answer:
+- A
+explanation: ETA = estimated time of arrival，在工厂里也常指预计完成时间。回答要给具体日期，不要只说 soon。
+followup: Give the ETA in one sentence, with a backup plan.
+pages:
+- reference/english-phrases.md
+source: notion
+status: 待校验

@@ -1,0 +1,20 @@
+id: q045
+dim: english
+type: single
+difficulty: 进阶
+lang: en
+stem: 'The customer asks: "Can you pull in the build by 1 week?" It is not possible as asked. Which reply is most professional?'
+options:
+  A: '"No, it''s impossible."'
+  B: '"I understand the urgency. Pulling in by one week would mean skipping fixture validation, which puts yield at risk. What we can do is ship 50 units 4 days earlier from the pilot line. Would that work for you?"'
+  C: '"OK, we will try our best."'
+  D: '"It''s not my decision. Please ask my boss."'
+answer:
+- B
+explanation: 结构：理解需求 → 做不到的原因 → 能做到什么 → 问对方行不行。
+followup: Say it without notes.
+pages:
+- how-to/english-customer-meeting.md
+- reference/english-phrases.md
+source: notion
+status: 待校验

@@ -1,0 +1,20 @@
+id: q081
+dim: english
+type: single
+difficulty: 进阶
+lang: en
+stem: In a meeting, the customer says your proposal "is not feasible" without explaining. Which reply is best?
+options:
+  A: '"OK, we will change it."'
+  B: '"Why? It is feasible."'
+  C: '"Could you help me understand which part is the concern, the cycle time, the cost, or the floor space? Then we can come back with an alternative."'
+  D: Say nothing and wait
+answer:
+- C
+explanation: 先问清楚对方担心哪一点，再给替代方案。直接妥协或者直接反驳都没解决问题。
+followup: Rephrase it more briefly, for a quick hallway chat.
+pages:
+- how-to/english-customer-meeting.md
+- reference/english-phrases.md
+source: handbook
+status: 待校验

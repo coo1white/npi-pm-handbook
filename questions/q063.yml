@@ -1,0 +1,20 @@
+id: q063
+dim: quality
+type: single
+difficulty: 基础
+lang: zh
+stem: 下面哪种方法最适合在异常发生后，快速列出可能的原因方向？
+options:
+  A: 鱼骨图（按人、机、料、法、环、测展开）
+  B: 甘特图
+  C: 燃尽图
+  D: 组织架构图
+answer:
+- A
+explanation: 鱼骨图（石川图）按 4M1E（人、机、料、法、环，常加上测量）展开，适合快速列可能原因，再逐个用数据验证。
+followup: 鱼骨图列完之后下一步做什么？
+pages:
+- reference/quality-tools.md
+- how-to/handle-line-abnormality.md
+source: handbook
+status: 待校验

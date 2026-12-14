@@ -1,0 +1,19 @@
+id: q053
+dim: npi
+type: single
+difficulty: 基础
+lang: zh
+stem: 一条线计划生产 8 小时，故障和换型停了 48 分钟；理论 CT 4 秒，实际产出 6,000 件，其中 120 件不良。OEE 约是多少？
+options:
+  A: 约 73%
+  B: 约 90%
+  C: 约 98%
+  D: 约 82%
+answer:
+- D
+explanation: 可用率 = 432/480 = 90%；性能率 = 4×6000/(432×60) ≈ 92.6%；良品率 = 5880/6000 = 98%。OEE ≈ 0.9×0.926×0.98 ≈ 81.7%，最接近 D。
+followup: 这条线最该先改善哪个因子？为什么？
+pages:
+- reference/metrics.md
+source: handbook
+status: 待校验

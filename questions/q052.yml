@@ -1,0 +1,21 @@
+id: q052
+dim: npi
+type: single
+difficulty: 进阶
+lang: zh
+stem: SAT 时客户发现 CT 达标，但良率只有 96%，合同要求 98%。客户拒签验收单。你最先做什么？
+options:
+  A: 马上找老板申请降价，换客户签字
+  B: 按不良类型做柏拉图，分清是设备问题、来料问题还是判定标准不一致，各自给出关闭计划和日期，和客户约定复验条件
+  C: 让客户先签，问题以后再改
+  D: 调松检测阈值，让良率先上去
+answer:
+- B
+explanation: 先拆数据：设备原因、来料原因、判定标准不一致是三种不同的处理。D 是把过杀变成漏杀，风险转给了客户。
+followup: 来料问题导致的不良，算不算在验收良率里？谁来定？
+pages:
+- tutorial/04-install-sat.md
+- reference/checklists/buyoff.md
+- explanation/root-cause-thinking.md
+source: handbook
+status: 待校验

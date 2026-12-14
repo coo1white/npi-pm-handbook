@@ -1,0 +1,20 @@
+id: q021
+dim: comms
+type: single
+difficulty: 进阶
+lang: zh
+stem: 弱矩阵下，测试工程师（汇报给测试部经理）一直拖着治具验证，说部门有更优先的事。你怎么做？
+options:
+  A: 发邮件给你老板和测试部经理的老板，抄送所有相关人
+  B: 在周报里把这项标红，等管理层注意到
+  C: 先和工程师一对一聊，弄清真正卡在哪；资源问题就带着对 build 的影响数据找测试部经理对齐优先级；谈不拢再升级
+  D: 自己动手做治具验证
+answer:
+- C
+explanation: 先一对一弄清卡在哪；资源问题就带着 build 影响数据找对方经理对齐优先级；谈不拢再升级。
+followup: 讲一个你在弱矩阵里推动不归你管的人的真实例子。
+pages:
+- how-to/run-mil.md
+- how-to/team-and-training.md
+source: notion
+status: 待校验

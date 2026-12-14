@@ -1,0 +1,20 @@
+id: q061
+dim: quality
+type: single
+difficulty: 基础
+lang: zh
+stem: 视觉检测站过杀率 3%，漏杀率 0.05%。生产要求把过杀降下来。你怎么权衡？
+options:
+  A: 直接调松阈值，过杀降到 0.5%
+  B: 先保住漏杀不变，用一批已知好坏的样本（golden sample）分析过杀的图像，从光源、算法参数、来料差异找原因；调整后用同一批样本重新验证过杀和漏杀
+  C: 过杀不影响客户，不用管
+  D: 增加一个人工复判站，长期保留
+answer:
+- B
+explanation: 漏杀影响客户，过杀影响成本。调参数前要先有一套已知好坏的验证样本，改完同时看过杀和漏杀，不能用漏杀换过杀。
+followup: golden sample 怎么建？多少片够？
+pages:
+- reference/metrics.md
+- reference/smt-inspection.md
+source: handbook
+status: 待校验

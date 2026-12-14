@@ -1,0 +1,23 @@
+id: q014
+dim: quality
+type: single
+difficulty: 进阶
+lang: zh
+stem: 一个关键尺寸的 SPC 控制图上没有失控点，但 Cpk = 0.9。这说明什么？下一步做什么？
+options:
+  A: 过程稳定，但能力不足：先 100% 全检做 containment，同时改善居中度或降低变异
+  B: 过程失控，要马上停线
+  C: 没问题，Cpk 大于 0.67 就可以接受
+  D: 先别动过程，先做 MSA，确认数据可不可信
+answer:
+- A
+explanation: 受控（稳定）和有能力是两回事。过程稳定但能力不足：先全检止血，同时确认 MSA，再改善居中度或降低变异。D 不全错，但只做 MSA 不先围堵，不良会继续流出。
+followup: Cp 和 Cpk 差得多说明什么？
+standards:
+- AIAG SPC
+- AIAG MSA
+pages:
+- reference/metrics.md
+- reference/quality-tools.md
+source: notion
+status: 待校验

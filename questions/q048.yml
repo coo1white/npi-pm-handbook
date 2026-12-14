@@ -1,0 +1,22 @@
+id: q048
+dim: english
+type: single
+difficulty: 压力
+lang: zh
+stem: 客户问：「你们『连 3 不连 5』的停线规则是从哪来的？」最好的回答是：
+options:
+  A: 「这是 IPC 标准。」
+  B: 「这是另一个大客户的要求。」
+  C: 「大家都这么用。」
+  D: 「不良的判定按 IPC-A-610 Class 2 和贵司的规格；『连 3 不连 5』是厂内的停线规则，我没有找到公开的标准出处。两个阈值是参数，可以按站别的产量和不良严重度来设，也可以按您的质量要求对齐。」
+answer:
+- D
+explanation: 分清两件事：不良怎么判（IPC-A-610 和客户规格）和什么时候停线（厂内规则）。不要编出处，被追问一句就露馅。
+followup: 阈值为什么是 3 和 5？你会怎么按产量调？
+standards:
+- IPC-A-610
+pages:
+- how-to/handle-line-abnormality.md
+- reference/standards.md
+source: notion
+status: 待校验

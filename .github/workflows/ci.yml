@@ -1,4 +1,4 @@
-# 每个 PR 和 main 上的每次推送都跑：脱敏审计、卡组格式、网站严格构建（断链、导航缺页都会失败）。
+# 每个 PR 和 main 上的每次推送都跑：脱敏审计、卡组格式、题库校验、网站严格构建（断链、导航缺页都会失败）。
 # 步骤名带【内容】的失败是我们写的东西有问题；带【环境】的是 runner / 网络问题，可以直接重跑。
 name: CI
 
@@ -31,5 +31,7 @@ jobs:
         run: python scripts/audit.py
       - name: 【内容】自测卡组格式
         run: python scripts/check_cards.py
+      - name: 【内容】题库校验
+        run: python scripts/qb/build.py
       - name: 【内容】网站严格构建
         run: mkdocs build --strict

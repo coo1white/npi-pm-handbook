@@ -1,0 +1,20 @@
+id: q051
+dim: npi
+type: single
+difficulty: 基础
+lang: zh
+stem: 设备在自家工厂做 FAT，客户来人验收。下面哪个做法最能避免「FAT 过了，到现场 SAT 又一堆问题」？
+options:
+  A: FAT 只看设备能不能动作，性能留到现场再调
+  B: FAT 用客户的真实物料和真实来料公差跑，按合同的 CT、良率、过杀/漏杀指标逐项验证，并把现场环境差异（电源、气源、地面、温湿度）列进清单
+  C: FAT 时尽量少让客户看到问题，问题私下记
+  D: FAT 跑工厂自己做的样品，因为更稳定
+answer:
+- B
+explanation: FAT 要尽量还原现场：真实物料、真实公差、合同指标逐项过，环境差异提前列出来。用自制样品跑出来的数字到现场一定会掉。
+followup: FAT 时客户物料不够怎么办？
+pages:
+- tutorial/03-build-fat.md
+- reference/checklists/buyoff.md
+source: handbook
+status: 待校验

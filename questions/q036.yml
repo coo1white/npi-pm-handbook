@@ -1,0 +1,19 @@
+id: q036
+dim: english
+type: single
+difficulty: 压力
+lang: zh
+stem: 面试官指着简历问：「这一段你只做了 5 个月就走了，为什么？」最好的回答是：
+options:
+  A: 「那家公司管理很乱，领导也不专业，待不下去。」
+  B: 「其实我也不想走，是被逼的。」
+  C: 一句中性的离开原因，再讲这 5 个月里完成的一个完整交付周期和结果，最后说清楚下一份工作想找什么
+  D: 避开不答，转去讲别的经历
+answer:
+- C
+explanation: 绝不批评前雇主，这一条是一票否决。准备一句固定、简短、中性的原因，然后把话题拉回到你在那段时间交付了什么。
+followup: 「那下一份为什么也只做了半年？」
+pages:
+- how-to/english-customer-meeting.md
+source: notion
+status: 待校验

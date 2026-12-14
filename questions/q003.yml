@@ -1,0 +1,19 @@
+id: q003
+dim: npi
+type: single
+difficulty: 基础
+lang: zh
+stem: 一条线有 3 个工站，FPY 分别是 98%、97%、99%，不良品可以返修后再测。下面哪个说法对？
+options:
+  A: RTY 约 94.1%，看的是一次就全部通过的比例
+  B: RTY 等于三个 FPY 的平均值，约 98%
+  C: 因为能返修，total yield 可能做到 99.5% 以上，但 RTY 还是约 94.1%
+  D: A 和 C 都对
+answer:
+- D
+explanation: RTY（滚动直通率）是各站 FPY 相乘：0.98×0.97×0.99≈94.1%。返修提高的是 total yield，不是 RTY。每个选项要单独判对错。
+followup: RTY 和 total yield 差得多说明什么？「隐藏工厂」有多大？
+pages:
+- reference/metrics.md
+source: notion
+status: 待校验

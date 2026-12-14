@@ -1,0 +1,21 @@
+id: q025
+dim: comms
+type: single
+difficulty: 进阶
+lang: zh
+stem: 客户要求 MP 提前 2 周。你怎么回应？
+options:
+  A: 先答应，维护客户关系
+  B: 拒绝，计划已经定了
+  C: 分析关键路径（物料交期、产能、验证），给客户几个选项和各自的成本、风险，让客户决定
+  D: 答应提前，做一份各部门签字、承诺加班的计划，当天发给客户
+answer:
+- C
+explanation: 分析关键路径，给客户几个带成本和风险的选项，让客户决定。D 是看着周全的错误选项：没分析就承诺。
+followup: 你最后给了几个选项？客户选了哪个？
+standards:
+- PMBOK
+pages:
+- how-to/build-schedule.md
+source: notion
+status: 待校验

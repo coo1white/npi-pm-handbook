@@ -1,0 +1,19 @@
+id: q050
+dim: english
+type: single
+difficulty: 压力
+lang: zh
+stem: 压力题。面试官说：「你没有这个行业的经验，还有两段短经历。我为什么选你，而不是一个在同行产线干了 3 年的人？」最好的回答是：
+options:
+  A: 讲你有一线客户的 NPI 交付经验、PPAP 和 FA 闭环的纪律、做过的具体工具或成果；坦白承认行业经验的短板，并给出入职 90 天的具体计划和长期发展的打算
+  B: 「您说得对，那个人可能更合适。」
+  C: 「这个行业说到底都差不多，没有太大区别。」
+  D: 分析对方也可能跳槽，同行的流程比较老
+answer:
+- A
+explanation: 拿证据讲优势 + 承认短板 + 90 天计划 + 稳定性。不贬低对手。
+followup: 你的 90 天计划具体是什么？
+pages:
+- how-to/english-customer-meeting.md
+source: notion
+status: 待校验

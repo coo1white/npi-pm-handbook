@@ -1,0 +1,19 @@
+id: q046
+dim: english
+type: single
+difficulty: 压力
+lang: zh
+stem: 你在面试时展示一个自己做的工具，面试官说：「这是演示数据。我怎么知道它在真实工厂里能用？」最好的回答是：
+options:
+  A: 「它是按行业最佳实践设计的。」
+  B: 「它是 AI 生成的，所以很准确。」
+  C: 「说实话，这是用模拟数据的演示版。里面的逻辑来自我以前在产线上手工做的事。用在真实工厂，我会先在一条线上导入真实数据试跑 2 周，再调参数。」
+  D: 把功能一项项列出来，证明它很完整
+answer:
+- C
+explanation: 说实话（演示版）+ 来源（产线上手工做过的事）+ 落地计划（一条线试跑 2 周）。「行业最佳实践」是空话。
+followup: 试跑 2 周你看哪几个指标来判断它有没有用？
+pages:
+- how-to/english-customer-meeting.md
+source: notion
+status: 待校验

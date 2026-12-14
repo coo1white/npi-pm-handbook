@@ -1,0 +1,21 @@
+id: q031
+dim: ai
+type: single
+difficulty: 基础
+lang: zh
+stem: 下面关于 L6、L10、L11 的说法，哪个正确？
+options:
+  A: L6 是板级；L10 是整机级，单台服务器装好 CPU、GPU、内存、存储并测试；L11 是整柜级，多台服务器加交换机、电源、线缆整合成一整柜并测试
+  B: L6 是整柜，L10 是板级，L11 是机箱
+  C: L10 指 10 台服务器，L11 指 11 台服务器
+  D: L11 指装软件
+answer:
+- A
+explanation: L6 板级、L10 整机级、L11 整柜级。价值和难点越来越集中在 L11。
+followup: Walk me through the L10 to L11 test flow for a GPU rack.
+standards:
+- OCP
+pages:
+- extension/ai-server.md
+source: notion
+status: 待校验

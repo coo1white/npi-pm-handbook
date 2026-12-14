@@ -1,0 +1,22 @@
+id: q069
+dim: supply
+type: single
+difficulty: 进阶
+lang: zh
+stem: 项目做到一半，预算 200 万，已花 120 万，完成了 50% 的工作量。按现在的效率，完工估算（EAC）大约多少？
+options:
+  A: 200 万
+  B: 240 万
+  C: 320 万
+  D: 170 万
+answer:
+- B
+explanation: CPI = 挣值 / 实际成本 = (200×50%)/120 ≈ 0.83；EAC = BAC / CPI = 200/0.83 ≈ 240 万。如果之后效率不变，要超支约 40 万。
+followup: EAC 算出来超支，你下一步做什么？
+standards:
+- PMBOK
+pages:
+- how-to/cost-down.md
+- reference/templates/weekly-report.md
+source: handbook
+status: 待校验
