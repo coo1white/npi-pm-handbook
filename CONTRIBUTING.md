@@ -13,6 +13,7 @@
    python scripts/qb/build.py
    mkdocs build --strict
    ```
+   外部贡献者只会用到公开词表；维护者本地另放 `private/banned-words.txt`（不进仓库），CI 从 secret 读同一份。
 4. 开 PR，按模板填「改了什么 / 对应需求 / 自查」。CI 全绿后由维护者合并。
 5. **`main` 受保护，只能走 PR**。合并即发布网站。
 
