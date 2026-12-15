@@ -26,6 +26,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python scripts/audit.py
+        env:
+          AUDIT_EXTRA_WORDS: ${{ secrets.AUDIT_EXTRA_WORDS }}
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:

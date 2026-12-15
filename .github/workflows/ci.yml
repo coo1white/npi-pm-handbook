@@ -29,6 +29,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: 【内容】脱敏审计
         run: python scripts/audit.py
+        env:
+          AUDIT_EXTRA_WORDS: ${{ secrets.AUDIT_EXTRA_WORDS }}
       - name: 【内容】自测卡组格式
         run: python scripts/check_cards.py
       - name: 【内容】题库校验
