@@ -1,0 +1,21 @@
+# 常见错误
+
+练习里反复出现的错误，按类型归类。每条都链回出现它的情境页。新情境的易错点也登记到这里，看哪类错误最多，就先练哪类。
+
+## 用词
+
+| ❌ 常见说法 | ✅ 改成 | 要点 | 出处 |
+|---|---|---|---|
+| *call them a solution* | *ask them for a solution* | 「叫某人给某物」= *ask sb for sth*；「叫某人做某事」= *ask sb to do sth*。*call* 是打电话或称呼。 | [供应商延期](supplier-delay.md) |
+
+## 主谓一致
+
+| ❌ 常见说法 | ✅ 改成 | 要点 | 出处 |
+|---|---|---|---|
+| *The supplier need …* | *The supplier needs …* | 单数第三人称主语（the supplier、the line、our team 作整体时），一般现在时动词加 -s。 | [供应商延期](supplier-delay.md) |
+
+## 冠词
+
+| ❌ 常见说法 | ✅ 改成 | 要点 | 出处 |
+|---|---|---|---|
+| *provide short-term solution* | *provide a short-term solution* | 可数名词单数前要有 *a* / *the*：*a solution*、*a fix*、*a plan*、*a risk*。 | [供应商延期](supplier-delay.md) |

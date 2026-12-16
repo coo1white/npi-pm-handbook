@@ -122,6 +122,12 @@ nav:
       - 良率卡在 92%: cases/yield-stuck-at-92.md
       - FA 结论被推翻: cases/fa-conclusion-overturned.md
       - 验收前一周的 UPH 缺口: cases/uph-gap-before-buyoff.md
+  - 职场英语:
+      - english/index.md
+      - 供应商与物料:
+          - 供应商说零件要晚一周到: english/supplier-delay.md
+      - 常见错误: english/common-mistakes.md
+      - 情境模板: english/_template.md
   - 练习:
       - 在线做题与复习: quiz/index.md
       - 全部题目: quiz/all.md
