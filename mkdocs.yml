@@ -20,20 +20,26 @@ theme:
     - content.action.edit
     - content.code.copy
     - content.tabs.link
+  font: false            # 不从 Google Fonts 加载字体：国内打不开，系统字体显示中文更好
+  icon:
+    logo: material/factory
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
+      primary: custom
+      accent: custom
       toggle: {icon: material/weather-night, name: 切换到深色}
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
+      primary: custom
+      accent: custom
       toggle: {icon: material/weather-sunny, name: 切换到浅色}
 
 hooks:
   - scripts/qb/hook.py   # 构建时从 questions/*.yml 生成题库页面和数据
 
 extra_css:
+  - assets/theme.css     # 全站配色、排版、首页
   - assets/quiz.css
 
 extra_javascript:
@@ -64,6 +70,9 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.mark
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 nav:
   - 首页: index.md
