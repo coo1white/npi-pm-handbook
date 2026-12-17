@@ -135,6 +135,8 @@ nav:
       - english/index.md
       - 供应商与物料:
           - 供应商说零件要晚一周到: english/supplier-delay.md
+      - 客户沟通:
+          - 良率掉了，用英文讲 FACA: english/yield-drop-faca-call.md
       - 常见错误: english/common-mistakes.md
       - 情境模板: english/_template.md
   - 练习:

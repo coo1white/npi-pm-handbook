@@ -28,3 +28,9 @@
 眼下他们得尽快给个短期方案	For now, they need to give us a short-term fix as soon as possible.	english 供应商
 对供应商提两个要求：短期保这批，长期防再发	We need two things from you: a short-term fix to protect this build, and a long-term corrective action so it doesn't happen again.	english 供应商
 周五前给不出确定日期就升级	If we don't get a firm date by Friday, I'll escalate this to your management.	english 供应商
+良率掉了：一句话开场	Here's the short version: yield dropped from 98.5% to 95.1% over two days. We found the cause, the bad units are contained, and the fix is in place.	english 客户沟通
+主动修正昨天的结论	I want to correct what we said yesterday. It wasn't operator error. Here's the evidence.	english 客户沟通
+流出原因：为什么没被挡住	Why it escaped: the machine only checked that the motion finished. It didn't check that torque went up.	english 客户沟通
+已出货的怎么处理	Two pallets already shipped. We'll check them at your site tomorrow morning.	english 客户沟通
+横向展开到其他线	We'll roll the same check out to the two other lines with this feeder by next Wednesday.	english 客户沟通
+收尾复述 FACA 行动项	To recap: containment report today, verification data by Friday, other lines by next Wednesday. Did I miss anything?	english 客户沟通
