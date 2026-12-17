@@ -8,6 +8,7 @@
 |---|---|---|---|
 | *call them a solution* | *ask them for a solution* | 「叫某人给某物」= *ask sb for sth*；「叫某人做某事」= *ask sb to do sth*。*call* 是打电话或称呼。 | [供应商延期](supplier-delay.md) |
 | *The root cause is because …* | *The root cause is …* | *root cause* 和 *because* 意思重复，二选一。 | [良率掉了讲 FACA](yield-drop-faca-call.md) |
+| *I will reply you tomorrow.* | *I'll reply to you* / *I'll get back to you tomorrow.* | *reply* 后面要加 *to*。 | [客户疑虑怎么回应](customer-concern-response.md) |
 
 ## 主谓一致
 
