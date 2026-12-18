@@ -1,0 +1,13 @@
+id: q097
+dim: comms
+type: open
+difficulty: 进阶
+lang: zh
+stem: 开放题：国内老板要求下周把海外驻场的 4 个人调回来支援新项目，但现场技能矩阵夜班还没覆盖。你怎么和老板谈？
+reference: 参考思路：拿撤场标准说话，而不是拿感觉说话。列出还差哪几项（如夜班机械手报警没人会、当地语言报警清单没上墙），每项要几天、谁负责；给分批撤离方案（先撤 2 人，留 2 人到标准满足）；算清提前撤的风险（停线一次的损失、客户关系）；同时说明远程支持怎么兜底。最后请老板在方案里二选一，而不是只说「不能撤」。
+followup: 如果老板坚持全部撤回，你会怎么告诉客户？
+pages:
+- how-to/overseas-site-delivery.md
+- cases/handover-after-site-exit.md
+source: handbook
+status: 待校验
