@@ -22,3 +22,4 @@
 - 2026-12-18 多语言（提案，待 Nick 定）：中文是唯一源头，英文是另一个站：`mkdocs.en.yml` 用 `INHERIT` 继承中文配置，`docs_dir: i18n/en`，构建到 `site/en/`；先建中文站再建英文站。不用 i18n 插件，理由：少一个依赖，配置能原样带去 Zensical（它也建议一种语言一个站）。译文页 front matter 写 `source`（原文路径）和 `source_sha`（原文 sha256 前 12 位），`scripts/i18n_check.py` 报过期和未翻译，只提醒不挡合并。英文站只列已翻译的页。若通过，修订 12-18「不做全站双语」：改为逐页翻译、英文站随译随上，`docs/en.md` 的网址 `/en/` 让给英文站首页。
 - 2026-12-18 依赖（提案，待 Nick 定）：加 `mkdocs-redirects==1.2.3`，只给中文站用：改版挪走的 49 个页面旧网址全部跳到新网址，外面已有的链接和收藏不失效。表只增不删。新增断链检查 `scripts/check_links.py`（只用标准库），CI 和发布都跑。
 - 2026-12-18 名字（Nick 12-18 定）：手册改名「Loopbook 循环手册」，英文名 Loopbook。取 PDCA 和问题闭环之意，不绑定行业。先改站名和 README；仓库名、网址暂不动，按改名顺序做：新网址上线并配 301 → 旧仓库名留一个只放跳转页的小仓库 → 再改仓库名 → 最后更新外面引用的旧链接。
+- 2026-12-18 网址（Nick 12-18 定）：新网址 `https://loopbook.coolwhite.us/`（英文站 `/en/`），用维护者已有的 coolwhite.us 开子域名，不买新域名。结构改版合并后再上线；先给 GitHub Pages 加自定义域名，旧 github.io 链接能不能自动跳要实测，步骤见 `project/cutover-loopbook.md`。地址集中由 `scripts/set_site_url.py` 一次改完。
