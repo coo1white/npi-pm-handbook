@@ -1,0 +1,22 @@
+id: q097
+dim: software
+type: multi
+difficulty: 进阶
+lang: zh
+stem: 你给 AI 编码代理写任务卡。下面哪些应该默认写进「不能碰」？（选 3 个）
+options:
+  A: CI 配置，以及跳过或删除测试
+  B: 依赖清单（需要新依赖时停下来问）
+  C: 本卡允许改动的那个文件夹
+  D: 其他线正在改的文件夹
+answer:
+- A
+- B
+- D
+explanation: CI 配置、依赖清单、其他线正在改的区域是默认的「不能碰」：改 CI 能让检查形同虚设，加依赖影响全局，碰别人的区域会引发冲突。C 是本卡的「范围」，恰恰是允许改的地方。
+followup: 代理做到一半发现必须改依赖才能完成，你希望它怎么做？
+pages:
+- software/how-to/write-agent-task-card.md
+- software/reference/task-card-template.md
+source: handbook
+status: 待校验

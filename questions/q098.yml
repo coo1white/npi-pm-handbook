@@ -1,0 +1,20 @@
+id: q098
+dim: software
+type: single
+difficulty: 进阶
+lang: zh
+stem: 团队加了 6 个 AI 编码代理后，每天产出约 18 个 PR，而人每天能认真评审约 8 个（数字为示意）。一周后打开的 PR 已经 50 多个。最该先做什么？
+options:
+  A: 再加几个代理专门负责修 PR 之间的冲突，让积压消化得更快
+  B: 让人加快评审，每个 PR 快速扫一眼就合，先把积压清掉
+  C: 同时在跑的线降到一天能评审的数量以内，并把机械检查交给 CI、由主代理先对照完成标准写摘要
+  D: 打开自动合并，CI 绿就合，以后不再需要人评审
+answer:
+- C
+explanation: 瓶颈在人工评审。正确方向是限制进入瓶颈的在制品，同时提高瓶颈产能（CI 挡机械错误、摘要帮人聚焦）。A 加的是非瓶颈站，积压更多；B 让评审质量崩掉，CI 之外没有检查；D 把合并决定整体交出去，不适合影响用户数据的代码仓库，要用也得是人明确做出并写下来的决定。
+followup: 你会看哪三个数来判断自己是不是在往瓶颈前堆在制品？
+pages:
+- software/explanation/review-is-the-bottleneck.md
+- software/how-to/ci-as-quality-gate.md
+source: handbook
+status: 待校验

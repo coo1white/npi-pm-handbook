@@ -1,0 +1,14 @@
+id: q099
+dim: software
+type: open
+difficulty: 进阶
+lang: zh
+stem: 开放题：你熟悉硬件 NPI。请说明硬件的 PVT 阶段在软件交付里对应什么，两边各在验证什么，以及软件这一步为什么不能省。
+reference: 要点：PVT 验证的是交付系统而不是产品——硬件验证工厂能否在量产条件下稳定生产；软件对应发布候选（RC）加发布流水线，验证构建可重现、签名有效、分发能更新、回滚演练过。不能省的原因：产品本身好，交付系统不稳也发不出去或发出去收不回；签名证书、应用商店审核这类外部依赖像长交期料，要提前排。差别：软件放量后可以回滚，但数据迁移、对外接口、已发出的安装包回滚同样贵，要按硬件标准设门。
+followup: 你会怎么设计一次回滚演练？怎么证明用户数据完好？
+pages:
+- core/reference/crosswalk.md
+- core/explanation/stage-gates.md
+- software/reference/release-readiness.md
+source: handbook
+status: 待校验
