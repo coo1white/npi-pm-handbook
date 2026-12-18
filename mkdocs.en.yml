@@ -7,7 +7,7 @@
 # palette 这些列表要改就得写全。
 INHERIT: mkdocs.yml
 
-site_name: 3C Automation Line NPI PM Handbook
+site_name: Loopbook
 site_description: An open handbook for project managers - a shared PM core plus two lines, 3C automation-line NPI and software delivery with AI agents. This English site is a partial translation; the Chinese site is the source of truth.
 site_url: https://coo1white.github.io/npi-pm-handbook/en/
 docs_dir: i18n/en

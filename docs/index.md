@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# 3C 自动化产线 NPI 项目经理手册 { .md-hidden }
+# Loopbook 循环手册 { .md-hidden }
 
 <div class="hb-hero" markdown>
 
