@@ -1,5 +1,7 @@
 # 3C 自动化产线 NPI 项目经理手册
 
+**中文** · [English](README.en.md)
+
 消费电子（3C）自动化产线 **NPI 项目经理** 的开源知识库：从新项目导入到稳定量产，怎么排计划、怎么开 MIL 会、怎么写 FACA、怎么和客户用英文汇报、怎么做 DFM 和降本、怎么写 SOP。
 
 **网站**：<https://coo1white.github.io/npi-pm-handbook/>（可搜索，手机也能看）
@@ -59,6 +61,10 @@ mkdocs build --strict     # 和 CI 一样的严格构建
 4. **检查**：CI 必须全绿：脱敏审计、卡组格式、网站严格构建。
 5. **发布**：PR 合并到 `main` 即自动发布网站；`CHANGELOG.md` 记一行。
 6. **维护**：发现错误或踩坑，写进 [`project/lessons.md`](project/lessons.md)，按主题归并 issue。
+
+## 维护者
+
+[@coo1white](https://github.com/coo1white) 发起并维护。欢迎用中文或英文开 issue、提 PR。
 
 ## 许可
 

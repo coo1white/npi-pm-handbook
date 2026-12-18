@@ -21,6 +21,10 @@
 
 不出现真实客户名、代工厂名、项目代号和内部系统截图。客户写「A 客户」「N 客户」，代工厂写「代工厂 F」，设备商写「设备商 T」。案例数字都改写过。CI 里有脱敏审计脚本，命中敏感词的改动合不进来。
 
+## 维护者
+
+由 [@coo1white](https://github.com/coo1white) 发起并维护：在 3C 自动化产线做 NPI 和转产项目的项目经理。英文读者可以看 [English overview](en.md)。
+
 ## 参与
 
 发现错误、想补主题或贡献案例，欢迎在 [GitHub](https://github.com/coo1white/npi-pm-handbook) 开 issue 或 PR，流程见 [CONTRIBUTING](https://github.com/coo1white/npi-pm-handbook/blob/main/CONTRIBUTING.md)。
