@@ -14,8 +14,8 @@ answer:
 explanation: 先拆数据：设备原因、来料原因、判定标准不一致是三种不同的处理。D 是把过杀变成漏杀，风险转给了客户。
 followup: 来料问题导致的不良，算不算在验收良率里？谁来定？
 pages:
-- tutorial/04-install-sat.md
-- reference/checklists/buyoff.md
-- explanation/root-cause-thinking.md
+- hardware/tutorial/04-install-sat.md
+- hardware/reference/checklists/buyoff.md
+- core/explanation/root-cause-thinking.md
 source: handbook
 status: 待校验

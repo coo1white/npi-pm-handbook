@@ -14,7 +14,7 @@ answer:
 explanation: 结构：理解需求 → 做不到的原因 → 能做到什么 → 问对方行不行。
 followup: Say it without notes.
 pages:
-- how-to/english-customer-meeting.md
-- reference/english-phrases.md
+- core/how-to/english-customer-meeting.md
+- core/reference/english-phrases.md
 source: notion
 status: 待校验

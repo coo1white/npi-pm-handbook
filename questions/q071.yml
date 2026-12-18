@@ -16,7 +16,7 @@ answer:
 explanation: 标准化、前移到 DFM、复用验证过的设计，是风险可控的降本。关键站换未验证的元件，省的钱可能还不够一次客诉。
 followup: 降本方案怎么跟客户谈分成？
 pages:
-- how-to/cost-down.md
-- how-to/dfm-dfa-review.md
+- hardware/how-to/cost-down.md
+- hardware/how-to/dfm-dfa-review.md
 source: handbook
 status: 待校验

@@ -6,16 +6,16 @@
 
 | JD 里的要求 | 去哪看 |
 |---|---|
-| 自动化产线 NPI 全流程，从导入到量产 | [教程](tutorial/index.md) |
-| 进度计划、节点管控、项目报表 | [排项目进度计划](how-to/build-schedule.md)、[项目周报](reference/templates/weekly-report.md) |
-| 英文客户会议、方案汇报 | [主持英文客户会议](how-to/english-customer-meeting.md)、[英文句式](reference/english-phrases.md) |
-| MIL 问题攻坚 | [开 MIL 会并推动闭环](how-to/run-mil.md) |
-| FACA 失效分析报告 | [写一份 FACA 报告](how-to/write-faca.md) |
-| 成本分析与优化 | [做成本分析与降本](how-to/cost-down.md) |
-| DFM/DFA 可制造性分析 | [做 DFM/DFA 检讨](how-to/dfm-dfa-review.md) |
-| SOP、量产风险报告 | [写 SOP](how-to/write-sop.md)、[写量产风险报告](how-to/mass-production-risk-report.md) |
-| 现场异常处理、产线管控 | [处理现场异常](how-to/handle-line-abnormality.md) |
-| 人员培训、小团队统筹 | [产线培训与小团队统筹](how-to/team-and-training.md) |
+| 自动化产线 NPI 全流程，从导入到量产 | [教程](hardware/tutorial/index.md) |
+| 进度计划、节点管控、项目报表 | [排项目进度计划](core/how-to/build-schedule.md)、[项目周报](core/reference/templates/weekly-report.md) |
+| 英文客户会议、方案汇报 | [主持英文客户会议](core/how-to/english-customer-meeting.md)、[英文句式](core/reference/english-phrases.md) |
+| MIL 问题攻坚 | [开 MIL 会并推动闭环](core/how-to/run-mil.md) |
+| FACA 失效分析报告 | [写一份 FACA 报告](core/how-to/write-faca.md) |
+| 成本分析与优化 | [做成本分析与降本](hardware/how-to/cost-down.md) |
+| DFM/DFA 可制造性分析 | [做 DFM/DFA 检讨](hardware/how-to/dfm-dfa-review.md) |
+| SOP、量产风险报告 | [写 SOP](hardware/how-to/write-sop.md)、[写量产风险报告](core/how-to/mass-production-risk-report.md) |
+| 现场异常处理、产线管控 | [处理现场异常](hardware/how-to/handle-line-abnormality.md) |
+| 人员培训、小团队统筹 | [产线培训与小团队统筹](core/how-to/team-and-training.md) |
 
 ## 脱敏约定
 

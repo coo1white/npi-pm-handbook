@@ -14,7 +14,7 @@ answer:
 explanation: FAT 要尽量还原现场：真实物料、真实公差、合同指标逐项过，环境差异提前列出来。用自制样品跑出来的数字到现场一定会掉。
 followup: FAT 时客户物料不够怎么办？
 pages:
-- tutorial/03-build-fat.md
-- reference/checklists/buyoff.md
+- hardware/tutorial/03-build-fat.md
+- hardware/reference/checklists/buyoff.md
 source: handbook
 status: 待校验

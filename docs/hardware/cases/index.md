@@ -8,4 +8,4 @@
 | [FA 结论被推翻](fa-conclusion-overturned.md) | 失效分析、报告质量 | FACA、根因思维 |
 | [验收前一周的 UPH 缺口](uph-gap-before-buyoff.md) | 节点压力、客户沟通 | 进度管控、英文汇报 |
 
-想贡献案例？复制[案例模板](_template.md)，按[脱敏约定](../about.md)改写后提 PR。
+想贡献案例？复制[案例模板](_template.md)，按[脱敏约定](../../about.md)改写后提 PR。

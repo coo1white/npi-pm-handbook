@@ -9,7 +9,7 @@
 | BOM | Bill of Materials | 物料清单 | |
 | Buyoff | — | 验收 | 客户签字认可设备达标 |
 | CA | Corrective Action | 纠正措施 | |
-| CPK | Process Capability Index | 过程能力指数 | 见[指标速查](metrics.md) |
+| CPK | Process Capability Index | 过程能力指数 | 见[指标速查](../../hardware/reference/metrics.md) |
 | CT | Cycle Time | 节拍 / 周期时间 | |
 | DFA | Design for Assembly | 可装配性设计 | |
 | DFM | Design for Manufacturing | 可制造性设计 | |

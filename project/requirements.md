@@ -1,29 +1,46 @@
 # 需求追溯表
 
-需求来源：3C 自动化设备商「PM（3C 设备）」岗位的典型 JD（2026-12，脱敏）。每条岗位要求或工作内容拆成一条能力需求 R*，每条需求必须有页面覆盖。新增页面时在「覆盖页面」里登记；状态：✅ 已写、🟡 骨架/待充实、⬜ 未开始。
+手册分三块：**共享内核**（`docs/core/`）、**硬件线**（`docs/hardware/`）、**软件线**（`docs/software/`）。两条线各有自己的需求来源；共享内核的页面被两条线的需求共同引用，不单独立需求。每条需求必须有页面覆盖。新增页面时在「覆盖页面」里登记路径（相对 `docs/`）；状态：✅ 已写、🟡 骨架/待充实、⬜ 未开始。
+
+## 硬件线（来源：岗位 JD）
+
+需求来源：3C 自动化设备商「PM（3C 设备）」岗位的典型 JD（2026-12，脱敏）。每条岗位要求或工作内容拆成一条能力需求 R*。2026-12 改版后页面路径已按新目录更新。
 
 | 编号 | 能力需求（来自 JD） | 覆盖页面 | 自测卡组 | 状态 |
 |---|---|---|---|---|
-| R1 | 自动化产线 NPI 全流程，独立负责新项目从导入到量产落地：设备架线、调试、验证、试产、量产爬坡 | 教程 1–7；原理「NPI 阶段怎么对上设备交付」；检查表「FAT/SAT 验收」「量产准备度」 | `npi.tsv` | ✅ |
-| R2 | 制定项目进度计划、管控节点、协调内外部资源，跟进落地与复盘 | 操作指南「排项目进度计划」；模板「项目周报」；教程 7 | `pm.tsv` | ✅ |
-| R3 | 英文客户会议、需求对接、方案检讨与汇报；熟悉 A 客户项目体系 | 操作指南「主持英文客户会议」；参考「英文客户沟通句式」「术语中英对照」；原理「NPI 阶段」；职场英语（按情境的句型和常见错误） | `english.tsv` | ✅ |
-| R4 | MIL 问题攻坚：牵头跨部门攻克制程、设备、品质问题，落地改善对策 | 操作指南「开 MIL 会并推动闭环」；模板「MIL 问题清单」；原理「为什么问题总关不掉」 | `quality.tsv` | ✅ |
-| R5 | 现场不良、客诉异常做根因分析，独立输出 FACA 失效分析报告，推动闭环 | 操作指南「写一份 FACA 报告」；模板「FACA 报告」；原理「根因思维」；案例「FA 结论被推翻」 | `quality.tsv` | ✅ |
-| R6 | 技术方案检讨、可行性评估 | 教程 2；检查表「技术方案检讨」 | `npi.tsv` | ✅ |
-| R7 | 项目成本分析与成本优化 | 操作指南「做成本分析与降本」；原理「设备项目的成本结构」 | `pm.tsv` | ✅ |
-| R8 | DFM/DFA 可制造性分析，优化生产工艺，建立标准化作业流程 | 操作指南「做 DFM/DFA 检讨」；教程 2 | `npi.tsv` | ✅ |
-| R9 | 编制 SOP、量产风险报告等工程文档 | 操作指南「写 SOP」「写量产风险报告」；模板「SOP」「量产风险报告」 | `pm.tsv` | ✅ |
-| R10 | 现场异常处理、产线管控、优化制程、解决量产异常 | 操作指南「处理现场异常」；教程 6；案例「良率卡在 92%」「验收前一周的 UPH 缺口」 | `quality.tsv` | ✅ |
-| R11 | 产线操作培训、人员培训、沉淀项目经验 | 操作指南「产线培训与小团队统筹」；案例库 | `pm.tsv` | 🟡 |
-| R12 | 小型团队统筹：日常管理、任务分配、进度复盘 | 操作指南「产线培训与小团队统筹」 | `pm.tsv` | 🟡 |
-| R13 | 工程报表：进度计划、工程报表、FACA 报告熟练制作 | 参考「模板」全部；参考「指标速查」 | `npi.tsv` | ✅ |
+| R1 | 自动化产线 NPI 全流程，独立负责新项目从导入到量产落地：设备架线、调试、验证、试产、量产爬坡 | `hardware/tutorial/01-kickoff.md`…`07-closeout.md`；`hardware/explanation/npi-phases.md`；`core/explanation/stage-gates.md`；`hardware/reference/checklists/buyoff.md`、`mp-readiness.md` | `npi.tsv` | ✅ |
+| R2 | 制定项目进度计划、管控节点、协调内外部资源，跟进落地与复盘 | `core/how-to/build-schedule.md`；`core/reference/templates/weekly-report.md`；`hardware/tutorial/07-closeout.md` | `pm.tsv` | ✅ |
+| R3 | 英文客户会议、需求对接、方案检讨与汇报；熟悉 A 客户项目体系 | `core/how-to/english-customer-meeting.md`；`core/reference/english-phrases.md`、`glossary.md`；`hardware/explanation/npi-phases.md`；`english/`（按情境的句型和常见错误） | `english.tsv` | ✅ |
+| R4 | MIL 问题攻坚：牵头跨部门攻克制程、设备、品质问题，落地改善对策 | `core/how-to/run-mil.md`；`core/reference/templates/mil.md`；`core/explanation/closed-loop.md` | `quality.tsv` | ✅ |
+| R5 | 现场不良、客诉异常做根因分析，独立输出 FACA 失效分析报告，推动闭环 | `core/how-to/write-faca.md`；`core/reference/templates/faca.md`；`core/explanation/root-cause-thinking.md`；`hardware/cases/fa-conclusion-overturned.md` | `quality.tsv` | ✅ |
+| R6 | 技术方案检讨、可行性评估 | `hardware/tutorial/02-design-review.md`；`hardware/reference/checklists/tech-review.md` | `npi.tsv` | ✅ |
+| R7 | 项目成本分析与成本优化 | `hardware/how-to/cost-down.md`；`hardware/explanation/cost-structure.md` | `pm.tsv` | ✅ |
+| R8 | DFM/DFA 可制造性分析，优化生产工艺，建立标准化作业流程 | `hardware/how-to/dfm-dfa-review.md`；`hardware/tutorial/02-design-review.md` | `npi.tsv` | ✅ |
+| R9 | 编制 SOP、量产风险报告等工程文档 | `hardware/how-to/write-sop.md`、`core/how-to/mass-production-risk-report.md`；`hardware/reference/templates/sop.md`、`core/reference/templates/risk-report.md` | `pm.tsv` | ✅ |
+| R10 | 现场异常处理、产线管控、优化制程、解决量产异常 | `hardware/how-to/handle-line-abnormality.md`；`hardware/tutorial/06-ramp.md`；`hardware/cases/yield-stuck-at-92.md`、`uph-gap-before-buyoff.md` | `quality.tsv` | ✅ |
+| R11 | 产线操作培训、人员培训、沉淀项目经验 | `core/how-to/team-and-training.md`；`hardware/cases/` | `pm.tsv` | 🟡 |
+| R12 | 小型团队统筹：日常管理、任务分配、进度复盘 | `core/how-to/team-and-training.md`；`core/explanation/humans-and-agents.md` | `pm.tsv` | 🟡 |
+| R13 | 工程报表：进度计划、工程报表、FACA 报告熟练制作 | `core/reference/templates/`（全部）；`hardware/reference/metrics.md` | `npi.tsv` | ✅ |
+
+## 软件线（来源：维护者用 AI 代理做软件产品的实践，脱敏）
+
+需求来源：维护者用 AI 编码代理做软件产品的实践，脱敏后写成通用做法；贯穿的虚构项目是「Kestrel」。不写真实产品名、公司名和内部系统。每条需求先登记，页面写出来改 🟡，维护者核对过改 ✅。
+
+| 编号 | 能力需求 | 覆盖页面 | 自测卡组 | 状态 |
+|---|---|---|---|---|
+| S1 | 从一个想法定义出可交付的问题：用户、范围、验收标准、第一个阶段门 | `software/tutorial/index.md`、`software/tutorial/01-define.md` | `software.tsv` | ⬜ |
+| S2 | 把工作拆成 AI 代理能独立完成、人能快速验收的任务卡 | `software/how-to/write-agent-task-card.md`；`software/reference/task-card-template.md` | `software.tsv` | ⬜ |
+| S3 | 组织多个代理并行开发（swarm）：分工、隔离、合并顺序、停手条件 | `software/how-to/run-a-swarm.md`；`core/explanation/humans-and-agents.md` | `software.tsv` | ⬜ |
+| S4 | 把 CI 当质量门：哪些检查挡合并、失败了谁处理 | `software/how-to/ci-as-quality-gate.md` | `software.tsv` | ⬜ |
+| S5 | 判断能不能发布：发布就绪检查、回滚方案、带风险发布的书面通道 | `software/reference/release-readiness.md`；`core/explanation/stage-gates.md` | `software.tsv` | ⬜ |
+| S6 | 理解代理时代的瓶颈在评审和判断，并从真实翻车里复盘 | `software/explanation/review-is-the-bottleneck.md`；`software/cases/stale-progress-report.md` | `software.tsv` | ⬜ |
 
 ## 题库与练习
 
 | 编号 | 需求 | 覆盖 | 状态 |
 |---|---|---|---|
 | R14 | 题库开源化：把维护者的 50 题题库搬进仓库，个人信息改写为通用题，继续扩充 | `questions/`（93 题：Notion 原题 50 + 新题 43，含 9 道开放题）；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
-| R15 | 用户在线做题，免费、免注册 | 练习「在线做题与复习」：按维度/难度/题型筛选、随机 10 题、错题本、即时解析和面试官追问、回链到手册章节、六维雷达图 | ✅ |
+| R15 | 用户在线做题，免费、免注册 | 练习「在线做题与复习」：按维度/难度/题型筛选、随机 10 题、错题本、即时解析和面试官追问、回链到手册章节、按维度的掌握度雷达图（加软件线后是七维） | ✅ |
 | R16 | 不装软件也能间隔复习 | 「今日复习」：题库 + 自测卡用 FSRS 排程，每天新卡数可调，连续学习天数，记录导出导入 | ✅ |
 | R17 | 题目质量可追踪 | 每题带「待校验 / 已校验」状态；issue 模板「题目勘误 / 出题」 | 🟡 全部待校验 |
 

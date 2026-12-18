@@ -14,6 +14,6 @@ answer:
 explanation: 讲具体后果、一起简化流程、再检查执行。流程太繁琐也是人不遵守的原因之一。
 followup: 如果沟通后还是不改，你怎么办？
 pages:
-- how-to/team-and-training.md
+- core/how-to/team-and-training.md
 source: handbook
 status: 待校验

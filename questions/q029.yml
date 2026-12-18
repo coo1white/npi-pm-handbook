@@ -14,6 +14,6 @@ answer:
 explanation: 拆成本驱动因素（UPH、人数、良率假设、测试时间），找出差距来源，给降本路线图。D 是陷阱选项。
 followup: 你报价里的 UPH 和良率假设是怎么定的？
 pages:
-- how-to/cost-down.md
+- hardware/how-to/cost-down.md
 source: notion
 status: 待校验

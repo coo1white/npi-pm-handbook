@@ -16,6 +16,6 @@ followup: GR&R 不过关，一般从哪几个方向改善？
 standards:
 - AIAG MSA
 pages:
-- reference/metrics.md
+- hardware/reference/metrics.md
 source: notion
 status: 待校验

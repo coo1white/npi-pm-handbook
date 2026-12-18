@@ -14,7 +14,7 @@ answer:
 explanation: 结构：结论 + 例外 + 日期 + 备案。
 followup: 不看稿，用嘴把这段说出来。
 pages:
-- how-to/english-customer-meeting.md
-- reference/english-phrases.md
+- core/how-to/english-customer-meeting.md
+- core/reference/english-phrases.md
 source: notion
 status: 待校验

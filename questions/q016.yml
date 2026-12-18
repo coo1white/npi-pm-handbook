@@ -14,6 +14,6 @@ answer:
 explanation: 先做影响评估：生效点、旧料和在制品的处理、费用归属、是否重新验证，并请客户确认。
 followup: 生效点按日期、SN 还是批次切？各有什么利弊？
 pages:
-- reference/materials-and-changes.md
+- hardware/reference/materials-and-changes.md
 source: notion
 status: 待校验

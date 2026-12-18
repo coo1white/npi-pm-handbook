@@ -30,7 +30,7 @@ flowchart TD
     - 环（Environment）：温湿度、气压、电压
     - （测 Measurement：检测设备校准、判定标准变化）
 4. **临时对策恢复生产**：例如回退参数、换回旧批次物料、加全检。
-5. **根因分析和永久对策**：写进 MIL，按[FACA](write-faca.md) 的方法做。
+5. **根因分析和永久对策**：写进 MIL，按[FACA](../../core/how-to/write-faca.md) 的方法做。
 6. **标准化**：点检表、SOP、防呆，防止同类问题再发生。
 
 !!! warning "两条红线"

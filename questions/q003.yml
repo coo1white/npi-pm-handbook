@@ -14,6 +14,6 @@ answer:
 explanation: RTY（滚动直通率）是各站 FPY 相乘：0.98×0.97×0.99≈94.1%。返修提高的是 total yield，不是 RTY。每个选项要单独判对错。
 followup: RTY 和 total yield 差得多说明什么？「隐藏工厂」有多大？
 pages:
-- reference/metrics.md
+- hardware/reference/metrics.md
 source: notion
 status: 待校验

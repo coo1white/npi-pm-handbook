@@ -7,6 +7,6 @@ stem: 开放题：客户在会上情绪很激动，说要换供应商。你怎�
 reference: 参考要点：先承认问题和对方的感受，不辩解、不甩锅；把讨论拉回事实和数据（问题是什么、影响多大）；当场给出能承诺的下一步和时间（比如今晚前给围堵计划）；会后马上升级内部资源，并在承诺的时间内兑现；之后用几次准时、有数据的更新重建信任。
 followup: 如果客户说的情况不完全属实，你什么时候、怎么纠正？
 pages:
-- how-to/english-customer-meeting.md
+- core/how-to/english-customer-meeting.md
 source: handbook
 status: 待校验

@@ -16,7 +16,7 @@ followup: 用英文口头给一次同样结构的更新。
 standards:
 - 8D
 pages:
-- reference/english-phrases.md
-- how-to/write-faca.md
+- core/reference/english-phrases.md
+- core/how-to/write-faca.md
 source: notion
 status: 待校验

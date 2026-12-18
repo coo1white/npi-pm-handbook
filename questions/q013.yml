@@ -16,6 +16,6 @@ followup: PPAP 18 个要素里，最常被客户打回来的是哪一项？
 standards:
 - AIAG PPAP
 pages:
-- reference/quality-tools.md
+- hardware/reference/quality-tools.md
 source: notion
 status: 待校验

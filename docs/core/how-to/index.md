@@ -1,0 +1,14 @@
+# 操作指南（共享内核）
+
+软硬件项目都要做的事，只讲**步骤**。例子目前多取自硬件线，软件那边对应什么见[软硬件对照表](../reference/crosswalk.md)。
+
+| 我要… | 看这页 | 配套模板 |
+|---|---|---|
+| 排一份项目进度计划 | [排项目进度计划](build-schedule.md) | [项目周报](../reference/templates/weekly-report.md) |
+| 推动一堆问题关闭 | [开 MIL 会并推动闭环](run-mil.md) | [MIL 问题清单](../reference/templates/mil.md) |
+| 给客户交一份失效分析 | [写一份 FACA 报告](write-faca.md) | [FACA 报告](../reference/templates/faca.md) |
+| 评估上线 / 量产前的风险 | [写量产风险报告](mass-production-risk-report.md) | [量产风险报告](../reference/templates/risk-report.md) |
+| 用英文开客户会 | [主持英文客户会议](english-customer-meeting.md) | [会议纪要](../reference/templates/meeting-minutes.md) |
+| 带人、分任务 | [产线培训与小团队统筹](team-and-training.md) | — |
+
+只属于一条线的事：产线的 DFM、降本、现场异常、SOP 在[硬件线的操作指南](../../hardware/how-to/index.md)；写代理任务卡、跑多代理并行、把 CI 当质量门在[软件线的操作指南](../../software/how-to/index.md)。

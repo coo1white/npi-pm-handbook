@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """脱敏审计：公开内容里不能出现真实客户名、代工厂名、项目代号。
 
-用法：python scripts/audit.py            # 扫 docs/、根目录的 *.md 和题库 questions/*.yml
+用法：python scripts/audit.py            # 扫 docs/、i18n/、project/、根目录的 *.md、mkdocs*.yml 和题库 questions/*.yml
 退出码非 0 表示有命中，CI 会失败。
 
 词表分两层：
@@ -40,7 +40,9 @@ def load_words() -> tuple[list[str], int]:
 WORDS, N_PRIVATE = load_words()
 PRIVATE_WORDS = set(WORDS[len(WORDS) - N_PRIVATE:])
 TARGETS = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"), *(ROOT / "docs").rglob("*.tsv"),
-           *(ROOT / "project").rglob("*.md"), *(ROOT / "questions").glob("*.yml"), ROOT / "mkdocs.yml"]
+           *(ROOT / "i18n").rglob("*.md"),  # 译文和原文一样要脱敏
+           *(ROOT / "project").rglob("*.md"), *(ROOT / "questions").glob("*.yml"),
+           *ROOT.glob("mkdocs*.yml")]
 
 
 def pattern(word: str) -> re.Pattern:

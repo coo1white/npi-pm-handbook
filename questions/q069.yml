@@ -16,7 +16,7 @@ followup: EAC 算出来超支，你下一步做什么？
 standards:
 - PMBOK
 pages:
-- how-to/cost-down.md
-- reference/templates/weekly-report.md
+- hardware/how-to/cost-down.md
+- core/reference/templates/weekly-report.md
 source: handbook
 status: 待校验

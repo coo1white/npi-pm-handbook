@@ -16,6 +16,6 @@ followup: 高速板的来料检验和普通板有什么不同？
 standards:
 - IPC-6012
 pages:
-- extension/ai-server.md
+- hardware/extension/ai-server.md
 source: notion
 status: 待校验

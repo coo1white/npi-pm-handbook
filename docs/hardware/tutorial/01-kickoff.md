@@ -19,7 +19,7 @@ A 客户的设备工程师发来一份 ERS（Equipment Requirement Specification
 - [ ] ERS 逐条回复（Compliance Matrix：每条写「满足 / 部分满足 / 不满足 + 说明」）
 - [ ] Q&A 清单及客户回复
 - [ ] 验收标准草案（UPH、良率、CPK、GR&R、OEE 的定义和测试方法）
-- [ ] 项目主计划 v0.1（见[排项目进度计划](../how-to/build-schedule.md)）
+- [ ] 项目主计划 v0.1（见[排项目进度计划](../../core/how-to/build-schedule.md)）
 - [ ] 项目组织与 RACI
 - [ ] 风险清单 v0.1
 
