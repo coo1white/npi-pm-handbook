@@ -7,3 +7,6 @@ __pycache__/
 private/
 *.xlsx
 *.pptx
+docs/quiz/all.md
+docs/quiz/questions.json
+docs/practice/decks/question-bank.tsv

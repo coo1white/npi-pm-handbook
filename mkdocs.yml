@@ -117,7 +117,6 @@ plugins:
         tutorial/07-closeout.md: hardware/tutorial/07-closeout.md
         tutorial/index.md: hardware/tutorial/index.md
         # 英文概览页的网址 /en/ 让给英文站（mkdocs.en.yml 构建到 site/en/）
-        en.md: https://coo1white.github.io/npi-pm-handbook/en/
 markdown_extensions:
   - admonition
   - attr_list
