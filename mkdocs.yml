@@ -218,22 +218,22 @@ nav:
       - software/index.md
       - 教程:
           - software/tutorial/index.md
-          - 1. 定义问题: software/tutorial/01-define.md
+          - 1. 定义产品和验收标准: software/tutorial/01-define.md
       - 操作指南:
           - software/how-to/index.md
-          - 写代理任务卡: software/how-to/write-agent-task-card.md
-          - 跑一次多代理并行: software/how-to/run-a-swarm.md
+          - 给 AI 代理写任务卡: software/how-to/write-agent-task-card.md
+          - 跑一次蜂群: software/how-to/run-a-swarm.md
           - 把 CI 当质量门: software/how-to/ci-as-quality-gate.md
       - 参考:
           - software/reference/index.md
-          - 发布就绪检查: software/reference/release-readiness.md
-          - 代理任务卡模板: software/reference/task-card-template.md
+          - 发布准备度检查表: software/reference/release-readiness.md
+          - 给 AI 代理的任务卡模板: software/reference/task-card-template.md
       - 原理:
           - software/explanation/index.md
-          - 为什么评审成了瓶颈: software/explanation/review-is-the-bottleneck.md
+          - 为什么瓶颈从写代码移到了验收: software/explanation/review-is-the-bottleneck.md
       - 案例:
           - software/cases/index.md
-          - 过时的进度汇报: software/cases/stale-progress-report.md
+          - 进度报错了: software/cases/stale-progress-report.md
   - 职场英语:
       - english/index.md
       - 供应商与物料:
