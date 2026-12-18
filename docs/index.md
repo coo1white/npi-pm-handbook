@@ -16,6 +16,7 @@ hide:
 
 [开始教程 :material-arrow-right:](tutorial/index.md){ .md-button .md-button--primary }
 [在线做题](quiz/index.md){ .md-button }
+[English overview](en.md){ .md-button }
 
 <div class="hb-stats">
   <div><b>7</b><span>步教程，跟一条线走到量产</span></div>
