@@ -13,11 +13,11 @@ The ramp-up plan: 300 UPH (units per hour) in week 1, +100 each week, 600 in wee
 
 ## What the PM does
 
-1. **Use OEE to break down the losses**: OEE = availability × performance × quality. First find which factor is lowest, then break it down into specific causes of downtime. See [metrics quick reference](https://coo1white.github.io/npi-pm-handbook/hardware/reference/metrics/) (in Chinese).
+1. **Use OEE to break down the losses**: OEE = availability × performance × quality. First find which factor is lowest, then break it down into specific causes of downtime. See [metrics quick reference](../reference/metrics.md).
 2. **Push on the top 5 downtime causes**: each downtime cause has an owner, an action and a verification date. Check every week whether the top 5 have changed.
 3. **Push on yield**: do a FACA (failure analysis & corrective action) on the top three items of the NG Pareto. After the action is in place, follow at least three days of data to confirm it works.
-4. **Standardize**: write the tuned parameters, changeover steps and routine check items into the SOP (standard operating procedure) and the routine check sheet, and hand them to the customer. See [Write an SOP](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/write-sop/) (in Chinese).
-5. **Mass-production risk report**: before full output, assess the remaining risks (single points of failure, wear-part life, reliance on key people). See [Write a mass-production risk report](https://coo1white.github.io/npi-pm-handbook/core/how-to/mass-production-risk-report/) (in Chinese).
+4. **Standardize**: write the tuned parameters, changeover steps and routine check items into the SOP (standard operating procedure) and the routine check sheet, and hand them to the customer. See [Write an SOP](../how-to/write-sop.md).
+5. **Mass-production risk report**: before full output, assess the remaining risks (single points of failure, wear-part life, reliance on key people). See [Write a mass-production risk report](../../core/how-to/mass-production-risk-report.md).
 
 ## How the Falcon line handled it
 

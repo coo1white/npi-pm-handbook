@@ -32,4 +32,4 @@ This section uses one **fictional project** to walk through the whole NPI (New P
 7. [Close-out and review](07-closeout.md): hand over, get paid, and keep the lessons
 
 !!! tip "How to read this"
-    Read it in order the first time, to see the whole picture. After that, jump to the [how-to guides](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/) (in Chinese) when you need to know how to do a specific thing, and go to the [reference](https://coo1white.github.io/npi-pm-handbook/hardware/reference/) (in Chinese) to copy templates.
+    Read it in order the first time, to see the whole picture. After that, jump to the [how-to guides](../how-to/index.md) when you need to know how to do a specific thing, and go to the [reference](../reference/index.md) to copy templates.

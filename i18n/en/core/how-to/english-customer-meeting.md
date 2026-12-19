@@ -7,7 +7,7 @@ source_sha: 821199db3e97
 
 **Result**: the meeting ends on time, the customer understands the current status, every action item has an owner and a date, and the minutes go out within 2 hours after the meeting.
 
-For a full list of phrases, see [English phrases for customer communication](https://coo1white.github.io/npi-pm-handbook/core/reference/english-phrases/) (in Chinese, with English phrases). This page covers the process.
+For a full list of phrases, see [English phrases for customer communication](../reference/english-phrases.md) (in Chinese, with English phrases). This page covers the process.
 
 ## Before the meeting
 
@@ -29,7 +29,7 @@ FAT means factory acceptance test.
 
 ## After the meeting
 
-1. Send the minutes within 2 hours: decisions, action items (owner + date), open issues. Use the [meeting minutes template](https://coo1white.github.io/npi-pm-handbook/core/reference/templates/meeting-minutes/) (in Chinese).
+1. Send the minutes within 2 hours: decisions, action items (owner + date), open issues. Use the [meeting minutes template](../reference/templates/meeting-minutes.md).
 2. At the end of the minutes, add: *Please let me know by EOD if anything is missing or incorrect.* (EOD means end of day.) If nobody objects, the minutes count as confirmed.
 
 ## A few habits

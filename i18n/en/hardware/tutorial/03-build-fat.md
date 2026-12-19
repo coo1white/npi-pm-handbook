@@ -17,7 +17,7 @@ The lead time of the purchased servo motors went from 4 weeks to 8 weeks. After 
 2. **Make debugging progress visible**: split the debugging work by station and check the completion rate every day. Issues go into the MIL (Master Issue List) and are covered in the daily stand-up.
 3. **Internal pre-acceptance**: before FAT, run the equipment yourself against the customer's acceptance criteria (a dry run + a run with material). Invite the customer only when every metric meets the target.
 4. **Prepare FAT material**: confirm the material quantity and arrival date with the customer early. If the material does not arrive, explain the impact in writing.
-5. **Run the FAT**: follow the [FAT/SAT acceptance checklist](https://coo1white.github.io/npi-pm-handbook/hardware/reference/checklists/buyoff/) (in Chinese): appearance, safety, function, UPH (units per hour), yield, CPK, GR&R (gauge repeatability & reproducibility), documents.
+5. **Run the FAT**: follow the [FAT/SAT acceptance checklist](../reference/checklists/buyoff.md): appearance, safety, function, UPH (units per hour), yield, CPK, GR&R (gauge repeatability & reproducibility), documents.
 
 ## Deliverables
 
