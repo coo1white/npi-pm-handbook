@@ -14,7 +14,7 @@ answer:
 explanation: 需求不清是后面所有扯皮的根源。UPH 和良率要配上口径、来料条件、判定标准和验收方法才有意义，而且要书面确认。
 followup: 客户说「先做，规格以后再定」，你怎么回？
 pages:
-- tutorial/01-kickoff.md
-- reference/checklists/tech-review.md
+- hardware/tutorial/01-kickoff.md
+- hardware/reference/checklists/tech-review.md
 source: handbook
 status: 待校验

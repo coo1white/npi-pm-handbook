@@ -14,7 +14,7 @@ answer:
 explanation: 有对比就有线索：找出白夜班之间的所有差异（4M1E），逐个对照数据验证。不要一开始就归因到人。
 followup: 你怎么设计一个实验确认是哪个差异？
 pages:
-- explanation/root-cause-thinking.md
-- how-to/handle-line-abnormality.md
+- core/explanation/root-cause-thinking.md
+- hardware/how-to/handle-line-abnormality.md
 source: handbook
 status: 待校验

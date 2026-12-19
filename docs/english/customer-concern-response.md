@@ -127,6 +127,6 @@
 ## 相关
 
 - [良率掉了，用英文讲 FACA](yield-drop-faca-call.md)：A 路线的完整示范
-- [英文客户沟通句式](../reference/english-phrases.md)：「还没定论时」「不能当场答应」
-- [写一份 FACA 报告](../how-to/write-faca.md)
-- [根因思维](../explanation/root-cause-thinking.md)
+- [英文客户沟通句式](../core/reference/english-phrases.md)：「还没定论时」「不能当场答应」
+- [写一份 FACA 报告](../core/how-to/write-faca.md)
+- [根因思维](../core/explanation/root-cause-thinking.md)

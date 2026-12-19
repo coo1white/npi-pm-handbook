@@ -14,7 +14,7 @@ answer:
 explanation: 拿到按日的恢复计划，评估分批交货和备选供应商，尽早把影响报给内部和客户。
 followup: 讲一次你处理供应商延误的真实经历。
 pages:
-- how-to/build-schedule.md
-- reference/materials-and-changes.md
+- core/how-to/build-schedule.md
+- hardware/reference/materials-and-changes.md
 source: notion
 status: 待校验

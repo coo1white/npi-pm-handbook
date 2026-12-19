@@ -293,7 +293,7 @@
     }
     box.appendChild(el("p", {}, [el("b", { text: "面试官追问：" }), q.followup]));
     if (q.standards) box.appendChild(el("p", {}, [el("b", { text: "相关标准：" }), q.standards.join("、") + " ",
-      el("a", { href: "../reference/standards/", text: "（标准速查）" })]));
+      el("a", { href: "../hardware/reference/standards/", text: "（标准速查）" })]));
     var links = el("p", {}, [el("b", { text: "回去读：" })]);
     q.pages.forEach(function (p, i) {
       if (i) links.appendChild(document.createTextNode("；"));

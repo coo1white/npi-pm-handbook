@@ -14,6 +14,6 @@ answer:
 explanation: 整柜跑 GPU 负载做长时间 burn-in，验证高速互连，检查满功率下的散热。
 followup: 整柜测试 fail 了，怎么判断是哪一级的问题？
 pages:
-- extension/ai-server.md
+- hardware/extension/ai-server.md
 source: notion
 status: 待校验

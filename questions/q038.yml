@@ -14,6 +14,6 @@ answer:
 explanation: 面试官想看的是复盘能力：承认责任、讲清影响、讲清你改了什么、拿出改善有效的证据。
 followup: 如果再来一次，你最早可以在哪个时间点发现问题？
 pages:
-- explanation/closed-loop.md
+- core/explanation/closed-loop.md
 source: notion
 status: 待校验

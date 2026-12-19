@@ -14,7 +14,7 @@ answer:
 explanation: 先去现场看，用 SMED 的思路把停机时必须做的（内部作业）和可以提前做的（外部作业）分开，再看哪一步最耗时。
 followup: 哪些换型动作最容易改成外部作业？
 pages:
-- tutorial/06-ramp.md
-- how-to/team-and-training.md
+- hardware/tutorial/06-ramp.md
+- core/how-to/team-and-training.md
 source: handbook
 status: 待校验

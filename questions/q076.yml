@@ -14,7 +14,7 @@ answer:
 explanation: 会议纪要的核心是行动项：做什么、谁做、什么时候完成，24 小时内发出，下次会上逐项过。
 followup: 客户不认会议纪要里的某一条，你怎么办？
 pages:
-- reference/templates/meeting-minutes.md
-- how-to/english-customer-meeting.md
+- core/reference/templates/meeting-minutes.md
+- core/how-to/english-customer-meeting.md
 source: handbook
 status: 待校验

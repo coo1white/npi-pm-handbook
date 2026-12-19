@@ -16,6 +16,6 @@ followup: 浮动时间只剩 1 天了，你会做什么？
 standards:
 - PMBOK
 pages:
-- how-to/build-schedule.md
+- core/how-to/build-schedule.md
 source: notion
 status: 待校验

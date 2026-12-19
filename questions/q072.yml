@@ -14,7 +14,7 @@ answer:
 explanation: 长交期件要提前锁定：先下材料和毛坯，推动关键尺寸冻结，并准备备选。等全部冻结再下单一定来不及。
 followup: 提前下单如果后来设计变了，损失谁承担？
 pages:
-- how-to/build-schedule.md
-- reference/materials-and-changes.md
+- core/how-to/build-schedule.md
+- hardware/reference/materials-and-changes.md
 source: handbook
 status: 待校验

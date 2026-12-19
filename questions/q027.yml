@@ -16,6 +16,6 @@ followup: 给我看你上一个项目的 Top 3 风险。
 standards:
 - PMBOK
 pages:
-- how-to/mass-production-risk-report.md
+- core/how-to/mass-production-risk-report.md
 source: notion
 status: 待校验

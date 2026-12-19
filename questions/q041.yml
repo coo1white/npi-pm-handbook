@@ -14,6 +14,6 @@ answer:
 explanation: ETA = estimated time of arrival，在工厂里也常指预计完成时间。回答要给具体日期，不要只说 soon。
 followup: Give the ETA in one sentence, with a backup plan.
 pages:
-- reference/english-phrases.md
+- core/reference/english-phrases.md
 source: notion
 status: 待校验

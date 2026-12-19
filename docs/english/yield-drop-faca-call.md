@@ -132,8 +132,8 @@
 
 ## 相关
 
-- [写一份 FACA 报告](../how-to/write-faca.md)：报告的七个部分，电话就按这个顺序讲
-- [FACA 报告模板](../reference/templates/faca.md)
-- [FA 结论被推翻](../cases/fa-conclusion-overturned.md)：这个情境的原案例
-- [主持英文客户会议](../how-to/english-customer-meeting.md)：会前、会中、会后的流程
-- [英文客户沟通句式](../reference/english-phrases.md)
+- [写一份 FACA 报告](../core/how-to/write-faca.md)：报告的七个部分，电话就按这个顺序讲
+- [FACA 报告模板](../core/reference/templates/faca.md)
+- [FA 结论被推翻](../hardware/cases/fa-conclusion-overturned.md)：这个情境的原案例
+- [主持英文客户会议](../core/how-to/english-customer-meeting.md)：会前、会中、会后的流程
+- [英文客户沟通句式](../core/reference/english-phrases.md)

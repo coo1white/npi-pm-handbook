@@ -14,6 +14,6 @@ answer:
 explanation: 讲清边界，同时给出可以接受的范围。先答应再反悔，伤害的是信任；含糊其辞会被理解成同意。
 followup: 如果项目确实必须有人长驻 3 个月，你怎么办？
 pages:
-- how-to/english-customer-meeting.md
+- core/how-to/english-customer-meeting.md
 source: notion
 status: 待校验

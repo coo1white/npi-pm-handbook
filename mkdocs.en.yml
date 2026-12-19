@@ -1,0 +1,54 @@
+# 英文站：继承中文站的 mkdocs.yml，只改语言、目录和导航。单独构建，输出到 site/en/。
+# 构建顺序：先 `mkdocs build`（清空并写 site/），再 `mkdocs build -f mkdocs.en.yml`（只清空并写 site/en/）。
+# 反过来会被中文站那一步整个清掉。
+#
+# INHERIT 的合并规则（MkDocs 用 mergedeep）：字典逐键合并，列表整个替换。
+# 所以 theme / extra 这类字典只写要改的键；nav、plugins、hooks、extra_css、extra_javascript、
+# palette 这些列表要改就得写全。
+INHERIT: mkdocs.yml
+
+site_name: Loopbook
+site_description: An open handbook for project managers - a shared PM core plus two lines, 3C automation-line NPI and software delivery with AI agents. This English site is a partial translation; the Chinese site is the source of truth.
+site_url: https://coo1white.github.io/npi-pm-handbook/en/
+docs_dir: i18n/en
+site_dir: site/en
+edit_uri: edit/main/i18n/en/
+copyright: Text CC BY-SA 4.0 · Scripts MIT
+
+theme:
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-night, name: Switch to dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: Switch to light mode}
+
+# 题库钩子只给中文站生成做题页，英文站不跑
+hooks: []
+
+# 样式不复制一份：直接用中文站构建出来的 site/assets/theme.css（同一个域名下的绝对路径）。
+# 代价：单独 `mkdocs serve -f mkdocs.en.yml` 预览时没有自定义样式；换域名时这里和 extra.alternate 一起改。
+extra_css:
+  - /npi-pm-handbook/assets/theme.css
+extra_javascript: []
+
+# 英文站不要旧网址跳转（redirects 只属于中文站）
+plugins:
+  - search:
+      lang: en
+
+# 只列已经翻译的页面。新译一页就在这里加一行，并用 scripts/i18n_check.py --stamp 记下原文版本。
+nav:
+  - Home: index.md
+  - Shared core:
+      - Run a MIL meeting and close issues: core/how-to/run-mil.md
+      - Hardware–software crosswalk: core/reference/crosswalk.md
+  - Hardware NPI:
+      - How NPI phases map onto equipment delivery: hardware/explanation/npi-phases.md
+  - Full site (Chinese): https://coo1white.github.io/npi-pm-handbook/

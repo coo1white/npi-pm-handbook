@@ -32,6 +32,7 @@ DIMS = {
     "comms": "客户沟通与跨部门推动",
     "english": "英语与面试表达",
     "ai": "扩展：AI 服务器",
+    "software": "软件交付与 AI 协作",
 }
 TYPES = {"single": "单选", "multi": "多选", "open": "开放题"}
 LEVELS = ["基础", "进阶", "压力"]
@@ -48,6 +49,7 @@ DECKS = {
     "pm": "计划、成本、风险、SOP、团队",
     "quality": "MIL、FACA、异常与根因",
     "english": "英文客户沟通",
+    "software": "软件交付与 AI 协作",
 }
 REQUIRED = ["id", "dim", "type", "difficulty", "lang", "stem", "followup", "pages", "source", "status"]
 PICK_N = re.compile(r"选\s*(\d+)\s*个")
@@ -91,7 +93,7 @@ def load() -> tuple[list[dict], list[str]]:
             e(f"source 只能是 {', '.join(SOURCES)}")
         for s in q.get("standards", []) or []:
             if s not in STANDARDS:
-                e(f"standards 里的「{s}」不在 reference/standards.md 的清单里，先去那里登记")
+                e(f"standards 里的「{s}」不在 hardware/reference/standards.md 的清单里，先去那里登记")
         for p in q["pages"]:
             if not (DOCS / p).is_file():
                 e(f"pages 里的 {p} 在 docs/ 下不存在")
@@ -133,6 +135,8 @@ def load_cards() -> list[dict]:
     cards = []
     for deck in DECKS:
         path = DOCS / "practice" / "decks" / f"{deck}.tsv"
+        if not path.exists():
+            continue  # 新卡组登记了、文件还没写（如软件线的 software.tsv），先跳过
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.strip() or line.startswith("#"):
                 continue
@@ -194,7 +198,7 @@ def to_markdown(qs: list[dict]) -> str:
                 out += ["", f"    {q['explanation']}"]
             out += ["", f"    **面试官追问**：{q['followup']}"]
             if q.get("standards"):
-                out += ["", f"    **相关标准**：{'、'.join(q['standards'])}（见 [行业标准速查](../reference/standards.md)）"]
+                out += ["", f"    **相关标准**：{'、'.join(q['standards'])}（见 [行业标准速查](../hardware/reference/standards.md)）"]
             out += ["", f"    **相关章节**：{'；'.join(link(p) for p in q['pages'])}", ""]
     return "\n".join(out)
 

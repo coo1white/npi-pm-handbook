@@ -14,6 +14,6 @@ answer:
 explanation: 可用率 = 432/480 = 90%；性能率 = 4×6000/(432×60) ≈ 92.6%；良品率 = 5880/6000 = 98%。OEE ≈ 0.9×0.926×0.98 ≈ 81.7%，最接近 D。
 followup: 这条线最该先改善哪个因子？为什么？
 pages:
-- reference/metrics.md
+- hardware/reference/metrics.md
 source: handbook
 status: 待校验

@@ -16,6 +16,6 @@ followup: 整柜运输前你会加哪些检查和防护？
 standards:
 - OCP
 pages:
-- extension/ai-server.md
+- hardware/extension/ai-server.md
 source: handbook
 status: 待校验

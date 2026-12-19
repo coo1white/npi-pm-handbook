@@ -14,7 +14,7 @@ answer:
 explanation: AOI 良率里混着过杀（好品被判 NG），只报它（A）会把检测误判和真实不良混在一起，客户以为是制程问题；只报真实良率（C）等于藏起了过杀，客户看不到 AOI 要改，复判人力和产能损失也没人追；取平均（D）两头都看不清。分开报，客户能看出问题出在 AOI 判定还是真实不良，也知道该往哪个方向改善。
 followup: 客户问两个良率为什么差这么多，你会拿什么数据解释？
 pages:
-- cases/yield-stuck-at-92.md
-- reference/metrics.md
+- hardware/cases/yield-stuck-at-92.md
+- hardware/reference/metrics.md
 source: handbook
 status: 待校验

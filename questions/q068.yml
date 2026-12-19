@@ -14,7 +14,7 @@ answer:
 explanation: 设备项目亏钱最常见的原因是现场：调试周期拉长、驻厂人员和差旅、反复改机。报价时要按历史项目估现场天数并留余量。
 followup: 你怎么估一个新类型项目的现场调试天数？
 pages:
-- explanation/cost-structure.md
-- how-to/cost-down.md
+- hardware/explanation/cost-structure.md
+- hardware/how-to/cost-down.md
 source: handbook
 status: 待校验

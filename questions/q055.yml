@@ -16,7 +16,7 @@ answer:
 explanation: 自动化视角看的是定位基准、公差叠加、组装方向、可抓取性和可检测性。颜色是外观规范，不是 DFM 的自动化问题。
 followup: DFM 提了问题客户不改，你怎么办？
 pages:
-- how-to/dfm-dfa-review.md
-- tutorial/02-design-review.md
+- hardware/how-to/dfm-dfa-review.md
+- hardware/tutorial/02-design-review.md
 source: handbook
 status: 待校验

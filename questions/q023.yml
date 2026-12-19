@@ -14,7 +14,7 @@ answer:
 explanation: 现在主动说：风险、追回计划、决策时间点、需要客户提供的支持。
 followup: 讲一次你提前预警但最后没发生的情况，客户怎么看你？
 pages:
-- how-to/build-schedule.md
-- cases/uph-gap-before-buyoff.md
+- core/how-to/build-schedule.md
+- hardware/cases/uph-gap-before-buyoff.md
 source: notion
 status: 待校验

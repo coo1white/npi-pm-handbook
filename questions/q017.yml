@@ -14,6 +14,6 @@ answer:
 explanation: 替代料验证要几周到几个月，同时用 LTB 过渡，算好验证期间的用量。要算「流程走完之前拿什么生产」。
 followup: LTB 的量怎么算？多买了呆料谁承担？
 pages:
-- reference/materials-and-changes.md
+- hardware/reference/materials-and-changes.md
 source: notion
 status: 待校验

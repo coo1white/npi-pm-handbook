@@ -14,7 +14,7 @@ answer:
 explanation: 漏杀影响客户，过杀影响成本。调参数前要先有一套已知好坏的验证样本，改完同时看过杀和漏杀，不能用漏杀换过杀。
 followup: golden sample 怎么建？多少片够？
 pages:
-- reference/metrics.md
-- reference/smt-inspection.md
+- hardware/reference/metrics.md
+- hardware/reference/smt-inspection.md
 source: handbook
 status: 待校验

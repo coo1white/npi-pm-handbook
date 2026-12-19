@@ -16,7 +16,7 @@ answer:
 explanation: 环境、程序参数、金样都是搬过去以后要逐项对比的东西，拆了就再也测不到了。环境最容易漏，搬到湿热地区时影响最大。报价单（D）和复现原线表现无关。
 followup: 基线里你会放最近几周的数据？为什么要按班次存？
 pages:
-- how-to/line-transfer.md
-- reference/checklists/line-transfer.md
+- hardware/how-to/line-transfer.md
+- hardware/reference/checklists/line-transfer.md
 source: handbook
 status: 待校验

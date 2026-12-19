@@ -14,6 +14,6 @@ answer:
 explanation: 升级邮件的结构：事实、影响、要求、截止时间。
 followup: 如果对方还是不回，下一步升级给谁？
 pages:
-- reference/english-phrases.md
+- core/reference/english-phrases.md
 source: notion
 status: 待校验

@@ -16,6 +16,6 @@ followup: PFMEA、Control Plan、SOP 三者怎么联动？
 standards:
 - AIAG APQP
 pages:
-- reference/quality-tools.md
+- hardware/reference/quality-tools.md
 source: notion
 status: 待校验
