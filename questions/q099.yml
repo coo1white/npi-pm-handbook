@@ -1,14 +1,20 @@
 id: q099
 dim: software
-type: open
+type: single
 difficulty: 进阶
 lang: zh
-stem: 开放题：你熟悉硬件 NPI。请说明硬件的 PVT 阶段在软件交付里对应什么，两边各在验证什么，以及软件这一步为什么不能省。
-reference: 要点：PVT 验证的是交付系统而不是产品——硬件验证工厂能否在量产条件下稳定生产；软件对应发布候选（RC）加发布流水线，验证构建可重现、签名有效、分发能更新、回滚演练过。不能省的原因：产品本身好，交付系统不稳也发不出去或发出去收不回；签名证书、应用商店审核这类外部依赖像长交期料，要提前排。差别：软件放量后可以回滚，但数据迁移、对外接口、已发出的安装包回滚同样贵，要按硬件标准设门。
-followup: 你会怎么设计一次回滚演练？怎么证明用户数据完好？
+stem: 你同时调度 4 个 AI 编码代理。其中两张任务卡都要改 core/pricing/ 文件夹，代理说可以各自开分支同时改，最后再合并。你怎么安排？
+options:
+  A: 同意，两个分支同时改，最后由主代理负责解决合并冲突，速度最快
+  B: 排队：第二张卡等第一张合并进主分支后再开始，其余区域的线照常并行
+  C: 把两张卡合成一张大卡交给一个代理，一个 PR 一次改完
+  D: 让两个代理各自改，谁先通过 CI 就合谁的，另一个直接关掉重做
+answer:
+- B
+explanation: 一个代码区域一次只由一条线改，冲突靠排队避免。A 的事后合并要同时读懂两条线的意图，是评审里最贵的工作；C 让 PR 变大、难评审，且违背一卡一事；D 浪费一整条线的产出，还可能丢掉更好的那个方案。
+followup: 你用什么方式让所有人（和代理）随时知道哪个区域正被哪条线占用？
 pages:
-- core/reference/crosswalk.md
-- core/explanation/stage-gates.md
-- software/reference/release-readiness.md
+- software/how-to/run-a-swarm.md
+- software/explanation/review-is-the-bottleneck.md
 source: handbook
 status: 待校验
