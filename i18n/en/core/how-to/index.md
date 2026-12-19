@@ -16,4 +16,4 @@ Tasks that both hardware and software projects need. These pages give **steps** 
 | Run a customer meeting in English | [Run a customer meeting in English](english-customer-meeting.md) | [Meeting minutes](../reference/templates/meeting-minutes.md) |
 | Lead people and assign tasks | [Line training and running a small team](team-and-training.md) | — |
 
-Tasks that belong to one line only: DFM, cost-down, handling line abnormalities and SOPs for production lines are in the [hardware how-to guides](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/) (in Chinese). Writing agent task cards, running many agents in parallel and using CI as a quality gate are in the [software how-to guides](https://coo1white.github.io/npi-pm-handbook/software/how-to/) (in Chinese).
+Tasks that belong to one line only: DFM, cost-down, handling line abnormalities and SOPs for production lines are in the [hardware how-to guides](../../hardware/how-to/index.md). Writing agent task cards, running many agents in parallel and using CI as a quality gate are in the [software how-to guides](../../software/how-to/index.md).

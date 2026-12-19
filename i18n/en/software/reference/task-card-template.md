@@ -95,4 +95,4 @@ A PR + a summary (evidence for each done criterion)
 Merge, release, delete, spend money.
 ```
 
-On the hardware line, the counterpart is the [SOP (standard operating procedure) template](https://coo1white.github.io/npi-pm-handbook/hardware/reference/templates/sop/) (in Chinese).
+On the hardware line, the counterpart is the [SOP (standard operating procedure) template](../../hardware/reference/templates/sop.md).

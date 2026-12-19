@@ -83,4 +83,4 @@ Write the three rules into `AGENTS.md` in the repository root. For how to write 
 3. When a report's result contradicts what people know, what is the first step? Why?
 4. Why should a report write facts, judgments and to-be-verified items separately?
 
-On the hardware line, the counterpart is the case [A UPH gap one week before acceptance](../../hardware/cases/uph-gap-before-buyoff.md): the customer only trusted the number because it was reported every day in the same format and measured the same way. For how to write a weekly report in general, see the [weekly project report template](https://coo1white.github.io/npi-pm-handbook/core/reference/templates/weekly-report/) (in Chinese).
+On the hardware line, the counterpart is the case [A UPH gap one week before acceptance](../../hardware/cases/uph-gap-before-buyoff.md): the customer only trusted the number because it was reported every day in the same format and measured the same way. For how to write a weekly report in general, see the [weekly project report template](../../core/reference/templates/weekly-report.md).

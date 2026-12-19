@@ -20,7 +20,7 @@ This rule is not only for software. Automated production lines have split work t
     - **Parameter changes**: a machine can run any parameter. Which parameter to change, and whether to revalidate after the change, is an engineer's decision, and it is recorded.
     - **Stopping and restarting the line**: a machine can raise an alarm. Whether to stop the line after a batch abnormality, and when to restart, is a person's decision.
 
-    Operators do not just do whatever they like either: they follow the [SOP (standard operating procedure)](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/write-sop/) (in Chinese). The SOP spells out *how* to do the work and leaves the judgment to people.
+    Operators do not just do whatever they like either: they follow the [SOP (standard operating procedure)](../../hardware/how-to/write-sop.md). The SOP spells out *how* to do the work and leaves the judgment to people.
 
 === "Software"
 
@@ -54,17 +54,17 @@ The rules below apply to people and agents alike. But agents need them written d
 1. **Actions that cannot be undone wait for clear words.** Merging, releasing, deleting and spending money wait until a person says "do it". "Looks fine" does not count.
 2. **Get the latest data before you report.** Do not report progress from an old local copy or a cache from last time. Fetch first, then report.
 3. **Every progress number has a source and a time.** "74 new commits (main repository remote, fetched Dec 15 09:00)", not "lots of commits".
-4. **When a result contradicts what a person knows, check first.** If the person says "we merged 5 PRs yesterday" and the data says "no commits for 6 days", suspect the data first. See the case [The progress report was wrong](https://coo1white.github.io/npi-pm-handbook/software/cases/stale-progress-report/) (in Chinese).
+4. **When a result contradicts what a person knows, check first.** If the person says "we merged 5 PRs yesterday" and the data says "no commits for 6 days", suspect the data first. See the case [The progress report was wrong](../../software/cases/stale-progress-report.md).
 5. **Try it before you say whether it can be done.** Do not say "this can't be done" from memory. Run it first.
 6. **Each rule lives in one place only**; everywhere else just links to it. If two places each write it out, sooner or later they will disagree.
 7. **Search before you write a new rule.** It probably exists already, just in the wrong place.
 
-These rules go into the repository's `AGENTS.md`: global rules in the root, and each folder's own rules in that folder. For how to write them, see [Write a task card for an AI agent](https://coo1white.github.io/npi-pm-handbook/software/how-to/write-agent-task-card/) (in Chinese).
+These rules go into the repository's `AGENTS.md`: global rules in the root, and each folder's own rules in that folder. For how to write them, see [Write a task card for an AI agent](../../software/how-to/write-agent-task-card.md).
 
 ## Common misunderstandings
 
-- **"More agents means people can look less"**: it is the other way round. More agents means more output, and more things that need a person's judgment. If people's review capacity does not grow too, more agents only pile up unmerged PRs. See [Why the bottleneck moved from writing code to acceptance](https://coo1white.github.io/npi-pm-handbook/software/explanation/review-is-the-bottleneck/) (in Chinese).
+- **"More agents means people can look less"**: it is the other way round. More agents means more output, and more things that need a person's judgment. If people's review capacity does not grow too, more agents only pile up unmerged PRs. See [Why the bottleneck moved from writing code to acceptance](../../software/explanation/review-is-the-bottleneck.md).
 - **"The agent says it's done, so it's done"**: the agent checks against the definition of done that you wrote. If your definition is vague, the agent will make decisions for you wherever it is vague.
 - **"When something goes wrong, it's the agent's fault"**: an agent does not bear the consequences. In the review, ask "which check should have stopped it?" This is the same question [FACA](../how-to/write-faca.md) asks: "why did it escape?"
 
-**On the other line:** for how machines and operators split the work on the hardware line, see [Write an SOP](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/write-sop/) (in Chinese). For the full map between the two lines, see the [hardware ↔ software crosswalk](../reference/crosswalk.md).
+**On the other line:** for how machines and operators split the work on the hardware line, see [Write an SOP](../../hardware/how-to/write-sop.md). For the full map between the two lines, see the [hardware ↔ software crosswalk](../reference/crosswalk.md).

@@ -32,9 +32,9 @@ This section uses one **fictional project** to tie software delivery together. I
 6. [Release the RC and GA](06-release.md): validate the release pipeline and rollback, release against the checklist, widen the rollout in stages
 7. [Review](07-retro.md): a 5-line blameless review; what you learned goes into `AGENTS.md`, the decision log and CI
 
-For the detailed way to do each step, read the how-to guide [Run a swarm](https://coo1white.github.io/npi-pm-handbook/software/how-to/run-a-swarm/) (in Chinese) alongside.
+For the detailed way to do each step, read the how-to guide [Run a swarm](../how-to/run-a-swarm.md) alongside.
 
 !!! tip "How to read this"
-    Read it in order the first time, to see the whole picture. After that, jump to the [how-to guides](https://coo1white.github.io/npi-pm-handbook/software/how-to/) (in Chinese) when you need to know how to do something, and go to the [reference](https://coo1white.github.io/npi-pm-handbook/software/reference/) (in Chinese) to copy templates.
+    Read it in order the first time, to see the whole picture. After that, jump to the [how-to guides](../how-to/index.md) when you need to know how to do something, and go to the [reference](../reference/index.md) to copy templates.
 
 On the other line, the match is: [Walk through NPI with the Falcon line](../../hardware/tutorial/index.md).

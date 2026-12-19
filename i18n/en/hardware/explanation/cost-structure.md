@@ -38,4 +38,4 @@ What a PM (project manager) can mainly control is the first three: **record ever
 
 ## Cost-down priorities
 
-The earlier, the cheaper. Cost-down in the design phase (simpler concepts, standardization) has the biggest effect. The purchasing phase comes second. Once you are on site, about the only thing left is to shorten the on-site stay. For specific methods, see [Do a cost analysis and cost-down](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/cost-down/) (in Chinese).
+The earlier, the cheaper. Cost-down in the design phase (simpler concepts, standardization) has the biggest effect. The purchasing phase comes second. Once you are on site, about the only thing left is to shorten the on-site stay. For specific methods, see [Do a cost analysis and cost-down](../how-to/cost-down.md).

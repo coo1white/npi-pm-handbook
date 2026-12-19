@@ -5,7 +5,7 @@ source_sha: 2b841bfbe858
 
 # Reference (hardware NPI line)
 
-Look things up and copy them while you work. This section does not explain why (that is in the [explanation pages](https://coo1white.github.io/npi-pm-handbook/hardware/explanation/), in Chinese). It only gives exact definitions, formats and checklists. Templates and terms shared by hardware and software are in the [shared core reference](https://coo1white.github.io/npi-pm-handbook/core/reference/) (in Chinese).
+Look things up and copy them while you work. This section does not explain why (that is in the [explanation pages](../explanation/index.md), in Chinese). It only gives exact definitions, formats and checklists. Templates and terms shared by hardware and software are in the [shared core reference](../../core/reference/index.md).
 
 ## For production lines
 
@@ -19,7 +19,7 @@ Look things up and copy them while you work. This section does not explain why (
 
 ## Often used from the shared core
 
-- [Templates](https://coo1white.github.io/npi-pm-handbook/core/reference/templates/) (in Chinese): MIL, FACA, weekly report, meeting minutes, mass-production risk report
+- [Templates](../../core/reference/templates/index.md): MIL, FACA, weekly report, meeting minutes, mass-production risk report
 - [Chinese–English glossary](https://coo1white.github.io/npi-pm-handbook/core/reference/glossary/) (in Chinese)
-- [English phrases for customer communication](https://coo1white.github.io/npi-pm-handbook/core/reference/english-phrases/) (in Chinese)
+- [English phrases for customer communication](../../core/reference/english-phrases.md)
 - [Hardware–software crosswalk](../../core/reference/crosswalk.md): what each hardware phase matches in software

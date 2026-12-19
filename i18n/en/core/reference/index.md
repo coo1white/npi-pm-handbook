@@ -12,4 +12,4 @@ Look things up and copy them straight into your work. For hardware and software 
 - [English phrases for customer communication](english-phrases.md)
 - [Hardware ↔ software crosswalk](crosswalk.md): lines up the phases, roles and outputs of hardware NPI and software delivery by "what is being validated"
 
-Reference that belongs to one line only: the [hardware line](https://coo1white.github.io/npi-pm-handbook/hardware/reference/) (in Chinese: metrics, checklists, SMT, standards, SOP template); the [software line](https://coo1white.github.io/npi-pm-handbook/software/reference/) (in Chinese: release readiness check, agent task card template).
+Reference that belongs to one line only: the [hardware line](../../hardware/reference/index.md) (in Chinese: metrics, checklists, SMT, standards, SOP template); the [software line](../../software/reference/index.md) (in Chinese: release readiness check, agent task card template).

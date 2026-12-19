@@ -14,8 +14,8 @@ One fictional project runs through the whole line: the "Falcon line". Equipment 
 | Section | What it solves | Start here |
 |---|---|---|
 | Tutorial | Follow the Falcon line through seven steps: kickoff, concept and DFM, build and FAT, installation and SAT, trial run, ramp-up, close-out | [Tutorial](tutorial/index.md) |
-| How-to guides | DFM/DFA review, cost-down, handling line abnormalities, writing SOPs | [How-to guides](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/) (in Chinese) |
-| Reference | Metric formulas, quality tools, SMT and test stations, materials and changes, industry standards, checklists, SOP template | [Reference](https://coo1white.github.io/npi-pm-handbook/hardware/reference/) (in Chinese) |
+| How-to guides | DFM/DFA review, cost-down, handling line abnormalities, writing SOPs | [How-to guides](how-to/index.md) |
+| Reference | Metric formulas, quality tools, SMT and test stations, materials and changes, industry standards, checklists, SOP template | [Reference](reference/index.md) |
 | Explanation | How NPI phases line up with equipment delivery; the cost structure of an equipment project | [Explanation](explanation/index.md) |
 | Cases | Yield stuck at 92%, an FA conclusion is overturned, a UPH gap one week before acceptance | [Cases](cases/index.md) |
 | Extension | Moving from consumer electronics to AI server NPI | [AI servers](https://coo1white.github.io/npi-pm-handbook/hardware/extension/ai-server/) (in Chinese) |

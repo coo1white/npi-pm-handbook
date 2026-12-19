@@ -7,7 +7,7 @@ source_sha: 8d20522a57b3
 
 Go through this list item by item when a person reviews a PR (pull request). How to use it: **give CI (continuous integration) everything a machine can check, and let people look only at what machines cannot.** CI and the lead agent check the first two sections first, and the person only confirms their conclusions. The last three sections are for the person to look at themselves.
 
-The order is the same as the gate order in [Run a swarm](../how-to/run-a-swarm.md): CI → the lead agent checks against the done criteria → a person. For why people's time should be used sparingly, see [Why the bottleneck moved from writing code to acceptance](https://coo1white.github.io/npi-pm-handbook/software/explanation/review-is-the-bottleneck/) (in Chinese).
+The order is the same as the gate order in [Run a swarm](../how-to/run-a-swarm.md): CI → the lead agent checks against the done criteria → a person. For why people's time should be used sparingly, see [Why the bottleneck moved from writing code to acceptance](../explanation/review-is-the-bottleneck.md).
 
 ## 1. Machines check first (read on only if CI is green)
 
@@ -58,4 +58,4 @@ The order is the same as the gate order in [Run a swarm](../how-to/run-a-swarm.m
 
 This handbook repository's [PR template](https://github.com/coo1white/npi-pm-handbook/blob/main/.github/pull_request_template.md) (in Chinese) has only three sections: what changed, which requirement it maps to, and a self-check (anonymization, number sources, nav and strict build, decision log). The four checks that a machine can do go to [CI](https://github.com/coo1white/npi-pm-handbook/blob/main/.github/workflows/ci.yml). This repository is low-risk and easy to roll back, so the maintainer made a decision: when CI is all green, the PR merges automatically. It is recorded in the [decision log](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md) (in Chinese). Auto-merge is itself a decision made by a person. It was just made once and written down.
 
-On the hardware line, the counterpart is the [FAT/SAT (factory / site acceptance test) checklist](https://coo1white.github.io/npi-pm-handbook/hardware/reference/checklists/buyoff/) (in Chinese): both judge the deliverable item by item against criteria written in advance, and the one who decides "pass or not" is a person.
+On the hardware line, the counterpart is the [FAT/SAT (factory / site acceptance test) checklist](../../hardware/reference/checklists/buyoff.md): both judge the deliverable item by item against criteria written in advance, and the one who decides "pass or not" is a person.

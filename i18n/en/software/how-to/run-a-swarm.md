@@ -11,10 +11,10 @@ Here, a "swarm" means one PM (project manager) running several AI coding agents 
 
 ## Before you start
 
-- The product definition and the acceptance criteria are written (see [tutorial step 1](https://coo1white.github.io/npi-pm-handbook/software/tutorial/01-define/), in Chinese). Starting a swarm without a definition means letting several agents each guess what you want.
+- The product definition and the acceptance criteria are written (see [tutorial step 1](../tutorial/01-define.md), in Chinese). Starting a swarm without a definition means letting several agents each guess what you want.
 - The repository has an `AGENTS.md` file with the general rules.
 - CI (continuous integration) can already catch the obvious mistakes (see [Use CI as a quality gate](ci-as-quality-gate.md)).
-- Decide **how many PRs you can carefully review in one day**. That number decides how many lines you open, not the number of agents you could start. See [Why the bottleneck moved from writing code to acceptance](https://coo1white.github.io/npi-pm-handbook/software/explanation/review-is-the-bottleneck/) (in Chinese).
+- Decide **how many PRs you can carefully review in one day**. That number decides how many lines you open, not the number of agents you could start. See [Why the bottleneck moved from writing code to acceptance](../explanation/review-is-the-bottleneck.md).
 
 ## Seven steps
 
@@ -96,7 +96,7 @@ Before reporting, **fetch the latest data first**. Do not use an old local copy.
 
 ## Things that always wait for a person
 
-At any step, these actions wait until a person clearly says "do it": **merge, release, delete (branches, data, files), spend money (buy a service, add capacity, use a paid API)**. Write this sentence into `AGENTS.md`. For the reason, see [How humans and AI agents split the work](https://coo1white.github.io/npi-pm-handbook/core/explanation/humans-and-agents/) (in Chinese).
+At any step, these actions wait until a person clearly says "do it": **merge, release, delete (branches, data, files), spend money (buy a service, add capacity, use a paid API)**. Write this sentence into `AGENTS.md`. For the reason, see [How humans and AI agents split the work](../../core/explanation/humans-and-agents.md).
 
 ## When a round ends
 

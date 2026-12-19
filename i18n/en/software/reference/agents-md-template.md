@@ -5,7 +5,7 @@ source_sha: 79d7c2455be7
 
 # AGENTS.md template
 
-`AGENTS.md` is a rule file written for AI coding agents. In other words, it is **an SOP (standard operating procedure) for agents**. Agents read it before they start work. Global rules go in the repository root. Each folder has its own file for that folder's rules. For why to write it, and which things are not handed to agents, see [How humans and AI agents split the work](https://coo1white.github.io/npi-pm-handbook/core/explanation/humans-and-agents/) (in Chinese).
+`AGENTS.md` is a rule file written for AI coding agents. In other words, it is **an SOP (standard operating procedure) for agents**. Agents read it before they start work. Global rules go in the repository root. Each folder has its own file for that folder's rules. For why to write it, and which things are not handed to agents, see [How humans and AI agents split the work](../../core/explanation/humans-and-agents.md).
 
 ## How to write it
 
@@ -116,4 +116,4 @@ After you write or change a rule, ask three questions:
 2. Could a new agent that reads only this file follow it?
 3. Could this rule become a CI (continuous integration) check? If so, make it a check, and leave only a one-line link here.
 
-On the hardware line, the counterpart is the [SOP work instruction template](https://coo1white.github.io/npi-pm-handbook/hardware/reference/templates/sop/) (in Chinese): both write down "how to do it" for the side that does the work, and keep the judgment with the person who writes it. An SOP also has only one controlled version. The copies posted on the line are all copies of it.
+On the hardware line, the counterpart is the [SOP work instruction template](../../hardware/reference/templates/sop.md): both write down "how to do it" for the side that does the work, and keep the judgment with the person who writes it. An SOP also has only one controlled version. The copies posted on the line are all copies of it.

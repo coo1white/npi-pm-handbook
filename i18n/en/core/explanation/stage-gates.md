@@ -69,7 +69,7 @@ The two tabs below describe the two lines with the same structure. When you pick
     | EVT → DVT | Functions meet requirements; key processes have a workable window | Customer's product owner |
     | DVT → PVT | All specifications and reliability tests pass; equipment FAT (factory acceptance test) passed | Customer's product owner + quality |
     | PVT → MP | Stable output under mass-production conditions; equipment SAT (site acceptance test) passed | Customer + CM (contract manufacturer) |
-    | End of ramp-up | UPH, yield and OEE meet targets for a sustained period; see the [MP readiness checklist](https://coo1white.github.io/npi-pm-handbook/hardware/reference/checklists/mp-readiness/) (in Chinese) | Customer + equipment maker |
+    | End of ramp-up | UPH, yield and OEE meet targets for a sustained period; see the [MP readiness checklist](../../hardware/reference/checklists/mp-readiness.md) | Customer + equipment maker |
 
     What makes hardware gates different: **once you pass, it is hard to go back.** Opening a mold, ordering long-lead parts and shipping are all one-time costs. So hardware gates lean conservative, and a conditional exit needs the customer's written confirmation. For phase details, see [How NPI phases line up with equipment delivery](../../hardware/explanation/npi-phases.md).
 
@@ -82,7 +82,7 @@ The two tabs below describe the two lines with the same structure. When you pick
     | Technical spike → alpha | The key technical approach works end to end; there is a prototype you can demo | Product owner |
     | alpha → beta | Core functions meet the acceptance criteria; no blocking issues in internal testing | Product owner |
     | beta → RC | External user testing: crash rate, performance and compatibility meet targets | Product owner + quality |
-    | RC → GA | The release pipeline delivers reliably: build, signing, distribution and rollback have all been rehearsed; see the [release readiness checklist](https://coo1white.github.io/npi-pm-handbook/software/reference/release-readiness/) (in Chinese) | Product owner |
+    | RC → GA | The release pipeline delivers reliably: build, signing, distribution and rollback have all been rehearsed; see the [release readiness checklist](../../software/reference/release-readiness.md) | Product owner |
 
     What makes software gates different: **many decisions can be rolled back.** Feature flags and staged rollout make "release to 5% of users first" possible. So software gates can be smaller and more frequent. But data formats, public interfaces and installers already sent out are just as expensive to roll back. Set gates at hardware standards for those.
 
@@ -91,6 +91,6 @@ The two tabs below describe the two lines with the same structure. When you pick
 - **Criteria written only at the end**: the data comes first, and the criteria change to fit it. Fix: write the exit criteria into the plan when the phase starts. Changing them goes through change control.
 - **The gate becomes a status meeting**: people read out progress, and nobody decides. Fix: the first sentence of the meeting is "Today we need to decide…". The last sentence is the decision maker's conclusion.
 - **A conditional exit with no conditions**: open issues have no owner and no date, and nobody follows them in the next phase. Fix: put every open issue in the issue list and follow it like any other issue.
-- **Numbers with no source**: nobody can say which day a number at the gate is from, or where it was exported from. Fix: give every number in the evidence a source and a time. See the case [The progress report was wrong](https://coo1white.github.io/npi-pm-handbook/software/cases/stale-progress-report/) (in Chinese).
+- **Numbers with no source**: nobody can say which day a number at the gate is from, or where it was exported from. Fix: give every number in the evidence a source and a time. See the case [The progress report was wrong](../../software/cases/stale-progress-report.md).
 
 **On the other line:** to see how the gates of the two lines line up one to one, see the [hardware ↔ software crosswalk](../reference/crosswalk.md).

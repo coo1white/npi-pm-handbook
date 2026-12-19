@@ -42,7 +42,7 @@ Once you first settle the definitions, write them in the decision log. After tha
 | AI cost per merged PR | Cost per unit | How much does each delivered result cost? |
 | Cache hit rate | Material utilization (a loose, illustrative analogy) | Are we paying again and again for the same thing? |
 
-For the definitions and formulas of the production line metrics, see the [metrics quick reference](https://coo1white.github.io/npi-pm-handbook/hardware/reference/metrics/) (in Chinese).
+For the definitions and formulas of the production line metrics, see the [metrics quick reference](../../hardware/reference/metrics.md).
 
 ## How to read them
 
@@ -51,7 +51,7 @@ For the definitions and formulas of the production line metrics, see the [metric
 3. **Keep the definitions the same.** If you change a definition, the numbers before and after cannot be compared directly. Say so in the report. Every number carries its source and time (see [Make progress reports verifiable](../how-to/verifiable-progress-report.md)).
 4. **Do not turn metrics into performance targets.** Once you judge people by deployment frequency, PRs get split smaller and smaller. Judge them by failure rate, and people become afraid to release. Agents in particular will optimize toward whatever you measure. Use metrics to find problems, not to rank people.
 5. **After adding agents, watch for these signals**:
-    - Deployment frequency does not rise, but lead time grows: PRs are queueing for review. The bottleneck is people. See [Why the bottleneck moved from writing code to acceptance](https://coo1white.github.io/npi-pm-handbook/software/explanation/review-is-the-bottleneck/) (in Chinese).
+    - Deployment frequency does not rise, but lead time grows: PRs are queueing for review. The bottleneck is people. See [Why the bottleneck moved from writing code to acceptance](../explanation/review-is-the-bottleneck.md).
     - Failure rate rises: review cannot keep up, and people start merging after a quick look. First limit the number of lines running at the same time.
     - Cost per merged PR rises while the number of merges stays the same: there is more rework and retrying. First check whether the task cards' done criteria are clear.
     - Cache hit rate falls: someone recently changed the structure of the rule files, or the way sessions are managed changed.
@@ -68,4 +68,4 @@ For the definitions and formulas of the production line metrics, see the [metric
 
 How to read it: in week 6, six lines ran at the same time. Lead time grew, the failure rate went up (1 of 3 releases was rolled back), and cost went up too. The cause turned out to be a review backlog, plus a rule file rewrite that made most of the cache stop matching. In week 7, the team cut the lines running at the same time to 3, and changed the rule file so the start stays stable and the changing parts go at the end. The numbers went back to normal.
 
-On the hardware line, the counterpart is the [metrics quick reference](https://coo1white.github.io/npi-pm-handbook/hardware/reference/metrics/) (in Chinese): UPH, yield, OEE, MTTR. The same idea holds: no matter how fast the cycle time, if yield falls, it is not an efficiency gain.
+On the hardware line, the counterpart is the [metrics quick reference](../../hardware/reference/metrics.md): UPH, yield, OEE, MTTR. The same idea holds: no matter how fast the cycle time, if yield falls, it is not an efficiency gain.

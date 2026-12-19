@@ -13,8 +13,8 @@ This line is about **how to take a software product from an idea to general rele
 
 The two lines share one set of core methods, kept in the shared core:
 
-- [How to set stage gates](https://coo1white.github.io/npi-pm-handbook/core/explanation/stage-gates/) (in Chinese): the gates on both lines use the same structure
-- [How humans and AI agents split the work](https://coo1white.github.io/npi-pm-handbook/core/explanation/humans-and-agents/) (in Chinese): what you can hand over, and what you cannot
+- [How to set stage gates](../core/explanation/stage-gates.md): the gates on both lines use the same structure
+- [How humans and AI agents split the work](../core/explanation/humans-and-agents.md): what you can hand over, and what you cannot
 - [Hardware ↔ software crosswalk](../core/reference/crosswalk.md): what EVT matches, what ECN matches, paired up by "what is being validated"
 - [Run a MIL meeting and close issues](../core/how-to/run-mil.md) and [Write a FACA report](../core/how-to/write-faca.md): the issue list and root-cause analysis work the same on both sides
 
@@ -27,19 +27,19 @@ One seven-step method comes up again and again on this line. Where each step is 
 | Step | In one sentence | Explained in |
 |---|---|---|
 | 1. Define | The PM writes the product definition and acceptance criteria. This is not outsourced. | [Tutorial step 1](tutorial/01-define.md) |
-| 2. Review | Send out a few read-only reviewer agents. Each looks at the current state of one area and hands back 4–5 suggestions. | [Run a swarm](https://coo1white.github.io/npi-pm-handbook/software/how-to/run-a-swarm/) (in Chinese) |
-| 3. Open lines | Write each suggestion as one task card. One line, one branch. | [Write a task card for an AI agent](https://coo1white.github.io/npi-pm-handbook/software/how-to/write-agent-task-card/) (in Chinese) |
-| 4. Run in parallel | Only one line changes a given code area at a time. Avoid conflicts by queuing, not by merging afterwards. | [Run a swarm](https://coo1white.github.io/npi-pm-handbook/software/how-to/run-a-swarm/) (in Chinese) |
-| 5. Gate | First CI (continuous integration) must pass. Then the lead agent checks against the completion criteria. Last, a person reads the summary and decides whether to merge. | [Use CI as a quality gate](https://coo1white.github.io/npi-pm-handbook/software/how-to/ci-as-quality-gate/) (in Chinese) |
-| 6. Trial | Use the product from three angles: a first-time user; an agent that only sees the command-line output and the docs; a person or agent who takes over someone else's work. | [Run a swarm](https://coo1white.github.io/npi-pm-handbook/software/how-to/run-a-swarm/) (in Chinese) |
-| 7. Report | Check on a schedule. Report only when something is done, stuck, or needs a decision. Every number carries its source and time. | [Case: the progress report was wrong](https://coo1white.github.io/npi-pm-handbook/software/cases/stale-progress-report/) (in Chinese) |
+| 2. Review | Send out a few read-only reviewer agents. Each looks at the current state of one area and hands back 4–5 suggestions. | [Run a swarm](how-to/run-a-swarm.md) |
+| 3. Open lines | Write each suggestion as one task card. One line, one branch. | [Write a task card for an AI agent](how-to/write-agent-task-card.md) |
+| 4. Run in parallel | Only one line changes a given code area at a time. Avoid conflicts by queuing, not by merging afterwards. | [Run a swarm](how-to/run-a-swarm.md) |
+| 5. Gate | First CI (continuous integration) must pass. Then the lead agent checks against the completion criteria. Last, a person reads the summary and decides whether to merge. | [Use CI as a quality gate](how-to/ci-as-quality-gate.md) |
+| 6. Trial | Use the product from three angles: a first-time user; an agent that only sees the command-line output and the docs; a person or agent who takes over someone else's work. | [Run a swarm](how-to/run-a-swarm.md) |
+| 7. Report | Check on a schedule. Report only when something is done, stuck, or needs a decision. Every number carries its source and time. | [Case: the progress report was wrong](cases/stale-progress-report.md) |
 
 ## Sections
 
 - [Tutorial](tutorial/index.md): follow the fictional project Kestrel through all 7 steps, from definition to review
-- [How-to guides](https://coo1white.github.io/npi-pm-handbook/software/how-to/) (in Chinese): write task cards, run a swarm, set up CI as a quality gate, release and roll back, handle production incidents, run several projects in one repository, write progress reports that can be checked
-- [Reference](https://coo1white.github.io/npi-pm-handbook/software/reference/) (in Chinese): release readiness checklist, task card template, PR (pull request) review checklist, AGENTS.md template, delivery metrics
+- [How-to guides](how-to/index.md): write task cards, run a swarm, set up CI as a quality gate, release and roll back, handle production incidents, run several projects in one repository, write progress reports that can be checked
+- [Reference](reference/index.md): release readiness checklist, task card template, PR (pull request) review checklist, AGENTS.md template, delivery metrics
 - [Explanation](explanation/index.md): why the bottleneck moved from writing code to acceptance
-- [Cases](https://coo1white.github.io/npi-pm-handbook/software/cases/) (in Chinese): the progress report was wrong, two agents changed one file at the same time, the same rule in five places
+- [Cases](cases/index.md): the progress report was wrong, two agents changed one file at the same time, the same rule in five places
 
 On the other line, the match is: [Hardware NPI tutorial: walk through it with the Falcon line](../hardware/tutorial/index.md).

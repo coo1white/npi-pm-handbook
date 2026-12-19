@@ -9,7 +9,7 @@ source_sha: 78cdc60f3887
 
 ## How to break down the cost
 
-For the typical cost structure of an equipment project, see [Cost structure of an equipment project](https://coo1white.github.io/npi-pm-handbook/hardware/explanation/cost-structure/) (in Chinese). The PM (project manager) should break it down to at least this level:
+For the typical cost structure of an equipment project, see [Cost structure of an equipment project](../explanation/cost-structure.md). The PM (project manager) should break it down to at least this level:
 
 | Category | Items |
 |---|---|

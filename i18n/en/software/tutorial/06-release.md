@@ -14,7 +14,7 @@ source_sha: 829c2d143340
 
 - The beta stage-gate conclusion (step 5)
 - The signing certificate (arrived week 5) and app store review (submitted week 8)
-- The [release readiness checklist](https://coo1white.github.io/npi-pm-handbook/software/reference/release-readiness/) (in Chinese)
+- The [release readiness checklist](../reference/release-readiness.md)
 - The item "session record formats will change" from the risk list in step 1
 
 ## What happened on Kestrel at this step
@@ -62,7 +62,7 @@ No rollback condition was triggered, so by the plan the rollout could widen. The
 1. **Freeze features in the RC.** The RC only fixes blocker issues. Features you want go onto the board for the next version.
 2. **Verify the release pipeline against the checklist**: clean builds are reproducible, signatures are valid, distribution can update, the rollback drill passes. The focus is rollback, and the part of rollback that most often goes wrong is **data migration**: treat it by the hardware standard, as something that cannot be undone.
 3. **Schedule external dependencies early.** Signing certificates and app store review are like long-lead parts in hardware. Kestrel applied for the certificate in week 1 and submitted for review in week 8.
-4. **Go through the [release readiness checklist](https://coo1white.github.io/npi-pm-handbook/software/reference/release-readiness/) (in Chinese) item by item.** Each item is either ticked with evidence (numbers carry source and time), or written into the open issues with an owner and date, and the decision maker accepts the risk in writing.
+4. **Go through the [release readiness checklist](../reference/release-readiness.md) item by item.** Each item is either ticked with evidence (numbers carry source and time), or written into the open issues with an owner and date, and the decision maker accepts the risk in writing.
 5. **Write the staged rollout plan**: the share for each batch, how long to watch, the widening conditions and the rollback conditions, all written before release. When the time comes, act by the conditions. Do not argue on the spot.
 6. **Write the rollback plan**: trigger conditions, who can carry it out, the steps (withdraw the new version → push the previous version → restore the pre-migration backup if needed), how to confirm user data is intact, and who to notify.
 7. **A person clearly says when to release.** Each batch widening waits for the PM to say "go".

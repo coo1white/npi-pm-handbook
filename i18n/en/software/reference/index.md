@@ -31,4 +31,4 @@ This handbook's repository is itself a public, well-run small software project. 
 | Release notes | [CHANGELOG.md](https://github.com/coo1white/npi-pm-handbook/blob/main/CHANGELOG.md) |
 | Dependency manifest | [requirements.txt](https://github.com/coo1white/npi-pm-handbook/blob/main/requirements.txt) |
 
-On the hardware line, the counterpart is the [hardware reference pages](https://coo1white.github.io/npi-pm-handbook/hardware/reference/) (in Chinese).
+On the hardware line, the counterpart is the [hardware reference pages](../../hardware/reference/index.md).

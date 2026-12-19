@@ -31,14 +31,14 @@ The equipment is shipped to the customer's overseas factory. From installation a
 
 ## 3. Working with the local team
 
-1. **Use simple English as the working language**: neither side is a native speaker. Use short sentences, one idea per sentence, and write numbers out. Confirm important things by email or message. For sentence patterns, see [English phrases for customer communication](https://coo1white.github.io/npi-pm-handbook/core/reference/english-phrases/) (in Chinese) and [Workplace English](https://coo1white.github.io/npi-pm-handbook/english/) (in Chinese).
+1. **Use simple English as the working language**: neither side is a native speaker. Use short sentences, one idea per sentence, and write numbers out. Confirm important things by email or message. For sentence patterns, see [English phrases for customer communication](../../core/reference/english-phrases.md) and [Workplace English](https://coo1white.github.io/npi-pm-handbook/english/) (in Chinese).
 2. **Book translators early**: operator training and SOPs (standard operating procedures) often need to be translated into the local language. Translators do not know the equipment, so give them the term list first (see the [Chinese–English glossary](https://coo1white.github.io/npi-pm-handbook/core/reference/glossary/), in Chinese), and after translation ask the customer's technicians to check it.
 3. **Respect local rules**: working hours, overtime limits and holidays follow local labor law and the customer's site rules. Even when a milestone is close, do not make the customer's staff work extra overtime. When you plan, mark local holidays early (for example, work usually stops for a long time around Tết, the Vietnamese New Year)[^1].
 4. **Give credit to the local team**: when a local technician finds or solves an issue, name them in the meeting. After the on-site team leaves, they are the ones who keep the line running.
 
 ## 4. Build a local team that can take over
 
-The on-site team can only leave if someone can take over. Train in levels using the method in [Line training and coordinating a small team](https://coo1white.github.io/npi-pm-handbook/core/how-to/team-and-training/) (in Chinese), and also:
+The on-site team can only leave if someone can take over. Train in levels using the method in [Line training and coordinating a small team](../../core/how-to/team-and-training.md), and also:
 
 - **The skill matrix covers every shift**: for every key skill, at least one local person on each shift can handle it on their own.
 - **Localize the documents**: SOPs, the alarm-handling checklist and the routine check sheet have local-language versions, posted next to the equipment.

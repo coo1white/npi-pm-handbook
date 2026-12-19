@@ -35,7 +35,7 @@ Two items on the board were really one problem. The first-time user said "I don'
 
 By the middle of beta, 31 items had gone onto the board (illustrative), 4 of them blockers. The PM wrote them up as task cards for the next round, by severity, going back to the method from step 2: one card, one job, queue them and open lines.
 
-On Monday of week 6 there was also a reporting incident. The reporting agent said "the main repository has had no new commits for 6 days", and someone nearly sent an external notice that beta was delayed. The PM checked first and found that the reporting agent had read a local copy that had not been updated for 6 days. For the full story, see the case [The progress report was wrong](https://coo1white.github.io/npi-pm-handbook/software/cases/stale-progress-report/) (in Chinese).
+On Monday of week 6 there was also a reporting incident. The reporting agent said "the main repository has had no new commits for 6 days", and someone nearly sent an external notice that beta was delayed. The PM checked first and found that the reporting agent had read a local copy that had not been updated for 6 days. For the full story, see the case [The progress report was wrong](../cases/stale-progress-report.md).
 
 **The beta stage gate, week 8, Friday** (illustrative numbers):
 
@@ -52,7 +52,7 @@ Cold start failed the first time. The PM had two choices: fix it and then pass t
 
 ## What the PM does
 
-1. **Open three trial lines.** They write no code; they only use the product. All three angles are needed. For details, see step 6 of [Run a swarm](https://coo1white.github.io/npi-pm-handbook/software/how-to/run-a-swarm/) (in Chinese).
+1. **Open three trial lines.** They write no code; they only use the product. All three angles are needed. For details, see step 6 of [Run a swarm](../how-to/run-a-swarm.md).
 2. **Find real "first-time users".** People who have never seen the code and never joined a review. The people who wrote the code know where the entry points are, so they cannot test "I can't find it".
 3. **Set clear limits for the docs-only agent**: no source code. Give it a few tasks to complete by following the docs, and have it record each step: the command, the output, and whether it matched the docs. It tests "are the docs and error messages good enough". Give it the source code and it will go around them.
 4. **All findings go onto one issue board**: remove duplicates, set severity (blocker / major / minor / suggestion), write steps to reproduce, assign an owner. Put them into the next round's task cards by severity.

@@ -9,7 +9,7 @@ source_sha: a6e8256552c4
 
 ## Look at it like a production line
 
-If you have worked on a production line, this is nothing new. The CT (cycle time) of a line equals the CT of its slowest station (see [Metrics](https://coo1white.github.io/npi-pm-handbook/hardware/reference/metrics/), in Chinese). However fast the stations before it are, what they make just waits in line in front of the bottleneck station.
+If you have worked on a production line, this is nothing new. The CT (cycle time) of a line equals the CT of its slowest station (see [Metrics](../../hardware/reference/metrics.md), in Chinese). However fast the stations before it are, what they make just waits in line in front of the bottleneck station.
 
 Draw software delivery as a line too:
 
@@ -47,15 +47,15 @@ The same as on a production line, in two directions: **raise the capacity of the
 
 ### Raise review capacity
 
-- **Hand all mechanical checks to CI.** People should not spend time on formatting, or on whether the tests ran. See [Use CI as a quality gate](https://coo1white.github.io/npi-pm-handbook/software/how-to/ci-as-quality-gate/) (in Chinese).
+- **Hand all mechanical checks to CI.** People should not spend time on formatting, or on whether the tests ran. See [Use CI as a quality gate](../how-to/ci-as-quality-gate.md).
 - **The lead agent checks against the completion criteria first** and gives the person a summary: whether each criterion is met, the evidence, and what is unsure. The person starts reading from the "unsure" part of the summary.
 - **Keep PRs small.** One card, one job, one folder. Review time for a small PR does not just shrink in proportion; it drops by a lot.
-- **Write the completion criteria up front.** The most expensive part of review is "guessing what the author wanted to do". If the task card says it clearly, that step disappears. So how well the [definition](../tutorial/01-define.md) and the [task card](https://coo1white.github.io/npi-pm-handbook/software/how-to/write-agent-task-card/) (in Chinese) are written directly decides how long review takes.
+- **Write the completion criteria up front.** The most expensive part of review is "guessing what the author wanted to do". If the task card says it clearly, that step disappears. So how well the [definition](../tutorial/01-define.md) and the [task card](../how-to/write-agent-task-card.md) are written directly decides how long review takes.
 
 ### Limit WIP
 
 - **The number of lines running at once is no more than what you can review in a day.**
-- **Only one line changes a code area at a time.** Avoid conflicts by queuing, not by merging afterwards (see [Run a swarm](https://coo1white.github.io/npi-pm-handbook/software/how-to/run-a-swarm/), in Chinese). Merging afterwards means understanding the intent of two lines at once. It is the most expensive work in review.
+- **Only one line changes a code area at a time.** Avoid conflicts by queuing, not by merging afterwards (see [Run a swarm](../how-to/run-a-swarm.md), in Chinese). Merging afterwards means understanding the intent of two lines at once. It is the most expensive work in review.
 - **Finish merging before opening new ones.** When one line is merged, open the next — instead of opening all the lines first.
 
 ## Why not just let the agents merge on their own?
@@ -65,7 +65,7 @@ You can let agents take on more and more of the checking, but the decision "merg
 1. After a merge, a person carries the consequences. The agent does not.
 2. "Solved the problem on the card" and "solved the user's problem" are not the same thing. An agent can check the first. The second needs you to know who the user is and where the product is going.
 
-There is one exception. For a repository with very low risk, where changes are easy to undo, a person can **make one decision** — merge automatically when CI is all green — and write that decision down. This handbook's repository works this way. It is still a human decision; it was just made once and written down, instead of being made every time. See [How humans and AI agents split the work](https://coo1white.github.io/npi-pm-handbook/core/explanation/humans-and-agents/) (in Chinese).
+There is one exception. For a repository with very low risk, where changes are easy to undo, a person can **make one decision** — merge automatically when CI is all green — and write that decision down. This handbook's repository works this way. It is still a human decision; it was just made once and written down, instead of being made every time. See [How humans and AI agents split the work](../../core/explanation/humans-and-agents.md).
 
 ## A way to check
 
@@ -77,4 +77,4 @@ Look at your project and ask three questions:
 
 If the third number is clearly bigger than the second, you are piling WIP in front of the bottleneck.
 
-On the other line, the match is: the hardware line's bottleneck station and line balancing — CT and the balance rate in [Metrics](https://coo1white.github.io/npi-pm-handbook/hardware/reference/metrics/) (in Chinese), and [Mass-production ramp-up](../../hardware/tutorial/06-ramp.md).
+On the other line, the match is: the hardware line's bottleneck station and line balancing — CT and the balance rate in [Metrics](../../hardware/reference/metrics.md), and [Mass-production ramp-up](../../hardware/tutorial/06-ramp.md).

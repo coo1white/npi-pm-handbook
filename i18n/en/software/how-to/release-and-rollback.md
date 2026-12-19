@@ -21,7 +21,7 @@ Software has one advantage over hardware: you can roll back. But not everything 
 | External interfaces, file formats | No: other people's scripts already read them | Write it in the `CHANGELOG`, keep the old format for a while |
 | Installers, notices and emails already sent | No | Look one more time before you send |
 
-One way to judge, the same as in [How humans and AI agents split the work](https://coo1white.github.io/npi-pm-handbook/core/explanation/humans-and-agents/) (in Chinese): **if it goes wrong, can you take it back before users are affected?** For the parts you cannot take back: go slower, make them smaller, and back up first.
+One way to judge, the same as in [How humans and AI agents split the work](../../core/explanation/humans-and-agents.md): **if it goes wrong, can you take it back before users are affected?** For the parts you cannot take back: go slower, make them smaller, and back up first.
 
 ## Before you start
 
@@ -123,4 +123,4 @@ In week 2 of beta, Kestrel ships 0.9.0. It adds "cost summed by project", and ad
 3. When a data format must change, why ship it in two versions? What does each version do?
 4. What three things must be written down for each batch of a staged rollout?
 
-On the hardware line, the counterpart is [Mass-production ramp-up](../../hardware/tutorial/06-ramp.md) and the effective point of an ECN (engineering change notice) (see [Materials and changes](https://coo1white.github.io/npi-pm-handbook/hardware/reference/materials-and-changes/), in Chinese). The difference: hardware that has shipped cannot be taken back, so its gates are set earlier. Software can roll back, but data migrations and external interfaces must be treated to the hardware standard.
+On the hardware line, the counterpart is [Mass-production ramp-up](../../hardware/tutorial/06-ramp.md) and the effective point of an ECN (engineering change notice) (see [Materials and changes](../../hardware/reference/materials-and-changes.md), in Chinese). The difference: hardware that has shipped cannot be taken back, so its gates are set earlier. Software can roll back, but data migrations and external interfaces must be treated to the hardware standard.

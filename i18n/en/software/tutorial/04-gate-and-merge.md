@@ -56,7 +56,7 @@ The installer was not yet signed. That item is a beta entry criterion and does n
 
 ## What the PM does
 
-1. **If CI is not green, do not go further.** Red means stop the line: fix first, then go on. No "merge it now and fix it later". For how to set up CI, see [Use CI as a quality gate](https://coo1white.github.io/npi-pm-handbook/software/how-to/ci-as-quality-gate/) (in Chinese).
+1. **If CI is not green, do not go further.** Red means stop the line: fix first, then go on. No "merge it now and fix it later". For how to set up CI, see [Use CI as a quality gate](../how-to/ci-as-quality-gate.md).
 2. **Have the lead agent write a check summary.** For each completion criterion, write met / not met / unsure, each with evidence. At the end, write the scope of change and what is unsure. A summary with no "unsure" section is sent back to be rewritten.
 3. **Start reading from "unsure".** Do not reread line by line what the machine already checked. A person looks at: does it solve the problem on the card, did it go outside its scope, are the trade-offs right?
 4. **Merge only when someone clearly says "merge".** "Looks good" or "thanks for the work" is not a merge instruction. The same goes for deleting, releasing and spending money. Write this rule in `AGENTS.md`.

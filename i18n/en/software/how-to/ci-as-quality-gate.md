@@ -58,4 +58,4 @@ CI can only check "things you can write a rule for". People still need to look a
 3. Why should the CI configuration be on the task card's "do not touch" list?
 4. Before a repository goes public for the first time, why must the secret scan cover the full history?
 
-On the hardware line, the counterpart is mistake-proofing and in-line inspection: the "stop the damage first, then find the cause, then prevent it from happening again" approach in [Handle a line abnormality](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/handle-line-abnormality/) (in Chinese).
+On the hardware line, the counterpart is mistake-proofing and in-line inspection: the "stop the damage first, then find the cause, then prevent it from happening again" approach in [Handle a line abnormality](../../hardware/how-to/handle-line-abnormality.md).

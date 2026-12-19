@@ -48,7 +48,7 @@ By Friday of week 4, before alpha, L1–L5, L7 and L8 were merged into the main 
 
 ## What the PM does
 
-1. **Assign work by the queue table.** Only one line changes a code area at a time. Avoid conflicts by queuing, not by merging afterwards. For details, see [Run a swarm](https://coo1white.github.io/npi-pm-handbook/software/how-to/run-a-swarm/) (in Chinese).
+1. **Assign work by the queue table.** Only one line changes a code area at a time. Avoid conflicts by queuing, not by merging afterwards. For details, see [Run a swarm](../how-to/run-a-swarm.md).
 2. **Look at four numbers every day**: how many lines are running, how many PRs are waiting for review, how many days the oldest PR has waited, and how many lines are stuck (and who each one is waiting for).
 3. **When the review queue is more than one day of review, stop opening new lines.** Review first, open lines later. Merge one line, then open the next.
 4. **Answer "stop and ask" questions the same day.** If you leave them, the agent is forced to guess, or the whole line just waits. If the answer is about a definition, write it in the decision log and link it from the card. Do not write a second copy in the card.

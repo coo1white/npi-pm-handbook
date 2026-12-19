@@ -73,4 +73,4 @@ See the [task card template](../reference/task-card-template.md). At a minimum, 
 3. What kinds of things should "Do not touch" list by default?
 4. The product definition already has the definition. Should the task card copy it or link to it? Why?
 
-On the hardware line, the counterpart is the [SOP (standard operating procedure) work instruction](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/write-sop/) (in Chinese). Both write down "how to do it, and to what standard" for the person who does the work, and keep the judgment with the person who writes it.
+On the hardware line, the counterpart is the [SOP (standard operating procedure) work instruction](../../hardware/how-to/write-sop.md). Both write down "how to do it, and to what standard" for the person who does the work, and keep the judgment with the person who writes it.

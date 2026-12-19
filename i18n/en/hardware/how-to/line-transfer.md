@@ -76,7 +76,7 @@ In the end, the local team must be able to take over the line. Before the on-sit
 
 - [Line transfer checklist](../reference/checklists/line-transfer.md)
 - Case: [Yield drops 3 points after a line transfer](../cases/yield-drop-after-transfer.md)
-- [Mass-production risk report](https://coo1white.github.io/npi-pm-handbook/core/how-to/mass-production-risk-report/) (in Chinese): a line transfer is itself a risk item; list it on its own
+- [Mass-production risk report](../../core/how-to/mass-production-risk-report.md): a line transfer is itself a risk item; list it on its own
 
 ## Check yourself
 

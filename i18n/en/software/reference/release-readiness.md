@@ -5,7 +5,7 @@ source_sha: f396fca8e89d
 
 # Release readiness checklist
 
-Go through this list item by item before a GA (general availability) release. Use it the same way as the hardware line's [MP readiness checklist](https://coo1white.github.io/npi-pm-handbook/hardware/reference/checklists/mp-readiness/) (in Chinese): every item is either ticked with evidence attached, or written into the open issues with an owner and a date, and the decision maker accepts the risk in writing (see [How to set stage gates](https://coo1white.github.io/npi-pm-handbook/core/explanation/stage-gates/), in Chinese).
+Go through this list item by item before a GA (general availability) release. Use it the same way as the hardware line's [MP readiness checklist](../../hardware/reference/checklists/mp-readiness.md): every item is either ticked with evidence attached, or written into the open issues with an owner and a date, and the decision maker accepts the risk in writing (see [How to set stage gates](../../core/explanation/stage-gates.md), in Chinese).
 
 Fill the blanks with your own project's numbers. For every number in the evidence, write **its source and time**.
 
@@ -55,4 +55,4 @@ Fill the blanks with your own project's numbers. For every number in the evidenc
 
 This handbook's repository also has a simple gate before the website is published: CI (continuous integration) is all green ([ci.yml](https://github.com/coo1white/npi-pm-handbook/blob/main/.github/workflows/ci.yml)), merging publishes the site, and changes are written in the [CHANGELOG](https://github.com/coo1white/npi-pm-handbook/blob/main/CHANGELOG.md) (in Chinese). It has only two dependencies. One of them, the site generator, stops critical maintenance on 2027-05-05. That is recorded in the [decision log](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md) (in Chinese), with an evaluation scheduled. This is a real case of the second item in the "Dependencies" section above.
 
-On the hardware line, the counterpart is the [MP readiness checklist](https://coo1white.github.io/npi-pm-handbook/hardware/reference/checklists/mp-readiness/) (in Chinese).
+On the hardware line, the counterpart is the [MP readiness checklist](../../hardware/reference/checklists/mp-readiness.md).

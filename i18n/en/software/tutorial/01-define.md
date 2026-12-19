@@ -28,13 +28,13 @@ If these three words are not defined, three agents will each make the decision f
     - Cost = the usage in the session record × the unit price the user enters in settings. For flat-rate subscribers, show the "equivalent pay-as-you-go cost" and mark it as an estimate.
     - Landed = the commits a session produced enter the main branch within 7 days and are not reverted (undone by a revert commit).
     - Session = one agent process, from start to exit. A dropped and reconnected session counts as the same session.
-3. **Write acceptance criteria for each feature**: testable, with a test method and a data source. Write them the same way as stage-gate exit criteria. See [How to set stage gates](https://coo1white.github.io/npi-pm-handbook/core/explanation/stage-gates/) (in Chinese).
+3. **Write acceptance criteria for each feature**: testable, with a test method and a data source. Write them the same way as stage-gate exit criteria. See [How to set stage gates](../../core/explanation/stage-gates.md).
 4. **Let reviewer agents look for gaps**: give the definition to one or two read-only AI agents. Their task: "List what is vague, contradictory or missing in this definition. Do not suggest new features." On Kestrel this found 9 items, and the PM accepted 6 (illustrative numbers). Which ones to accept is the PM's decision.
 5. **Set the exit criteria for the first two stage gates**: what alpha must prove, and what beta must prove. Write them now. Do not wait until the work is done.
 6. **Set up the basic project files**:
     - Issue board (the software version of the master issue list, used the same way as in [Run a MIL meeting](../../core/how-to/run-mil.md))
     - Decision log: one line per entry, date + one sentence ([example](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md), in Chinese)
-    - First version of `AGENTS.md` in the repository root: rules written for the agents. See [How humans and AI agents split the work](https://coo1white.github.io/npi-pm-handbook/core/explanation/humans-and-agents/) (in Chinese)
+    - First version of `AGENTS.md` in the repository root: rules written for the agents. See [How humans and AI agents split the work](../../core/explanation/humans-and-agents.md)
     - `CHANGELOG` ([example](https://github.com/coo1white/npi-pm-handbook/blob/main/CHANGELOG.md), in Chinese)
 7. **First version of the risk list**: at least three kinds — technical risk (different agents write session records in different formats, and the formats change), external dependency risk (the installer signing certificate, and app store review, both have a queue), and data risk (session records may hold sensitive information).
 
