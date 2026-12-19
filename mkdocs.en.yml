@@ -50,5 +50,14 @@ nav:
       - Run a MIL meeting and close issues: core/how-to/run-mil.md
       - Hardware–software crosswalk: core/reference/crosswalk.md
   - Hardware NPI:
+      - Tutorial:
+          - Overview: hardware/tutorial/index.md
+          - 1. Kickoff and requirements: hardware/tutorial/01-kickoff.md
+          - 2. Design review and DFM: hardware/tutorial/02-design-review.md
+          - 3. Build and FAT: hardware/tutorial/03-build-fat.md
+          - 4. Site installation and SAT: hardware/tutorial/04-install-sat.md
+          - 5. Trial run validation: hardware/tutorial/05-trial-run.md
+          - 6. Mass-production ramp-up: hardware/tutorial/06-ramp.md
+          - 7. Close-out and review: hardware/tutorial/07-closeout.md
       - How NPI phases map onto equipment delivery: hardware/explanation/npi-phases.md
   - Full site (Chinese): https://coo1white.github.io/npi-pm-handbook/
