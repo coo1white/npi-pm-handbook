@@ -63,7 +63,7 @@ Hardware version: [Materials and changes](https://coo1white.github.io/npi-pm-han
 | Hardware | Software | Note |
 |---|---|---|
 | MIL (master issue list) | Issue board | Same rules: one owner per issue, close only with evidence. See [Run a MIL meeting](../how-to/run-mil.md). |
-| FA/CA (failure analysis / corrective action), 8D | Blameless postmortem | Find the root cause in the system, not a person to blame. Hardware version: [Write a FACA report](https://coo1white.github.io/npi-pm-handbook/core/how-to/write-faca/) (in Chinese) |
+| FA/CA (failure analysis / corrective action), 8D | Blameless postmortem | Find the root cause in the system, not a person to blame. Hardware version: [Write a FACA report](../how-to/write-faca.md) |
 | SOP (standard operating procedure) | Runbook; AGENTS.md | AGENTS.md is an SOP written for AI agents. Hardware version: [Write an SOP](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/write-sop/) (in Chinese) |
 | On-site support | On-call | Someone who can act is reachable when the line, or the service, goes down |
 

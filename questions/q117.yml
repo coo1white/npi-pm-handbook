@@ -1,0 +1,14 @@
+id: q117
+dim: software
+type: open
+difficulty: 进阶
+lang: zh
+stem: 开放题：团队加了 6 个 AI 代理后，你用哪些指标判断交付是真的变好了还是在往下游推问题？请类比产线的 UPH、良率和 OEE 说明怎么读。
+reference: 要点：DORA 四项——部署频率、变更前置时间（速度），变更失败率、恢复时间（稳定）——要成对看，就像 OEE 不能只看一个因子；部署频率涨、失败率也涨，等于 UPH 冲上去良率掉下来。加代理后典型信号：部署频率没涨、前置时间变长说明 PR 在排队等评审，瓶颈在人；失败率上升说明评审跟不上。再看成本：每个合并 PR 的 AI 花费（类比单件成本）上升而合并数不变，说明返工和重试多；缓存命中率下降说明上下文反复花全价重读。读法：看至少 4 周趋势、口径不变、每个数带来源和时间；不把指标当考核目标，代理会朝着量的方向优化（比如把 PR 拆碎刷频率）。
+followup: 如果前置时间在变长，你第一步会限制什么？
+pages:
+- software/reference/delivery-metrics.md
+- software/explanation/review-is-the-bottleneck.md
+- hardware/reference/metrics.md
+source: handbook
+status: 待校验

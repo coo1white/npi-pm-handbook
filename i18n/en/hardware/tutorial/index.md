@@ -1,0 +1,35 @@
+---
+source: hardware/tutorial/index.md
+source_sha: 1e30b6de44b1
+---
+
+# Tutorial: walk through NPI with the Falcon line
+
+This section uses one **fictional project** to walk through the whole NPI (New Product Introduction) process. Each step explains: the goal of the step, what the PM (project manager) does, what must be delivered, and where things most often go wrong. After all seven steps, you should be able to lead a line on your own, from kickoff to mass production.
+
+## Project background (fictional)
+
+| Item | Details |
+|---|---|
+| Project name | Falcon line |
+| Us | Equipment maker T (a custom automation equipment maker that builds complete assembly and inspection lines) |
+| End customer | Customer A (a consumer-electronics brand) |
+| User | CM F (Customer A's contract manufacturer for assembly). The equipment is installed in CM F's overseas factory. |
+| Product | Phone mid-frame assembly: screw fastening + glue dispensing + pressure holding + AOI (automated optical inspection) of appearance |
+| Full line | Loading → screw fastening ×2 → dispensing → pressure holding → AOI → unloading / NG sorting, 6 stations |
+| Targets | UPH (units per hour) ≥ 600 (CT, cycle time, ≤ 6 s), FPY (first pass yield) ≥ 99.0%, OEE (overall equipment effectiveness) ≥ 85%, CPK (process capability index) ≥ 1.33 |
+| Quantity | First batch of 4 lines; ramp up to full output within 6 weeks of mass production |
+| Key milestones | DR (design review) week 3 · FAT (factory acceptance test) week 10 · shipment week 11 · SAT (site acceptance test) week 14 · mass production week 16 |
+
+## Seven steps
+
+1. [Kickoff and requirements](01-kickoff.md): turn what the customer says into a specification you can accept against
+2. [Design review and DFM](02-design-review.md): can it be done, what does it cost, and where must the product change
+3. [Build and FAT](03-build-fat.md): bring out every problem in your own factory
+4. [Site installation and SAT](04-install-sat.md): move to the customer's site and prove it again
+5. [Trial run validation](05-trial-run.md): support the customer's build and run with real material
+6. [Mass-production ramp-up](06-ramp.md): from "it runs" to "it runs stably", from 300 UPH to 600 UPH
+7. [Close-out and review](07-closeout.md): hand over, get paid, and keep the lessons
+
+!!! tip "How to read this"
+    Read it in order the first time, to see the whole picture. After that, jump to the [how-to guides](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/) (in Chinese) when you need to know how to do a specific thing, and go to the [reference](https://coo1white.github.io/npi-pm-handbook/hardware/reference/) (in Chinese) to copy templates.

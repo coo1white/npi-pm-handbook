@@ -31,10 +31,10 @@
 
 ## 栏目
 
-- [教程](tutorial/index.md)：跟着虚构项目 Kestrel 走一遍
-- [操作指南](how-to/index.md)：写任务卡、跑蜂群、设 CI 质量门
-- [参考](reference/index.md)：发布准备度检查表、任务卡模板
+- [教程](tutorial/index.md)：跟着虚构项目 Kestrel 走完 7 步，从定义到复盘
+- [操作指南](how-to/index.md)：写任务卡、跑蜂群、设 CI 质量门、发布与回滚、处理线上故障、单仓多项目、可核对的进度报告
+- [参考](reference/index.md)：发布准备度检查表、任务卡模板、PR 评审检查表、AGENTS.md 模板、交付指标
 - [原理](explanation/index.md)：为什么瓶颈从写代码移到了验收
-- [案例](cases/index.md)：进度报错了
+- [案例](cases/index.md)：进度报错了、两个代理同时改一个文件、同一条规则散在五处
 
 另一条线里对应的是……[硬件 NPI 教程：跟着 Falcon 线走一遍](../hardware/tutorial/index.md)。

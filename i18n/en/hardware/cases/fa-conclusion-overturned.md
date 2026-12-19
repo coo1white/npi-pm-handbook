@@ -1,0 +1,47 @@
+---
+source: hardware/cases/fa-conclusion-overturned.md
+source_sha: 779551b1132b
+---
+
+# An FA conclusion is overturned
+
+> Tags: trial run · FACA · root-cause thinking · R5
+
+## Situation
+
+During PVT (Production Validation Test), the customer reported that a batch of products had missing screws. The on-site engineer gave a conclusion the same day: "The operator did not place the part fully in position, so the machine drove the screw into nothing." The FACA (failure analysis and corrective action) draft was already written. The action was "more training". The PM (project manager) had to send the report to the customer the next morning.
+
+## Decision
+
+The PM could sign and send it right away (time was short, and the on-site engineer was experienced). Or the PM could check the evidence first.
+
+Reading the draft, the PM saw two things that did not fit:
+
+1. If the part was not in position, the machine's in-position sensor should have raised an alarm. Why was there no alarm?
+2. The missing screws all happened within 3 hours. If it was an operator problem, why did it not happen before or after those 3 hours?
+
+A report the PM signs goes straight to the customer. If the conclusion is wrong, the action is wrong, and the problem will happen again. And next time the customer will not trust our reports. The PM decided to delay by half a day and check on the line in person.
+
+## What we did
+
+1. We pulled the machine logs for those 3 hours. The in-position sensor signal was normal. The screwing motion did run. But the torque curve was **a flat line**: the screw never arrived.
+2. We checked the screw feeder. A bent screw was stuck in the feed tube. It blocked the screws behind it, so the machine was "screwing" air.
+3. Why was there no alarm? The machine only checked "screwing motion finished". It did not check "does the torque curve have a rising part".
+4. Why did it recover after 3 hours? An operator heard an odd noise and tapped the tube a few times. The jam shook loose. The operator did not report it.
+5. We rewrote the FACA:
+    - Occurrence cause (why the defect happened): bent screws were mixed into incoming material, and they blocked the feed tube.
+    - Escape cause (why the defect was not caught): the machine did not check the torque curve, so an empty drive was judged OK.
+    - Actions: check for a rising part in the torque curve (no rise = NG, with an alarm); add a screw-present sensor at the feed outlet; report the bad incoming material to the customer.
+6. In the report to the customer, we added one sentence: "Our first judgment was an operator problem. After further log analysis, we corrected it to a gap in the machine's detection. The evidence is below."
+
+## Result
+
+- The customer accepted the report and spoke positively about how we corrected the conclusion.
+- After the actions were in place, the same problem did not come back (0 recurrences).
+- We rolled the fix out to similar equipment: the machines on two other screwing projects also got the torque-curve check.
+
+## Lessons learned
+
+- **What we did right**: we tested the conclusion with evidence, not with experience. We said openly that the conclusion had been corrected.
+- **Principle**: when "the operator did not do it right" shows up as a root cause, always ask one more question: **why did the system let them get it wrong without an alarm?**
+- **The PM's role**: the PM may not know the technology better than the engineers. But the PM is the last check: every conclusion must point to evidence.
