@@ -1,0 +1,20 @@
+id: q114
+dim: software
+type: single
+difficulty: 基础
+lang: zh
+stem: 下面哪一句进度汇报最「可核对」？
+options:
+  A: 进展顺利，最近提交很多，导出功能基本完成
+  B: 主分支本周新增 23 个提交
+  C: 主分支本周新增 23 个提交（远端主分支，不含合并提交，周四 14:10 拉取）
+  D: 据开发者说，主分支本周新增了二十多个提交
+answer:
+- C
+explanation: 可核对的数字有五部分：什么、数值、口径、来源、时间，别人照着能查到同样的数。A 没有数；B 缺口径、来源和时间，看不出是不是从旧的本地副本数的；D 是转述，没有源头。
+followup: 汇报结果和人知道的情况矛盾时，你第一步做什么？
+pages:
+- software/how-to/verifiable-progress-report.md
+- software/cases/stale-progress-report.md
+source: handbook
+status: 待校验

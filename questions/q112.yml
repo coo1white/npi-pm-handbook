@@ -1,0 +1,22 @@
+id: q112
+dim: software
+type: multi
+difficulty: 进阶
+lang: zh
+stem: 线上出了一级故障，你在 30 分钟内发第一份通知。通知里必须说清哪些？（选 3 个）
+options:
+  A: 现象和影响范围：哪些用户、哪个版本、从什么时候开始
+  B: 已做的动作，例如已回滚到上一版
+  C: 根本原因和责任人
+  D: 下一次更新的时间
+answer:
+- A
+- B
+- D
+explanation: 第一份通知说现象、影响范围、已做的动作、下一次更新时间，和硬件现场异常通知一样。30 分钟内根因通常还没查清，没核实的只能写「目前怀疑……，正在验证」；复盘也不追责，C 既做不到也不该写。
+followup: 软件故障找变化点，你会先查哪几类？
+pages:
+- software/how-to/handle-incident.md
+- hardware/how-to/handle-line-abnormality.md
+source: handbook
+status: 待校验

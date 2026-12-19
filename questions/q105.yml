@@ -1,0 +1,20 @@
+id: q105
+dim: software
+type: single
+difficulty: 进阶
+lang: zh
+stem: 并行开发第 3 周，有 3 个代理空着，开发者想把剩下的 L6、L7、L8 一起开起来。现在等评审的 PR 有 4 个，最老的等了 2 天；三个人一天能认真评审约 5 个（数字为示意）。L7 要改的 core/pricing/ 正被 L3 改着。你怎么安排？
+options:
+  A: 三条全开。代理空着就是浪费，评审慢一点没关系
+  B: 先评审积压的 PR；队列降下来后，按排队表开线，L7 等 L3 合并后再开
+  C: 开 L7 和 L8，让它们和正在跑的线各自改，最后统一解决合并冲突
+  D: 再加 3 个代理专门做评审，然后三条全开
+answer:
+- B
+explanation: 开线数由评审能力决定，不由代理数决定，空着的代理不是浪费，堆着没人看的 PR 才是（A 错）。同一区域靠排队避免冲突，事后合并要同时读懂两条线的意图，最贵（C 错）。代理可以先对照完成标准查，但合不合由人决定，人的评审能力没有增加（D 错）。
+followup: 你每天会看哪几个数，来判断要不要停开新线？
+pages:
+- software/tutorial/03-parallel.md
+- software/explanation/review-is-the-bottleneck.md
+source: handbook
+status: 待校验

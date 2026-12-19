@@ -1,0 +1,22 @@
+id: q106
+dim: software
+type: multi
+difficulty: 进阶
+lang: zh
+stem: L3 刚合并。主代理给你发来一份待办清单。下面哪些动作必须等人明确说「做」才能执行？（选 2 个）
+options:
+  A: 删除 4 个已经合并的线的远端分支
+  B: 对照任务卡的完成标准，给 L5 的 PR 写一份摘要
+  C: 为 macOS 签名开通付费的构建机
+  D: 在 L5 自己的分支上修复刚失败的测试
+answer:
+- A
+- C
+explanation: 合并、发布、删除、花钱四类动作都等人明确说。A 是删除，分支已合并也要人核对后说「删」；C 是花钱。写对照摘要（B）和在自己分支上修测试（D）是代理的日常工作，不需要等。
+followup: 「看起来不错」算不算合并指令？你会怎么把这条规则写进 AGENTS.md？
+pages:
+- software/tutorial/04-gate-and-merge.md
+- software/how-to/ci-as-quality-gate.md
+- core/explanation/humans-and-agents.md
+source: handbook
+status: 待校验

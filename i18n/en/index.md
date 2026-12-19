@@ -1,6 +1,6 @@
 ---
 source: index.md
-source_sha: 15e7f82f1b04
+source_sha: 8382fc43edb3
 ---
 
 # Loopbook (English)
@@ -16,7 +16,7 @@ The handbook has one shared PM core and two lines of work.
 | Part | What it covers | Status |
 |---|---|---|
 | **PM core** | Skills that work on any project: issue lists (MIL), schedules, FA/CA (failure analysis / corrective action) reports, risk reports, meetings, templates, glossary | Some pages in English |
-| **Hardware line** | NPI (New Product Introduction) for 3C (consumer electronics) automation lines. A fictional project, the "Falcon line", is followed in 7 steps from kickoff to ramp-up and close-out. | Mostly in Chinese |
+| **Hardware line** | NPI (New Product Introduction) for 3C (consumer electronics) automation lines. A fictional project, the "Falcon line", is followed in 7 steps from kickoff to ramp-up and close-out. | Tutorial in English; other pages mostly in Chinese |
 | **Software line** | Shipping software with AI coding agents, followed through a fictional project, "Kestrel" | Coming soon |
 
 The two lines use different words for many of the same ideas. The [hardware ↔ software crosswalk](core/reference/crosswalk.md) maps one to the other: for example, DVT ↔ beta, ECN ↔ PR review, MIL ↔ issue board.
@@ -28,12 +28,18 @@ The two lines use different words for many of the same ideas. The [hardware ↔ 
 | [Run a MIL meeting and drive issues to closure](core/how-to/run-mil.md) | PM core |
 | [Hardware ↔ software crosswalk](core/reference/crosswalk.md) | PM core |
 | [How NPI phases line up with equipment delivery](hardware/explanation/npi-phases.md) | Hardware line |
+| [Tutorial: walk through NPI with the Falcon line](hardware/tutorial/index.md) (overview + 7 steps, from kickoff to close-out) | Hardware line |
+| [Write a FACA report](core/how-to/write-faca.md) | PM core |
+| [Build a project schedule](core/how-to/build-schedule.md) | PM core |
+| [Run a customer meeting in English](core/how-to/english-customer-meeting.md) | PM core |
+| [Why issues never seem to close](core/explanation/closed-loop.md) | PM core |
+| [Root-cause thinking](core/explanation/root-cause-thinking.md) | PM core |
+| [Cases](hardware/cases/index.md) (5 real-world situations, from a yield stuck at 92% to a line transfer) | Hardware line |
 
 ## Main Chinese sections
 
 These are in Chinese for now:
 
-- [Falcon line tutorial, 7 steps](https://coo1white.github.io/npi-pm-handbook/hardware/tutorial/) (in Chinese)
 - [Hardware how-to guides](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/) (in Chinese)
 - [Hardware reference: checklists, metrics, standards](https://coo1white.github.io/npi-pm-handbook/hardware/reference/) (in Chinese)
 - [Templates: MIL, FACA, weekly report, minutes, risk report](https://coo1white.github.io/npi-pm-handbook/core/reference/templates/) (in Chinese)
