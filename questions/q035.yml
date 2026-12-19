@@ -17,6 +17,6 @@ standards:
 - OCP
 - ASHRAE TC 9.9
 pages:
-- extension/ai-server.md
+- hardware/extension/ai-server.md
 source: notion
 status: 待校验

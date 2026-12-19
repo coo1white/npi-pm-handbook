@@ -14,7 +14,7 @@ answer:
 explanation: contained（已围堵）和 closed（已关闭）是两回事。说清现状，再给下次更新的日期。
 followup: What does "containment" include in your case?
 pages:
-- reference/english-phrases.md
-- how-to/write-faca.md
+- core/reference/english-phrases.md
+- core/how-to/write-faca.md
 source: handbook
 status: 待校验

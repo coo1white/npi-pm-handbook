@@ -16,7 +16,7 @@ followup: AIAG-VDA 新版和旧版 FMEA 有什么区别？
 standards:
 - AIAG-VDA FMEA
 pages:
-- reference/quality-tools.md
-- how-to/mass-production-risk-report.md
+- hardware/reference/quality-tools.md
+- core/how-to/mass-production-risk-report.md
 source: notion
 status: 待校验

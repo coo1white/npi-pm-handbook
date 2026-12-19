@@ -1,0 +1,20 @@
+id: q099
+dim: software
+type: single
+difficulty: 进阶
+lang: zh
+stem: 你同时调度 4 个 AI 编码代理。其中两张任务卡都要改 core/pricing/ 文件夹，代理说可以各自开分支同时改，最后再合并。你怎么安排？
+options:
+  A: 同意，两个分支同时改，最后由主代理负责解决合并冲突，速度最快
+  B: 排队：第二张卡等第一张合并进主分支后再开始，其余区域的线照常并行
+  C: 把两张卡合成一张大卡交给一个代理，一个 PR 一次改完
+  D: 让两个代理各自改，谁先通过 CI 就合谁的，另一个直接关掉重做
+answer:
+- B
+explanation: 一个代码区域一次只由一条线改，冲突靠排队避免。A 的事后合并要同时读懂两条线的意图，是评审里最贵的工作；C 让 PR 变大、难评审，且违背一卡一事；D 浪费一整条线的产出，还可能丢掉更好的那个方案。
+followup: 你用什么方式让所有人（和代理）随时知道哪个区域正被哪条线占用？
+pages:
+- software/how-to/run-a-swarm.md
+- software/explanation/review-is-the-bottleneck.md
+source: handbook
+status: 待校验

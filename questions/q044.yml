@@ -16,7 +16,7 @@ followup: 如果今天给不出根因，你怎么回？
 standards:
 - 8D
 pages:
-- reference/english-phrases.md
-- how-to/write-faca.md
+- core/reference/english-phrases.md
+- core/how-to/write-faca.md
 source: notion
 status: 待校验

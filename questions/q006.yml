@@ -16,7 +16,7 @@ followup: 查的这两天里，在途的货流到客户那边怎么办？
 standards:
 - 8D
 pages:
-- how-to/write-faca.md
-- how-to/handle-line-abnormality.md
+- core/how-to/write-faca.md
+- hardware/how-to/handle-line-abnormality.md
 source: notion
 status: 待校验

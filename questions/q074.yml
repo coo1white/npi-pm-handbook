@@ -14,7 +14,7 @@ answer:
 explanation: 管理层只有一分钟：先给结论和状态，再给需要他们做的决定。细节放附件，不要把流水账当周报。
 followup: 黄灯和红灯的标准你怎么定？
 pages:
-- reference/templates/weekly-report.md
-- how-to/english-customer-meeting.md
+- core/reference/templates/weekly-report.md
+- core/how-to/english-customer-meeting.md
 source: handbook
 status: 待校验

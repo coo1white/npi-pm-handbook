@@ -9,7 +9,7 @@ followup: 老板要你第一周就给客户一个新日期，你怎么办？
 standards:
 - PMBOK
 pages:
-- how-to/build-schedule.md
-- how-to/run-mil.md
+- core/how-to/build-schedule.md
+- core/how-to/run-mil.md
 source: handbook
 status: 待校验

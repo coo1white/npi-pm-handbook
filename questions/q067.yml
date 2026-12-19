@@ -16,7 +16,7 @@ followup: 关键料只靠 IQC 抽样够不够？还要什么？
 standards:
 - ANSI/ASQ Z1.4
 pages:
-- reference/quality-tools.md
-- reference/materials-and-changes.md
+- hardware/reference/quality-tools.md
+- hardware/reference/materials-and-changes.md
 source: handbook
 status: 待校验

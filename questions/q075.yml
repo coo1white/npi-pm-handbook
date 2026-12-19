@@ -14,7 +14,7 @@ answer:
 explanation: 争论谁的问题不如设计一个能区分的实验：换件、对调、记录信号。用数据结束争论，并定下时间。
 followup: 验证结果出来了，输的一方不服怎么办？
 pages:
-- how-to/run-mil.md
-- explanation/root-cause-thinking.md
+- core/how-to/run-mil.md
+- core/explanation/root-cause-thinking.md
 source: handbook
 status: 待校验

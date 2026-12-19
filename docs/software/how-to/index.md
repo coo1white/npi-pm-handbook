@@ -1,0 +1,14 @@
+# 操作指南
+
+一件事怎么做。假设你已经知道这件事是什么、为什么要做，这里只讲**步骤**。不清楚背景的先看[教程](../tutorial/index.md)或[原理](../explanation/index.md)。
+
+| 我要… | 看这页 | 配套模板 |
+|---|---|---|
+| 把一件事交给 AI 代理去做 | [给 AI 代理写任务卡](write-agent-task-card.md) | [任务卡模板](../reference/task-card-template.md) |
+| 同时调度多个 AI 代理 | [跑一次蜂群](run-a-swarm.md) | [任务卡模板](../reference/task-card-template.md) |
+| 让机器先挡住明显的错 | [把 CI 当质量门](ci-as-quality-gate.md) | — |
+| 推动一堆问题关闭 | [开 MIL 会并推动闭环](../../core/how-to/run-mil.md)（通用） | [MIL 模板](../../core/reference/templates/mil.md) |
+| 出了事故写复盘 | [写一份 FACA 报告](../../core/how-to/write-faca.md)（通用） | — |
+| 准备正式发布 | — | [发布准备度检查表](../reference/release-readiness.md) |
+
+另一条线里对应的是……[硬件线的操作指南](../../hardware/how-to/index.md)。

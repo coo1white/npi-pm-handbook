@@ -14,7 +14,7 @@ answer:
 explanation: 撤场是我方决定的，A 在事实面前站不住，只会伤关系；C 让客户在最着急的时候没有回音；D 只有态度没有动作。B 当天给事实、止血动作和时间表，之后用撤场标准从根上解决。
 followup: 你们的撤场标准里会写哪几条？谁来签字？
 pages:
-- cases/handover-after-site-exit.md
-- how-to/overseas-site-delivery.md
+- hardware/cases/handover-after-site-exit.md
+- hardware/how-to/overseas-site-delivery.md
 source: handbook
 status: 待校验

@@ -16,6 +16,6 @@ followup: 漏液测试的判定标准谁定？漏了之后整柜怎么处理？
 standards:
 - ASHRAE TC 9.9
 pages:
-- extension/ai-server.md
+- hardware/extension/ai-server.md
 source: notion
 status: 待校验

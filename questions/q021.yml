@@ -14,7 +14,7 @@ answer:
 explanation: 先一对一弄清卡在哪；资源问题就带着 build 影响数据找对方经理对齐优先级；谈不拢再升级。
 followup: 讲一个你在弱矩阵里推动不归你管的人的真实例子。
 pages:
-- how-to/run-mil.md
-- how-to/team-and-training.md
+- core/how-to/run-mil.md
+- core/how-to/team-and-training.md
 source: notion
 status: 待校验

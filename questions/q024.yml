@@ -16,6 +16,6 @@ followup: 讲一次真实的停线经历。
 standards:
 - IPC-A-610
 pages:
-- how-to/handle-line-abnormality.md
+- hardware/how-to/handle-line-abnormality.md
 source: notion
 status: 待校验

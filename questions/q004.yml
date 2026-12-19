@@ -14,7 +14,7 @@ answer:
 explanation: 先排除便宜的原因：良率数据是现成的，10 分钟就能看返修和重测有没有吃产能；line balance 要几天，放第二步。
 followup: 如果瓶颈站的 cycle time 正常，UPH 还是上不去呢？
 pages:
-- tutorial/06-ramp.md
-- reference/metrics.md
+- hardware/tutorial/06-ramp.md
+- hardware/reference/metrics.md
 source: notion
 status: 待校验

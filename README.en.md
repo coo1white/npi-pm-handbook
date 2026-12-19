@@ -1,8 +1,8 @@
-# NPI Project Manager Handbook for 3C Automation Lines
+# Loopbook
 
 [中文](README.md) · **English**
 
-An open, free handbook for **NPI project managers** on consumer-electronics (3C) automation lines: how to plan a schedule, run MIL meetings, write FA/CA reports, report to customers in English, run DFM reviews, take cost out and write SOPs, from new-product introduction to stable mass production.
+Loopbook (formerly the NPI PM Handbook) is an open, free handbook for **project managers** on consumer-electronics (3C) automation lines: how to plan a schedule, run MIL meetings, write FA/CA reports, report to customers in English, run DFM reviews, take cost out and write SOPs, from new-product introduction to stable mass production.
 
 **Website:** <https://coo1white.github.io/npi-pm-handbook/> (searchable, mobile-friendly). An English overview of the site is at <https://coo1white.github.io/npi-pm-handbook/en/>.
 
@@ -12,7 +12,7 @@ The content is written in Chinese, with English terms given on first use and a d
 
 - Project managers and project engineers at equipment makers and automation integrators who want a structured pass over the whole NPI flow
 - Process, equipment or quality engineers moving into project management
-- Anyone preparing for a 3C automation or manufacturing PM interview: 97 scenario questions and about 90 flashcards, with in-browser quiz and spaced repetition
+- Anyone preparing for a 3C automation or manufacturing PM interview: 103 scenario questions and about 90 flashcards, with in-browser quiz and spaced repetition
 
 ## What is inside
 

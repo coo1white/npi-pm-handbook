@@ -14,6 +14,6 @@ answer:
 explanation: 可迁移能力 + 承认差距 + 具体行动。空泛的「学习能力强」没有证据，A 会让面试官觉得你不懂行。
 followup: 具体说一个你已经补上的服务器知识点。
 pages:
-- extension/ai-server.md
+- hardware/extension/ai-server.md
 source: notion
 status: 待校验

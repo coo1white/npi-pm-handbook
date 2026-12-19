@@ -14,6 +14,6 @@ answer:
 explanation: 长交期物料和 ECN 后的新版物料到不了是补不回来的，其他项还能在 build 前几天补救。
 followup: 你怎么提前发现物料要出问题？shortage list 怎么追？
 pages:
-- how-to/build-schedule.md
+- core/how-to/build-schedule.md
 source: notion
 status: 待校验

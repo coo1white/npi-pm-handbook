@@ -7,7 +7,7 @@ stem: 'Open question: In English, give a 1-minute weekly status update to the cu
 reference: 'Reference structure: overall status first ("We are one week behind on the SAT"); the reason in one sentence; what we are doing about it (actions, owners, dates); what we need from the customer (e.g. sample parts by Friday); the next milestone and when you will update them. Keep sentences short, give dates, avoid "maybe" and "try".'
 followup: 'Now handle the customer''s follow-up: "Why didn''t you tell us earlier?"'
 pages:
-- how-to/english-customer-meeting.md
-- reference/english-phrases.md
+- core/how-to/english-customer-meeting.md
+- core/reference/english-phrases.md
 source: handbook
 status: 待校验

@@ -14,6 +14,6 @@ answer:
 explanation: 结案最怕的是问题没移交就散伙。开着的问题要有人接，教训要写进下一个项目会用的检查表，不然复盘白做。
 followup: 复盘会怎么开才不变成互相指责？
 pages:
-- tutorial/07-closeout.md
+- hardware/tutorial/07-closeout.md
 source: handbook
 status: 待校验

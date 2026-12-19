@@ -7,7 +7,7 @@ stem: 开放题：讲一次你推动一个跨部门问题从发现到关闭的�
 reference: 参考结构（STAR）：背景（什么问题、影响多大，最好有数字）→ 你的角色和任务 → 行动（怎么定 owner、怎么用数据推动、遇到阻力怎么升级）→ 结果（关闭日期、指标改善前后对比）→ 固化（改了什么流程或检查表）。关键：要有数字、要讲你自己做了什么，而不是「我们」。
 followup: 如果重来一次，你会在哪一步做得更早？
 pages:
-- how-to/run-mil.md
-- explanation/closed-loop.md
+- core/how-to/run-mil.md
+- core/explanation/closed-loop.md
 source: handbook
 status: 待校验

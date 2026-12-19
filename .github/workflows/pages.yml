@@ -28,7 +28,13 @@ jobs:
       - run: python scripts/audit.py
         env:
           AUDIT_EXTRA_WORDS: ${{ secrets.AUDIT_EXTRA_WORDS }}
+      - run: python scripts/check_cards.py
+      - run: python scripts/qb/build.py
+      - run: python scripts/check_links.py
+      - run: python scripts/i18n_check.py
+      # 顺序不能反：中文站构建清空 site/，英文站再写进 site/en/
       - run: mkdocs build --strict
+      - run: mkdocs build --strict -f mkdocs.en.yml
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

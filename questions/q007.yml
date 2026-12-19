@@ -19,6 +19,6 @@ standards:
 - J-STD-001
 - IPC-A-610
 pages:
-- reference/smt-inspection.md
+- hardware/reference/smt-inspection.md
 source: notion
 status: 待校验

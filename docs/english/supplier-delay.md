@@ -83,6 +83,6 @@
 
 ## 相关
 
-- [英文客户沟通句式](../reference/english-phrases.md)：「有风险」「已延误」的汇报句式
-- [排项目进度计划](../how-to/build-schedule.md)：关键物料延误时怎么调计划
-- [物料与变更管理速查](../reference/materials-and-changes.md)
+- [英文客户沟通句式](../core/reference/english-phrases.md)：「有风险」「已延误」的汇报句式
+- [排项目进度计划](../core/how-to/build-schedule.md)：关键物料延误时怎么调计划
+- [物料与变更管理速查](../hardware/reference/materials-and-changes.md)

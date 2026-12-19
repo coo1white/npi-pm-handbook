@@ -16,6 +16,6 @@ followup: 父子序号的数据从哪个系统来？
 standards:
 - OCP
 pages:
-- extension/ai-server.md
+- hardware/extension/ai-server.md
 source: notion
 status: 待校验

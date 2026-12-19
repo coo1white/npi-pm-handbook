@@ -16,7 +16,7 @@ followup: 阈值为什么是 3 和 5？你会怎么按产量调？
 standards:
 - IPC-A-610
 pages:
-- how-to/handle-line-abnormality.md
-- reference/standards.md
+- hardware/how-to/handle-line-abnormality.md
+- hardware/reference/standards.md
 source: notion
 status: 待校验

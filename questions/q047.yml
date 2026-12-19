@@ -18,7 +18,7 @@ standards:
 - AIAG-VDA FMEA
 - IPC-7525
 pages:
-- explanation/closed-loop.md
-- how-to/run-mil.md
+- core/explanation/closed-loop.md
+- core/how-to/run-mil.md
 source: notion
 status: 待校验

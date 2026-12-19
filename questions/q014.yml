@@ -17,7 +17,7 @@ standards:
 - AIAG SPC
 - AIAG MSA
 pages:
-- reference/metrics.md
-- reference/quality-tools.md
+- hardware/reference/metrics.md
+- hardware/reference/quality-tools.md
 source: notion
 status: 待校验

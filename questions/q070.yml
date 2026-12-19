@@ -14,7 +14,7 @@ answer:
 explanation: 范围变更要走正式流程：评估影响、书面确认费用和交期。口头答应、先做再说都会变成最后结算时的扯皮。
 followup: 客户说这个功能「本来就应该有」，你怎么回？
 pages:
-- reference/materials-and-changes.md
-- how-to/build-schedule.md
+- hardware/reference/materials-and-changes.md
+- core/how-to/build-schedule.md
 source: handbook
 status: 待校验

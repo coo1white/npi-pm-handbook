@@ -14,6 +14,6 @@ answer:
 explanation: 说实话（演示版）+ 来源（产线上手工做过的事）+ 落地计划（一条线试跑 2 周）。「行业最佳实践」是空话。
 followup: 试跑 2 周你看哪几个指标来判断它有没有用？
 pages:
-- how-to/english-customer-meeting.md
+- core/how-to/english-customer-meeting.md
 source: notion
 status: 待校验

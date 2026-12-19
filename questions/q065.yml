@@ -18,6 +18,6 @@ followup: 临时加的全检什么时候可以撤？
 standards:
 - 8D
 pages:
-- how-to/handle-line-abnormality.md
+- hardware/how-to/handle-line-abnormality.md
 source: handbook
 status: 待校验

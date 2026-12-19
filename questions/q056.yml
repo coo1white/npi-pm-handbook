@@ -14,7 +14,7 @@ answer:
 explanation: 平衡率 = (5+6+8+5+6)/(8×5) = 30/40 = 75%。最慢的第 3 站（8 秒）决定整线 CT，理论 UPH = 3600/8 = 450。
 followup: 把第 3 站拆成两站后，平衡率和 UPH 变成多少？
 pages:
-- reference/metrics.md
-- cases/uph-gap-before-buyoff.md
+- hardware/reference/metrics.md
+- hardware/cases/uph-gap-before-buyoff.md
 source: handbook
 status: 待校验
