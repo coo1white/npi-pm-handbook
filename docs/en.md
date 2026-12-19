@@ -15,8 +15,8 @@ The scope comes from a typical job description for a "PM, 3C automation equipmen
 | Copy while you work | Templates (MIL, FACA, weekly report, minutes, risk report, SOP), checklists (technical review, FAT/SAT buy-off, MP readiness), metric formulas (UPH, OEE, FPY…), a Chinese–English glossary, quality tools, SMT and test-station basics, industry standards | [Reference](hardware/reference/index.md) |
 | Why it works this way | How NPI phases map onto equipment delivery, why issues never seem to close, root-cause thinking, the cost structure of an equipment project | [Explanation](hardware/explanation/index.md) |
 | Real situations | Anonymized cases written as situation → judgement → action → retrospective, e.g. a UPH gap one week before customer buy-off, or a 3-point yield drop after a line transfer | [Cases](hardware/cases/index.md) |
-| Workplace English | Scenario-based phrases for supplier delays, meetings, status reports and email, with common mistakes and exercises | [Workplace English](english/index.md), [customer phrases](core/reference/english-phrases.md), [glossary](core/reference/glossary.md) |
-| Practice | 103 scenario questions with interviewer follow-ups and about 90 flashcards. Quiz and spaced repetition (FSRS) run in the browser: no account, no install | [Online quiz](quiz/index.md) |
+| Workplace English | Scenario-based phrases for supplier delays, customer FACA calls on a yield drop, responding to a customer concern (fix it now, or ask for time honestly), meetings, status reports and email, with common mistakes and exercises | [Workplace English](english/index.md), [customer phrases](core/reference/english-phrases.md), [glossary](core/reference/glossary.md) |
+| Practice | 117 scenario questions with interviewer follow-ups and 170 flashcards. Quiz and spaced repetition (FSRS) run in the browser: no account, no install | [Online quiz](quiz/index.md) |
 
 ## How it is built
 
