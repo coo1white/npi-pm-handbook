@@ -20,9 +20,9 @@ hide:
 
 <div class="hb-stats">
   <div><b>7</b><span>步教程，跟一条线走到量产</span></div>
-  <div><b>10</b><span>篇操作指南，每篇带模板</span></div>
-  <div><b>93</b><span>道情境题，含面试官追问</span></div>
-  <div><b>88</b><span>张自测卡，间隔复习</span></div>
+  <div><b>12</b><span>篇操作指南，每篇带模板</span></div>
+  <div><b>103</b><span>道情境题，含面试官追问</span></div>
+  <div><b>112</b><span>张自测卡，间隔复习</span></div>
 </div>
 
 </div>

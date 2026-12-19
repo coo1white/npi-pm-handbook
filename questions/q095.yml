@@ -1,0 +1,22 @@
+id: q095
+dim: npi
+type: multi
+difficulty: 基础
+lang: zh
+stem: 转产拆机前冻结基线，下面哪些应该存档？（选 3 个）
+options:
+  A: 车间温湿度、气压、电压
+  B: 程序和参数的完整备份，带版本号和校验值
+  C: 编号封存的金样和极限样品，随设备带走
+  D: 原线供应商的报价单
+answer:
+- A
+- B
+- C
+explanation: 环境、程序参数、金样都是搬过去以后要逐项对比的东西，拆了就再也测不到了。环境最容易漏，搬到湿热地区时影响最大。报价单（D）和复现原线表现无关。
+followup: 基线里你会放最近几周的数据？为什么要按班次存？
+pages:
+- hardware/how-to/line-transfer.md
+- hardware/reference/checklists/line-transfer.md
+source: handbook
+status: 待校验

@@ -21,3 +21,5 @@
 | 用英文开客户会 | [主持英文客户会议](../../core/how-to/english-customer-meeting.md) | [会议纪要](../../core/reference/templates/meeting-minutes.md) |
 | 评估量产风险 | [写量产风险报告](../../core/how-to/mass-production-risk-report.md) | [量产风险报告](../../core/reference/templates/risk-report.md) |
 | 带人、分任务 | [产线培训与小团队统筹](../../core/how-to/team-and-training.md) | — |
+| 把一条线搬到海外工厂 | [把产线转移到海外工厂](line-transfer.md) | [转产检查表](../reference/checklists/line-transfer.md) |
+| 派人去海外现场、安排撤场 | [海外现场交付与驻场](overseas-site-delivery.md) | [量产准备度](../reference/checklists/mp-readiness.md) |

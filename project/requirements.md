@@ -21,6 +21,7 @@
 | R11 | 产线操作培训、人员培训、沉淀项目经验 | `core/how-to/team-and-training.md`；`hardware/cases/` | `pm.tsv` | 🟡 |
 | R12 | 小型团队统筹：日常管理、任务分配、进度复盘 | `core/how-to/team-and-training.md`；`core/explanation/humans-and-agents.md` | `pm.tsv` | 🟡 |
 | R13 | 工程报表：进度计划、工程报表、FACA 报告熟练制作 | `core/reference/templates/`（全部）；`hardware/reference/metrics.md` | `npi.tsv` | ✅ |
+| R18 | （来源：海外外派 NPI / 转产 PM 岗位 JD）产线转移（转产）与海外现场交付：基线冻结、拆机运输清关、复机对比验证、客户再认证、驻场与撤场移交 | `hardware/how-to/line-transfer.md`、`hardware/how-to/overseas-site-delivery.md`；`hardware/reference/checklists/line-transfer.md`；`hardware/cases/yield-drop-after-transfer.md`、`handover-after-site-exit.md`；`hardware/tutorial/04-install-sat.md` | `npi.tsv` `pm.tsv` | ✅ |
 
 ## 软件线（来源：维护者用 AI 代理做软件产品的实践，脱敏）
 
@@ -47,5 +48,5 @@
 ## 下一批（待排期）
 
 - R11/R12 补充：带教计划模板、技能矩阵（Skill Matrix）模板
-- 更多案例：客诉 8D 往返、海外现场（越南/印度）交付、设备 ECN 变更管控
+- 更多案例：客诉 8D 往返、设备 ECN 变更管控（海外现场交付已由 R18 覆盖）
 - 英文：一场完整 weekly review 的逐字示例

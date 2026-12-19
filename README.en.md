@@ -12,7 +12,7 @@ The content is written in Chinese, with English terms given on first use and a d
 
 - Project managers and project engineers at equipment makers and automation integrators who want a structured pass over the whole NPI flow
 - Process, equipment or quality engineers moving into project management
-- Anyone preparing for a 3C automation or manufacturing PM interview: 93 scenario questions and about 90 flashcards, with in-browser quiz and spaced repetition
+- Anyone preparing for a 3C automation or manufacturing PM interview: 103 scenario questions and about 90 flashcards, with in-browser quiz and spaced repetition
 
 ## What is inside
 

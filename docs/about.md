@@ -16,6 +16,7 @@
 | SOP、量产风险报告 | [写 SOP](hardware/how-to/write-sop.md)、[写量产风险报告](core/how-to/mass-production-risk-report.md) |
 | 现场异常处理、产线管控 | [处理现场异常](hardware/how-to/handle-line-abnormality.md) |
 | 人员培训、小团队统筹 | [产线培训与小团队统筹](core/how-to/team-and-training.md) |
+| 转产、海外现场交付（来自海外外派岗位 JD） | [把产线转移到海外工厂](hardware/how-to/line-transfer.md)、[海外现场交付与驻场](hardware/how-to/overseas-site-delivery.md) |
 
 ## 脱敏约定
 
