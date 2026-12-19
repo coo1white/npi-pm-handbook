@@ -11,7 +11,7 @@ A MIL (Master Issue List; some companies call it a Machine Issue List or an Open
 
 ## Required MIL fields
 
-See the [MIL template](https://coo1white.github.io/npi-pm-handbook/core/reference/templates/mil/) (in Chinese). At a minimum, each row needs:
+See the [MIL template](../reference/templates/mil.md). At a minimum, each row needs:
 
 - ID
 - date found

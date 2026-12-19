@@ -13,10 +13,10 @@ After the first draft of the concept, the process team found two problems. The s
 
 ## What the PM does
 
-1. **Run the technical design review**: go through the [technical design review checklist](https://coo1white.github.io/npi-pm-handbook/hardware/reference/checklists/tech-review/) (in Chinese) item by item: cycle time allocation, accuracy chain (tolerance stack-up), station layout, changeover, safety, maintenance.
+1. **Run the technical design review**: go through the [technical design review checklist](../reference/checklists/tech-review.md) item by item: cycle time allocation, accuracy chain (tolerance stack-up), station layout, changeover, safety, maintenance.
 2. **Assess feasibility**: give a conclusion for each key process: "proven solution exists / needs validation (by DOE (design of experiments) or sample builds) / high risk". Put the items that need validation **into the schedule**. Do not wait until FAT (factory acceptance test) to find out.
-3. **Give DFM/DFA (design for manufacturing / design for assembly) feedback to the customer**: collect the difficulties caused by the product design (hole positions, locating datums, glue paths) into a DFM report. Make suggestions and let the customer decide whether to change the product. See [Do a DFM/DFA review](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/dfm-dfa-review/) (in Chinese).
-4. **Break down the cost**: split it into BOM (bill of materials), outsourced machining, labor hours, travel and on-site work, and risk reserve, and look for places to cut cost. See [Do cost analysis and cost-down](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/cost-down/) (in Chinese).
+3. **Give DFM/DFA (design for manufacturing / design for assembly) feedback to the customer**: collect the difficulties caused by the product design (hole positions, locating datums, glue paths) into a DFM report. Make suggestions and let the customer decide whether to change the product. See [Do a DFM/DFA review](../how-to/dfm-dfa-review.md).
+4. **Break down the cost**: split it into BOM (bill of materials), outsourced machining, labor hours, travel and on-site work, and risk reserve, and look for places to cut cost. See [Do cost analysis and cost-down](../how-to/cost-down.md).
 5. **DR (Design Review)**: pass the internal review first, then review with the customer. Once the customer signs, the design is frozen. **From then on, every change goes through an ECN (engineering change notice).**
 
 ## Deliverables
