@@ -228,6 +228,12 @@ nav:
       - 教程:
           - software/tutorial/index.md
           - 1. 定义产品和验收标准: software/tutorial/01-define.md
+          - 2. 拆任务与开线: software/tutorial/02-cards-and-lines.md
+          - 3. 并行开发: software/tutorial/03-parallel.md
+          - 4. CI 把关与合并: software/tutorial/04-gate-and-merge.md
+          - 5. alpha / beta 试用: software/tutorial/05-alpha-beta.md
+          - 6. 发布 RC 与正式版: software/tutorial/06-release.md
+          - 7. 复盘: software/tutorial/07-retro.md
       - 操作指南:
           - software/how-to/index.md
           - 给 AI 代理写任务卡: software/how-to/write-agent-task-card.md

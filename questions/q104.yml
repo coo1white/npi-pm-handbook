@@ -1,0 +1,20 @@
+id: q104
+dim: software
+type: single
+difficulty: 基础
+lang: zh
+stem: 5 个只读审查代理交回 23 条建议。本轮那一句话是「第 4 周 alpha 时，3 名内部用户能装上，看到自己上个月每个会话的花费和落地情况」。界面审查代理建议加一张「按项目分组」的图表，写得很好，两名开发者都想做。你怎么处理？
+options:
+  A: 挑进本轮。好建议越早做越好，反正代理有空
+  B: 进 Issue 看板标「候选」，本轮只挑能推进那一句话的建议
+  C: 直接删掉。不在本轮范围，留着只会分散注意力
+  D: 让提建议的界面审查代理顺手把图表做了，它已经看过代码，最快
+answer:
+- B
+explanation: 挑建议只看能不能推进本轮那一句话，图表不推进 alpha（A 错）。没挑中的进看板，下一轮不用再审一遍（C 错）。审查代理是只读的，让它改代码，几个代理会互相干扰，挑选也不在 PM 手里了（D 错）。
+followup: 首批你会开几条线？这个数由什么决定？
+pages:
+- software/tutorial/02-cards-and-lines.md
+- software/how-to/write-agent-task-card.md
+source: handbook
+status: 待校验
