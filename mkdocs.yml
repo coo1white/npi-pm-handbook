@@ -97,6 +97,8 @@ nav:
       - 写 SOP 作业指导书: how-to/write-sop.md
       - 写量产风险报告: how-to/mass-production-risk-report.md
       - 产线培训与小团队统筹: how-to/team-and-training.md
+      - 把产线转移到海外工厂: how-to/line-transfer.md
+      - 海外现场交付与驻场: how-to/overseas-site-delivery.md
   - 参考:
       - reference/index.md
       - 指标速查: reference/metrics.md
@@ -119,6 +121,7 @@ nav:
           - 技术方案检讨: reference/checklists/tech-review.md
           - FAT/SAT 验收: reference/checklists/buyoff.md
           - 量产准备度: reference/checklists/mp-readiness.md
+          - 转产: reference/checklists/line-transfer.md
   - 原理:
       - explanation/index.md
       - NPI 阶段怎么对上设备交付: explanation/npi-phases.md
@@ -131,6 +134,8 @@ nav:
       - 良率卡在 92%: cases/yield-stuck-at-92.md
       - FA 结论被推翻: cases/fa-conclusion-overturned.md
       - 验收前一周的 UPH 缺口: cases/uph-gap-before-buyoff.md
+      - 转产后良率掉了 3 个点: cases/yield-drop-after-transfer.md
+      - 驻场撤了，线就停了: cases/handover-after-site-exit.md
   - 职场英语:
       - english/index.md
       - 供应商与物料:
