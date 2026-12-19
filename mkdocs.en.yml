@@ -47,8 +47,16 @@ plugins:
 nav:
   - Home: index.md
   - Shared core:
-      - Run a MIL meeting and close issues: core/how-to/run-mil.md
-      - Hardware–software crosswalk: core/reference/crosswalk.md
+      - How-to:
+          - Run a MIL meeting and close issues: core/how-to/run-mil.md
+          - Write a FACA report: core/how-to/write-faca.md
+          - Build a project schedule: core/how-to/build-schedule.md
+          - Run a customer meeting in English: core/how-to/english-customer-meeting.md
+      - Reference:
+          - Hardware–software crosswalk: core/reference/crosswalk.md
+      - Explanation:
+          - Why issues never seem to close: core/explanation/closed-loop.md
+          - Root-cause thinking: core/explanation/root-cause-thinking.md
   - Hardware NPI:
       - Tutorial:
           - Overview: hardware/tutorial/index.md
@@ -60,4 +68,11 @@ nav:
           - 6. Mass-production ramp-up: hardware/tutorial/06-ramp.md
           - 7. Close-out and review: hardware/tutorial/07-closeout.md
       - How NPI phases map onto equipment delivery: hardware/explanation/npi-phases.md
+      - Cases:
+          - hardware/cases/index.md
+          - Yield stuck at 92%: hardware/cases/yield-stuck-at-92.md
+          - An FA conclusion is overturned: hardware/cases/fa-conclusion-overturned.md
+          - A UPH gap one week before acceptance: hardware/cases/uph-gap-before-buyoff.md
+          - Yield drops 3 points after a line transfer: hardware/cases/yield-drop-after-transfer.md
+          - The on-site team left, and the line stopped: hardware/cases/handover-after-site-exit.md
   - Full site (Chinese): https://coo1white.github.io/npi-pm-handbook/

@@ -1,6 +1,6 @@
 ---
 source: index.md
-source_sha: 15e7f82f1b04
+source_sha: 8382fc43edb3
 ---
 
 # Loopbook (English)
@@ -29,6 +29,12 @@ The two lines use different words for many of the same ideas. The [hardware ↔ 
 | [Hardware ↔ software crosswalk](core/reference/crosswalk.md) | PM core |
 | [How NPI phases line up with equipment delivery](hardware/explanation/npi-phases.md) | Hardware line |
 | [Tutorial: walk through NPI with the Falcon line](hardware/tutorial/index.md) (overview + 7 steps, from kickoff to close-out) | Hardware line |
+| [Write a FACA report](core/how-to/write-faca.md) | PM core |
+| [Build a project schedule](core/how-to/build-schedule.md) | PM core |
+| [Run a customer meeting in English](core/how-to/english-customer-meeting.md) | PM core |
+| [Why issues never seem to close](core/explanation/closed-loop.md) | PM core |
+| [Root-cause thinking](core/explanation/root-cause-thinking.md) | PM core |
+| [Cases](hardware/cases/index.md) (5 real-world situations, from a yield stuck at 92% to a line transfer) | Hardware line |
 
 ## Main Chinese sections
 

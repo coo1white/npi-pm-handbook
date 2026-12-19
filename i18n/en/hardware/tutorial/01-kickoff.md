@@ -24,7 +24,7 @@ Customer A's equipment engineer sent an ERS (Equipment Requirement Specification
 - [ ] Line-by-line reply to the ERS (Compliance Matrix: for each line, write "meets / partly meets / does not meet + explanation")
 - [ ] Q&A list and the customer's replies
 - [ ] Draft acceptance criteria (definitions and test methods for UPH, yield, CPK, GR&R (gauge repeatability & reproducibility) and OEE (overall equipment effectiveness))
-- [ ] Project master schedule v0.1 (see [Build a project schedule](https://coo1white.github.io/npi-pm-handbook/core/how-to/build-schedule/) (in Chinese))
+- [ ] Project master schedule v0.1 (see [Build a project schedule](../../core/how-to/build-schedule.md))
 - [ ] Project organization and RACI
 - [ ] Risk list v0.1
 

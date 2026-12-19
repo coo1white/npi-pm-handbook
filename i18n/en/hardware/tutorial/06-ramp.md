@@ -22,7 +22,7 @@ The ramp-up plan: 300 UPH (units per hour) in week 1, +100 each week, 600 in wee
 ## How the Falcon line handled it
 
 - Jams: an anti-stacking guide was added to the vibratory bowl track. Jams went down from 12 per shift to 2. A standby reel position was added for reel changes, and the stop for a reel change went down from 3 minutes to 30 seconds.
-- Yield: most of the remaining NG was glue squeezing out after pressure holding. A DOE (design of experiments) tuned the holding time and pressure, and yield reached 99.2%. For the way of thinking behind this, see the case [Yield stuck at 92%](https://coo1white.github.io/npi-pm-handbook/hardware/cases/yield-stuck-at-92/) (in Chinese).
+- Yield: most of the remaining NG was glue squeezing out after pressure holding. A DOE (design of experiments) tuned the holding time and pressure, and yield reached 99.2%. For the way of thinking behind this, see the case [Yield stuck at 92%](../cases/yield-stuck-at-92.md).
 - In week 5 the line reached 610 UPH, with OEE at 86% for a full week in a row.
 
 ## Check yourself

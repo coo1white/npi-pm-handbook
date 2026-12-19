@@ -28,7 +28,7 @@ The lead time of the purchased servo motors went from 4 weeks to 8 weeks. After 
 
 ## How the Falcon line handled it
 
-- Torque variation: FA (failure analysis) found a size deviation in the screw heads of one batch, plus screwdriver bit wear. The bit replacement interval was changed from every 50,000 screws to every 20,000, and real-time judgment of the torque curve was added. CPK reached 1.52. The work was written up as a FACA (failure analysis & corrective action) report; see [Write a FACA report](https://coo1white.github.io/npi-pm-handbook/core/how-to/write-faca/) (in Chinese).
+- Torque variation: FA (failure analysis) found a size deviation in the screw heads of one batch, plus screwdriver bit wear. The bit replacement interval was changed from every 50,000 screws to every 20,000, and real-time judgment of the torque curve was added. CPK reached 1.52. The work was written up as a FACA (failure analysis & corrective action) report; see [Write a FACA report](../../core/how-to/write-faca.md).
 - Material delay: first, replica parts made by us were used to run UPH and stability. When the real material arrived, yield and CPK were run on it. The FAT report states the two parts clearly and separately.
 
 !!! warning "Open issues at FAT"
