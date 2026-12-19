@@ -29,10 +29,10 @@ We chose 3, and in the short term we also did 1. The reasons: option 2 would not
     - The alarm-handling checklist existed only in Chinese. It was a file on a computer, not posted on the machine.
     - While our team was on site, our engineers handled every alarm. The local technicians had only watched; they had never done it themselves.
 3. **Completed the handover:**
-    - Using a [skill matrix](https://coo1white.github.io/npi-pm-handbook/core/how-to/team-and-training/) (in Chinese), we filled the key skills on every shift. For each skill, a local person had to **handle it themselves at least twice** while our on-site engineer watched.
+    - Using a [skill matrix](../../core/how-to/team-and-training.md), we filled the key skills on every shift. For each skill, a local person had to **handle it themselves at least twice** while our on-site engineer watched.
     - We translated the alarm-handling checklist into English and the local language. The customer's technicians checked it, and we posted it next to the machine.
     - We agreed on remote support: respond to a night-shift alarm within 30 minutes, and log in remotely when needed (with access approved in advance).
-4. **Set exit criteria together with the customer**, signed by both sides. See section 5, "Exit criteria", in [Overseas site delivery and on-site support](https://coo1white.github.io/npi-pm-handbook/hardware/how-to/overseas-site-delivery/) (in Chinese).
+4. **Set exit criteria together with the customer**, signed by both sides. See section 5, "Exit criteria", in [Overseas site delivery and on-site support](../how-to/overseas-site-delivery.md).
 
 ## Result
 
