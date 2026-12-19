@@ -35,6 +35,10 @@
 | S4 | 把 CI 当质量门：哪些检查挡合并、失败了谁处理 | `software/how-to/ci-as-quality-gate.md` | `software.tsv` | ⬜ |
 | S5 | 判断能不能发布：发布就绪检查、回滚方案、带风险发布的书面通道 | `software/reference/release-readiness.md`；`core/explanation/stage-gates.md` | `software.tsv` | ⬜ |
 | S6 | 理解代理时代的瓶颈在评审和判断，并从真实翻车里复盘 | `software/explanation/review-is-the-bottleneck.md`；`software/cases/stale-progress-report.md` | `software.tsv` | ⬜ |
+| S7 | 发布一个版本并能回滚：回滚条件发布前写好、不可逆改动拆开发、灰度放量 | `software/how-to/release-and-rollback.md`；`software/reference/release-readiness.md`、`delivery-metrics.md`；`software/cases/two-agents-one-file.md` | `software.tsv` | 🟡 |
+| S8 | 处理线上故障：先止血（回滚）、30 分钟内通知、找变化点、复盘并写进检查 | `software/how-to/handle-incident.md`；`software/reference/delivery-metrics.md` | `software.tsv` | 🟡 |
+| S9 | 管单仓多项目：一次改动一个文件夹、分阶段搬迁、公开文件夹单向发布、首次公开前扫完整历史 | `software/how-to/monorepo.md`；`software/reference/agents-md-template.md`、`pr-review-checklist.md`；`software/cases/rule-in-five-places.md` | `software.tsv` | 🟡 |
+| S10 | 进度报告可核对：汇报前取最新数据、数字带来源和时间、矛盾先核实 | `software/how-to/verifiable-progress-report.md`；`software/cases/stale-progress-report.md` | `software.tsv` | 🟡 |
 
 ## 题库与练习
 

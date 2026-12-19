@@ -10,5 +10,9 @@
 | 推动一堆问题关闭 | [开 MIL 会并推动闭环](../../core/how-to/run-mil.md)（通用） | [MIL 模板](../../core/reference/templates/mil.md) |
 | 出了事故写复盘 | [写一份 FACA 报告](../../core/how-to/write-faca.md)（通用） | — |
 | 准备正式发布 | — | [发布准备度检查表](../reference/release-readiness.md) |
+| 发一个版本，出了问题能退回 | [发布一个版本并能回滚](release-and-rollback.md) | [发布准备度检查表](../reference/release-readiness.md) |
+| 线上出了故障 | [处理线上故障](handle-incident.md) | [5 行复盘实例](https://github.com/coo1white/npi-pm-handbook/blob/main/project/lessons.md) |
+| 几个项目放在一个仓库里 | [单仓多项目怎么管](monorepo.md) | [AGENTS.md 模板](../reference/agents-md-template.md) |
+| 让进度报告经得起核对 | [进度报告怎么做到可核对](verifiable-progress-report.md) | [项目周报模板](../../core/reference/templates/weekly-report.md)（通用） |
 
 另一条线里对应的是……[硬件线的操作指南](../../hardware/how-to/index.md)。

@@ -1,0 +1,20 @@
+id: q113
+dim: software
+type: single
+difficulty: 进阶
+lang: zh
+stem: 团队打算把私有的单仓库里 docs-public/ 这个文件夹开源。下面哪种做法最稳？
+options:
+  A: 把整个仓库设成公开，再把不想公开的文件夹删掉
+  B: 扫一遍 docs-public/ 当前文件里的密钥，没有就直接把这个文件夹推到公开仓库
+  C: 先把 docs-public/ 的历史单独提出来，对提出来的完整历史扫密钥和敏感词；之后只从单仓库单向发布，不在公开仓库直接改
+  D: 公开后让外部贡献者直接在公开仓库改，维护者定期把改动同步回单仓库
+answer:
+- C
+explanation: 删掉的文件和提交历史里的密钥，公开后任何人都能翻到（A、B 只看了当前状态）。扫的对象要和真正发出去的东西完全一样，所以扫提出来的那份历史。D 让两边都能改，很快不一致；外部 PR 应搬回单仓库再重新发布。
+followup: 扫描发现三个月前提交过一个接口密钥，后来删了。第一步做什么？
+pages:
+- software/how-to/monorepo.md
+- software/how-to/ci-as-quality-gate.md
+source: handbook
+status: 待校验
