@@ -233,16 +233,25 @@ nav:
           - 给 AI 代理写任务卡: software/how-to/write-agent-task-card.md
           - 跑一次蜂群: software/how-to/run-a-swarm.md
           - 把 CI 当质量门: software/how-to/ci-as-quality-gate.md
+          - 发布一个版本并能回滚: software/how-to/release-and-rollback.md
+          - 处理线上故障: software/how-to/handle-incident.md
+          - 单仓多项目怎么管: software/how-to/monorepo.md
+          - 进度报告怎么做到可核对: software/how-to/verifiable-progress-report.md
       - 参考:
           - software/reference/index.md
           - 发布准备度检查表: software/reference/release-readiness.md
           - 给 AI 代理的任务卡模板: software/reference/task-card-template.md
+          - PR 评审检查表: software/reference/pr-review-checklist.md
+          - AGENTS.md 模板: software/reference/agents-md-template.md
+          - 交付指标: software/reference/delivery-metrics.md
       - 原理:
           - software/explanation/index.md
           - 为什么瓶颈从写代码移到了验收: software/explanation/review-is-the-bottleneck.md
       - 案例:
           - software/cases/index.md
           - 进度报错了: software/cases/stale-progress-report.md
+          - 两个代理同时改一个文件: software/cases/two-agents-one-file.md
+          - 同一条规则散在五处: software/cases/rule-in-five-places.md
   - 职场英语:
       - english/index.md
       - 供应商与物料:

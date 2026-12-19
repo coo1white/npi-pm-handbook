@@ -1,0 +1,20 @@
+id: q110
+dim: software
+type: single
+difficulty: 进阶
+lang: zh
+stem: Kestrel 要发 0.9.0，这一版给本地数据库加了一列，并开始往新列里写数据。发布准备度检查表都过了。你最该先改的是什么？
+options:
+  A: 不用改，检查表过了就可以按灰度计划放量，出问题再回滚
+  B: 拆成两版：0.9.0 只读新列、仍写旧格式，稳定后 0.9.1 再开始写新列，发第二版前再备份
+  C: 跳过灰度直接全量发，数据库改动越早统一越好
+  D: 让 AI 代理在发布后盯着报错，发现问题自己写修复并直接发版
+answer:
+- B
+explanation: 数据格式变化往往不能回滚：新版写过的数据旧版可能读不了，A 的「出问题再回滚」会失效。拆成两版后，第二版出问题退回第一版仍能读所有数据。C 放大了不可逆的风险；D 把发布交给了代理，而且线上边查边修本身就是新的改动。
+followup: 这一版的回滚阈值你会写成什么？谁说了算？
+pages:
+- software/how-to/release-and-rollback.md
+- software/reference/release-readiness.md
+source: handbook
+status: 待校验
