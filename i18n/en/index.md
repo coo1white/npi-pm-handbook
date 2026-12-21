@@ -7,7 +7,7 @@ source_sha: 8382fc43edb3
 
 An open, free handbook for project managers (PMs) who take a new product from first build to stable delivery. No account, no install.
 
-The handbook is written in Chinese. Chinese is the source of truth. This English site is a full translation of the core, the hardware line and the software line. A few parts are still Chinese only (listed below), on the [Chinese site](https://coo1white.github.io/npi-pm-handbook/). A browser translator works on those pages.
+The handbook is written in Chinese. Chinese is the source of truth. This English site is a full translation of the core, the hardware line and the software line. A few parts are still Chinese only (listed below), on the [Chinese site](https://yokoten.app/). A browser translator works on those pages.
 
 ## How the handbook is organized
 
@@ -23,10 +23,10 @@ The two lines use different words for many of the same ideas. The [hardware ↔ 
 
 ## Still in Chinese only
 
-- [Chinese–English glossary](https://coo1white.github.io/npi-pm-handbook/core/reference/glossary/) (already lists the English term for each entry)
-- [Workplace English](https://coo1white.github.io/npi-pm-handbook/english/) (written for Chinese speakers learning English)
-- [Online quiz and flashcards](https://coo1white.github.io/npi-pm-handbook/quiz/)
-- [AI server extension](https://coo1white.github.io/npi-pm-handbook/hardware/extension/ai-server/)
+- [Chinese–English glossary](https://yokoten.app/core/reference/glossary/) (already lists the English term for each entry)
+- [Workplace English](https://yokoten.app/english/) (written for Chinese speakers learning English)
+- [Online quiz and flashcards](https://yokoten.app/quiz/)
+- [AI server extension](https://yokoten.app/hardware/extension/ai-server/)
 
 ## How it is built
 

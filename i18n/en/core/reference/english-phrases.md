@@ -7,7 +7,7 @@ source_sha: 8230003c10e5
 
 Grouped by situation. These are phrases people really use on site and in meetings: simple, direct, no detours.
 
-For the full wording of a situation, common mistakes and practice, see [Workplace English](https://coo1white.github.io/npi-pm-handbook/english/) (in Chinese).
+For the full wording of a situation, common mistakes and practice, see [Workplace English](https://yokoten.app/english/) (in Chinese).
 
 ## Running a meeting
 

@@ -4,7 +4,7 @@
 
 Loopbook (formerly the NPI PM Handbook) is an open, free handbook for **project managers** on consumer-electronics (3C) automation lines: how to plan a schedule, run MIL meetings, write FA/CA reports, report to customers in English, run DFM reviews, take cost out and write SOPs, from new-product introduction to stable mass production.
 
-**Website:** <https://coo1white.github.io/npi-pm-handbook/> (searchable, mobile-friendly). An English overview of the site is at <https://coo1white.github.io/npi-pm-handbook/en/>.
+**Website:** <https://yokoten.app/> (searchable, mobile-friendly). An English overview of the site is at <https://yokoten.app/en/>.
 
 The content is written in Chinese, with English terms given on first use and a dedicated workplace-English section.
 

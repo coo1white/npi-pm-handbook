@@ -9,7 +9,7 @@ INHERIT: mkdocs.yml
 
 site_name: Loopbook
 site_description: An open handbook for project managers - a shared PM core plus two lines, 3C automation-line NPI and software delivery with AI agents. This English site is a partial translation; the Chinese site is the source of truth.
-site_url: https://coo1white.github.io/npi-pm-handbook/en/
+site_url: https://yokoten.app/en/
 docs_dir: i18n/en
 site_dir: site/en
 edit_uri: edit/main/i18n/en/
@@ -35,7 +35,7 @@ hooks: []
 # 样式不复制一份：直接用中文站构建出来的 site/assets/theme.css（同一个域名下的绝对路径）。
 # 代价：单独 `mkdocs serve -f mkdocs.en.yml` 预览时没有自定义样式；换域名时这里和 extra.alternate 一起改。
 extra_css:
-  - /npi-pm-handbook/assets/theme.css
+  - /assets/theme.css
 extra_javascript: []
 
 # 英文站不要旧网址跳转（redirects 只属于中文站）
@@ -152,4 +152,4 @@ nav:
           - The progress report was wrong: software/cases/stale-progress-report.md
           - Two agents change one file: software/cases/two-agents-one-file.md
           - One rule in five places: software/cases/rule-in-five-places.md
-  - Full site (Chinese): https://coo1white.github.io/npi-pm-handbook/
+  - Full site (Chinese): https://yokoten.app/
