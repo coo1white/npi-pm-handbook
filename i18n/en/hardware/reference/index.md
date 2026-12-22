@@ -20,6 +20,6 @@ Look things up and copy them while you work. This section does not explain why (
 ## Often used from the shared core
 
 - [Templates](../../core/reference/templates/index.md): MIL, FACA, weekly report, meeting minutes, mass-production risk report
-- [Chinese–English glossary](https://coo1white.github.io/npi-pm-handbook/core/reference/glossary/) (in Chinese)
+- [Chinese–English glossary](https://yokoten.app/core/reference/glossary/) (in Chinese)
 - [English phrases for customer communication](../../core/reference/english-phrases.md)
 - [Hardware–software crosswalk](../../core/reference/crosswalk.md): what each hardware phase matches in software

@@ -15,4 +15,4 @@ Real situations, with names and details changed. Every case uses the same struct
 | [Yield drops 3 points after a line transfer](yield-drop-after-transfer.md) | Line transfer, side-by-side comparison | Freezing the baseline, root-cause analysis |
 | [The on-site team left, and the line stopped](handover-after-site-exit.md) | Overseas site, handover | Training, exit criteria, customer communication |
 
-Want to add a case? Copy the [case template](https://coo1white.github.io/npi-pm-handbook/hardware/cases/_template/) (in Chinese), rewrite it following the [anonymization rules](https://coo1white.github.io/npi-pm-handbook/about/) (in Chinese), and open a PR (pull request).
+Want to add a case? Copy the [case template](https://yokoten.app/hardware/cases/_template/) (in Chinese), rewrite it following the [anonymization rules](https://yokoten.app/about/) (in Chinese), and open a PR (pull request).

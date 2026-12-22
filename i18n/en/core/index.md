@@ -23,7 +23,7 @@ This part of the handbook holds what both kinds of project share. The [hardware 
 ## Before you read
 
 - Most pages here were taken out of the hardware line, so **the examples lean toward hardware for now**. To see what matches on the software side, check the [hardware ↔ software crosswalk](reference/crosswalk.md) first.
-- For terms, the [Chinese–English glossary](https://coo1white.github.io/npi-pm-handbook/core/reference/glossary/) (in Chinese, with English terms) is the reference. Both lines share it.
+- For terms, the [Chinese–English glossary](https://yokoten.app/core/reference/glossary/) (in Chinese, with English terms) is the reference. Both lines share it.
 
 ## Find by type
 

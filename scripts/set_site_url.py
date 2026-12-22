@@ -2,8 +2,8 @@
 """换网址：把站点根地址从旧的换成新的，一条命令改完所有写死的地方。
 
 用法：
-  python scripts/set_site_url.py https://loopbook.coolwhite.us/            # 改
-  python scripts/set_site_url.py https://loopbook.coolwhite.us/ --check    # 只列出会改哪些地方
+  python scripts/set_site_url.py https://yokoten.app/            # 改
+  python scripts/set_site_url.py https://yokoten.app/ --check    # 只列出会改哪些地方
 
 只改这些文件：mkdocs.yml、mkdocs.en.yml、README.md、README.en.md、i18n/en/**/*.md。
 旧地址从 mkdocs.yml 的 site_url 读，所以改完再跑一次不会重复改。

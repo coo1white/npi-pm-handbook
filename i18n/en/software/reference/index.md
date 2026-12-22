@@ -15,7 +15,7 @@ Templates, checklists and comparison tables. Ready to use. These pages do not ex
 | Write a rule file for AI agents | [AGENTS.md template](agents-md-template.md) |
 | See whether delivery is fast, stable and affordable | [Delivery metrics](delivery-metrics.md) |
 | Match hardware and software ideas one to one | [Hardware ↔ software crosswalk](../../core/reference/crosswalk.md) (shared core) |
-| Chinese–English terms | [Glossary](https://coo1white.github.io/npi-pm-handbook/core/reference/glossary/) (in Chinese, shared core) |
+| Chinese–English terms | [Glossary](https://yokoten.app/core/reference/glossary/) (in Chinese, shared core) |
 
 ## A real small project to look at
 
