@@ -7,7 +7,7 @@
 INHERIT: mkdocs.yml
 
 site_name: Loopbook
-site_description: An open handbook for project managers - a shared PM core plus two lines, 3C automation-line NPI and software delivery with AI agents. Translated from the Chinese site, which is the source of truth.
+site_description: "An open handbook for project managers: a shared PM core, 3C automation-line NPI, and software delivery with AI agents. Translated from Chinese."   # 不超过 160 个字符，再长搜索结果里会被截
 site_url: https://yokoten.app/en/
 docs_dir: i18n/en
 site_dir: site/en
@@ -70,7 +70,7 @@ nav:
           - core/how-to/index.md
           - Build a project schedule: core/how-to/build-schedule.md
           - Manage a change: core/how-to/change-control.md
-          - Run a MIL meeting and close issues: core/how-to/run-mil.md
+          - Run a MIL meeting and drive issues to closure: core/how-to/run-mil.md
           - Write a FACA report: core/how-to/write-faca.md
           - Write a mass-production risk report: core/how-to/mass-production-risk-report.md
           - Run a customer meeting in English: core/how-to/english-customer-meeting.md
@@ -87,7 +87,7 @@ nav:
               - Weekly report: core/reference/templates/weekly-report.md
               - Meeting minutes: core/reference/templates/meeting-minutes.md
               - Mass-production risk report: core/reference/templates/risk-report.md
-              - Skill matrix and check sheet: core/reference/templates/skill-matrix.md
+              - Skill matrix and test sheet: core/reference/templates/skill-matrix.md
           - Chinese–English glossary: core/reference/glossary.md
           - English phrases for customer communication: core/reference/english-phrases.md
           - Hardware–software crosswalk: core/reference/crosswalk.md
@@ -108,7 +108,7 @@ nav:
           - Do cost analysis and cost-down: hardware/how-to/cost-down.md
           - Handle an abnormality on the line: hardware/how-to/handle-line-abnormality.md
           - Write an SOP (work instruction): hardware/how-to/write-sop.md
-          - Move a line to an overseas factory: hardware/how-to/line-transfer.md
+          - Move a production line to an overseas factory: hardware/how-to/line-transfer.md
           - Overseas site delivery and on-site support: hardware/how-to/overseas-site-delivery.md
       - Reference:
           - hardware/reference/index.md
@@ -151,21 +151,21 @@ nav:
           - 7. Review: software/tutorial/07-retro.md
       - How-to:
           - software/how-to/index.md
-          - Write a task card for an AI agent: software/how-to/write-agent-task-card.md
-          - Run a swarm: software/how-to/run-a-swarm.md
           - Set permissions for AI agents: software/how-to/agent-permissions.md
           - Use CI as a quality gate: software/how-to/ci-as-quality-gate.md
+          - Write a task card for an AI agent: software/how-to/write-agent-task-card.md
+          - Run a swarm: software/how-to/run-a-swarm.md
+          - Make progress reports verifiable: software/how-to/verifiable-progress-report.md
           - Ship a release you can roll back: software/how-to/release-and-rollback.md
           - Handle a production incident: software/how-to/handle-incident.md
           - Manage several projects in one monorepo: software/how-to/monorepo.md
-          - Make progress reports verifiable: software/how-to/verifiable-progress-report.md
       - Reference:
           - software/reference/index.md
           - Product definition template: software/reference/product-definition-template.md
-          - Release readiness checklist: software/reference/release-readiness.md
+          - AGENTS.md template: software/reference/agents-md-template.md
           - Task card template for AI agents: software/reference/task-card-template.md
           - PR review checklist: software/reference/pr-review-checklist.md
-          - AGENTS.md template: software/reference/agents-md-template.md
+          - Release readiness checklist: software/reference/release-readiness.md
           - Delivery metrics: software/reference/delivery-metrics.md
       - Explanation:
           - Overview: software/explanation/index.md
@@ -187,16 +187,16 @@ nav:
       - Progress reports:
           - "We are going to be late: tell the customer yourself": english/report-a-delay.md
       - Email:
-          - "The customer keeps not replying: chase by email": english/follow-up-email.md
+          - "The customer is not replying: chase by email": english/follow-up-email.md
       - Problems on the line:
           - "The line has just stopped: tell the customer": english/line-stop-notice.md
       - Customer communication:
-          - Respond to a customer concern: english/customer-concern-response.md
+          - "The customer raises a concern: how to respond": english/customer-concern-response.md
           - "Yield drop: explain the FACA in English": english/yield-drop-faca-call.md
-          - "The customer adds a small feature: use change control": english/customer-change-request.md
+          - "The customer wants a small feature: use change control": english/customer-change-request.md
           - "An issue is stuck: escalate it in English": english/escalate-an-issue.md
-          - "The customer's boss calls: the third time": english/customer-escalates-to-you.md
-          - "Taking over a project: the first call with the customer": english/take-over-a-project.md
+          - 'The customer''s boss calls: "This is the third time!"': english/customer-escalates-to-you.md
+          - "Taking over a project midway: the first call with the customer": english/take-over-a-project.md
       - Quick reference:
           - How to say numbers and terms: english/say-numbers-and-terms.md
       - Common mistakes: english/common-mistakes.md

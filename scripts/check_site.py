@@ -63,7 +63,7 @@ ANYWHERE = [
     ("加粗", re.compile(r"(?<![*/])(?!(?<=\d)\*+\d)\*\*(?!\**/)|"
                       r"(?<!\w)__(?!(?:init|main|name|file|all|version|pycache)__)[^\W_](?:[^_]*[^\s_])?__(?!\w)")),
     ("链接或图片", re.compile(r"\]\([^)\s]+\)")),
-    ("脚注", re.compile(r"\[\^(?![^\]]*(?:a-z|A-Z|(?<!\d)0-9(?!\d)|\\))[^\]]+\]")),   # [^a-z] 是正则；[^gb-2010-9001] 不是
+    ("脚注", re.compile(r"\[\^(?![^\]]*(?:(?<![a-z])a-z(?![a-z])|A-Z|(?<!\d)0-9(?!\d)|\\))[^\]]+\]")),   # [^a-z] 是正则；[^data-zone]、[^gb-2010-9001] 不是
     ("属性", re.compile(r"\{:?\s*[.#][\w-]+[^}]*\}")),
     ("图标", re.compile(r":(?:material|octicons|fontawesome|simple)-[\w-]+:")),
     ("行内代码", re.compile(r"`")),
@@ -81,12 +81,12 @@ def table_row(line: str, lines: list[str]) -> bool:
 
 
 def leftover(text: str, cell: bool = False, escaped: bool = False) -> tuple[str, str] | None:
-    """一段文字里第一处没渲染的 Markdown：（种类，那一行）。escaped：段首的「- 」「# 1」是作者转义出来的。"""
+    """一段文字里第一处没渲染的 Markdown：（种类，那一行）。escaped：段首的「- 」是作者转义出来的。"""
     lines = [line for line in map(str.strip, text.split("\n")) if line]
     numbers = {int(m[1]) for m in map(NUMBERED.match, lines) if m}
     for n, line in enumerate(lines):
         for kind, rule in [] if cell else LINE_START:
-            if rule.match(line) and not (escaped and n == 0 and kind in ("列表", "标题")):
+            if rule.match(line) and not (escaped and n == 0 and kind == "列表"):
                 return kind, line
         if not cell and table_row(line, lines):
             return "表格", line

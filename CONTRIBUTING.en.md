@@ -9,7 +9,7 @@ You don't need to read Chinese to help. This is a short guide for English reader
 | You want to | Do this |
 |---|---|
 | Report a mistake on a page, English or Chinese | [Open a content issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=content.md): the page link, the sentence, what is wrong, and what you base this on |
-| Report a mistake in a quiz question, or suggest a new question | [Open a question issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=question-en.md). For a new question: a real work situation, the options, the answer, and why each other option is wrong |
+| Report a mistake in a quiz question, or suggest a new question | [Open a question issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=question-en.md). For a new question: a real work situation, the options (3 or 4 with one right answer, or 4 to 6 with two or more), the answer, and why each other option is wrong |
 | Share a case from your own work | Fill in the [case template](https://yokoten.app/en/hardware/cases/_template/), follow the [anonymization rules](#anonymization-rules), and paste it into a [content issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=content.md) |
 | Improve the English wording | Open a pull request (PR) that edits the file in `i18n/en/` directly |
 
@@ -19,13 +19,13 @@ Before you open an issue, search the [existing issues](https://github.com/coo1wh
 
 Every page is written in Chinese first, in `docs/`. The English page has the same path in `i18n/en/`: `docs/about.md` is translated in `i18n/en/about.md`. This decides where your change goes:
 
-- **The meaning stays the same** (grammar, an unclear sentence, a typo): edit the file in `i18n/en/` and open a PR. Leave the `source` and `source_sha` lines at the top as they are. They record which Chinese version was translated.
+- **The meaning stays the same** (grammar, an unclear sentence, a typo): edit the file in `i18n/en/` and open a PR. Leave the `source` and `source_sha` lines at the top as they are, and don't run `i18n_check.py --stamp`. They record which Chinese version was translated. If you change the `description` line and the text contains a colon or a `#`, put the whole text in straight double quotes. Without them, the build may stop, or the text after the `#` is lost.
 - **The meaning changes** (a fact, a number, a step, a new paragraph): describe it in an issue, or in your PR, in English. The maintainer updates the Chinese page, and then the English page follows. If only the English page changed, the next translation update would overwrite your work.
 - **A new page, case or question:** use an issue. A new file in `i18n/en/` with no Chinese page behind it fails the checks.
 
 Not sure which one it is? Open an issue.
 
-For quiz questions (`i18n/en/questions/`) and flashcards (`i18n/en/practice/decks/`), change only the text. Keep the option letters, the order of the cards, and every line that starts with `source_` or `#source_`.
+For quiz questions (`i18n/en/questions/`) and flashcards (`i18n/en/practice/decks/`), change only the text. Keep the option letters, the order of the cards, the Tab between the two sides of a card, and every line that starts with `source_` or `#source_`. In a question file, if the text after a label such as `A:` contains another colon followed by a space, put that text in quotes: `A: "Reply today: the line is running again"`. Without the quotes, the check cannot read the file.
 
 ## Anonymization rules
 
@@ -35,16 +35,16 @@ This repository is public, and so is every issue and PR. Anonymize your text **b
 - **People and projects:** no personal names, project code names or names of internal systems.
 - **Products:** write the category (phone mid-frame, watch back cover, earbud case), never the model.
 - **Numbers:** change real numbers before you use them. The parts must still add up to the total. If a number comes from a public source, link the source.
-- **Images and files:** no screenshots of internal systems. Check photos, drawings and file names for logos, labels and names.
+- **Images and files:** no screenshots of internal systems. Check photos, drawings and file names for logos, labels and names. The only Office files allowed are Excel templates (`.xlsx`) in `docs/assets/downloads/`; before you add one, use **File > Info > Inspect Document** in Excel to remove the author and other personal data.
 
-`scripts/audit.py` checks the contents and names of the files in the repository against a word list. It cannot read text inside images, and it does not see issues, PR descriptions or commit messages. It knows only the words on its list, so passing it does not prove that a text is anonymous. Some large brand names are blocked everywhere, even in a neutral sentence. The public list is [`scripts/banned-words.txt`](scripts/banned-words.txt).
+`scripts/audit.py` checks the contents and names of the files in the repository against a word list. It cannot read text inside images, and it does not see issues, PR descriptions or commit messages. It knows only the words on its list, so passing it does not prove that a text is anonymous. Some large brand names are blocked everywhere, even in a neutral sentence. The public list is [`scripts/banned-words.txt`](scripts/banned-words.txt). The maintainer also has a private list, but GitHub does not give it to the checks on a PR from a fork (your own copy of the repository).
 
 ## Open a pull request
 
-1. For a small wording fix, use the edit button at the top of the page on the [English site](https://yokoten.app/en/). GitHub opens the right file and helps you create a PR. For anything bigger, create a branch from `main`: `fix/<topic>` for corrections, `content/<topic>` for new content, `ci/<topic>` for scripts and CI (continuous integration), `docs/<topic>` for repository documents such as this one.
+1. For a small wording fix, use the edit button at the top of the page on the [English site](https://yokoten.app/en/). GitHub opens the right file and helps you create a PR. Quiz questions have no edit button: on [All questions](https://yokoten.app/en/quiz/all/), open the answer and follow the link to the source file in its last line. For anything bigger, fork the repository and create a branch from `main` in your fork: `fix/<topic>` for corrections, `content/<topic>` for new content, `ci/<topic>` for scripts and CI (continuous integration), `docs/<topic>` for repository documents such as this one.
 2. Keep one topic per PR.
-3. Fill in the PR template. English is fine. If you only fixed wording, write "wording only" under "Requirement".
-4. CI must be all green. The maintainer then merges the PR, and merging publishes the website. Nobody pushes to `main` directly.
+3. Fill in the PR template. English is fine. If you only fixed wording, write "wording only" under "Requirement". You don't have to run the commands in the self-check yourself: CI runs them.
+4. CI must be all green. On your first PR, GitHub may hold the checks until the maintainer approves the run, so nothing is wrong if they don't start at once. The maintainer then merges the PR, and merging publishes the website. Nobody pushes to `main` directly.
 
 ## Run the checks
 
@@ -52,9 +52,10 @@ CI runs these checks on every PR, so for a small wording fix you can skip this s
 
 ```bash
 pip install -r requirements.txt        # first time only
-python scripts/audit.py                # anonymization
+python scripts/audit.py                # anonymization, and leftover merge conflict markers
 python scripts/check_cards.py          # flashcard format
 python scripts/qb/build.py             # question bank and its translations
+python scripts/check_glossary.py       # glossary: no term in two rows
 python scripts/check_links.py          # internal links
 python scripts/i18n_check.py           # translation status; an out-of-date page is only a reminder
 mkdocs build --strict                  # Chinese site; build this first. Do not add -q: it hides the warnings, so --strict finds nothing

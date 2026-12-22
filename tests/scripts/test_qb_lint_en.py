@@ -56,7 +56,7 @@ class EnglishLint(unittest.TestCase):
         self.add("q001", options={**SAME, "B": "Look at the data from the last three builds first"}, explanation="B is right.")
         code, out = self.run_lint()
         self.assertEqual(code, 0)
-        self.assertIn("1.3 倍：1 题\n  q001（2.6 倍）", out)
+        self.assertIn("1.3 倍：1 题\n  q001（2.58 倍）", out)
         self.assertIn("解析没点名错误选项：1 题\n  q001（A C D）", out)
         self.assertEqual(self.run_lint("--strict")[0], 1)
         self.assertEqual(self.run_lint("--strict", lang="zh")[0], 0)  # 中文没问题
@@ -74,6 +74,8 @@ class EnglishLint(unittest.TestCase):
                      "Customer A is waiting", "Look at a unit", "QA is late"):
             self.assertFalse(lint.named_en("A", text), text)
         self.assertTrue(lint.named_en("D", "B, C and D are all late"))
+        self.assertTrue(lint.named_en("E", "D is late. E only finds the cause."))
+        self.assertFalse(lint.named_en("E", "Use type E fixtures"))
         for text in ("an 8D report", "D=2", "Supplier D is late"):
             self.assertFalse(lint.named_en("D", text), text)
 
@@ -90,10 +92,10 @@ class EnglishLint(unittest.TestCase):
 
     def test_words(self):
         for bad in ("the action，then", "“quoted”", "wait —— then", "the behaviour", "an organisation", "analysed", "was cancelled", "to fulfil it",
-                    "50 millimetres", "Cpk of 1.33", "done criteria", "the reviewer agent", "a canary release", "the line manager",
+                    "50 millimetres", "CPK of 1.33", "done criteria", "the reviewer agent", "a canary release", "the line manager",
                     "GRR is 12%", "commit hash", "3600 seconds", "12000 units"):
             self.assertEqual(len(self.words(bad)), 1, bad)
-        for good in ("CPK of 1.33", "completion criteria", "the production line manager", "analyses", "fulfilled", "characteristic", "four hours",
+        for good in ("Cpk of 1.33", "completion criteria", "the production line manager", "analyses", "fulfilled", "characteristic", "four hours",
                      "12,000 units", "in 2026", "ISO 13849", "IPC-7711/7721", "GR&R", "5 − 3 ≈ 2", "emphasis", "size", "raised"):
             self.assertEqual(self.words(good), [], good)
 

@@ -34,7 +34,8 @@
 #quiz-app .qz-progress > i { display: block; height: 100%; background: var(--md-primary-fg-color); }
 #quiz-app .qz-dash { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
 #quiz-app .qz-dash svg { max-width: 460px; width: 100%; height: auto; overflow: visible; } /* 最左边的维度名比画布宽一点 */
-#quiz-app .qz-stats { flex: 1; min-width: min(14rem, 100%); }
+#quiz-app .qz-stats { flex: 1 1 22rem; min-width: min(14rem, 100%); } /* 起始宽度要够放三列：英文表头长，给少了最右一列会被裁掉 */
+:root:lang(en) #quiz-app .qz-stats th { min-width: 0; } /* 英文维度名里有长单词，表头再留 4rem，320px 的屏幕就要横滑 */
 #quiz-app .qz-stats table { font-size: .7rem; }
 #quiz-app .qz-radar-grid { fill: none; stroke: var(--qz-line); }
 #quiz-app .qz-radar-shape { fill: var(--md-primary-fg-color); fill-opacity: .25; stroke: var(--md-primary-fg-color); stroke-width: 2; }

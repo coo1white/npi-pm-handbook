@@ -31,34 +31,46 @@ async function engine(root) {
   return { words, lunr: scope.lunr, search: async (q) => (await send(2, q)).items.map(([top]) => top) };
 }
 
-// 词 → 第一条的「网址 标题」应该像什么。写宽一点：内容改了、排序小变不该失败，换成不相干的页才该失败
+// 第一条合理：标题里有这个词，或者是下面写的、标题里没有但确实在讲它的页（没有就写 null）。
+// 所以以后加一页标题带这个词的，不用改这里；换成不相干的页才失败
 const zh = engine(SITE), en = engine(path.join(SITE, "en"));
+const plain = (title) => title.replace(/<[^>]*>/g, "");
+const named = (word) => new RegExp(/^[a-z]/i.test(word) ? "\\b" + word + "s?\\b" : word, "i"); // SAT 不能算进 Saturday
 for (const [name, site, cases] of [
   ["中文站", zh, {
     FPY: /line-transfer|glossary|metrics|yield/,
     WBS: /glossary|build-schedule/,
     README: /rule-in-five-places|alpha-beta|agents-md/,
-    良率: / .*良率/,
-    首件: /glossary|line-transfer|sop| .*首件/,
-    FAT: / .*FAT/,
-    SAT: / .*SAT/,
+    良率: null,
+    首件: /glossary|line-transfer|sop/,
+    FAT: null,
+    SAT: null,
   }],
   ["英文站", en, {
-    FPY: /line-transfer|metrics|yield|glossary/,
-    SAT: / .*SAT/,
-    agents: / .*agents/i,
-    Ishikawa: /root-cause|quality-tools|glossary/,
+    FPY: /line-transfer|glossary|metrics|yield/,
+    SAT: null,
+    agents: null,
     "stage gate": /stage-gates/,
   }],
 ]) {
-  for (const [word, expected] of Object.entries(cases)) {
+  for (const [word, pages] of Object.entries(cases)) {
     test(name + "搜「" + word + "」，第一条合理", async () => {
       const [top] = await (await site).search(word);
       assert.ok(top, "一条都没有");
-      assert.match(top.location + " " + top.title.replace(/<[^>]*>/g, ""), expected);
+      assert.ok(named(word).test(plain(top.title)) || (pages && pages.test(top.location)), "第一条是 " + top.location + " " + plain(top.title));
     });
   }
 }
+// 正文里只提到一次的词，哪一节排第一会随内容变，只要求该看的页在前 5 条里
+test("英文站搜「Ishikawa」，前 5 条里有质量工具页", async () => {
+  const top = (await (await en).search("Ishikawa")).slice(0, 5).map((d) => d.location);
+  assert.ok(top.some((url) => /quality-tools/.test(url)), "前 5 条是 " + JSON.stringify(top));
+});
+// 索引里要存成 GR&R，不是 GR&amp;R（见 seo_hook.py 的 on_post_build），不然一条都没有
+test("英文站搜「GR&R」，搜得到", async () => {
+  const found = (await (await en).search("GR&R")).length;
+  assert.ok(found >= 5, "只有 " + found + " 条");
+});
 
 for (const [name, site] of [["中文站", zh], ["英文站", en]]) {
   test(name + "：页面里写着的每个英文词都搜得到", async () => {

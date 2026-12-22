@@ -2,7 +2,7 @@
   搜索引擎只读域名根目录的 robots.txt，所以只由中文站输出，两份 sitemap 都写在这里。
   英文站那次构建输出为空，MkDocs 就不写文件（不能靠去掉 static_templates：那样会把这个模板原样拷过去）。
 -#}
-{%- set host = config.site_url.split("/")[:3] | join("/") -%}
+{%- set host = (config.site_url | split("/") | list)[:3] | join("/") -%}
 {%- if config.site_url == host ~ config.extra.alternate[0].link -%}
 User-agent: *
 Allow: /
