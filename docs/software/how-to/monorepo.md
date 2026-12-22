@@ -21,7 +21,7 @@ Kestrel 团队后来把桌面应用、官网、用户文档和共用脚本放进
 └── tools/               共用脚本：检查、构建、发布
 ```
 
-每个顶层文件夹就是一个「区域」。规则写法见 [AGENTS.md 模板](../reference/agents-md-template.md)。
+每个顶层文件夹就是一个「区域」。规则写法见 [AGENTS.md 模板](../reference/agents-md-template.md)；有的工具不会自动读子文件夹里的那份，先看[怎么接到各个工具](../reference/agents-md-template.md#tools)。
 
 ## 规则 1：一次改动只动一个文件夹
 
