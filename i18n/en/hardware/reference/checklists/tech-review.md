@@ -14,7 +14,7 @@ source_sha: 55d22e9df666
 **Cycle time**
 
 - [ ] Design CT (cycle time) worked back from OEE: 3600 ÷ contract good-part UPH × contract OEE. Falcon line: 3600 ÷ 600 × 85% = 5.1 s, 15% shorter than the takt time of 6.0 s; see the [worked example](../metrics.md#uph-oee-example)
-- [ ] Cycle time allocation table: every station's CT ≤ design CT. The margin for stops and material changes is already in the design CT (an OEE target of 85–90% equals 10–15%); do not take it off again
+- [ ] Cycle time allocation table: every station's CT ≤ design CT. The margin for stops and material changes is already in the design CT (an OEE target of 85–90% leaves 10–15%); do not subtract it again
 - [ ] Bottleneck station identified, with a plan to speed it up or run stations in parallel
 
 **Accuracy**
@@ -44,7 +44,7 @@ source_sha: 55d22e9df666
 
 **Safety**
 
-- [ ] Risk assessment report available (ISO 12100); every danger point has a measure
+- [ ] Risk assessment report available (ISO 12100); every danger point has a protective measure
 - [ ] Safety light curtains, door locks, emergency stops, two-hand start and similar designed in; the required Performance Level (PL) and the light curtain safety distance are calculated
 - [ ] Meets the customer's safety specifications and local regulations. For what each standard covers and which edition is current, see the [industry standards quick reference](../standards.md#machine-safety)
 

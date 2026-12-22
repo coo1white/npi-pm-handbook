@@ -110,6 +110,8 @@ nav:
           - Do a DFM/DFA review: hardware/how-to/dfm-dfa-review.md
           - Do cost analysis and cost-down: hardware/how-to/cost-down.md
           - Handle an abnormality on the line: hardware/how-to/handle-line-abnormality.md
+          - Run the 4-hour acceptance test: hardware/how-to/run-buyoff-test.md
+          - Decide how many spare parts to stock: hardware/how-to/plan-spare-parts.md
           - Write an SOP (work instruction): hardware/how-to/write-sop.md
           - Move a production line to an overseas factory: hardware/how-to/line-transfer.md
           - Overseas site delivery and on-site support: hardware/how-to/overseas-site-delivery.md
@@ -117,10 +119,18 @@ nav:
           - hardware/reference/index.md
           - Metrics quick reference: hardware/reference/metrics.md
           - Quality tools quick reference: hardware/reference/quality-tools.md
+          - Worked quality examples (AOI agreement, DOE): hardware/reference/worked-examples.md
           - SMT and test stations quick reference: hardware/reference/smt-inspection.md
           - Materials and change management quick reference: hardware/reference/materials-and-changes.md
           - Industry standards quick reference: hardware/reference/standards.md
+          - Machine safety acceptance quick reference: hardware/reference/machine-safety.md
           - SOP (work instruction) template: hardware/reference/templates/sop.md
+          - Kickoff Q&A list template: hardware/reference/templates/qa-list.md
+          - ERS compliance matrix template: hardware/reference/templates/compliance-matrix.md
+          - FAT/SAT acceptance report template: hardware/reference/templates/buyoff-report.md
+          - Daily site report and site condition notice: hardware/reference/templates/site-daily-report.md
+          - Trial-run daily NG report template: hardware/reference/templates/build-daily-report.md
+          - Line transfer schedule template: hardware/reference/templates/transfer-schedule.md
           - Checklists:
               - hardware/reference/checklists/index.md
               - Technical design review: hardware/reference/checklists/tech-review.md
@@ -138,6 +148,9 @@ nav:
           - A UPH gap one week before acceptance: hardware/cases/uph-gap-before-buyoff.md
           - Yield drops 3 points after a line transfer: hardware/cases/yield-drop-after-transfer.md
           - The on-site team left, and the line stopped: hardware/cases/handover-after-site-exit.md
+          - Halfway through a build, the customer changes the drawing: hardware/cases/ecn-mid-build.md
+          - An 8D is rejected twice: hardware/cases/8d-rejected-twice.md
+          - Two old ovens almost keep the whole line at the port: hardware/cases/used-machine-import.md
           - Case template: hardware/cases/_template.md
       - Extension:
           - AI servers: hardware/extension/ai-server.md

@@ -1,6 +1,7 @@
 ---
 source: hardware/how-to/write-sop.md
 source_sha: 9256f6c7bd2f
+description: "How to write a one-page SOP (work instruction) for a production-line station, so that a new operator can work correctly and safely, plus common problems."
 ---
 
 # Write an SOP (work instruction)

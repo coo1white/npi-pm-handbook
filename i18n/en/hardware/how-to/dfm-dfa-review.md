@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/dfm-dfa-review.md
-source_sha: e9286e102922
+source_sha: 7d1623b006dc
 ---
 
 # Do a DFM/DFA review
@@ -30,13 +30,13 @@ For an automation equipment maker, the DFM/DFA review asks one question: **can a
 | Picking | Is there a flat surface or feature to pick by suction or to grip? |
 | Protecting cosmetic surfaces | Which surfaces are cosmetic (they must be marked on the drawing)? Will suction cups, grippers or fixtures touch them? At which station is the protective film put on, and at which is it peeled off? |
 | Material and surface treatment | Which material, and which surface treatment (anodizing, painting, plating)? Will glue stick to it? Will reflections disturb the camera? Do the incoming parts carry oil or mold release agent? |
-| Mistake-proofing | Is a part symmetrical, so it could go in the wrong way round? Does it have a mistake-proofing feature? |
+| Mistake-proofing | Is a part symmetrical, so it could go in the wrong way around? Does it have a mistake-proofing feature? |
 | Fastening | Can the number and specification of the screws be standardized? Is a hole so close to an edge that the edge will deform? |
 | Dispensing / welding | Is the glue path continuous? Can vision locate it? Is there enough room for glue overflow? |
 | Inspection | Can the camera see the features that must be inspected? Is there enough contrast? |
 | Code position | Which side is the code on? Can it still be scanned after assembly? Will the fixture, glue or the next part cover it? |
 | Static electricity (ESD) | Are there parts sensitive to static? Which stations need grounding, anti-static materials or an ionizing fan? Peeling off film easily creates static |
-| Repair and taking apart | After a part is judged NG (no good), can it be taken apart and reworked? Which parts are scrapped when you do? Where parts are glued for good, is there another way to fix them? |
+| Repair and taking apart | After a part is judged NG (no good), can it be taken apart and reworked? Which parts are scrapped when you do? Where parts are glued for good, is there another way to hold them in place? |
 | Changeover | Which locating and picking features do later models share with this one? Does a changeover swap only the fixture, or must mechanisms change too? |
 | Incoming material | Can the incoming packaging (tape and reel, tray, bulk) be loaded automatically? |
 
@@ -44,11 +44,11 @@ For an automation equipment maker, the DFM/DFA review asks one question: **can a
 
 | # | Location | Issue | Impact | Suggestion | Severity | Customer decision |
 |---|---|---|---|---|---|---|
-| 3 | Screw hole, right side of mid-frame | Hole center is 1.2 mm from the edge; the edge deforms 0.05 mm during screw fastening | Dispensing position shifts; estimated yield loss 1–2% | Move the hole inward to ≥ 2.0 mm; if that is not possible, add a hold-down fixture to the equipment | High | Design not changed; the equipment side adds a hold-down fixture, with a DOE (design of experiments) first to verify it. Cost open: we quote by Friday of week 3, and work starts only after both sides confirm in writing |
+| 3 | Screw hole, right side of mid-frame | Hole center is 1.2 mm from the edge; the edge deforms 0.05 mm during screw fastening | Dispensing position shifts; estimated yield loss 1–2% | Move the hole inward to ≥ 2.0 mm; if that is not possible, add a hold-down fixture to the equipment | High | Design not changed; the equipment side adds a hold-down fixture, with a DOE (design of experiments) first to verify it. Cost open: we quote by Friday of week 3, and we make the fixture only after both sides confirm in writing |
 
 ### Who pays: do not write it down as settled {#who-pays}
 
-The sentence in a DFM report that hurts you most is "at the equipment maker's cost". Once the customer signs, it is your written promise. "The design will not change" and "who pays" are two decisions. Discuss them separately and record them separately.
+The sentence in a DFM report that hurts you most is "at the equipment maker's cost". You wrote the report, so it may count as a promise as soon as you send it. Once the customer signs, it is even harder to take back. "The design will not change" and "who pays" are two decisions. Discuss them separately and record them separately.
 
 Who pays how much depends on the contract and the evidence. Common cases (rules of thumb; the contract decides):
 
@@ -57,7 +57,7 @@ Who pays how much depends on the contract and the evidence. Common cases (rules 
 | It was already on the drawing at quotation, and we did not raise it | It is hard to ask for money now; mostly we pay. So do a first DFM check before you quote |
 | We raised it at quotation and wrote it into the assumptions of the quote | Negotiate the extra cost based on those assumptions |
 | After the quote, the customer changed the drawing or raised the requirements | Treat it as a change: price and delivery are negotiated again together |
-| Both sides had a part in it | Agree on a split, or trade it for something else, such as a later delivery date or a follow-up order |
+| Both sides had a part in it | Agree on a split, or trade it for something else, such as a later delivery date or a follow-up order. Put that in writing too |
 
 Until it is settled, write in the report: "cost open + who quotes + reply by which day". The PM (project manager) should not agree to pay in the meeting. Align with sales and your manager first.
 
@@ -83,7 +83,7 @@ Question: how far apart can the center of the screwdriver bit and the center of 
 
 Worst case: 0.23 > 0.15, fail. RSS: 0.126 < 0.15, pass. **When the two disagree, you cannot pick the nicer one to report.** Check whether the conditions for RSS are met.
 
-When every item is centered, roughly normally distributed and independent, and its tolerance equals 3σ, the ±0.126 from RSS is also 3σ. On that basis, the chance that one screw is outside ±0.15 in X is about 0.04%. But if the fixture wears on one side after long use and everything shifts by 0.05 mm, the chance goes up to about 0.9%. This one item would then use up almost all the room in an FPY (first pass yield) target of ≥ 99.0%.
+When every item is centered, roughly normally distributed and independent, and its tolerance equals 3σ, the ±0.126 from RSS is also 3σ. On that basis, the chance that one screw is outside ±0.15 in X is about 0.04%. But if the fixture wears on one side after long use and everything shifts by 0.05 mm, the chance goes up to about 0.9%. And that is one screw in one direction. If a product had 4 screws, independent of each other, it would be about 3.4%, and an FPY (first pass yield) of ≥ 99.0% would be impossible.
 
 ### When you cannot use RSS
 
@@ -97,17 +97,19 @@ If any of these is true, use worst case, or get measured data first and then cal
 - **Very small quantities**: with only a few machines or a few dozen parts, statistics do not help
 - **The customer requires worst case**
 
+This example meets at least two of these: the fixture wears on one side, and the incoming hole position is most of the total. So you cannot release it on the RSS value of 0.126. By worst case it **fails**, and you need a different solution.
+
 ### What to do when the result is not good enough
 
 Work on the largest item first. The Falcon line has two options:
 
 - **Ask the customer to tighten the hole position to ±0.05**: worst case 0.18, still a fail; RSS 0.092. Tightening the tolerance alone is not enough, and the part gets more expensive.
-- **Add a camera that takes a picture of the hole before fastening and corrects the position**: the two items "incoming hole position" and "fixture gap" are replaced by one vision error of ±0.03. Worst case: 0.03 + 0.03 + 0.05 = 0.11, **a pass even in the worst case**. The price is the cost of the camera and the time for the picture, which must fit into the design CT (cycle time) of 5.1 s.
+- **Add a camera that takes a picture of the hole before fastening and corrects the position**: the two items "incoming hole position" and "fixture gap" are replaced by one vision error (calibration included) of ±0.03, which you must confirm by measuring. Worst case: 0.03 + 0.03 + 0.05 = 0.11, **a pass even in the worst case**. The price is the cost of the camera and the time for the picture, which must fit into the design CT (cycle time) of 5.1 s.
 
 When you write the conclusion into the DFM report, state which method you used and why it may be used.
 
 !!! note "Not every tolerance needs a stack-up"
-    A glue bead width of 0.3 ± 0.05 mm is the tolerance of one dimension by itself. No parts add up here. What matters is Cpk (how stable the glue process is) and GR&R (gauge repeatability & reproducibility: how well the camera measures). See the [metrics quick reference](../reference/metrics.md).
+    A glue bead width of 0.3 ± 0.05 mm is the tolerance of one dimension by itself. No parts add up here. What matters is Cpk (whether the glue width has enough process capability) and GR&R (gauge repeatability & reproducibility: how much the readings scatter when the camera measures again, or when someone else measures). See the [metrics quick reference](../reference/metrics.md).
 
 ## Check yourself
 

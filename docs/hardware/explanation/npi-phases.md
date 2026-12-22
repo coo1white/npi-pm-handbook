@@ -13,7 +13,9 @@
 | MP / Ramp（量产 / 爬坡） | 产能爬坡到计划 | 爬坡支持、良率 / OEE 攻坚、移交 |
 
 !!! note
-    不同品牌的阶段名称和划分略有差异（有的分 P1/P2、有的加 EVT2），但「从验证设计到验证生产」的逻辑一致。
+    这几个阶段名是行业习惯，我们没查到哪份国际标准给它们下过统一定义。各家略有差异：有的分 P1/P2，有的加 EVT2；V 有人写 Verification（验证），有人三个都写 Validation（确认）[^names]。「从验证设计到验证生产」的逻辑一致。
+
+    **换一个客户，先要他那一版的阶段定义和退出条件**，不要拿上一家的去套。
 
 ## 每个阶段做多少台、治具到什么程度
 
@@ -25,11 +27,11 @@
 | DVT | 50–200 台，大项目会过 1,000 台 | 300–2,000 台 | 零件来自量产用的硬模（hard tooling）；测试站设好判定上下限，开始看真实良率 |
 | PVT | 500 台以上，或首批量产的 5% 以上 | 1,000–20,000 台 | 模具和设计不再改；治具、测试台要先验证完才能开始；做出来的产品准备卖给客户 |
 
-两列差一个数量级，因为产品的走量不同。**不要拿表里的数去排计划，直接问客户每个 build 的台数和日期。**
+右边比左边大几倍到几十倍，主要是产品走量不同（推断）。**不要拿表里的数去排计划，直接问客户每个 build 的台数和日期。**
 
 ## 为什么这件事难
 
-1. **设计在变，设备要先做**：3C 组装线从方案冻结（DR）到 FAT 往往要 8–12 周（经验值；别的行业更长：有设备商说医疗、汽车的定制组装设备从设计到做完要 35–40 周[^leadtime]），客户产品可能在 DVT 还在改。所以 DR 要识别「哪些部分跟产品强相关」（治具、视觉程序），设计成**可快速更换**的；跟产品无关的（机架、运动平台）先做。
+1. **设计在变，设备要先做**：3C 组装线从方案冻结（DR）到 FAT 往往要 8–12 周（经验值；别的行业更长：有设备商说医疗、汽车的定制组装设备从设计到做完要 35 周到 40 周以上[^leadtime]），客户产品可能在 DVT 还在改。所以 DR 要识别「哪些部分跟产品强相关」（治具、视觉程序），设计成**可快速更换**的；跟产品无关的（机架、运动平台）先做。
 2. **build 日期不等人**：客户的 build 涉及成百上千个供应商，一个设备晚了，不会为它推迟。设备赶不上，客户会临时用人工或别家方案替代，下一阶段的订单就危险了。
 3. **验收口径分阶段**：DVT 阶段设备可能只需要「能做出合格品」，PVT 阶段才要 UPH 和 Cpk。PM 要和客户确认**每个阶段的验收目标**，避免早期就被用量产标准考核。
 
@@ -42,7 +44,7 @@
 | 第 1–3 周 | EVT | 拆需求、出方案，**第 3 周 DR** | 中框的孔位、胶路还可能改，所以治具和视觉程序按可更换设计，机架先冻结 |
 | 第 4–10 周 | DVT | 下长交期料、装配、调试，**第 10 周 FAT** | FAT 要用客户的真实中框。中框没到，先用仿制件跑 UPH，真料到了补良率和 Cpk |
 | 第 11–14 周 | DVT 收尾，备 PVT 的料 | **第 11 周出货**，架线，**第 14 周 SAT** | SAT 不过，PVT 只能临时用人工线顶 |
-| 第 15–16 周 | PVT | 试产支援，每天交 NG 分析 | 第一次用真实物料、真实工人、真实班次跑 |
+| 第 15–16 周 | PVT | 试产支援，每天交 NG 分析 | 真实物料、真实工人、真实班次第一次凑齐了一起跑 |
 | 第 16 周末起 | **第 16 周量产**，6 周内满产（第 17 周 = 爬坡第 1 周） | 爬坡支持、移交 | 从 300 UPH 爬到 600 UPH |
 
 **倒推一遍，看计划紧不紧：**
@@ -62,5 +64,6 @@
 - 每个阶段结束前，和客户书面确认下一阶段的目标和验收标准。
 
 [^formlabs]: 台数、模具和治具状态见 [Formlabs: From POC to EVT, DVT, PVT, and Mass Production](https://formlabs.com/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/)。
-[^instrumental]: 台数、软模 / 硬模和测试站要求见 [Instrumental: EVT DVT PVT Whitepaper（PDF）](https://instrumental.com/wp-content/uploads/2020/10/EVT-DVT-PVT-Whitepaper.pdf)。
+[^instrumental]: 台数、软模 / 硬模和测试站要求见 [Instrumental: EVT DVT PVT Whitepaper（PDF）](https://instrumental.com/wp-content/uploads/2020/10/EVT-DVT-PVT-Whitepaper.pdf)。原文没写这些台数对应多大走量，「走量大」是按台数和它的排期示例推断的。
+[^names]: 三个都写 Validation 的，见 [Instrumental 在线手册](https://instrumental.com/build-better-handbook/evt-dvt-pvt)；「各家用词不同，有的写 Verification」，见 [Autodesk](https://www.autodesk.com/products/fusion-360/blog/learn-what-to-test-during-evt-dvt-and-pvt-which-results-to-document-and-how-connected-design-workflows-support-the-move-into-production/)。
 [^leadtime]: 医疗设备项目约 35 周、汽车大灯组装系统至少 40 周，是两家设备商在 [Assembly Magazine（2020-09）](https://www.assemblymag.com/articles/95848-automated-assembly-systems-trimming-the-timeline)里的说法，同一篇也有压到 8–18 周的例子。

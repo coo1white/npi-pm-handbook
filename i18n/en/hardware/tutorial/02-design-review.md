@@ -29,7 +29,7 @@ After the first draft of the concept, the process team found two problems. The s
 
 ## How the Falcon line handled it
 
-- Frame deformation during fastening: changing the order, to dispense first and fasten afterwards, was not possible (the glue would contaminate the parts). In the end the team added a **hold-down fixture** that clamps the edge of the mid-frame. A DOE confirmed deformation < 0.02 mm.
+- Frame deformation during fastening: changing the order, to dispense first and fasten afterward, was not possible (the glue would contaminate the parts). In the end the team added a **hold-down fixture** that clamps the edge of the mid-frame. A DOE confirmed deformation < 0.02 mm.
 - Glue bead inspection: switched to a camera one step higher in resolution, cost +1.5%. This was not added to the quote (it shows up as an overspend at close-out). It went into the risk list and was marked as mitigated.
 - Price: NG (no good) sorting was changed to a manual re-check station (the customer agreed), and screw feeding was changed from a robot arm to a vibratory bowl feeder + linear feeder. This brought the price back within budget.
 

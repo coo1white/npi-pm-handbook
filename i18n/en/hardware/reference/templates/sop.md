@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/templates/sop.md
-source_sha: 892b8995cb24
+source_sha: 3875890a9434
 description: "One-page SOP (work instruction) template to post at the station."
 ---
 
@@ -26,8 +26,8 @@ One A4 page, landscape, posted at the station. The example is the **manual mode*
 | 4 | Take the product out and put it on the conveyor to the next station | (photo) | ★ Do not stack | ⚠ Reach in only after the screwdriver bits are back in their home position |
 
 ## Abnormality handling
-- Line-stop criteria reached (3 NG parts in a row, or 5 NG parts in total within 1 hour, not necessarily in a row; if you agreed something else with the customer, write that here): press Stop and call a technician
-- Alarm "Torque over limit": see item 3 of the abnormality handling SOP
+- Line-stop criteria reached (3 NG parts in a row, or 5 NG parts in total within 1 hour, not necessarily in a row, counting only the same defect at the same station; if you agreed something else with the customer, write that here): press Stop and call a technician
+- Alarm "Torque out of limits": see item 3 of the abnormality handling SOP
 
 ## Sign-off
 | Prepared by | Reviewed (process) | Reviewed (quality) | Approved (production) |
@@ -37,7 +37,7 @@ One A4 page, landscape, posted at the station. The example is the **manual mode*
 ## Notes for filling it in
 
 - **For a station that runs with the line, use the design CT (cycle time)**: on the Falcon line, write ≤ 5.1 s (including loading and unloading), not 3600 ÷ 600 = 6 s. If every part takes the full 6 s, any stop at all means the line cannot reach 600 good parts per hour.
-- **Write torque and air pressure as "value + tolerance + unit"**. Copy them from the parameter table; do not fill them in from experience. If the two do not match, stop and ask the process team first.
+- **Write torque and air pressure as "value + tolerance + unit"**. Copy them from the parameter table; do not fill them in from experience. If the SOP and the parameter sheet give different values, stop and ask the process team first.
 - **Write the safety points for the safety devices the machine really has**, and do not mix them in one sentence[^1]:
 
 | Safety device | How it protects people | What to write in the SOP |
