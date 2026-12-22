@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/index.md
-source_sha: 7972dce248e6
+source_sha: 3c8441693ef0
 ---
 
 # Cases
@@ -17,6 +17,8 @@ Situations that are either anonymized or fictional. Where a page says "fictional
 | [Halfway through a build, the customer changes the drawing](ecn-mid-build.md) | Engineering change, switching revisions | What to do with old parts, negotiating cost, preventing mix-ups |
 | [An 8D is rejected twice](8d-rejected-twice.md) | Customer complaint, proving the action works | 8D (Eight Disciplines), sample size for verification, customer communication |
 | [Two old ovens almost keep the whole line at the port](used-machine-import.md) | Line transfer, importing used equipment | Finding risks early, comparing the total cost |
+
+To see all the documents of one project from kickoff to the lessons learned review, not just one event, go to [A complete set of project documents: Heron](../heron/index.md).
 
 FA = failure analysis. UPH = units per hour. The R numbers in the tags of each case (such as R5) are the capability requirements this handbook covers, listed in [`project/requirements.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/requirements.md) (in Chinese).
 

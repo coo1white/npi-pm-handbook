@@ -141,6 +141,26 @@ nav:
           - hardware/explanation/index.md
           - How NPI phases line up with equipment delivery: hardware/explanation/npi-phases.md
           - The cost structure of an equipment project: hardware/explanation/cost-structure.md
+      - Complete project documents:
+          - hardware/heron/index.md
+          - Project charter: hardware/heron/charter.md
+          - Project schedule: hardware/heron/schedule.md
+          - DFM review report: hardware/heron/dfm.md
+          - Weekly reports: hardware/heron/weekly-reports.md
+          - Design FMEA: hardware/heron/dfmea.md
+          - Design verification report: hardware/heron/dvt-report.md
+          - Leak FACA report: hardware/heron/faca-leak.md
+          - Measurement system and capability report: hardware/heron/msa-capability.md
+          - Trial build report: hardware/heron/trial-report.md
+          - PPAP submission package: hardware/heron/ppap.md
+          - BOM and cost sheet: hardware/heron/bom.md
+          - Change records (ECN): hardware/heron/ecn.md
+          - Master issue list (MIL): hardware/heron/mil.md
+          - Process FMEA: hardware/heron/pfmea.md
+          - Control plan: hardware/heron/control-plan.md
+          - Ramp-up and handover report: hardware/heron/ramp-handover.md
+          - Lessons learned review: hardware/heron/retro.md
+          - Practice with Heron: hardware/heron/exercises.md
       - Cases:
           - hardware/cases/index.md
           - Yield stuck at 92%: hardware/cases/yield-stuck-at-92.md

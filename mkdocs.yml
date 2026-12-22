@@ -245,6 +245,26 @@ nav:
           - hardware/explanation/index.md
           - NPI 阶段怎么对上设备交付: hardware/explanation/npi-phases.md
           - 设备项目的成本结构: hardware/explanation/cost-structure.md
+      - 完整项目文件:
+          - hardware/heron/index.md
+          - 立项书: hardware/heron/charter.md
+          - 项目计划: hardware/heron/schedule.md
+          - DFM 检讨报告: hardware/heron/dfm.md
+          - 项目周报: hardware/heron/weekly-reports.md
+          - 设计 FMEA: hardware/heron/dfmea.md
+          - 设计验证报告: hardware/heron/dvt-report.md
+          - 漏气 FACA 报告: hardware/heron/faca-leak.md
+          - 测量系统和过程能力报告: hardware/heron/msa-capability.md
+          - 试产报告: hardware/heron/trial-report.md
+          - PPAP 提交包: hardware/heron/ppap.md
+          - BOM 和成本表: hardware/heron/bom.md
+          - 变更记录 ECN: hardware/heron/ecn.md
+          - 问题清单 MIL: hardware/heron/mil.md
+          - 制程 FMEA: hardware/heron/pfmea.md
+          - 控制计划: hardware/heron/control-plan.md
+          - 量产爬坡和交接报告: hardware/heron/ramp-handover.md
+          - 复盘: hardware/heron/retro.md
+          - 拿 Heron 练手: hardware/heron/exercises.md
       - 案例:
           - hardware/cases/index.md
           - 良率卡在 92%: hardware/cases/yield-stuck-at-92.md
