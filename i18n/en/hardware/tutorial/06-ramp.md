@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/06-ramp.md
-source_sha: eef55d4b7159
+source_sha: 2b17201d6930
 ---
 
 # 6. Mass-production ramp-up
@@ -9,7 +9,7 @@ source_sha: eef55d4b7159
 
 ## What happened on the Falcon line at this step
 
-The ramp-up plan: 300 UPH (units per hour) in week 1, +100 each week, 600 in week 4. In week 3 the plan was 500, but the line got stuck at 480. Against the design CT (cycle time) of 5.1 s, OEE was only 68% (480 ÷ 706). Broken down, the lowest factor was availability, at 82%, mainly because of jams in the vibratory bowl feeder for screws and stops to change glue. Yield was steady at 98.6%, below the 99% target.
+The ramp-up plan: 300 UPH (units per hour) in week 1 (project week 17), +100 each week, 600 in week 4. That is two weeks earlier than the contract, which says full output within 6 weeks. The OEE target rises with UPH: at the design CT (cycle time) of 5.1 s, the line can make at most 706 parts per hour, so the target is 42% in week 1 (300 ÷ 706) and 71% in week 3, and only in week 4 does it reach the 85% in the contract. In week 3 the plan was 500, but the line got stuck at 480, and OEE was only 68% (480 ÷ 706). Broken down, the lowest factor was availability, at 82%, mainly because of jams in the vibratory bowl feeder for screws and stops to change glue. Yield was steady at 98.6%, below the 99% target.
 
 ## What the PM (project manager) does
 
@@ -17,7 +17,7 @@ The ramp-up plan: 300 UPH (units per hour) in week 1, +100 each week, 600 in wee
 2. **Push on the top 5 downtime causes**: each downtime cause has an owner, an action and a verification date. Check every week whether the top 5 have changed.
 3. **Push on yield**: do a FACA (failure analysis and corrective action) on the top three items of the NG (no good) Pareto. After the action is in place, follow at least three days of data to confirm it works.
 4. **Standardize**: write the tuned parameters, changeover steps and routine check items into the SOP (standard operating procedure) and the routine check sheet, and hand them to the customer. See [Write an SOP (work instruction)](../how-to/write-sop.md).
-5. **Update the mass-production risk report**: the first version was written before mass production started. Before full output, assess the residual risks again (single points of failure, wear-part life, reliance on key people). See [Write a mass-production risk report](../../core/how-to/mass-production-risk-report.md). Go through the [mass-production readiness checklist](../reference/checklists/mp-readiness.md) once more; this time the items marked "full output" must be ticked too.
+5. **Pass the "full output" gate**: this time, compare with the contract targets. Update the [mass-production risk report](../../core/how-to/mass-production-risk-report.md) you wrote before mass production started, and assess the residual risks again (single points of failure, wear-part life, reliance on key people). Then go through the [mass-production readiness checklist](../reference/checklists/mp-readiness.md) again. Items marked "full output" must now be ticked too. Write anything still missing into the report; before you leave the site, every item must be ticked.
 
 ### When changeovers take too long, use SMED {#smed}
 
@@ -27,7 +27,14 @@ First go to the line and time one complete changeover from start to finish. Then
 2. **Convert**: find ways to turn internal work into external work. For example, assemble and adjust the fixture off the line, then swap the whole set after the machine stops.
 3. **Simplify**: shorten what is left and must be done while stopped. For example, use quick clamps instead of screws, and fixed marks instead of adjusting by hand.
 
-You can break down stops for changing material in the same way. The two glue syringes on the Falcon line below are step 2: the next syringe is installed in advance, so only the switch itself is left when the line stops.
+The Falcon line runs only one model, so it has no changeovers. But you can break down stops for changing material in the same way. The two glue syringes below are step 2: the next syringe is installed in advance, so only the switch itself is left when the line stops.
+
+## Deliverables
+
+- [ ] Top 5 downtime list, updated every week
+- [ ] OEE data for one full week, with downtime records signed by both sides (OEE was not tested at SAT (site acceptance test); it was left for this step)
+- [ ] Final SOPs and routine check sheets; assessment records for the customer's technicians
+- [ ] Mass-production risk report, signed by the decision maker
 
 ## How the Falcon line handled it
 

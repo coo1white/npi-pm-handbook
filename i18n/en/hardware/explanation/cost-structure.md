@@ -1,6 +1,6 @@
 ---
 source: hardware/explanation/cost-structure.md
-source_sha: 9e6cca71113f
+source_sha: c082bab07e9d
 description: "Where the money goes in a custom automation equipment project: five cost blocks with rough shares, why site cost runs over, and how the margin gets eaten."
 ---
 
@@ -44,6 +44,13 @@ A small cost overrun takes away much more of the margin. Say the quote is RMB 12
 
 The PM (project manager) can mainly control the first three: **record every change and assess its cost, write the acceptance criteria clearly at kickoff, and solve all the problems in the factory**.
 
+Two more items are often left out of the quote. Give each its own line, not hidden in another block:
+
+- **Inspection items at the edge of accuracy limits**: keep an upgrade budget, for example for a camera one step higher
+- **On-site support after full output**: people × weeks, as part of the site cost, for example 1 more week after full output
+
+The Falcon line listed neither. Of the [4% overspend](../how-to/cost-down.md#eac), the camera is 1.5%, the week of support after full output is 1.25%, and the other 1.25% is because full output came 1 week late.
+
 ## Builds at a contract manufacturer: who pays for NRE and scrap {#nre-scrap}
 
 Everything above is about equipment projects. When a contract manufacturer runs an NPI (New Product Introduction) build for a customer, two more costs must be clear from the start:
@@ -53,7 +60,7 @@ Everything above is about equipment projects. When a contract manufacturer runs 
 
 When nobody wrote down how to handle the extra scrap, common practice is to split it by root cause: the customer pays for what the product design caused, and the factory pays for what the process caused. So **keep a failure analysis record for every scrapped unit**. Without records, nobody can tell which is which.
 
-Example: a build of 500 units, with a 5% scrap allowance in the contract, or 25 units. The build scraps 75. The 25 within the allowance are already in the price, so the talk is about the other 50. Nobody can say which 50 are the "extra" ones, so look at the failure analysis of all 75: 45 were design problems and 30 were process problems, or 3 to 2. So go into the talk with a split of the extra 50: 30 for the customer and 20 for the factory. (The numbers are fictional. Contracts differ, and the contract decides.)
+Example: a build of 500 units, with a 5% scrap allowance in the contract, or 25 units. The build scraps 75. The 25 within the allowance are already in the price, so the talk is about the other 50. Nobody can say which 50 are the "extra" ones, so look at the failure analysis of all 75: 45 were design problems and 30 were process problems, or 3 to 2. The extra 50 are then split as 30 for the customer and 20 for the factory. (The numbers are fictional. Contracts differ, and the contract decides.)
 
 ## Cost-down priorities
 

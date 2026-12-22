@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/dfm-dfa-review.md
-source_sha: 7d1623b006dc
+source_sha: 8b567e8e694a
 ---
 
 # Do a DFM/DFA review
@@ -17,7 +17,7 @@ For an automation equipment maker, the DFM/DFA review asks one question: **can a
 1. **Get all the inputs**: product 3D and 2D drawings (with tolerances), BOM (bill of materials), process flow, incoming material specifications, appearance standards.
 2. **Go through the check items for each process step** (see the table below). For each issue, record: a screenshot of the location, a description of the issue, the impact on the equipment (cycle time / yield / cost), a suggestion, and the severity.
 3. **Internal review**: mechanical, controls, vision and process engineers go through it together and confirm that the issues and suggestions hold up.
-4. **Review with the customer**: go through it item by item. The customer decides: "accept the suggestion and change the design" / "do not change it; the equipment side finds a way" / "do not change it; accept the risk". **Record the decision.** You will need it later at acceptance. Discuss the impact on cost and delivery separately; see [below](#who-pays).
+4. **Review with the customer**: go through it item by item. The customer decides: "accept the suggestion and change the design" / "do not change it; the equipment side finds a way" / "do not change it; accept the risk". **Record the decision.** You will need it later at acceptance. Discuss the impact on cost and delivery separately; see ["Who pays" below](#who-pays).
 5. **Follow up**: when the customer changes the design, update the drawing revision and confirm again that the issue is closed.
 
 ## Check items (from the automation point of view)
@@ -25,7 +25,7 @@ For an automation equipment maker, the DFM/DFA review asks one question: **can a
 | Category | What to check |
 |---|---|
 | Locating datum | Is there a stable locating hole or locating surface? Are the drawing datum, the fixture datum surface and the inspection datum the same? Does the fixture press on a machined surface? |
-| Tolerance | Are the tolerances of key dimensions within what the equipment can do? After tolerance stack-up, is there still enough margin? For the method, see [below](#tolerance-stack) |
+| Tolerance | Are the tolerances of key dimensions within what the equipment can do? After tolerance stack-up, is there still enough margin? For the method, see [How to calculate tolerance stack-up](#tolerance-stack) |
 | Assembly direction | Can parts be assembled from one direction, top-down? How many times must the part be flipped? |
 | Picking | Is there a flat surface or feature to pick by suction or to grip? |
 | Protecting cosmetic surfaces | Which surfaces are cosmetic (they must be marked on the drawing)? Will suction cups, grippers or fixtures touch them? At which station is the protective film put on, and at which is it peeled off? |

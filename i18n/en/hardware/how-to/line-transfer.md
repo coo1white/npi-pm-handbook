@@ -52,17 +52,17 @@ The short answer: **a hard switch usually costs less. The extra money for two li
 
 Continue with the example above. All unit prices below are fictional. Put in your own numbers and calculate again:
 
-- Another line in the new factory costs 12.5 million yuan (the price from [cost structure](../explanation/cost-structure.md), with shipping, installation and debugging). Import customs and moving it into place are not in that price; add 400,000 yuan
-- Once the new line runs stably, the original line is free for another project. That is worth 5 million yuan
-- One part costs 50 yuan to make; capital costs 8% a year; one pallet holds 2,000 parts, and storage is 3 yuan per pallet per day
-- One day without supply costs 500,000 yuan (customer claims + air freight + lost sales)
+- Another line in the new factory costs RMB 12.5 million (the price from [cost structure](../explanation/cost-structure.md), with shipping, installation and debugging). Import customs and moving it into place are not in that price; add RMB 400,000
+- Once the new line runs stably, the original line is free for another project. That is worth RMB 5 million
+- One part costs RMB 50 to make; capital costs 8% a year; one pallet holds 2,000 parts, and storage is RMB 3 per pallet per day
+- One day without supply costs RMB 500,000 (customer claims + air freight + lost sales)
 
-| 10,000 yuan | How to calculate | Hard switch + stock | Two lines in parallel |
+| RMB 10,000 | How to calculate | Hard switch + stock | Two lines in parallel |
 |---|---|---|---|
 | One more set of equipment | 1,250 + customs and placement 40 | 0 | 1,290 |
 | Moving the original line | take apart, ship, restart | 100 | 0 |
-| Storage | about 26.6 million part-days ÷ 2,000 × 3 yuan | 4 | 0 |
-| Capital tied up in stock | about 26.6 million part-days × 50 yuan × 8% ÷ 365 | 29 | 0 |
+| Storage | about 26.6 million part-days ÷ 2,000 × RMB 3 | 4 | 0 |
+| Capital tied up in stock | about 26.6 million part-days × RMB 50 × 8% ÷ 365 | 29 | 0 |
 | What the original line is still worth | subtract it from the cost | 0 | −500 |
 | **Total, before any supply break** | | **133** | **790** |
 
@@ -72,8 +72,8 @@ Continue with the example above. All unit prices below are fictional. Put in you
 
 **How to read this table**:
 
-1. **Storage and interest are small**: together 330,000 yuan. The real risk is the stock itself. At the peak you hold 395,000 × 50 = 19.75 million yuan of goods. If the customer changes the design in these months, they may become dead stock (made, but never used). Before you build stock, agree in writing who pays for it if the design changes.
-2. **Two lines cost 7.9 − 1.33 = 6.57 million yuan more, the same as 13 days without supply** (6.57 ÷ 0.5 ≈ 13.1).
+1. **Storage and interest are small**: together RMB 330,000. The real risk is the stock itself. At the peak you hold 395,000 × 50 = RMB 19.75 million of goods. If the customer changes the design in these months, they may become dead stock (made, but never used). Before you build stock, agree in writing who pays for it if the design changes.
+2. **Two lines cost 7.9 − 1.33 = RMB 6.57 million more, the same as 13 days without supply** (6.57 ÷ 0.5 ≈ 13.1).
 3. **With a hard switch, supply does not break at the first delay**: the 50 days already include 12 for a repeat. When they are used up, 45,000 parts are left. Take off the ramp-up shortfall of 7,000, and the rest lasts 5 more days (if changes in demand have not used up the 35,000 parts from the safety factor). Supply breaks only when the stop is longer than 55 days, which is more than 17 days over the smooth case of 38.
 
 So the question is: **if the stop goes past 55 days, how many days without supply do you expect on average?** For example, you estimate a 20% chance of 30 days without supply. The average is 20% × 30 = 6 days. 6 is less than 13, so in this example choose the hard switch.
@@ -82,9 +82,9 @@ With other assumptions, the answer turns around:
 
 | What changes | Hard switch (with 6 days without supply) | Two lines | Choose |
 |---|---|---|---|
-| Nothing | 1.33 + 6 × 0.5 = 4.33 million yuan | 7.9 million yuan | Hard switch |
-| One day without supply costs 1.5 million yuan | 1.33 + 6 × 1.5 = 10.33 million yuan | 7.9 million yuan | Two lines |
-| Another project is waiting for the original line, worth 9 million yuan | 4.33 million yuan | 12.9 − 9 = 3.9 million yuan | Close; calculate in more detail |
+| Nothing | 1.33 + 6 × 0.5 = RMB 4.33 million | RMB 7.9 million | Hard switch |
+| One day without supply costs RMB 1.5 million | 1.33 + 6 × 1.5 = RMB 10.33 million | RMB 7.9 million | Two lines |
+| Another project is waiting for the original line, worth RMB 9 million | RMB 4.33 million | 12.9 − 9 = RMB 3.9 million | Close; calculate in more detail |
 
 **Cases you can decide without any math**:
 
@@ -92,9 +92,9 @@ With other assumptions, the answer turns around:
 - Hard switch: the lease on the original building ends and it must be empty; or there is only one set of a key machine and you cannot buy another.
 
 !!! warning "An average hides the worst case"
-    On average it is 6 days without supply. When it really happens, it is 30 days and 15 million yuan, and you may lose the customer. Before you decide, show the worst case to your manager and the customer as a separate number, and ask: if supply breaks for 30 days, can we afford it? If not, choose two lines or build more stock, even if the hard switch is cheaper on average.
+    On average it is 6 days without supply. When it really happens, it is 30 days and RMB 15 million, and you may lose the customer. Before you decide, show the worst case to your manager and the customer as a separate number, and ask: if supply breaks for 30 days, can we afford it? If not, choose two lines or build more stock, even if the hard switch is cheaper on average.
 
-Two lines are not automatically faster either. A new line takes time to build: the Falcon line needed 16 weeks from kickoff to the handover to mass production, and sea freight and customs come on top. Costs that both ways share (work on the new building, local training, requalification) are not listed. Import duty differs a lot by machine and country; when you have the number, add a row. The money for the second line is also tied up: 12.9 million yuan at 8% is about 1.03 million yuan a year, which is not in the table. The first two rows stay the same. The third row is close, and this could turn it around.
+Two lines are not automatically faster either. A new line takes time to build: the Falcon line needed 16 weeks from kickoff to the handover to mass production, and sea freight and customs come on top. Costs that both ways share (work on the new building, local training, requalification) are not listed. Import duty differs a lot by machine and country; when you have the number, add a row. The money for the second line is also tied up: RMB 12.9 million at 8% is about RMB 1.03 million a year, which is not in the table. The first two rows stay the same. The third row is close, and this could turn it around.
 
 ## 2. Before taking anything apart: freeze the baseline
 
@@ -124,7 +124,7 @@ The baseline is the "contract" of a line transfer. After the move, everything is
 4. **Spare parts go with the shipment**: wear parts, key spare parts and debug tools go with the first shipment, or people carry them (these must be declared at customs too).
 5. **Time margin**: for sea freight plus customs clearance, leave at least a week of margin in the plan (a rule of thumb). Add more around the rainy season and public holidays (such as Tết, the Vietnamese New Year).
 
-### Importing used equipment: five questions to ask before taking the line apart
+### Importing used equipment into Vietnam, India or Mexico: five questions to ask before taking the line apart { #importing-used-equipment-five-questions-to-ask-before-taking-the-line-apart }
 
 To customs, a line you move is **used equipment**. Some countries limit the age of the machines and require an inspection. The points below help you ask the right questions. They are not legal advice. The rules are as found on 2026-12-22; the written reply of a local customs broker decides.
 

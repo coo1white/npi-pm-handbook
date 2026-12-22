@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/quality-tools.md
-source_sha: 740f84d6d872
+source_sha: 0b4cc8cf0f88
 description: "Quick reference for APQP, FMEA, MSA, SPC and PPAP, process capability, acceptance sampling and problem-analysis tools, with worked examples."
 ---
 
@@ -184,9 +184,9 @@ So the more often you check, the fewer parts you have to trace when something go
 | Sample | What it is | What it is for | Common mistake |
 |---|---|---|---|
 | Golden sample | A real part that both sides have signed as good | To confirm that the inspection program and fixture pass a good part; to compare a new line with the old one | Calibrating a gauge with it |
-| Limit sample (also called a boundary sample) | The part that is only just acceptable, mostly used for appearance[^limit] | To judge the boundary: anything worse is rejected | Treating it as the target and building to it |
-| Known defective part | A real part for each type of defect | To confirm that the inspection catches it, and to work out the escape rate | Mixing it with limit samples: one must be judged NG, the other OK |
-| Calibration standard (gauge block, ring gauge and so on) | Has a calibrated value with an uncertainty, and can be traced to a higher standard[^trace] | To calibrate gauges and check bias | Using a product part instead |
+| Limit sample (also called a boundary sample) | A real part that marks the boundary, mostly for appearance[^limit]. Usually it is one that is only just acceptable (OK limit); some factories also seal one that is only just not acceptable (NG limit) | To judge the boundary: anything worse than the OK limit is rejected | The label does not say which one it is, so it is judged the wrong way round; or it is taken as a standard good part to copy |
+| Known defective part | A real part for each type of defect | To confirm that the inspection catches it, and to work out the escape rate | Choosing only obvious defects, so you never learn that borderline ones escape |
+| Calibration standard (gauge block, ring gauge and so on) | Has a calibrated value with an uncertainty, and can be traced to a higher standard[^trace] | To calibrate gauges and check how far off the readings are | Using a product part that has no calibrated value (a golden sample, for example) instead |
 
 Golden samples and limit samples fade and wear. Write the approver, the date, the expiry date and the drawing revision on the label. Check them again when they expire, and sign new ones when the drawing changes.
 
@@ -240,7 +240,7 @@ A lot of 2,000 parts, general inspection level II, AQL 0.65%, normal inspection.
 [^core]: [AIAG: Quality Core Tools](https://www.aiag.org/expertise-areas/quality/quality-core-tools) lists APQP, CP, PPAP, FMEA, MSA and SPC.
 [^ppap]: For what each level includes, see [Plex: guide to PPAP](https://plex.rockwellautomation.com/en-us/knowledge-articles/mes/guide-production-part-approval-process-ppap.html). This is a software company's explanation. The AIAG PPAP manual is a paid document, and we have not checked its text. For the appearance approval report, and for keeping the items you do not submit, see the [Prestolite supplier PPAP handbook](https://www.prestolite.com/wp-content/uploads/2024/01/Prestolite-Supplier-PPAP-Handbook-Rev-D.pdf); this is one customer's own rule.
 [^ppap-sup]: For example, the [Littelfuse supplier PPAP manual](https://www.littelfuse.com/~/media/15259A6205AC414A9C1EDBC0A72624E4.pdf) (2021): when capability is below target, submit a corrective action plan and a revised Control Plan, usually with 100% inspection until the target is met; interim approval is limited by time or quantity. The Prestolite handbook above says it does not give interim approval. For other customers, follow their own manual.
-[^cp]: For the three versions (prototype, pre-production, production), and Safe Launch as part of the pre-production and production plans, see [Quality Magazine: the AIAG Control Plan manual](https://qualitymag.com/articles/98156-the-aiag-control-plan-manual). For agreeing on the exit criteria first, see [Umbrex: AIAG Control Plan](https://umbrex.com/resources/frameworks/automotive-mobility-frameworks/aiag-control-plan/). Neither is the text of the manual itself.
+[^cp]: For the three versions (prototype, pre-production, production), and Safe Launch as part of the pre-production and production plans, see [Quality Magazine: the AIAG Control Plan manual](https://qualitymag.com/articles/98156-the-aiag-control-plan-manual). Write the exit criteria first; 90 days with no problems at the customer is typical, see the [AIAG presentation](https://www.aiag.org/docs/default-source/quality-/new-aiag-apqp-cp-what-you-need-to-know-to-be-ready.pdf). Neither is the text of the manual itself.
 [^ap]: For what the three levels ask for, and which level the scores on this page get, see [Relyence: FMEA Action Priority](https://relyence.com/help/user-guide/fmea-ap.html). This is a software company's explanation. The AIAG-VDA manual is a paid document, and we have not checked its text. This page uses four cells: S 9–10, O 2–3, D 2–4 is low; S 7–8, O 6–7, D 2–4 is high; S 4–6, O 6–7, D 5–6 is medium; S 4–6, O 4–5, D 5–6 is low.
 [^dqs]: See [DQS: release of the AIAG-VDA SPC manual, 1st edition](https://www.dqsglobal.com/en/explore/blog/release-of-aiag-vda-spc-manual-1st-edition): Cp and Cpk are only for statistically stable processes; when the chart shows special causes, use Pp and Ppk. This is an article by a certification body, not the manual itself.
 [^limits]: For not confusing the two kinds of limits, see section 7.5 of the review draft below. For σ being the standard deviation of the statistic on the chart, see the [NIST handbook, 6.3.2](https://itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm).

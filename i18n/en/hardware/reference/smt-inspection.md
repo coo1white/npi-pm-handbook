@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/smt-inspection.md
-source_sha: 06d372cd6c32
+source_sha: b3eb31d23c9a
 description: "What each SMT and test station can and cannot find, which station should catch which defect, vision inspection on equipment lines, and judgment criteria."
 ---
 
@@ -31,7 +31,7 @@ Points that are easy to get wrong:
 
 ### Burn-in, HASS, ORT and HALT: which is which { #burn-in-hass-ort-halt }
 
-| | When | Which units | Stress | What question it answers |
+| Test | When | Which units | Stress | What question it answers |
 |---|---|---|---|---|
 | HALT | Design phase | A few prototypes, stressed until they fail | Raised step by step, beyond the specification | What fails first? How much margin is there above the specification? |
 | Burn-in | Mass production | Every unit, or as agreed with the customer | Within the specification, with power and heat | Will this unit fail after a short time in use? |
@@ -94,7 +94,7 @@ Inspection can only stop the defects. It does not bring the 1.3% down. To bring 
 Vision inspection in automated equipment (appearance, dimensions, presence, orientation) has the same problem:
 
 - **Overkill** (false reject): a good part is judged NG (no good). It costs capacity and money.
-- **Escape**: a defective part is judged OK and **reaches the customer**. Usually required to be 0. But a sample can only prove that the escape rate is below some value: 59 known defective parts with none missed still only means ≤ 5% at 95% confidence (0.95 to the power of 59 ≈ 4.9%). For more, see [how to verify escapes](metrics.md#escape-zero).
+- **Escape**: a defective part is judged OK and **reaches the customer**. Usually required to be 0. But a sample can only prove that the escape rate is below some value: 59 known defective parts with none missed still only means ≤ 5% at 95% confidence (0.95 to the power of 59 ≈ 4.8%). For more, see [how to verify escapes](metrics.md#escape-zero).
 - Before tuning parameters, first build a **set of samples known to be good or bad**: golden samples that are confirmed good, known defective parts for each defect type, and limit samples right at the edge of acceptable. After every change, check overkill and escape at the same time. Never accept more escapes to get less overkill. For the full calculation with 50 samples, see the [worked example](worked-examples.md#aoi-agreement).
 
 ## Judgment criteria
@@ -114,8 +114,8 @@ Whether a solder joint is acceptable is judged by IPC-A-610 (Acceptability of El
 [^ict]: See the Limitations section of [In-circuit testing](https://en.wikipedia.org/wiki/In-circuit_testing).
 [^qfn]: See [Texas Instruments SSZTBN6](https://ti.com/lit/pdf/ssztbn6): bare copper on the sides oxidizes easily and is hard to solder. With plated sides, people can judge by eye, but the joint underneath may still be open, so zero escapes still needs X-ray.
 [^hip]: For the causes, and for passing ICT and functional test and failing later, see [IPC APEX paper E7-S15-01](https://www.electronics.org/system/files/technical_resource/E7%26S15_01.pdf).
-[^hip-axi]: See [IPC APEX EXPO 2013 paper E2-S19-01](https://www.electronics.org/system/files/technical_resource/E2%26S19_01.pdf). Miss rates ran from 2.13% (1/47) to 97.87% (46/47); The 47 joints were counted on 2D X-ray images, and 45 of them were on the same board; the paper does not say clearly whether every machine tested both boards. The three tomosynthesis machines did better than the one laminography machine. The sample is small and the paper is old; verify new machines again.
-[^bscan]: For using boundary scan when there are not enough test points, see [Keysight: Enhancing Board Test Coverage with Boundary-Scan](https://www.keysight.com/blogs/en/tech/bench/2024/08/13/enhancingboardtestcoveragewithboundary-scan); for flying probe needing no dedicated fixture, see [Keysight: In-Circuit Test](https://www.keysight.com/blogs/en/tech/educ/2024/in-circuit-test).
+[^hip-axi]: See [IPC APEX EXPO 2013 paper E2-S19-01](https://www.electronics.org/system/files/technical_resource/E2%26S19_01.pdf). Miss rates ran from 2.13% (1/47) to 97.87% (46/47). The 47 joints were counted on 2D X-ray images, and 45 of them were on the same board; the paper does not say clearly whether every machine tested both boards. The three tomosynthesis machines did better than the one laminography machine. The sample is small and the paper is old; verify new machines again.
+[^bscan]: For using boundary scan when there are not enough test points, see [Keysight: Enhancing Board Test Coverage with Boundary-Scan](https://www.keysight.com/blogs/en/tech/bench/2024/08/13/enhancingboardtestcoveragewithboundary-scan); for the bed of nails needing a fixture made for each board, see [Keysight: In-Circuit Test](https://www.keysight.com/blogs/en/tech/educ/2024/in-circuit-test). That a flying probe needs no fixture and is slow per board is common knowledge; the article does not say so directly.
 [^hass]: For doing HALT before HASS, see [ESPEC: Performing HASS Testing](https://espec.com/na/chamber_faq/answer/performing_hass_testing); for burn-in staying within the design limits, see [PCBSync: HALT & HASS](https://pcbsync.com/halt-hass-testing/).
 [^halt]: For the definitions of HALT, HASS and HASA, see 3.1.4–3.1.6 on the [public page of IEC 62506:2023](https://standards.iteh.ai/catalog/standards/iec/22d810c5-0dd8-4cb9-b4da-f4c424649ca1/iec-62506-2023). It notes that the L is for Limit, and that "Life" was an early mistake. For how HALT differs from DVT, see [ESPEC](https://espec.com/na/chamber_faq/answer/accelerated_reliability_getting_started).
 [^ort]: For units picked at random from the line during mass production, see [Ongoing reliability test](https://en.wikipedia.org/wiki/Ongoing_reliability_test). The customer decides how many and how often. Tracing the whole batch is common practice (a rule of thumb).

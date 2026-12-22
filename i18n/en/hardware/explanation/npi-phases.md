@@ -1,12 +1,12 @@
 ---
 source: hardware/explanation/npi-phases.md
-source_sha: 736983c0a84d
+source_sha: dfcf4470173b
 description: "How Proto, EVT, DVT, PVT and MP at the brand line up with the equipment maker's delivery: what must be ready for which build, and why the two are hard to match."
 ---
 
 # How NPI phases line up with equipment delivery
 
-## Two timelines
+## Two timelines: what happens in EVT, DVT and PVT { #two-timelines }
 
 A consumer-electronics brand develops its product on one timeline. The equipment maker delivers its equipment on another. The hard part of the PM's (project manager's) job is to make the two timelines **mesh**: the equipment must be ready before the customer's build (trial production run) that needs it, while the customer's product design is still changing.
 
@@ -37,9 +37,9 @@ The right column is a few times to a few tens of times bigger than the left one,
 
 ## Why this is hard
 
-1. **The design keeps changing, but the equipment must be built first.** For a 3C (consumer electronics) assembly line, it often takes 8–12 weeks from the design freeze (DR) to FAT (a rule of thumb; other industries take longer: some equipment makers say custom assembly equipment for medical or automotive customers takes from 35 to more than 40 weeks from design to completion[^leadtime]). And the customer's product may still change during DVT. So the DR must identify which parts depend closely on the product (fixtures, vision programs) and design them to be **quick to swap**. Parts that do not depend on the product (frame, motion platform) are built first.
+1. **The design keeps changing, but the equipment must be built first.** For a 3C (consumer electronics) assembly line, it often takes 8–12 weeks from the design freeze (DR) to FAT (a rule of thumb; other industries take longer: some equipment makers say custom assembly equipment for medical or automotive customers takes from 35 to more than 40 weeks from design to completion[^leadtime]). And the customer's product may still change during DVT. So the DR must identify which parts depend closely on the product (fixtures, vision programs) and design them to be **quick to swap**. Parts that do not depend on the product (machine frame, motion platform) are built first.
 2. **Build dates do not wait.** A customer build involves hundreds or thousands of suppliers. If one piece of equipment is late, the build will not be delayed for it. If the equipment is not ready, the customer will use manual work or another supplier's solution for now, and your order for the next phase is at risk.
-3. **Acceptance criteria change by phase.** In DVT, the equipment may only need to "produce good parts". UPH (units per hour) and Cpk (process capability index) targets apply only from PVT. The PM must agree with the customer on **the acceptance target for each phase**, so the equipment is not judged by mass-production standards too early.
+3. **Acceptance criteria change by phase.** In DVT, the equipment may only need to "produce good parts". UPH (units per hour) and Cpk (process capability index) targets apply only from PVT. Before each phase ends, the PM must confirm **the acceptance target for the next phase with the customer in writing**, so the equipment is not judged by mass-production standards too early.
 
 ## Example: the two timelines of the Falcon line
 
@@ -47,13 +47,13 @@ The equipment maker's milestones come from the [tutorial](../tutorial/index.md).
 
 | Project week | Customer's product | Equipment maker T | Where the two sides mesh |
 |---|---|---|---|
-| Weeks 1–3 | EVT | Breaks down the requirements, makes the concept, **DR in week 3** | Hole positions and glue path of the mid-frame may still change, so fixtures and vision programs are designed to be swapped, and the frame is frozen first |
+| Weeks 1–3 | EVT | Breaks down the requirements, makes the concept, **DR in week 3** | Hole positions and glue path of the mid-frame may still change, so fixtures and vision programs are designed to be swapped, and the machine frame is frozen first |
 | Weeks 4–10 | DVT | Orders long-lead parts, assembles, debugs, **FAT in week 10** | FAT needs the customer's real mid-frames. If they are not there yet, run UPH with replica parts first, and add yield and Cpk when the real parts arrive |
 | Weeks 11–14 | End of DVT, preparing material for PVT | **Ships in week 11**, installs the line, **SAT in week 14** | If SAT does not pass, PVT can only use a manual line for the time being |
 | Weeks 15–16 | PVT | Supports the trial run, delivers an NG (no good) analysis every day | The first time that real material, real operators and real shifts all come together |
 | From the end of week 16 | **Mass production in week 16**, full output within 6 weeks (week 17 = ramp-up week 1) | Ramp-up support, handover | From 300 UPH up to 600 UPH |
 
-**Plan backward once to see whether the schedule is tight:**
+**Plan backward from the customer's build date to see whether the schedule is tight** (if you only plan forward from "how fast we can finish", you cannot see whether you will make that date):
 
 1. PVT starts at the beginning of week 15, so SAT must be done by week 14.
 2. FAT to SAT takes 4 weeks (1 week to ship out, 3 weeks for transport and installation), so FAT must be done by week 10.
@@ -62,12 +62,6 @@ The equipment maker's milestones come from the [tutorial](../tutorial/index.md).
 At the usual 8–12 weeks, FAT would fall in weeks 11–15 and SAT in weeks 15–19, which is 1–5 weeks later than PVT needs. So on this line, the long-lead parts must be ordered in the first week after DR, and single stations are pre-assembled and debugged before all the parts have arrived.
 
 What really happened: the lead time of the servo motors went from 4 to 6 weeks, and FAT slipped to week 11. Building took 8 weeks. The PVT date did not move. The lost week could only come out of shipping and installation: 4 weeks were squeezed into 3, and SAT was still in week 14. **Equipment can be late. The customer's build will not wait.** On the day you know you will be late, tell the customer the impact and how you will catch up. For how to do it, see the case [A UPH gap one week before acceptance](../cases/uph-gap-before-buyoff.md).
-
-## What this means for the equipment maker's PM
-
-- Plan backward from the customer's build dates. Do not plan forward from "how fast we can finish".
-- Make the product-specific parts modular and swappable, so you can respond quickly when an ECN (engineering change notice) arrives.
-- Before each phase ends, confirm the next phase's targets and acceptance criteria with the customer **in writing**.
 
 [^formlabs]: For the number of units and the state of molds and fixtures, see [Formlabs: From POC to EVT, DVT, PVT, and Mass Production](https://formlabs.com/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/).
 [^instrumental]: For the number of units, soft and hard tooling, and the requirements for test stations, see the [Instrumental: EVT DVT PVT Whitepaper (PDF)](https://instrumental.com/wp-content/uploads/2020/10/EVT-DVT-PVT-Whitepaper.pdf). It does not say what volume these numbers are for; "high volume" is our inference from the numbers and its example schedule.

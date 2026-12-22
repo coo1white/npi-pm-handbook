@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/worked-examples.md
-source_sha: ce40474ce5e2
+source_sha: 3a61831058e6
 ---
 
 # Worked quality examples: AOI agreement and a 2×2 DOE
@@ -31,7 +31,7 @@ Two examples that go from raw data to a conclusion. Put in your own numbers and 
 
 Put into a confusion matrix:
 
-| | AOI says OK | AOI says NG | Total |
+| Reference judgment | AOI says OK | AOI says NG | Total |
 |---|---|---|---|
 | Reference: good | 27 | 3 | 30 |
 | Reference: defective | 2 | 18 | 20 |

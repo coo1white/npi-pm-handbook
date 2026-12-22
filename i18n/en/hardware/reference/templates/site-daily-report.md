@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/templates/site-daily-report.md
-source_sha: 82dc60ae2180
+source_sha: 41ff2ddaabe3
 description: "Two English templates for an overseas site: a daily report that fits on one screen and a site condition notice, both with completed examples."
 ---
 
@@ -108,8 +108,8 @@ SAT date: Aug 14, no change if we get your OK by Mon, Aug 10, 12:00
 
 5. LEFT BEFORE SAT
    - Air at 0.50 MPa or higher        Open         Aug 10
-   - Debug all 6 stations             2 of 6 done  Aug 10
-   - Run the full line, real parts    Not started  Aug 11-12
+   - Debug all 6 stations             2 of 6 done  Aug 11
+   - Run the full line, real parts    Not started  Aug 12
    - 600 good units/hour for 4 hours  Not started  Aug 12
    - MES test                         Blocked      Aug 12
 ```
@@ -140,7 +140,7 @@ Line: Falcon Line 1     Raised by: PM, Equipment Maker T
              the glue bond, and AOI can't detect that. The screw and
              dispensing stations are also below their limit of 0.50 MPa.
    Schedule: We can't finish debugging these three stations until this
-             is fixed. The full-line run on Aug 11 can't start.
+             is fixed. The full-line run on Aug 12 can't start.
    Safety:   None found at this pressure.
 
 4. TEMPORARY FIX
@@ -148,7 +148,7 @@ Line: Falcon Line 1     Raised by: PM, Equipment Maker T
    takes half a day. Ready by Mon, Aug 10, 18:00 if approved by 12:00.
    We will shut off and bleed the air before we fit it.
    Done means: 0.50 to 0.60 MPa at all three stations for 4 hours,
-   during the full-line run on Aug 11.
+   during the full-line run on Aug 12.
    A booster uses extra plant air. Please check that your compressor can
    cover it.
 

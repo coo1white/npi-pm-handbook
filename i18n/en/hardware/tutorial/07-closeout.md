@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/07-closeout.md
-source_sha: a79681844c38
+source_sha: 4c6ef9e3ae91
 ---
 
 # 7. Close-out and review
@@ -25,7 +25,7 @@ source_sha: a79681844c38
 |---|---|---|---|---|
 | FAT (factory acceptance test) | Week 10 | Week 11 | Servo motor lead time got longer | Assess pre-ordering long-lead parts before the DR (design review) |
 | SAT (site acceptance test) | Week 14 | Week 14 | The date held, but the wrong air pressure was only found on site; a temporary booster valve saved it | Before shipping, get the customer's measured values for power, air, floor, network and cleanliness in writing, not just a reply that says "OK" |
-| Cost | 100% | 104% | Added camera; 2 extra weeks on site | For inspection items at the edge of accuracy limits, reserve an upgrade budget in the quote |
+| Cost | 100% | 104% | Higher-grade camera; 2 extra weeks on site | List two items separately in the quote: an upgrade budget for inspection items at the edge of accuracy limits, and 1 week of on-site support after full output |
 | Full output | Ramp-up week 4 | Ramp-up week 5 | Jams in the vibratory bowl feeder for screws | At FAT, test the vibratory bowl feeder with 8 hours of continuous material feed |
 
 ## Deliverables

@@ -1,14 +1,14 @@
 ---
 source: hardware/reference/checklists/mp-readiness.md
-source_sha: d56730c225c7
+source_sha: 2f203eb00ff4
 ---
 
 # Mass-production readiness checklist
 
 Each item needs evidence: a report, a record or a signature. "Somebody said so" does not get a tick. **Go through the list twice**:
 
-- **Before mass production starts (before ramp-up)**: compare the metrics with the week 1 target of the ramp-up plan. Items marked "full output" may still be open, but write them into the [mass-production risk report](../../../core/how-to/mass-production-risk-report.md), with who covers for them and the date they will be done.
-- **Before you formally move to full output**: compare the metrics with the contract targets. The items marked "full output" must be ticked too. For any item still open, write down why, and have the decision maker sign.
+- **Before mass production starts (the start of ramp-up)**: compare the metrics with the week 1 targets of the ramp-up plan. Items marked "full output" may still be open, but write them into the [mass-production risk report](../../../core/how-to/mass-production-risk-report.md), with who covers for them and the day they will be done.
+- **Before full output (the end of ramp-up)**: compare the metrics with the contract targets. Items marked "full output" must now be ticked too. Write anything still missing into the risk report, in the same way as above. **Before you leave the site, every item must be ticked.**
 
 **Equipment**
 
@@ -16,7 +16,7 @@ Each item needs evidence: a report, a record or a signature. "Somebody said so" 
 - [ ] Stop records sorted by category; the top 5 causes each have an action and an owner; "other / cause unknown" is no more than __% of the stop time
 - [ ] All class A issues (severity A: they stop the line, are a safety risk, or let a defect escape) in the MIL (master issue list) closed; every class B or C issue still open has a temporary action, an owner, a close date and closure criteria, the decision maker has accepted the risk in writing, and the customer agrees where it affects them (see "carried through the gate" in [Run a MIL meeting](../../../core/how-to/run-mil.md))
 - [ ] Program versions and parameters running on site match the frozen table from acceptance; every difference has a change record
-- [ ] Parameters locked and backed up, under change control
+- [ ] Parameters are locked and change only through change control. Changing one needs a personal login, and the record shows who changed what, and when
 
 **Safety**
 
@@ -39,16 +39,16 @@ Each item needs evidence: a report, a record or a signature. "Somebody said so" 
 
 **Documents**
 
-- [ ] SOPs (standard operating procedures), routine check sheets and maintenance plans released and posted at the stations
-- [ ] Abnormality handling process and contact list released
+- [ ] SOPs (standard operating procedures), routine check sheets and maintenance plans released; walk the line and check that the versions posted at the stations are the latest
+- [ ] Abnormality handling process and contact list posted at the line; the night and weekend phone numbers have been called and they work
 - [ ] Mass-production risk report signed off
 
 **Materials and spare parts**
 
-- [ ] Wear parts and key spare parts in stock on site
-- [ ] Incoming inspection standards clearly defined
+- [ ] Wear parts and key spare parts counted on site; quantities are at or above the reorder point or number of spares in the spare parts list ([how to set them](../../how-to/plan-spare-parts.md))
+- [ ] Incoming inspection standards signed and released; the gauges are in place
 
 **Support**
 
-- [ ] On-site / remote support plan confirmed
-- [ ] After-sales response time agreed
+- [ ] On-site / remote support plan confirmed in writing: who, until when, and who to call at night
+- [ ] After-sales response time written in the contract or an email: how soon you reply, and how soon someone is on site

@@ -102,8 +102,8 @@ SAT date: Aug 14, no change if we get your OK by Mon, Aug 10, 12:00
 
 5. LEFT BEFORE SAT
    - Air at 0.50 MPa or higher        Open         Aug 10
-   - Debug all 6 stations             2 of 6 done  Aug 10
-   - Run the full line, real parts    Not started  Aug 11-12
+   - Debug all 6 stations             2 of 6 done  Aug 11
+   - Run the full line, real parts    Not started  Aug 12
    - 600 good units/hour for 4 hours  Not started  Aug 12
    - MES test                         Blocked      Aug 12
 ```
@@ -124,7 +124,7 @@ SAT date: Aug 14, no change if we get your OK by Mon, Aug 10, 12:00
 
     **4. 明天计划**：调 AOI 站，它不需要 0.50 MPa；周会上一起过 SCN-001
 
-    **5. 离 SAT 还差什么**：气压到 0.50 MPa 以上（未完成，8 月 10 日）；6 个工站调完（完成 2 个，8 月 10 日）；用真实物料跑整线（未开始，8 月 11–12 日）；良品 UPH 连续 4 小时到 600（未开始，8 月 12 日）；MES 测试（卡住，8 月 12 日）
+    **5. 离 SAT 还差什么**：气压到 0.50 MPa 以上（未完成，8 月 10 日）；6 个工站调完（完成 2 个，8 月 11 日）；用真实物料跑整线（未开始，8 月 12 日）；良品 UPH 连续 4 小时到 600（未开始，8 月 12 日）；MES 测试（卡住，8 月 12 日）
 
 ### 差异确认单 {#scn-example}
 
@@ -150,7 +150,7 @@ Line: Falcon Line 1     Raised by: PM, Equipment Maker T
              the glue bond, and AOI can't detect that. The screw and
              dispensing stations are also below their limit of 0.50 MPa.
    Schedule: We can't finish debugging these three stations until this
-             is fixed. The full-line run on Aug 11 can't start.
+             is fixed. The full-line run on Aug 12 can't start.
    Safety:   None found at this pressure.
 
 4. TEMPORARY FIX
@@ -158,7 +158,7 @@ Line: Falcon Line 1     Raised by: PM, Equipment Maker T
    takes half a day. Ready by Mon, Aug 10, 18:00 if approved by 12:00.
    We will shut off and bleed the air before we fit it.
    Done means: 0.50 to 0.60 MPa at all three stations for 4 hours,
-   during the full-line run on Aug 11.
+   during the full-line run on Aug 12.
    A booster uses extra plant air. Please check that your compressor can
    cover it.
 
@@ -187,8 +187,8 @@ SIGN-OFF
 ??? note "中文对照"
     1. **约定**：设备进气口 ≥ 0.50 MPa。出处：ERS 回复第 8 条，客户答「符合」，没给数值
     2. **实测**：1 号线进气口平均 0.45 MPa。09:00 是 0.46，13:00 是 0.44，17:00 是 0.45。压力表在校准有效期内，附照片。三次读数工厂的设施工程师都在场
-    3. **影响**：质量，保压压力比设计低约 10%，胶可能粘不牢，AOI 看不出来，锁螺丝和点胶两站也低于 0.50 的下限；进度，解决之前这三站调不完，8 月 11 日的整线试跑开不了；安全，这个气压下没有发现问题
-    4. **临时方案**：设备商 T 加一个增压阀，当地有现货，半天装好。周一（8 月 10 日）12:00 前批准，18:00 前装好。安装前先断气、泄压。完成标准：8 月 11 日整线试跑时，三站气压连续 4 小时在 0.50–0.60 MPa。增压阀会多用厂里的气，请确认空压机够用
+    3. **影响**：质量，保压压力比设计低约 10%，胶可能粘不牢，AOI 看不出来，锁螺丝和点胶两站也低于 0.50 的下限；进度，解决之前这三站调不完，8 月 12 日的整线试跑开不了；安全，这个气压下没有发现问题
+    4. **临时方案**：设备商 T 加一个增压阀，当地有现货，半天装好。周一（8 月 10 日）12:00 前批准，18:00 前装好。安装前先断气、泄压。完成标准：8 月 12 日整线试跑时，三站气压连续 4 小时在 0.50–0.60 MPa。增压阀会多用厂里的气，请确认空压机够用
     5. **永久方案**：A，代工厂 F 把供气提到 0.50 MPa 以上；B，保留增压阀，列入保养计划，备一个备件。目前建议 B。2–4 号线用同一路气，也要加，另外报价
     6. **费用**：1 号线 8,000 元（CR-005）。约定的是 0.50 MPa，所以请 A 客户承担。没收到书面批准，不下单
     7. **需要决定**：8 月 10 日周一 12:00 前批准第 4、6 项。晚一天，SAT 推一天

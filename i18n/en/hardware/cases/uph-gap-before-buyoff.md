@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/uph-gap-before-buyoff.md
-source_sha: 5340f7fcbd97
+source_sha: 1ed9b472bdb0
 ---
 
 # A UPH gap one week before acceptance
@@ -19,7 +19,7 @@ Options:
 2. Tell the customer we disagree on how UPH is defined, and try to get acceptance based on the theoretical CT.
 3. **Tell the customer the same day: the gap, the causes and the catch-up plan. At the same time, push hard to catch up.**
 
-We chose 3. The reasons: with option 1, if we did not catch up, the customer would have only 3 days to react. Option 2 looked tempting: at a CT of 5.9 s the theoretical UPH is 610, which just "meets the target". But the contract already said "measured over 4 hours", so the argument would not hold up. It would only damage the relationship.
+We chose 3. The reasons: with option 1, if we did not catch up, the customer would have only 3 days to react. Option 2 looked tempting: at a CT of 5.9 s the theoretical UPH is 610, which just "meets the target". But the contract already said "measured over 4 hours", so the argument would not hold up. It would only damage the relationship. Option 3 has a price too: the customer watches us more closely, and if we do catch up, they worried for nothing. But they get time to prepare a manual line.
 
 ## What we did
 

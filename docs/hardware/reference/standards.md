@@ -65,6 +65,7 @@ SOP 里写的防静电手环、工站接地，这类要求常见的依据是下�
 | 8D | 八步问题解决法（起源于汽车行业，没有单一官方标准号） | 无 | 客诉、重大质量问题 |
 
 **抽样标准要写全名和年份。** Z1.4 和 ISO 2859-1 的基本抽样表同出一源，都来自已作废的美军标 MIL-STD-105。但两份各自改版：ISO 2859-1 在 2026 年出了第 3 版，Z1.4 还没有跟着改。国内常用的 GB/T 2828.1-2012 等同采用的是 ISO 2859-1 的 **1999 年版**，不是 2026 年版。[^z14]
+{ #sampling }
 
 **SPC 刚换版。** 2026 年的合编版之前，用的是 AIAG 第 2 版（2005）。**同一个 Cpk，两版的算法可能不一样**：旧版用组内变差；新版的公开征求意见稿改用总变差，只算组内的那个改叫 Cwk。[^spc26] 什么时候切换由客户决定，报 Cpk 之前先问清按哪一版算。本手册没写明的都按旧版，对照表和算例见[质量工具速查](quality-tools.md#cpk-example)。
 
@@ -104,7 +105,7 @@ SOP 里写的防静电手环、工站接地，这类要求常见的依据是下�
 | OCP | Open Compute Project 开放计算项目的系列规范 | 没有统一版本，每份规范单独编 | 机柜、电源、服务器结构的开放规范 |
 | ASHRAE TC 9.9 | 数据中心技术委员会，发布环境与散热指南 | 散热指南第 5 版（2021） | 机房温湿度、液冷的推荐范围 |
 
-- **引用 OCP 要写到具体哪一份**。例如 Open Rack V3 机柜基础规范 1.0（2022）、加宽机柜 Open Rack Wide 基础规范 1.0.0（2026-04）。
+- **引用 OCP 要写到具体哪一份**。例如 Open Rack V3 机柜基础规范 1.0（2022）、加宽机柜 Open Rack Wide 基础规范 1.0.1（2026-05，比 1.0.0 只更新了尺寸图）。
 - **ASHRAE TC 9.9 是委员会的名字，不是文件号**。引用时写文件名：《Thermal Guidelines for Data Processing Environments》第 5 版。后续更新转到在线版 Datacom Encyclopedia。它是指南，不是强制要求。
 
 ## 不是标准的「规则」 { #house-rules }
@@ -115,6 +116,8 @@ SOP 里写的防静电手环、工站接地，这类要求常见的依据是下�
 
 **怎么数也要事先写明**：本手册只把同一道工序、同一种不良加在一起数；客户想按整线数，或要算上 AOI 误判的，另外约定。不写明，同一小时的数据，有人说该停，有人说不用停。怎么试算，见[处理现场异常](../how-to/handle-line-abnormality.md)第 1 步。
 
+**怎么数也要事先写明**：累计 5 件是按站还是按整线，不同的不良加不加在一起。产量大的线怎么试算，见[处理现场异常](../how-to/handle-line-abnormality.md)第 1 步。
+
 ## 怎么维护这一页 { #maintain }
 
 - **每半年整页查一遍**，全部查完再改页首的查看日期。平时只更新一行的，在那一格里写上当天日期，不动页首。
@@ -123,14 +126,14 @@ SOP 里写的防静电手环、工站接地，这类要求常见的依据是下�
 - 第一列的名字是题库的引用名，**不要改写法**。新登记的标准要用在题目里，还得把同样的名字加进 `scripts/qb/build.py` 的 `STANDARDS`。
 
 [^ipcname]: [ANSI：IPC Becomes the Global Electronics Association](https://www.ansi.org/standards-news/member-updates/6-26-25-ipc-becomes-the-global-electronics-association)
-[^ipc]: 发布方页面：[近期发布清单](https://www.electronics.org/recently-released-ipc-standards-and-documents)、[版本总表](https://www.electronics.org/ipc-document-revision-table)（含 J-STD-001、J-STD-020、J-STD-033）、[IPC-7095E 目录页](https://www.electronics.org/TOC/IPC-7095E_toc.pdf)、[IPC-7525C 目录页](https://www.electronics.org/TOC/IPC-7525C_TOC.pdf)、[IPC-6012 商店页](https://shop.electronics.org/taxonomy/term/760)、[A-620 商店页](https://shop.electronics.org/taxonomy/term/605)。年份以英文版为准，中文版通常晚几个月到近两年。
+[^ipc]: 发布方页面：[近期发布清单](https://www.electronics.org/recently-released-ipc-standards-and-documents)、[版本总表](https://www.electronics.org/ipc-document-revision-table)（含 J-STD-001、J-STD-020、J-STD-033；J-STD-033 标着 No Longer Maintained，表里的解释是目前不打算改版；作废的另标 Obsolete）、[IPC-7095E 目录页](https://www.electronics.org/TOC/IPC-7095E_toc.pdf)、[IPC-7525C 目录页](https://www.electronics.org/TOC/IPC-7525C_TOC.pdf)、[IPC-6012 商店页](https://shop.electronics.org/taxonomy/term/760)、[A-620 商店页](https://shop.electronics.org/taxonomy/term/605)。年份以英文版为准，中文版通常晚几个月到近两年。
 [^jstd]: 发布方的[标准介绍页](https://www.electronics.org/meetyourstandards)：J-STD-001 含材料、工艺和验收；IPC-A-610 写明不规定组装工艺，应和 J-STD-001 一起用。
 [^class]: 照 [J-STD-001J 公开目录页](https://www.electronics.org/TOC/IPC-J-STD-001J_TOC.pdf)里的分级一节转述，IPC-A-610 用同样三级。Class 1 的不良在 Class 2、3 也算不良，见 [ANSI 对 IPC-A-610J 的介绍](https://blog.ansi.org/ansi/acceptability-electronic-assemblies-ipc-a-610j-2024/)。
 [^esd]: [ESD 协会商店页](https://www.esda.org/store/standards/product/314/ansiesd-s20-20-2021)、[ANSI 对 S20.20-2021 的介绍](https://blog.ansi.org/ansi/ansi-esd-s20-20-2021-protection-electronic-parts/)、[IEC 商店页](https://webstore.iec.ch/en/publication/74748)、[GB/T 37977.51-2023](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=33808F2781FA3E06AA1D5A81105B14C0)。国标官网没写对应 IEC 哪一年版；2016 年版是[经销商页面](https://www.chinesestandard.net/PDF/English.aspx/GBT37977.51-2023)摘录的国标前言写的；100 V、200 V 见其中的 ANSI 和 IEC 两页，「技术上等同」见 ESD 协会那页。
 [^6012]: 德国标准发行商 DIN Media 在卖 [IPC-6012F 修改单 1（2026-09）](https://www.dinmedia.de/en/standard/ipc-6012f-amd-1/408523526)，但 IPC 自己的发布清单和商店页都没列。合同要不要带这份修改单，先问客户。
 [^aiag]: [AIAG 质量手册商店页](https://aiag.org/store/quality/publications)、[AIAG 核心工具页](https://www.aiag.org/expertise-areas/quality/quality-core-tools)；SPC 合编版见 [VDA 新闻稿](https://www.vda.de/en/press/press-releases/2026/230701_PM_International_cooperation_for_enhanced_quality_VDA_and_AIAG_publish_joint_standard)；ISO 2859-1 见 [ISO 官网](https://www.iso.org/standard/85464.html)。
-[^spc26]: [AIAG-VDA SPC 征求意见稿](https://vda-qmc.de/wp-content/uploads/2026/01/AIAG-VDA-SPC-Yellow-Volume.pdf)第 7.2 节和 7.8.2.5 节。正式版是付费文件，没有核对原文；只看到 [DIN Media 公开的德文目录](https://www.dinmedia.de/en/key-industry-sectors/quality-services-management/fachdaten-einzelsicht-pub/wdc-beuth:din21:404565847/toc-3717866/download)里也有这两节。
 [^z14]: 美国标准见 [ASQ 商店的 Z1.4 页](https://asq.org/quality-press/display-item?item=T1164)；和 MIL-STD-105 的关系见 [ASTM 文章](https://www.astm.org/news/preservation-of-the-military-standards-for-acceptance-sampling)；ISO 第 3 版的改动和 Z1.4 的修订打算见 [Quality Magazine](https://www.qualitymag.com/articles/99511-third-revision-of-iso-2859-1)；国标见 [GB/T 2828.1-2012](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7E146D3A7E05397BE0A0AB82A)。
-[^pmi]: [PMI：PMBOK Guide](https://www.pmi.org/PMBOK-Guide)
+[^spc26]: [AIAG-VDA SPC 征求意见稿](https://vda-qmc.de/wp-content/uploads/2026/01/AIAG-VDA-SPC-Yellow-Volume.pdf)第 7.2 节和 7.8.2.5 节。正式版是付费文件，没有核对原文；只看到 [DIN Media 公开的德文目录](https://www.dinmedia.de/en/key-industry-sectors/quality-services-management/fachdaten-einzelsicht-pub/wdc-beuth:din21:404565847/toc-3717866/download)里也有这两节。
+[^pmi]: [PMI：PMBOK Guide](https://www.pmi.org/standards/pmbok)；第 8 版已发布，另见 PMI 旗下 [ProjectManagement.com 的公告](https://www.projectmanagement.com/articles/1134510/pmi-launches-the-pmbok--guide---eighth-edition)
 [^safety]: ISO 官网：[12100](https://www.iso.org/standard/51528.html)（第 2 版还是[草案](https://www.iso.org/standard/88578.html)，第三轮投票 2026-09 结束）、[13849-1](https://www.iso.org/standard/73481.html)、[13850](https://www.iso.org/standard/59970.html)、[13855](https://www.iso.org/standard/80590.html)、[14119](https://www.iso.org/standard/75942.html)、[13851](https://www.iso.org/standard/70295.html)、[10218-2](https://www.iso.org/standard/73934.html)；IEC 商店：[60204-1](https://webstore.iec.ch/en/publication/71256)；国标：[GB/T 15706-2012](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7E121D3A7E05397BE0A0AB82A)、[GB/T 16855.1-2025](https://std.samr.gov.cn/gb/search/gbDetailed?id=3DBA213286C30D16E06397BE0A0A8119)、[GB/T 5226.1-2019](https://std.samr.gov.cn/gb/search/gbDetailed?id=NWLP8eGE058%3D&mode=p)。
-[^dc]: OCP：[Open Rack V3](https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/)、[Open Rack Wide](https://www.opencompute.org/documents/open-rack-wide-orw-base-specification-v1-0-0-final-pdf/)；ASHRAE：[第 5 版参考卡](https://www.ashrae.org/file%20library/technical%20resources/bookstore/supplemental%20files/therm-gdlns-5th-r-e-refcard.pdf)、[在线版说明](https://www.ashrae.org/technical-resources/topics-and-initiatives/ai-data-center/tools-standards-and-resources)。
+[^dc]: OCP：[Open Rack V3](https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/)、[Open Rack Wide](https://www.opencompute.org/documents/open-rack-wide-orw-base-specification-v1-0-1-final-pdf/)；ASHRAE：[第 5 版参考卡](https://www.ashrae.org/file%20library/technical%20resources/bookstore/supplemental%20files/therm-gdlns-5th-r-e-refcard.pdf)、[在线版说明](https://www.ashrae.org/technical-resources/topics-and-initiatives/ai-data-center/tools-standards-and-resources)。

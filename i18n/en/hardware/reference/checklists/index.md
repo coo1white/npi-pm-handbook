@@ -1,12 +1,12 @@
 ---
 source: hardware/reference/checklists/index.md
-source_sha: f6fb44dc21c3
+source_sha: e856a349c1f6
 description: "Checklists for NPI projects: technical design review, FAT/SAT acceptance, mass-production readiness and line transfer."
 ---
 
 # Checklists
 
-Tick each item. For any item not ticked, either complete it, or write down the reason and have the people involved sign it.
+Tick each item. For any item not ticked, either complete it, or write down the reason and have the people involved sign it. A signature cannot waive a safety item; it has to be fixed.
 
 - [Technical design review](tech-review.md): use before the DR (design review)
 - [FAT/SAT acceptance](buyoff.md): use before and during the FAT / SAT (factory / site acceptance test)

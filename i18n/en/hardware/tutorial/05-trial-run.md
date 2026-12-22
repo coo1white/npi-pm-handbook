@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/05-trial-run.md
-source_sha: 4637d6fdf0c7
+source_sha: 72dceb7101c0
 ---
 
 # 5. Trial run validation
@@ -23,6 +23,13 @@ On the first day of the PVT build, yield was 94%. Half of the NG (no good) parts
 4. **Put issues into the MIL (master issue list)**: every top issue gets an owner and a date, and is covered in the next morning's meeting.
 5. **Build report**: when the build ends, write a summary: what was achieved, open issues, and the improvement plan for the next phase.
 6. **Pass the "start mass production" gate**: before the trial run, agree on the ramp-up plan with the customer, with UPH (units per hour), yield and OEE (overall equipment effectiveness) targets for each week. When the trial run ends, compare the results with the week 1 target, write the [mass-production risk report](../../core/how-to/mass-production-risk-report.md) and go through the [mass-production readiness checklist](../reference/checklists/mp-readiness.md). The customer's decision maker decides.
+
+## Deliverables
+
+- [ ] Daily build report, every evening
+- [ ] Incoming-material abnormality report (with photos and quantities; ask the customer to confirm who is responsible)
+- [ ] Operator training records; SOPs posted at the stations
+- [ ] Build summary report
 
 ## How the Falcon line handled it
 

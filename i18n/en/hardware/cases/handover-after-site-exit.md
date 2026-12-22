@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/handover-after-site-exit.md
-source_sha: 9644ece51a14
+source_sha: cf8c9e5d43fe
 ---
 
 # The on-site team left, and the line stopped
@@ -15,11 +15,11 @@ An assembly line passed acceptance at an overseas customer's factory. After thre
 
 Possible options:
 
-1. Send someone back right away to keep things running for now.
-2. Explain that this was a problem with how the customer's people operated the line, and that remote support had done its best.
-3. **Admit the handover was not done well enough. Stop the damage first, then build exit criteria and a handover plan.**
+1. Send one person back to keep things running, and change nothing else.
+2. Send nobody. Rely on remote support and complete the documents. This is the cheapest, and the next project loses no one.
+3. **Admit the handover was not done well enough. Send someone back to stop the damage, and at the same time build exit criteria and a handover plan.**
 
-We chose 3, and in the short term we also did 1. The reasons: option 2 would not stand up against the facts, because leaving the site was our decision. Doing only option 1 would not solve the problem; the next time we left a site, the same thing would happen.
+We chose 3. The price: the next project went without one engineer for two weeks. Option 2 would not help the night shift. Nobody there could handle the alarm, so the next one would again wait for someone at home. Option 1 would stop the damage, but the same thing would happen when that person left. Some of us wanted to reply that the customer's people had operated the line wrongly. We did not: leaving the site was our decision, so that argument would not stand up.
 
 ## What we did
 
