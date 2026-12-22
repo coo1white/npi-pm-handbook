@@ -15,5 +15,6 @@ explanation: 长交期物料和 ECN 后的新版物料到不了是补不回来�
 followup: 你怎么提前发现物料要出问题？shortage list 怎么追？
 pages:
 - core/how-to/build-schedule.md
+- hardware/reference/materials-and-changes.md
 source: notion
-status: 待校验
+status: 已校验

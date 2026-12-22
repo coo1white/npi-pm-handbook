@@ -25,3 +25,4 @@
 - 2026-12-18 名字（Nick 12-18 定）：手册改名「Loopbook 循环手册」，英文名 Loopbook。取 PDCA 和问题闭环之意，不绑定行业。先改站名和 README；仓库名、网址暂不动，按改名顺序做：新网址上线并配 301 → 旧仓库名留一个只放跳转页的小仓库 → 再改仓库名 → 最后更新外面引用的旧链接。
 - 2026-12-18 网址（Nick 12-18 定）：新网址 `https://loopbook.coolwhite.us/`（英文站 `/en/`），用维护者已有的 coolwhite.us 开子域名，不买新域名。结构改版合并后再上线；先给 GitHub Pages 加自定义域名，旧 github.io 链接能不能自动跳要实测，步骤见 `project/cutover-loopbook.md`。地址集中由 `scripts/set_site_url.py` 一次改完。
 - 2026-12-21 网址改为 yokoten.app（Nick 12-21 定，取代上一条）：yokoten 项目已归档，它的域名 yokoten.app 给手册用，不买新域名、不用 loopbook.coolwhite.us。站名仍是 Loopbook。GitHub Pages 绑顶级域名，步骤和退路见 `project/cutover-yokoten.md`；改地址的 PR 等域名在 GitHub 上生效后再合并。
+- 2026-12-22 题目校验（维护者同意假期冲刺）：q001–q118 逐题由 AI 代理对照手册页面和公开来源（如 dora.dev、AIAG-VDA FMEA）核对，改正 24 题后标「已校验」。有实践分歧的题（q004、q011、q050）保持「待校验」，等维护者定。「已校验」的意思是：答案唯一、和手册页面一致、引用的标准存在；不代表每题都经过从业者面试实测。

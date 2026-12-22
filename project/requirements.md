@@ -29,16 +29,16 @@
 
 | 编号 | 能力需求 | 覆盖页面 | 自测卡组 | 状态 |
 |---|---|---|---|---|
-| S1 | 从一个想法定义出可交付的问题：用户、范围、验收标准、第一个阶段门 | `software/tutorial/index.md`、`software/tutorial/01-define.md`、`software/tutorial/02-cards-and-lines.md`、`software/tutorial/03-parallel.md`、`software/tutorial/04-gate-and-merge.md`、`software/tutorial/05-alpha-beta.md`、`software/tutorial/06-release.md`、`software/tutorial/07-retro.md` | `software.tsv` | 🟡 |
-| S2 | 把工作拆成 AI 代理能独立完成、人能快速验收的任务卡 | `software/how-to/write-agent-task-card.md`；`software/reference/task-card-template.md` | `software.tsv` | 🟡 |
-| S3 | 组织多个代理并行开发（swarm）：分工、隔离、合并顺序、停手条件 | `software/how-to/run-a-swarm.md`；`core/explanation/humans-and-agents.md` | `software.tsv` | 🟡 |
-| S4 | 把 CI 当质量门：哪些检查挡合并、失败了谁处理 | `software/how-to/ci-as-quality-gate.md` | `software.tsv` | 🟡 |
-| S5 | 判断能不能发布：发布就绪检查、回滚方案、带风险发布的书面通道 | `software/reference/release-readiness.md`；`core/explanation/stage-gates.md` | `software.tsv` | 🟡 |
-| S6 | 理解代理时代的瓶颈在评审和判断，并从真实翻车里复盘 | `software/explanation/review-is-the-bottleneck.md`；`software/cases/stale-progress-report.md` | `software.tsv` | 🟡 |
-| S7 | 发布一个版本并能回滚：回滚条件发布前写好、不可逆改动拆开发、灰度放量 | `software/how-to/release-and-rollback.md`；`software/reference/release-readiness.md`、`delivery-metrics.md`；`software/cases/two-agents-one-file.md` | `software.tsv` | 🟡 |
+| S1 | 从一个想法定义出可交付的问题：用户、范围、验收标准、第一个阶段门 | `software/tutorial/index.md`、`software/tutorial/01-define.md`；`software/reference/product-definition-template.md`；`core/explanation/stage-gates.md` | `software.tsv` | 🟡 |
+| S2 | 把工作拆成 AI 代理能独立完成、人能快速验收的任务卡 | `software/how-to/write-agent-task-card.md`；`software/reference/task-card-template.md`；`software/tutorial/02-cards-and-lines.md` | `software.tsv` | 🟡 |
+| S3 | 组织多个代理并行开发（swarm）：分工、隔离、合并顺序、停手条件 | `software/how-to/run-a-swarm.md`；`software/tutorial/03-parallel.md`；`core/explanation/humans-and-agents.md`；`software/cases/two-agents-one-file.md` | `software.tsv` | 🟡 |
+| S4 | 把 CI 当质量门：哪些检查挡合并、失败了谁处理 | `software/how-to/ci-as-quality-gate.md`；`software/tutorial/04-gate-and-merge.md`；`software/reference/pr-review-checklist.md` | `software.tsv` | 🟡 |
+| S5 | 判断能不能发布：发布就绪检查、回滚方案、带风险发布的书面通道 | `software/reference/release-readiness.md`；`software/tutorial/05-alpha-beta.md`、`software/tutorial/06-release.md`；`core/explanation/stage-gates.md` | `software.tsv` | 🟡 |
+| S6 | 理解代理时代的瓶颈在评审和判断，并从真实翻车里复盘 | `software/explanation/review-is-the-bottleneck.md`；`software/tutorial/07-retro.md`；`software/cases/stale-progress-report.md`、`two-agents-one-file.md`、`rule-in-five-places.md` | `software.tsv` | 🟡 |
+| S7 | 发布一个版本并能回滚：回滚条件发布前写好、不可逆改动拆开发、灰度放量 | `software/how-to/release-and-rollback.md`；`software/tutorial/06-release.md`；`software/reference/release-readiness.md`、`delivery-metrics.md`；`software/cases/two-agents-one-file.md` | `software.tsv` | 🟡 |
 | S8 | 处理线上故障：先止血（回滚）、30 分钟内通知、找变化点、复盘并写进检查 | `software/how-to/handle-incident.md`；`software/reference/delivery-metrics.md` | `software.tsv` | 🟡 |
 | S9 | 管单仓多项目：一次改动一个文件夹、分阶段搬迁、公开文件夹单向发布、首次公开前扫完整历史 | `software/how-to/monorepo.md`；`software/reference/agents-md-template.md`、`pr-review-checklist.md`；`software/cases/rule-in-five-places.md` | `software.tsv` | 🟡 |
-| S10 | 进度报告可核对：汇报前取最新数据、数字带来源和时间、矛盾先核实 | `software/how-to/verifiable-progress-report.md`；`software/cases/stale-progress-report.md` | `software.tsv` | 🟡 |
+| S10 | 进度报告可核对：汇报前取最新数据、数字带来源和时间、矛盾先核实 | `software/how-to/verifiable-progress-report.md`；`software/cases/stale-progress-report.md`；`core/reference/templates/weekly-report.md` | `software.tsv` | 🟡 |
 
 ## 题库与练习
 
@@ -47,7 +47,7 @@
 | R14 | 题库开源化：把维护者的 50 题题库搬进仓库，个人信息改写为通用题，继续扩充 | `questions/`（93 题：Notion 原题 50 + 新题 43，含 9 道开放题）；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
 | R15 | 用户在线做题，免费、免注册 | 练习「在线做题与复习」：按维度/难度/题型筛选、随机 10 题、错题本、即时解析和面试官追问、回链到手册章节、按维度的掌握度雷达图（加软件线后是七维） | ✅ |
 | R16 | 不装软件也能间隔复习 | 「今日复习」：题库 + 自测卡用 FSRS 排程，每天新卡数可调，连续学习天数，记录导出导入 | ✅ |
-| R17 | 题目质量可追踪 | 每题带「待校验 / 已校验」状态；issue 模板「题目勘误 / 出题」 | 🟡 全部待校验 |
+| R17 | 题目质量可追踪 | 每题带「待校验 / 已校验」状态；issue 模板「题目勘误 / 出题」 | 🟡 115 题已校验，3 题待维护者定（q004、q011、q050） |
 
 ## 下一批（待排期）
 

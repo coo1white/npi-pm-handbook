@@ -245,6 +245,7 @@ nav:
           - 进度报告怎么做到可核对: software/how-to/verifiable-progress-report.md
       - 参考:
           - software/reference/index.md
+          - 产品定义模板: software/reference/product-definition-template.md
           - 发布准备度检查表: software/reference/release-readiness.md
           - 给 AI 代理的任务卡模板: software/reference/task-card-template.md
           - PR 评审检查表: software/reference/pr-review-checklist.md
