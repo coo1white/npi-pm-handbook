@@ -87,8 +87,10 @@ n = ln(1 − 置信度) ÷ ln(1 − 漏杀率上限)，向上取整[^zero]
 | Cpk（过程能力指数） | 过程在规格内的能力，考虑偏移。Cpk = min(USL − μ, μ − LSL) ÷ 3σ | ≥ 1.33；关键尺寸 ≥ 1.67 |
 | Cpk 样本量 | 样本越少，算出来的 Cpk 越不准 | 常见 ≥ 30 件，客户可能要求 50 或 125；NIST 手册建议能力研究一般 ≥ 100[^cpk] |
 | GR&R（量具重复性与再现性） | 测量系统自身的变差占**公差**或占**总变差**的比例，报告要写清是哪一个 | < 10% 可接受；10–30% 视情况；> 30% 不可接受 |
-| MTBF | 平均故障间隔时间 | 合同约定 |
-| MTTR | 平均修复时间 | 合同约定 |
+| MTBF | 平均故障间隔时间 = 运行总时间 ÷ 故障次数，用于修好能接着用的设备[^mtbf] | 合同约定，写清哪些停机算故障、修复时间算不算在内 |
+| MTTR | 平均修复时间 = 故障停机总时间 ÷ 故障次数，从停机算到恢复生产 | 合同约定 |
+
+**先问客户按哪一版 SPC 手册算。** 本手册没写明的 Cpk 都按旧版（AIAG 第 2 版，σ 用组内变差）；2026 年新版的征求意见稿改用总变差。同一批数据可能一版过、一版不过，见[算例](quality-tools.md#cpk-example)。
 
 **Cpk 样本量差多少。** 同样测出 Cpk = 1.33，按单侧 95% 置信度，真实值只能保证不低于：
 
@@ -96,19 +98,20 @@ n = ln(1 − 置信度) ÷ ln(1 − 漏杀率上限)，向上取整[^zero]
 |---|---|---|---|
 | Cpk 下限 | 1.03 | 1.10 | 1.18 |
 
-30 件测出刚好 1.33 不算稳。只测 30 件，要测到约 1.71，才能保证真实值不低于 1.33；做不到就加样本。
+30 件测出刚好 1.33 不算稳。只测 30 件，要测到约 1.72，才能保证真实值不低于 1.33；做不到就加样本。
 
 **GR&R 占哪个，看量具拿来做什么**[^grr]：
 
 - **判合格 / 不合格**（终检、AOI 测胶宽）：看占公差的比例（%Tolerance）= 6σ测量 ÷ (USL − LSL)
 - **看过程波动**（SPC、Cpk、DOE）：看占总变差的比例（%Study Variation）= σ测量 ÷ σ总
 
-例：公差带宽 0.10 mm，σ测量 = 0.0016 mm，σ总 = 0.005 mm。占公差 9.6%，可以用来判合格；占总变差 32%，不能用来做 SPC。同一把量具，两个结论。
+例：公差带宽 0.10 mm，σ测量 = 0.0016 mm，σ总 = 0.005 mm。占公差 9.6%，可以用来判合格；占总变差 32%，不能直接用来做 SPC，要先改善量具（量具误差还会让算出来的 Cpk 偏低约 5%）。同一把量具，两个结论。分步怎么算，见[质量工具速查的算例](quality-tools.md#grr-example)。
 
 !!! note
     表中数值为行业常见经验值，具体以客户规范和合同为准。
 
+[^mtbf]: 这里按 [IBM 的写法](https://www.ibm.com/think/topics/mttr-vs-mtbf)，分子只算运行时间；坏了就换、不修的件用 MTTF（平均失效前时间）。[ISO 22400-2:2014](https://cdn.standards.iteh.ai/samples/54497/10e33d2a34c144558b5e3024ee5e1cb0/ISO-22400-2-2014.pdf) 5.1.4 的「故障间隔」把修复时间也算在内。两种算法的结果不同，合同里只能选一种。
 [^oee]: 口径见 [OEE.com: Calculating OEE](https://www.oee.com/calculating-oee/)：良品指第一次就通过、没有返工的件；性能率不应超过 100%，超过多半是理论 CT 设错。
 [^zero]: 零失效抽样公式，算例（漏杀率 1%、95% 置信度 → 299 件）见 [Pocket Stats: Sample size for pass-fail tests](https://processexcellencenetwork.com/lean-six-sigma-business-performance/columns/pocket-stats-part-3-sample-size-for-pass-fail-test)。前提是样本相互独立，能代表量产中的不良。
-[^cpk]: 置信限近似公式和样本量建议见 [NIST/SEMATECH e-Handbook 6.1.6](https://itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm)。表里的下限 = Cpk − 1.645 × √(1/(9n) + Cpk²/(2(n − 1)))。
+[^cpk]: 置信限近似公式和样本量建议见 [NIST/SEMATECH e-Handbook 6.1.6](https://itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm)。表里的下限 = Cpk − 1.645 × √(1/(9n) + Cpk²/(2(n − 1)))，按所有件一起算的标准差推出。σ 用组内变差时下限略低，例如 125 件（25 组，每组 5 件）约 1.16（自行估算）。
 [^grr]: 两种比例的用途见 [Minitab: Crossed Gage R&R 结果解读](https://support.minitab.com/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/how-to/gage-study/crossed-gage-r-r-study/interpret-the-results/all-statistics-and-graphs)；10% / 30% 判定线对两种比例都适用，见 [Minitab Blog](https://blog.minitab.com/en/quality-data-analysis-and-statistics/how-to-interpret-gage-output-part-2)。

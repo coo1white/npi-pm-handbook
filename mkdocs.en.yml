@@ -165,12 +165,15 @@ nav:
           - 5. Alpha / beta trials: software/tutorial/05-alpha-beta.md
           - 6. Release the RC and GA: software/tutorial/06-release.md
           - 7. Review: software/tutorial/07-retro.md
+          - 'Exercise: can this PR be merged?': software/tutorial/practice-review.md
       - How-to:
           - software/how-to/index.md
+          - Get the repository ready before work starts: software/how-to/prepare-repo.md
           - Set permissions for AI agents: software/how-to/agent-permissions.md
           - Use CI as a quality gate: software/how-to/ci-as-quality-gate.md
           - Write a task card for an AI agent: software/how-to/write-agent-task-card.md
           - Run a swarm: software/how-to/run-a-swarm.md
+          - Control the cost of agents: software/how-to/control-agent-cost.md
           - Make progress reports verifiable: software/how-to/verifiable-progress-report.md
           - Ship a release you can roll back: software/how-to/release-and-rollback.md
           - Handle a production incident: software/how-to/handle-incident.md
@@ -179,8 +182,10 @@ nav:
           - software/reference/index.md
           - Product definition template: software/reference/product-definition-template.md
           - AGENTS.md template: software/reference/agents-md-template.md
+          - CI quality gate examples: software/reference/ci-gate-examples.md
           - Task card template for AI agents: software/reference/task-card-template.md
           - PR review checklist: software/reference/pr-review-checklist.md
+          - Handoff note template: software/reference/handoff-template.md
           - Release readiness checklist: software/reference/release-readiness.md
           - Delivery metrics: software/reference/delivery-metrics.md
       - Explanation:
@@ -191,6 +196,7 @@ nav:
           - The progress report was wrong: software/cases/stale-progress-report.md
           - Two agents change one file: software/cases/two-agents-one-file.md
           - One rule in five places: software/cases/rule-in-five-places.md
+          - A hidden message in an attachment: software/cases/injected-text-in-attachment.md
   - Workplace English:
       - english/index.md
       - Suppliers and materials:

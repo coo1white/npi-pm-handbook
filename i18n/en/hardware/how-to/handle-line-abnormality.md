@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/handle-line-abnormality.md
-source_sha: fdc10352541e
+source_sha: 33006789f7c8
 ---
 
 # Handle an abnormality on the line
@@ -32,9 +32,9 @@ flowchart TD
     - Slow decline: 5 defective parts in total within 1 hour (not necessarily in a row)
     - Defects you cannot see: a key parameter is outside its routine-check range (such as air pressure or torque). AOI (automated optical inspection) cannot see this kind of defect. By the time you see defective parts, it is too late.
 
-    The first two are shop-floor rules of thumb, not public standards. The numbers can be adjusted by station and by customer requirement. See the section "'Rules' that are not standards" in the [industry standards quick reference](../reference/standards.md).
+    For the first two, **count only the same defect at the same station**. Count different stations and different kinds of defect separately, and do not add them together. These are shop-floor rules of thumb, not public standards, and the numbers can be adjusted by station and by customer requirement. If you agreed something else with the customer, follow that. See ["Rules" that are not standards](../reference/standards.md#house-rules).
 
-    **Before you agree on the numbers, try them with your normal figures, so that the line does not stop all day.** Example: 600 parts per hour, and one station normally has a defect rate of 0.1%. That is about 0.6 parts per hour, so 5 parts means it has clearly got worse. But if you add up all the defects of the whole line, a line with an FPY (first pass yield) of 99.2% normally has about 5 defective parts every hour. It would stop about once every two hours. So how these 5 parts are counted (by station or by line, only the same defect or all defects, with or without AOI false calls) can be agreed by station and by customer requirement. Write it into the line-stop criteria.
+    **Before you agree on the numbers, try them with your normal figures, so that the line does not stop all day.** Example: 600 parts per hour, and one kind of defect at one station normally has a rate of 0.1%. That is about 0.6 parts per hour, so 5 parts in an hour means it has clearly become worse. But if you added up every kind of defect on the whole line, a line with an FPY (first pass yield) of 99.2% normally has about 5 defective parts every hour. On average it would stop after little more than an hour. That is why you count only the same defect at the same station. Also agree with the customer in advance whether AOI false calls count, and write it into the line-stop criteria.
 
 2. **Notify within 30 minutes** of finding the problem if any one of these three is true: defective parts could get out, the line has stopped (a jam cleared in a few minutes does not count), or shipment is affected. Tell the customer's production line manager and your internal team. For anything else, tell the internal team first and put it in that day's report. State clearly: what you see, how far the impact reaches, what you have already done, and when the next update will come.
 3. **Find the change points** (5M1E; called 4M1E when measurement is not listed separately): what changed before and after the abnormality?
@@ -81,7 +81,7 @@ Week 6 of ramp-up, line 2, about 10 parts per minute (600 per hour). The pressur
 Send it even if you have not found the cause yet. State clearly what you do not know.
 
 ```text
-Subject: Falcon Line 2 stopped – low air pressure at pressure-holding station, 626 units on hold
+Subject: Falcon Line 2 stopped – low air pressure at pressure-holding station, 626 units affected
 
 Hi [Name],
 
@@ -105,11 +105,11 @@ Best regards,
 [Your name]
 ```
 
-### Afterwards
+### Afterward
 
-- Occurrence cause (why it happened): the booster valve leaked. Action: replace the booster valve at fixed intervals, and keep one spare next to the line.
+- Occurrence cause (why it happened): the booster valve leaked. Action: replace the booster valve at fixed intervals, and replace the spare that was used right away.
 - Escape cause (why it was not caught): the machine recorded the pressure but raised no alarm when it was low. Action: below 0.50 MPa, the machine stops by itself and raises an alarm.
-- **The routine-check interval decides how many parts you may have to quarantine**: with one check an hour, the worst case is about 600 parts.
+- **The routine-check interval decides how many parts you may have to quarantine**: with one check an hour, the worst case is about 600 parts, plus those made in the few minutes between finding the problem and stopping the line.
 
 ## Check yourself
 
