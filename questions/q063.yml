@@ -11,10 +11,10 @@ options:
   D: 组织架构图
 answer:
 - A
-explanation: 鱼骨图（石川图）按 4M1E（人、机、料、法、环，常加上测量）展开，适合快速列可能原因，再逐个用数据验证。
+explanation: 鱼骨图（石川图）按 4M1E（人、机、料、法、环）展开，加上测量就是 5M1E，适合快速列可能原因，再逐个用数据验证。
 followup: 鱼骨图列完之后下一步做什么？
 pages:
 - hardware/reference/quality-tools.md
 - hardware/how-to/handle-line-abnormality.md
 source: handbook
-status: 待校验
+status: 已校验

@@ -18,5 +18,6 @@ standards:
 pages:
 - core/reference/english-phrases.md
 - core/how-to/write-faca.md
+- core/reference/glossary.md
 source: notion
-status: 待校验
+status: 已校验
