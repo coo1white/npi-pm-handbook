@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/quality-tools.md
-source_sha: 9b59cfe8f24a
+source_sha: e213928638f0
 ---
 
 # Quality tools quick reference
@@ -25,7 +25,9 @@ The three work together: **PFMEA finds the risks → the Control Plan sets the c
 - Each failure mode gets three scores: **S** severity, **O** occurrence, **D** detection (1–10).
 - The old way ranks by RPN (Risk Priority Number) = S × O × D. The problem: a safety issue with S = 9 may have a low RPN.
 - AIAG-VDA FMEA (2019) uses **AP (Action Priority)** instead: look at S first, then O and D, and sort into three levels: high, medium, low.
-- Remember one rule: **anything with S of 9–10 (safety or regulations) gets priority, whatever its RPN.**
+- AP does not mean "high S always comes first": S = 9, O = 2, D = 2 is **low** in the AP table, and S = 4, O = 6, D = 6 is **medium**. Low O and D mean the current controls already have the risk in hand.
+- This handbook ranks by AP. For any item with S of 9–10 (safety or regulations), even when its AP is low, check that the O and D scores rest on evidence (the current controls really work). Do not score them low on a hunch.
+- "S of 9–10 always comes first, whatever the RPN" is the older practice. Some customers still use it; follow the customer's requirement.
 
 ## SPC and process capability
 
@@ -56,6 +58,6 @@ The three work together: **PFMEA finds the risks → the Control Plan sets the c
 
 ## Check yourself
 
-1. In a PFMEA, an item has S = 9 but its RPN is only 36. Should it get priority? Why?
+1. In a PFMEA, an item has S = 9, O = 2, D = 2. Which AP level is it, and what else do you need to check?
 2. The SPC chart has no out-of-control points, but Cpk = 0.9. What does that tell you?
 3. Can you trust a Cpk measured with a gauge whose GR&R is 35%?
