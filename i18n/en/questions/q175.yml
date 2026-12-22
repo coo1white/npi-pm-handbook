@@ -1,0 +1,23 @@
+id: q175
+source_sha: 0fb791113d46
+source_answer: [D]
+stem: >-
+  At the FAT you are checking a press-fit station. The light curtain is 530 mm from the danger point. The stopping
+  time was measured 10 times: the average was 0.18 s and the longest 0.20 s (tolerance already added to both). For
+  this station, the equipment maker's safety engineer gives this formula from ISO 13855: minimum safety distance S =
+  1,600 × T + 228 (in mm, where T is the stopping time in seconds). The equipment maker says: "The light curtain is
+  PL e, and the machine stops as soon as you block it." What do you do?
+options:
+  A: Calculate with the average of the 10 measurements. S is 516 mm, so 530 is enough. Attach the formula and raw data to the report and pass this item
+  B: The light curtain has the highest rating, and the machine stopped every time you blocked it. Keep a video as evidence, pass this item and go on to the performance run
+  C: Run UPH and yield first so that the customer keeps their travel plans. Put the safety distance on the open items list, and move the light curtain out before shipment
+  D: Fail this item and hold the performance run. Move the light curtain out or cut the stopping time, measure and calculate again, and have the safety engineer sign
+explanation: >-
+  D is right. Use the longest stopping time: S = 1,600 × 0.20 + 228 = 548 mm. The light curtain is at 530 mm, 18 mm
+  too close, so a hand may get there before the machine stops. A uses the average, which accepts that the machine is
+  sometimes too slow to stop. In B, the PL says how reliable the safety function is, not whether the light curtain
+  is far enough away. Stopping when blocked does not mean stopping early enough. C has the order wrong: no
+  performance run starts until every safety item has passed, because people stand next to the machine during the
+  run.
+followup: >-
+  After you move the light curtain out by 20 mm, what else do you have to check?

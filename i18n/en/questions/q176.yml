@@ -1,0 +1,24 @@
+id: q176
+source_sha: 0269f24c2fa4
+source_answer: [B]
+stem: >-
+  Four lines share 24 servo motors of the same model. They run 20 hours a day, and one failed motor stops a line.
+  There are 2 spares in the storeroom. The company's target: after one motor fails, you fit a spare and order a new
+  one right away, and the spares that are left must last until the new motor arrives with a probability of at least
+  95%. The supplier has just told you that the lead time goes from 4 weeks to 6 weeks. A colleague recalculates with
+  an MTBF of 50,000 hours. On average, 0.40 motors fail in 6 weeks. The probability of no further failure is 67%, of
+  at most 1 more 94%, and of at most 2 more 99%. How many spares do you keep?
+options:
+  A: Still 2. The probability of at most 2 more failures is 99%, so the 2 spares in stock are just enough and already beat the 95% target
+  B: Go up to 3. With 2 spares, fitting the first one leaves only 1 to cover the wait. The probability that it is enough is 94%, below target
+  C: Go up to 4, one for each line, and let each line look after its own. Every line then has a spare, and the total is higher than 3
+  D: Still 2. With an MTBF of 50,000 hours at 20 hours a day, a motor lasts almost 7 years, so none will fail within 6 weeks
+explanation: >-
+  B is right. The failed motor uses up 1 spare at once. With 2 spares, 1 is left, which matches "at most 1 more
+  failure", 94%. With 3 spares, 2 are left, which gives 99%. A forgets to take off the spare that was just used, so
+  it is 1 short. C pays for an extra motor and still falls short. If each line keeps its own, a line has no spare
+  left after the first swap, and the probability that none of its 6 motors fails in 6 weeks is about 90%. D treats
+  MTBF as service life. With 24 motors running, 0.40 fail in 6 weeks on average, or about one every 15 weeks.
+followup: >-
+  Your manager says that a gap of 1 percentage point is not worth another motor. How do you put 94% and 99% in words
+  that make sense to them?

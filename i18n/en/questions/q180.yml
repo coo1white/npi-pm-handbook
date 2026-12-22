@@ -1,0 +1,23 @@
+id: q180
+source_sha: 9bded1aceebc
+source_answer: [B]
+stem: >-
+  You are the PM at an equipment maker, and the quote to the customer is due on Friday. The heaviest section of the
+  machine weighs 2.5 metric tons, and the ERS says nothing about floor load. In the Q&A list you asked: "Is the
+  floor at the line location strong enough?" Today the facilities engineer at the customer's factory replied in
+  writing: "No problem." What do you do with this item?
+options:
+  A: Set it to "Closed" and attach the email. The customer has answered in writing, so any trouble with the floor later is their responsibility
+  B: Keep it open. Ask for the allowed load per square meter, with a drawing. Quote on Friday as planned, and state the floor load you assumed
+  C: Keep it open. Tell the customer that you cannot quote without the floor load value, and hold the quote back until the drawing arrives
+  D: Set it to "Closed". To be safe, assume the worst case and add the cost of strengthening the floor to the total price without telling the customer
+explanation: >-
+  B is right. When you ask for a fact, you need a value, a unit and evidence. "No problem" does not contain the
+  number you asked for, so the item is not answered. The quote can go out with an assumption: say that price and
+  delivery will be discussed again if the floor is weaker. Then set a date by which you must have the answer, such
+  as before the design freeze. A: the engineer may not have checked at all, and arguing about responsibility does
+  not win back time when the machine cannot be moved in. C stops the whole quote for one open item, which is too
+  much when a written assumption lets you go on. D hides the reason for the extra cost. You may lose the order for
+  nothing, and you still do not know whether the floor is strong enough.
+followup: >-
+  It is the day of the design freeze and you still have no floor load value. What do you do?

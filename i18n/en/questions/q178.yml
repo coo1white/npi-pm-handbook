@@ -1,0 +1,23 @@
+id: q178
+source_sha: 09bc7804a30c
+source_answer: [A]
+stem: >-
+  Before the FAT, you check an AOI that only judges OK or NG. There are 60 sample parts. By the reference judgment,
+  36 are good and 24 are defective. The AOI judges 2 good parts as NG and 3 defective parts as OK. The vision
+  supplier says: "Agreement is 92% and Kappa is 0.83. That is over the 0.75 line, so you can sign." What do you
+  answer?
+options:
+  A: Do not sign yet. It missed 3 of 24 defective parts. Find out why, fix it, retest the whole set, and then test for escapes with more known defective parts
+  B: Sign. Kappa already takes out agreement by chance, so it is stricter than the agreement rate. Over the line means both good and bad parts are judged well
+  C: Do not sign yet. In mass production only about 1% is defective, but the samples have 40%, so the result is useless. Make up 60 new samples with 1% and test again
+  D: Sign with a condition. In mass production, have people re-check every part the AOI judges NG, count the escapes daily, and call the supplier back if there are any
+explanation: >-
+  A is right. The escape rate is 3 ÷ 24 = 12.5%, and these parts would reach the customer. Kappa gives overkill and
+  escapes the same weight, so look at escapes first and Kappa second. B: the Kappa value is correct, but Kappa over
+  the line does not mean that the escape rate is acceptable. C has it backward. A first check needs extra defective
+  parts on purpose. At 1%, 60 parts would hold less than one defective part, and you could not see escapes at all. D
+  looks in the wrong place. The missed parts are in the pile judged OK. If you only re-check NG parts, the escape
+  count is always 0.
+followup: >-
+  To say with 95% confidence that the escape rate is at most 5%, how many known defective parts do you need for each
+  defect type? What do you do if one is missed?
