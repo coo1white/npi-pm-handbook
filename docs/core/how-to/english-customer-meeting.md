@@ -10,6 +10,18 @@
 2. **准备一页现状**（One-pager）：进度、关键问题 Top 3、需要客户支持的事。数据和图优先，少字。直接用[周报](../reference/templates/weekly-report.md)也行。
 3. **预想难问题**：客户最可能追问什么？提前准备答案和数据。不会的先想好怎么说「我会后确认」。
 
+议程邮件照这样写，例子和下一节是同一场会：
+
+> **Subject: [Falcon] Weekly review, Friday, August 7, 14:00–14:30 (factory time): 1 decision needed**
+>
+> **Attendees:** Dana (Customer A), Ken (CM F), Li Wei and [your name] (Equipment Maker T)
+>
+> 1. Opening (2 min)
+> 2. Schedule (6 min)
+> 3. Top issues: air pressure, MES interface document (12 min)
+> 4. **Decision needed from Dana:** booster valve, CR-005, RMB 8,000 (7 min)
+> 5. Action items (3 min)
+
 ## 会中（30 分钟周会的结构）
 
 例子接 Falcon 线第 13 周：现场调试，一周后 SAT。同一周的[周报](../reference/templates/weekly-report.md#example)和[纪要](../reference/templates/meeting-minutes.md#example)都有填好的英文版。
@@ -42,7 +54,7 @@
 
     | 内容 | 对方没回复 | 纪要里怎么写 |
     |---|---|---|
-    | 会上说过的事实、已经当场答应的行动项 | 过了更正期限，就按这版做 | *Please send any corrections by Monday, 12:00. After that, we'll work from this version.* |
+    | 会上说过的事实、已经当场答应的行动项 | 过了更正期限，就按这版做 | *Please send any corrections by Monday, August 10, 12:00 (factory time). After that, we'll work from this version.* |
     | **花钱，改范围、日期或验收标准，接受风险** | **不算同意**。按现行版本做，继续追 | *Please reply "Approved" or "Not approved". No reply means not approved.* |
 
 3. 第二类单独列一节，写清**要批什么、谁批、哪天几点前、批之前我们怎么做**。会上口头答应了也要补一封书面回复。谁有权批、变更怎么走，见[管好一次变更](change-control.md)。

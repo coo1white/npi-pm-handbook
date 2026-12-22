@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/checklists/buyoff.md
-source_sha: 9ba9f0539567
+source_sha: 3e3b26df7598
 description: "FAT/SAT acceptance checklist for automation equipment. Agree on times, quantities and targets with the customer first; every item needs evidence."
 ---
 
@@ -8,12 +8,48 @@ description: "FAT/SAT acceptance checklist for automation equipment. Agree on ti
 
 The FAT (factory acceptance test) is done at the equipment maker's factory. The SAT (site acceptance test) is done at the customer's site. The check items are mostly the same. Items marked "SAT" are done only on site.
 
+**[Download the Excel version](/assets/downloads/buyoff-checklist-en.xlsx)**: in English, so you can use it directly with the customer. Fill in the measured values, and the sheet judges pass or fail. Failed items go on the `Open items` sheet, and the last sheet, `Conclusion`, tells you whether you can sign. It prints on A4 landscape and includes a Falcon example. If your own team reads Chinese, there is also a [Chinese and English version](/assets/downloads/buyoff-checklist.xlsx) with the same items and rules.
+
 **How to use it**:
 
 - Fill in the times, quantities and targets in the blanks together with the customer, and sign them, **before** the acceptance. Do not test first and set the targets later.
 - Every item needs evidence: a report, raw data, photos or a video. If you cannot show it, do not tick it. Put it on the open-issue list.
 - Do not start the performance run until the whole safety section has passed.
 - **Passing the FAT does not mean you can skip the SAT.** Taking the equipment apart and shipping it can damage parts and put leveling and alignment out. Power, air, temperature, humidity, material and network on site also differ from the factory. Only the SAT can test these[^sat]. If you want to test fewer items, agree in writing beforehand which FAT data the customer accepts as is. The safety section must be tested again on site.
+
+**How it links to the schedule, the calculator and the MIL**{ #link }
+
+The numbers in the acceptance checklist come from the schedule and the calculator. Failed items go into the MIL (master issue list). This is the handbook's own convention; if the customer has other rules, follow those. First, where each number comes from:
+
+| Cell in the acceptance checklist | Where to copy it from | Do not mix it up |
+|---|---|---|
+| Next step date | The forecast date in the [schedule](../../../core/reference/templates/schedule.md): shipping for FAT, mass production for SAT | If the schedule changes, check this cell and the planned close dates of the open items again |
+| UPH (units per hour) | "Good-part UPH" on sheet 3 of the [calculator](/assets/downloads/line-metrics-calculator-en.xlsx). For the planned production time, enter the minutes of this run | First take out the stops on the customer's side, under the [rules signed before the run](../../how-to/run-buyoff-test.md). Sheet 1 is an estimate, not a measurement |
+| Yield | Whole line: parts good the first time ÷ (parts put in − incoming parts that both sides judged bad) | Do not use the RTY (rolled throughput yield, all stations multiplied) from sheet 2. For the same run, the two are normally almost equal. If RTY is much lower, the same part has probably failed at several stations. Find out why before you report |
+| Cpk (process capability index) | Cpk on sheet 4 of the calculator | Not Ppk. If a subgroup is outside the control limits, find the cause first, then measure again |
+| GR&R (gauge repeatability & reproducibility) | "Share of tolerance" or "Share of total variation" on sheet 6 of the [calculator](/assets/downloads/line-metrics-calculator-en.xlsx). For the method, see the [quality tools quick reference](../quality-tools.md#grr-example) | Agree before the test which of the two you use. The same data can pass one and fail the other |
+| OEE (overall equipment effectiveness; at SAT or in ramp-up) | Sheet 3 of the calculator. Add up the numbers of all the shifts and fill it in once | Do not average the OEE of the shifts |
+
+For SAT, the next step date is the mass-production date, not the trial-run date: the trial run is there to finish the missing tests and close the open items. If an open item would cause defects or mixed batches on the first day of the trial run, give it a separate close date before the trial run.
+
+**"Not tested" also counts as not passed.** Example: you have not tested whether the MES (manufacturing execution system) data is sent again after a network outage, because the customer's IT has not given you a time yet. Enter NG (no good) as the result, write "not tested" and the reason in the notes, and add it to the open items. If you leave the cell empty, you cannot sign. If you enter N/A, the sheet treats the item as not applicable, and nobody remembers it once the report is signed.
+
+For a failed item, first check whether the [MIL](../../../core/reference/templates/mil.md) already has the same issue. If it was closed, reopen it. If it is not there, open a new entry. The fields match like this (MIL column names as in the template):
+
+| Open item | MIL |
+|---|---|
+| Open item, and how far off it is (start with the MIL number and class, such as "MIL-012 (class B)") | ID, Severity, Description |
+| What to do until it is closed | Containment (temporary action) |
+| Action | Corrective Action (permanent action) |
+| Planned close date | Current Due. If the MIL had an earlier date, add 1 to Due Changes |
+| Risk if it stays open, closure criteria, risk accepted by | All in Risk Acceptance |
+| Actual close date | Do not copy it into Closed Date; that is the day the MIL entry itself closes. If the open item closes earlier, write its date in Evidence |
+
+- **A failed Cpk on a safety or regulatory dimension may not be carried forward.** In Excel, put it under "Other items" with a number that starts with S or E. Only then will the sheet block it.
+- **After signing, update only the MIL every day.** Save the signed copy as a PDF and do not change it again. Put retest results in a separate copy. To change a planned close date, first get written consent from the customer who signed, then change both tables together.
+- **When a retest meets the target**: fix something first, then retest. Repeating the test until it passes, with nothing changed, does not count. In the checklist, change the measured value, and in the evidence cell write the old value, what you changed and the retest date. In the open item, fill in the actual close date. In the MIL, fill in the closure evidence.
+- **The two do not always close on the same day**: the open item closes by the closure criteria both sides signed. The MIL entry also needs [all four conditions](../../../core/how-to/run-mil.md), for example the routine check sheet is updated too. If the MIL entry closes later, move its current due date back, add 1 to the number of due-date changes, and give the reason: "open item closed, waiting for ...". Keep temporary actions that stop defects, such as 100% inspection or quarantine, until the MIL entry closes. A "do not ship" hold is lifted when the open item closes.
+- **For mass production, look at the MIL, not at the open items**: even if every open item is closed, you cannot start while a class A issue is still open in the MIL.
 
 **Preparation**
 
@@ -57,8 +93,9 @@ The FAT (factory acceptance test) is done at the equipment maker's factory. The 
 
 **Performance**
 
-- [ ] **Stop categories**: agreed before the run which stops count against the equipment (failures, jams) and which do not (waiting for material, customer systems); start time, end time and cause of every stop recorded, signed by both sides the same day. For how to write the rules and settle disputes, see [Run the 4-hour acceptance test](../../how-to/run-buyoff-test.md)
-- [ ] UPH (units per hour): continuous run with material for __ h (4 h on the Falcon line), good parts ÷ actual hours = ____, target ≥ ____. Stops are part of the time and may not be taken out; whether waiting for material is taken out follows the agreement in the item above
+- [ ] **Stop categories**: agreed before the run which stops count against the equipment (failures, jams, late refills) and which do not (plant air or power loss, material the warehouse did not bring to the line, customer systems); start time, end time and cause of every stop recorded, signed by both sides the same day. For how to write the rules and settle disputes, see [Run the 4-hour acceptance test](../../how-to/run-buyoff-test.md)
+- [ ] UPH (units per hour): continuous run with material for __ h (4 h on the Falcon line), good parts ÷ actual hours = ____, target ≥ ____. Stops are part of the time and may not be taken out. Only for stops that the item above excludes does the clock pause, and the time is made up afterwards
+- [ ] Part feeding (vibratory bowl feeders and similar): continuous run with material for __ h (8 h suggested, a rule of thumb); jams counted separately ____, limit ____. A 4-hour run that looks only at UPH does not show frequent jams; see [what the Falcon line learned](../../../core/reference/templates/retrospective.md#example)
 - [ ] OEE (overall equipment effectiveness; at SAT or in ramp-up): counted by shift over __ shifts in a row, result ____, target ≥ ____. Use the design CT (cycle time) as the theoretical CT. A UPH run of a few hours cannot replace OEE; for the method, see the [metrics quick reference](../metrics.md)
 - [ ] Yield: ____ parts put in, ____ passed the first time, ____ good after rework; bad incoming material listed separately, judged by both sides on the spot
 - [ ] Cpk: for each key dimension / parameter, __ consecutive parts (often ≥ 30, a rule of thumb), without picking parts; separate results for each position or nozzle; result ____, target ≥ ____, raw data attached

@@ -1,6 +1,6 @@
 ---
 source: core/how-to/supplier-price-hike.md
-source_sha: b158881f9213
+source_sha: 190d785fe5f0
 ---
 
 # The supplier wants a higher price: sign, or no deliveries
@@ -74,7 +74,10 @@ The numbers are made up. The price of a connector goes up 12%, or they stop deli
 
 If the stock lasted 30 days, the answer would be the opposite: no hurry to sign, and insist on the contract.
 
-A temporary price must state the quantity, the end date and the delivery date. It must also say that the original contract stays in force, that this does not change the contract price, and how you will settle the difference later. **Let legal read the wording before anyone signs.**
+A temporary price must state the quantity, the end date and the delivery date. It must also say that the original contract stays in force, that this does not change the contract price, and how you will settle the difference later. **Let legal read the wording before anyone signs.** Ask legal to decide on two more points:
+
+- **State in writing that you reserve the right to claim the difference back.** Write it when you sign the temporary price, when you accept the goods and when you pay. In some US states, the words *under protest* are enough, and the other side does not have to agree[^1]. In other countries, this may not work.
+- **The supplier asks you to give up that claim in writing**: do not sign yet. Pass it to legal.
 
 ## After the line is safe
 
@@ -94,3 +97,5 @@ It is the same in a software project. When a cloud service suddenly raises its p
     Question 2: 30% × 20% = 6%. Ask them for evidence for the other 9%. If they have none, do not accept it.
 
     Question 3: 25 − 10 = 15 days. Sign a temporary price to cover the gap, and order from the second source the same day. Purchasing and the people with the authority approve it.
+
+[^1]: An article by a US law firm, about the law in Michigan: [I Protest: Escaping the Offer You Can't Refuse](https://www.wnj.com/updates/i-protest-escaping-the-offer-you-cant-refuse/) (Warner Norcross + Judd, 2019-02-05).

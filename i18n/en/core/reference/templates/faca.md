@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/faca.md
-source_sha: 3cbb7c62985f
+source_sha: 76574bccb938
 description: "FACA report template in English, from problem description (5W2H) and containment to root cause, corrective actions and verification, with a completed example."
 ---
 
@@ -11,12 +11,12 @@ The first half of this page is the blank template. The second half is a [complet
 FACA = failure analysis and corrective action. CM = contract manufacturer. 5W2H = what, why, where, when, who, how, how many. WIP = work in progress. SOP = standard operating procedure. FMEA / PFMEA = failure mode and effects analysis / process FMEA. NG = no good. MIL = master issue list. L2 / ST2 = line 2 / station 2.
 
 ```markdown
-# FACA Report: <issue title>
+# FACA Report: [issue title]
 
 | Report No. | FACA-YYYY-NNN | Rev. | A |
 |---|---|---|---|
-| Customer | Customer A / CM F | Line / Station | Falcon L2 / ST2 |
-| Issue Date | | Prepared by | |
+| Customer | | Line / Station | |
+| Issue Date | YYYY-MM-DD | Prepared by | |
 | Status | Open / Verifying / Closed | Approved by | |
 | Team | name + function (process / equipment / quality…) | Customer confirmed | Y / N, date |
 
@@ -34,7 +34,7 @@ One paragraph: the issue, the root cause (occurrence + escape), the actions, the
 - Photos (with a scale and an ID):
 
 ## 2. Containment
-Suspect range: from <last time confirmed good> to <line stop>, __ units in total
+Suspect range: from [last time confirmed good] to [line stop], __ units in total
 
 | Place | Action | Quantity | Defects found | Completion date |
 |---|---|---|---|---|
@@ -72,7 +72,7 @@ Suspect range: from <last time confirmed good> to <line stop>, __ units in total
 
 ## Completed example: raised screws on the Falcon line { #example }
 
-A fictional project; all numbers are illustrative. It is the same project as the [weekly report](weekly-report.md#example) and the [MIL (master issue list) template](mil.md). Those two are about the first line, L1. This one is about L2, whose trial run is at the same time. The raised screws that appeared a few days into the trial run in [step 5 of the tutorial](../../../hardware/tutorial/05-trial-run.md) are this kind of problem. For how the root cause was found, see the 5 Why example in [Root-cause thinking](../../explanation/root-cause-thinking.md#5-why-example). For the wording in English, see [English phrases for customer communication](../english-phrases.md).
+A fictional project; all numbers are illustrative. It is the same project as the [weekly report](weekly-report.md#example) and the [MIL (master issue list) template](mil.md). Those two are about the first line, L1. This one is about L2, whose trial run is at the same time. The raised screws in the second week of the trial run in [step 5 of the tutorial](../../../hardware/tutorial/05-trial-run.md) are the problem in this report. For how the root cause was found, see the 5 Why example in [Root-cause thinking](../../explanation/root-cause-thinking.md#5-why-example). For the wording in English, see [English phrases for customer communication](../english-phrases.md).
 
 | Report No. | FACA-2026-003 | Rev. | A |
 |---|---|---|---|
@@ -88,7 +88,7 @@ A fictional project; all numbers are illustrative. It is the same project as the
 ### 1. Problem Description
 
 - **What**: raised screws on the mid-frame assembly
-- **Where**: found at CM F's final inspection; all defects came from bit 1 at ST2, screw fastening
+- **Where**: found at CM F's final inspection; all defects came from bit 1 at ST2 (screw fastening)
 - **When**: 2026-08-24, night shift
 - **Who**: final inspector at CM F
 - **Why**: above the raised-screw limit on the drawing; the screw would push against parts assembled later

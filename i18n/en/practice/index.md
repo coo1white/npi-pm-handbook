@@ -1,6 +1,6 @@
 ---
 source: practice/index.md
-source_sha: 159b0532b318
+source_sha: 7228cf277cac
 description: "What to practice each day in 15–20 minutes: review cards, one page to read, and spoken English. Use the online review, or download the Anki decks."
 ---
 
@@ -72,6 +72,6 @@ If you review only on the web page, you don't have to do anything. Removed cards
 4. After the import, turn over one card and check that the front and the back are the right way around.
 5. To review on your phone, sign in to the same AnkiWeb account on the computer and the phone, and sync once on each. AnkiDroid, for Android, is free. AnkiMobile, for iOS, is a paid app; if you don't want to pay, use the web page.
 
-If a button has a different name from the one here, follow the [text import page in the official Anki manual](https://docs.ankiweb.net/manual/importing/text-files).
+If the import window does not match the steps here, follow the [text import page in the official Anki manual](https://docs.ankiweb.net/manual/importing/text-files).
 
 When you meet a new term or phrase at work, add it to your own deck in the same format. Pull requests with new cards are welcome.

@@ -1,6 +1,6 @@
 ---
 source: core/how-to/english-customer-meeting.md
-source_sha: 8c8a5f0bb82a
+source_sha: 231b975c8e56
 ---
 
 # Run a customer meeting in English
@@ -14,6 +14,18 @@ For a full list of phrases, see [English phrases for customer communication](../
 1. **Send the agenda** one day ahead. Include the time (with the time zone), the attendees, each topic and how long it takes, and anything the customer needs to decide. First find out **who has the authority to approve it**, and ask that person to join.
 2. **Prepare a one-page status (one-pager)**: schedule, top 3 issues, and what support you need from the customer. Lead with data and charts, and keep the text short. You can also use the [weekly report](../reference/templates/weekly-report.md) as it is.
 3. **Expect the hard questions.** What is the customer most likely to ask? Prepare answers and data in advance. For questions you cannot answer, decide beforehand how to say "I'll confirm after the meeting".
+
+Write the agenda email like this. The example is for the same meeting as in the next section:
+
+> **Subject: [Falcon] Weekly review, Friday, August 7, 14:00–14:30 (factory time): 1 decision needed**
+>
+> **Attendees:** Dana (Customer A), Ken (CM F), Li Wei and [your name] (Equipment Maker T)
+>
+> 1. Opening (2 min)
+> 2. Schedule (6 min)
+> 3. Top issues: air pressure, MES interface document (12 min)
+> 4. **Decision needed from Dana:** booster valve, CR-005, RMB 8,000 (7 min)
+> 5. Action items (3 min)
 
 ## During the meeting (structure of a 30-minute weekly meeting)
 
@@ -47,7 +59,7 @@ An action item counts only when **its owner says "yes" personally, in the meetin
 
     | Item | If they do not reply | How to write it in the minutes |
     |---|---|---|
-    | Facts stated in the meeting, and action items the owner agreed to in the meeting | After the deadline for corrections, work from this version | *Please send any corrections by Monday, 12:00. After that, we'll work from this version.* |
+    | Facts stated in the meeting, and action items the owner agreed to in the meeting | After the deadline for corrections, work from this version | *Please send any corrections by Monday, August 10, 12:00 (factory time). After that, we'll work from this version.* |
     | **Spending money; changing scope, dates or acceptance criteria; accepting a risk** | **It does not count as agreement.** Keep working to the current version, and keep chasing | *Please reply "Approved" or "Not approved". No reply means not approved.* |
 
 3. Put the second kind in its own section. State **what needs approval, who approves it, by what day and time, and what you do until then**. Even if someone agreed verbally in the meeting, still get a written reply. For who can approve what, and how a change goes through, see [Manage a change](change-control.md).

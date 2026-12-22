@@ -34,7 +34,9 @@ A 客户的项目经理在欧洲，比工厂晚 5 小时（冬令时晚 6 小时
 
 顺序：现象 → 影响范围 → 已做的动作 → 下次更新时间。原因不知道，就直说 ⭐ *We don't know the cause yet.*
 
-范围怎么定：从最后一次确认是好的，到停线，中间做的全算，见[围堵怎么写](../core/how-to/write-faca.md)。查过了才能说 ⭐ *They're all on hold, and none have shipped.* 没查完就说 *We're still checking if any have shipped.*
+范围怎么定：从最后一次确认是好的，到停线，中间做的全算，见[围堵怎么写](../core/how-to/write-faca.md)。查过了才能说 ⭐ *They're all on hold, and none have shipped.* 没查完就说 *We're still checking if any have shipped.* 已经有货到了客户那边，就请对方马上扣下：*60 of them have already reached you. Please put them on hold now. I'll send you the serial numbers in ten minutes.* 邮件写法见[处理现场异常](../hardware/how-to/handle-line-abnormality.md)的第一封邮件。
+
+客户那边是半夜，文字通知也照样在 30 分钟内发。电话先打给事先约好的人，如客户的现场质量工程师；等项目经理上班，再给他们打一次。
 
 **电话版**（约 30 秒，说完停下来听客户问。文字里写 14:20，口头说 *two-twenty*）：
 

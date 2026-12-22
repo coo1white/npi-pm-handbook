@@ -1,6 +1,6 @@
 ---
 source: practice/daily-plan.md
-source_sha: 1cc05d055356
+source_sha: 1441205869c8
 ---
 
 # Daily practice for the 4 weeks before you start

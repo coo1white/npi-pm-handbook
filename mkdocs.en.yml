@@ -173,7 +173,7 @@ nav:
           - Use CI as a quality gate: software/how-to/ci-as-quality-gate.md
           - Write a task card for an AI agent: software/how-to/write-agent-task-card.md
           - Run a swarm: software/how-to/run-a-swarm.md
-          - Control the cost of agents: software/how-to/control-agent-cost.md
+          - Control the cost of AI agents: software/how-to/control-agent-cost.md
           - Make progress reports verifiable: software/how-to/verifiable-progress-report.md
           - Ship a release you can roll back: software/how-to/release-and-rollback.md
           - Handle a production incident: software/how-to/handle-incident.md

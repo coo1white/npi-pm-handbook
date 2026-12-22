@@ -64,6 +64,6 @@
 4. 导入后先翻一张，看正反面对不对。
 5. 要在手机上刷：电脑和手机登录同一个 AnkiWeb 账号，各点一次同步。安卓版 AnkiDroid 免费；iOS 版 AnkiMobile 要付费，不想花钱就用网页。
 
-按钮名字和这里对不上时，以 [Anki 官方手册的文本导入页](https://docs.ankiweb.net/manual/importing/text-files)为准。
+导入窗口和这里写的对不上时，以 [Anki 官方手册的文本导入页](https://docs.ankiweb.net/manual/importing/text-files)为准。
 
 工作中遇到的新术语、新句式，按同样格式加进自己的牌组，也欢迎提 PR。

@@ -1,6 +1,6 @@
 ---
 source: english/line-stop-notice.md
-source_sha: eae3af3a2474
+source_sha: 8cc79e248c84
 description: "English for telling the customer that the line has stopped: a first notice within 30 minutes, regular updates and the restart notice, with an example call."
 ---
 
@@ -40,7 +40,9 @@ Customer A's PM (project manager) is in Europe, 5 hours behind the factory (6 ho
 
 Order: what you see → what is affected → what you have done → when the next update comes. If you do not know the cause, say it directly: ⭐ *We don't know the cause yet.*
 
-To set the affected range, count everything made between the last time it was confirmed good and the line stop. See [How to write the containment](../core/how-to/write-faca.md#how-to-write-the-containment). Only after you have checked can you say ⭐ *They're all on hold, and none have shipped.* If you are not done checking, say *We're still checking if any have shipped.*
+To set the affected range, count everything made between the last time it was confirmed good and the line stop. See [How to write the containment](../core/how-to/write-faca.md#how-to-write-the-containment). Only after you have checked can you say ⭐ *They're all on hold, and none have shipped.* If you are not done checking, say *We're still checking if any have shipped.* If some units have already reached the customer, ask them to hold those units right away: *60 of them have already reached you. Please put them on hold now. I'll send you the serial numbers in ten minutes.* For the email, see [the first email to the customer](../hardware/how-to/handle-line-abnormality.md#the-first-email-to-the-customer) in Handle an abnormality on the line.
+
+If it is the middle of the night for the customer, still send the written notice within 30 minutes. Phone the person you agreed on in advance, such as the customer's quality engineer on site. Then call the PM when their working day starts.
 
 **On the phone** (about 30 seconds; then stop and let the customer ask. In writing it is 14:20; in speech, say *two-twenty*):
 

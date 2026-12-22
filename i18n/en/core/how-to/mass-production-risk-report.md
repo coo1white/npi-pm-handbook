@@ -1,6 +1,6 @@
 ---
 source: core/how-to/mass-production-risk-report.md
-source_sha: 7296c4e2bf35
+source_sha: c1cb9acaf877
 ---
 
 # Write a mass-production risk report
@@ -56,7 +56,7 @@ In the first row, training the second person is still a plan, so the residual sc
 | Start of production (the ramp-up begins) | The trial run ends | The target for **week 1** of the ramp-up plan, agreed with the customer before the trial run |
 | Full output | The ramp-up ends | The targets in the contract |
 
-If you hold the first gate to the UPH and OEE in the contract, most normal lines will fail: reaching them is what the ramp-up is for.
+If you hold the first gate to the UPH and OEE (overall equipment effectiveness) in the contract, most healthy lines will fail too. Getting there is what the ramp-up is for, so the gap does not count as a risk you carry forward. Three kinds of issue must be closed first: class A issues, issues that involve safety or regulations, and issues that would make you miss even the week 1 target.
 
 Precondition: the metrics meet the targets **of this gate** (the ones in section 2 of the template), and all class A issues in the MIL (the most serious class; see [how severity is set](run-mil.md#set-the-severity-first)) are closed. If not, write "not recommended for MP" right away. Class B and C issues that are still open go into section 4 of the template, with everything that [carrying an issue through a gate](run-mil.md#two-ways-out-without-closing) requires.
 
@@ -67,6 +67,7 @@ Precondition: the metrics meet the targets **of this gate** (the ones in section
 | High | Not recommended for MP; first bring it down to medium or low | If the decision maker does not follow the recommendation, they write down the reason and sign |
 
 - There is only one decision maker. In hardware it is often the customer. See "Conditional exit" in [How to set up stage gates](../explanation/stage-gates.md#4-conditional-exit). **The PM (project manager) writes the recommendation. The PM cannot accept the risk for the decision maker.**
+- **Write down every open class B or C issue one by one, however low its residual risk is**: temporary action, owner, planned close date and closure criteria. Put them in section 4 of the template. The decision maker accepts them in writing. See "Carry it through the gate" in [Run a MIL meeting](run-mil.md).
 - An acceptance has an end date. If the risk is not closed by then, decide again. It is not extended automatically.
 
 ## Example conclusion (ready for MP with conditions)
@@ -75,11 +76,11 @@ Falcon line (a fictional project), end of week 5 of the ramp-up, before full out
 
 > **Conclusion: ready for MP with conditions.** We recommend running at the full output of 600 UPH from week 6, with 1 condition; see the table below.
 >
-> **Basis**: over the last 7 days, UPH 610 (target 600), yield 99.2% (target 99.0%), OEE 86% (target 85%). Source: MES export, as of 20:00 on Sunday of week 5. All class A issues in the MIL are closed. 3 residual risks: 0 high, 1 medium, 2 low.
+> **Basis**: over the last 7 days, UPH 610 (target 600), yield 99.2% (target 99.0%), OEE 86% (target 85%). Source: MES export, as of 20:00 on Sunday of week 5. All class A issues in the MIL are closed; for the open class B and C issues, see section 4. 3 residual risks: 0 high, 1 medium, 2 low.
 >
 > | # | Residual risk | Temporary action (in place) | Closure criteria | Owner | Close date | If not closed by then |
 > |---|---|---|---|---|---|---|
-> | 1 | Only one person can tune the vision program (6, medium) | The vision engineer stays on site; the restore steps are written as an SOP | The second person has handled it on their own twice while the engineer on site watched | Vision engineer | Thursday of week 6 | The on-site stay is extended, and the decision maker decides again |
+> | 1 | Only one person can tune the vision program (6, medium) | The vision engineer stays on site; the restore steps are written as an SOP | The second person has handled it on their own twice while the on-site team watched | Vision engineer | Thursday of week 6 | The on-site stay is extended, and the decision maker decides again |
 >
 > **Risk acceptance**: I understand risk 1 and agree to go to full output with the actions above. Valid until Thursday of week 6.
 >

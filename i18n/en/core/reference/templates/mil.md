@@ -1,52 +1,61 @@
 ---
 source: core/reference/templates/mil.md
-source_sha: 11235ad67222
+source_sha: e151c8ce502f
 ---
 
 # MIL (master issue list) template
 
-One issue per row. Use a spreadsheet tool (Excel or an online sheet).
+One issue per row. The template marks issues that are overdue, due for escalation, rescheduled 2 or more times, closed without evidence, carried through a gate with something missing, or filled in wrong. It counts each of [the three kinds you cover in the meeting](../../how-to/run-mil.md), and it works out the average days to close and the recurrence count.
 
-**[Download the Excel file](/assets/downloads/mil-template.xlsx) (in Chinese)**: it has the same columns in the same order and room for 100 issues. It marks what is overdue, what to escalate, and what is missing or filled in wrongly, and it counts the [three kinds of issues for the meeting](../../how-to/run-mil.md).
+**[Download the Excel template](/assets/downloads/mil-template-en.xlsx)**: it uses only functions that older Excel versions also have, holds 100 issues, and prints on A3 landscape. If your team works in Chinese, use the [Chinese version](/assets/downloads/mil-template.xlsx); the rules are the same.
 
-1. The sheet 示例 (Example) has 5 completed rows. Fill in the light yellow cells in the sheet 问题清单 (Issue list), from row 8 down. Grey cells are formulas.
-2. The formulas look for Chinese words. Choose the category from the list. After a recurrence, write 复发 1 次 (recurrence 1) in the description. In Risk Acceptance, use the words 风险 (risk), 同意 (agreed by), 有效期 (valid until) and 关闭标准 (closure criteria).
-3. When a gate is passed (FAT, SAT, close-out), enter its date in C6 on the same day. The sheet then checks that every older open issue has its risk acceptance.
-4. Before the meeting, look at the sheet 会议视图 (Meeting view). After the meeting, copy the open count into the sheet 趋势 (Trend).
+1. Look at "Example": 5 completed rows, with the date fixed at 2026-08-28. If there are too many columns, go to "Issue list" and click the small "1" at the top left. Only 10 fields to fill in stay: ID, date found, station, description, category, severity, owner, original due date, status, last progress. That is enough to give the numbers and to cover new and overdue issues. Click "2" to expand the rest when you move a date, ask to close an issue, or need to write the temporary action for a class A issue.
+2. In "Issue list", fill in the light yellow cells from row 8 down. Choose category, severity, status and customer confirmation from the lists. In Containment, Root Cause, Corrective Action, Evidence and Risk Acceptance, "Not applicable", "N/A" or "None" counts as empty. Gray cells are formulas; leave them alone. "Cover in the meeting" shows new, reopened after a recurrence, overdue, and asking to close. "Watch" shows due for escalation and rescheduled more than once. The last column says in red what is missing or wrong. To add rows, insert them above the last row, then select T to X in the row above and drag down. A row without formulas is not counted, and the cell to the right of C1 tells you so.
+3. When you pass a gate (FAT, SAT or close-out), enter its date in C6 the same day. The meeting view shows which date is in C6, or that it is empty. Issues found by that date and still open are being carried through the gate: if the risk acceptance, the closure criteria or the temporary action is missing, the last column says so. It also marks a class A issue with "Handed to after-sales". With C6 empty, the sheet checks only the entries that have something under "Risk Acceptance". Entries with a recurrence are also checked only that way, because the sheet cannot tell whether they were reopened after the gate.
+4. Before the meeting, look at "Meeting view": how many issues are new, reopened, overdue and asking to close, and how to filter for them. After the meeting, copy the number of open issues to "Trend".
 
-The file counts in days, so a person has to watch the 4-hour limit for class A.
+The sheet counts in days, so a person has to watch the 4 hours for class A. It shows "Escalate" only from the day after the issue was found, if the temporary action or the plan for finding the cause is still missing. Write that plan in the root cause field, for example "TBD, bit comparison done by Aug 26". After that, class A is marked like class B, after 7 days without progress. (The table of time limits does not have this rule; the sheet adds it.)
 
-## Columns
+The sheet looks for these words, so write them as shown (upper or lower case does not matter):
 
-To set up your own online sheet, use the columns below. The example is one issue from the first week of the trial run on Falcon line L1 (illustrative). For how to set the severity and when an issue can close, see [Run a MIL meeting and drive issues to closure](../../how-to/run-mil.md).
+| Where | Words | When |
+|---|---|---|
+| Description | `recurrence 1` + the date | The issue came back once (`recurrence 2` the second time) |
+| Description | `Won't Fix, reopened` + the reason | You reopen an issue you had decided not to fix |
+| Risk Acceptance | `Risk`, `Agreed by`, `Valid until`, `Closure criteria` | You carry an issue through a gate; see the first example below |
+| Risk Acceptance | `Risk`, `Agreed by`, `Valid until`, `reopen if` | You will not fix an issue; see the second example below |
+
+## Column definitions
+
+In an online sheet, create these columns yourself. The example is one issue from the first week of the trial run on Falcon line L1 (illustrative). For how to set the severity and when an issue can close, see [Run a MIL meeting and drive issues to closure](../../how-to/run-mil.md).
 
 | Column | Notes | Example |
 |---|---|---|
 | ID | Unique number, never reused | MIL-041 |
 | Date Found | | 2026-08-18 |
 | Station | | ST2 screw fastening |
-| Description | What you see + data; no guesses. If it came back, add "Recurrence 1" and the date | Torque NG rate 1.2% (24/2,000), mostly on the night shift |
-| Category | Equipment / incoming material / process / software / operator (how the work is done) / environment | Equipment |
-| Severity | A: stops the line, a safety risk (a missing safety label counts), or lets a defect escape / B: hurts yield or UPH / C: other | B |
+| Description | What you see + data; no guesses. If the issue came back, add "recurrence 1" and the date at the end; the recurrence count is taken from this | Torque NG rate 1.2% (24/2,000), mostly on the night shift |
+| Category | Equipment / incoming material / process / software / operator method / environment | Equipment |
+| Severity | A: line stop, safety risk (a missing safety label counts too) or escape / B: yield or UPH suffers / C: other | B |
 | Containment | Temporary action | All units that failed the torque check re-fastened by hand |
-| Root Cause | Write TBD (to be determined) if not known yet | Screwdriver bit wear; no bit-life control |
+| Root Cause | Write TBD if not known yet | Screwdriver bit wear; no bit-life control |
 | Corrective Action | Permanent action | Add a bit-life counter; forced change at 20,000 cycles |
 | Owner | One person | Zhang (engineer) |
 | Original Due | The date set the first time; it never changes after that | 2026-08-21 |
-| Current Due | If the date moves, change only this field. If it never moved, you can leave it empty | 2026-08-31 |
+| Current Due | If the date moves, change only this field. If it has not moved, you can leave it empty; the original due date then counts | 2026-08-31 |
 | Due Changes | How many times, and the latest reason | 1 (waiting for the bit-life counter program) |
 | Status | Open / In Progress / Verifying / Closed / Reopened / Won't Fix | Verifying |
-| Last Progress | Change it only when there is new data, a new root cause or an action in place. "We're following up" does not count | 2026-08-28 |
+| Last Progress | Change it only for new data, a new root cause or an action put in place; "we're following up" does not count. If it is empty, the days are counted from the date found, and the issue is marked for escalation when the time is up | 2026-08-28 |
 | Evidence | Closure evidence: verification data or a link to a report + which documents were updated | 6,000 units over 3 days after the action, 0 NG, night shift included, bit used up to its 20,000-cycle limit (target ≤ 0.1%, so at least 3,000 units); SOP and routine check sheet updated |
-| Customer Confirmed | Y / N / not applicable | N |
-| Risk Acceptance | Only if you carry it through a gate or will not fix it: risk, who agreed, date, valid until; if you carry it through a gate, also the closure criteria | — |
-| Closed Date | Fill it in on the day the status changes to Closed, not earlier with a planned date; the average days to close uses it | — |
+| Customer Confirmed | Y / N / N/A (not applicable) | N |
+| Risk Acceptance | Only if you carry it through a gate or will not fix it: risk, who agreed, date, valid until. If you carry it through a gate, add the closure criteria; if you will not fix it, add when to reopen it. The sheet only looks for the words risk, agreed and valid until, plus closure criteria or reopen; a person has to check that the content is right | — |
+| Closed Date | Fill it in on the same day you change the status to Closed. Do not enter a planned date in advance; the average days to close is calculated from it. If it is missing, or it is there but the status was not changed, the sheet says so. Leave it empty for Won't Fix. For a reopened issue, clear it after the meeting has covered it | — |
 
-NG = no good (a failed unit). UPH = units per hour. SOP = standard operating procedure.
+NG = no good (a failed unit). UPH = units per hour. SOP = standard operating procedure. FAT / SAT = factory / site acceptance test. Cpk = process capability index.
 
 What a completed "Risk Acceptance" looks like (for two other issues; illustrative):
 
-> Carried through FAT (factory acceptance test). Risk: the glue width Cpk (process capability index) is only 1.21, so the width may go out of specification in mass production. Agreed by: Customer A's project manager, 2026-07-24, in the FAT report. Valid until: 2026-07-29. Closure criteria: Cpk ≥ 1.33 on 50 real parts, and the customer confirms by email.
+> Carried through FAT. Risk: glue width Cpk is only 1.21, so parts may go out of spec in mass production. Agreed by: Customer A's project manager, 2026-07-24, written in the FAT report. Valid until: 2026-07-29. Closure criteria: Cpk ≥ 1.33 on 50 real parts, and the customer confirms by email.
 
 > Won't Fix. Risk: there is a scratch on the inside of the fixture; it does not touch the product and does not affect function. Agreed by: Customer A's product owner, 2026-09-04. Valid until: review after 3 full months of mass production; reopen if the scratch grows or touches the product.
 
@@ -54,10 +63,12 @@ What a completed "Risk Acceptance" looks like (for two other issues; illustrativ
 
 ```mermaid
 stateDiagram-v2
+  accTitle: How the status of a MIL issue changes
+  accDescr: Normal path: Open, then In Progress when the owner starts work, then Verifying when the action is in place, then Closed when it is verified and standardized. If verification fails, Verifying goes back to In Progress. If the issue comes back, Closed goes to Reopened and then In Progress. If the decision maker accepts it in writing, Open or In Progress goes to Won't Fix. If the situation changes, Won't Fix goes to Reopened
   state "In Progress" as InProgress
   state "Won't Fix" as WontFix
   [*] --> Open
-  Open --> InProgress: owner starts investigating
+  Open --> InProgress: owner starts work
   InProgress --> Verifying: action in place
   Verifying --> Closed: verified and standardized
   Verifying --> InProgress: verification failed
@@ -68,6 +79,6 @@ stateDiagram-v2
   WontFix --> Reopened: the situation changes
 ```
 
-When you reopen an issue, set the status to Reopened, move the old evidence to the end of the description, and clear Evidence and Customer Confirmed. Clear the closed date only after the next meeting; until then it keeps the issue on the meeting list. When work starts again, change the status to In Progress. A Won't Fix issue that opens again is also set to Reopened, but it does not count as a recurrence.
+When you reopen an issue, change the status to Reopened, move the old evidence to the end of the description, and clear "Evidence" and "Customer Confirmed". Do not clear the closed date yet. As long as it is there, "Cover in the meeting" keeps showing the issue as reopened, so the issue is not missed even if someone changes the status to In Progress too early. Clear it after the meeting has covered the issue, and change the status to In Progress when work starts. For a Won't Fix that is reopened, also choose Reopened, and add "Won't Fix, reopened" and the reason after the description. It does not count as a recurrence. Move the old "Risk Acceptance" to the end of the description too, and clear the field; otherwise the workbook treats the issue as carried through a gate.
 
-Carrying an issue through a gate (conditional exit) does not change its status: it still counts as open. You only fill in one more field, "Risk Acceptance". The same goes for an issue handed over to after-sales service at close-out; its owner becomes a person there.
+Carrying an issue through a gate (conditional exit) does not change its status: it still counts as open. You only fill in one more field, "Risk Acceptance". The same goes for issues handed to after-sales at close-out: change the owner to one person in after-sales.

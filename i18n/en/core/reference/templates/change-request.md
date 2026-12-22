@@ -1,18 +1,18 @@
 ---
 source: core/reference/templates/change-request.md
-source_sha: 27cce460c254
+source_sha: 484a9227f38b
 ---
 
 # Change request template
 
 One change per request, one page at most. The blank template and the change log come first, followed by [completed hardware and software examples](#example). For how to assess a change and who approves it, see [Manage a change](../../how-to/change-control.md).
 
-**How to use it**: the requester fills in section 1. The PM (project manager) gets sections 2 and 3 filled in. The approver fills in section 4. After approval, fill in section 5 before the work starts, and section 6 when it is done. If there is no impact, write "none"; do not leave it blank.
+**How to use it**: the requester fills in section 1; if the request was only verbal, the PM (project manager) fills it in for them. The PM gets sections 2 and 3 filled in. The approver fills in section 4. After approval, fill in section 5 before the work starts, and section 6 when it is done. If there is no impact, write "none"; do not leave it blank.
 
 ## Change request
 
 ```markdown
-# Change Request: <title in one sentence; state the result>
+# Change Request: [title in one sentence; state the result]
 
 | CR No. | CR-NNN | Date | YYYY-MM-DD |
 |---|---|---|---|
@@ -72,14 +72,14 @@ For an emergency change, add three more lines below section 4:
 
 ## Change log
 
-One table for the whole project, one row per change. Record the rejected and postponed ones too.
+One table for the whole project, one row per change. The table below lists the columns from top to bottom; paste it into Excel, copy it again there, then use Paste Special → Transpose to turn the first column into the header row. Record the rejected and postponed ones too.
 
 | Column | Notes | Example |
 |---|---|---|
 | CR No. | Unique number, never reused | CR-004 |
 | Date | The date it was requested | 2026-06-10 |
 | Requested by | | Customer A's equipment engineer |
-| Change | One sentence: from which version to which version | Third hole moves 1.5 mm inward, Rev.A → Rev.B |
+| Change | One sentence: from which version to which version | Left screw hole moves 1.5 mm inward, Rev.A → Rev.B |
 | Schedule | External date + buffer | FAT unchanged, buffer −2 days |
 | Cost | Also note whether it is charged | RMB 31,000, charged |
 | Decision | Approved / rejected / postponed | Approved |
@@ -89,7 +89,10 @@ One table for the whole project, one row per change. Record the rejected and pos
 
 FAT = factory acceptance test.
 
-Before each regular meeting, work out the totals: how many changes are open, how many days they add up to, how much money, and how much of that is confirmed as chargeable.
+Before each regular meeting, work out two totals:
+
+- **Open changes** (assessing, waiting for approval, in progress): how many there are, and how many days and how much money they add up to. Put this in the [weekly report](weekly-report.md).
+- **All changes approved since the project started** (closed ones included): how many days and how much money they add up to, and how much of that is confirmed as chargeable.
 
 For engineering changes in hardware, if the customer has their own ECR / ECN (engineering change request / notice) form, use the customer's form and record only the number and the decision in this table. A small software project can fill in sections 1–4 directly in an Issue and write the decision into the decision log. It does not need a separate file.
 
@@ -99,13 +102,13 @@ Both projects are fictional and the numbers are illustrative: Falcon is an autom
 
 === "Hardware"
 
-    Falcon line, the weekly meeting on Wednesday of week 5. Customer A's equipment engineer says: "The third screw hole on the mid-frame has to move 1.5 mm inward. Could you change that while you're at it?" The concept was signed off in week 3. The PM did not agree on the spot, and sent a confirmation email the same day.
+    Falcon line, the weekly meeting on Wednesday of week 5. Customer A's equipment engineer says: "The screw hole on the left side of the mid-frame has to move 1.5 mm inward. Could you change that while you're at it?" The concept was signed off in week 3. The PM did not agree on the spot, and sent a confirmation email the same day.
 
     | Field | Content |
     |---|---|
     | Number / requested by | CR-004, requested verbally by Customer A's equipment engineer, recorded by the PM on Wednesday of week 5 |
     | Type / owner | Design, normal change / PM |
-    | 1 Now → becomes | Mid-frame drawing Rev.A → Rev.B: the third hole (on the left side of the mid-frame) moves 1.5 mm inward; nothing else changes |
+    | 1 Now → becomes | Mid-frame drawing Rev.A → Rev.B: the screw hole on the left side moves 1.5 mm inward; nothing else changes |
     | 1 Why | The customer's drop test found cracks at the edge of the hole |
     | 1 If we do not change | The product fails the drop test, and the customer's build stops |
     | 2 Schedule | The fixture must be remade, so integration debug of the fastening station is 2 working days late, on the critical path. FAT stays in week 10; the buffer before FAT drops from 3 days to 1 |

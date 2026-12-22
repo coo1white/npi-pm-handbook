@@ -40,7 +40,7 @@
 | 2 | [排项目进度计划](../core/how-to/build-schedule.md)：「步骤」 | 同一页第 3、4 节，做一道「练一练」 |
 | 3 | 同一页「延误了怎么办」，加[周报模板](../core/reference/templates/weekly-report.md)的「红黄绿怎么判」 | 句型日：[我们这边要晚了](../english/report-a-delay.md)，只练第 1 节「六步」 |
 | 4 | [管好一次变更](../core/how-to/change-control.md)：「五步」 | 对话日：[我们这边要晚了](../english/report-a-delay.md) |
-| 5 | 同一页「客户口头要改怎么办」 | 句型日：[客户说再加个小功能](../english/customer-change-request.md)，第 1 节 |
+| 5 | 同一页「客户改需求、口头要改，怎么办」 | 句型日：[客户说再加个小功能](../english/customer-change-request.md)，第 1 节 |
 | 6 | [周末自检](#check) | |
 | 7 | 休息，只刷复习卡 | |
 

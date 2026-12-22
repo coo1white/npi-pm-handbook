@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/weekly-report.md
-source_sha: abd4c9997ac3
+source_sha: 94cb3cf9581f
 description: "One-page weekly project report template in English, with rules for green, yellow and red, and a completed customer version. The reader can understand the status within 1 minute."
 ---
 
@@ -9,7 +9,7 @@ description: "One-page weekly project report template in English, with rules for
 One page. The customer and management must be able to understand the status within 1 minute. The first half of this page is the blank template. The second half is a [completed customer version](#example).
 
 ```markdown
-# <project name> Weekly Report — Week NN (YYYY-MM-DD)
+# [Project name] Weekly Report — Week NN (YYYY-MM-DD)
 Data as of: YYYY-MM-DD HH:MM (time zone)
 
 ## 1. Overall Status: 🟢 On Track / 🟡 At Risk / 🔴 Delayed
@@ -20,6 +20,7 @@ One sentence on why. __ days of buffer left (of __ days).
 |---|---|---|---|
 | DR | | | |
 | FAT | | | |
+| Shipment | | | |
 | SAT | | | |
 | MP (start of production) | | | |
 | Full output | | | |
@@ -33,9 +34,9 @@ One sentence on why. __ days of buffer left (of __ days).
 ## 5. Key Metrics (debug / trial run / ramp-up)
 | Metric | Target | This week | Last week | Source, time |
 |---|---|---|---|---|
-| UPH | 600 | | | |
-| Yield | 99.0% | | | |
-| OEE | 85% | | | |
+| UPH | | | | |
+| Yield | | | | |
+| OEE | | | | |
 | MIL Open | — | | | |
 
 ## 6. Top Issues (≤ 3)
@@ -59,13 +60,13 @@ Look at **the milestones you promised to the customer** and the buffer in front 
 |---|---|---|
 | 🟢 On Track | The forecast date is no later than the baseline, and at least half of the buffer is left | How many days of buffer are left |
 | 🟡 At Risk | The date still holds, but less than half of the buffer is left, or it holds only if someone else helps or decides | The recovery plan, and who has to do what by which day |
-| 🔴 Delayed | The forecast date is already later than the baseline, or a severity A issue (the line stops, there is a safety risk, or a defect escapes; see [Run a MIL meeting and drive issues to closure](../../how-to/run-mil.md)) has no temporary action that works yet | The new date, the catch-up actions, and who has to decide |
+| 🔴 Delayed | The forecast date is already later than the baseline, or a class A issue (the line stops, there is a safety risk, or a defect escapes; see [Run a MIL meeting and drive issues to closure](../../how-to/run-mil.md)) has no temporary action that works yet | The new date, the catch-up actions, and who has to decide |
 
 - **The overall color is the worst one among the milestones that are not finished yet.** For a finished milestone, write Done, and state honestly how many days late it was.
 - A delay changes only the forecast date, not the baseline date. Changing the baseline goes through [change control](../../how-to/change-control.md).
 - When it is yellow, report yellow. If you report green every week and it turns red in the last one, the customer has no time to prepare.
 
-## Before you fill it in
+## How to write the weekly report: before you fill it in
 
 - **Every number carries its source and time.** If you have not measured it, write "not measured". Do not pass off an old number as a new one. For the rules, see [Make progress reports verifiable](../../../software/how-to/verifiable-progress-report.md).
 - **Keep internal and external apart**: internal staffing, costs and disputes with suppliers do not go into the customer version.
@@ -99,8 +100,9 @@ A fictional project; the report is about the first line, L1. The baseline dates 
 >
 > **4. Next week**
 >
-> - Aug 10: finish debugging the other 3 stations.
-> - Aug 11–12: run the full line for 4 hours with real parts.
+> - Aug 10: install the booster valve once CR-005 is approved.
+> - Aug 11: finish debugging the other 3 stations by 12:00, then link all 6 stations.
+> - Aug 12: run the full line for 4 hours with real parts.
 > - Aug 13–14: SAT.
 >
 > **5. Key metrics**
@@ -115,7 +117,7 @@ A fictional project; the report is about the first line, L1. The baseline dates 
 >
 > | Issue | Impact | Action | Owner | Due |
 > |---|---|---|---|---|
-> | MIL-031: Air pressure on site is 0.45 MPa. The line needs 0.5 MPa. | We can't start the full-line run on Aug 11. | Install a booster valve (CR-005, needs your approval) | Li Wei, Equipment Maker T | Aug 10 |
+> | MIL-031: Air pressure on site is 0.45 MPa. The line needs 0.5 MPa. | We can't start the full-line run on Aug 12. | Install a booster valve (CR-005, needs your approval) | Li Wei, Equipment Maker T | Aug 10 |
 > | MIL-032: We don't have the MES interface document. We asked for it on Jul 24. | We can't test the MES connection before SAT. | Send the document | Ken, CM F | Aug 10 |
 >
 > Open changes: 1 (CR-005). Total impact: RMB 8,000, and no delay if it is approved on time.

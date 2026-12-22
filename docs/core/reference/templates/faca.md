@@ -1,16 +1,16 @@
 # FACA 报告模板
 
-上半页是空白模板，下半页是[填好的示例](#example)。每一节怎么写见[写一份 FACA 报告](../../how-to/write-faca.md)。
+上半页是空白模板，下半页是[填好的例子](#example)。每一节怎么写见[写一份 FACA 报告](../../how-to/write-faca.md)。
 
 ```markdown
-# FACA Report: <问题标题>
+# FACA Report 失效分析报告：<问题标题>
 
-| Report No. | FACA-YYYY-NNN | Rev. | A |
+| Report No. 编号 | FACA-YYYY-NNN | Rev. 版本 | A |
 |---|---|---|---|
-| Customer | A 客户 / 代工厂 F | Line / Station | Falcon L2 / ST2 |
-| Issue Date | | Prepared by | |
-| Status | Open / Verifying / Closed | Approved by | |
-| Team | 姓名 + 职能（工艺 / 设备 / 品质…） | Customer confirmed | Y / N，日期 |
+| Customer 客户 | | Line / Station 线 / 工站 | |
+| Issue Date 日期 | YYYY-MM-DD | Prepared by 编制 | |
+| Status 状态 | Open / Verifying / Closed | Approved by 批准 | |
+| Team 团队 | 姓名 + 职能（工艺 / 设备 / 品质…） | Customer confirmed 客户确认 | Y / N，日期 |
 
 ## 0. Summary 摘要
 一段话：问题、根因（发生 + 流出）、对策、当前状态。
@@ -62,9 +62,9 @@
 - 更新的文件（PFMEA、Control Plan、SOP、点检表、设计标准）：
 ```
 
-## 填好的示例：Falcon 线螺丝浮高 { #example }
+## 填好的例子：Falcon 线螺丝浮高 { #example }
 
-虚构项目，数字都是示意。和[周报](weekly-report.md#example)、[MIL 模板](mil.md)是同一个项目：那两份写首条线 L1，这份写同期试产的 L2。[教程第 5 步](../../../hardware/tutorial/05-trial-run.md)里试产几天后的那次螺丝浮高，就是这一类问题。根因推导见[根因思维](../../explanation/root-cause-thinking.md)的 5 Why 示例，英文说法见[英文客户沟通句式](../english-phrases.md)。
+虚构项目，数字都是示意。和[周报](weekly-report.md#example)、[MIL 模板](mil.md)是同一个项目：那两份写首条线 L1，这份写同期试产的 L2。[教程第 5 步](../../../hardware/tutorial/05-trial-run.md)里试产第二周的那次螺丝浮高，就是这份报告写的问题。根因推导见[根因思维](../../explanation/root-cause-thinking.md)的 5 Why 示例，英文说法见[英文客户沟通句式](../english-phrases.md)。
 
 | Report No. | FACA-2026-003 | Rev. | A |
 |---|---|---|---|

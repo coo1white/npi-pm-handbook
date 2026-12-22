@@ -1,6 +1,6 @@
 ---
 source: core/how-to/write-faca.md
-source_sha: d15bf71d94fc
+source_sha: 8069067c6a1f
 ---
 
 # Write a FACA report
@@ -22,7 +22,7 @@ For a production incident in software, a [5-line postmortem](../../software/tuto
 | 3. Failure analysis | D4 | The analysis and its evidence: reproduction tests, good-vs-bad part comparison, measurement data |
 | 4. Root cause | D4 | **Occurrence cause** (why the defect was made) + **escape cause** (why it was not caught) |
 | 5. Corrective actions | D5 + first half of D6 | A permanent action for each root cause. In D5 you choose the action and show in a small trial, before it goes onto the line, that it works. In D6 you put it in place, with an owner and a completion date |
-| 6. Verification | second half of D6 | Data under mass-production conditions after the actions are in place, for at least N days / N units (for how to set N, see below) |
+| 6. Verification | second half of D6 | Data under mass-production conditions after the actions are in place. For how many days, see the [severity table for the MIL](run-mil.md#set-the-severity-first) (master issue list). For how many units, see "How many units to run for verification" below |
 | 7. Prevention and roll-out | D7 | Stop the same problem from coming back: roll the actions out to similar equipment and similar stations; update the PFMEA (process failure mode and effects analysis), the Control Plan, the SOP (standard operating procedure) and the routine check sheet |
 
 D0, D1 and D8 do not get their own sections, but their content must not be lost:
@@ -41,14 +41,14 @@ There is no single official version of 8D, and customers' forms do not all split
 2. **Collect evidence**: defective samples, good samples to compare, machine logs, parameter records, operator records, incoming material batches. Photos must show a scale and an ID number.
 3. **Find the root cause.** Use a fishbone diagram to list possible causes in six categories: people, machine, material, method, environment and measurement. Rule them out one by one with data. For the causes that remain, use 5 Why. See [Root-cause thinking](../explanation/root-cause-thinking.md).
 4. **Reproduce.** If you can make the defect happen, and then add the action and it no longer happens, that is the strongest evidence.
-5. **Write the actions.** One action for each root cause. The action must change the **system** (mistake-proofing, parameters, routine checks, standards). Do not write only "more training" or "operators will be more careful".
+5. **Write the actions.** At least one action for each root cause. The action must change the **system** (mistake-proofing, parameters, routine checks, standards). Do not write only "more training" or "operators will be more careful".
 6. **Verify.** Give data, not adjectives.
 
 For a completed report, see the [example on the template page](../reference/templates/faca.md#example).
 
 ## How to write the containment
 
-**First set the suspect range**: everything made between "the last time we confirmed it was good" and "the line stopped" is suspect. The check that confirmed it must be able to detect this defect. Otherwise it does not count. When the defect rate is low, a few sampled units that pass may be just luck. First move the start back to an earlier change point (a change of parts, material or shift); for how to find one, see [Handle an abnormality on the line](../../hardware/how-to/handle-line-abnormality.md). After the 100% inspection, check the start again: if the earliest units still include defects, move it back further. Then write the quantity and the result for each of four places, one by one. If there are none, write 0:
+**First set the suspect range**: everything made between "the last time we confirmed it was good" and "the line stopped" is suspect. The check that confirmed it must be able to detect this defect. Otherwise it does not count. If you cannot find such a check, start from the first unit ever made. To make the range shorter, you need evidence, such as the record of a material or parameter change. When the defect rate is low, a few sampled units that pass may be just luck. First move the start back to an earlier change point (a change of parts, material or shift); for how to find one, see [Handle an abnormality on the line](../../hardware/how-to/handle-line-abnormality.md). After the 100% inspection, check the start again: if the earliest units still include defects, move it back further. Then write the quantity and the result for each of four places, one by one. If there are none, write 0:
 
 | Place | What to answer |
 |---|---|
@@ -59,7 +59,7 @@ For a completed report, see the [example on the template page](../reference/temp
 
 **Then write the clean point**: the batch, serial number or date from which every unit shipped is guaranteed good, and how the outer carton is marked. Without it, the customer does not know which of the units they hold can be used.
 
-**Last, write when the containment ends**: remove the temporary 100% inspection only after the permanent action is verified.
+**Last, write when the containment ends**: remove the temporary 100% inspection only after the permanent action is verified and the customer has confirmed.
 
 ## How many units to run for verification
 
@@ -71,7 +71,8 @@ For a completed report, see the [example on the template page](../reference/temp
 | 500 | 0.6% |
 | 5,000 | 0.06% |
 
-- **Work backward to set N**: N ≥ 3 ÷ the defect rate you want to prove. If the rate was 0.6% before the action, 500 units can only just show that it is better than before. To prove that it fell to one tenth (0.06%), you need 5,000 units.
+- **Work backward to set N**: N ≥ 3 ÷ the defect rate you want to prove. For a class A issue, prove that the rate fell to one tenth of the rate before the action; for class B, prove that the target is met. See the [severity table](run-mil.md#set-the-severity-first). If the rate was 0.6% before the action, 500 units can only just show that it is better than before. To prove that it fell to one tenth (0.06%), you need 5,000 units.
+- **If you cannot reach N soon**: the lower the original defect rate, the larger N is. Keep running, report the N you have now and its upper limit, leave the status at Verifying, and keep the temporary 100% inspection.
 - **Too few units is the same as no verification**: with a defect rate of 0.6% and nothing changed, there is still a chance of about 55% that you run 100 units and see no defect at all.
 - **The conditions must cover the root cause**: the formula assumes that the units are independent of each other and that the conditions are the same as in mass production. If the root cause is wear, run to the end of the part's life. If it is related to the night shift, include the night shift. Running 5,000 units with a new bit all the way does not prove that the wear problem is solved.
 - **If even 1 unit shows the same defect, you can no longer use this formula**: go back to the failure analysis first.

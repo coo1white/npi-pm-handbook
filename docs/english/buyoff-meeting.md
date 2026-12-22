@@ -133,7 +133,7 @@ Falcon 线（虚构项目）做厂内验收（FAT, Factory Acceptance Test），
 > | Open item | Glue width Cpk is 1.21 (50 parts). The target is 1.33. |
 > | Risk | If the Cpk stays low, the glue width may go out of spec in production |
 > | Action | Replace the nozzle and run 50 more real parts |
-> | Owner | Li, Equipment maker T |
+> | Owner | Li, Equipment Maker T |
 > | Due date | Wednesday, July 29 |
 > | Closure criteria | Cpk ≥ 1.33 on 50 real parts, and Customer A confirms by email |
 > | Until closed | The dispensing station does not ship |
@@ -176,5 +176,5 @@ Falcon 线（虚构项目）做厂内验收（FAT, Factory Acceptance Test），
 
 - [FAT/SAT 验收检查表](../hardware/reference/checklists/buyoff.md)：会前按它自己先跑一遍；测法在[第一次项目启动会](kickoff-meeting.md)就要说定
 - [制造与厂内预验收（FAT）](../hardware/tutorial/03-build-fat.md)、[现场架线与验收（SAT）](../hardware/tutorial/04-install-sat.md)
-- [管好一次变更](../core/how-to/change-control.md)：客户口头要改怎么办
+- [管好一次变更](../core/how-to/change-control.md)：客户改需求、口头要改，怎么办
 - [和客户过问题清单](mil-review-meeting.md)：遗留项签完字，进 MIL 继续跟

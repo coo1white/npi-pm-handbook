@@ -29,8 +29,8 @@ The "Common mistakes" from every situation page, grouped by type. Each one links
 | *Three continuous defects.* | *Three defects in a row.* | *Continuous* means without a break. For one after another, use *in a row* or *consecutive*. | [Line stop notice](line-stop-notice.md) |
 | *Don't move!* (when you mean "leave the parts where they are") | *Don't touch anything.* | *Don't move!* orders a person to stand still. | [Line stop notice](line-stop-notice.md) |
 | *Please give me your feedback.* (when you need a decision) | *Please reply "A" or "B".* | *Feedback* is an opinion, not a decision. | [Chase by email](follow-up-email.md) |
-| *They want to rise the price.* | *They want to raise the price.* | You *raise* something. *Rise* is what a price does by itself: *Prices are rising.* | [The supplier raises the price](supplier-price-increase.md) |
-| *The price will go up to 12%.* | *The price will go up by 12%, to RMB 28.* | Use *by* for how much it goes up, and *to* for the new price. | [The supplier raises the price](supplier-price-increase.md) |
+| *They want to rise the price.* | *They want to raise the price.* | You *raise* something. *Rise* is what a price does by itself: *Prices are rising.* | [Supplier price increase](supplier-price-increase.md) |
+| *The price will go up to 12%.* | *The price will go up by 12%, to RMB 28.* | Use *by* for how much it goes up, and *to* for the new price. | [Supplier price increase](supplier-price-increase.md) |
 | *Tom has left.* (when Tom only moved to another project) | *Tom is moving to another project.* | The first one sounds as if Tom has left the company. | [Take over a project](take-over-a-project.md) |
 
 ## Numbers
