@@ -9,8 +9,8 @@
 | 类别 | 要确认的事 |
 |---|---|
 | 人 | 谁去、去多久、轮换计划；每班至少一个能处理设备故障的人；有没有人能用英文和客户沟通 |
-| 证 | 签证和工作许可。短期出差和长期驻场要求不同，各国政策也常调整，**提前和 HR 或当地代理确认**，不要拿商务签证长期干活 |
-| 货 | 工具、调试电脑、备件、耗材清单；随身携带的也要能报关 |
+| 证 | 签证和工作许可。短期出差和长期驻场要求不同，各国政策也常调整，**提前和 HR 或当地代理确认**，不要拿商务签证长期干活。短期去也可能要当地雇主或客户提前通知主管部门[^permit] |
+| 货 | 工具、调试电脑、备件、耗材清单；随身携带的也要能报关（临时进口的限制见[转产](line-transfer.md)第三节） |
 | 场 | 现场条件（电、气、地面、网络、温湿度、洁净度）书面确认；客户厂规、安全培训、门禁办理时间 |
 | 后方 | 国内谁对接现场、问题升级找谁、远程登录设备的权限和审批 |
 
@@ -28,7 +28,7 @@
 
 1. **工作语言用简单英文**：双方都不是母语，短句、一个句子一个意思、数字写出来。重要的事发邮件或消息确认。句型见[英文客户沟通句式](../../core/reference/english-phrases.md)和[职场英语](../../english/index.md)。
 2. **翻译要提前约**：作业员培训、SOP 往往要翻译成当地语言。翻译不懂设备，术语表先给（见[术语中英对照](../../core/reference/glossary.md)），翻完请客户的技术员核对。
-3. **尊重当地规则**：工时、加班上限和假期按当地劳动法和客户厂规来，赶节点也不能让客户员工超时加班。排计划时把当地节假日（如越南春节 Tết 前后通常停工较长时间）提前标出来[^1]。
+3. **尊重当地规则**：工时、加班上限和假期按当地劳动法和客户厂规来，赶节点也不能让客户员工超时加班。排计划时把当地节假日（如越南春节 Tết 前后通常停工较长时间）提前标出来[^ot]。
 4. **把功劳给本地团队**：问题是本地技术员发现或解决的，在会上点名。驻场撤走以后，是他们在维护这条线。
 
 ## 四、带出能接手的本地团队
@@ -64,4 +64,5 @@
 3. 撤场标准至少包括哪几项？谁签字？
 4. 为什么要「让本地人先上」，驻场人员在旁边看？
 
-[^1]: 越南加班上限等规定见 [Vietnam Briefing: Overtime Regulations and Compensation in Vietnam](https://www.vietnam-briefing.com/news/overtime-regulations-compensation-vietnam.html/)；工作许可规则 2025 年有调整，见 [Baker McKenzie: Vietnam – New work permit rules for foreign employees](https://www.bakermckenzie.com/en/insight/publications/alerts/2025/08/vietnam-new-work-permit-rules-for-foreign-employees)。法规会变，以出发时的最新规定和客户厂规为准。
+[^permit]: 以越南为例：第 393/2026/ND-CP 号法令 2026-12-05 生效，取代 2025 年的第 219 号法令。管理人员、专家和技术工人一个自然年内累计工作不超过 90 天的，不用办工作许可，但用人方要在开工前至少 3 个工作日通知主管部门；在当地形成雇佣、领工资关系的仍要办。见 [Baker McKenzie 的说明](https://www.bakermckenzie.com/en/insight/publications/2026/11/vietnam-new-decree-on-foreign-employees)和[法令英译本](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html)（查看于 2026-12-22）。签证是另一件事，要分开确认。法规会变，以出发时的规定为准。
+[^ot]: 以越南为例：加班要本人同意，每天不超过正常工时的 50%，每月不超过 40 小时，每年不超过 200 小时；出口电子产品制造等行业和特定情形可以到每年 300 小时。见越南公报 2026 年 2 月刊登的[《劳动法》第 107 条](https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf)和[越南政府网 2026 年 9 月的答疑](https://baochinhphu.vn/xac-dinh-so-gio-lam-them-vuot-quy-dinh-102260828111110724.htm)（越南文，查看于 2026-12-22）。2022 年的[第 17/2022/UBTVQH15 号决议](https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-quyet-17-2022-UBTVQH15-so-gio-lam-them-trong-nam-phong-COVID19-phuc-hoi-kinh-te-508238.aspx)把可以做到每年 300 小时的情形放宽到每月 60 小时；它现在是否仍然适用，没有查到官方说法。排计划先按 40 小时，客户说能做 60 小时的，请客户 HR 书面确认。客户厂规可能更严，按更严的来。

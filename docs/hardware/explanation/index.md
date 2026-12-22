@@ -4,7 +4,7 @@
 
 ## 产线特有
 
-- [NPI 阶段怎么对上设备交付](npi-phases.md)：客户的 EVT/DVT/PVT 和设备商的 DR/FAT/SAT 是怎么咬合的
+- [NPI 阶段怎么对上设备交付](npi-phases.md)：客户的 EVT/DVT/PVT 和设备商的 DR/FAT/SAT 是怎么咬合的，附 Falcon 线两条时间线对齐的例子
 - [设备项目的成本结构](cost-structure.md)：钱花在哪，为什么现场是成本黑洞
 
 ## 软硬件通用（在共享内核）

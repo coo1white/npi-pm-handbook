@@ -10,6 +10,8 @@
 | 算成本、找降本 | [做成本分析与降本](cost-down.md) | — |
 | 产线突然出问题 | [处理现场异常](handle-line-abnormality.md) | — |
 | 写作业指导书 | [写 SOP 作业指导书](write-sop.md) | [SOP](../reference/templates/sop.md) |
+| 把一条线搬到海外工厂 | [把产线转移到海外工厂](line-transfer.md) | [转产检查表](../reference/checklists/line-transfer.md) |
+| 派人去海外现场、安排撤场 | [海外现场交付与驻场](overseas-site-delivery.md) | [量产准备度](../reference/checklists/mp-readiness.md) |
 
 ## 硬件项目也常用（在共享内核）
 
@@ -21,5 +23,3 @@
 | 用英文开客户会 | [主持英文客户会议](../../core/how-to/english-customer-meeting.md) | [会议纪要](../../core/reference/templates/meeting-minutes.md) |
 | 评估量产风险 | [写量产风险报告](../../core/how-to/mass-production-risk-report.md) | [量产风险报告](../../core/reference/templates/risk-report.md) |
 | 带人、分任务 | [产线培训与小团队统筹](../../core/how-to/team-and-training.md) | — |
-| 把一条线搬到海外工厂 | [把产线转移到海外工厂](line-transfer.md) | [转产检查表](../reference/checklists/line-transfer.md) |
-| 派人去海外现场、安排撤场 | [海外现场交付与驻场](overseas-site-delivery.md) | [量产准备度](../reference/checklists/mp-readiness.md) |

@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/overseas-site-delivery.md
-source_sha: a7876ec327ba
+source_sha: 88ad365b1a28
 ---
 
 # Overseas site delivery and on-site support
@@ -14,42 +14,42 @@ The equipment is shipped to the customer's overseas factory. From installation a
 | Category | What to confirm |
 |---|---|
 | People | Who goes, for how long, the rotation plan; at least one person per shift who can fix equipment faults; someone who can talk with the customer in English |
-| Permits | Visas and work permits. Short business trips and long on-site stays have different requirements, and each country's rules change often. **Check early with HR or a local agent.** Do not work long term on a business visa |
-| Goods | List of tools, debug computers, spare parts and consumables; items people carry must also be declared at customs |
+| Permits | Visas and work permits. Short business trips and long on-site stays have different requirements, and each country's rules change often. **Check early with HR or a local agent.** Do not work long term on a business visa. Even for a short trip, the local employer or the customer may have to notify the authorities in advance[^permit] |
+| Goods | List of tools, debug computers, spare parts and consumables; items people carry must also be declared at customs (for the limits on temporary import, see section 3 of [Move a production line to an overseas factory](line-transfer.md)) |
 | Site | Site conditions (power, air, floor, network, temperature and humidity, cleanliness) confirmed in writing; the customer's site rules, safety training, and how long it takes to get a site access badge |
-| Back office | Who at head office supports the site, who to escalate issues to, permissions and approvals for remote login to the equipment |
+| Head office | Who at head office supports the site, who to escalate issues to, permissions and approvals for remote login to the equipment |
 
 !!! tip "Prepare the contact list before you leave"
     Have the site contact list (customer PM, production line manager, facilities, IT, warehouse, translator, customs broker) before you leave. If you ask for each one after you arrive, you will waste the first week.
 
 ## 2. On site: four things to do every day
 
-1. **Align at the morning meeting**: agree the day's goals with the customer's line owner. Use short sentences, write them down, and repeat the conclusion at the end (*So today we'll…, and you'll help us with…*).
-2. **Put issues in the MIL**: every issue found on site goes into the [MIL](../../core/how-to/run-mil.md) (Master Issue List) the same day, clearly marked as ours, the customer's or a third party's. When site conditions do not match what was agreed, **always tell the customer in writing**. Do not agree to anything only by word of mouth.
+1. **Align at the morning meeting**: agree on the day's goals with the customer's production line manager. Use short sentences, write them down, and repeat the conclusion at the end (*So today we'll…, and you'll help us with…*).
+2. **Put issues in the MIL**: every issue found on site goes into the [MIL](../../core/how-to/run-mil.md) (Master Issue List) the same day, clearly marked as ours, the customer's or a third party's. When site conditions do not match what was agreed, **always tell the customer in writing**. Do not make verbal promises.
 3. **Daily site report**: what was done today, issues and actions, the plan for tomorrow, and what support is needed from the customer. What the customer wants to see most is "what is still missing before the next milestone".
-4. **Sync with head office**: the team at home schedules meetings around the time difference with the site, so that site issues get support from design, electrical control and software the same day.
+4. **Sync with head office**: the team at home schedules meetings around the time difference with the site, so that site issues get support from design, controls and software the same day.
 
 ## 3. Working with the local team
 
-1. **Use simple English as the working language**: neither side is a native speaker. Use short sentences, one idea per sentence, and write numbers out. Confirm important things by email or message. For sentence patterns, see [English phrases for customer communication](../../core/reference/english-phrases.md) and [Workplace English](https://yokoten.app/english/) (in Chinese).
-2. **Book translators early**: operator training and SOPs (standard operating procedures) often need to be translated into the local language. Translators do not know the equipment, so give them the term list first (see the [Chinese–English glossary](https://yokoten.app/core/reference/glossary/), in Chinese), and after translation ask the customer's technicians to check it.
-3. **Respect local rules**: working hours, overtime limits and holidays follow local labor law and the customer's site rules. Even when a milestone is close, do not make the customer's staff work extra overtime. When you plan, mark local holidays early (for example, work usually stops for a long time around Tết, the Vietnamese New Year)[^1].
+1. **Use simple English as the working language**: neither side is a native speaker. Use short sentences, one idea per sentence, and put numbers in writing. Confirm important things by email or message. For sentence patterns, see [English phrases for customer communication](../../core/reference/english-phrases.md) and [Workplace English](../../english/index.md).
+2. **Book translators early**: operator training and SOPs (standard operating procedures) often need to be translated into the local language. Translators do not know the equipment, so give them the term list first (see the [Chinese–English glossary](../../core/reference/glossary.md)), and after translation ask the customer's technicians to check it.
+3. **Respect local rules**: working hours, overtime limits and holidays follow local labor law and the customer's site rules. Even when you are rushing to meet a milestone, do not make the customer's staff work overtime beyond those limits. When you plan, mark local holidays early (for example, work usually stops for a long time around Tết, the Vietnamese New Year)[^ot].
 4. **Give credit to the local team**: when a local technician finds or solves an issue, name them in the meeting. After the on-site team leaves, they are the ones who keep the line running.
 
 ## 4. Build a local team that can take over
 
-The on-site team can only leave if someone can take over. Train in levels using the method in [Line training and coordinating a small team](../../core/how-to/team-and-training.md), and also:
+The on-site team can only leave if someone can take over. Train in levels using the method in [Line training and running a small team](../../core/how-to/team-and-training.md), and also:
 
 - **The skill matrix covers every shift**: for every key skill, at least one local person on each shift can handle it on their own.
 - **Localize the documents**: SOPs, the alarm-handling checklist and the routine check sheet have local-language versions, posted next to the equipment.
-- **Let local people go first**: in the later part of the stay, local technicians lead the work. The on-site team only watches and reviews afterwards.
+- **Let local people take the lead**: in the later part of the stay, local technicians lead the work. The on-site team only watches and reviews afterwards.
 
 ## 5. Exit criteria
 
 Leaving the site needs criteria. Do not go by feeling, and do not leave just because head office wants people back. Set the criteria with the customer and sign them.
 
 - [ ] UPH (units per hour), yield and OEE (overall equipment effectiveness) on target for a number of days in a row (agreed with the customer)
-- [ ] All class A issues in the MIL closed; class B issues have a closing plan and an owner
+- [ ] All class A issues (severity A: they stop the line or let a defect escape) in the MIL closed; class B issues have a closing plan and an owner
 - [ ] The skill matrix covers every shift; every key skill is held by at least two people
 - [ ] Local-language SOPs, alarm-handling checklist, routine check and maintenance plans released
 - [ ] Wear parts and key spare parts in stock on site; the resupply channel is working
@@ -58,7 +58,7 @@ Leaving the site needs criteria. Do not go by feeling, and do not leave just bec
 ## Common traps
 
 - **People arrive, permits do not**: the site access badge or work permit is not ready, and people wait a week in the hotel.
-- **Agreeing by word of mouth on site**: the customer adds a request at short notice, someone says "OK", and after returning home it becomes an argument about cost and responsibility.
+- **Verbal promises on site**: the customer adds a request at short notice, someone says "OK", and after returning home it becomes an argument about cost and responsibility.
 - **Only engineers on site**: the PM is not there, nobody gives the customer one consistent answer, and the engineers on site are pulled in every direction.
 - **Problems in the first week after leaving**: the local team had only watched, never handled issues on their own. See the case [The on-site team left, and the line stopped](../cases/handover-after-site-exit.md).
 
@@ -66,7 +66,8 @@ Leaving the site needs criteria. Do not go by feeling, and do not leave just bec
 
 1. What five categories of things must be confirmed before you leave?
 2. Site conditions do not match what was agreed. What is the first step?
-3. What must the exit criteria include at least? Who signs them?
-4. Why "let local people go first", with the on-site team only watching?
+3. At a minimum, what must the exit criteria include? Who signs them?
+4. Why "let local people take the lead", with the on-site team only watching?
 
-[^1]: For Vietnam's overtime limits and related rules, see [Vietnam Briefing: Overtime Regulations and Compensation in Vietnam](https://www.vietnam-briefing.com/news/overtime-regulations-compensation-vietnam.html/). The work permit rules changed in 2025; see [Baker McKenzie: Vietnam – New work permit rules for foreign employees](https://www.bakermckenzie.com/en/insight/publications/alerts/2025/08/vietnam-new-work-permit-rules-for-foreign-employees). Laws change. Follow the latest rules at the time you leave and the customer's site rules.
+[^permit]: Vietnam as an example: Decree 393/2026/ND-CP took effect on 2026-12-05 and replaced Decree 219 of 2025. Managers, experts and technical workers who work there for no more than 90 days in total in a calendar year do not need a work permit, but the employer must notify the authorities at least 3 working days before the work starts. People who are employed and paid locally still need a permit. See [Baker McKenzie's explanation](https://www.bakermckenzie.com/en/insight/publications/2026/11/vietnam-new-decree-on-foreign-employees) and the [English translation of the decree](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html) (viewed 2026-12-22). The visa is a separate matter; confirm it separately. Laws change. Follow the rules in force when you leave.
+[^ot]: Vietnam as an example: overtime needs the employee's own consent. It may not exceed 50% of normal hours per day, 40 hours per month, or 200 hours per year. Some industries, such as the manufacture of electronics for export, and certain situations may go up to 300 hours per year. See [Article 107 of the Labor Code](https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf), published in Vietnam's official gazette in February 2026, and a [Q&A on the Vietnamese government website, September 2026](https://baochinhphu.vn/xac-dinh-so-gio-lam-them-vuot-quy-dinh-102260828111110724.htm) (both in Vietnamese, viewed 2026-12-22). In 2022, [Resolution 17/2022/UBTVQH15](https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-quyet-17-2022-UBTVQH15-so-gio-lam-them-trong-nam-phong-COVID19-phuc-hoi-kinh-te-508238.aspx) raised the limit to 60 hours per month for the cases that may go up to 300 hours per year. We found no official statement on whether it still applies. Plan with 40 hours; if the customer says 60 is possible, ask the customer's HR to confirm it in writing. The customer's site rules may be stricter; follow the stricter one.

@@ -1,11 +1,11 @@
 ---
 source: hardware/cases/handover-after-site-exit.md
-source_sha: 6e56ed52b119
+source_sha: 9644ece51a14
 ---
 
 # The on-site team left, and the line stopped
 
-> Tags: overseas site · handover · training · R10 R11 R18
+> Tags: overseas site · handover · training · R10 R11 R18 ([what the R numbers mean](index.md))
 
 ## Situation
 
@@ -15,7 +15,7 @@ An assembly line passed acceptance at an overseas customer's factory. After thre
 
 Possible options:
 
-1. Send someone back right away to hold the line.
+1. Send someone back right away to keep things running for now.
 2. Explain that this was a problem with how the customer's people operated the line, and that remote support had done its best.
 3. **Admit the handover was not done well enough. Stop the damage first, then build exit criteria and a handover plan.**
 
@@ -29,9 +29,9 @@ We chose 3, and in the short term we also did 1. The reasons: option 2 would not
     - The alarm-handling checklist existed only in Chinese. It was a file on a computer, not posted on the machine.
     - While our team was on site, our engineers handled every alarm. The local technicians had only watched; they had never done it themselves.
 3. **Completed the handover:**
-    - Using a [skill matrix](../../core/how-to/team-and-training.md), we filled the key skills on every shift. For each skill, a local person had to **handle it themselves at least twice** while our on-site engineer watched.
+    - Using a [skill matrix](../../core/how-to/team-and-training.md), we made sure every shift had all the key skills. For each skill, a local person had to **handle it themselves at least twice** while our on-site engineer watched (if no real alarm came up within the two weeks, we simulated one).
     - We translated the alarm-handling checklist into English and the local language. The customer's technicians checked it, and we posted it next to the machine.
-    - We agreed on remote support: respond to a night-shift alarm within 30 minutes, and log in remotely when needed (with access approved in advance).
+    - We agreed on remote support: respond to a night-shift alarm within 30 minutes, and log in remotely when needed (with access approved in advance). Before a robot arm is reset remotely, someone on site must confirm that nobody is inside the safety fence, and must stay on the call the whole time.
 4. **Set exit criteria together with the customer**, signed by both sides. See section 5, "Exit criteria", in [Overseas site delivery and on-site support](../how-to/overseas-site-delivery.md).
 
 ## Result
