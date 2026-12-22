@@ -22,7 +22,7 @@ async function open(url, before) {
     const f = path.join(SITE, pathname.endsWith("/") ? pathname + "index.html" : pathname);
     return origin === ORIGIN && fs.existsSync(f) ? fs.readFileSync(f, "utf8") : null;
   };
-  const w = new JSDOM(read(ORIGIN + url.split("?")[0]),
+  const w = new JSDOM(read(ORIGIN + url.split("?")[0]) || read(ORIGIN + "/404.html"), // 没有这一页时 GitHub Pages 给的是它
     { url: ORIGIN + url, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: vc }).window;
   const d = w.document;
   const observer = class { observe() {} unobserve() {} disconnect() {} };
@@ -81,6 +81,26 @@ for (const url of ["/", "/core/how-to/run-mil/", "/quiz/", "/quiz/all/", "/en/co
     a.w.close();
   });
 }
+
+for (const [url, want] of [["/", "跳到正文"], ["/quiz/", "跳到正文"], ["/en/quiz/all/", "Skip to content"], ["/404.html", "跳到正文 / Skip to content"], ["/en/core/nope/", "Skip to content"]]) {
+  test("打开 " + url + "：第一个链接能跳过导航，写明去处，去处在正文里", async () => {
+    const a = await open(url), skip = a.d.querySelector("a[href]");
+    assert.ok(skip.classList.contains("md-skip"));
+    assert.equal([...skip.childNodes].filter((n) => !n.hidden).map((n) => n.textContent).join("").trim(), want);
+    assert.ok(a.d.querySelector("article").contains(a.d.getElementById(decodeURIComponent(skip.getAttribute("href").slice(1)))));
+    a.w.close();
+  });
+}
+test("英文网址打错：整页和标题是英文，但中文的顶栏、导航仍标着中文，正文标着英文", async () => {
+  for (const [url, page, body] of [["/en/core/nope/", "en", "zh"], ["/core/nope/", "zh", null]]) {
+    const { w, d } = await open(url), lang = (n) => n.closest("[lang]").getAttribute("lang");
+    assert.equal(d.documentElement.lang, page); assert.equal(d.body.getAttribute("lang"), body);
+    assert.equal(lang(d.querySelector(".md-tabs")), "zh"); assert.equal(lang(d.querySelector(".md-footer")), "zh");
+    const seen = [...d.querySelectorAll("article h1 > span, article section")].filter((n) => !n.hidden).map(lang);
+    assert.deepEqual([...new Set(seen)], url.startsWith("/en/") ? ["en"] : ["zh", "en"]);
+    w.close();
+  }
+});
 
 const fire = (sel, type) => (a) => a.d.querySelector(sel).dispatchEvent(new a.w.MouseEvent(type, { bubbles: true }));
 for (const [name, act] of [
@@ -176,11 +196,11 @@ test("甘特图宽度固定，不跟窗口变；电脑和手机上字都不小�
 });
 
 // 这一条用真的 mermaid 画：竖条的类名是它内部起的，升级后改了名，loader 里的样式就悄悄失效。它要用全局的 window，所以放在最后
-test("甘特图写了 excludes weekends：周末竖条的颜色跟主题走，不是 mermaid 写死的浅灰", async () => {
+test("真的甘特图：周末竖条的颜色跟主题走，条上的白字够 4.5:1，图有名字和说明", async () => {
   const roots = [];
   const a = await open("/core/how-to/build-schedule/", (w) => {
     w.document.querySelector("pre.mermaid code").textContent =
-      "gantt\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section A\n  one :a, 2026-01-05, 15d\n  two :after a, 5d";
+      "gantt\n  accTitle: 图名\n  accDescr: 图的说明\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section A\n  one :a, 2026-01-05, 15d\n  two :crit, after a, 5d";
     const attach = w.Element.prototype.attachShadow;
     w.Element.prototype.attachShadow = function (o) { const r = attach.call(this, o); roots.push(r); return r; };
     w.SVGElement.prototype.getBBox = () => ({ x: 0, y: 0, width: 50, height: 16 }); // jsdom 不排版
@@ -203,5 +223,17 @@ test("甘特图写了 excludes weekends：周末竖条的颜色跟主题走，�
   for (const b of bars) {
     assert.equal(a.w.getComputedStyle(b).getPropertyValue("fill"), "rgb(1, 2, 3)");
   }
+  // 颜色写成 #5f66c5 还是 rgb(95, 102, 197)，看 jsdom 怎么输出样式表，两种都认
+  const rgb = (color) => (/^#\w{6}$/.test(color) ? [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)) : (color.match(/^rgb\((\d+), (\d+), (\d+)\)$/) || assert.fail("认不出颜色「" + color + "」")).slice(1).map(Number));
+  const light = (color) => rgb(color).map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  for (const kind of ["task", "crit"]) { // 普通任务、关键路径
+    const bar = svg.querySelector("rect." + kind + "0");
+    assert.ok(bar, "没有画出 ." + kind + "0，mermaid 改了类名？");
+    const fill = a.w.getComputedStyle(bar).getPropertyValue("fill");
+    assert.ok(1.05 / (light(fill) + 0.05) >= 4.5, kind + " 的底色 " + fill + " 压白字不够 4.5:1");
+  }
+  for (const [attr, text] of [["aria-labelledby", "图名"], ["aria-describedby", "图的说明"]])
+    assert.equal(svg.querySelector('[id="' + svg.getAttribute(attr) + '"]').textContent, text);
   a.w.close();
 });

@@ -61,7 +61,7 @@ python scripts/i18n_check.py           # translation status; an out-of-date page
 mkdocs build --strict                  # Chinese site; build this first. Do not add -q: it hides the warnings, so --strict finds nothing
 mkdocs build --strict -f mkdocs.en.yml # English site, written to site/en/
 python scripts/check_seo.py            # page descriptions, titles, sitemap; needs both sites built
-python scripts/check_site.py           # broken links and anchors in the built pages; needs both sites built
+python scripts/check_site.py           # broken links and anchors, and empty table headers, in the built pages; needs both sites built
 ```
 
 To see the result, run `python -m http.server -d site` after both builds and open <http://localhost:8000/en/>.

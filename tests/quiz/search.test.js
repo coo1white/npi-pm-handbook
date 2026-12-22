@@ -1,6 +1,6 @@
 "use strict";
 /* 站内搜索搜得到、第一条合理。直接执行构建出来的主题搜索 worker，读构建出来的索引和配置，不经过页面（页面那一段由 loading.test.js 测）。
-   改了 mkdocs.yml、mkdocs.en.yml 里 search 的设置或升级主题后，靠这里发现「一条都没有」。先构建中英两站再跑。 */
+   改了 mkdocs.yml、mkdocs.en.yml 里 search 的设置、scripts/search_hook.py 或升级主题后，靠这里发现「一条都没有」。先构建中英两站再跑。 */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -34,7 +34,8 @@ async function engine(root) {
 // 第一条合理：标题里有这个词，或者是下面写的、标题里没有但确实在讲它的页（没有就写 null）。
 // 所以以后加一页标题带这个词的，不用改这里；换成不相干的页才失败
 const zh = engine(SITE), en = engine(path.join(SITE, "en"));
-const plain = (title) => title.replace(/<[^>]*>/g, "");
+// 零宽空格是 scripts/search_hook.py 在词之间插的
+const plain = (title) => title.replace(/<[^>]*>|\u200b/g, "");
 const named = (word) => new RegExp(/^[a-z]/i.test(word) ? "\\b" + word + "s?\\b" : word, "i"); // SAT 不能算进 Saturday
 for (const [name, site, cases] of [
   ["中文站", zh, {
@@ -45,6 +46,12 @@ for (const [name, site, cases] of [
     首件: /glossary|line-transfer|sop/,
     FAT: null,
     SAT: null,
+    // 在标题中间的词：「第一次项目启动会」「数字和术语怎么读」「入职前 4 周每日练习」
+    启动会: null,
+    怎么读: null,
+    每日练习: null,
+    // 主题原来只查前半截「风险」
+    风险报告: null,
   }],
   ["英文站", en, {
     FPY: /line-transfer|glossary|metrics|yield/,
@@ -70,6 +77,23 @@ test("英文站搜「Ishikawa」，前 5 条里有质量工具页", async () => 
 test("英文站搜「GR&R」，搜得到", async () => {
   const found = (await (await en).search("GR&R")).length;
   assert.ok(found >= 5, "只有 " + found + " 条");
+});
+
+// 主题原来会丢掉最后一个词
+test("中文站搜「停线通知」，两个词都查", async () => {
+  const [top] = await (await zh).search("停线通知");
+  assert.deepEqual(Object.keys(top.terms).sort(), ["停线", "通知"].sort());
+});
+test("中文站搜「客户的上级」，不查「的」", async () => {
+  const [top] = await (await zh).search("客户的上级");
+  assert.ok(!("的" in top.terms), "查了 " + Object.keys(top.terms));
+});
+test("中文站：没人写过的词也不会一条都没有，或者卡住", async () => {
+  const { search } = await zh;
+  assert.ok((await search("龘启动会")).length);
+  const t = Date.now();
+  await search("客户说这周的良率又掉了而且产线停了两次我们要在周五之前给出临时对策".repeat(3));
+  assert.ok(Date.now() - t < 3000, "查了 " + (Date.now() - t) + " 毫秒");
 });
 
 for (const [name, site] of [["中文站", zh], ["英文站", en]]) {

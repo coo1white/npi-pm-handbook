@@ -21,7 +21,7 @@
    mkdocs build --strict                  # 中文站，先建。不要加 -q：警告会一起静音，--strict 就拦不住了
    mkdocs build --strict -f mkdocs.en.yml # 英文站，后建（写进 site/en/）
    python scripts/check_seo.py            # 看构建结果：每页的描述、标题、译文互指，sitemap、404、旧网址跳转；两站都建完再跑
-   python scripts/check_site.py           # 看构建结果：断链、断锚点、缺图、重复 id、没渲染的 Markdown（多半是列表前少空行）
+   python scripts/check_site.py           # 看构建结果：断链、断锚点、缺图、重复 id、空的表头、没渲染的 Markdown（多半是列表前少空行）
    python -m unittest discover -s tests/scripts   # 改了 scripts/ 下的脚本再跑
    # 改了 docs/assets/quiz.js、overrides/、mkdocs 配置里的搜索设置或升级主题再跑（要 Node 22，读的是上面构建出来的 site/，中英两站都要先建好）
    npm ci --prefix tests/quiz && node --test tests/quiz/quiz.test.js tests/quiz/loading.test.js tests/quiz/search.test.js
@@ -43,6 +43,8 @@
 - **术语**：第一次出现写「中文（English）」，如「首件检验（FAI, First Article Inspection）」。全书术语以 `docs/core/reference/glossary.md` 为准（两条线共用一份），新术语顺手加进去，中英两页都加。同一个词只留一行：合并冲突时别「两边都留」，`scripts/check_glossary.py` 会拦下。
 - **每页末尾**：操作指南和教程页末尾放 3–5 道「自测」，同一批题加进对应的 `.tsv` 卡组。
 - **页面描述**：搜索结果和分享卡片里的描述，构建时自动取自页面开头几段，不用写。想自己定，就在页面 front matter 加一行 `description: 一两句话`；内容里有半角冒号或 #，就整句加英文引号。
+- **流程图、甘特图给看不见图的人留一句**：图里第二、三行写 `accTitle: 图名` 和 `accDescr: 图里的步骤和分支`，读屏软件念的是这两行；里面不要用半角的 `;`、`#`、`{`、`}`。漏写时脚本测试会报。
+- **表头每一格都写字**，最左上角那格也写。链接文字写去处，不写「下文」「这里」；同一页里去处不同的链接，文字也要不同。
 - **首页的数字不手写**：步数、篇数、题数、卡数写成 `{{ count.… }}`，构建时从仓库里数，加内容不用改首页。口径见 `scripts/counts_hook.py`。
 - **语气**：短句，先说结论。不写「赋能」「抓手」这类空词。
 

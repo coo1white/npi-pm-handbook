@@ -1,0 +1,6 @@
+{#-
+  主题的界面文字，照 partials/language.html 改：中文版把「跳过导航」的链接译成了没有下文的「跳转至」，换成完整的说法。别的字用主题的。
+-#}
+{% import "partials/languages/" ~ config.theme.language ~ ".html" as lang %}
+{% import "partials/languages/en.html" as fallback %}
+{% macro t(key) %}{{ "跳到正文" if key == "action.skip" and lang.t("language") == "zh" else lang.t(key) or fallback.t(key) or key }}{% endmacro %}

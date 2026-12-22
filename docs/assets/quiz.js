@@ -16,7 +16,7 @@
       progress: "做题进度", progressText: function (i, total) { return "已完成 " + i + " / " + total; },
       minutes: function (n) { return n + " 分钟"; }, hours: function (n) { return n + " 小时"; },
       days: function (n) { return n + " 天"; }, months: function (n) { return n + " 个月"; },
-      sep: "、", semi: "；",
+      sep: "、", semi: "；", colon: "：",
       radar: "各维度最近一次答对率雷达图",
       radarDim: function (d) { return DATA.dims[d].replace("扩展：", ""); },
       mastery: "我的掌握度",
@@ -55,7 +55,7 @@
       progress: "Progress in this set", progressText: function (i, total) { return i + " of " + total + " done"; },
       minutes: function (n) { return n + " min"; }, hours: function (n) { return n1(n, "hour", "hours"); },
       days: function (n) { return n1(n, "day", "days"); }, months: function (n) { return n1(n, "month", "months"); },
-      sep: ", ", semi: "; ",
+      sep: ", ", semi: "; ", colon: ": ",
       radar: "Radar chart: share of questions you got right last time, by topic",
       radarDim: function (d) { return DATA.short[d]; },
       mastery: "My progress",
@@ -108,6 +108,15 @@
   var raw = null, unsaved = false; // raw：上次读到或写进存储的原文；unsaved：最近一次没存进去
   var store = load();
   var session = null, shown = "", swapped = 0; // shown：首页画出来时的状态；swapped：上次换题的时刻
+
+  // 首页改了设置、清空或导入记录，整块重画，数字悄悄变了：把新的那句放进这里，读屏会念。放在 root 外面，重画时不拆。
+  // 念完就清掉，不然往下逐行读时，会在页面底部又听到一遍
+  var live = el("p", { class: "qz-live", role: "status" }), quiet = 0;
+  root.parentNode.insertBefore(live, root.nextSibling);
+  function say(sel) {
+    live.textContent = root.querySelector(sel).textContent;
+    clearTimeout(quiet); quiet = setTimeout(function () { live.textContent = ""; }, 5000);
+  }
 
   /* ---------- 存储 ---------- */
   function blank() { return { q: {}, srs: {}, days: {}, settings: { newPerDay: 10, scope: ["q", "c"] } }; }
@@ -182,7 +191,7 @@
     });
   }
   // 清空和导入：换掉的是此刻存储里的全部，所以先读最新的当底稿
-  function replace(s) { sync(); store = s; save(); home(); }
+  function replace(s) { sync(); store = s; save(); home(); say(".qz-stats p"); }
   function save() {
     var text = JSON.stringify(store);
     try { localStorage.setItem(KEY, text); raw = text; unsaved = false; } catch (e) { unsaved = true; }
@@ -214,6 +223,11 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
     return n;
   }
+  // 中文站里整段是英文的（英文题的追问、英文卡的背面），标上语言，读屏才换成英文语音。口径同 scripts/lang_hook.py
+  function langOf(s) {
+    return T === TEXT.zh && !/[\u3040-\u30ff\u3400-\u9fff]/.test(s) && (s.match(/\S*[a-z]\S*/g) || []).length >= 3 ? "en" : null;
+  }
+  function said(s) { return el("span", { lang: langOf(s), text: s }); }
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
@@ -359,13 +373,13 @@
 
   function reviewPanel() {
     var rq = reviewQueue(), n = rq.due.length + rq.fresh.length, st = streak();
-    var sel = el("select", { "aria-label": T.newPerDayAria, onchange: function () { sync(); store.settings.newPerDay = +sel.value; save(); home(); } },
+    var sel = el("select", { "aria-label": T.newPerDayAria, onchange: function () { sync(); store.settings.newPerDay = +sel.value; save(); home(); say(".qz-big"); } },
       NEW_PER_DAY.map(function (v) { return el("option", { value: v, selected: v === store.settings.newPerDay, text: v }); }));
     var scope = el("span", { role: "group", "aria-labelledby": "qz-l-scope" }, checks("scope", T.scopes, store.settings.scope));
     scope.addEventListener("change", function () {
       var v = Array.prototype.map.call(scope.querySelectorAll("input:checked"), function (i) { return i.value; });
       if (!v.length) { home(); return; }
-      sync(); store.settings.scope = v; save(); home();
+      sync(); store.settings.scope = v; save(); home(); say(".qz-big");
     });
     var msg = n
       ? T.todo(rq.due.length, rq.fresh.length)
@@ -465,6 +479,7 @@
   function wipe() {
     var keep = root.querySelector(".qz-unsaved"); // 它总在最前面；留着不重建，读屏就不会每题都念一遍
     while (root.lastChild !== keep) root.lastChild.remove();
+    live.textContent = "";
     notice();
   }
   function homeState() { return today() + " " + reviewQueue().due.length; }
@@ -497,8 +512,8 @@
   function explain(q) {
     var open = q.type === "open";
     var box = el("div", { class: "qz-explain" }, [
-      el("p", { id: "qz-key" }, [el("b", { text: open ? T.reference : T.points }), open ? q.reference : q.explanation])]);
-    box.appendChild(el("p", {}, [el("b", { text: T.followup }), q.followup]));
+      el("p", { id: "qz-key" }, [el("b", { text: open ? T.reference : T.points }), said(open ? q.reference : q.explanation)])]);
+    box.appendChild(el("p", {}, [el("b", { text: T.followup }), said(q.followup)]));
     if (q.standards) box.appendChild(el("p", {}, [el("b", { text: T.standards }), q.standards.join(T.sep) + " ",
       el("a", { href: "../hardware/reference/standards/", text: T.standardsLink })]));
     var links = el("p", {}, [el("b", { text: T.readAgain })]);
@@ -507,6 +522,9 @@
       links.appendChild(el("a", { href: pageUrl(p), text: DATA.pages[p] || p }));
     });
     if (q.pages) box.appendChild(links);
+    // 标签上的 title 只有鼠标停上去才看得到，手机、键盘、读屏都碰不到，所以答完后在正文里再写一次
+    var note = q.status === T.pending ? T.pendingTitle : q.status === T.checked ? T.checkedTitle : "";
+    if (note) box.appendChild(el("p", { class: "qz-hint", text: q.status + T.colon + note }));
     if (DATA.issue) box.appendChild(el("p", {}, [ // 新标签页打开，做到一半的这组题不会丢
       el("a", { href: DATA.issue + q.id, target: "_blank", rel: "noopener", text: T.report })]));
     return box;
@@ -536,12 +554,13 @@
     var id = session.list[session.i], it = ITEMS[id], total = session.list.length, review = session.mode === "review";
     session.seen++; swapped = Date.now();
     wipe();
-    var tags = [el("span", { text: (session.i + 1) + " / " + total })];
+    var tags = [el("span", { id: "qz-pos", text: (session.i + 1) + " / " + total })];
     var card = el("div", { class: "qz-panel" });
     var actions = el("div", { class: "qz-actions" });
     var quit = el("button", { text: T.quit, onclick: finish });
     var en = it.data.lang === "en" ? "en" : null; // 英文题让读屏换成英文语音
-    var stem = el("div", { class: "qz-stem", id: "qz-stem", role: "heading", "aria-level": 2, lang: en, text: it.kind === "c" ? it.data.front : it.data.stem });
+    // 换题后焦点直接到题干，跳过了上面那行标签：第几题、单选还是多选，当成题干的说明念出来
+    var stem = el("div", { class: "qz-stem", id: "qz-stem", role: "heading", "aria-level": 2, "aria-describedby": "qz-pos qz-kind", lang: en, text: it.kind === "c" ? it.data.front : it.data.stem });
     function put(n) { card.insertBefore(n, actions); return n; }
     // 问一句，下面一排按钮；这句话就是这排按钮的名字
     function ask(text, row) {
@@ -554,19 +573,20 @@
 
     if (it.kind === "c") {
       var c = it.data;
-      tags.push(el("span", { class: "qz-tag", text: T.card + DATA.decks[c.deck] }));
+      tags.push(el("span", { class: "qz-tag", id: "qz-kind", text: T.card + DATA.decks[c.deck] }));
       card.appendChild(el("div", { class: "qz-meta" }, tags));
       card.appendChild(stem);
       var flip = el("button", { class: "qz-primary", text: T.reveal, onclick: function () {
         flip.remove();
-        reveal(el("div", { class: "qz-back", id: "qz-key", text: c.back }));
+        reveal(el("div", { class: "qz-back", id: "qz-key", lang: langOf(c.back), text: c.back }));
         ask(T.cardRate, ratingRow(id, [1, 2, 3, 4], function (g, at) { if (g > 1) session.ok++; advance(id, g, at); }));
       } });
       card.appendChild(el("p", { class: "qz-hint", text: T.cardHint }));
       actions.appendChild(flip);
     } else {
       var q = it.data;
-      tags.push(el("span", { class: "qz-tag", text: DATA.dims[q.dim] }), el("span", { class: "qz-tag", text: DATA.types[q.type] }),
+      if (q.stem.indexOf(DATA.types[q.type]) === 0) stem.setAttribute("aria-describedby", "qz-pos"); // 开放题的题干自己就以「开放题：」开头，不念两遍
+      tags.push(el("span", { class: "qz-tag", text: DATA.dims[q.dim] }), el("span", { class: "qz-tag", id: "qz-kind", text: DATA.types[q.type] }),
         el("span", { class: "qz-tag", text: q.difficulty }));
       if (q.status === T.checked) tags.push(el("span", { class: "qz-tag", title: T.checkedTitle, text: T.checked }));
       if (q.status === T.pending) tags.push(el("span", { class: "qz-tag qz-warn", title: T.pendingTitle, text: T.pending }));
