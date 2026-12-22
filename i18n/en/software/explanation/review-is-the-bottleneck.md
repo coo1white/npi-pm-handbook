@@ -1,6 +1,6 @@
 ---
 source: software/explanation/review-is-the-bottleneck.md
-source_sha: a6e8256552c4
+source_sha: 143154d99882
 ---
 
 # Why the bottleneck moved from writing code to acceptance
@@ -28,7 +28,7 @@ Before, "write code" was the slowest station, and review could keep up. Now the 
 
 (The numbers are illustrative. They show the relationship and are not real measurements.)
 
-| | Before | With 6 agents added |
+| Measure | Before | With 6 agents added |
 |---|---|---|
 | PRs produced per day | 3 | 18 |
 | PRs a person can review properly per day | 8 | 8 |

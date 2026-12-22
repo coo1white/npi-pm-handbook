@@ -1,5 +1,7 @@
-# 每个 PR 和 main 上的每次推送都跑：脱敏审计、卡组格式、题库校验、断链、翻译检查、中英两站严格构建（断链、导航缺页都会失败）。
+# 检查和发布都在这一个文件里：每个 PR 跑检查；main 更新后跑同一套检查，全过才把这次构建出来的网站发布到 GitHub Pages。
+# 合并到 main 就是发布，所以 main 只能走 PR。
 # 步骤名带【内容】的失败是我们写的东西有问题；带【环境】的是 runner / 网络问题，可以直接重跑。
+# main 的合并条件认的是 job 名 check，改名要同时改仓库设置。
 name: CI
 
 on:
@@ -8,9 +10,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# PR 上新推送顶掉旧的；main 上排队，不打断正在进行的发布
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -18,16 +21,26 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: 【环境】取代码
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # sitemap 的日期取自 git 历史；浅克隆时不写日期
+          persist-credentials: false
       - name: 【环境】装 Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            constraints.txt
       - name: 【环境】装依赖
         run: pip install -r requirements.txt
-      - name: 【内容】脱敏审计
+      - name: 【内容】依赖都锁了版本（装出来的和 constraints.txt 一致）
+        run: diff <(grep -vE '^(#|$)' constraints.txt | sort -f) <(pip freeze | sort -f)
+      - name: 【内容】脱敏审计，没解完的合并冲突
         run: python scripts/audit.py
         env:
           AUDIT_EXTRA_WORDS: ${{ secrets.AUDIT_EXTRA_WORDS }}
@@ -44,3 +57,42 @@ jobs:
       # 必须在中文站之后：中文站构建会清空整个 site/，英文站只清空并写 site/en/
       - name: 【内容】英文站严格构建
         run: mkdocs build --strict -f mkdocs.en.yml
+      - name: 【内容】页面信息检查（描述、标题、译文互指、sitemap、404、跳转页）
+        run: python scripts/check_seo.py
+      - name: 【内容】构建结果检查（断链、断锚点、缺文件、重复 id、没渲染的 Markdown、外部脚本）
+        run: python scripts/check_site.py
+      - name: 【内容】检查脚本自己的测试
+        run: python -m unittest discover -s tests/scripts
+      # 只有这几步用 Node；jsdom 装在 tests/quiz/ 里，不进 docs/，和网站无关
+      - name: 【环境】装 Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tests/quiz/package-lock.json
+      - name: 【环境】装 jsdom（只给测试用）
+        run: npm ci --ignore-scripts --prefix tests/quiz
+      - name: 【内容】做题页测试、每页首次下载测试、搜索测试
+        run: node --test tests/quiz/quiz.test.js tests/quiz/loading.test.js tests/quiz/search.test.js
+      # 发布的就是上面检查过的这一份，不重新构建
+      - name: 【环境】交出网站（只在 main 上）
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:       # 只有这一步能写 Pages
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 【环境】发布到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

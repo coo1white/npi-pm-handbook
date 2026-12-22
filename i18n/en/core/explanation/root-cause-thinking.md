@@ -1,6 +1,6 @@
 ---
 source: core/explanation/root-cause-thinking.md
-source_sha: 60902f03be39
+source_sha: fafd9f803c61
 ---
 
 # Root-cause thinking
@@ -15,7 +15,7 @@ The test for a root cause: **if you remove it, does the problem stop happening?*
 
 ## Two kinds of root cause: occurrence and escape
 
-| | The question it asks | Example |
+| Cause type | The question it asks | Example |
 |---|---|---|
 | Occurrence cause | Why was this defect made? | The worn bit gave too little torque |
 | Escape cause | Why was the defect not stopped, so it reached the next station or the customer? | The torque check only judges the final value, not the curve; the SOP (standard operating procedure) has no first-part check |

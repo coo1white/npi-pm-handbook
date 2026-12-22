@@ -37,6 +37,7 @@ See the [MIL template](../reference/templates/mil.md). At a minimum, each row ne
     - **Issues asking to close**: check the evidence.
 
     Do not read out, one by one, the issues that are moving normally.
+
 4. **After the meeting**: send the updated MIL and the action items within 10 minutes.
 
 ## When an issue can close

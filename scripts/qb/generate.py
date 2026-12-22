@@ -20,7 +20,7 @@ import build  # noqa: E402
 
 def main(argv: list[str]) -> int:
     if "--clean" in argv:
-        for rel in build.outputs([]):
+        for rel in build.GENERATED:
             (build.DOCS / rel).unlink(missing_ok=True)
         print("已删除 docs/ 里的题库生成物")
         return 0

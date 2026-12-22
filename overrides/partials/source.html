@@ -1,0 +1,13 @@
+{#-
+  照主题的 source.html，只去掉了 data-md-component="source"：主题脚本看到它，每次打开网站都会请求 api.github.com
+  取星数和版本号，国内常打不开。主题没有开关。链接、图标、仓库名不变。
+-#}
+<a href="{{ config.repo_url }}" title="{{ lang.t('source') }}" class="md-source">
+  <div class="md-source__icon md-icon">
+    {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
+    {% include ".icons/" ~ icon ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">
+    {{ config.repo_name }}
+  </div>
+</a>

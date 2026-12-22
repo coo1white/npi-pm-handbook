@@ -10,6 +10,7 @@ Go through this list item by item before a GA (general availability) release. Us
 Fill the blanks with your own project's numbers. For every number in the evidence, write **its source and time**.
 
 **Quality**
+
 - [ ] External trial (beta) for __ days in a row, crash rate ≤ __% (source: crash reports, as of [date and time])
 - [ ] All acceptance criteria in the product definition pass, each with a test record
 - [ ] All blocker issues on the Issue board are closed; critical issues have a plan to close
@@ -17,6 +18,7 @@ Fill the blanks with your own project's numbers. For every number in the evidenc
 - [ ] Compatibility: installed and run on every supported OS version
 
 **Release pipeline** (this matches hardware PVT (Production Validation Test): it validates the delivery system, not the product)
+
 - [ ] Built from a clean environment; the build output can be reproduced
 - [ ] The installer signature is valid; the signing certificate expires on ____, and there is a calendar reminder
 - [ ] The distribution channel updates to the new version correctly
@@ -24,30 +26,36 @@ Fill the blanks with your own project's numbers. For every number in the evidenc
 - [ ] Staged rollout plan: first batch __% of users, watch for __ hours, the conditions to widen, and the conditions to roll back at once
 
 **Data and compatibility**
+
 - [ ] The new version can read data from old versions; any needed migration script has been tested
 - [ ] Places where the migration cannot be undone are marked, and a backup was taken before the release
 - [ ] Changes to external interfaces and file formats are written in the `CHANGELOG`
 
 **Dependencies**
+
 - [ ] The dependency manifest is updated, with no unapproved new dependencies
 - [ ] No key dependency is unmaintained or will stop being maintained within __ months; if one is, a migration plan is scheduled
 - [ ] Dependency licenses are compatible with the project license
 
 **External**
+
 - [ ] App store or distribution platform review has passed (reviews have a queue, so submit early)
 - [ ] Third-party APIs you depend on: quotas, prices and terms still apply after the release
 
 **Documents**
+
 - [ ] The `CHANGELOG` covers this version
 - [ ] User docs match the real behavior (the docs-only agent in the trial lines got through them)
 - [ ] Runbook: how to judge common failures, how to roll back, who to contact
 - [ ] `AGENTS.md` is updated with the rules learned this round
 
 **Security**
+
 - [ ] The full history has been scanned for secrets, with no leaks
 - [ ] Collection and sending of user data match the product definition
 
 **Support**
+
 - [ ] On-call cover for __ days after the release is confirmed
 - [ ] The user feedback channel is open, and someone reads it every day
 
