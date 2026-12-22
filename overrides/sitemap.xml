@@ -1,0 +1,12 @@
+{#- 照 MkDocs 自带的 sitemap.xml 改：收哪些页、日期写什么由 scripts/seo_hook.py 定 -#}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for entry in sitemap %}
+    <url>
+         <loc>{{ entry.loc | e }}</loc>
+         {%- if entry.lastmod %}
+         <lastmod>{{ entry.lastmod }}</lastmod>
+         {%- endif %}
+    </url>
+{%- endfor %}
+</urlset>

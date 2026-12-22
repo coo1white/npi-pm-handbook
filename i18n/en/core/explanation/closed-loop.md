@@ -1,6 +1,7 @@
 ---
 source: core/explanation/closed-loop.md
 source_sha: 3d4f90a25376
+description: Why project issues get found and discussed but never closed, the five steps an issue must go through to count as closed, and a three-question test.
 ---
 
 # Why issues never seem to close

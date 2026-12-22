@@ -1,6 +1,6 @@
 ---
 source: core/reference/crosswalk.md
-source_sha: 9f94a5f5d3d0
+source_sha: 2ca3455edaed
 ---
 
 # Hardware ↔ software crosswalk
@@ -11,7 +11,7 @@ This table puts the hardware NPI (New Product Introduction) line and the softwar
 
 - **Read the middle column first.** It states the question both sides have to answer. If you know one side well, that sentence tells you what the other side should do.
 - **A match is not an equals sign.** The biggest difference: in software, many things can be rolled back; in hardware, most cannot. The "Difference" column is there for exactly this.
-- **Links go only to pages that exist.** A cell with no link means that line has not covered it yet. Contributions are welcome.
+- **Links go only to pages that exist.** A cell with no link means there is no page yet, or its link has not been added. Contributions are welcome.
 - Numbers and examples are for illustration only. Your project's contract and data come first.
 
 ## Phases

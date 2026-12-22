@@ -5,7 +5,7 @@
 
     ---
     source: core/how-to/run-mil.md   # 原文路径，相对 docs/
-    source_sha: 3f2a9c0d1b4e         # 翻译时原文文件字节的 sha256 前 12 位
+    source_sha: 3f2a9c0d1b4e         # 翻译时原文的 sha256 前 12 位（换行按 LF 算）
     ---
 
 用法：
@@ -14,7 +14,8 @@
   python scripts/i18n_check.py --stamp i18n/en/x.md  # 翻译或同步完一页后，把原文当前版本写进 source_sha
 
 报告三样：已翻译几页、还没翻译几页、哪些译文过期了（原文在翻译之后改过）。
-退出码非 0 只在两种情况：译文缺 front matter（或缺 source / source_sha），或 source 指向的原文不存在。
+退出码非 0 只在三种情况：译文缺 front matter（或缺 source / source_sha），source 指向的原文不存在，
+或 source 不是和译文同路径的那一页（多半是从别的页复制来忘了改，盯错原文就永远不会报过期）。
 过期和未翻译只提醒，不挡合并：中文先改、英文后跟是正常节奏。
 """
 from __future__ import annotations
@@ -35,7 +36,8 @@ FRONT = re.compile(r"\A---[ \t]*\n(.*?\n)?---[ \t]*(\n|\Z)", re.S)
 
 
 def sha12(path: pathlib.Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    # Windows 上签出的文件可能是 CRLF，内容没变就不该算过期
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12]
 
 
 def front_matter(text: str) -> dict | None:
@@ -49,7 +51,7 @@ def front_matter(text: str) -> dict | None:
     if not isinstance(meta, dict):
         return None
     # source_sha 按原样的字符串取：全是数字的哈希（如 012345678901）会被 YAML 读成整数、丢掉前导 0
-    raw = re.search(r"(?m)^source_sha:[ \t]*['\"]?([0-9a-fA-F]+|[^'\"\s#]+)", m.group(1) or "")
+    raw = re.search(r"(?m)^source_sha:[ \t]*['\"]?([^'\"\s#]+)", m.group(1) or "")
     if raw:
         meta["source_sha"] = raw.group(1)
     return meta
@@ -61,7 +63,7 @@ def stamp(arg: str) -> int:
     if not path.is_file():
         print(f"{where}: 文件不存在", file=sys.stderr)
         return 1
-    text = path.read_text(encoding="utf-8")
+    text = path.read_text(encoding="utf-8-sig")
     meta = front_matter(text)
     if not meta or not meta.get("source"):
         print(f"{where}: 先在开头的 front matter 里写 source:（原文路径，相对 docs/），再来盖章", file=sys.stderr)
@@ -95,7 +97,11 @@ def main(argv: list[str]) -> int:
     for md in sorted(EN.rglob("*.md")) if EN.is_dir() else []:
         pages += 1
         where = md.relative_to(ROOT).as_posix()
-        meta = front_matter(md.read_text(encoding="utf-8"))
+        try:
+            meta = front_matter(md.read_text(encoding="utf-8-sig"))
+        except UnicodeDecodeError:
+            errors.append(f"{where}: 不是 UTF-8 编码，另存为 UTF-8")
+            continue
         if meta is None:
             errors.append(f"{where}: 缺 front matter（开头写 source: 和 source_sha:）")
             continue
@@ -109,9 +115,13 @@ def main(argv: list[str]) -> int:
         if not src.is_file():
             errors.append(f"{where}: source「{meta['source']}」在 docs/ 下不存在（原文挪了？改成新路径）")
             continue
-        covered.add(str(meta["source"]))
+        same = md.relative_to(EN).as_posix()
+        if str(meta["source"]) != same:
+            errors.append(f"{where}: source 写的是「{meta['source']}」，应该是同路径的原文「{same}」")
+            continue
+        covered.add(same)
         now = sha12(src)
-        if meta.get("source_sha") and str(meta["source_sha"]) != now:
+        if meta.get("source_sha") and str(meta["source_sha"]).lower() != now:
             stale.append(f"{where}: 译自 {str(meta['source_sha'])}，原文现在是 {now}（docs/{meta['source']}）")
 
     zh = sorted(p.relative_to(DOCS).as_posix() for p in DOCS.rglob("*.md"))

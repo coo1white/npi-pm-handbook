@@ -30,18 +30,33 @@ theme:
       toggle: {icon: material/weather-sunny, name: Switch to light mode}
 
 # 题库钩子只给中文站生成做题页，英文站不跑
-hooks: []
+hooks:
+  - scripts/counts_hook.py
+  - scripts/seo_hook.py
 
 # 样式不复制一份：直接用中文站构建出来的 site/assets/theme.css（同一个域名下的绝对路径）。
 # 代价：单独 `mkdocs serve -f mkdocs.en.yml` 预览时没有自定义样式；换域名时这里和 extra.alternate 一起改。
 extra_css:
   - /assets/theme.css
-extra_javascript: []
+# 流程图、做题页的脚本和样式同理，用中文站的那一份
+extra:
+  mermaid_loader: /assets/mermaid-loader.js
+  quiz_css: /assets/quiz.css
+  quiz_js: /assets/quiz.js
 
 # 英文站不要旧网址跳转（redirects 只属于中文站）
 plugins:
   - search:
       lang: en
+      # 主题默认只在空格和连字符处切，「FAT/SAT」「(Ishikawa」里的词搜不到。改成标点都切，
+      # 小数点、撇号、& 除外：1.33、don't、GR&R 切开了反而搜出一堆不相干的
+      # 反斜杠留在里面，是因为主题做高亮时会先把 1.33 写成 1\.33，切开就只标出 1
+      separator: '[^\w.''’&\\]+|\.(?!\d)'
+
+# 译了却忘记写进下面 nav 的页，读者在导航里找不到；让 mkdocs build --strict 直接报错
+validation:
+  nav:
+    omitted_files: warn
 
 # 只列已经翻译的页面。新译一页就在这里加一行，并用 scripts/i18n_check.py --stamp 记下原文版本。
 nav:

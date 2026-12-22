@@ -22,6 +22,6 @@ hide:
 
 - 想直接看题和答案：[全部题目](all.md)
 - 习惯用 Anki：[下载卡组](../practice/index.md)（可选，网页复习已经包含同样的内容）
-- 标着「待校验」的题还没有经过从业者逐题核对，发现错误欢迎 [提 issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=question.md)
+- 还没核对过的题会标着「待校验」；没有标记的都核对过：答案唯一、和手册页面一致、引用的标准存在。发现题目有错，点解析最后一行的「题目有错？」告诉我们
 - 想出题：每道题是 `questions/` 下的一个 YAML 文件，格式见 [贡献指南](https://github.com/coo1white/npi-pm-handbook/blob/main/CONTRIBUTING.md)
 - 复习排程用的是开源项目 [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)（MIT 许可）

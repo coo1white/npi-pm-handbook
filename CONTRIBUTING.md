@@ -8,6 +8,7 @@
 2. 从 `main` 拉分支：`content/<主题>`（新内容）、`fix/<主题>`（勘误）、`ci/<主题>`（脚本和流水线）、`docs/<主题>`（仓库文档）。
 3. 本地跑这几项检查，和 CI 一样：
    ```bash
+   pip install -r requirements.txt        # 第一次先装；CI 用 Python 3.12
    python scripts/audit.py
    python scripts/check_cards.py
    python scripts/qb/build.py
@@ -15,6 +16,11 @@
    python scripts/i18n_check.py           # 译文过期和未翻译只提醒
    mkdocs build --strict                  # 中文站，先建
    mkdocs build --strict -f mkdocs.en.yml # 英文站，后建（写进 site/en/）
+   python scripts/check_seo.py            # 看构建结果：每页的描述、标题、译文互指，sitemap、404、旧网址跳转；两站都建完再跑
+   python scripts/check_site.py           # 看构建结果：断链、断锚点、缺图、重复 id、没渲染的 Markdown（多半是列表前少空行）
+   python -m unittest discover -s tests/scripts   # 改了 scripts/ 下的脚本再跑
+   # 改了 docs/assets/quiz.js、overrides/、mkdocs 配置里的搜索设置或升级主题再跑（要 Node 22，读的是上面构建出来的 site/）
+   npm ci --prefix tests/quiz && node --test tests/quiz/quiz.test.js tests/quiz/loading.test.js tests/quiz/search.test.js
    ```
    外部贡献者只会用到公开词表；维护者本地另放 `private/banned-words.txt`（不进仓库），CI 从 secret 读同一份。
 4. 开 PR，按模板填「改了什么 / 对应需求 / 自查」。CI 全绿后由维护者合并。
@@ -31,11 +37,13 @@
 - **脱敏**：客户写「A 客户」「N 客户」，代工厂写「代工厂 F」，设备商写「设备商 T」。产品写品类（手机中框、手表后盖、耳机仓），不写型号。数字改写过再用。
 - **术语**：第一次出现写「中文（English）」，如「首件检验（FAI, First Article Inspection）」。全书术语以 `docs/core/reference/glossary.md` 为准（两条线共用一份），新术语顺手加进去。
 - **每页末尾**：操作指南和教程页末尾放 3–5 道「自测」，同一批题加进对应的 `.tsv` 卡组。
+- **页面描述**：搜索结果和分享卡片里的描述，构建时自动取自页面开头几段，不用写。想自己定，就在页面 front matter 加一行 `description: 一两句话`。
+- **首页的数字不手写**：步数、篇数、题数、卡数写成 `{{ count.… }}`，构建时从仓库里数，加内容不用改首页。口径见 `scripts/counts_hook.py`。
 - **语气**：短句，先说结论。不写「赋能」「抓手」这类空词。
 
 ## 自测卡格式
 
-`docs/practice/decks/<主题>.tsv`，每行：`正面<TAB>背面<TAB>标签`。背面可用 `<br>` 换行。
+`docs/practice/decks/<主题>.tsv`，每行：`正面<TAB>背面<TAB>标签`。背面可用 `<br>` 换行，别的 HTML 不要写；正面和背面都不要以英文引号开头（Anki 会读错）。
 
 ## 贡献题目
 
@@ -68,7 +76,7 @@ status: 待校验            # 从业者逐题核对后改成「已校验」
 
 - **情境题优先**：给一个真实工作里会遇到的场景，问「你怎么做」，而不是背定义。
 - **错误选项要像真的**：写成新人真会选的做法，并在 explanation 里说清它错在哪。
-- **脱敏**：和其他内容一样，`scripts/audit.py` 会扫 `questions/`。
+- **脱敏**：和其他内容一样，`scripts/audit.py` 会扫仓库里每个文件的内容和文件名。
 - 只想报一道题有错：开 issue，选「题目勘误 / 出题」模板。
 
 ## 翻译（中文 → 英文）
@@ -90,5 +98,5 @@ status: 待校验            # 从业者逐题核对后改成「已校验」
 
 ## 决策和复盘
 
-- 改结构、改约定、加依赖：在 `project/decisions.md` 末尾加一行（日期 + 一句话），被推翻的旧条目划掉并指向新条目。
+- 改结构、改约定、加依赖：在 `project/decisions.md` 末尾加一行（日期 + 一句话），被推翻的旧条目划掉并指向新条目。加依赖或升级时，`constraints.txt` 里的版本清单一起换（办法写在那个文件开头），漏了 CI 会失败。
 - 发现内容错误被人用了、CI 漏检等：在 `project/lessons.md` 写 5 行复盘。
