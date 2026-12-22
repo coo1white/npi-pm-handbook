@@ -20,9 +20,9 @@ hide:
 
 <div class="hb-stats">
   <div><b>7</b><span>步教程，跟一条线走到量产</span></div>
-  <div><b>19</b><span>篇操作指南，每篇带模板</span></div>
-  <div><b>118</b><span>道情境题，含面试官追问</span></div>
-  <div><b>175</b><span>张自测卡，间隔复习</span></div>
+  <div><b>20</b><span>篇操作指南，每篇带模板</span></div>
+  <div><b>121</b><span>道情境题，含面试官追问</span></div>
+  <div><b>181</b><span>张自测卡，间隔复习</span></div>
 </div>
 
 </div>
@@ -34,9 +34,9 @@ hide:
 
 -   :material-factory:{ .lg } **硬件 NPI 线**
 
-    3C 自动化产线：跟虚构项目「Falcon 线」七步走到量产，加 DFM、降本、现场异常、SOP、检查表和指标。
+    3C 自动化产线：跟虚构项目「Falcon 线」七步走到量产，加 DFM、降本、现场异常、测试项目、SOP 和检查表。
 
-    [:octicons-arrow-right-24: 硬件 NPI 线](hardware/index.md)
+    [:octicons-arrow-right-24: 硬件 NPI 线](hardware/index.md) · [测试项目](hardware/how-to/manage-test-project.md)
 
 -   :material-source-branch:{ .lg } **软件交付线**
 

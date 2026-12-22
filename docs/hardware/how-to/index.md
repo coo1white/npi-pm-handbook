@@ -9,6 +9,7 @@
 | 评审产品可制造性 | [做 DFM/DFA 检讨](dfm-dfa-review.md) | [技术方案检讨](../reference/checklists/tech-review.md) |
 | 算成本、找降本 | [做成本分析与降本](cost-down.md) | — |
 | 产线突然出问题 | [处理现场异常](handle-line-abnormality.md) | — |
+| 管一个 build 的测试排程、NRE 和缺陷 | [统筹一个测试项目](manage-test-project.md) | [测试计划与缺陷台账](../reference/templates/test-tracker.md) |
 | 写作业指导书 | [写 SOP 作业指导书](write-sop.md) | [SOP](../reference/templates/sop.md) |
 
 ## 硬件项目也常用（在共享内核）

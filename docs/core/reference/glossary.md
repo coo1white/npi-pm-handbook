@@ -19,6 +19,7 @@
 | Change failure rate | — | 变更失败率 | DORA 四项之一：发布后需要修复或回滚的比例 |
 | CI | Continuous Integration | 持续集成 | 每次提交自动跑的检查，当作质量门 |
 | Conditional exit | — | 有条件放行 | 带着遗留问题过阶段门，须有负责人、日期和书面风险接受 |
+| Correlation | — | 比对 | 同一批样品在新旧设备或两地各测一次，看结果是否一致 |
 | CPK | Process Capability Index | 过程能力指数 | 见[指标速查](../../hardware/reference/metrics.md) |
 | Crash rate | — | 崩溃率 | 软件可靠性指标之一 |
 | CT | Cycle Time | 节拍 / 周期时间 | |
@@ -26,6 +27,7 @@
 | Deployment frequency | — | 部署频率 | DORA 四项之一 |
 | DFA | Design for Assembly | 可装配性设计 | |
 | DFM | Design for Manufacturing | 可制造性设计 | |
+| DFT | Design for Testability | 可测性设计 | 设计时就留好测试点、调试接口和测试模式 |
 | DOE | Design of Experiments | 实验设计 | 系统地改变参数找最优组合 |
 | DORA | DevOps Research and Assessment | DORA 四项指标 | 部署频率、变更前置时间、变更失败率、恢复时间 |
 | DR | Design Review | 设计评审 | |
@@ -47,6 +49,7 @@
 | FMEA | Failure Mode and Effects Analysis | 失效模式与影响分析 | |
 | FPY | First Pass Yield | 直通率 | |
 | GA | General Availability | 正式发布 | 对应硬件 MP |
+| Golden Sample | — | 金样 | 结果已知的标准样品，用来确认设备是否正常 |
 | GR&R | Gauge Repeatability & Reproducibility | 量具重复性与再现性 | |
 | Incident | — | 线上故障 | 影响用户的生产问题；先止血（常是回滚）再查因，对应硬件的现场异常 |
 | Lead time for changes | — | 变更前置时间 | DORA 四项之一：从提交到上线的时间 |
@@ -57,6 +60,7 @@
 | MTTR | Mean Time To Repair | 平均修复时间 | |
 | NG | No Good | 不良品 | |
 | NPI | New Product Introduction | 新产品导入 | |
+| NRE | Non-Recurring Engineering | 一次性工程费用 | 治具、程序开发、外部实验室等只花一次的费用 |
 | OEE | Overall Equipment Effectiveness | 设备综合效率 | |
 | On-call | — | 值班 | 对应硬件的驻场支持 |
 | Postmortem | — | 事故复盘 | 不追责，对应 FACA/8D |
@@ -65,6 +69,7 @@
 | RACI | Responsible / Accountable / Consulted / Informed | 责任分配矩阵 | |
 | RC | Release Candidate | 发布候选 | 对应硬件 PVT，连同发布流水线一起验证 |
 | Rebase | — | 变基 | 把分支挪到最新主分支上重放；遇到冲突时代理应停下来报告 |
+| Regression test | — | 回归测试 | 改动后重测，确认没有带出新问题 |
 | Revert | — | 撤销（提交） | 用一个新提交抵消某次改动，常用来退掉一次合并 |
 | RFC | Request for Comments | 征求意见稿 | 较大改动先写方案征求意见，对应 ECR |
 | RFQ | Request for Quotation | 询价 | |
@@ -82,6 +87,7 @@
 | Time to restore | — | 恢复时间 | DORA 四项之一：出故障到恢复的时间 |
 | UAT | User Acceptance Testing | 用户验收测试 | 对应 SAT |
 | UPH | Units Per Hour | 每小时产出 | |
+| Waiver | — | 豁免 | 客户书面同意某项不测或带偏差放行 |
 | WBS | Work Breakdown Structure | 工作分解结构 | |
 | WI | Work Instruction | 作业指导书 | |
 | WIP | Work In Progress | 在制品 | 已开始未完成的工作，如打开的 PR |

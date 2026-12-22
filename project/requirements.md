@@ -22,6 +22,7 @@
 | R12 | 小型团队统筹：日常管理、任务分配、进度复盘 | `core/how-to/team-and-training.md`；`core/explanation/humans-and-agents.md` | `pm.tsv` | 🟡 |
 | R13 | 工程报表：进度计划、工程报表、FACA 报告熟练制作 | `core/reference/templates/`（全部）；`hardware/reference/metrics.md` | `npi.tsv` | ✅ |
 | R18 | （来源：海外外派 NPI / 转产 PM 岗位 JD）产线转移（转产）与海外现场交付：基线冻结、拆机运输清关、复机对比验证、客户再认证、驻场与撤场移交 | `hardware/how-to/line-transfer.md`、`hardware/how-to/overseas-site-delivery.md`；`hardware/reference/checklists/line-transfer.md`；`hardware/cases/yield-drop-after-transfer.md`、`handover-after-site-exit.md`；`hardware/tutorial/04-install-sat.md` | `npi.tsv` `pm.tsv` | ✅ |
+| R19 | （来源：测试项目经理岗位 JD）测试项目统筹：测试排程与产能、测试 NRE、缺陷分级与闭环、产品不良与测试误判的区分、DFT / GR&R / 比对 | `hardware/how-to/manage-test-project.md`；`hardware/reference/templates/test-tracker.md`；`hardware/reference/quality-tools.md` | `npi.tsv` `quality.tsv` | ✅ |
 
 ## 软件线（来源：维护者用 AI 代理做软件产品的实践，脱敏）
 
@@ -47,7 +48,7 @@
 | R14 | 题库开源化：把维护者的 50 题题库搬进仓库，个人信息改写为通用题，继续扩充 | `questions/`（93 题：Notion 原题 50 + 新题 43，含 9 道开放题）；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
 | R15 | 用户在线做题，免费、免注册 | 练习「在线做题与复习」：按维度/难度/题型筛选、随机 10 题、错题本、即时解析和面试官追问、回链到手册章节、按维度的掌握度雷达图（加软件线后是七维） | ✅ |
 | R16 | 不装软件也能间隔复习 | 「今日复习」：题库 + 自测卡用 FSRS 排程，每天新卡数可调，连续学习天数，记录导出导入 | ✅ |
-| R17 | 题目质量可追踪 | 每题带「待校验 / 已校验」状态；issue 模板「题目勘误 / 出题」 | ✅ 118 题全部已校验 |
+| R17 | 题目质量可追踪 | 每题带「待校验 / 已校验」状态；issue 模板「题目勘误 / 出题」 | q001–q118 已校验；q119–q121 待校验 |
 
 ## 下一批（待排期）
 

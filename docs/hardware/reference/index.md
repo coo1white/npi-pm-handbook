@@ -10,6 +10,7 @@
 - [物料与变更管理速查](materials-and-changes.md)
 - [行业标准速查](standards.md)：IPC、AIAG、JEDEC 等，题库里引用的标准都在这里登记
 - [SOP 作业指导书模板](templates/sop.md)
+- [测试计划与缺陷台账模板](templates/test-tracker.md)：测试排程、问题分级、中英日报
 - [检查表](checklists/index.md)：技术方案检讨、FAT/SAT 验收、量产准备度
 
 ## 共享内核里常用的

@@ -9,7 +9,7 @@
 | 栏目 | 解决什么 | 从这里进 |
 |---|---|---|
 | 教程 | 跟 Falcon 线走七步：立项、方案与 DFM、制造与 FAT、架线与 SAT、试产、爬坡、结案 | [教程](tutorial/index.md) |
-| 操作指南 | DFM/DFA 检讨、降本、处理现场异常、写 SOP | [操作指南](how-to/index.md) |
+| 操作指南 | DFM/DFA 检讨、降本、处理现场异常、写 SOP、统筹测试项目、转产 | [操作指南](how-to/index.md) |
 | 参考 | 指标公式、质量工具、SMT 与测试站、物料与变更、行业标准、检查表、SOP 模板 | [参考](reference/index.md) |
 | 原理 | NPI 阶段怎么对上设备交付，设备项目的成本结构 | [原理](explanation/index.md) |
 | 案例 | 良率卡在 92%、FA 结论被推翻、验收前一周的 UPH 缺口 | [案例](cases/index.md) |
