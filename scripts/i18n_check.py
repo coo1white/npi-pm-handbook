@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""翻译检查：英文站（i18n/en/）的每一页都要说清楚译自哪一页、译的是哪个版本。
+"""翻译检查：英文站（i18n/en/）的每一页、每道题、每个卡组都要说清楚译自哪里、译的是哪个版本。
 
 中文是唯一的源头。每个译文页开头写 front matter：
 
@@ -8,13 +8,21 @@
     source_sha: 3f2a9c0d1b4e         # 翻译时原文的 sha256 前 12 位（换行按 LF 算）
     ---
 
+题目和自测卡的译文按文件名对应原文，不写 source，只记版本：
+
+    i18n/en/questions/q001.yml          source_sha: 3f2a9c0d1b4e    （原文 questions/q001.yml；--stamp 还会记下 source_answer）
+    i18n/en/practice/decks/npi.tsv      第一行 #source_sha:3f2a9c0d1b4e   （原文 docs/practice/decks/npi.tsv；--stamp 还会记下 #source_ids:）
+
+这里只看有没有译、过没过期；译文结构对不对由 scripts/qb/build.py 检查。
+
 用法：
   python scripts/i18n_check.py                       # 检查，CI 会跑
-  python scripts/i18n_check.py -v                    # 同时列出还没翻译的中文页
+  python scripts/i18n_check.py -v                    # 同时列出还没翻译的中文页、题目、卡组
   python scripts/i18n_check.py --stamp i18n/en/x.md  # 翻译或同步完一页后，把原文当前版本写进 source_sha
+                                                     # .yml 题目和 .tsv 卡组也一样
 
-报告三样：已翻译几页、还没翻译几页、哪些译文过期了（原文在翻译之后改过）。
-退出码非 0 只在三种情况：译文缺 front matter（或缺 source / source_sha），source 指向的原文不存在，
+报告三样：已翻译多少、还没翻译多少、哪些译文过期了（原文在翻译之后改过）。
+退出码非 0 只在三种情况：译文没写清译自哪里（缺 front matter、source 或 source_sha），对应的原文不存在，
 或 source 不是和译文同路径的那一页（多半是从别的页复制来忘了改，盯错原文就永远不会报过期）。
 过期和未翻译只提醒，不挡合并：中文先改、英文后跟是正常节奏。
 """
@@ -30,14 +38,36 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 EN = ROOT / "i18n" / "en"
+# 按文件名对应的译文：（叫什么、量词，译文目录，原文目录，扩展名）
+PAIRED = [
+    ("题目", "题", EN / "questions", ROOT / "questions", ".yml"),
+    ("自测卡组", "组", EN / "practice" / "decks", DOCS / "practice" / "decks", ".tsv"),
+]
 # 中文站里本身就是英文、不需要翻译的页
 NOT_FOR_TRANSLATION = {"en.md"}
 FRONT = re.compile(r"\A---[ \t]*\n(.*?\n)?---[ \t]*(\n|\Z)", re.S)
+SHA = re.compile(r"(?m)^#?source_sha:[ \t]*['\"]?([^'\"\s#]+)")
 
 
 def sha12(path: pathlib.Path) -> str:
     # Windows 上签出的文件可能是 CRLF，内容没变就不该算过期
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12]
+
+
+def recorded_sha(text: str) -> str | None:
+    """译文里记的 source_sha，按原样的字符串取：全是数字的哈希（如 012345678901）会被 YAML 读成整数、丢掉前导 0。"""
+    m = SHA.search(text)
+    return m.group(1) if m else None
+
+
+def rows(text: str) -> list[list[str]]:
+    """卡组里的卡：每行按 Tab 切开，跳过空行和 # 开头的行。"""
+    return [[c.strip() for c in line.split("\t")] for line in text.splitlines() if line.strip() and not line.startswith("#")]
+
+
+def card_ids(text: str) -> list[str]:
+    """中文卡组每张卡的编号，由正面算出。做题记录按它存，卡片调换顺序时不丢。"""
+    return [hashlib.sha1(c[0].encode("utf-8")).hexdigest()[:8] for c in rows(text)]
 
 
 def front_matter(text: str) -> dict | None:
@@ -50,11 +80,34 @@ def front_matter(text: str) -> dict | None:
         return None
     if not isinstance(meta, dict):
         return None
-    # source_sha 按原样的字符串取：全是数字的哈希（如 012345678901）会被 YAML 读成整数、丢掉前导 0
-    raw = re.search(r"(?m)^source_sha:[ \t]*['\"]?([^'\"\s#]+)", m.group(1) or "")
-    if raw:
-        meta["source_sha"] = raw.group(1)
+    if sha := recorded_sha(m.group(1) or ""):
+        meta["source_sha"] = sha
     return meta
+
+
+def stamp_paired(path: pathlib.Path, where, src: pathlib.Path) -> int:
+    if not src.is_file():
+        print(f"{where}: 原文 {src.relative_to(ROOT)} 不存在，译文的文件名要和原文一样", file=sys.stderr)
+        return 1
+    text, new = path.read_text(encoding="utf-8-sig"), sha12(src)
+    old = recorded_sha(text)
+    if path.suffix == ".tsv":  # Tab 分隔的文件没有别处可记，写成开头两行注释
+        # 连每张中文卡的编号一起记：原文以后加删、调换卡片，build.py 才知道每张译文对应哪张卡
+        ids = " ".join(card_ids(src.read_text(encoding="utf-8")))
+        body = re.sub(r"(?m)^#source_(?:sha|ids):.*\n?", "", text)
+        text = f"#source_sha:{new}\n#source_ids:{ids}\n{body}"
+    elif not re.search(r"(?m)^id:.*$", text):
+        print(f"{where}: 先写 id:，再来盖章", file=sys.stderr)
+        return 1
+    else:
+        # 连当时的答案一起记：源题以后换了答案，build.py 才知道这份译文不能再用
+        answer = (yaml.safe_load(src.read_text(encoding="utf-8")) or {}).get("answer")
+        mark = f"source_sha: {new}" + (f"\nsource_answer: [{', '.join(answer)}]" if answer else "")
+        body = re.sub(r"(?m)^source_(?:sha|answer):.*\n?", "", text)
+        text = re.sub(r"(?m)^(id:.*)$", lambda m: m.group(1) + "\n" + mark, body, count=1)
+    path.write_text(text, encoding="utf-8")
+    print(f"{where}: source_sha {old or '（无）'} → {new}（原文 {src.relative_to(ROOT)}）")
+    return 0
 
 
 def stamp(arg: str) -> int:
@@ -63,6 +116,9 @@ def stamp(arg: str) -> int:
     if not path.is_file():
         print(f"{where}: 文件不存在", file=sys.stderr)
         return 1
+    for _, _, tdir, sdir, ext in PAIRED:
+        if path.suffix == ext and path.parent == tdir:
+            return stamp_paired(path, where, sdir / path.name)
     text = path.read_text(encoding="utf-8-sig")
     meta = front_matter(text)
     if not meta or not meta.get("source"):
@@ -83,6 +139,37 @@ def stamp(arg: str) -> int:
     old = meta.get("source_sha")
     print(f"{where}: source_sha {old or '（无）'} → {new}（原文 docs/{meta['source']}）")
     return 0
+
+
+def check_paired(verbose: bool) -> tuple[list[str], bool]:
+    """题目和卡组：打印覆盖率和过期清单，返回（错误，有没有过期或未翻译）。"""
+    errors, behind = [], False
+    for name, unit, tdir, sdir, ext in PAIRED:
+        src = {p.name: p for p in sorted(sdir.glob("*" + ext))}
+        done, stale = set(), []
+        for path in sorted(tdir.glob("*" + ext)) if tdir.is_dir() else []:
+            where = path.relative_to(ROOT).as_posix()
+            if path.name not in src:
+                errors.append(f"{where}: 原文 {sdir.relative_to(ROOT).as_posix()}/{path.name} 不存在")
+                continue
+            try:
+                sha, now = recorded_sha(path.read_text(encoding="utf-8-sig")), sha12(src[path.name])
+            except UnicodeDecodeError:
+                errors.append(f"{where}: 不是 UTF-8 编码，另存为 UTF-8")
+                continue
+            if not sha:
+                errors.append(f"{where}: 缺 source_sha（译完跑 --stamp 生成）")
+                continue
+            done.add(path.name)
+            if sha.lower() != now:
+                stale.append(f"{where}: 译自 {sha}，原文现在是 {now}")
+        todo = [n.removesuffix(ext) for n in src if n not in done]
+        print(f"{name}：已翻译 {len(done)} / {len(src)} {unit}，过期 {len(stale)} {unit}")
+        if verbose and todo:
+            print(f"  未翻译：{'、'.join(todo)}")
+        print("".join(f"  {s}\n" for s in stale), end="")
+        behind = behind or bool(stale or todo)
+    return errors, behind
 
 
 def main(argv: list[str]) -> int:
@@ -136,12 +223,14 @@ def main(argv: list[str]) -> int:
         print("\n".join("  " + s for s in stale))
     else:
         print("过期：0 页")
+    paired_errors, behind = check_paired("-v" in argv)
+    errors += paired_errors
     if errors:
         print("错误：")
         print("\n".join("  " + e for e in errors))
         print(f"\n翻译检查失败：{len(errors)} 处。", file=sys.stderr)
         return 1
-    print("翻译检查通过。" + ("过期和未翻译只是提醒。" if stale or todo else ""))
+    print("翻译检查通过。" + ("过期和未翻译只是提醒。" if stale or todo or behind else ""))
     return 0
 
 

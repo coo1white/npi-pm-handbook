@@ -1,6 +1,7 @@
 {#-
   找不到页面时看到的页。GitHub Pages 只认根目录的 404.html（中文站构建出来的这份），英文网址打错也显示它，所以中英文都写在里面。
-  没有 JS 时两段都在，中文在前；有 JS 且网址在英文站下面时，把英文那段挪到前面。
+  没有 JS 时两段都在，中文在前；有 JS 且网址在英文站下面时，只留英文那段。页头和导航仍是中文站的：这份文件只构建一次。
+  英文站也会构建出一份 en/404.html，GitHub Pages 不会用它；本地预览英文站时看得到，所以那份只写英文。
   不用主题的 site_meta：它会写指向两个首页的 rel=alternate，主题脚本据此改写点击，可能把「/en/core/」这类链接带回英文首页。
 -#}
 {% extends "main.html" %}
@@ -12,14 +13,17 @@
     <link rel="icon" href="{{ config.theme.favicon | url }}">
 {% endblock %}
 
+{% set only_en = config.theme.language == "en" %}
+
 {% block htmltitle %}
-    <title>页面找不到 / Page not found - Loopbook</title>
+    <title>{% if not only_en %}页面找不到 / {% endif %}Page not found - Loopbook</title>
 {% endblock %}
 
 {% block content %}
   {% set zh, en = config.extra.alternate[0].link, config.extra.alternate[1].link %}
-  <h1><span lang="zh">页面找不到</span> / <span lang="en">Page not found</span></h1>
-  <section lang="zh">
+  <h1>{% if not only_en %}<span lang="zh" data-zh>页面找不到 / </span>{% endif %}<span lang="en">Page not found</span></h1>
+  {% if not only_en %}
+  <section lang="zh" data-zh>
     <p>这个网址没有对应的页面，可能是打错了，或者页面已经挪走。可以从这里接着找：</p>
     <ul>
       <li><a href="{{ zh }}">中文首页</a></li>
@@ -27,18 +31,18 @@
       <li><a href="{{ zh }}?q=">搜索中文站</a></li>
     </ul>
   </section>
-  <section lang="en" id="not-found-en">
+  {% endif %}
+  <section lang="en">
     <p>There is no page at this address. It may be mistyped, or the page may have moved. Try one of these:</p>
     <ul>
       <li><a href="{{ en }}">English home</a></li>
-      <li><a href="{{ en }}core/">Shared core</a>, <a href="{{ en }}hardware/">Hardware NPI</a>, <a href="{{ en }}software/">Software delivery</a></li>
+      <li><a href="{{ en }}core/">Shared core</a>, <a href="{{ en }}hardware/">Hardware NPI</a>, <a href="{{ en }}software/">Software delivery</a>, <a href="{{ en }}english/">Workplace English</a>, <a href="{{ en }}quiz/">Online quiz</a></li>
       <li><a href="{{ en }}?q=">Search the English site</a></li>
     </ul>
   </section>
   <script>
     if (location.pathname.indexOf({{ en | tojson }}) === 0) {
-      const en = document.getElementById("not-found-en")
-      en.parentNode.insertBefore(en, en.previousElementSibling)
+      document.querySelectorAll("[data-zh]").forEach(function (e) { e.hidden = true })
       document.documentElement.lang = "en"
       document.title = "Page not found - Loopbook"
     }

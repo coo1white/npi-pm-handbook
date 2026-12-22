@@ -9,7 +9,7 @@
 | 编号 | 能力需求（来自 JD） | 覆盖页面 | 自测卡组 | 状态 |
 |---|---|---|---|---|
 | R1 | 自动化产线 NPI 全流程，独立负责新项目从导入到量产落地：设备架线、调试、验证、试产、量产爬坡 | `hardware/tutorial/01-kickoff.md`…`07-closeout.md`；`hardware/explanation/npi-phases.md`；`core/explanation/stage-gates.md`；`hardware/reference/checklists/buyoff.md`、`mp-readiness.md` | `npi.tsv` | ✅ |
-| R2 | 制定项目进度计划、管控节点、协调内外部资源，跟进落地与复盘 | `core/how-to/build-schedule.md`；`core/reference/templates/weekly-report.md`；`hardware/tutorial/07-closeout.md` | `pm.tsv` | ✅ |
+| R2 | 制定项目进度计划、管控节点、协调内外部资源，跟进落地与复盘 | `core/how-to/build-schedule.md`、`change-control.md`；`core/reference/templates/weekly-report.md`、`change-request.md`；`hardware/tutorial/07-closeout.md` | `pm.tsv` | ✅ |
 | R3 | 英文客户会议、需求对接、方案检讨与汇报；熟悉 A 客户项目体系 | `core/how-to/english-customer-meeting.md`；`core/reference/english-phrases.md`、`glossary.md`；`hardware/explanation/npi-phases.md`；`english/`（按情境的句型和常见错误） | `english.tsv` | ✅ |
 | R4 | MIL 问题攻坚：牵头跨部门攻克制程、设备、品质问题，落地改善对策 | `core/how-to/run-mil.md`；`core/reference/templates/mil.md`；`core/explanation/closed-loop.md` | `quality.tsv` | ✅ |
 | R5 | 现场不良、客诉异常做根因分析，独立输出 FACA 失效分析报告，推动闭环 | `core/how-to/write-faca.md`；`core/reference/templates/faca.md`；`core/explanation/root-cause-thinking.md`；`hardware/cases/fa-conclusion-overturned.md` | `quality.tsv` | ✅ |
@@ -31,7 +31,7 @@
 |---|---|---|---|---|
 | S1 | 从一个想法定义出可交付的问题：用户、范围、验收标准、第一个阶段门 | `software/tutorial/index.md`、`software/tutorial/01-define.md`；`software/reference/product-definition-template.md`；`core/explanation/stage-gates.md` | `software.tsv` | 🟡 |
 | S2 | 把工作拆成 AI 代理能独立完成、人能快速验收的任务卡 | `software/how-to/write-agent-task-card.md`；`software/reference/task-card-template.md`；`software/tutorial/02-cards-and-lines.md` | `software.tsv` | 🟡 |
-| S3 | 组织多个代理并行开发（swarm）：分工、隔离、合并顺序、停手条件 | `software/how-to/run-a-swarm.md`；`software/tutorial/03-parallel.md`；`core/explanation/humans-and-agents.md`；`software/cases/two-agents-one-file.md` | `software.tsv` | 🟡 |
+| S3 | 组织多个代理并行开发（swarm）：分工、隔离、合并顺序、停手条件 | `software/how-to/run-a-swarm.md`；`software/tutorial/03-parallel.md`；`software/how-to/agent-permissions.md`；`core/explanation/humans-and-agents.md`；`software/cases/two-agents-one-file.md` | `software.tsv` | 🟡 |
 | S4 | 把 CI 当质量门：哪些检查挡合并、失败了谁处理 | `software/how-to/ci-as-quality-gate.md`；`software/tutorial/04-gate-and-merge.md`；`software/reference/pr-review-checklist.md` | `software.tsv` | 🟡 |
 | S5 | 判断能不能发布：发布就绪检查、回滚方案、带风险发布的书面通道 | `software/reference/release-readiness.md`；`software/tutorial/05-alpha-beta.md`、`software/tutorial/06-release.md`；`core/explanation/stage-gates.md` | `software.tsv` | 🟡 |
 | S6 | 理解代理时代的瓶颈在评审和判断，并从真实翻车里复盘 | `software/explanation/review-is-the-bottleneck.md`；`software/tutorial/07-retro.md`；`software/cases/stale-progress-report.md`、`two-agents-one-file.md`、`rule-in-five-places.md` | `software.tsv` | 🟡 |
@@ -44,13 +44,13 @@
 
 | 编号 | 需求 | 覆盖 | 状态 |
 |---|---|---|---|
-| R14 | 题库开源化：把维护者的 50 题题库搬进仓库，个人信息改写为通用题，继续扩充 | `questions/`（93 题：Notion 原题 50 + 新题 43，含 9 道开放题）；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
+| R14 | 题库开源化：把维护者的 50 题题库搬进仓库，个人信息改写为通用题，继续扩充 | `questions/`（其中 49 道来自原题，其余是新出的；总题数不写在这里，网站首页构建时自动数）；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
 | R15 | 用户在线做题，免费、免注册 | 练习「在线做题与复习」：按维度/难度/题型筛选、随机 10 题、错题本、即时解析和面试官追问、回链到手册章节、按维度的掌握度雷达图（加软件线后是七维） | ✅ |
 | R16 | 不装软件也能间隔复习 | 「今日复习」：题库 + 自测卡用 FSRS 排程，每天新卡数可调，连续学习天数，记录导出导入 | ✅ |
-| R17 | 题目质量可追踪 | 每题带「待校验 / 已校验」状态；issue 模板「题目勘误 / 出题」 | ✅ 118 题全部已校验 |
+| R17 | 题目质量可追踪 | 每题带「待校验 / 已校验」状态；issue 模板「题目勘误 / 出题」 | ✅ q001–q118 全部已校验；之后新增的题先标「待校验」，核对过再改 |
 
 ## 下一批（待排期）
 
 - R11/R12 补充：带教计划模板、技能矩阵（Skill Matrix）模板
-- 更多案例：客诉 8D 往返、设备 ECN 变更管控（海外现场交付已由 R18 覆盖）
+- 更多案例：客诉 8D 往返、设备 ECN 变更（操作指南已有 `core/how-to/change-control.md`，还缺案例）
 - 英文：一场完整 weekly review 的逐字示例

@@ -12,7 +12,7 @@ class Cards(Sandbox):
 
     def test_good(self):
         for text in (HEAD + "正面\t背面\tnpi a\n", HEAD + "# 说明\n\n正面\t背面\ta", (HEAD + "正\t反\ta\n正2\t反\ta\n").replace("\n", "\r\n"),
-                     HEAD + '说 "Ready?" 时\t<10%、GR&R<br>第二行\ta\n', HEAD + "CR 和 NCR 差在哪\t反\ta\nCR 和 ncr 差在哪\t反\ta\n", "#columns:正\t反\t标签\n" + "正\t反\ta\n"):
+                     HEAD + '说 "Ready?" 时\t<10%、GR&R<br>第二行\ta\n', HEAD + "GR&R; bias, AT&T;\t反\ta\n", HEAD + "CR 和 NCR 差在哪\t反\ta\nCR 和 ncr 差在哪\t反\ta\n", "#columns:正\t反\t标签\n" + "正\t反\ta\n"):
             self.ok(self.deck(text), "卡组检查通过")
 
     def test_bad_line(self):

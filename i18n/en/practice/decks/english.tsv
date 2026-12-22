@@ -1,0 +1,62 @@
+#source_sha:68037ccf4228
+#source_ids:8732ff7e 28cf3cfb db1fdba6 58ce0a58 40cb6eb0 02b7cf32 a53bc61f b9dda128 c776a050 d363994e 8650c702 c1b846ff cd599395 1ccf6534 ae187617 bc334a82 d728dffc 6b57dda2 725471f4 3c5dedb7 0341d980 e1fb0f8c de57aa1e 05c98348 a027d62d 8281161c 7c6922e4 dd8c7d4a 97eff2ea 8fb01959 46754f54 3314b864 38f62eb3 45754b73 34c421bf f4b51d37 7bb345ef ba3b0283 d49c3fdb 85924d67 142e9e63 b47e3657 8955420a 294cafa4 2caec8d7 59ebea80 f5e99382 fa4e9bd1 c0274d7c 81c77d2e 7abd08e7 287d2c46 f397b236 1772997f 5fe6b293 5343f523 412b3915
+#separator:tab
+#html:true
+#tags column:3
+Open a meeting and say what it is for	Let's get started. The goal of today's meeting is to …	english meetings
+The discussion is drifting: politely park the side topic and return to the plan	That's a good point. Can we take it offline and come back to the agenda?	english meetings
+End a meeting: repeat who does what, and check that the list is complete	To recap: … Did I miss anything?	english meetings
+Report good progress: FAT will happen on July 17 as planned	We're on track for FAT on July 17.	english progress
+Warn that the SAT date may not hold; give the main reason and what you are doing about it	SAT is still planned for the 15th, but the date is at risk. The main reason is … Our mitigation plan is …	english progress
+SAT will now be on the 18th, three days late: give the cause, and say what you added so that the new date holds	SAT will slip by three days, to the 18th. The cause is … We've added a second shift to hold the new date.	english progress
+Report yield with the numbers first: 98.6%, and the goal is 99%. Then say what explains the difference	Yield is 98.6% against a target of 99%. The gap is mainly due to glue overflow after pressure holding.	english progress
+Describe a defect with numbers: 12 of 2,000 units have a screw that sits too high, all from station 2	We found a screw that wasn't fully seated on 12 out of 2,000 units. That's 0.6%, all from station 2.	english customer-communication
+Containment: say that the suspect batch is set apart and that you are checking every unit	We've quarantined the suspect lot and are doing 100% inspection.	english customer-communication
+Give both causes for a worn screwdriver bit: why the defect happened, and why nothing caught it	The screwdriver bit was worn, so it slipped and didn't drive the screw all the way down. The machine didn't catch it because it only checked the final torque, not the torque curve.	english customer-communication
+Say what you changed after the worn-bit problem: a hard limit on how long a bit is used, and one more check on every screw	We made two changes. The machine now stops at 20,000 cycles until the bit is changed. It also checks the torque curve on every screw.	english customer-communication
+Prove that the action works: three days, 5,000 units, and the defect has not come back	After the fix, we ran 5,000 units over three days and didn't see the problem again.	english customer-communication
+Ask the customer to choose A or B by Friday noon, say why that is the limit, and say what happens to FAT if they don't	We need your decision, A or B, by noon on Friday, factory time. That's when we order the parts. If we don't have your decision by then, FAT will slip.	english meetings
+Present two possible solutions and say which one you prefer and why	We see two options. Option A … Option B … We recommend A because …	english meetings
+Repeat a customer's request in your own words to check that you got it right	Just to make sure I understand, you'd like us to … Is that correct?	english customer-communication
+The customer wants a date now, but you can't promise one: say that you will ask your people and answer by midday the next day	Let me check with the team and get back to you by noon tomorrow, your time.	english customer-communication
+The customer asks for extra work that was never agreed: say how you will handle it, when they get the numbers, and when you will start	This is outside the original scope, so we'd handle it as a change. We'll send you the cost and schedule impact by Wednesday. We'll start once you approve it in writing.	english customer-communication
+The customer wants the build a week earlier. You can't do it: say why, and offer something you can do	We can't start the build a full week earlier. We'd have to skip fixture validation. What we can do is ship 50 units four days early. Would that work for you?	english customer-communication
+The data shows that the parts you received were already bad: say so, show proof, and ask the customer's supplier quality engineers for help	The data points to the incoming material. Let me show you what we found. Could your SQE team follow up with the supplier? In the meantime, we'll keep screening the parts.	english customer-communication
+Close a minutes email: give a deadline for corrections, and say what happens after it	Please send any corrections by Monday, 12:00 (factory time). After that, we'll work from this version.	english email
+The supplier gives you a new delivery date on a call: ask them to put it in an email or a letter	Can you confirm the new delivery date in writing?	english suppliers
+Make two requests directly to the supplier: save the current build now, and stop the problem from coming back	We need two things from you: a short-term fix to protect this build, and a long-term corrective action so it doesn't happen again.	english suppliers
+Warn your contact at the supplier: no definite date by Friday noon means you go to their boss. Don't make it sound like a threat	If we don't have a firm date by noon on Friday, I'll ask your manager for help. I wanted you to hear it from me first.	english suppliers
+Open a call about a yield drop (98.5% to 97.8% in two days) with a summary: cause known, action done, suspect units being checked, some already at the customer	Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units, including two pallets that already shipped.	english customer-communication
+Yesterday you blamed the operator, and that was wrong: take it back yourself and show proof	I want to correct what we said yesterday. It wasn't operator error. Here's the evidence.	english customer-communication
+Explain why the machine did not catch the missing screws: it looked at the movement, not at the torque	Why it escaped: the machine only checked that the cycle finished. It didn't check that the torque went up.	english customer-communication
+The customer asks why it happened and you can't say yet: be honest, and don't speculate	I don't have the root cause yet, and I don't want to guess.	english customer-communication
+Buy time: promise news by Thursday at 5 in the afternoon, finished or not	I'll update you by 5 pm on Thursday, your time, even if we're not finished.	english customer-communication
+In the minutes, you need a clear yes or no in writing (money, a new date, or a risk to accept). Say what silence means	Please reply "Approved" or "Not approved". No reply means not approved.	english email
+You didn't understand what the other person said: ask them to repeat it, slower	Sorry, I didn't catch that. Could you say it again, a bit more slowly?	english meetings
+Several people are talking at once: give them an order, by name	Sorry, can we go one at a time? Dana first, then Ken.	english meetings
+You asked for a decision, and the customer still can't give one: get a date, and keep the item on the list	No problem. When can you let us know? I'll keep it as an open item for now.	english meetings
+Interrupt politely to ask one short question	Sorry to jump in. Can I ask a quick question about that?	english meetings
+You still can't hear it clearly: ask them to write it in the meeting chat	Could you type that in the chat, please? I want to get it right.	english meetings
+Check the scope list with the customer: anything not written there will not be done	Is anything missing from this list? If it's not on the list, it's not in scope.	english meetings
+You need 500 production parts from the customer by July 3 to keep the FAT date. Ask who will be responsible	To hold the FAT date, we need 500 real parts at our factory by Friday, July 3. Who can own that?	english meetings
+DFM review: ask whether they can change the design, and say that you have another way on the equipment side	Can you change it? If not, we have a plan B on the machine side.	english meetings
+MIL meeting: nobody takes an issue. Ask for a single person and a single day	Who can own this one? I need one name and one date.	english meetings
+MIL meeting: ask to close MIL-041, and show the evidence first	We'd like to close MIL-041. Here's the data.	english meetings
+MIL meeting: the customer doesn't agree to close an issue. Ask what is missing for them	What do you need to see to close it?	english meetings
+Acceptance day: you disagree about how to test. Point to what both sides signed, section 4.2	Let's go back to the test method we agreed on. It's in section 4.2.	english meetings
+Acceptance day: one item did not pass. Ask for the signature anyway, with that item on the list	Could you sign today, with one open item?	english meetings
+Call the customer yourself: the FAT date of July 22 can't be kept	I'm calling with bad news: we won't make the FAT date of July 22.	english progress
+The PVT build stays on August 16, but your spare time before it shrinks from five working days to two	Your PVT build still starts on August 16. But our buffer before the build drops from five working days to two.	english progress
+First reminder email: mention your email of February 23 about the fixture change, and ask for just one answer	I'm following up on my email of February 23 about the fixture change. We need one answer from you: A or B?	english email
+Line stop call: line 2 stopped at 14:20 because three units, one after another, had too much glue	Line 2 is down. It stopped at 2:20 our time, about 15 minutes ago. We found glue overflow on three units in a row.	english line-problems
+The customer asks when the line will run again, and you don't know: say what has to happen first	I can't give you a time yet. Three things have to happen first. We finish the check, the first five units pass, and your engineer approves.	english line-problems
+Line stop update: nothing is new, but you still send it on time	No change since the last update. The line is still down, and we're still testing.	english line-problems
+The change is not approved yet: say which drawing version you follow for now	Until we have written approval, we'll keep working to Rev.A.	english customer-communication
+Escalate to your own boss: ask for a few minutes, and say what you need today	Do you have five minutes? I need one decision from you today.	english customer-communication
+The customer wants you to pay for the loss: don't agree on the spot. Say by when they will know who talks to them	That's a fair question, but I can't decide on costs myself. I'll pass it on today. By 5 pm tomorrow, I'll tell you who will talk to you about it.	english customer-communication
+The customer wants a guarantee that it never happens again: promise only the actions you can really do	I can't promise zero defects, but I can promise two things. Until the fix is proven, we'll scan every unit before we pack it. And we won't close this until you've seen the data and agree.	english customer-communication
+You take over a project from Tom: introduce yourself, and say whose job you now have	I'm [name], your new project manager for [project]. I'm taking over from Tom.	english customer-communication
+The customer mentions something your predecessor agreed to, and you never heard of it: don't deny it, don't promise it	Thanks for telling me. This is the first I've heard of it, so I can't say yes or no today.	english customer-communication
+Say this number out loud: 12,000 units	twelve thousand units (not "one point two thousand", and no -s on "thousand")	english quick-reference
+Yield went from 95% to 98%. How do you say how much it went up?	Yield is up 3 points, from 95% to 98%.	english quick-reference
+You are not sure whether you heard 15 or 50	Is that fifteen or fifty? One-five or five-zero?	english quick-reference

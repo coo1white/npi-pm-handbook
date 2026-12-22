@@ -1,42 +1,92 @@
 ---
 source: core/how-to/mass-production-risk-report.md
-source_sha: 706152caed67
+source_sha: 06daafbff3c1
 ---
 
 # Write a mass-production risk report
 
-**Result**: before MP (mass production), the customer and management clearly understand **what risks remain, how big they are, how to prevent them, and what to do if one happens**.
+**Result**: before MP (mass production), the customer and management clearly understand **what risks remain, how big they are, how to prevent them, what to do if one happens, and who agrees to move on with them**.
+
+Fill in the [mass-production risk report template](../reference/templates/risk-report.md) as you read.
 
 ## Steps
 
-1. **List the risks.** Look in these sources: open items in the MIL (master issue list), open items from FAT/SAT (factory / site acceptance test), unstable metrics in trial-run data, single points of failure, reliance on key people, wear-part life, and the supply chain.
-2. **Assess.** Score each risk for **likelihood** and **impact** (1–5 each). Multiply them to get the risk score. You can also use the RPN (risk priority number) from FMEA (failure mode and effects analysis): severity × occurrence × detection.
-3. **Set actions.** Every high risk must have a preventive action + a contingency plan.
-4. **Set an owner and a follow-up date.**
-5. **Conclusion.** Give a clear recommendation: ready for MP / ready for MP with conditions (list them) / not recommended for MP.
+1. **List the risks.** Look in these sources: open items in the MIL (master issue list), open items from FAT/SAT (factory / site acceptance test), unstable metrics in trial-run data, single points of failure, reliance on key people, wear-part life, the supply chain, and PFMEA (process failure mode and effects analysis) items whose AP (action priority) is high and whose actions are not in place. Write each risk as one sentence: "Because …, … may happen, and the result would be …".
+2. **Score.** Use the scoring table below to score **likelihood** and **impact**. Multiply them to get the risk score. Write one sentence on the basis for each score. Score together with the site team and quality.
+3. **Set actions.** Preventive actions lower the likelihood; a contingency plan reduces the impact. Medium and high risks need both.
+4. **Score again to get the residual risk** (the risk that is left after the actions). **Count only actions that are already in place and have evidence.** Planned actions do not count.
+5. **Set an owner and a date.** One person per risk.
+6. **Write the conclusion.** Give a clear recommendation based on the residual level. The decision maker accepts in writing any risk you carry forward.
 
-## Risk matrix
+## Scoring table
 
-| Likelihood \ Impact | 1 Minor | 3 Moderate | 5 Severe |
-|---|---|---|---|
-| **5 Very likely** | Medium | High | High |
-| **3 Possible** | Low | Medium | High |
-| **1 Unlikely** | Low | Low | Medium |
+| Score | Likelihood | Impact |
+|---|---|---|
+| 1 | Has never happened on a similar project | No effect on output |
+| 2 | Happens once in a while on similar projects | The line stops but recovers within 1 hour |
+| 3 | Perhaps once a quarter after MP; at least 3 if it has already happened on this project and the action is not yet verified | The line stops for less than one shift, or UPH (units per hour) or yield misses the target that day |
+| 4 | Perhaps once a month | The line stops for one shift to one day, or whole batches need rework |
+| 5 | Perhaps once a week, or happening now | The line stops for more than one day, or defects reach the customer |
+
+Risk score = likelihood × impact (1–25). **High ≥ 15, medium 5–14, low ≤ 4**.
+
+- The scores and the cut-off lines are this handbook's suggestion (a rule of thumb). If the customer has their own standard, use it.
+- Scores only help you set the order. "Rare but severe" (1×5) and "frequent but minor" (5×1) have the same score, but they are not the same thing: **discuss every risk with an impact of 5 one by one; do not look only at the total**.
+- The RPN (risk priority number) in FMEA uses a different scale. Do not copy it over as the risk score; score again. See [Quality tools quick reference](../../hardware/reference/quality-tools.md).
+- If personal safety or regulations are involved, a low score is not a reason to go ahead: fix it until it meets the requirement, and only then talk about MP.
 
 ## Example entries
 
-| Risk | Likelihood | Impact | Level | Prevention | Contingency | Owner |
-|---|---|---|---|---|---|---|
-| AOI camera is a single point of failure and stops the whole line | 2 | 5 | Medium | Check the camera status every day; keep one spare camera on site | Swap in the spare within 30 minutes; switch to the manual visual inspection SOP | Vision engineer |
-| Screwdriver bit life is unstable; torque NG rises | 3 | 3 | Medium | Bit-life counter forces a change at 20,000 cycles | Real-time torque-curve check rejects bad units automatically | Field engineer |
-| Only one engineer can tune the vision program | 4 | 4 | High | Train and test a second person this month | Remote support channel | PM |
+| Risk | Original score and its basis | Prevention | Contingency | Residual score | Owner |
+|---|---|---|---|---|---|
+| Because only one engineer can tune the vision program, a problem may come up while they are away, and the result would be a line stop of one shift to one day | 4×4 = 16 high. Basis: since debug started, this person has been needed about once a month | In place: this engineer stays on site until a second person passes the test. Planned: train and test the second person by Friday of week 7 | In place: the restore steps are written as an SOP; the remote support channel has been tried and works | 2×3 = 6 medium | Vision engineer |
+| Because AOI has only one camera, it may fail with no spare to swap in, and the result would be a line stop of more than one day | 2×5 = 10 medium. Basis: cameras on similar lines have failed once in a while, and a new one takes several days to buy | In place: check the camera status every day | In place: one spare camera on site, and a real test showed it can be swapped within 30 minutes; switch to the manual visual inspection SOP while waiting | 2×2 = 4 low | Vision engineer |
+| Because screwdriver bit life is unstable, the torque NG rate may rise, and the result would be missing the yield target that day | 3×3 = 9 medium. Basis: it happened once in the trial run | In place: bit-life counter forces a change at 20,000 cycles | In place: torque curve judged in real time; NG units rejected automatically | 2×2 = 4 low | On-site engineer |
 
-AOI = automated optical inspection. NG = no good (a failed unit).
+AOI = automated optical inspection. SOP = standard operating procedure. NG = no good (a failed unit).
 
-For the template, see the [mass-production risk report template](../reference/templates/risk-report.md).
+In the first row, training the second person is still a plan, so the residual score counts only two things: the engineer staying on site, and the SOP.
+
+## How to conclude, and who can accept the risk
+
+Precondition: the metrics meet their targets (the ones in section 2 of the template), and all class A issues in the MIL (the most serious class; see [how severity is set](run-mil.md#set-the-severity-first)) are closed. If not, write "not recommended for MP" straight away.
+
+| Highest residual risk | Conclusion | Who agrees |
+|---|---|---|
+| Low | Ready for MP | The decision maker confirms it when signing the report |
+| Medium | Ready for MP with conditions: for each risk, write the temporary action, the owner and the close date (for a risk that stays for a long time, a review date); you cannot carry forward something the next phase has to validate | **The decision maker accepts each risk in writing, one by one** |
+| High | Not recommended for MP; first bring it down to medium or low | If the decision maker does not follow the recommendation, they write down the reason and sign |
+
+- There is only one decision maker. In hardware it is often the customer. See "Conditional exit" in [How to set up stage gates](../explanation/stage-gates.md#4-conditional-exit). **The PM (project manager) writes the recommendation. The PM cannot accept the risk for the decision maker.**
+- An acceptance has an end date. If the risk is not closed by then, decide again. It is not extended automatically.
+
+## Example conclusion (ready for MP with conditions)
+
+Falcon line (a fictional project), end of week 5 of the ramp-up, before full output:
+
+> **Conclusion: ready for MP with conditions.** We recommend running at the full output of 600 UPH from week 6, with 1 condition; see the table below.
+>
+> **Basis**: over the last 7 days, UPH 610 (target 600), yield 99.2% (target 99.0%), OEE 86% (target 85%). Source: MES export, as of 20:00 on Sunday of week 5. All class A issues in the MIL are closed. 3 residual risks: 0 high, 1 medium, 2 low.
+>
+> | # | Residual risk | Temporary action (in place) | Closure criteria | Owner | Close date | If not closed by then |
+> |---|---|---|---|---|---|---|
+> | 1 | Only one person can tune the vision program (6, medium) | The vision engineer stays on site; the restore steps are written as an SOP | The second person has handled it on their own twice while the on-site team watched | Vision engineer | Friday of week 7 | The on-site stay is extended, and the decision maker decides again |
+>
+> **Risk acceptance**: I understand risk 1 and agree to go to full output with the actions above. Valid until Friday of week 7.
+>
+> Decision maker: Customer A's product owner (signature)  Date: Sunday of week 5
+
+OEE = overall equipment effectiveness. MES = manufacturing execution system.
+
+A software release does not need a separate report. Use the "Open issues and risk acceptance" table in the [release readiness checklist](../../software/reference/release-readiness.md).
 
 ## Check yourself
 
-1. Where do you look for mass-production risks? Name at least five sources.
-2. Which three scores are multiplied to get the RPN in FMEA?
-3. What are the three possible conclusions of a risk report?
+1. The trial run has just ended, and you have to list the risks. Besides the open items in the MIL, where else do you look?
+2. What levels are 2×5 and 4×4? Why can you not look only at the score?
+3. Training the second person is planned for next week and has not happened yet. When you score the residual risk today, can you score it as if both people could do the job?
+4. The highest residual risk is "medium". How do you write the conclusion? Who has to agree? What happens if the risk is not closed by the date?
+5. One safety guard is not installed properly. Someone scores it 1×5 = 5 (medium) and suggests "ready for MP with conditions". Do you agree?
+
+??? note "Answer to question 5"
+    No. When personal safety is involved, a score is not a reason to go ahead: fix it until it meets the requirement, and only then talk about MP.

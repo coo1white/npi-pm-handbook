@@ -1,7 +1,7 @@
 # 检查和发布都在这一个文件里：每个 PR 跑检查；main 更新后跑同一套检查，全过才把这次构建出来的网站发布到 GitHub Pages。
 # 合并到 main 就是发布，所以 main 只能走 PR。
 # 步骤名带【内容】的失败是我们写的东西有问题；带【环境】的是 runner / 网络问题，可以直接重跑。
-# main 的合并条件认的是 job 名 check，改名要同时改仓库设置。
+# main 的合并条件认的是 job 名 check，改名要同时改仓库设置。结构由 tests/scripts/test_workflow.py 看住。
 name: CI
 
 on:

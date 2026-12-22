@@ -53,9 +53,10 @@ class Links(Sandbox):
         self.broken('<a href="b/">x</a>', page="docs/a/my-index.md")
         self.good('<a href="b/">x</a>', page="docs/a/index.md")
 
-    def test_generated_pages_only_on_chinese_site(self):
+    def test_generated_pages_on_both_sites(self):
         self.good("[x](../quiz/all.md)")
-        self.broken("[x](quiz/all.md)", page="i18n/en/p.md")
+        self.good("[x](quiz/all.md)", page="i18n/en/p.md")
+        self.broken("[x](quiz/none.md)", page="i18n/en/p.md")
 
     def test_other_site(self):
         self.broken("[x](../../docs/index.md)", page="i18n/en/p.md", expect="跑出了")

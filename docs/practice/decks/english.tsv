@@ -1,42 +1,60 @@
 #separator:tab
 #html:true
 #tags column:3
-开场：今天会议目标是…	Let's get started. The goal of today's meeting is to …	english 会议
-确认议程：今天三个议题	We have three items today: schedule, top issues, and one decision we need from you.	english 会议
-拉回主题	That's a good point. Can we take it offline and come back to the agenda?	english 会议
-收尾复述行动项	To recap the action items: … Did I miss anything?	english 会议
-进度正常：FAT 按计划 12/20	We're on track for FAT on Dec 20.	english 进度
-有风险：SAT 日期有风险	There is a risk to the SAT date. The main reason is … Our mitigation plan is …	english 进度
-已延误：SAT 推迟三天到 18 号	SAT will slip by three days, to the 18th. The cause is … To recover, we've added a second shift.	english 进度
-数据先说：良率 98.6%，目标 99%	Yield is 98.6% against a target of 99%. The gap is mainly from …	english 进度
-描述不良：2000 片里 12 片螺丝松	We found 12 units with loose screws out of 2,000, about 0.6%, all from station 2.	english faca
-围堵：已隔离可疑批次并全检	We've quarantined the suspect lot and are doing 100% inspection.	english faca
-根因（发生+流出）	The root cause is wear on the bit. It wasn't detected because there was no bit life counter.	english faca
-验证：对策后三天 5000 片零复发	After the fix, we ran 5,000 units over three days with zero recurrence.	english faca
-还没定论时	Our current hypothesis is X. We're verifying Y and will share the conclusion by Thursday.	english faca
-要客户决定，否则 FAT 延误	We need your decision on A or B by Friday. Otherwise FAT will be delayed.	english 决策
-提方案并推荐	We see two options. Option A … Option B … We recommend A because …	english 决策
-确认理解	Just to make sure I understand, you'd like us to … Is that correct?	english 澄清
-不能当场答应日期	Let me check with the team and get back to you by tomorrow noon.	english 澄清
-超出范围	This is outside the original scope. We're happy to support it. Let us send you an estimate of time and cost.	english 澄清
-责任在来料	Based on the data, the issue comes from incoming material. Here's the evidence. Could your SQE team help follow up?	english 澄清
-纪要邮件结尾	Please let me know by EOD if anything is missing or incorrect.	english 邮件
-给客户一个最晚通知点	If we're not at 580 by Wednesday, I'll let you know immediately so you have time to prepare a backup.	english 进度
-供应商延期：请书面确认新交期	Can you confirm the new delivery date in writing?	english 供应商
-供应商延期：能不能先发一部分	How many pieces can you ship this week? Can we do a partial shipment?	english 供应商
-我会让他们出短期和长期两个方案	I'll ask them for both a short-term and a long-term solution.	english 供应商
-眼下他们得尽快给个短期方案	For now, they need to give us a short-term fix as soon as possible.	english 供应商
-对供应商提两个要求：短期保这批，长期防再发	We need two things from you: a short-term fix to protect this build, and a long-term corrective action so it doesn't happen again.	english 供应商
-周五前给不出确定日期就升级	If we don't get a firm date by Friday, I'll escalate this to your management.	english 供应商
-良率掉了：一句话开场	Here's the short version: yield dropped from 98.5% to 95.1% over two days. We found the cause, the bad units are contained, and the fix is in place.	english 客户沟通
+开场：今天会议目标是…	Let's get started. The goal of today's meeting is to …	english 项目会议
+拉回主题	That's a good point. Can we take it offline and come back to the agenda?	english 项目会议
+收尾复述行动项	To recap: … Did I miss anything?	english 项目会议
+进度正常：FAT 按计划 7/17	We're on track for FAT on July 17.	english 进度汇报
+有风险：SAT 日期有风险	SAT is still planned for the 15th, but the date is at risk. The main reason is … Our mitigation plan is …	english 进度汇报
+已延误：SAT 推迟三天到 18 号	SAT will slip by three days, to the 18th. The cause is … We've added a second shift to hold the new date.	english 进度汇报
+数据先说：良率 98.6%，目标 99%	Yield is 98.6% against a target of 99%. The gap is mainly due to glue overflow after pressure holding.	english 进度汇报
+描述不良：2000 片里 12 片螺丝浮高	We found a screw that wasn't fully seated on 12 out of 2,000 units. That's 0.6%, all from station 2.	english 客户沟通
+围堵：已隔离可疑批次并全检	We've quarantined the suspect lot and are doing 100% inspection.	english 客户沟通
+根因（发生+流出）	The screwdriver bit was worn, so it slipped and didn't drive the screw all the way down. The machine didn't catch it because it only checked the final torque, not the torque curve.	english 客户沟通
+对策：到 2 万次停机换批头，加判扭力曲线	We made two changes. The machine now stops at 20,000 cycles until the bit is changed. It also checks the torque curve on every screw.	english 客户沟通
+验证：对策后三天 5000 片零复发	After the fix, we ran 5,000 units over three days and didn't see the problem again.	english 客户沟通
+要客户决定，否则 FAT 延误	We need your decision, A or B, by noon on Friday, factory time. That's when we order the parts. If we don't have your decision by then, FAT will slip.	english 项目会议
+提方案并推荐	We see two options. Option A … Option B … We recommend A because …	english 项目会议
+确认理解	Just to make sure I understand, you'd like us to … Is that correct?	english 客户沟通
+不能当场答应日期	Let me check with the team and get back to you by noon tomorrow, your time.	english 客户沟通
+超出范围	This is outside the original scope, so we'd handle it as a change. We'll send you the cost and schedule impact by Wednesday. We'll start once you approve it in writing.	english 客户沟通
+做不到，给替代方案	We can't start the build a full week earlier. We'd have to skip fixture validation. What we can do is ship 50 units four days early. Would that work for you?	english 客户沟通
+责任在来料	The data points to the incoming material. Let me show you what we found. Could your SQE team follow up with the supplier? In the meantime, we'll keep screening the parts.	english 客户沟通
+纪要邮件结尾	Please send any corrections by Monday, 12:00 (factory time). After that, we'll work from this version.	english 邮件
+供应商延期：请书面确认新交期	Can you confirm the new delivery date in writing?	english 供应商与物料
+对供应商提两个要求：短期保这批，长期防再发	We need two things from you: a short-term fix to protect this build, and a long-term corrective action so it doesn't happen again.	english 供应商与物料
+周五前给不出确定日期就升级	If we don't have a firm date by noon on Friday, I'll ask your manager for help. I wanted you to hear it from me first.	english 供应商与物料
+良率掉了：一句话开场	Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units, including two pallets that already shipped.	english 客户沟通
 主动修正昨天的结论	I want to correct what we said yesterday. It wasn't operator error. Here's the evidence.	english 客户沟通
-流出原因：为什么没被挡住	Why it escaped: the machine only checked that the motion finished. It didn't check that torque went up.	english 客户沟通
-已出货的怎么处理	Two pallets already shipped. We'll check them at your site tomorrow morning.	english 客户沟通
-横向展开到其他线	We'll roll the same check out to the two other lines with this feeder by next Wednesday.	english 客户沟通
-收尾复述 FACA 行动项	To recap: containment report today, verification data by Friday, other lines by next Wednesday. Did I miss anything?	english 客户沟通
-客户疑虑：先复述确认听懂	Just to make sure I understand: your concern is X, and it affects Y. Is that right?	english 客户沟通
+流出原因：为什么没被挡住	Why it escaped: the machine only checked that the cycle finished. It didn't check that the torque went up.	english 客户沟通
 还没根因：承认，不猜	I don't have the root cause yet, and I don't want to guess.	english 客户沟通
-已知和未知分开说	What we know: … What we don't know yet: …	english 客户沟通
-调查期间先保护客户	While we investigate, we've added 100% inspection on this item, so no suspect units ship to you.	english 客户沟通
-争取时间：给确定的更新时间	I'll update you by Thursday 5 pm, even if we're not finished.	english 客户沟通
-说明为什么需要时间	The lab test takes 48 hours. I'd rather give you a proven answer than a fast one.	english 客户沟通
+争取时间：给确定的更新时间	I'll update you by 5 pm on Thursday, your time, even if we're not finished.	english 客户沟通
+纪要里请客户书面批准（花钱、改日期、接受风险）	Please reply "Approved" or "Not approved". No reply means not approved.	english 邮件
+没听懂，请对方慢点再说	Sorry, I didn't catch that. Could you say it again, a bit more slowly?	english 项目会议
+几个人同时说，点名排顺序	Sorry, can we go one at a time? Dana first, then Ken.	english 项目会议
+问了决定，客户还是没答复	No problem. When can you let us know? I'll keep it as an open item for now.	english 项目会议
+礼貌打断，问一个问题	Sorry to jump in. Can I ask a quick question about that?	english 项目会议
+还是听不清，请对方打在聊天框	Could you type that in the chat, please? I want to get it right.	english 项目会议
+确认范围没漏：没写进清单的就不做	Is anything missing from this list? If it's not on the list, it's not in scope.	english 项目会议
+要客户 7 月 3 日前备好 500 片真实物料，并问谁负责	To hold the FAT date, we need 500 real parts at our factory by Friday, July 3. Who can own that?	english 项目会议
+DFM 要决定：能改吗？不能改我们有设备侧方案	Can you change it? If not, we have a plan B on the machine side.	english 项目会议
+MIL 会：没人认领，要一个负责人一个日期	Who can own this one? I need one name and one date.	english 项目会议
+MIL 会：申请关闭 MIL-041，先拿数据	We'd like to close MIL-041. Here's the data.	english 项目会议
+MIL 会：客户不同意关，问条件	What do you need to see to close it?	english 项目会议
+验收时测法有争议：回到约定的测法	Let's go back to the test method we agreed on. It's in section 4.2.	english 项目会议
+验收有一项没过：请客户带一条遗留项签字	Could you sign today, with one open item?	english 项目会议
+主动报延期：FAT 赶不上 7/22	I'm calling with bad news: we won't make the FAT date of July 22.	english 进度汇报
+PVT build 不动，但余量从 5 个工作日减到 2 个	Your PVT build still starts on August 16. But our buffer before the build drops from five working days to two.	english 进度汇报
+催邮件第一封：提到 2 月 23 日那封，只要一个答复	I'm following up on my email of February 23 about the fixture change. We need one answer from you: A or B?	english 邮件
+停线电话：2 号线 14:20 停，连续 3 件溢胶	Line 2 is down. It stopped at 2:20 our time, about 15 minutes ago. We found glue overflow on three units in a row.	english 现场异常
+停线后客户问什么时候复线，你还不知道	I can't give you a time yet. Three things have to happen first. We finish the check, the first five units pass, and your engineer approves.	english 现场异常
+停线更新：没有进展也要按时发	No change since the last update. The line is still down, and we're still testing.	english 现场异常
+变更还没批：说清现在按哪版做	Until we have written approval, we'll keep working to Rev.A.	english 客户沟通
+向老板升级：开口就说今天要一个决定	Do you have five minutes? I need one decision from you today.	english 客户沟通
+客户要赔偿：不当场答应，说哪天前谁来谈	That's a fair question, but I can't decide on costs myself. I'll pass it on today. By 5 pm tomorrow, I'll tell you who will talk to you about it.	english 客户沟通
+客户要你保证不再发生：只保证做得到的动作	I can't promise zero defects, but I can promise two things. Until the fix is proven, we'll scan every unit before we pack it. And we won't close this until you've seen the data and agree.	english 客户沟通
+接手项目：说清从谁手里接	I'm [name], your new project manager for [project]. I'm taking over from Tom.	english 客户沟通
+前任答应过、你不知道：不否认，不承诺	Thanks for telling me. This is the first I've heard of it, so I can't say yes or no today.	english 客户沟通
+念出来：1.2 万件	twelve thousand units（12,000；不是 one point two thousand）	english 速查
+良率从 95% 升到 98%，怎么说升了多少？	Yield is up 3 points, from 95% to 98%.	english 速查
+没听清是 15 还是 50	Is that fifteen or fifty? One-five or five-zero?	english 速查

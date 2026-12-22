@@ -1,0 +1,17 @@
+id: q119
+source_sha: 57c1d8e0bc58
+source_answer: [C]
+stem: >-
+  A teammate has drafted four sentences for a follow-up email to Customer A. Which one can go out without a language
+  fix?
+options:
+  A: '"The feeder need a new sensor before the build on the 20th."'
+  B: '"We find 18 units with a missing screw on Tuesday last week."'
+  C: '"I''ll get back to you with a firm date by noon on Thursday."'
+  D: '"The root cause is because a bent screw blocked the tube."'
+explanation: >-
+  C has no language mistake. "Get back to you" means "give you an answer", and with a definite time after it, the
+  sentence is a complete commitment. In A, the subject "the feeder" is third person singular, so the verb must be
+  "needs". B happened on Tuesday last week, so "find" must be "found". In D, "root cause" and "because" say the same
+  thing twice. Keep only one of them: "The root cause is a bent screw in the tube."
+followup: 'Now fix this one: "The supplier need provide long-term solution, I will reply you tomorrow."'

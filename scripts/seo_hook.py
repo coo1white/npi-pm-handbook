@@ -2,7 +2,7 @@
 
 - 描述（description）：front matter 写了 `description` 就用它（不是文字就让构建失败）；没写就从正文开头几段取，去掉标记、按显示宽度截断。首页用 site_description。
 - 译文互指（hreflang）和语言切换菜单：extra.alternate 里每种语言写了 `docs_dir`，那边有同路径的 .md 就算有译文。
-  没有译文的页不输出 hreflang，菜单回到那个语言的首页。x-default 指向 extra.alternate 的第一种语言（中文，内容源头）。
+  构建时生成的页（全部题目）没有 .md，但题库钩子两站都跑、同名页两站都有，所以也算。没有译文的页不输出 hreflang，菜单回到那个语言的首页。x-default 指向 extra.alternate 的第一种语言（中文，内容源头）。
 - 页面标题：同一个站里重名的（如几个「案例」），带上所属栏目，直到不重名。只改 <title> 和 og:title，不改正文和导航。
 - 收录：文件名以下划线开头的页（案例模板、情境模板）只给投稿的人复制，写 noindex，也不进 sitemap。
 - sitemap 的日期（lastmod）：正文最后一次进 main 的日期，从 git 历史取；MkDocs 自带的是构建日期，等于每次发布都说全站改过。
@@ -217,7 +217,9 @@ def on_template_context(context, template_name, config):
     # 中文站的 docs/en.md 占着 /en/，发布时被英文站首页盖掉；那个网址归英文站的 sitemap
     others = tuple(x["link"] for x in languages if x["link"] != own and x["link"].startswith(own))
     dates = content_dates()
-    questions = max((d for f, d in dates.items() if f.startswith("questions/")), default="")
+    # 英文站的全部题目页，译文改了也算改过
+    bank = ("questions/", docs.relative_to(ROOT).as_posix() + "/questions/")
+    questions = max((d for f, d in dates.items() if f.startswith(bank)), default="")
     entries = []
     for file in context["pages"]:
         if for_contributors(file.src_uri) or urljoin(own, file.url).startswith(others):
@@ -256,7 +258,8 @@ def on_page_context(context, page, config, nav):
     for lang in languages:
         folder = (ROOT / lang["docs_dir"]).resolve()
         current = folder == here
-        translated = current or (folder / uri).is_file()
+        # abs_src_path 为空：题库钩子生成的页，两站都有。万一哪站没生成，check_seo.py 会报指向不存在的页面
+        translated = current or page.file.abs_src_path is None or (folder / uri).is_file()
         # 站内绝对路径，换域名或本地预览都能用
         link = urljoin(lang["link"], page.url) if translated else lang["link"]
         menu.append({"name": lang["name"], "lang": lang["lang"], "link": link})

@@ -1,0 +1,20 @@
+id: q123
+dim: english
+type: single
+difficulty: 进阶
+lang: en
+stem: 'On a call, you tell Customer A that your team will start 100% inspection of the shipped units tomorrow. It is not yet clear whether the defect comes from their incoming material or from your process, and you have no authority to agree on costs. Their QE asks: "Who pays for the inspection? If you can''t say now, when will I have an answer?" Which reply is best?'
+options:
+  A: '"We''ll cover it, so please don''t worry about the cost. Protecting your units comes first, and I''ll sort out the budget with my management right after this call."'
+  B: '"The inspection starts tomorrow either way. I can''t settle the cost on this call, so let me check with my management and get back to you by 5 pm tomorrow."'
+  C: '"It looks related to incoming material, so the cost should be on your side. If you can confirm that by email today, we''ll start the inspection tomorrow."'
+  D: '"Let''s focus on the root cause first. Cost is a commercial topic, and it makes more sense to come back to it once the investigation is finished."'
+answer:
+- B
+explanation: B 分开说两件事：能定的（明天照样开工）当场定，不能定的（费用）说清要请示，并给出答复时间。A 态度好，但你没有权限，回头公司不认，就成了失信。C 来料还是制程没查清就推责任，还拿「先确认付费」当开工条件，客户的货没人保护。D 听着有理，费用确实和根因有关，但对方已经问了什么时候有答复，它没给日期，也没说谁去问，等于没回答。
+followup: 'Your management says you can only pay half. How do you tell the QE the next day?'
+pages:
+- english/yield-drop-faca-call.md
+- core/reference/english-phrases.md
+source: handbook
+status: 待校验

@@ -2,55 +2,75 @@
 
 [中文](README.md) · **English**
 
-Loopbook (formerly the NPI PM Handbook) is an open, free handbook for **project managers**: a shared PM core, a hardware NPI line and a software delivery line. The hardware line is for NPI project managers on consumer-electronics (3C) automation lines: how to plan a schedule, run MIL meetings, write FA/CA reports, report to customers in English, run DFM reviews, take cost out and write SOPs, from new-product introduction to stable mass production.
+Loopbook (formerly the NPI PM Handbook) is an open, free handbook for **project managers** (PMs). It has three parts:
 
-**Website:** <https://yokoten.app/> (Chinese, searchable, mobile-friendly). English site: <https://yokoten.app/en/>.
+- **Shared PM core:** stage gates, schedules, issue lists, failure-analysis reports, risk reports, customer meetings, and how people and AI agents split the work.
+- **Hardware line:** NPI (new product introduction) on consumer-electronics (3C) automation lines, from kickoff to stable mass production.
+- **Software line:** shipping software with AI coding agents, from product definition to general release.
 
-Chinese is the source of truth. The core, the hardware line and the software line are translated; the glossary, workplace English, the quiz and flashcards, and the AI server page are in Chinese only.
+**English site:** <https://yokoten.app/en/> · **Chinese site:** <https://yokoten.app/> (both searchable and mobile-friendly)
+
+The handbook is written in Chinese first, and Chinese is the source of truth. Every page is also in English. Only some quiz questions are still in Chinese only.
 
 ## Who it is for
 
-- Project managers and project engineers at equipment makers and automation integrators who want a structured pass over the whole NPI flow
-- People who ship software with AI coding agents and have to manage task breakdown, acceptance and releases
+- Project managers and project engineers at equipment makers and automation integrators who want to go through the whole NPI process in order
 - Process, equipment or quality engineers moving into project management
-- Anyone preparing for a 3C automation or manufacturing PM interview: scenario questions with interviewer follow-ups, and flashcards, with in-browser quiz and spaced repetition
+- PMs who run software projects with several AI coding agents working in parallel
+- Anyone preparing for a 3C automation or manufacturing PM interview: scenario questions with interviewer follow-ups, and flashcards, with an in-browser quiz and spaced repetition (the English quiz has only the questions that are already translated; the Chinese quiz has all of them)
 
 ## What is inside
 
-Three parts: the **shared core** `docs/core/` (methods that hold in any industry), the **hardware NPI line** `docs/hardware/` and the **software delivery line** `docs/software/`. Each part is organized with [Diátaxis](https://diataxis.fr/), and the two lines add cases; the core has how-to guides, reference and explanation only. Workplace English and practice are separate sections:
+Organized with [Diátaxis](https://diataxis.fr/), plus cases, workplace English and practice:
 
 | Section | Purpose |
 |---|---|
-| **Tutorial** | Each line follows one fictional project in 7 steps: the "Falcon line" from kickoff to mass production and close-out, and "Kestrel" from product definition to retrospective |
-| **How-to guides** | One task each: write an FACA, run a MIL meeting, build a schedule, chair an English customer meeting, write a task card for an AI agent… |
-| **Reference** | Templates, checklists, metric formulas, Chinese–English glossary, English phrases |
-| **Explanation** | NPI phases, closed-loop issue management, root-cause thinking, cost structure |
-| **Cases** | Anonymized real situations: situation → judgement → action → retrospective |
-| **Workplace English** | Scenario-based phrases (supplier delay, explaining a yield drop, answering a customer concern…) with common mistakes and exercises |
-| **Practice** | Online question bank and flashcards with FSRS spaced repetition, mistake log and mastery radar; no account needed |
+| **Tutorials** | Two fictional projects, 7 steps each: the "Falcon line" (hardware) and "Kestrel" (software) |
+| **How-to guides** | One task each: write a FACA (failure analysis and corrective action) report, run a MIL (master issue list) meeting, build a schedule, write a task card for an AI agent… |
+| **Reference** | Templates, checklists, metric formulas, a Chinese–English glossary, English phrases, a hardware–software crosswalk |
+| **Explanation** | Why it works this way: stage gates, closing issues, root-cause thinking, cost structure, why review is the bottleneck when agents write the code |
+| **Cases** | Anonymized or fictional situations: situation → decision → what we did → result → lessons learned |
+| **Workplace English** | Phrases by situation, with common mistakes and exercises, for people whose first language is not English |
+| **Practice** | Online question bank and flashcards with spaced repetition (FSRS, an algorithm that decides when you see each card again), a mistake log and a mastery radar chart; no account needed |
+
+## Principles
+
+- **Anonymized:** no real customer, contract-manufacturer or project names.
+- **Practical:** concrete steps, with templates and checklists you can use directly.
+- **Honest numbers:** case figures are fictional or rewritten, rules of thumb are labeled, and public sources are linked.
+
+## Repository layout
+
+- `docs/`: the Chinese site, which is the source of truth
+- `i18n/en/`: the English site, with the same paths as `docs/`
+- `overrides/`: page templates (page metadata, 404 page, robots.txt, sitemap)
+- `questions/`: the question bank, one YAML file per question
+- `docs/practice/decks/`: flashcards (`.tsv`)
+- `project/`: requirements, decisions and lessons learned (in Chinese)
+- `scripts/`: the checks and the question-bank build
+- `tests/`: tests of the check scripts and of the quiz page
+- `AGENTS.md`: rules for AI agents that work on this repository (in Chinese)
 
 ## How the project is run
 
-1. **Requirements:** every chapter maps to a capability requirement in [`project/requirements.md`](project/requirements.md): the hardware line from typical PM job descriptions, the software line from the maintainer's practice of building software with AI agents.
-2. **Decisions:** structural changes are logged one line each in [`project/decisions.md`](project/decisions.md).
-3. **Checks:** CI runs on every pull request: anonymization audit (no real customer, contract-manufacturer or project names), flashcard and question-bank validation, link and translation checks, a strict build of both sites, checks on the built pages, and tests.
-4. **Release:** merging to `main` publishes the site; each release gets a line in [`CHANGELOG.md`](CHANGELOG.md).
+1. **Requirements:** every chapter maps to a requirement in [`project/requirements.md`](project/requirements.md). The hardware requirements come from typical PM job descriptions; the software ones come from the maintainer's own practice with AI agents.
+2. **Decisions:** structural changes are logged in [`project/decisions.md`](project/decisions.md).
+3. **Checks:** CI (continuous integration) runs on every pull request: anonymization audit, flashcard format, question bank, internal links, translation status (out-of-date pages only give a reminder), strict builds of the Chinese and English sites, checks on the built pages, and tests of the scripts and the quiz page.
+4. **Release:** merging to `main` publishes both sites once the same checks pass; each release gets a line in [`CHANGELOG.md`](CHANGELOG.md).
 
-## Local preview
+## Local preview and checks
 
 ```bash
 pip install -r requirements.txt
-mkdocs serve              # http://127.0.0.1:8000
-python scripts/audit.py   # anonymization audit
-mkdocs build --strict     # same strict build as CI
-mkdocs build --strict -f mkdocs.en.yml   # English site; build it after the Chinese one
+mkdocs serve                           # Chinese site, http://127.0.0.1:8000
+mkdocs serve -f mkdocs.en.yml          # English site, without the custom styles
 ```
 
-The full list of checks to run before a pull request is in [CONTRIBUTING.md](CONTRIBUTING.md) (in Chinese).
+The checks to run before you open a pull request are in [CONTRIBUTING.en.md](CONTRIBUTING.en.md#run-the-checks).
 
 ## Contributing
 
-Issues and pull requests are welcome in English or Chinese. See [CONTRIBUTING.md](CONTRIBUTING.md). Maintained by [@coo1white](https://github.com/coo1white).
+Issues and pull requests are welcome in English or Chinese. You don't need to read Chinese: see [CONTRIBUTING.en.md](CONTRIBUTING.en.md). Better English wording can go straight into `i18n/en/`. Other content changes go into the Chinese page first, then into the translation. Started and maintained by [@coo1white](https://github.com/coo1white).
 
 ## License
 

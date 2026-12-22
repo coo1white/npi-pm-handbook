@@ -1,0 +1,22 @@
+id: q123
+source_sha: 7aee884f8762
+source_answer: [B]
+stem: >-
+  On a call, you tell Customer A that your team will start 100% inspection of the shipped units tomorrow. It is not
+  yet clear whether the defect comes from their incoming material or from your process, and you have no authority to
+  agree on costs. Their QE asks: "Who pays for the inspection? If you can't say now, when will I have an answer?"
+  Which reply is best?
+options:
+  A: '"We''ll cover it, so please don''t worry about the cost. Protecting your units comes first, and I''ll sort out the budget with my management right after this call."'
+  B: '"The inspection starts tomorrow either way. I can''t settle the cost on this call, so let me check with my management and get back to you by 5 pm tomorrow."'
+  C: '"It looks related to incoming material, so the cost should be on your side. If you can confirm that by email today, we''ll start the inspection tomorrow."'
+  D: '"Let''s focus on the root cause first. Cost is a commercial topic, and it makes more sense to come back to it once the investigation is finished."'
+explanation: >-
+  B keeps two things apart. What you can decide (the inspection starts tomorrow either way), you decide on the spot.
+  For what you cannot decide (the cost), you say that you have to ask, and you give a time for the answer. A has a
+  good attitude, but you have no authority to say it. If your company does not agree later, you have broken your word.
+  C puts the blame on the customer before anyone knows whether the cause is the incoming material or the process. It
+  also makes "confirm that you will pay" a condition for starting, so nobody protects the customer's units. D sounds
+  reasonable, and the cost does depend on the root cause. But the QE asked when there will be an answer. D gives no
+  date and does not say who will ask, so the question is not answered.
+followup: Your management says you can only pay half. How do you tell the QE the next day?

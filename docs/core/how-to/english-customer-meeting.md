@@ -1,39 +1,71 @@
 # 主持英文客户会议
 
-**结果**：会议准时开完，客户清楚现状，每个行动项有人有日期，会后 2 小时内纪要发出。
+**结果**：会议准时开完，客户清楚现状，每个行动项有人有日期，会后 2 小时内纪要发出，要客户拍板的事拿到书面回复。
 
 句式大全见[英文客户沟通句式](../reference/english-phrases.md)，这里讲流程。
 
 ## 会前
 
-1. **发议程**（Agenda）：提前一天，写清时间、参会人、每个议题和时长、需要客户决定的事。
-2. **准备一页现状**（One-pager）：进度、关键问题 Top 3、需要客户支持的事。数据和图优先，少字。
+1. **发议程**（Agenda）：提前一天，写清时间（带时区）、参会人、每个议题和时长、需要客户决定的事。先问清**这件事谁有权批**，请他到场。
+2. **准备一页现状**（One-pager）：进度、关键问题 Top 3、需要客户支持的事。数据和图优先，少字。直接用[周报](../reference/templates/weekly-report.md)也行。
 3. **预想难问题**：客户最可能追问什么？提前准备答案和数据。不会的先想好怎么说「我会后确认」。
 
 ## 会中（30 分钟周会的结构）
 
+例子接 Falcon 线第 13 周：现场调试，一周后 SAT。同一周的[周报](../reference/templates/weekly-report.md#example)和[纪要](../reference/templates/meeting-minutes.md#example)都有填好的英文版。
+
 | 时间 | 环节 | 你说什么（示例） |
 |---|---|---|
-| 0–2 min | 开场、确认议程 | *Let's get started. Today we'll cover schedule, top issues, and two items that need your decision.* |
-| 2–8 min | 进度 | *We're on track for FAT on the 20th. One risk: the servo motors arrive three days late. Our recovery plan is…* |
-| 8–20 min | 问题 | *Issue #12, glue breakage. Root cause is residue on the needle. We've added auto-wiping, and the defect rate dropped from 1.8% to 0.1% over three days.* |
-| 20–27 min | 需要决定的事 | *We need your decision on the screw supplier by Friday, otherwise FAT will slip.* |
-| 27–30 min | 复述行动项 | *To recap the action items: …* |
+| 0–2 min | 开场、确认议程 | *Let's get started. Today we'll cover the schedule, the top issues, and one item that needs your decision.* |
+| 2–8 min | 进度 | *Our overall status is yellow. SAT is still planned for August 14, but we have no buffer left.* |
+| 8–20 min | 问题 | *The top issue is air pressure. We measured 0.45 MPa on site, and the line needs 0.5. We can fix it with a booster valve.* |
+| 20–27 min | 需要决定的事 | *The valve costs 8,000 RMB. We need your written approval by noon on Monday. Without it, SAT will slip.* |
+| 27–30 min | 复述行动项 | *Let me recap the action items. Ken, you'll send the MES document by 5 pm on Monday. Is that right?* |
+
+行动项要**负责人自己当场说「可以」**。别人替他答应的，会后单独确认。
+
+## 听不懂、抢话、冷场
+
+| 情况 | 怎么做 | 你说什么 |
+|---|---|---|
+| 没听懂 | 马上问，不要先说 *yes* 或 *OK*，对方会当成你同意了 | *Sorry, I didn't catch that. Could you say it again, a bit more slowly?* |
+| 问了一遍还是没懂 | 请对方打字，数字、日期、型号尤其要写下来 | *Could you type that in the chat, please? I want to get it right.* |
+| 大概懂了 | 用自己的话复述，让对方说对不对 | *Just to make sure I understand, you'd like us to … Is that correct?* |
+| 几个人同时说 | 点名排顺序，后面的人记得叫回来 | *Sorry, can we go one at a time? Dana first, then Ken.* |
+| 客户不出声 | 先等 5 秒左右（经验值），再点名问一个具体问题。不要问 *Any questions?* | *Dana, are you OK with starting SAT on August 13?* |
+| 还是没有答复 | 问什么时候能答复，当场说明这件事还没定 | *No problem. When can you let us know? I'll keep it as an open item for now.* |
 
 ## 会后
 
-1. 2 小时内发纪要：决定事项、行动项（负责人 + 日期）、遗留问题。用[会议纪要模板](../reference/templates/meeting-minutes.md)。
-2. 纪要末尾加一句 *Please let me know by EOD if anything is missing or incorrect.* 没人反对就算确认。
+1. 2 小时内发纪要：决定事项、等书面批准的事、行动项（负责人 + 日期）、遗留问题。用[会议纪要模板](../reference/templates/meeting-minutes.md)。
+2. 对方没回复，算不算确认？看是哪一类：
+
+    | 内容 | 对方没回复 | 纪要里怎么写 |
+    |---|---|---|
+    | 会上说过的事实、已经当场答应的行动项 | 过了更正期限，就按这版做 | *Please send any corrections by Monday, 12:00. After that, we'll work from this version.* |
+    | **花钱，改范围、日期或验收标准，接受风险** | **不算同意**。按现行版本做，继续追 | *Please reply "Approved" or "Not approved". No reply means not approved.* |
+
+3. 第二类单独列一节，写清**要批什么、谁批、哪天几点前、批之前我们怎么做**。会上口头答应了也要补一封书面回复。谁有权批、变更怎么走，见[管好一次变更](change-control.md)。
+4. 到期没回就去追，先打电话再补邮件：*Hi Dana, we still need your written approval for the booster valve. We can't order it until we have that.*
+
+!!! warning "期限写具体时间，不写 EOD"
+    双方不在一个时区时，*EOD*（下班前）说不清是谁的下班。写成 *by Monday, August 10, 12:00 (factory time)*。
 
 ## 几个习惯
 
-- **数字先说**：*Yield is 98.6%, target 99%. The gap is mainly…* 比先讲过程好懂。
-- **没听懂就确认**：*Just to make sure I understand, you'd like us to… correct?*
-- **不当场承诺做不到的日期**：*Let me check with the team and get back to you by tomorrow noon.*
-- **坏消息配方案**：说问题的同一句话里带上措施和新日期。
+- **数字先说**：*Yield is 98.6% against a target of 99%. The gap is mainly due to …* 比先讲过程好懂。
+- **不当场承诺做不到的日期**：*Let me check with the team and get back to you by noon tomorrow, your time.*
+- **坏消息配方案**：说完问题，马上说措施和新日期。
 
 ## 自测
 
-1. 会前要准备哪三样东西？
-2. 一场 30 分钟的周会分哪几个环节？
-3. 客户当场要你承诺一个你不确定的日期，怎么回答？
+1. 明天的会要请客户批一笔钱。会前先问清什么？议程里要写什么？
+2. 会上有人替 Ken 说「他周一交文件」，Ken 本人没出声。这算定下来了吗？你接着做什么？
+3. 客户当场要你承诺一个你不确定的日期，用英文怎么回答？
+4. 纪要写了两条：Ken 当场答应周一交文件；客户加一个 8,000 元的增压阀。发出后没人回复，更正期限也过了。哪条可以按纪要做，哪条不行？
+5. 你问完一个决定，客户不出声。接下来怎么说？
+
+??? note "第 2、4 题答案"
+    第 2 题：不算，要负责人自己答应。Ken 在场就当场问他：*Ken, you'll send the document by 5 pm on Monday. Is that right?* 不在场就会后单独确认。
+
+    第 4 题：Ken 交文件可以按纪要做。增压阀要花钱，没回复不算同意：先不下单，按现行版本做，继续追书面回复。

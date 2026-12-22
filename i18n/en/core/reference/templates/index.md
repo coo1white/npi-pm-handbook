@@ -1,17 +1,20 @@
 ---
 source: core/reference/templates/index.md
-source_sha: f17cfdcd4be5
+source_sha: 2bdbd9dc2599
 ---
 
 # Templates
 
-Copy them into Excel, Word, Feishu or Notion. Each template goes with a how-to guide. Read the guide first, then fill in the template.
+Copy them into Excel, Word, Feishu (Lark) or Notion. Each template goes with a how-to guide. Read the guide first, then fill in the template. The completed examples are on the template page or in the guide that goes with it.
 
 | Template | Used for | Guide that goes with it |
 |---|---|---|
-| [MIL (master issue list)](mil.md) | The main ledger for all issues | [Run a MIL meeting](../../how-to/run-mil.md) |
-| [FACA report](faca.md) | A failure analysis for the customer | [Write a FACA report](../../how-to/write-faca.md) |
-| [Weekly report](weekly-report.md) | Weekly status to the customer and management | [Build a project schedule](../../how-to/build-schedule.md) |
-| [Meeting minutes](meeting-minutes.md) | Any meeting | [Run a customer meeting in English](../../how-to/english-customer-meeting.md) |
+| [MIL (master issue list)](mil.md) | The main ledger for all issues; includes one completed row | [Run a MIL meeting and close issues](../../how-to/run-mil.md) |
+| [Change request](change-request.md) | A change to scope, requirements, design, dates or acceptance criteria; includes a change log and one completed example each for hardware and software | [Manage a change](../../how-to/change-control.md) |
+| [FACA report](faca.md) | A failure analysis and corrective action report for the customer; includes one full completed example | [Write a FACA report](../../how-to/write-faca.md) |
+| [Project schedule](schedule.md) | Works out the earliest and latest dates, the float and the variance; includes Excel formulas and a completed example | [Build a project schedule](../../how-to/build-schedule.md) |
+| [Weekly report](weekly-report.md) | Weekly status updates to the customer and management; how to choose green, yellow or red; includes a completed customer version | [Build a project schedule](../../how-to/build-schedule.md) |
+| [Meeting minutes](meeting-minutes.md) | Any meeting; items waiting for written approval get their own section; includes a completed customer version | [Run a customer meeting in English](../../how-to/english-customer-meeting.md) |
 | [Mass-production risk report](risk-report.md) | Assessment before MP (mass production) | [Write a mass-production risk report](../../how-to/mass-production-risk-report.md) |
-| [SOP (standard operating procedure)](../../../hardware/reference/templates/sop.md) (hardware line, in Chinese) | Station work | [Write an SOP](../../../hardware/how-to/write-sop.md) |
+| [Skill matrix and test sheet](skill-matrix.md) | Shows who can work alone and which shift is short of people; keeps the evidence of training | [Line training and running a small team](../../how-to/team-and-training.md) |
+| [SOP (standard operating procedure)](../../../hardware/reference/templates/sop.md) (hardware line) | Work done at a station | [Write an SOP (work instruction)](../../../hardware/how-to/write-sop.md) |

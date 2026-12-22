@@ -11,7 +11,7 @@ hide:
 
 <h1>从新项目导入到稳定量产，<br>NPI 项目经理要会的都在这里</h1>
 
-<p class="hb-lead">给消费电子自动化设备商 / 集成商的项目经理：流程、模板、真实案例、职场英语和在线自测，一站学完。</p>
+<p class="hb-lead">给消费电子自动化设备商 / 集成商的项目经理：流程、模板、案例、职场英语和在线自测，一站学完。另有一条软件交付线，讲怎么用 AI 编码代理做软件。</p>
 
 [开始教程 :material-arrow-right:](hardware/tutorial/index.md){ .md-button .md-button--primary }
 [在线做题](quiz/index.md){ .md-button }
@@ -19,7 +19,7 @@ hide:
 
 <div class="hb-stats">
   <div><b>{{ count.hardware_steps }}</b><span>步教程，跟一条线走到量产</span></div>
-  <div><b>{{ count.how_to }}</b><span>篇操作指南，每篇带模板</span></div>
+  <div><b>{{ count.how_to }}</b><span>篇操作指南，照步骤做</span></div>
   <div><b>{{ count.questions }}</b><span>道情境题，含面试官追问</span></div>
   <div><b>{{ count.cards }}</b><span>张自测卡，间隔复习</span></div>
 </div>
@@ -39,7 +39,7 @@ hide:
 
 -   :material-source-branch:{ .lg } **软件交付线**
 
-    用 AI 编码代理做软件产品：任务卡、多代理并行、CI 当质量门、发布就绪。虚构项目「Kestrel」。
+    用 AI 编码代理做软件产品：任务卡、多代理并行、CI 当质量门、发布就绪。虚构项目「Kestrel」走七步，从定义到复盘。
 
     [:octicons-arrow-right-24: 软件交付线](software/index.md)
 
@@ -51,13 +51,13 @@ hide:
 
 -   :material-alert-decagram-outline:{ .lg } **看别人怎么踩坑**
 
-    脱敏情境：情境 → 判断 → 做法 → 复盘。
+    脱敏或虚构的情境：情境 → 判断 → 做法 → 结果 → 复盘。
 
     [:octicons-arrow-right-24: 硬件案例](hardware/cases/index.md) · [软件案例](software/cases/index.md)
 
 -   :material-translate:{ .lg } **练职场英语**
 
-    按情境收录的句型：供应商延期、开会、汇报、邮件，附常见错误和练习。
+    按情境收录的句型：供应商延期、良率掉了讲 FACA、回应客户疑虑，附常见错误和练习。
 
     [:octicons-arrow-right-24: 职场英语](english/index.md)
 

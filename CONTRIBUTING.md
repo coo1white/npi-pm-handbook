@@ -1,5 +1,7 @@
 # 参与贡献
 
+**中文** · [English](CONTRIBUTING.en.md)（给不读中文的贡献者；只改英文措辞、意思不变的，可以直接改 `i18n/en/`）
+
 欢迎补主题、修错误、贡献脱敏案例、自测卡和题目。
 
 ## 流程
@@ -12,17 +14,18 @@
    python scripts/audit.py
    python scripts/check_cards.py
    python scripts/qb/build.py
+   python scripts/qb/lint.py              # 题库体检：正确项是不是最长、位置、解析有没有逐项点名；只提醒，CI 不跑
    python scripts/check_links.py          # 站内断链；导航里登记了但还没写的页只提醒
    python scripts/i18n_check.py           # 译文过期和未翻译只提醒
-   mkdocs build --strict                  # 中文站，先建
+   mkdocs build --strict                  # 中文站，先建。不要加 -q：警告会一起静音，--strict 就拦不住了
    mkdocs build --strict -f mkdocs.en.yml # 英文站，后建（写进 site/en/）
    python scripts/check_seo.py            # 看构建结果：每页的描述、标题、译文互指，sitemap、404、旧网址跳转；两站都建完再跑
    python scripts/check_site.py           # 看构建结果：断链、断锚点、缺图、重复 id、没渲染的 Markdown（多半是列表前少空行）
    python -m unittest discover -s tests/scripts   # 改了 scripts/ 下的脚本再跑
-   # 改了 docs/assets/quiz.js、overrides/、mkdocs 配置里的搜索设置或升级主题再跑（要 Node 22，读的是上面构建出来的 site/）
+   # 改了 docs/assets/quiz.js、overrides/、mkdocs 配置里的搜索设置或升级主题再跑（要 Node 22，读的是上面构建出来的 site/，中英两站都要先建好）
    npm ci --prefix tests/quiz && node --test tests/quiz/quiz.test.js tests/quiz/loading.test.js tests/quiz/search.test.js
    ```
-   外部贡献者只会用到公开词表；维护者本地另放 `private/banned-words.txt`（不进仓库），CI 从 secret 读同一份。
+   外部贡献者只会用到公开词表；维护者本地另放 `private/banned-words.txt`（不进仓库），CI 从 secret 读同一份。从 fork 提的 PR，GitHub 不给 secret，CI 只查公开词表；这种 PR 维护者合并前在本地跑一次 `python scripts/audit.py`。
 4. 开 PR，按模板填「改了什么 / 对应需求 / 自查」。CI 全绿后由维护者合并。
 5. **`main` 受保护，只能走 PR**。合并即发布网站。
 
@@ -33,7 +36,7 @@
     - **硬件线** `docs/hardware/`：只在 3C 自动化产线 NPI 里成立的事：DFM/DFA、FAT/SAT、SOP、OEE、SMT、物料与 ECN、行业标准。贯穿项目是「Falcon 线」。
     - **软件线** `docs/software/`：只在用 AI 代理做软件交付里成立的事：任务卡、多代理并行、CI 质量门、发布就绪。贯穿项目是虚构的「Kestrel」。
     - 拿不准放哪：先放所在的线，在 PR 里说一句「可能属于内核」，维护者决定要不要上提。不要两边各写一份。
-- **放对栏目**：每块内部再按类型分。教学用的完整流程放「教程」；一件具体的事怎么做放「操作指南」；模板、表格、公式放「参考」；讲为什么放「原理」；真实情境放「案例」（共享内核没有教程和案例，例子都落在两条线里）。一页只做一类事。文件名用英文短横线（`write-faca.md`），挪页面要在 `mkdocs.yml` 的 `redirects` 里加一行旧路径 → 新路径。
+- **放对栏目**：每块内部再按类型分。教学用的完整流程放「教程」；一件具体的事怎么做放「操作指南」；模板、表格、公式放「参考」；讲为什么放「原理」；脱敏或虚构的情境放「案例」（共享内核没有教程和案例，例子都落在两条线里）。一页只做一类事。文件名用英文短横线（`write-faca.md`），挪页面要在 `mkdocs.yml` 的 `redirects` 里加一行旧路径 → 新路径。
 - **脱敏**：客户写「A 客户」「N 客户」，代工厂写「代工厂 F」，设备商写「设备商 T」。产品写品类（手机中框、手表后盖、耳机仓），不写型号。数字改写过再用。
 - **术语**：第一次出现写「中文（English）」，如「首件检验（FAI, First Article Inspection）」。全书术语以 `docs/core/reference/glossary.md` 为准（两条线共用一份），新术语顺手加进去。
 - **每页末尾**：操作指南和教程页末尾放 3–5 道「自测」，同一批题加进对应的 `.tsv` 卡组。
@@ -65,19 +68,20 @@ answer: [C]
 explanation: 为什么选它，其他选项错在哪。一两句
 # reference: 开放题写参考答案要点
 followup: 面试官会怎么追问
-standards: [8D]          # 可选，只能用 hardware/reference/standards.md 里登记过的
+standards: [8D]          # 可选，只能用 hardware/reference/standards.md 里登记过的；新标准还要加进 scripts/qb/build.py 的 STANDARDS
 pages:                   # 至少一页，路径相对 docs/，做完题可以「回去读」
   - core/how-to/write-faca.md
 source: community        # notion / handbook / community
-status: 待校验            # 从业者逐题核对后改成「已校验」
+status: 待校验            # 核对后改成「已校验」：答案唯一、和手册页面一致、引用的标准存在
 ```
 
 出题要求：
 
 - **情境题优先**：给一个真实工作里会遇到的场景，问「你怎么做」，而不是背定义。
 - **错误选项要像真的**：写成新人真会选的做法，并在 explanation 里说清它错在哪。
-- **脱敏**：和其他内容一样，`scripts/audit.py` 会扫仓库里每个文件的内容和文件名。
-- 只想报一道题有错：开 issue，选「题目勘误 / 出题」模板。
+- **别让人靠长相猜到答案**：正确项不比最长的干扰项长太多（最多 1.3 倍），A/B/C/D 轮着放，explanation 用字母逐个说清错在哪；写完跑 `python scripts/qb/lint.py q093` 只查自己的题，英文题加 `--lang en`。
+- **脱敏**：和其他内容一样，`scripts/audit.py` 会扫仓库里每个文件的内容和文件名（顺带查没解完的合并冲突）。
+- 只想报一道题有错：开 issue，选「题目勘误 / 出题」模板；英文译文有错，选英文的「Report a mistake in a question」。
 
 ## 翻译（中文 → 英文）
 
@@ -91,10 +95,43 @@ status: 待校验            # 从业者逐题核对后改成「已校验」
    ---
    ```
    译完跑 `python scripts/i18n_check.py --stamp i18n/en/core/how-to/run-mil.md`，脚本会把原文当前版本写成 `source_sha`。
-3. 在 `mkdocs.en.yml` 的 `nav` 里加这一页。英文站只列已翻译的页。
+3. 在 `mkdocs.en.yml` 的 `nav` 里加这一页。英文站只列已翻译的页。漏了这一步，英文站严格构建会失败。
 4. 译文里的站内链接只能指向**已翻译**的页（英文站里没有的页会断）；要提没翻译的内容，链中文站的完整网址。
 5. 原文改过以后，`i18n_check.py` 会把这页列为「过期」。照原文改完译文，再跑一次 `--stamp`。过期只提醒，不挡合并。
 6. 术语对照以 `docs/core/reference/glossary.md` 为准；译文同样要过脱敏审计。
+
+### 翻译题目和自测卡
+
+英文站的做题页、全部题目页、Anki 卡组也是构建时生成的，和中文站用同一套题。译文只写文字，其他信息都从中文源文件取。
+
+**题目**：`i18n/en/questions/<题号>.yml`，只写原文有的字段。维度、题型、难度、答案、章节、标准、状态不写。
+
+```yaml
+id: q093
+source_sha: 3f2a9c0d1b4e   # 这两行不用手写，译完跑 --stamp 生成
+source_answer: [C]         # 翻译时原文的答案。原文以后换了答案，这份译文会自动停用
+stem: Question text. If the Chinese stem says 选 2 个, write "choose 2"
+options:                   # 字母和顺序同原文；开放题没有 options / explanation
+  A: Option
+  B: Option
+  C: Option
+  D: Option
+explanation: Why this is the answer, and what is wrong with the others
+# reference: 开放题写这个
+followup: What the interviewer asks next
+```
+
+内容里有「冒号加空格」、以引号开头、或只有 Yes / No / 数字时，整句加引号，或用 `>-` 另起一行写。
+
+**自测卡**：`i18n/en/practice/decks/<卡组>.tsv`，和 `docs/practice/decks/<卡组>.tsv` 逐行对应（行数、顺序、`#` 开头的头部都一样），标签写英文。开头的 `#source_sha:` 和 `#source_ids:` 两行由 `--stamp` 生成，发布时会自动去掉。
+
+译完跑 `python scripts/i18n_check.py --stamp <文件> ...`，再跑 `python scripts/qb/build.py`。
+
+- **没翻译的题和卡组不进英文站**，只报数量，不算错误。新译了一个卡组，在 `i18n/en/practice/index.md` 的表里加一行。
+- **原文改过的（过期）照用**，只提醒。如果原文换了答案、调了选项或题型，旧译文会教错，这题先不进英文站，等译文跟上。
+- **结构不对算错误**：选项字母和原文不同、缺字段或多字段、同一个字段写了两次、有空内容、还留着中文、「choose N」和答案个数不一致、卡片行数不一致。
+- **做题记录两种语言共用一份**：题号相同，英文自测卡的编号取自盖章时同一行的中文卡。读者换语言接着复习，不用从头来。所以盖章前要逐行核对：两边顺序不一样，脚本看不出来，进度会记到别的卡上。
+- 做题页的界面文字在 `docs/assets/quiz.js` 开头的 `TEXT` 表里，加一句要中英都写。
 
 ## 决策和复盘
 
