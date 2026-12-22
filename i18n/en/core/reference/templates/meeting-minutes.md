@@ -1,7 +1,7 @@
 ---
 source: core/reference/templates/meeting-minutes.md
-source_sha: 3cbbb1c88f75
-description: "Meeting minutes template in English for customer project meetings: decisions, items waiting for written approval, action items with owners and due dates, open items, and a completed example."
+source_sha: cc252dffc018
+description: "Meeting minutes template in English for customer project meetings: decisions, written approvals, action items with owners and due dates, and an example."
 ---
 
 # Meeting minutes template
@@ -51,7 +51,7 @@ A fictional project; the names and numbers are illustrative. For the background,
 
 > **Subject: [Falcon] Weekly Review Minutes, Aug 7, 2026: 2 items need your approval**
 >
-> **Attendees:** Dana (Customer A), Ken (Factory F), Li Wei and [your name] (Equipment Supplier T)
+> **Attendees:** Dana (Customer A), Ken (CM F), Li Wei and [your name] (Equipment Maker T)
 >
 > **Absent:** None
 >

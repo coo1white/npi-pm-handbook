@@ -40,10 +40,10 @@ Falcon 线（虚构项目）第 3 周，5 月 26 日，周二。你是设备商�
 | 决定 | 当场确认 | 纪要里写清 |
 |---|---|---|
 | 改设计 | *Great. Which drawing revision will have the change, and when can we get it?* | 改什么、图纸版本、日期 |
-| 不改，设备侧想办法 | *OK, the hole stays. We'll add a fixture to hold the edge down, and we'll cover the cost.* | 做什么、谁出钱、怎么算有效、无效怎么办 |
+| 不改，设备侧想办法 | *OK, the hole stays. We'll add a fixture to hold the edge down. The cost is still open. We'll send you a quote by Friday.* | 做什么、谁出钱、怎么算有效、无效怎么办 |
 | 不改，接受风险 | *OK, no change. So you'll accept scratches on up to 1% of the parts, and we'll list them separately from the yield. Is that right?* | 接受什么、上限多少、验收怎么算、谁批准 |
 
-「费用我们出」要先在内部批过才能说。接受风险会影响验收，设计师往往定不了，要多问一句：*Who needs to approve that on your side?*
+「不改设计」和「谁出钱」是两个决定。没在内部批过，不说「费用我们出」，先说哪天报价，见[费用谁出](../hardware/how-to/dfm-dfa-review.md#who-pays)。接受风险会影响验收，设计师往往定不了，要多问一句：*Who needs to approve that on your side?*
 
 ### 3. 设计师不想改
 
@@ -84,7 +84,7 @@ Falcon 线（虚构项目）第 3 周，5 月 26 日，周二。你是设备商�
 >
 > **Designer:** No, that part is new. But I can't move the hole. There's an antenna behind it.
 >
-> **PM:** **Understood. Then the hole stays. We'll add a fixture to hold the edge down, and we'll cover the cost. We'll test it by June 5. If the edge still bends 0.02 mm or more, we'll come back to you. Is that OK?**
+> **PM:** **Understood. Then the hole stays. We'll add a fixture to hold the edge down. We'll test the idea with a simple clamp by June 5. If the edge still bends 0.02 mm or more, we'll come back to you. The cost is still open. We'll send you a quote by Friday, and we won't build the fixture until we both agree in writing. Is that OK?**
 >
 > **Designer:** Yes, that's fine.
 >
@@ -104,7 +104,7 @@ Falcon 线（虚构项目）第 3 周，5 月 26 日，周二。你是设备商�
 >
 > **Designer:** Yes. It'll be in the Rev.A drawing. You'll have it on Thursday.
 >
-> **PM:** **Great. Let me read back the decisions. Number 1: you change the holes in the Rev.A drawing by Thursday. Number 2: no change, you accept scratches on up to 1% of the parts. That one is still waiting for approval. Number 3: no change, we add a fixture and test it by June 5. Did I get that right?**
+> **PM:** **Great. Let me read back the decisions. Number 1: you change the holes in the Rev.A drawing by Thursday. Number 2: no change, you accept scratches on up to 1% of the parts. That one is still waiting for approval. Number 3: no change, we add a fixture. You'll get our quote by Friday and the clamp test result by June 5. Did I get that right?**
 
 会后当天发出的记录（英文原样可抄）：
 
@@ -113,7 +113,7 @@ Falcon 线（虚构项目）第 3 周，5 月 26 日，周二。你是设备商�
 | 1 | Change design | Locating holes: ±0.1 → ±0.05 mm, in the Rev.A drawing | Customer (design) | May 28 |
 | 2 | No change, accept risk | Scratches on the side wall on up to 1% of the parts, listed separately from yield. **Open until approved by email.** | Customer (PM) | May 28 |
 | 2 | Test | 300 parts, sent by June 1. If over 1%, discuss the design again. | Supplier | June 5 |
-| 3 | No change, fix on machine side | Hold-down fixture, supplier pays. Target: edge bends less than 0.02 mm. If not, discuss the hole again. | Supplier | June 5 |
+| 3 | No change, fix on machine side | Hold-down fixture. Test with a simple clamp first. Target: edge bends less than 0.02 mm. If not, discuss the hole again. **Cost open: no build until both sides agree in writing.** | Supplier | Quote: May 29<br>Test: June 5 |
 
 ## 关键词：常用说法和读法
 

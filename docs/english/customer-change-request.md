@@ -89,7 +89,7 @@
 
 ## 短邮件
 
-**当天**先发四句，抄送有权批的人：*You asked us to move the third screw hole, on the left side of the middle frame, in by 1.5 mm. We're checking the impact and will reply by noon on Thursday, June 11, factory time. Until we have written approval, we'll keep working to Rev.A. If I got anything wrong, please tell me today.*
+**当天**先发四句，抄送有权批的人：*You asked us to move the third screw hole, on the left side of the mid-frame, in by 1.5 mm. We're checking the impact and will reply by noon on Thursday, June 11, factory time. Until we have written approval, we'll keep working to Rev.A. If I got anything wrong, please tell me today.*
 
 **周五**报价出来，再发这封给有权批的人，抄送提需求的工程师：
 
@@ -99,12 +99,12 @@
 >
 > Here is the change your team asked for on Wednesday, and what it means for the project.
 >
-> - **Change:** screw hole 3, on the left side of the middle frame, moves in by 1.5 mm, away from the edge; nothing else changes
+> - **Change:** screw hole 3, on the left side of the mid-frame, moves in by 1.5 mm, away from the edge; nothing else changes
 > - **Reason:** cracks near the hole in your drop test
 > - **Schedule:** two more working days; FAT stays on July 17, with one day of buffer left
 > - **Cost:** see the attached quote from our sales team
 > - **Risk:** if the new fixtures are more than one day late, FAT will move
-> - **What we need from you:** Rev.B middle frames by Wednesday, July 8
+> - **What we need from you:** Rev.B mid-frames by Wednesday, July 8
 >
 > We recommend **Option A**: remake the fixtures now and run FAT with Rev.B parts. Option B is to run FAT with Rev.A parts and change the fixtures on site. It keeps the buffer, but it costs more, and we'd have to repeat the tests there.
 >
@@ -132,7 +132,7 @@
 |---|---|---|
 | *No problem, we can do it.* | *It may be possible. Let me check the impact first.* | 你想说「技术上能做」，客户听到的是「答应了，不加钱」。 |
 | *It will take more two days.* | *It will take **two more** days.* | 数字放在 *more* 前面。 |
-| *Move the hole 1.5 mm to inside.* | *Move the hole **in by** 1.5 mm.* | 移动多少用 *by*；移到哪里用 *to*。 |
+| *Move the hole 1.5 mm to inside.* | *Move the hole **in by** 1.5 mm.* | 往里移说 *in*，不说 *to inside*。移动多少用 *by*；移到哪里用 *to*。 |
 | *You changed the design, so you must pay.* | *This is a change to the signed-off design. We'll send you a quote.* | 说事实和下一步，不追究是谁的错。 |
 
 ## 练一练

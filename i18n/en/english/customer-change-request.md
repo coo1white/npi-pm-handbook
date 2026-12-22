@@ -1,6 +1,7 @@
 ---
 source: english/customer-change-request.md
-source_sha: d456c0994445
+source_sha: 6b1fca6802b2
+description: "English for when the customer asks for \"one small feature\": respond on the spot, report the impact with two options, and use change control."
 ---
 
 # The customer casually says "add one small feature": welcome it, but use change control
@@ -23,7 +24,7 @@ Adding a barcode scan or moving a hole: you handle both in the same way. The exa
 
 ⭐ Learn these 3 sentences first.
 
-### 1. Take it in on the spot
+### 1. Respond on the spot
 
 Order: repeat it → ask why → say you need to assess it → give a time for your answer → say which version you work to now → ask who approves.
 
@@ -53,7 +54,7 @@ Call before noon on Thursday, and explain the impact and what the cost is made o
 | Recommendation | *We recommend Option A, because you'd see the final design at FAT.* |
 | Ask for a written decision | *Once you have the quote, could you give us a written decision by noon on Tuesday, June 16?* |
 
-FAT = factory acceptance test. The cost you worked out internally is 31,000 yuan. That is a cost, not a quote, so **do not say it on the phone**. The commercial team sends the quote.
+FAT = factory acceptance test. The cost you worked out internally is RMB 31,000. That is a cost, not a quote, so **do not say it on the phone**. The commercial team sends the quote.
 
 ### 3. When the customer pushes back
 
@@ -66,7 +67,7 @@ FAT = factory acceptance test. The cost you worked out internally is 31,000 yuan
 | (the same question) | *We'll finish the impact check first, so we're ready to start as soon as it's approved.* | Offer something you can do now |
 | *Can't you just say yes?* | *I don't want to say yes today and then miss the FAT date.* | The reason is that you are protecting their date |
 
-You can approve verbally first and complete the paperwork later only when the loss keeps growing if you do not change it right now (a line stop, a safety problem). Even then, someone with the authority has to agree first: *Is your line down right now? If so, who can approve this over the phone?* See emergency changes in [Manage a change](../core/how-to/change-control.md).
+A change can be approved verbally first, with the paperwork completed later, only when the loss keeps growing if you do not change it right now (a line stop, a safety problem). Even then, someone with the authority has to agree first: *Is your line down right now? If so, who can approve this over the phone?* See emergency changes in [Manage a change](../core/how-to/change-control.md).
 
 ## Example conversation (Wednesday, phone)
 
@@ -94,7 +95,7 @@ Your lines are in **bold**.
 
 ## Short emails
 
-**The same day**, send four sentences first, and copy the person with the authority: *You asked us to move the third screw hole, on the left side of the middle frame, in by 1.5 mm. We're checking the impact and will reply by noon on Thursday, June 11, factory time. Until we have written approval, we'll keep working to Rev.A. If I got anything wrong, please tell me today.*
+**The same day**, send four sentences first, and copy the person with the authority: *You asked us to move the third screw hole, on the left side of the mid-frame, in by 1.5 mm. We're checking the impact and will reply by noon on Thursday, June 11, factory time. Until we have written approval, we'll keep working to Rev.A. If I got anything wrong, please tell me today.*
 
 **On Friday**, when the quote is ready, send this email to the person with the authority, and copy the engineer who asked:
 
@@ -104,12 +105,12 @@ Your lines are in **bold**.
 >
 > Here is the change your team asked for on Wednesday, and what it means for the project.
 >
-> - **Change:** screw hole 3, on the left side of the middle frame, moves in by 1.5 mm, away from the edge; nothing else changes
+> - **Change:** screw hole 3, on the left side of the mid-frame, moves in by 1.5 mm, away from the edge; nothing else changes
 > - **Reason:** cracks near the hole in your drop test
 > - **Schedule:** two more working days; FAT stays on July 17, with one day of buffer left
 > - **Cost:** see the attached quote from our sales team
 > - **Risk:** if the new fixtures are more than one day late, FAT will move
-> - **What we need from you:** Rev.B middle frames by Wednesday, July 8
+> - **What we need from you:** Rev.B mid-frames by Wednesday, July 8
 >
 > We recommend **Option A**: remake the fixtures now and run FAT with Rev.B parts. Option B is to run FAT with Rev.A parts and change the fixtures on site. It keeps the buffer, but it costs more, and we'd have to repeat the tests there.
 >
@@ -137,7 +138,7 @@ No reply does not mean yes. When the deadline passes, [chase it](follow-up-email
 |---|---|---|
 | *No problem, we can do it.* | *It may be possible. Let me check the impact first.* | You mean "it is technically possible". The customer hears "agreed, at no extra cost". |
 | *It will take more two days.* | *It will take **two more** days.* | The number goes before *more*. |
-| *Move the hole 1.5 mm to inside.* | *Move the hole **in by** 1.5 mm.* | Use *by* for how far, and *to* for where. |
+| *Move the hole 1.5 mm to inside.* | *Move the hole **in by** 1.5 mm.* | For the direction, say *in*, not *to inside*. Use *by* for how far, and *to* for where. |
 | *You changed the design, so you must pay.* | *This is a change to the signed-off design. We'll send you a quote.* | State the fact and the next step. Do not discuss whose fault it is. |
 
 ## Practice

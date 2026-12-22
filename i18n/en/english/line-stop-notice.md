@@ -1,6 +1,7 @@
 ---
 source: english/line-stop-notice.md
-source_sha: 29617dff023d
+source_sha: eae3af3a2474
+description: "English for telling the customer that the line has stopped: a first notice within 30 minutes, regular updates and the restart notice, with an example call."
 ---
 
 # The line has just stopped: tell the customer in English within 30 minutes
@@ -9,7 +10,7 @@ source_sha: 29617dff023d
 
 ## Situation
 
-Wednesday, 14:20. Line 2 has glue overflow on 3 units in a row. That meets the line-stop criteria you agreed with the customer: **3 defects in a row, or 5 defects within 1 hour**. You stop the line. You do not know the cause yet, but you have to tell Customer A by 14:50, and then send updates on time until the line restarts.
+Wednesday, 14:20. Line 2 has glue overflow on 3 units in a row. That meets the line-stop criteria you agreed with the customer: **3 defective parts in a row, or 5 defective parts in total within 1 hour, counting only the same defect at the same station**. You stop the line. You do not know the cause yet, but you have to tell Customer A by 14:50, and then send updates on time until the line restarts.
 
 Customer A's PM (project manager) is in Europe, 5 hours behind the factory (6 hours in winter time). Their quality engineer is on site. All numbers are illustrative. The timeline (dates follow the 2027 calendar):
 
@@ -43,7 +44,7 @@ To set the affected range, count everything made between the last time it was co
 
 **On the phone** (about 30 seconds; then stop and let the customer ask. In writing it is 14:20; in speech, say *two-twenty*):
 
-> *Hi, this is [Name] from the factory. Line 2 is down. It stopped at 2:20 our time, about 15 minutes ago. We found glue overflow on three units in a row. About 100 units may be affected. That's everything we made since the last good check. They're all on hold, and none have shipped. We don't know the cause yet. I'll send you this in writing in ten minutes. The next update is at 10:30 your time.*
+> *Hi, this is [Name] from the factory. Line 2 is down. It stopped at 2:20 our time, about 15 minutes ago. We found glue overflow on three units in a row. About 100 units may be affected. That's everything we've made since the last good check. They're all on hold, and none have shipped. We don't know the cause yet. I'll send you this in writing in ten minutes. The next update is at 10:30 your time.*
 
 **As a message** (send it as soon as you hang up; the customer can forward it to their boss):
 
@@ -91,7 +92,7 @@ One sentence, one action. When you have finished, ask the person to repeat it. D
 | Ask them to repeat it | *Can you tell me what you'll do first?* |
 | Shift handover: what changed | *The line restarted at 5:30. We changed one thing: the glue needle at station 3.* |
 | Shift handover: what is on hold | *These 100 units are on hold. Don't use them.* |
-| Shift handover: what to check, and when to stop | *Check every unit for glue overflow. If you find a bad one, call me. If you find three in a row, or five in one hour, stop the line.* |
+| Shift handover: what to check, and when to stop | *Check every unit for glue overflow. If you find a bad one, call me. If you find three in a row with glue overflow, or five in one hour, stop the line.* |
 
 ### 5. The restart notice
 
@@ -157,10 +158,10 @@ Your lines are in **bold**.
     Possible answer: *Line 1 is down. It stopped at 3:10 our time. We found three units in a row with missing screws. About 50 units may be affected. They're all on hold, and none have shipped. We don't know the cause yet. The next update is at 11:00 your time.*
 
 ??? question "2. Correct this: The line is stop because three continuous defects, we will recover soon."
-    Possible answer: *We stopped the line because we found three bad units in a row. I can't give you a restart time yet. The next update is at 15:30 ICT / 10:30 CEST.* (*Stopped*; *in a row*; two sentences cannot be joined with only a comma; *soon* becomes a definite time for the next update.)
+    Possible answer: *We stopped the line because we found three units in a row with the same defect. I can't give you a restart time yet. The next update is at 15:30 ICT / 10:30 CEST.* (*Stopped*; *in a row*; two sentences cannot be joined with only a comma; *soon* becomes a definite time for the next update.)
 
 ??? question "3. The night-shift technician takes over. Pass on three things: the needle at station 3 was changed; the units in the red box must not be used; stop the line when it meets the line-stop criteria."
-    Possible answer: *We changed the glue needle at station 3. Don't use the units in the red box. If you find three bad units in a row, or five in one hour, stop the line.* Then add: *Can you tell me what you'll check first?*
+    Possible answer: *We changed the glue needle at station 3. Don't use the units in the red box. If you find three units in a row with the same defect, or five in one hour, stop the line.* Then add: *Can you tell me what you'll check first?*
 
 ## Related pages
 

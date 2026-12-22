@@ -1,6 +1,7 @@
 ---
 source: english/yield-drop-faca-call.md
-source_sha: 0ff7fb8b2ff0
+source_sha: 38c14f9cda2b
+description: "English for explaining a yield drop and its FACA on a customer call: conclusion, facts, containment, root cause and corrective action, with a conversation."
 ---
 
 # Customer call: yield suddenly dropped, and you have to explain the FACA in English
@@ -9,7 +10,7 @@ source_sha: 0ff7fb8b2ff0
 
 ## Situation
 
-It is the second week of the trial run (PVT, Production Validation Test). Final-test yield dropped from 98.5% to 97.8% over two days, Monday and Tuesday. Today is Wednesday. The quality engineer (QE) at Customer A has set up a 30-minute call in English to hear the cause and the fix, that is, the FACA (failure analysis and corrective action). You are the PM (project manager). Yesterday the on-site engineer said that the operator did not place the part fully in position. But you checked the machine logs, and that is not the real cause. All the numbers have been changed.
+It is the second week of the trial run (PVT, Production Validation Test). Final-test yield dropped from 98.5% to 97.8% over two days, Monday and Tuesday. Today is Wednesday. The quality engineer (QE) at Customer A has set up a 30-minute call in English to hear the cause and the fix, that is, the FACA (failure analysis and corrective action). You are the PM (project manager). Yesterday the on-site engineer said that the operator did not place the part fully in position. But you checked the machine logs, and that is not the real cause. All the numbers have been changed from the real case.
 
 Before the call, make sure the numbers add up. The customer will check them with a calculator:
 
@@ -39,7 +40,7 @@ Follow the FACA order: facts → containment → root cause (why it happened + w
 
 | What you want to say | English |
 |---|---|
-| Sum up where things stand | ⭐ *Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units, including two pallets that already shipped.* |
+| Sum up where things stand | ⭐ *Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units. Two pallets already shipped, and we'll check them at your site tomorrow.* |
 | Say what you will cover | *I'll cover four things: what happened, containment, root cause, and next steps.* |
 
 ### 2. Facts (numbers first)
@@ -89,7 +90,7 @@ The customer's QE asks and you answer. Your lines are in **bold**.
 
 > **QE:** Let's start with the yield drop. Where are we?
 >
-> **PM:** **Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units, including two pallets that already shipped.**
+> **PM:** **Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units. Two pallets already shipped, and we'll check them at your site tomorrow.**
 >
 > **QE:** What did you find?
 >
@@ -139,7 +140,7 @@ The customer's QE asks and you answer. Your lines are in **bold**.
 ## Practice
 
 ??? question "1. Open the call: say that yield dropped from 98.5% to 97.8% in two days, that you found the cause, that you are checking the suspect units, and that two pallets have already shipped."
-    Possible answer: *Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and we're checking all suspect units, including two pallets that already shipped.*
+    Possible answer: *Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and we're checking all suspect units. Two pallets already shipped, and we'll check them at your site tomorrow.*
 
 ??? question "2. Yesterday you said it was an operator problem. Today the logs show that the machine did not check torque. Correct it yourself."
     Possible answer: *I want to correct what we said yesterday. It wasn't operator error. The machine didn't check that the torque went up. Here's the evidence.*

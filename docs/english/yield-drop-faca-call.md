@@ -34,7 +34,7 @@
 
 | 想表达 | 英文 |
 |---|---|
-| 一句话说清现状 | ⭐ *Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units, including two pallets that already shipped.* |
+| 一句话说清现状 | ⭐ *Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units. Two pallets already shipped, and we'll check them at your site tomorrow.* |
 | 说今天讲什么 | *I'll cover four things: what happened, containment, root cause, and next steps.* |
 
 ### 2. 事实（先说数字）
@@ -84,7 +84,7 @@
 
 > **QE:** Let's start with the yield drop. Where are we?
 >
-> **PM:** **Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units, including two pallets that already shipped.**
+> **PM:** **Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units. Two pallets already shipped, and we'll check them at your site tomorrow.**
 >
 > **QE:** What did you find?
 >
@@ -133,8 +133,8 @@
 
 ## 练一练
 
-??? question "1. 用一句话开场：良率两天内从 98.5% 掉到 97.8%，原因找到了，可疑品在查，有两个栈板已出货。"
-    参考说法：*Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and we're checking all suspect units, including two pallets that already shipped.*
+??? question "1. 用一两句话开场：良率两天内从 98.5% 掉到 97.8%，原因找到了，可疑品在查，有两个栈板已出货。"
+    参考说法：*Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and we're checking all suspect units. Two pallets already shipped, and we'll check them at your site tomorrow.*
 
 ??? question "2. 昨天说是作业员问题，今天查日志发现是设备没判扭力。主动修正。"
     参考说法：*I want to correct what we said yesterday. It wasn't operator error. The machine didn't check that the torque went up. Here's the evidence.*

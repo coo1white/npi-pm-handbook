@@ -1,6 +1,7 @@
 ---
 source: english/report-a-delay.md
-source_sha: c1ba9dc293de
+source_sha: 219c6da061d8
+description: "English for telling the customer about a delay yourself: the message in six steps, answers to follow-up questions, an example call and a short email."
 ---
 
 # We are going to be late: tell the customer yourself
@@ -15,10 +16,10 @@ On the line you are responsible for, two dispensing valves are arriving one week
 
 | Milestone | Original plan | Without catching up | After catching up (what you tell the customer) |
 |---|---|---|---|
-| Dispensing valves arrive | Mon 7/12 | Mon 7/19 | Mon 7/19 |
-| FAT | Thu 7/22 | Thu 7/29 | **Tue 7/27** (work the weekend of 7/24–7/25 and win back 2 days) |
-| Line ready to use | Fri 8/6 | Fri 8/13 | Wed 8/11 |
-| Customer's PVT build | Mon 8/16 | Mon 8/16, no buffer | Mon 8/16; the buffer drops from 5 working days to 2 |
+| Dispensing valves arrive | Mon, Jul 12 | Mon, Jul 19 | Mon, Jul 19 |
+| FAT | Thu, Jul 22 | Thu, Jul 29 | **Tue, Jul 27** (work the weekend of July 24–25 and win back 2 days) |
+| Line ready to use | Fri, Aug 6 | Fri, Aug 13 | Wed, Aug 11 |
+| Customer's PVT build | Mon, Aug 16 | Mon, Aug 16, no buffer | Mon, Aug 16; the buffer drops from 5 working days to 2 |
 
 PVT = Production Validation Test. A build is a planned production run.
 
@@ -62,7 +63,7 @@ Even when the build does not move, say how much buffer is gone. If you only say 
 | What you want to say | English |
 |---|---|
 | Say directly that you do not have one | *We'll miss July 22, but I don't have a firm new date yet.* |
-| Give a range, and say it is not a promise | *Right now it looks like three to five working days late. That's an estimate, not a commitment.* |
+| Give a range, and say it is not a promise | *Right now, it looks like we'll be three to five working days late. That's an estimate, not a commitment.* |
 | What it depends on | *It depends on when the valves ship. The supplier will tell us tomorrow.* |
 | When you will know | *You'll have a firm date from me by noon on Thursday, July 15, your time.* |
 
@@ -149,7 +150,7 @@ Do not write *If we don't hear from you, we'll plan for July 27*. A new date nee
 
 ## Practice
 
-??? question "1. The SAT was planned for Friday, August 20. A controller is late, and the SAT will be two working days late. Say it in two sentences: the bad news with the reason, and the new date."
+??? question "1. The SAT (site acceptance test) was planned for Friday, August 20. A controller is late, and the SAT will be two working days late. Say it in two sentences: the bad news with the reason, and the new date."
     Possible answer: *I'm calling with bad news: the SAT will be two working days late because we're still waiting for a controller. The new date is Tuesday, August 24.* (There is a weekend in between, so it is Tuesday, not Sunday.)
 
 ??? question "2. Correct this: The FAT will delay, I will tell you the new date until Friday."

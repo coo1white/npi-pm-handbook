@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/change-request.md
-source_sha: a6385db447b6
+source_sha: 27cce460c254
 ---
 
 # Change request template
@@ -43,14 +43,14 @@ One change per request, one page at most. The blank template and the change log 
 ☐ Approved (option __)  ☐ Rejected  ☐ Postponed; look again on YYYY-MM-DD
 
 Reason / conditions:
-Cost: ☐ Charged, quote No. __  ☐ Not charged (real cost __)  ☐ Not applicable
+Cost: ☐ Charged, quote No. __  ☐ Not charged (actual cost __)  ☐ Not applicable
 
 | Role | Name | Date | Written evidence (email / approval form / minutes) |
 |---|---|---|---|
 | Our side | | | |
 | Customer (if contract scope, dates, price or acceptance criteria change) | | | |
 
-## 5. Effectivity
+## 5. Effectivity & Notification
 - Effective point (date / serial number / version):
 - What happens to the old version:
 - Documents to update, with new version numbers:
@@ -58,7 +58,7 @@ Cost: ☐ Charged, quote No. __  ☐ Not charged (real cost __)  ☐ Not applica
 
 ## 6. Verification & Closure
 - Verification method, data, date:
-- Extra time and cost it really took:
+- Actual extra time and cost:
 - Close date / closed by:
 ```
 
@@ -67,7 +67,7 @@ For an emergency change, add three more lines below section 4:
 ```markdown
 - Verbal approval: who, YYYY-MM-DD HH:MM, phone / in person / message, exact words
 - When the work started, and the only things changed:
-- Deadline for completing the paperwork, and when it was really completed:
+- Deadline for completing the paperwork, and when it was actually completed:
 ```
 
 ## Change log
@@ -81,7 +81,7 @@ One table for the whole project, one row per change. Record the rejected and pos
 | Requested by | | Customer A's equipment engineer |
 | Change | One sentence: from which version to which version | Third hole moves 1.5 mm inward, Rev.A → Rev.B |
 | Schedule | External date + buffer | FAT unchanged, buffer −2 days |
-| Cost | Also note whether it is charged | 31,000 yuan, charged |
+| Cost | Also note whether it is charged | RMB 31,000, charged |
 | Decision | Approved / rejected / postponed | Approved |
 | Approved by | Name and date; the written evidence can be found | Customer A's product owner and our project director, 2026-06-16 |
 | Effective from | The effective point | Line 1, from the installation of fixture Rev.B |
@@ -109,16 +109,16 @@ Both projects are fictional and the numbers are illustrative: Falcon is an autom
     | 1 Why | The customer's drop test found cracks at the edge of the hole |
     | 1 If we do not change | The product fails the drop test, and the customer's build stops |
     | 2 Schedule | The fixture must be remade, so integration debug of the fastening station is 2 working days late, on the critical path. FAT stays in week 10; the buffer before FAT drops from 3 days to 1 |
-    | 2 Cost | 31,000 yuan: drawing and program changes, 5 person-days, 7,500; 2 sets of hold-down fixtures remade, 16,000; rush fee, 3,000; revalidation, 3 person-days, 4,500 |
+    | 2 Cost | RMB 31,000: drawing and program changes, 5 person-days, 7,500; 2 sets of hold-down fixtures remade, 16,000; rush fee, 3,000; revalidation, 3 person-days, 4,500 |
     | 2 Quality | The DOE (design of experiments) for deformation during fastening must be repeated (the criterion is still < 0.02 mm); the AOI (automated optical inspection) template must be remade |
     | 2 Risk | Only 1 day of buffer is left. If the fixture slips by more than 1 further day, FAT will be delayed |
     | 2 Other people | The fixture supplier; the controls and vision engineers; the customer must supply Rev.B mid-frames by Wednesday of week 9 |
     | 3 Options | **A (recommended)**: remake the fixture now and run FAT on the new version. B: run FAT on the old version and change the fixture on site; it uses no buffer, but the deformation and Cpk (process capability index) tests must be redone on site, it costs more, and the FAT data is no longer valid |
-    | 4 Decision | A approved. Customer A's product owner confirmed the date and the quote by email; it is over the PM's budget, so our project director approved it. Tuesday of week 6. Cost: charged, as in the quote |
+    | 4 Decision | A approved. Customer A's product owner confirmed the date and the quote by email; it is over the PM's authorized budget, so our project director approved it. Tuesday of week 6. Cost: charged, as in the quote |
     | 5 Effective point | Line 1: from the installation of fixture Rev.B. The fixtures for the other 3 lines have not been started, so they are made to Rev.B directly. The 2 old sets are labeled "Obsolete" and quarantined |
     | 5 People told | The fixture supplier, the controls and vision engineers, and Customer A have all replied that they received it |
     | 6 Verification | Friday of week 9: 30 Rev.B mid-frames, maximum deformation 0.016 mm, within the criterion; the new AOI template confirmed with golden samples |
-    | 6 Close | Tuesday of week 10, before FAT. Drawings, BOM (bill of materials), programs and the fastening SOP are at Rev.B, and the old versions have been taken back. It really took 2 more working days and 31,000 yuan, the same as the estimate |
+    | 6 Close | Tuesday of week 10, before FAT. Drawings, BOM (bill of materials), programs and the fastening SOP are at Rev.B, and the old versions have been taken back. It actually took 2 more working days and RMB 31,000, the same as the estimate |
 
     The equipment engineer asked for it. The product owner, who has the authority over dates and cost, approved it. The commercial team sent the quote, and the PM gave only the cost breakdown.
 
@@ -133,16 +133,16 @@ Both projects are fictional and the numbers are illustrative: Falcon is an autom
     | 1 Now → becomes | Export format v1 → v2: a "Currency" column is added; the names and order of the existing columns do not change |
     | 1 Why | Users who pay in two currencies cannot match the export to their bills |
     | 1 If we do not change | A few users have to match their bills by hand; it does not block the beta |
-    | 2 Schedule | 1 task card, 2 days including development and review. The beta gate (Friday of week 8) does not change |
-    | 2 Cost | No charge to users. The price is one other PR that does not get reviewed in these two days: the second batch of empty-state text changes moves to the next round |
+    | 2 Schedule | 1 task card, 2 days including development and review. The gate out of beta (Friday of week 8) does not change |
+    | 2 Cost | No charge to users. The real cost is review time: one other PR does not get reviewed in these two days, so the second batch of empty-state text changes moves to the next round |
     | 2 Quality | Re-run the tests that check the export against the bill; add a test that confirms none of the old columns changed |
-    | 2 Risk | Scripts that strictly check the number of columns will fail. It can be rolled back: going back to v1 only loses one column, with no data migration |
+    | 2 Risk | Scripts that strictly check the number of columns will fail. During the beta it can be rolled back: that only loses one column, with no data migration. After GA (general availability), once scripts read this column, it can no longer be rolled back |
     | 2 Other people | Beta users who use the export; lines of work that change `export/` have to queue |
     | 3 Options | **A (recommended)**: add it as the last column. B: put it next to the amount; it looks better, but every script that reads columns by position will read the wrong one |
     | 4 Decision | A approved. PM (also the product owner), Wednesday of week 7, written into the decision log |
     | 5 Effective point | From beta 2. Files exported earlier are not redone |
     | 5 People told | The line of work that changes `export/` has replied; beta users are told in the release notes |
     | 6 Verification | Friday of week 7: the old and new versions exported the same test data, and the old columns match row by row; the user who asked for it could match their bills in both currencies |
-    | 6 Close | Monday of week 8. The product definition and the `CHANGELOG` are updated. It really took 2 days, the same as the estimate |
+    | 6 Close | Monday of week 8. The product definition and the `CHANGELOG` are updated. It actually took 2 days, the same as the estimate |
 
     In the same week, someone also asked for "team billing". The product definition says this version will not do it. The PM recorded it as CR-007, with the decision "postponed; look at it again when we define the next version", and replied to the person who asked.

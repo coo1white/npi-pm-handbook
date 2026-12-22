@@ -1,6 +1,7 @@
 ---
 source: english/customer-escalates-to-you.md
-source_sha: 0b4450707d2d
+source_sha: 01354c77ae06
+description: "English for a call from an angry senior customer: repeat the impact, admit something specific, and promise only what you can do. With a sample call and email."
 ---
 
 # The customer's boss calls: "This is the third time!"
@@ -13,14 +14,14 @@ You supply Customer A. The barcode on your labels does not scan, for the third t
 
 | Date | What happened | What you did then |
 |---|---|---|
-| Tue 3/16 | 40 units did not scan | Changed the ribbon; the labels looked good; closed it |
-| Wed 4/14 | 25 units did not scan | Cleaned the print head; 5 sample checks an hour; closed it |
-| Wed 5/12, morning | 30 of the 600 units just delivered did not scan, and the customer's line was down for 2 hours | From 9:00, every unit is scanned before packing, and all 1,200 units in the warehouse are on hold. Alex calls at 11:00 |
+| Tue, Mar 16 | 40 units did not scan | Changed the ribbon; the labels looked good; closed it |
+| Wed, Apr 14 | 25 units did not scan | Cleaned the print head; 5 sample checks an hour; closed it |
+| Wed, May 12, morning | 30 of the 600 units just delivered did not scan, and the customer's line was down for 2 hours | From 9:00, every unit is scanned before packing, and all 1,200 units in the warehouse are on hold. Alex calls at 11:00 |
 
 ## Goals
 
 - They get to finish, and they hear you describe **what it did to them**.
-- You admit the facts you have checked. You make no excuses, and you do not accept costs for your company.
+- You admit the facts you have checked. You make no excuses, and you do not agree to pay on your company's behalf.
 - When you hang up, they know what happens today, what they get within 24 hours, and at what time they hear from you every day.
 
 ## Key phrases
@@ -42,7 +43,7 @@ Do not say: *Please calm down.* (it makes things worse), *But last time it was o
 
 ### 2. Admit something specific; no empty apologies
 
-Say what you are sorry for, and say it once. After five times *very, very sorry*, they still do not know what you will do.
+Say what you are sorry for, and say it once. If you say *very, very sorry* five times, they still do not know what you will do.
 
 | What you say | Can you say it? |
 |---|---|
@@ -79,18 +80,18 @@ What you give within 24 hours is **a plan**, not the root cause. The plan says o
 
 | They say | You answer | Key point |
 |---|---|---|
-| *I want a different team.* | *I hear you. That's not my decision, so I'll take it to my boss, Chris, today. You'll hear from Chris or me by 5 pm tomorrow. Until then, I'm still on it.* | Do not take offense, do not hand over an engineer to blame; the work goes on |
+| *I want a different team.* | *I hear you. That's not my decision, so I'll take it to my boss, Chris, today. You'll hear from Chris or me by 5 pm tomorrow. Until then, I'm still on it.* | Do not take offense, and do not push an engineer forward to take the blame; the work goes on |
 | *Who's paying for this?* | *That's a fair question, but I can't decide on costs myself. I'll pass it on today. By 5 pm tomorrow, I'll tell you who will talk to you about it.* | Leave compensation and the contract to the person with the authority. Say neither *We'll pay* nor *We won't pay* |
 | *Promise me it won't happen again.* | ⭐ *I can't promise zero defects, but I can promise two things. Until the fix is proven, we'll scan every unit before we pack it. And we won't close this until you've seen the data and agree.* | Promise only what you can do yourself, and say until when |
 
 ### 6. When to bring in your own boss
 
-This is the third time. However the call went, **tell your boss as soon as you hang up**. Ask your boss to talk to them directly if any of these is true: they want other people, they want compensation, they mention the contract or stopping orders; they ask for your boss by name; or the 24-hour plan needs people or money you cannot provide.
+This is the third time. However the call went, **tell your boss as soon as you hang up**. Ask your boss to talk to them directly if any of these is true: they want a different team, they want compensation, they mention the contract or stopping orders; they ask to speak to your boss; or the 24-hour plan needs people or money you cannot provide.
 
 | Say it to | English |
 |---|---|
 | Your boss | *Alex from Customer A just called. It's the label problem again, for the third time. Their line was down for two hours. Alex wants a new team and is asking about costs. I didn't agree to either one. Can you join a call with Alex at 11 tomorrow?* |
-| Alex (only after your boss has said yes) | *My boss, Chris, will join us at 11 tomorrow. I'm still your contact every day.* |
+| Alex (only after your boss has said yes) | *My boss, Chris, will join us at 11 tomorrow. I'm still your day-to-day contact.* |
 
 ## Example conversation (Wednesday, May 12, 11:00; your lines are in **bold**)
 
@@ -139,7 +140,7 @@ Show it to your boss, Chris, before you send it. Copy Chris and Dana, your usual
 | ❌ Often said | ✅ Better | Why |
 |---|---|---|
 | *This is the third time it happens.* | *This is the third time it **has happened**.* | After *the first / third time*, use the present perfect. |
-| *I understand your angry.* | *I understand **why you're upset**.* | *Angry* is an adjective and cannot follow *your*. *Upset* is softer than *angry*. |
+| *I understand your angry.* | *I understand **why you're upset**.* | *Your* needs a noun after it, and *angry* is an adjective. *You're angry* is correct grammar, but *upset* is softer. |
 | *We will responsible for this.* | *I'm **handling** this.* | The grammar needs *be*. But even with it, the sentence is a bad idea: *be responsible for* may be heard as accepting liability. |
 
 ## Practice
@@ -153,5 +154,5 @@ Show it to your boss, Chris, before you send it. Copy Chris and Dana, your usual
 ## Related pages
 
 - [The customer raises a concern](customer-concern-response.md): when the customer is only worried and not angry yet
-- [An issue is stuck: escalate it in English](escalate-an-issue.md): the other way round, when you go to someone else's boss
+- [An issue is stuck: escalate it in English](escalate-an-issue.md): the other way around, when you go to someone else's boss
 - [Yield drop: explain the FACA in English](yield-drop-faca-call.md): how to explain it once the root cause is known

@@ -1,6 +1,8 @@
 ---
 source: english/_template.md
-source_sha: 5054551195ef
+source_sha: e381c28a3a6f
+search:
+  exclude: true
 ---
 
 # Situation template
@@ -20,7 +22,7 @@ Copy the block below into a new file, `docs/english/<short-english-name>.md`. Th
 
 ## Situation
 
-Two or three sentences: what happened, who you are, and who you have to talk to. Numbers are rewritten.
+Two or three sentences: what happened, who you are, and who you have to talk to. Do not use the real numbers.
 
 ## Goals
 

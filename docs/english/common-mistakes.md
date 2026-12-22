@@ -1,6 +1,6 @@
 # 常见错误
 
-练习里反复出现的错误，按类型归类。每条都链回出现它的情境页。新情境的易错点也登记到这里，看哪类错误最多，就先练哪类。
+各情境页的「易错点」，按类型归在一起。每条都链回它的情境页。新情境的易错点也登记到这里，看哪类错误最多，就先练哪类。
 
 ## 用词
 
@@ -8,22 +8,24 @@
 |---|---|---|---|
 | *call them a solution* | *ask them for a solution* | 「叫某人给某物」= *ask sb for sth*；「叫某人做某事」= *ask sb to do sth*。*call* 是打电话或称呼。 | [供应商延期](supplier-delay.md) |
 | *The root cause is because …* | *The root cause is …* | *root cause* 和 *because* 意思重复，二选一。 | [良率掉了讲 FACA](yield-drop-faca-call.md) |
-| *I will reply you tomorrow.* | *I'll reply to you* / *I'll get back to you tomorrow.* | *reply* 后面要加 *to*。 | [客户疑虑怎么回应](customer-concern-response.md) |
+| *I will reply you tomorrow.* | *I'll reply to you tomorrow.* / *I'll get back to you tomorrow.* | *reply* 后面要加 *to*。 | [客户疑虑怎么回应](customer-concern-response.md) |
 | *checking the reason* | *looking into the cause* | 语法没错，但查问题的根源，英文更常说 *look into the cause*。 | [客户疑虑怎么回应](customer-concern-response.md) |
 | *I will escalate you.* | *I'd like to escalate this issue to Chen's manager.* | 升级的是问题，不是人：*escalate sth to sb*。这句对自己老板说。 | [用英文升级](escalate-an-issue.md) |
 | *I will take over Tom.* | *I'm taking over from Tom.* | 接手事情：*take over the project*；从谁手里接：*take over from Tom*。 | [中途接手项目](take-over-a-project.md) |
 | *We will finish it until Thursday.* | *We'll finish it by Thursday.* | 「周四前做完」用 *by*；*until* 是「一直持续到」。 | [主持 MIL 会](mil-review-meeting.md) |
 | *The FAT is delayed for July 27.* | *The FAT has moved to July 27.* / *The FAT is delayed by three days.* | 改到哪天说 *moved to*，晚了多久说 *delayed by*。 | [主动报延期](report-a-delay.md) |
-| *Move the hole 1.5 mm to inside.* | *Move the hole in by 1.5 mm.* | 移动多少用 *by*；移到哪里用 *to*。 | [客户随口要加功能](customer-change-request.md) |
+| *Move the hole 1.5 mm to inside.* | *Move the hole in by 1.5 mm.* | 往里移说 *in*，不说 *to inside*。移动多少用 *by*；移到哪里用 *to*。 | [客户随口要加功能](customer-change-request.md) |
 | *Please sign on the FAT report.* | *Please sign the FAT report.* | 签文件直接说 *sign it*；表示「认可」用 *sign off on it*。 | [FAT 当天拿签字](buyoff-meeting.md) |
 | *Let's discuss about it offline.* | *Let's discuss it offline.* | *discuss* 直接接要谈的事，不加 *about*。 | [主持 MIL 会](mil-review-meeting.md) |
 | *Who is responsible of the parts?* | *Who's responsible for the parts?* | *responsible* 后面接 *for*。 | [项目启动会](kickoff-meeting.md) |
 | *The tolerance is too strict.* | *The tolerance is too tight.* | 公差的「严」说 *tight*，「松」说 *loose*。 | [DFM 评审会](dfm-review.md) |
 | *It is difficult to assembly.* | *It's difficult to assemble.* | *assembly* 是名词，动词是 *assemble*。 | [DFM 评审会](dfm-review.md) |
-| *I understand your angry.* | *I understand why you're upset.* | *angry* 是形容词，不能跟在 *your* 后面；*upset* 更缓和。 | [客户的上级打来](customer-escalates-to-you.md) |
+| *I understand your angry.* | *I understand why you're upset.* | *your* 后面要接名词，*angry* 是形容词。写成 *you're angry* 语法就对了，但 *upset* 更缓和。 | [客户的上级打来](customer-escalates-to-you.md) |
 | *Three continuous defects.* | *Three defects in a row.* | *continuous* 是不间断；一件接一件用 *in a row* / *consecutive*。 | [停线通知](line-stop-notice.md) |
 | *Don't move!*（想说东西别动） | *Don't touch anything.* | *Don't move!* 是叫人站住不许动。 | [停线通知](line-stop-notice.md) |
 | *Please give me your feedback.*（其实要他决定） | *Please reply "A" or "B".* | *feedback* 是意见，不是决定。 | [写邮件催](follow-up-email.md) |
+| *They want to rise the price.* | *They want to raise the price.* | *raise* 后面接东西；*rise* 是自己涨：*Prices are rising.* | [供应商要涨价](supplier-price-increase.md) |
+| *The price will go up to 12%.* | *The price will go up by 12%, to RMB 28.* | 涨了多少用 *by*，涨到多少用 *to*。 | [供应商要涨价](supplier-price-increase.md) |
 | *Tom has left.*（其实只是调走） | *Tom is moving to another project.* | 前一句像是离职了。 | [中途接手项目](take-over-a-project.md) |
 
 ## 数字

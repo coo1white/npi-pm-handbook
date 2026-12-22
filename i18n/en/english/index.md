@@ -1,13 +1,13 @@
 ---
 source: english/index.md
-source_sha: 8c81353982ab
+source_sha: 5ceb0622a7f3
 ---
 
 # Workplace English
 
 The English that PMs (project managers) in manufacturing and NPI (New Product Introduction) really use at work, **organized by situation**: supplier delays, project meetings, progress reports, emails and so on. Each situation has its own page, with sentences you can say right away, other ways to say the same thing, and common mistakes.
 
-These pages are written for people whose first language is not English. The explanations use plain English, and the sentences are short enough to say on a call. Many of the mistakes were first collected from Chinese speakers, but speakers of other languages often make them too.
+These pages are written for people whose first language is not English. The explanations use plain English, and the sentences are short enough to say on a call. The mistakes were chosen with Chinese speakers in mind, but speakers of other languages often make them too.
 
 How this differs from [English phrases for customer communication](../core/reference/english-phrases.md): that page is a quick reference with one line per phrase. Here, each situation is covered in detail: **who you are talking to, what you want to achieve, and where people often go wrong**. Each situation also has exercises.
 
@@ -15,7 +15,7 @@ How this differs from [English phrases for customer communication](../core/refer
 
 1. Read "Situation" and "Goals" first. Cover the phrases below them and say it in English yourself.
 2. Compare with "Key phrases". Write down the ones you did not think of. If you are short of time, first learn the 3 sentences marked ⭐.
-3. Read "Common mistakes". Learners really made all of these mistakes while practicing.
+3. Read "Common mistakes". These are mistakes that learners easily make.
 4. Do the exercises under "Practice". The answers stay hidden until you click the question. The most important sentences are also in the [flashcards](../practice/index.md) for spaced review.
 
 ## Situations
@@ -23,12 +23,13 @@ How this differs from [English phrases for customer communication](../core/refer
 | Category | Situation | Date added |
 |---|---|---|
 | Suppliers and materials | [The supplier says the parts will be one week late](supplier-delay.md) | 2026-12-16 |
+| Suppliers and materials | [The supplier wants a higher price, or will not ship](supplier-price-increase.md) | 2026-12-22 |
 | Project meetings | [The first kickoff meeting: agree on scope, acceptance, dates and rules on the spot](kickoff-meeting.md) | 2026-12-22 |
 | Project meetings | [DFM review: tell the customer's designer "this is hard to make", and get a decision](dfm-review.md) | 2026-12-22 |
 | Project meetings | [Go through the issue list with the customer: run a 15-minute MIL meeting in English](mil-review-meeting.md) | 2026-12-22 |
 | Project meetings | [FAT day: go through the results with the customer item by item, and get the signature](buyoff-meeting.md) | 2026-12-22 |
 | Progress reports | [We are going to be late: tell the customer yourself](report-a-delay.md) | 2026-12-22 |
-| Email | [The customer keeps not replying: chase by email and get a clear answer](follow-up-email.md) | 2026-12-22 |
+| Email | [The customer is not replying: chase by email and get a clear answer](follow-up-email.md) | 2026-12-22 |
 | Problems on the line | [The line has just stopped: tell the customer in English within 30 minutes](line-stop-notice.md) | 2026-12-22 |
 | Customer communication | [The customer raises a concern: explain the fix, or buy time](customer-concern-response.md) | 2026-12-17 |
 | Customer communication | [Customer call: yield suddenly dropped, and you have to explain the FACA in English](yield-drop-faca-call.md) | 2026-12-17 |
@@ -44,7 +45,7 @@ Grammar and word-choice mistakes that come up in more than one situation are col
 
 ## Want to add a situation?
 
-The handbook is written in Chinese first and then translated, so a new situation starts as a Chinese page. If you don't write Chinese, fill in the [situation template](_template.md) in English and [open an issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=content.md) with it. If you do, copy the template to a new file, `docs/english/<short-english-name>.md`. Then:
+The handbook is written in Chinese first and then translated, so a new situation starts as a Chinese page. If you don't write Chinese, fill in the [situation template](_template.md) in English and [open an issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=content.md) with it. If you do write Chinese, copy the template to a new file, `docs/english/<short-english-name>.md`. Then:
 
 - Add a row to the table of situations in the Chinese version of this page, and a line under the matching category of the Workplace English section in `mkdocs.yml`.
 - Add the common mistakes to the Chinese version of [Common mistakes](common-mistakes.md) as well.

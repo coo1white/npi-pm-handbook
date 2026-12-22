@@ -180,6 +180,7 @@ nav:
           - 主持英文客户会议: core/how-to/english-customer-meeting.md
           - 产线培训与小团队统筹: core/how-to/team-and-training.md
           - 中途接手一个项目: core/how-to/take-over-project.md
+          - 供应商要涨价，不签就停发: core/how-to/supplier-price-hike.md
       - 参考:
           - core/reference/index.md
           - 模板:
@@ -189,6 +190,8 @@ nav:
               - FACA 报告: core/reference/templates/faca.md
               - 项目计划表: core/reference/templates/schedule.md
               - 项目周报: core/reference/templates/weekly-report.md
+              - 移交清单: core/reference/templates/handover-list.md
+              - 项目复盘报告: core/reference/templates/retrospective.md
               - 会议纪要: core/reference/templates/meeting-minutes.md
               - 量产风险报告: core/reference/templates/risk-report.md
               - 技能矩阵与考核表: core/reference/templates/skill-matrix.md
@@ -283,6 +286,7 @@ nav:
       - english/index.md
       - 供应商与物料:
           - 供应商说零件要晚一周到: english/supplier-delay.md
+          - 供应商要涨价，不同意就不发货: english/supplier-price-increase.md
       - 项目会议:
           - 第一次项目启动会: english/kickoff-meeting.md
           - DFM 评审会，拿到一个决定: english/dfm-review.md
@@ -308,6 +312,7 @@ nav:
   - 练习:
       - 每天练什么、Anki 卡组: practice/index.md
       - 入职前 4 周每日练习: practice/daily-plan.md
+      - 面试怎么答: practice/interview.md
       - 在线做题与复习: quiz/index.md
       - 全部题目: quiz/all.md
   - 关于本项目:

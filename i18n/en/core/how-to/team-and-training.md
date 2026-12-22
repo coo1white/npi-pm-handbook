@@ -1,6 +1,7 @@
 ---
 source: core/how-to/team-and-training.md
-source_sha: 9501feb161ac
+source_sha: 53e9c2800f8f
+description: "How a project manager trains the customer's operators and technicians so the on-site team can leave, and runs a small team of 3–8 people."
 ---
 
 # Line training and running a small team
@@ -19,7 +20,7 @@ A PM (project manager) often leads a small team of 3–8 people (mechanical, con
 
 ### Teaching one person: four steps
 
-The four steps come from TWI Job Instruction ([four-step card](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf); TWI = Training Within Industry). The examples were written for this handbook. "Explain → demonstrate → let them do it → correct" is only the two steps in the middle. The first and the last step are the easiest to miss:
+The four steps come from TWI Job Instruction ([four-step card](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf); TWI = Training Within Industry). The examples were written for this handbook. If you only "explain → demonstrate → let them do it → correct", you have done only the two steps in the middle. The first and the last step are the easiest to miss:
 
 | Step | What to do | Example: changing a screwdriver bit |
 |---|---|---|
@@ -44,7 +45,7 @@ The four steps come from TWI Job Instruction ([four-step card](https://www.lean.
 **Assigning a task, bad and good** (the numbers are illustrative):
 
 - Bad: "Can you guys look into the AOI overkill? ASAP."
-- Good: "MIL-043, AOI overkill. The vision engineer owns it. By 17:00 on Thursday, get the overkill rate to 0.5% or less over 2,000 units in a row, night shift included, with every known defective sample still caught. Put the data in the MIL. Tell me the cause on Tuesday first. If you are short of samples, come to me the same day."
+- Good: "MIL-043, AOI overkill. The vision engineer owns it. By 17:00 on Thursday, get the overkill rate to 0.5% or less over 2,000 units in a row, night shift included, with every known defective sample still caught. Put the data in the MIL. Before that, tell me the cause on Tuesday. If you are short of samples, come to me the same day."
 
 AOI = automated optical inspection. Overkill = good parts judged NG.
 
@@ -73,6 +74,6 @@ Replace the skills with releasing, [rolling back](../../software/how-to/release-
 ??? note "Answers to questions 1, 3 and 4"
     Question 1: no. Still missing: the try-out (they do it themselves and say the key points), and the hands-on test with a signature. After they start working alone, you still have to follow up.
 
-    Question 3: when that person is on leave, or when it happens on the night shift, nobody can get the line running again. Put it in the mass-production risk report. Teach and test a second person, until every shift has someone. Until then, arrange for someone to cover.
+    Question 3: when that person is on leave or is moved to the night shift, nobody else can get the line running again. Put it in the mass-production risk report. Teach and test a second person, until every shift has someone. Until then, arrange for someone to cover.
 
-    Question 4 (an example): "Night-shift alarms at ST1. Li owns it. By 17:00 on Friday, get it down to 3 or fewer per shift, for 3 night shifts in a row. Put the data in the MIL. Tell me the cause on Wednesday first. If you need to stop the machine to change the program, come to me the same day." It is right if it has an owner, a date, completion criteria, a check halfway, and who to go to.
+    Question 4 (an example): "Night-shift alarms at ST1. Li owns it. By 17:00 on Friday, get it down to 3 or fewer per shift, for 3 night shifts in a row. Put the data in the MIL. Before that, tell me the cause on Wednesday. If you need to stop the machine to change the program, come to me the same day." It is right if it has an owner, a date, completion criteria, a check halfway, and who to go to.

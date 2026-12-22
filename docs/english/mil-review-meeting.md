@@ -122,9 +122,9 @@ Falcon 线（虚构项目）在试产。问题清单（MIL, Master Issue List）
 | 负责人 | owner, DRI | DRI = Directly Responsible Individual，有的客户这么叫 |
 | 计划完成日 | due date, ECD | ECD = Estimated Completion Date |
 | 验证中 | verifying | 有的客户写 *monitoring*，先对齐是不是同一个意思 |
-| 关闭标准 | closing condition | 有的客户写 *closure criteria*。嘴上说 *what you need to see to close it* |
+| 关闭标准 | closure criteria | *criteria* 是复数。嘴上说 *what you need to see to close it* |
 | 上线启用 | go live | |
-| 批头寿命计数 | bit life counter | 第一次提要说清是干什么的：*the counter that tracks bit life* |
+| 批头寿命计数 | bit-life counter | 第一次提要说清是干什么的：*the counter that tracks bit life* |
 
 ## 易错点
 

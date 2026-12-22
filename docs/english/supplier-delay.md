@@ -116,5 +116,6 @@
 - [问题推不动了：用英文升级](escalate-an-issue.md)：打过招呼、过了期限还没有日期时
 - [客户一直不回，写英文邮件催](follow-up-email.md)：一封比一封硬的写法，对供应商也能用
 - [我们这边要晚了，主动告诉客户](report-a-delay.md)：自己的节点要推迟时，对客户怎么讲完整
+- [供应商要涨价，不同意就不发货](supplier-price-increase.md)：不只是晚交，还拿停发来要价时
 - [排项目进度计划](../core/how-to/build-schedule.md)：关键物料延误时怎么调计划
 - [物料与变更管理速查](../hardware/reference/materials-and-changes.md)

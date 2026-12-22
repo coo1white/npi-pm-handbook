@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/weekly-report.md
-source_sha: 249a4eb93d97
+source_sha: abd4c9997ac3
 description: "One-page weekly project report template in English, with rules for green, yellow and red, and a completed customer version. The reader can understand the status within 1 minute."
 ---
 
@@ -21,7 +21,8 @@ One sentence on why. __ days of buffer left (of __ days).
 | DR | | | |
 | FAT | | | |
 | SAT | | | |
-| MP | | | |
+| MP (start of production) | | | |
+| Full output | | | |
 
 ## 3. This Week
 -
@@ -41,7 +42,7 @@ One sentence on why. __ days of buffer left (of __ days).
 | Issue | Impact | Action | Owner | Date |
 |---|---|---|---|---|
 
-Open changes: __, total impact __ days, __ in cost
+Open changes: __, total impact __ days, RMB __
 
 ## 7. Support Needed (who, what, by what day and time, what happens if not)
 - From the customer:
@@ -58,7 +59,7 @@ Look at **the milestones you promised to the customer** and the buffer in front 
 |---|---|---|
 | 🟢 On Track | The forecast date is no later than the baseline, and at least half of the buffer is left | How many days of buffer are left |
 | 🟡 At Risk | The date still holds, but less than half of the buffer is left, or it holds only if someone else helps or decides | The recovery plan, and who has to do what by which day |
-| 🔴 Delayed | The forecast date is already later than the baseline, or a class A issue has no working temporary action yet | The new date, the catch-up actions, and who has to decide |
+| 🔴 Delayed | The forecast date is already later than the baseline, or a severity A issue (the line stops, there is a safety risk, or a defect escapes; see [Run a MIL meeting and drive issues to closure](../../how-to/run-mil.md)) has no temporary action that works yet | The new date, the catch-up actions, and who has to decide |
 
 - **The overall color is the worst one among the milestones that are not finished yet.** For a finished milestone, write Done, and state honestly how many days late it was.
 - A delay changes only the forecast date, not the baseline date. Changing the baseline goes through [change control](../../how-to/change-control.md).
@@ -68,10 +69,11 @@ Look at **the milestones you promised to the customer** and the buffer in front 
 
 - **Every number carries its source and time.** If you have not measured it, write "not measured". Do not pass off an old number as a new one. For the rules, see [Make progress reports verifiable](../../../software/how-to/verifiable-progress-report.md).
 - **Keep internal and external apart**: internal staffing, costs and disputes with suppliers do not go into the customer version.
+- **Software projects**: use these milestones instead: into alpha, into beta, out of beta, GA (general availability). For the metrics, use the acceptance criteria in the product definition, plus the number of open blocker issues. Where the red rule above says "class A", look at blocker issues.
 
 ## Completed example: Falcon line, week 13, customer version { #example }
 
-A fictional project; the report is about the first line, L1. The baseline dates come from the Falcon line plan in [Build a project schedule](../../how-to/build-schedule.md). The servo motors arrived late, FAT was one week late, and the 3-day buffer before SAT is used up. The other numbers and the names are illustrative. Cpk = process capability index. MES = manufacturing execution system. CR = change request.
+A fictional project; the report is about the first line, L1. The baseline dates come from the Falcon line plan in [Build a project schedule](../../how-to/build-schedule.md). The servo motors arrived late, FAT was one week (5 working days) late, and the 3-day buffer before SAT is used up; debugging in parallel on site wins back the other 2 days. The other numbers and the names are illustrative. Cpk = process capability index. MES = manufacturing execution system. CR = change request.
 
 > **Subject: [Falcon] Weekly Report W13, Aug 7, 2026: At Risk**
 >
@@ -107,20 +109,20 @@ A fictional project; the report is about the first line, L1. The baseline dates 
 > |---|---|---|---|---|
 > | UPH | 600 | Not measured on site yet | 608 at FAT | FAT report, Jul 24 |
 > | Screw torque Cpk | 1.33 | Not measured on site yet | 1.52 at FAT | FAT report, Jul 24 |
-> | Open MIL items | – | 9 (no severity A) | 12 last week | MIL export, Aug 7, 12:00 |
+> | Open MIL items | – | 9 (no class A) | 12 last week | MIL export, Aug 7, 12:00 |
 >
 > **6. Top issues**
 >
 > | Issue | Impact | Action | Owner | Due |
 > |---|---|---|---|---|
-> | MIL-031: Air pressure on site is 0.45 MPa. The line needs 0.5 MPa. | We can't start the full-line run on Aug 11. | Install a booster valve (CR-005, needs your approval) | Li Wei, Equipment Supplier T | Aug 10 |
-> | MIL-032: We don't have the MES interface document. We asked for it on Jul 24. | We can't test the MES connection before SAT. | Send the document | Ken, Factory F | Aug 10 |
+> | MIL-031: Air pressure on site is 0.45 MPa. The line needs 0.5 MPa. | We can't start the full-line run on Aug 11. | Install a booster valve (CR-005, needs your approval) | Li Wei, Equipment Maker T | Aug 10 |
+> | MIL-032: We don't have the MES interface document. We asked for it on Jul 24. | We can't test the MES connection before SAT. | Send the document | Ken, CM F | Aug 10 |
 >
 > Open changes: 1 (CR-005). Total impact: RMB 8,000, and no delay if it is approved on time.
 >
 > **7. Support needed**
 >
 > 1. **Dana, Customer A:** Please approve CR-005 in writing by Monday, Aug 10, 12:00. After that, SAT will slip by one day for each day we wait.
-> 2. **Ken, Factory F:** Please send the MES interface document by Monday, Aug 10, 17:00.
+> 2. **Ken, CM F:** Please send the MES interface document by Monday, Aug 10, 17:00.
 
 **Why yellow and not green**: the forecast date has not changed, but the buffer is 0, and the customer still has to decide. **Why not red**: the SAT forecast is not later than the baseline yet. If the approval has not come by noon on Monday, the forecast date has to change, and the report turns red.

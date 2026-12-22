@@ -85,7 +85,7 @@
 | 对谁说 | 英文 |
 |---|---|
 | 老板 | *Alex from Customer A just called. It's the label problem again, for the third time. Their line was down for two hours. Alex wants a new team and is asking about costs. I didn't agree to either one. Can you join a call with Alex at 11 tomorrow?* |
-| Alex（老板答应以后才说） | *My boss, Chris, will join us at 11 tomorrow. I'm still your contact every day.* |
+| Alex（老板答应以后才说） | *My boss, Chris, will join us at 11 tomorrow. I'm still your day-to-day contact.* |
 
 ## 示范对话（5 月 12 日周三 11:00，**粗体**是你说的话）
 
@@ -134,7 +134,7 @@
 | ❌ 常见说法 | ✅ 改成 | 为什么 |
 |---|---|---|
 | *This is the third time it happens.* | *This is the third time it **has happened**.* | *the first / third time* 后面用现在完成时。 |
-| *I understand your angry.* | *I understand **why you're upset**.* | *angry* 是形容词，不能跟在 *your* 后面。*upset* 比 *angry* 缓和。 |
+| *I understand your angry.* | *I understand **why you're upset**.* | *your* 后面要接名词，*angry* 是形容词。写成 *you're angry* 语法就对了，但 *upset* 更缓和。 |
 | *We will responsible for this.* | *I'm **handling** this.* | 语法上少了 *be*。补上也不合适：*be responsible for* 可能被听成认责任。 |
 
 ## 练一练

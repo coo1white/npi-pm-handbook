@@ -31,7 +31,7 @@
 |---|---|
 | 开口 | ⭐ *Do you have five minutes? I need one decision from you today.* |
 | 事实 | *The feeder at station 1 jams three times an hour. We're making 520 units an hour, and the target is 600.* |
-| 影响和日期 | *If it isn't fixed by Friday, we can't show the full speed at the SAT on August 17.* |
+| 影响和日期 | *If it isn't fixed by Friday, we can't run at full speed at the SAT on August 17.* |
 | 试过什么 | *We cleaned the track and changed the settings. It didn't help. Supplier S has missed two visit dates.* |
 | 谁做什么决定、什么时候前 | *If they can't confirm a visit by noon tomorrow, can I spend RMB 15,000 on a local shop? Could you let me know by 5 pm today?* |
 | 顺便说一声 | *If Chen has no date by noon, I'd like to call Chen's manager this afternoon. Are you okay with that?* |
@@ -64,7 +64,7 @@ Dana 说有条件放行（conditional exit）自己批不了，周二你们一�
 | 想表达 | 英文 |
 |---|---|
 | 开口 | *Hi Alex, thanks for joining. Dana and I need one decision from you.* |
-| 事实和影响 | *A feeder jams, so the line makes 520 units an hour, not 600. We plan to fix it by Friday. If that works, nothing changes for you.* |
+| 事实和影响 | *A feeder keeps jamming, so the line is making 520 units an hour, not 600. We plan to fix it by Friday. If that works, nothing changes for you.* |
 | 两个选项 | *If it isn't fixed by Friday, we have two options. Option A is to keep the SAT on August 17, and repeat only the speed test on August 24. Option B is to move the whole SAT to August 24.* |
 | 推荐和理由 | *We recommend A. You can still check everything else on time.* |
 | 要书面决定 | *Could you email us "A" or "B" by 5 pm on Thursday, California time?* |

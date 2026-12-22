@@ -1,6 +1,6 @@
 ---
 source: core/how-to/take-over-project.md
-source_sha: b6dac1269230
+source_sha: 77fde89a466d
 ---
 
 # Take over a project midway
@@ -9,7 +9,7 @@ In the first two weeks after you take over, **find out the real status first, an
 
 **Result**: after two weeks, your boss has three things: a one-page status, the three biggest risks, and reconfirmed dates. The customer gets a version without your internal staffing and costs. Two weeks is a rule of thumb. For a small project, make it shorter.
 
-This page is about a change of project manager. For handing equipment over to the customer's local team, see [The on-site team left, and the line stopped](../../hardware/cases/handover-after-site-exit.md).
+This page is about a change of project manager. For handing equipment over to the customer's local team, see [The on-site team left, and the line stopped](../../hardware/cases/handover-after-site-exit.md) and use the [handover list](../reference/templates/handover-list.md).
 
 ## What to deliver in two weeks
 
@@ -79,7 +79,7 @@ If work on it has already started, first find out how far it has gone and how mu
 
 - There is a safety risk, the line is stopped, or user data is going wrong: stop the damage first.
 - Anything due within these two weeks: placing an order, making a payment, submitting for review.
-- A date you already know you cannot keep: tell your boss the same day, and tell the customer early that "this date is at risk, and you will have a new date on such a day". Do not give a new date you have not calculated.
+- A date you already know you cannot keep: tell your boss the same day, and tell the customer early that "this date is at risk, and you will have a new date by [day]". Do not give a new date you have not calculated.
 
 **You can change the plan when all three are true**:
 
@@ -99,39 +99,39 @@ The previous PM, you, your boss and the technical lead attend. The customer does
 | 20–35 | Go through the open issues and the changes waiting for approval: only class A, overdue, and the ones the previous PM worries about most |
 | 35–45 | Verbal promises: ask about the customer, the suppliers and the team, one group at a time |
 | 45–55 | The technical lead and your boss add to it; write down where the versions differ, and check after the meeting |
-| 55–60 | Repeat: who makes the calls from which day, until when the previous PM helps, who checks what |
+| 55–60 | Read back: who makes the calls from which day, until when the previous PM helps, who checks what |
 
 **On any given day, only one person makes the calls.** If both of you can say yes to the customer during the handover, the customer will end up with two different answers.
 
 ### A completed handover sheet
 
-A fictional project: assembly equipment with a leak-test station. The previous PM, Tom, works on it until October 16 (Friday). The numbers are illustrative.
+A fictional project: assembly equipment with a leak-test station. The previous PM, Tom, works on it until October 16, a Friday. The numbers are illustrative.
 
-| Field | Content (as of 10-16) | Verified? |
+| Field | Content (as of Oct 16) | Verified? |
 |---|---|---|
-| Who makes the calls | Tom until 10-16; the new PM from 10-19 | Yes, in the boss's notice of 10-12 |
-| Valid versions | Specification Rev.C; plan version 3, FAT (factory acceptance test) on 11-05 | Yes, confirmed in the customer's email of 9-08 |
-| Status | Tom: "Debugging is finished. The leak-test station just needs a bit more tuning." | **Does not match.** Seen on site on 10-13: 5 of 6 stations run continuously; the leak tester rejected 3 of 20 good parts |
-| Open issues | 11, of which 0 class A and 2 overdue | Yes, exported on 10-16 |
-| Changes waiting for approval | CR-006: the customer's housing is revised, and the leak-test fixture has to change with it. Waiting for the customer's approval; until then, work to Rev.C | Yes, the request email of 10-08 |
-| Verbal promises | One extra training day, free of charge. In the handover meeting Tom said "nothing". The customer brought it up on 10-14, and Tom remembered only when asked again | Yes: discussed, but nobody approved it. Reported to the boss; reply to the customer by noon on 10-20 |
-| Money | About 70% of the budget is used; 2 orders placed but not paid | **No.** Finance gives the numbers by 10-20 |
+| Who makes the calls | Tom until Oct 16; the new PM from Oct 19 | Yes, in the boss's notice of Oct 12 |
+| Valid versions | Specification Rev.C; plan version 3, FAT (factory acceptance test) on Nov 5 | Yes, confirmed in the customer's email of Sep 8 |
+| Status | Tom: "Debugging is finished. The leak-test station just needs a bit more tuning." | **Does not match.** Seen on site on Oct 13: 5 of 6 stations run continuously; the leak tester rejected 3 of 20 good parts |
+| Open issues | 11, of which 0 class A and 2 overdue | Yes, exported on Oct 16 |
+| Changes waiting for approval | CR-006: the customer's housing is revised, and the leak-test fixture has to change with it. Waiting for the customer's approval; until then, work to Rev.C | Yes, the request email of Oct 8 |
+| Verbal promises | One extra training day, free of charge. In the handover meeting Tom said "nothing". The customer brought it up on Oct 14, and Tom remembered only when asked again | Yes: discussed, but nobody approved it. Reported to the boss; reply to the customer by noon on Oct 20 |
+| Money | About 70% of the budget is used; 2 orders placed but not paid | **No.** Finance gives the numbers by Oct 20 |
 | Only one person can do it | Only Li, the controls engineer, can change the leak-test program | Yes, asked Li |
-| Handed over by / received by | Tom / the new PM, 10-16 | — |
+| Handed over by / received by | Tom / the new PM, Oct 16 | — |
 
-A software project uses the same table. Under "Valid versions", write the product definition and the released version number. Under "Status", write what works when you install the main branch. Under "Changes waiting for approval", write the Issues without a decision and the unmerged PRs (pull requests).
+A software project uses the same table. Under "Valid versions", write the product definition and the released version number. Under "Status", write what works when you install the main branch. Under "Changes waiting for approval", write the Issues without a decision and the unmerged PRs (pull requests). For what to read in the first week, see the end of the [software tutorial home page](../../software/tutorial/index.md).
 
 ### The page you deliver after two weeks (internal version)
 
-> **Status (10-23): 🟡 At risk.** 5 stations run continuously. The leak-test station still rejects good parts.
+> **Status (Oct 23): 🟡 At risk.** 5 stations run continuously. The leak-test station still rejects good parts.
 >
 > **The three biggest risks**
 >
-> 1. The root cause of the false rejects at the leak tester is not known, and FAT may fail. Li gives the root cause by 10-26.
-> 2. The customer has not approved CR-006, so the new fixture cannot be ordered. If it is not approved by 10-26, the fixture will not arrive before FAT, and we will need a second acceptance test. We need the boss to call them and push.
-> 3. Only Li can change the leak-test program. If Li takes leave, it stops. Teach a second person by 10-28.
+> 1. The root cause of the false rejects at the leak tester is not known, and FAT may fail. Li gives the root cause by Oct 26.
+> 2. The customer has not approved CR-006, so the new fixture cannot be ordered. If it is not approved by Oct 26, the fixture will not arrive before FAT, and we will need a second acceptance test. We need the boss to call them and push.
+> 3. Only Li can change the leak-test program. If Li takes leave, it stops. Teach a second person by Oct 28.
 >
-> **Dates**: internal pre-acceptance 10-23 → 10-28. FAT stays on 11-05, and the buffer before it drops from 5 days to 2. Li re-estimated the time, and the boss agreed on 10-23.
+> **Dates**: internal pre-acceptance Oct 23 → Oct 28. FAT stays on Nov 5, and the buffer before it drops from 5 days to 2. Li re-estimated the time, and the boss agreed on Oct 23.
 
 ## If the previous PM has left and cannot be reached
 

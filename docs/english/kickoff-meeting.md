@@ -11,13 +11,13 @@ Falcon 线（虚构项目）开工第二天，2026 年 5 月 12 日，周二。�
 | 要定的 | 你提出的版本 |
 |---|---|
 | 范围 | 做：4 条线（每条 6 个工站）、安装、培训、接入 MES。不做：厂房的电、气、网络施工，改客户的 MES |
-| 验收 | UPH ≥ 600：连续跑 4 小时，含停机。直通率（FPY）≥ 99%：500 片真实物料，返工的不算过，来料不良单列。Cpk ≥ 1.33：50 片 |
+| 验收 | UPH ≥ 600：连续跑 4 小时，含停机，只数良品。直通率（FPY）≥ 99%：500 片真实物料，返工的不算过，来料不良单列。Cpk ≥ 1.33：50 片 |
 | 首条线节点 | DR 5/29 · FAT 7/17 · 出货 7/24 · SAT 8/14 · 量产 8/28 |
 | 要客户准备 | 现场条件表 5/22 · 500 片真实物料 7/3 |
 | 批变更 | 会上问清：谁能批，多少钱以内，动节点归谁批 |
 
 !!! warning "先和团队算过，再提 UPH 的测法"
-    节拍正好 6 秒，一停机就不到 600。含停机还要 600，按 OEE 85% 算，节拍要做到 6 × 0.85 = 5.1 秒。做不到就别在会上提。
+    节拍正好 6 秒，一停机就不到 600。含停机、只数良品还要 600，按 OEE 85% 倒推，节拍要做到 6 × 0.85 = 5.1 秒，见[算例](../hardware/reference/metrics.md#uph-oee-example)。做不到就别在会上提。
 
 ## 目标
 
@@ -50,7 +50,7 @@ Falcon 线（虚构项目）开工第二天，2026 年 5 月 12 日，周二。�
 
 | 想表达 | 英文 |
 |---|---|
-| UPH | *For UPH, we'll run the line for four hours, including stops. The target is 600 an hour, so that's 2,400 parts.* |
+| UPH | *For UPH, we'll run the line for four hours, including stops. We only count good parts. The target is 600 an hour, so that's 2,400 good parts.* |
 | 直通率 | *For first-pass yield, we'll run 500 real parts. Reworked parts don't count as good. We'll list bad incoming parts separately, and they don't count either way.* |
 | 写下来，双方签 | *I'll send you the draft by 5 pm on Friday, May 15, factory time. Can we both sign the final version by Friday, June 5?* |
 
@@ -90,7 +90,7 @@ Falcon 线（虚构项目）开工第二天，2026 年 5 月 12 日，周二。�
 
 **粗体**是你说的话。介绍和范围已经过完，从指标开始。
 
-> **PM:** **Next is acceptance. For UPH, we'll run the line for four hours, including stops. The target is 600 an hour, so that's 2,400 parts. Are you OK with that?**
+> **PM:** **Next is acceptance. For UPH, we'll run the line for four hours, including stops. We only count good parts. The target is 600 an hour, so that's 2,400 good parts. Are you OK with that?**
 >
 > **Dana:** Yes. But we also need fast changeover.
 >
@@ -112,9 +112,9 @@ Falcon 线（虚构项目）开工第二天，2026 年 5 月 12 日，周二。�
 >
 > **PM:** **5 pm on May 25 works for us. Dana, who can approve a change to the cost or the dates?**
 >
-> **Dana:** I can approve up to 10,000 RMB if the dates don't move. For anything else, it's our product owner.
+> **Dana:** I can approve up to RMB 10,000 if the dates don't move. For anything else, it's our product owner.
 >
-> **PM:** **Got it. We can't start a change without written approval, from you or your product owner. Now let me recap. Dana, you'll get us the 500 parts by July 3. Ken, you'll send the site form by 5 pm on May 25. On Friday, I'll reply on the changeover time by noon and send the draft acceptance criteria by 5 pm. We'll meet every Wednesday at 3 pm, factory time. Dana, Ken, is that right?**
+> **PM:** **Got it. We can't start a change without written approval, from you or your product owner. Now let me recap. Dana, you'll get us the 500 parts by July 3. Ken, you'll send the site form by 5 pm on May 25. On Friday, I'll get back to you on the changeover time by noon and send the draft acceptance criteria by 5 pm. We'll meet every Wednesday at 3 pm, factory time. Dana, Ken, is that right?**
 >
 > **Dana and Ken:** Yes, that's right.
 >

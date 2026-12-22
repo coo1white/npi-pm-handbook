@@ -4,7 +4,7 @@
 
 ## 情境
 
-周三 14:20，2 号线连续 3 件溢胶（glue overflow），到了和客户约定的停线标准：**连续 3 件不良，或 1 小时内累计 5 件不良**。你停了线。原因还不知道，但 14:50 前要通知 A 客户，然后按时更新，直到复线。
+周三 14:20，2 号线连续 3 件溢胶（glue overflow），到了和客户约定的停线标准：**连续 3 件不良，或 1 小时内累计 5 件不良，只算同一道工序、同一种不良**。你停了线。原因还不知道，但 14:50 前要通知 A 客户，然后按时更新，直到复线。
 
 A 客户的项目经理在欧洲，比工厂晚 5 小时（冬令时晚 6 小时）；他们的质量工程师在现场。数字都是示意，时间线如下（日期按 2027 年日历）：
 
@@ -38,7 +38,7 @@ A 客户的项目经理在欧洲，比工厂晚 5 小时（冬令时晚 6 小时
 
 **电话版**（约 30 秒，说完停下来听客户问。文字里写 14:20，口头说 *two-twenty*）：
 
-> *Hi, this is [Name] from the factory. Line 2 is down. It stopped at 2:20 our time, about 15 minutes ago. We found glue overflow on three units in a row. About 100 units may be affected. That's everything we made since the last good check. They're all on hold, and none have shipped. We don't know the cause yet. I'll send you this in writing in ten minutes. The next update is at 10:30 your time.*
+> *Hi, this is [Name] from the factory. Line 2 is down. It stopped at 2:20 our time, about 15 minutes ago. We found glue overflow on three units in a row. About 100 units may be affected. That's everything we've made since the last good check. They're all on hold, and none have shipped. We don't know the cause yet. I'll send you this in writing in ten minutes. The next update is at 10:30 your time.*
 
 **即时消息版**（挂了电话就发，客户能直接转给老板）：
 
@@ -86,7 +86,7 @@ A 客户的项目经理在欧洲，比工厂晚 5 小时（冬令时晚 6 小时
 | 请他复述 | *Can you tell me what you'll do first?* |
 | 换班交接 | *The line restarted at 5:30. We changed one thing: the glue needle at station 3.* |
 | | *These 100 units are on hold. Don't use them.* |
-| | *Check every unit for glue overflow. If you find a bad one, call me. If you find three in a row, or five in one hour, stop the line.* |
+| | *Check every unit for glue overflow. If you find a bad one, call me. If you find three in a row with glue overflow, or five in one hour, stop the line.* |
 
 ### 5. 复线通知
 
@@ -152,10 +152,10 @@ A 客户的项目经理在欧洲，比工厂晚 5 小时（冬令时晚 6 小时
     参考说法：*Line 1 is down. It stopped at 3:10 our time. We found three units in a row with missing screws. About 50 units may be affected. They're all on hold, and none have shipped. We don't know the cause yet. The next update is at 11:00 your time.*
 
 ??? question "2. 改错：The line is stop because three continuous defects, we will recover soon."
-    参考说法：*We stopped the line because we found three bad units in a row. I can't give you a restart time yet. The next update is at 15:30 ICT / 10:30 CEST.*（*stopped*、*in a row*；两句话不能只用逗号连；*soon* 换成确定的更新时间）
+    参考说法：*We stopped the line because we found three units in a row with the same defect. I can't give you a restart time yet. The next update is at 15:30 ICT / 10:30 CEST.*（*stopped*、*in a row*；两句话不能只用逗号连；*soon* 换成确定的更新时间）
 
 ??? question "3. 夜班技术员来接班。交接三件事：换过 3 号站针头；红箱里的不能用；到停线标准就停。"
-    参考说法：*We changed the glue needle at station 3. Don't use the units in the red box. If you find three bad units in a row, or five in one hour, stop the line.* 最后加一句：*Can you tell me what you'll check first?*
+    参考说法：*We changed the glue needle at station 3. Don't use the units in the red box. If you find three units in a row with the same defect, or five in one hour, stop the line.* 最后加一句：*Can you tell me what you'll check first?*
 
 ## 相关
 

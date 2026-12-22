@@ -13,12 +13,15 @@
 | 开场 | *Let's get started. The goal of today's meeting is to …* |
 | 确认议程 | *We have three items today: the schedule, the top issues, and one decision we need from you.* |
 | 拉回主题 | *That's a good point. Can we take it offline and come back to the agenda?* |
+| 先搁置，以后再谈 | *Let's park this for now and come back to it on Thursday.* |
 | 控制时间 | *We have five minutes left, so let me go through the action items.* |
 | 打断对方 | *Sorry to jump in. Can I ask a quick question about that?* |
 | 没听懂，请对方慢一点 | *Sorry, I didn't catch that. Could you say it again, a bit more slowly?* |
 | 线上会议听不清 | *Sorry, you're breaking up. Could you say that again, please?* |
 | 还是听不清，请对方打字 | *Could you type that in the chat, please? I want to get it right.* |
 | 收尾 | *To recap: … Did I miss anything?* |
+
+搁置（*park*）的议题在纪要里单列一行，写明哪天再谈，别让它丢了。这张待议清单英文叫 *parking lot*。
 
 没听懂就不要先说 *yes* 或 *OK*，对方会当成你同意了。抢话、冷场怎么处理，见[主持英文客户会议](../how-to/english-customer-meeting.md)。
 
@@ -29,6 +32,7 @@
 | 正常 | *We're on track for FAT on July 17.* |
 | 有风险 | *SAT is still planned for the 15th, but the date is at risk. The main reason is … Our mitigation plan is …* |
 | 已延误 | *SAT will slip by three days, to the 18th. The cause is … We've added a second shift to hold the new date.* |
+| 问什么时候能好（ETA：预计到达或完成的时间） | *Can you give me an ETA on the fixture?* |
 | 数据先说 | *Yield is 98.6% against a target of 99%. The gap is mainly due to glue overflow after pressure holding.* |
 
 ## 讲问题和 FACA
@@ -39,7 +43,7 @@
 |---|---|
 | 描述现象（螺丝浮高，不是 *loose* 松动） | *We found a screw that wasn't fully seated on 12 out of 2,000 units. That's 0.6%, all from station 2.* |
 | 围堵 | *We've quarantined the suspect lot and are doing 100% inspection.* |
-| 根因：为什么发生 | *The screwdriver bit was worn, so it slipped and didn't drive the screw all the way down. The machine had no bit life counter, so nobody knew the bit was due for a change.* |
+| 根因：为什么发生 | *The screwdriver bit was worn, so it slipped and didn't drive the screw all the way down. The machine had no bit-life counter, so nobody knew the bit was due for a change.* |
 | 根因：为什么没拦住 | *The machine didn't catch it because it only checked the final torque, not the torque curve. When the bit slips, the final torque can still look normal.* |
 | 对策 | *We made two changes. The machine now stops at 20,000 cycles until the bit is changed. It also checks the torque curve on every screw.* |
 | 验证 | *After the fix, we ran 5,000 units over three days and didn't see the problem again.* |
@@ -58,10 +62,15 @@
 | 场景 | 英文 |
 |---|---|
 | 确认理解 | *Just to make sure I understand, you'd like us to … Is that correct?* |
+| 问对方最在意什么 | *What's your main concern with this option: the cost or the lead time?* |
+| 对方只给结论，先问清顾虑 | *Which part is the concern: cycle time, cost, or floor space?* |
+| 问日期能不能提前 | *Can we move the FAT date up by a week?* |
 | 不能当场答应 | *Let me check with the team and get back to you by noon tomorrow, your time.* |
 | 做不到，给替代 | *We can't start the build a full week earlier. We'd have to skip fixture validation. What we can do is ship 50 units four days early. Would that work for you?* |
 | 超出范围 | *This is outside the original scope, so we'd handle it as a change. We'll send you the cost and schedule impact by Wednesday. We'll start once you approve it in writing.* |
 | 问题在来料（客户指定或提供的料） | *The data points to the incoming material. Let me show you what we found. Could your SQE team follow up with the supplier? In the meantime, we'll keep screening the parts.* |
+
+客户常把「提前」说成 *pull in*，把「推后」说成 *push out*：*Can you pull in the build by a week?* 就是问 build 能不能提前一周。没算过，先回「不能当场答应」那句；算完做不到，用「做不到，给替代」那句。
 
 超出范围时不要先说 *We're happy to support it*，客户会当成你答应了。先给影响，书面批准后再动手，见[管好一次变更](../how-to/change-control.md)。料是我方采购的，就自己去追供应商，不要推给客户的 SQE（供应商质量工程师）。
 

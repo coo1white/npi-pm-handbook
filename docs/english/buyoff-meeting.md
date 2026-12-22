@@ -10,7 +10,7 @@ Falcon 线（虚构项目）做厂内验收（FAT, Factory Acceptance Test），
 
 | 项目 | 目标 | 实测 | 怎么算的 | 结果 |
 |---|---|---|---|---|
-| UPH | ≥ 600 | 608 | 连续 4 小时产出 2,432 片，含停机（用我方仿制件） | 过 |
+| UPH | ≥ 600 | 608 | 连续 4 小时做出良品 2,432 片，含停机（用我方仿制件） | 过 |
 | 直通率 FPY | ≥ 99.0% | 99.2% | 客户真实物料 500 片，3 片来料超差单列；493 ÷ 497 | 过 |
 | 锁付扭力 Cpk | ≥ 1.33 | 1.52 | 50 片 | 过 |
 | 胶线宽度 Cpk | ≥ 1.33 | 1.21 | 50 片，都在规格内，但余量不够 | **没过** |
@@ -40,7 +40,7 @@ Falcon 线（虚构项目）做厂内验收（FAT, Factory Acceptance Test），
 
 | 想表达 | 英文 |
 |---|---|
-| 过了，带上数字来源 | *UPH: the target is 600. We measured 608. That's 2,432 parts in four hours, including stops. It passes.* |
+| 过了，带上数字来源 | *UPH: the target is 600. We measured 608. That's 2,432 good parts in four hours, including stops. It passes.* |
 | 说清用的什么料 | *We used our own sample parts for UPH, and your real parts for yield.* |
 | 没过 | ⭐ *Glue width Cpk: the target is 1.33. We measured 1.21. It doesn't pass.* |
 | 确认再往下走 | *Are you OK with this one? Great, let's move on.* |
@@ -133,9 +133,9 @@ Falcon 线（虚构项目）做厂内验收（FAT, Factory Acceptance Test），
 > | Open item | Glue width Cpk is 1.21 (50 parts). The target is 1.33. |
 > | Risk | If the Cpk stays low, the glue width may go out of spec in production |
 > | Action | Replace the nozzle and run 50 more real parts |
-> | Owner | Li, Equipment Supplier T |
+> | Owner | Li, Equipment maker T |
 > | Due date | Wednesday, July 29 |
-> | Closing condition | Cpk ≥ 1.33 on 50 real parts, and Customer A confirms by email |
+> | Closure criteria | Cpk ≥ 1.33 on 50 real parts, and Customer A confirms by email |
 > | Until closed | The dispensing station does not ship |
 >
 > I accept the FAT result with the open item and the risk above.
@@ -152,7 +152,7 @@ Falcon 线（虚构项目）做厂内验收（FAT, Factory Acceptance Test），
 | 验收标准 | acceptance criteria | 复数，单数是 *criterion* |
 | 有条件签字 | conditional sign-off, sign with open items | 后一种更口语 |
 | 遗留项 | open item, punch list item | *punch list* 是遗留项清单 |
-| 关闭标准 | closing condition | 看到什么数据就能关 |
+| 关闭标准 | closure criteria | 看到什么数据就能关。*criteria* 是复数 |
 | 规格内 / 超差 | in spec / out of tolerance | |
 | 余量 | margin | 离规格边界还有多远 |
 | 磨损的喷嘴 | worn nozzle | |

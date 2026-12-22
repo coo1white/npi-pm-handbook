@@ -1,6 +1,7 @@
 ---
 source: core/reference/templates/risk-report.md
-source_sha: 5efb5f7d924b
+source_sha: 9d68c1c7cd0b
+description: "Mass-production risk report template in English: conclusion, current performance, risk register, open issues, spare parts and wear parts, risk acceptance."
 ---
 
 # Mass-production risk report template
@@ -14,6 +15,7 @@ For how to score, how to conclude and completed examples, see [Write a mass-prod
 |---|---|---|---|---|---|
 
 ## 1. Conclusion
+This gate: ☐ Start of production (compare with the week 1 target of the ramp-up plan)  ☐ Full output (compare with the contract targets)
 ☐ Ready for mass production (MP)  ☐ Ready for MP with conditions (see below)  ☐ Not recommended for MP
 
 Basis (one or two sentences; give the source and the time for every number):
@@ -26,7 +28,7 @@ Conditions (risks with a medium residual level, one per row):
 
 ## 2. Current Performance
 Data source: ____  As of: ____
-| Metric | Target | Last 7 days | Met? |
+| Metric | Target of this gate | Last 7 days (if fewer, write how many) | Met? |
 |---|---|---|---|
 | UPH | | | |
 | Yield | | | |
@@ -43,7 +45,7 @@ The residual score counts only actions that are in place and have evidence
 Sort by residual level, highest first
 
 ## 4. Open Issues (from the MIL, as of ____)
-| MIL ID | Issue | Severity A/B/C | Temporary action | Owner | Planned close date | Matching risk # |
+| MIL ID | Issue | Severity (class A/B/C) | Temporary action | Owner | Planned close date | Matching risk # |
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
@@ -55,7 +57,7 @@ Sort by residual level, highest first
 ## 6. Risk Acceptance and Sign-off
 To be filled in by the decision maker (one person):
 ☐ I agree to proceed according to the conclusion in section 1  ☐ I do not agree; reason: ____
-Risks accepted in writing (numbers from section 3): ____  Valid until: ____
+Risks accepted in writing (numbers from section 3) and issues carried through the gate (MIL IDs from section 4): ____  Valid until: ____
 
 | Role | Name | Date |
 |---|---|---|

@@ -1,9 +1,10 @@
 ---
 source: english/follow-up-email.md
-source_sha: 6c57660dc2eb
+source_sha: f8a6f670112a
+description: "How to chase a customer who does not reply: subject lines, phrases that get firmer with each email, and example emails up to copying their boss."
 ---
 
-# The customer keeps not replying: chase by email and get a clear answer
+# The customer is not replying: chase by email and get a clear answer
 
 > Category: email · Added: 2026-12-22
 
@@ -136,7 +137,7 @@ Write **the reader's** local time, and say where. Do not write *EOD* (end of day
 |---|---|---|
 | follow up on | Ask again about something | *I'm following up on my email of March 1.* |
 | heads-up | A friendly warning in advance | |
-| copy, cc | Also send the email to someone | *I'll copy Alex.* / *Alex is in cc.* |
+| copy, cc | Also send the email to someone | *I'll copy Alex.* / *Alex is cc'd.* |
 | written answer | An answer you can keep | An email that says "A" is enough |
 
 ## Common mistakes
@@ -146,7 +147,7 @@ Write **the reader's** local time, and say where. Do not write *EOD* (end of day
 | *Please kindly reply.* | *Please reply by Wednesday.* | *Please* and *kindly* say the same thing. Keep *please*, and use the space for a date. |
 | *Dear Sir,* | *Hi Dana,* / *Hello,* | If you know the name, write it. *Sir* also guesses the person's gender. If you do not know the name, use *Hello,*. |
 | *Please reply as soon as possible.* | *Please reply by 5 pm on Wednesday, March 3, California time.* | Without a date, it goes to the end of the reader's list. |
-| *I remind you to reply.* | *I'm following up on …* / *Just a reminder: we need your answer by Friday.* | The grammar is fine, but it sounds like a boss talking to staff. |
+| *I remind you to reply.* | *I'm following up on …* / *Just a reminder: we need your answer by Friday.* | The grammar is fine, but it sounds like a boss telling off staff. |
 | *Please give me your feedback.* (when you need a decision) | *Please reply "A" or "B".* | *Feedback* is an opinion, not a decision. If you need a decision, say what to choose from. |
 
 ## Practice
