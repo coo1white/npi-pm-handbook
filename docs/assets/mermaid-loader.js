@@ -19,6 +19,8 @@
   /* 图里写了 excludes weekends，mermaid 给每个周末画一条竖条，颜色写死浅灰，深色模式下条外的浅色字压在上面看不清。
      颜色在 theme.css 里，深浅各一个：深色模式要更淡，各种阶段底色上的字才都够 4.5:1 */
   ganttCSS += ".exclude-range{fill:var(--hb-weekend)}";
+  /* 条上的字是白色，mermaid 默认的红底、紫底太亮：对比度只有 4.0 和 3.0。换成同色系深一点的，5.0 和 5.0（要求 4.5） */
+  ganttCSS += ".crit0,.crit1,.crit2,.crit3{fill:#d32f2f}.task0,.task1,.task2,.task3{fill:#5f66c5}";
   var config, ready;
 
   function load() {
@@ -44,6 +46,8 @@
       fn: function (root) {
         var box = root.querySelector(".scroll");
         var name = /^zh/.test(document.documentElement.lang) ? "图表，可以左右滚动" : "Diagram, scrolls sideways";
+        var title = box.querySelector("title"); // 图里写的 accTitle
+        if (title && title.textContent) name = title.textContent + (/^zh/.test(document.documentElement.lang) ? "。" : ". ") + name;
         new ResizeObserver(function () {
           var on = box.scrollWidth > box.clientWidth;
           [["tabindex", "0"], ["role", "region"], ["aria-label", name]].forEach(function (a) {

@@ -566,9 +566,11 @@ const inQ = () => record({ settings: { newPerDay: 10, scope: ["q"] } });
 function refsOk(a) {
   const ids = [...a.d.querySelectorAll("[id]")].map((n) => n.id);
   a.root.querySelectorAll("[id]").forEach((n) => assert.equal(ids.filter((i) => i === n.id).length, 1, "重复的 id：" + n.id));
-  a.root.querySelectorAll("[aria-labelledby], [aria-describedby]").forEach((n) => {
-    const t = a.d.getElementById(n.getAttribute("aria-labelledby") || n.getAttribute("aria-describedby"));
-    assert.ok(t && a.root.contains(t) && t.textContent.trim(), n.outerHTML.slice(0, 120));
+  for (const attr of ["aria-labelledby", "aria-describedby"]) a.root.querySelectorAll("[" + attr + "]").forEach((n) => {
+    for (const id of n.getAttribute(attr).split(" ")) {
+      const t = a.d.getElementById(id);
+      assert.ok(t && a.root.contains(t) && t.textContent.trim(), n.outerHTML.slice(0, 120));
+    }
   });
 }
 test("只用键盘走完各种题：焦点每一步都在新内容上，不会掉回页首", async () => {
@@ -619,6 +621,45 @@ test("判分结果加进早就在页面上的播报区", async () => {
     assert.equal(live.textContent, (right ? "答对了。" : "不对。") + "答案：" + q.answer.join("、"));
   }
 });
+test("焦点到题干时，第几题、单选还是多选也念得到", async () => {
+  const said = (a) => a.d.activeElement.getAttribute("aria-describedby").split(" ").map((id) => a.d.getElementById(id).textContent);
+  for (const [type, name] of [["single", "单选"], ["multi", "多选"], ["open", "开放题"]]) for (const prefix of ["", name + "："]) { // 题干自己写了题型的，不再念一遍
+    const data = (d) => { d = only(type)(d); d.questions.forEach((q) => { q.stem = prefix + "怎么办？"; }); return d; };
+    const a = await open({ data }), n = await a.practice([type]); a.start();
+    assert.deepEqual(said(a), prefix ? ["1 / " + n] : ["1 / " + n, name]);
+  }
+  const a = await open({ store: record({ settings: { newPerDay: 10, scope: ["c"] } }) }); a.click("开始复习");
+  assert.deepEqual(said(a), ["1 / 10", "自测卡 · " + DATA.decks[a.current().deck]]);
+});
+test("首页改设置、清空记录后，新的数字进播报区；播报区不跟着重画，开始做题就清掉", async () => {
+  const a = await open({ store: inQ() }), live = a.d.querySelector(".qz-live");
+  assert.ok(live.getAttribute("role") === "status" && !a.root.contains(live));
+  assert.equal(live.textContent, "", "刚打开页面时不念");
+  let timers = new Map(), last = 0; // 自己管定时器，不真等
+  a.w.setTimeout = (f) => { timers.set(++last, f); return last; }; a.w.clearTimeout = (i) => { timers.delete(i); };
+  const now = (sel) => { assert.equal(a.d.querySelector(".qz-live"), live); return a.root.querySelector(sel).textContent; };
+  a.set(a.root.querySelector("select"), "20");
+  assert.match(live.textContent, /学 20 张新的/); assert.equal(live.textContent, now(".qz-big"));
+  a.set(a.root.querySelector('input[name="scope"][value="c"]'), true); assert.equal(live.textContent, now(".qz-big"));
+  assert.equal(timers.size, 1, "前一句的定时器要取消，不然会把后一句提前清掉");
+  timers.forEach((f) => f()); assert.equal(live.textContent, "", "念完清掉，往下逐行读时不会再听到一遍");
+  a.set(a.root.querySelector("select"), "10"); assert.match(live.textContent, /学 10 张新的/);
+  a.click("开始复习"); assert.equal(live.textContent, "");
+  a.answerNow(false); a.click("结束"); a.click("回到首页"); assert.equal(live.textContent, "");
+  a.click("清空记录"); assert.match(live.textContent, /^题库做过 0 /); assert.equal(live.textContent, now(".qz-stats p"));
+});
+test("待校验、AI 已核对的题（选择题、开放题都一样），答完后正文里写明是什么意思，不只在鼠标提示里；已校验的不写", async () => {
+  const notes = { zh: { "待校验": /待校验：AI 出题/, "AI 已核对": /AI 已核对：新题/, "已校验": null },
+    en: { "Not yet verified": /Not yet verified: Written/, "Checked by AI": /Checked by AI: New question/, "Verified": null } };
+  for (const lang of ["zh", "en"]) for (const type of ["single", "open"]) for (const [status, want] of Object.entries(notes[lang])) {
+    const a = await open({ lang, data: (d) => { d.questions = d.questions.filter((q) => q.type === type).slice(0, 1).map((q) => ({ ...q, status })); return d; } });
+    await a.practice([type]); a.start();
+    for (const w of Object.values(notes[lang])) if (w) assert.doesNotMatch(a.text(), w);
+    a.answerNow(true);
+    const text = a.root.querySelector(".qz-explain:not([role=status])").textContent;
+    for (const w of Object.values(notes[lang])) if (w) (w === want ? assert.match : assert.doesNotMatch)(text, w);
+  }
+});
 test("多选题选没选中，读屏能知道；选项这一组的名字就是题干", async () => {
   const a = await open({ data: only("multi") }); await a.practice(["multi"]); a.start();
   const b = a.root.querySelector(".qz-opt"), pressed = () => b.getAttribute("aria-pressed");
@@ -652,6 +693,18 @@ test("英文题的题干和选项标明是英文", async () => {
     const a = await open({ data: (d) => { d.questions = d.questions.filter((q) => q.lang === lang && q.type === "single"); return d; } });
     await a.practice(["single"]); a.start();
     a.root.querySelectorAll(".qz-stem, .qz-opt").forEach((n) => assert.equal(n.getAttribute("lang"), lang === "en" ? "en" : null));
+  }
+});
+test("中文站里整段英文的卡片背面、面试官追问标明是英文，中文的不标", async () => {
+  const han = /[\u4e00-\u9fff]/;
+  for (const english of [true, false]) {
+    let a = await open({ store: cardsOnly(5), data: (d) => { d.cards = d.cards.filter((c) => c.deck === "english" && !han.test(c.back) === english); return d; } });
+    a.click("开始复习"); a.answerNow();
+    assert.equal(a.root.querySelector(".qz-back").getAttribute("lang"), english ? "en" : null);
+    a = await open({ data: (d) => { d.questions = d.questions.filter((q) => q.type === "single" && !han.test(q.followup) === english); return d; } });
+    await a.practice(["single"]); a.start(); const q = a.answerNow(true);
+    const said = [...a.root.querySelectorAll(".qz-explain span")].find((n) => n.textContent === q.followup);
+    assert.equal(said.getAttribute("lang"), english ? "en" : null);
   }
 });
 test("没存上的提示：换题时不重建，读屏不会每题念一遍", async () => {

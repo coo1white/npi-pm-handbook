@@ -9,7 +9,7 @@ import unittest
 from mkdocs.config import load_config
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts"))
-from lang_hook import mark, mark_zh  # noqa: E402
+from lang_hook import mark, mark_blocks, mark_runs, mark_zh, on_config  # noqa: E402
 
 
 class Lang(unittest.TestCase):
@@ -45,6 +45,31 @@ class Lang(unittest.TestCase):
         self.assertEqual(mark("<ul><li>中文<li>We are on track.</ul><p>a<br>b</p>"),
                          '<ul><li>中文<li lang="en">We are on track.</ul><p>a<br>b</p>')
 
+    def test_a_long_english_run_inside_a_chinese_sentence(self):
+        self.assertEqual(mark_runs("<summary>❌「We will fix it later.」错在哪</summary>"),
+                         '<summary>❌「<span lang="en">We will fix it later.</span>」错在哪</summary>')
+        self.assertEqual(mark_runs('<p>问：<a href="#a b c d e">Do your lines &amp; ours match now?</a></p>'),
+                         '<p>问：<a href="#a b c d e"><span lang="en">Do your lines &amp; ours match now?</span></a></p>')
+
+    def test_short_runs_code_and_marked_text_are_not_wrapped(self):
+        for html in ("<p>中文 with some English words</p>", "<p>先看 FAT SAT OEE UPH DFM FACA 几个词</p>",
+                     "<p>运行 <code>one two three four five six</code></p>", "<pre><code>one two three four five six</code></pre>",
+                     '<p>他说 <em lang="en">we will fix it later today</em></p>', "<!-- one two three four five six -->"):
+            self.assertEqual(mark_runs(html), html)
+
+    def test_english_letters_in_code_blocks_but_not_commands(self):
+        letter = "Subject: Line 2 stopped\n\nHi Lee,\n\nLine 2 stopped at 10:20 because the air pressure dropped. We are checking it now and will write again at noon."
+        self.assertEqual(mark_blocks(f"<pre><span></span><code>{letter}</code></pre>"), f'<pre lang="en"><span></span><code>{letter}</code></pre>')
+        words = "one two three four five six seven eight nine ten " * 3
+        for code in (f"git fetch origin\n{words}", f'<span class="nb">{words}</span>', f"{words} 中文", "one two three"):
+            self.assertEqual(mark_blocks(f"<pre><code>{code}</code></pre>"), f"<pre><code>{code}</code></pre>")
+
+    def test_link_titles_written_by_extensions_follow_the_site(self):
+        root = pathlib.Path(__file__).resolve().parents[2]
+        for name, expected in (("mkdocs.yml", "本节链接"), ("mkdocs.en.yml", None)):
+            config = on_config(load_config(str(root / name)))
+            self.assertEqual(config.mdx_configs["toc"].get("permalink_title"), expected)
+
     def test_chinese_on_an_english_page(self):
         zh = '<span lang="zh">{}</span>'.format
         self.assertEqual(mark_zh("<td>8D 问题解决法</td><td>蜂群 / 并行代理</td>"), f"<td>8D {zh('问题解决法')}</td><td>{zh('蜂群 / 并行代理')}</td>")
@@ -55,7 +80,7 @@ class Lang(unittest.TestCase):
         root = pathlib.Path(__file__).resolve().parents[2]
         for name in ("mkdocs.yml", "mkdocs.en.yml"):
             self.assertEqual(set(load_config(str(root / name))["hooks"]),
-                             {f"scripts/{x}.py" for x in ("qb/hook", "counts_hook", "seo_hook", "lang_hook")}, name)
+                             {f"scripts/{x}.py" for x in ("qb/hook", "counts_hook", "seo_hook", "lang_hook", "search_hook")}, name)
 
     def test_chinese_outside_the_text_is_left_alone(self):
         for html in ('<a title="中文 > 英文" href="#a">x</a>', "<!-- 中文 -->", "<p>Plain English — “quoted”</p>"):

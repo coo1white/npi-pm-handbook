@@ -43,6 +43,7 @@ hooks:
   - scripts/counts_hook.py   # 首页的步数、篇数、题数、卡数，写成 {{ count.… }}，构建时数
   - scripts/seo_hook.py  # 每页的描述、译文互指、分享信息、语言菜单
   - scripts/lang_hook.py # 中文页里整段的英文标 lang="en"，英文页里的汉字标 lang="zh"，读屏软件才会换语音
+  - scripts/search_hook.py # 只管中文站：把搜索索引和查询里的句子切成词，句子中间的词才搜得到
 
 # 语言切换：中文站（默认）和英文站是两次独立构建，见 mkdocs.en.yml
 # docs_dir 给 scripts/seo_hook.py 找译文用（同路径的 .md），locale 给 og:locale 用

@@ -245,6 +245,30 @@ class Markdown(Case):
         self.bad("<p><code>a</p><p>- [ ] 看不到了</p>", "没有闭合")
 
 
+class TableHeads(Case):
+    def row(self, *cells, tag="th"):
+        return "<table><thead><tr>" + "".join(f"<{tag}>{c}</{tag}>" for c in cells) + "</tr></thead><tbody><tr><td></td><td>1</td></tr></tbody></table>"
+
+    def test_empty(self):
+        for first in ("", " ", "&nbsp;", "\u200b", "<br>", "<strong></strong>", '<img src="/assets/x.png" alt="">',
+                      '<span class="twemoji"><svg><title>图</title><path/></svg></span>'):
+            self.bad(self.row(first, "网页", "Anki"), "表头有空格子：|  | 网页 | Anki |")
+        self.bad(self.row("项目", ""), "表头有空格子：| 项目 |  |")
+        self.bad(self.row("", ""), "表头有空格子：|  |  |")
+        self.bad("<table><tr><th></th><td>1</td></tr></table>", "表头有空格子")            # 竖着的表头
+        self.bad(self.row("甲", "乙") + self.row("", "丙"), "表头有空格子：|  | 丙 |")      # 只报有问题的那张
+
+    def test_good(self):
+        """正文里的空格子（留给人填的）、只有代码或带说明的图的表头，都不算。"""
+        for first in ("对比项", "#", "%", "<code>Cpk</code>", "<strong>项</strong>", '<img src="/assets/x.png" alt="图">',
+                      '<span aria-label="勾选"></span>'):
+            self.ok(self.row(first, "网页"))
+        self.ok(self.row("", "", tag="td"))
+        self.ok("<table><tr><th>甲<table><tr>乙<td></td></tr></table></th></tr></table>")   # 表里套表，不能崩
+        self.ok('<table><tr><th aria-label="勾选"></th></tr></table>')
+        self.ok("<table><tr><th>甲</th></tr></table><p></p><table><tr><td></td></tr></table>")
+
+
 class Main(Case):
     def run_main(self, tree):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(out):
