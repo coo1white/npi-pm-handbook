@@ -1,6 +1,6 @@
 ---
 source: software/reference/index.md
-source_sha: 4abec4d14493
+source_sha: b6ac32af06cd
 ---
 
 # Reference
@@ -10,11 +10,13 @@ Templates, checklists and comparison tables. Ready to use. These pages do not ex
 | Use | Page |
 |---|---|
 | Write a one-page product definition before work starts | [Product definition template](product-definition-template.md) |
-| Check item by item before a GA (general availability) release | [Release readiness checklist](release-readiness.md) |
-| Give work to an AI agent | [Task card template](task-card-template.md) |
-| Review a PR (pull request) | [PR review checklist](pr-review-checklist.md) |
 | Write a rule file for AI agents | [AGENTS.md template](agents-md-template.md) |
-| See whether delivery is fast, stable and affordable | [Delivery metrics](delivery-metrics.md) |
+| Add five ready-to-copy checks and one command that runs them all to a repository (for developers) | [CI quality gate examples](ci-gate-examples.md) |
+| Give work to an AI agent: upfront review, writing code, writing the check summary | [Task card template for AI agents](task-card-template.md) |
+| Review a PR (pull request) | [PR review checklist](pr-review-checklist.md) |
+| Hand an unfinished line to another agent or person | [Handoff note template](handoff-template.md) |
+| Check item by item before a GA (general availability) release | [Release readiness checklist](release-readiness.md) |
+| See whether delivery is fast, stable and affordable (read this after you have shipped a few versions) | [Delivery metrics](delivery-metrics.md) |
 | Match hardware and software ideas one to one | [Hardware ↔ software crosswalk](../../core/reference/crosswalk.md) (shared core) |
 | Look up a term in Chinese and English | [Chinese–English glossary](../../core/reference/glossary.md) (shared core) |
 

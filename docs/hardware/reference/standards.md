@@ -22,11 +22,33 @@ IPC 这个协会 2025 年 6 月更名为 Global Electronics Association（全球
 | IPC-7525 | 钢网设计指南 | C 版（2021） | 少锡、桥连，钢网开孔设计 |
 | IPC-6012 | 刚性 PCB 的鉴定与性能规范 | F 版（2023）[^6012] | PCB 来料、高速板质量 |
 | IPC/WHMA-A-620 | 线缆与线束组件的要求与验收 | F 版（2025） | 线缆、线束、整机布线 |
-| IPC/JEDEC J-STD-020 | 给表面贴装器件定湿敏等级（MSL, Moisture Sensitivity Level） | F 版（2022） | 看料盘标签上的 MSL，核对回流峰值温度 |
+| IPC/JEDEC J-STD-020 | 给表面贴装器件定湿敏等级（MSL, Moisture Sensitivity Level） | F 版（2022） | 看料盘标签上的 MSL，核对器件能耐的最高回流温度 |
 | IPC/JEDEC J-STD-033 | 湿敏器件的包装、储存、使用和烘烤 | D 版（2018） | 拆封后能放多久、超时怎么烘烤；回流后器件分层、开裂 |
 | JEDEC JESD22 | 半导体器件可靠性测试方法系列 | 没有统一版本，每个方法单独编号和改版 | 可靠性测试（温循、湿热、跌落等）的方法引用 |
 
-J-STD-001 管「怎么焊」，IPC-A-610 管「焊完能不能收」，两份常常一起用。返修几次封顶，看客户和厂内规定。
+J-STD-001 主要管「怎么焊」，也写了焊点的验收要求；IPC-A-610 只管「焊完能不能收」，不规定工艺。两份互相引用，常常一起用。[^jstd] 返修几次封顶，看客户和厂内规定。
+
+### Class 1/2/3 怎么分 { #ipc-class }
+
+| 等级 | 用在什么产品上[^class] |
+|---|---|
+| Class 1 通用类 | 主要看装好后功能正常，但一样有验收标准 |
+| Class 2 专用服务类 | 要长期稳定工作，最好不中断，但中断了不算致命 |
+| Class 3 高性能类 | 必须一直能用，或者一叫就得能用，停机不能接受，例如生命维持设备 |
+
+- 等级越高，要求越严。Class 1 都算不良的，Class 2、3 一定也是不良；Class 1 能收的，Class 3 不一定能收。
+- **等级由客户定**，写进合同或图纸。客户没定、双方也没写明的，标准允许制造方自己定，所以开工前要问清。
+
+## 静电防护（ESD） { #esd }
+
+SOP 里写的防静电手环、工站接地，这类要求常见的依据是下面两份。客户或厂规另有写法的，按客户和厂规。
+
+| 标准 | 是什么 | 现行版[^esd] | 什么时候会碰到 |
+|---|---|---|---|
+| ANSI/ESD S20.20 | 静电防护体系怎么建、怎么查，美国标准 | 2021 版 | 客户审厂、看工厂有没有静电防护认证 |
+| IEC 61340-5-1 | 同类内容的国际标准。ESD 协会说两份技术上等同；审厂认哪一份，看合同 | 第 3 版（2024-05） | 合同或客户厂规写 IEC 时 |
+
+两份都适用于耐压不低于 100 V（HBM, Human Body Model，人体放电）和 200 V（CDM, Charged Device Model，器件带电放电）的器件；更怕静电的，要另外加措施。国标 GB/T 37977.51-2023 比 IEC 第 3 版早，据经销商摘录的前言，对应 IEC 的 2016 年版，用前核对。
 
 ## 质量体系（AIAG / ASQ / 8D）
 
@@ -38,13 +60,13 @@ J-STD-001 管「怎么焊」，IPC-A-610 管「焊完能不能收」，两份常
 | AIAG-VDA FMEA | 失效模式与影响分析（2019 版用 AP 替代 RPN 排序） | 第 1 版（2019），2022 年第 2 次印刷 | DFMEA / PFMEA |
 | AIAG SPC | 统计过程控制 | AIAG 与 VDA 合编第 1 版（2026-07） | 控制图、Cpk |
 | AIAG MSA | 测量系统分析 | 第 4 版（2010） | GR&R、量具能力 |
-| ANSI/ASQ Z1.4 | 计数抽样检验程序（AQL 抽样表），美国标准 | 2003 版，2018 年确认继续有效[^z14] | IQC、OQC 抽样 |
+| ANSI/ASQ Z1.4 | 计数抽样检验程序（AQL 抽样表），美国标准 | 2003 版，2018 年确认继续有效[^z14] | 来料检验（IQC）、出货检验（OQC）抽样 |
 | ISO 2859-1 | 计数抽样检验程序（AQL 抽样表），国际标准 | 第 3 版（2026-01） | 客户图纸或检验协议写 ISO 抽样时 |
 | 8D | 八步问题解决法（起源于汽车行业，没有单一官方标准号） | 无 | 客诉、重大质量问题 |
 
 **抽样标准要写全名和年份。** Z1.4 和 ISO 2859-1 的基本抽样表同出一源，都来自已作废的美军标 MIL-STD-105。但两份各自改版：ISO 2859-1 在 2026 年出了第 3 版，Z1.4 还没有跟着改。国内常用的 GB/T 2828.1-2012 等同采用的是 ISO 2859-1 的 **1999 年版**，不是 2026 年版。[^z14]
 
-**SPC 刚换版。** 2026 年的合编版之前，用的是 AIAG 第 2 版（2005）。**同一个 Cpk，两版的算法可能不一样**：旧版用组内变差；新版的公开征求意见稿改用总变差，只算组内的那个改叫 Cwk。[^spc26] 什么时候切换由客户决定，报 Cpk 之前先问清按哪一版算。
+**SPC 刚换版。** 2026 年的合编版之前，用的是 AIAG 第 2 版（2005）。**同一个 Cpk，两版的算法可能不一样**：旧版用组内变差；新版的公开征求意见稿改用总变差，只算组内的那个改叫 Cwk。[^spc26] 什么时候切换由客户决定，报 Cpk 之前先问清按哪一版算。本手册没写明的都按旧版，对照表和算例见[质量工具速查](quality-tools.md#cpk-example)。
 
 ## 项目管理
 
@@ -73,7 +95,7 @@ J-STD-001 管「怎么焊」，IPC-A-610 管「焊完能不能收」，两份常
 - GB/T 16855.1-2025 等同采用 ISO 13849-1:2023
 - GB/T 5226.1-2019 等同采用 IEC 60204-1:2016，不含 2021 年的修改单
 
-例：光栅装上了、一挡就停，不等于合格。机器停稳要时间，手可能先伸到危险点。所以还要设备商给出按 ISO 13855 算的安全距离，以及实测的停机时间。
+例：光栅装上了、一挡就停，不等于合格。机器停稳要时间，手可能先伸到危险点。所以还要设备商给出按 ISO 13855 算的安全距离，以及实测的停机时间。向谁要、怎么看，见[设备安全验收速查](machine-safety.md)。
 
 ## 数据中心与 AI 服务器（扩展）
 
@@ -85,11 +107,13 @@ J-STD-001 管「怎么焊」，IPC-A-610 管「焊完能不能收」，两份常
 - **引用 OCP 要写到具体哪一份**。例如 Open Rack V3 机柜基础规范 1.0（2022）、加宽机柜 Open Rack Wide 基础规范 1.0.0（2026-04）。
 - **ASHRAE TC 9.9 是委员会的名字，不是文件号**。引用时写文件名：《Thermal Guidelines for Data Processing Environments》第 5 版。后续更新转到在线版 Datacom Encyclopedia。它是指南，不是强制要求。
 
-## 不是标准的「规则」
+## 不是标准的「规则」 { #house-rules }
 
-现场有很多厂内规则，比如停线规则「连 3 不连 5」：**连续 3 件不良，或 1 小时内累计 5 件不良（不必连续），就停线。** 这是现场经验规则，没有公开出处。
+现场有很多厂内规则，比如停线规则「连 3 不连 5」：**连续 3 件不良，或 1 小时内累计 5 件不良（不必连续），就停线；只算同一道工序、同一种不良。** 这是现场经验规则，没有公开出处。
 
-这类规则是工厂或客户自己定的，**不是公开标准**。被问出处时要分清：不良怎么判看 IPC-A-610 和客户规格；什么时候停线是厂内规则，阈值可以按站别和客户要求调。不要编出处。
+这类规则是工厂或客户自己定的，**不是公开标准**。被问出处时要分清：不良怎么判看 IPC-A-610 和客户规格；什么时候停线是厂内规则，阈值可以按站别和客户要求调，和客户另有约定的按约定。不要编出处。
+
+**怎么数也要事先写明**：本手册只把同一道工序、同一种不良加在一起数；客户想按整线数，或要算上 AOI 误判的，另外约定。不写明，同一小时的数据，有人说该停，有人说不用停。怎么试算，见[处理现场异常](../how-to/handle-line-abnormality.md)第 1 步。
 
 ## 怎么维护这一页 { #maintain }
 
@@ -100,6 +124,9 @@ J-STD-001 管「怎么焊」，IPC-A-610 管「焊完能不能收」，两份常
 
 [^ipcname]: [ANSI：IPC Becomes the Global Electronics Association](https://www.ansi.org/standards-news/member-updates/6-26-25-ipc-becomes-the-global-electronics-association)
 [^ipc]: 发布方页面：[近期发布清单](https://www.electronics.org/recently-released-ipc-standards-and-documents)、[版本总表](https://www.electronics.org/ipc-document-revision-table)（含 J-STD-001、J-STD-020、J-STD-033）、[IPC-7095E 目录页](https://www.electronics.org/TOC/IPC-7095E_toc.pdf)、[IPC-7525C 目录页](https://www.electronics.org/TOC/IPC-7525C_TOC.pdf)、[IPC-6012 商店页](https://shop.electronics.org/taxonomy/term/760)、[A-620 商店页](https://shop.electronics.org/taxonomy/term/605)。年份以英文版为准，中文版通常晚几个月到近两年。
+[^jstd]: 发布方的[标准介绍页](https://www.electronics.org/meetyourstandards)：J-STD-001 含材料、工艺和验收；IPC-A-610 写明不规定组装工艺，应和 J-STD-001 一起用。
+[^class]: 照 [J-STD-001J 公开目录页](https://www.electronics.org/TOC/IPC-J-STD-001J_TOC.pdf)里的分级一节转述，IPC-A-610 用同样三级。Class 1 的不良在 Class 2、3 也算不良，见 [ANSI 对 IPC-A-610J 的介绍](https://blog.ansi.org/ansi/acceptability-electronic-assemblies-ipc-a-610j-2024/)。
+[^esd]: [ESD 协会商店页](https://www.esda.org/store/standards/product/314/ansiesd-s20-20-2021)、[ANSI 对 S20.20-2021 的介绍](https://blog.ansi.org/ansi/ansi-esd-s20-20-2021-protection-electronic-parts/)、[IEC 商店页](https://webstore.iec.ch/en/publication/74748)、[GB/T 37977.51-2023](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=33808F2781FA3E06AA1D5A81105B14C0)。国标官网没写对应 IEC 哪一年版；2016 年版是[经销商页面](https://www.chinesestandard.net/PDF/English.aspx/GBT37977.51-2023)摘录的国标前言写的；100 V、200 V 见其中的 ANSI 和 IEC 两页，「技术上等同」见 ESD 协会那页。
 [^6012]: 德国标准发行商 DIN Media 在卖 [IPC-6012F 修改单 1（2026-09）](https://www.dinmedia.de/en/standard/ipc-6012f-amd-1/408523526)，但 IPC 自己的发布清单和商店页都没列。合同要不要带这份修改单，先问客户。
 [^aiag]: [AIAG 质量手册商店页](https://aiag.org/store/quality/publications)、[AIAG 核心工具页](https://www.aiag.org/expertise-areas/quality/quality-core-tools)；SPC 合编版见 [VDA 新闻稿](https://www.vda.de/en/press/press-releases/2026/230701_PM_International_cooperation_for_enhanced_quality_VDA_and_AIAG_publish_joint_standard)；ISO 2859-1 见 [ISO 官网](https://www.iso.org/standard/85464.html)。
 [^spc26]: [AIAG-VDA SPC 征求意见稿](https://vda-qmc.de/wp-content/uploads/2026/01/AIAG-VDA-SPC-Yellow-Volume.pdf)第 7.2 节和 7.8.2.5 节。正式版是付费文件，没有核对原文；只看到 [DIN Media 公开的德文目录](https://www.dinmedia.de/en/key-industry-sectors/quality-services-management/fachdaten-einzelsicht-pub/wdc-beuth:din21:404565847/toc-3717866/download)里也有这两节。

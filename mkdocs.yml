@@ -269,12 +269,15 @@ nav:
           - 5. alpha / beta 试用: software/tutorial/05-alpha-beta.md
           - 6. 发布 RC 与正式版: software/tutorial/06-release.md
           - 7. 复盘: software/tutorial/07-retro.md
+          - 练习：这个 PR 能合吗: software/tutorial/practice-review.md
       - 操作指南:
           - software/how-to/index.md
+          - 开工前把仓库备好: software/how-to/prepare-repo.md
           - 给 AI 代理划权限: software/how-to/agent-permissions.md
           - 把 CI 当质量门: software/how-to/ci-as-quality-gate.md
           - 给 AI 代理写任务卡: software/how-to/write-agent-task-card.md
           - 跑一次蜂群: software/how-to/run-a-swarm.md
+          - 控制代理的花费: software/how-to/control-agent-cost.md
           - 进度报告怎么做到可核对: software/how-to/verifiable-progress-report.md
           - 发布一个版本并能回滚: software/how-to/release-and-rollback.md
           - 处理线上故障: software/how-to/handle-incident.md
@@ -283,8 +286,10 @@ nav:
           - software/reference/index.md
           - 产品定义模板: software/reference/product-definition-template.md
           - AGENTS.md 模板: software/reference/agents-md-template.md
+          - CI 质量门示例: software/reference/ci-gate-examples.md
           - 给 AI 代理的任务卡模板: software/reference/task-card-template.md
           - PR 评审检查表: software/reference/pr-review-checklist.md
+          - 交接说明模板: software/reference/handoff-template.md
           - 发布准备度检查表: software/reference/release-readiness.md
           - 交付指标: software/reference/delivery-metrics.md
       - 原理:
@@ -295,6 +300,7 @@ nav:
           - 进度报错了: software/cases/stale-progress-report.md
           - 两个代理同时改一个文件: software/cases/two-agents-one-file.md
           - 同一条规则散在五处: software/cases/rule-in-five-places.md
+          - 附件里夹了一段话: software/cases/injected-text-in-attachment.md
   - 职场英语:
       - english/index.md
       - 供应商与物料:

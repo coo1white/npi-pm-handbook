@@ -1,6 +1,7 @@
 ---
 source: software/cases/stale-progress-report.md
-source_sha: 6fb562ecba04
+source_sha: 111632af6f2b
+description: "Case: an AI agent's daily summary says a project has stalled for 6 days, but there were 74 new commits. Why the report was wrong and what changed afterward."
 ---
 
 # The progress report was wrong: "stalled for 6 days" was really 74 new commits
@@ -39,7 +40,7 @@ We chose 3. The risk of option 1 is sending out a delay notice based on a wrong 
 
     > Correction: this morning's report was wrong. The remote main branch has 74 new commits in the past 6 days (remote main branch, fetched Monday 09:40). The original report used a local copy that had not been updated for 6 days. The beta date does not change.
 
-6. **Change the rules, not just this one report.** The PM added three rules to `AGENTS.md` in the repository root (after searching first: "numbers carry their source and time" was written only on the other reporting agent's task card, where the new agent could not see it. The PM moved it here and left a link on the card):
+6. **Change the rules, not just this one report.** The PM searched first: "numbers carry their source and time" was written only on the other reporting agent's task card, where the new agent could not see it. The PM moved it into `AGENTS.md` in the repository root, left a link on the card, and added two more rules, three in all:
     - Before reporting progress, fetch the latest data. Do not use an old local copy or a cache.
     - Every number in a report carries its source and the time it was taken.
     - When the result contradicts what people know, check first. If you cannot confirm it, write in the report "contradicts what [someone] says; to be verified".
@@ -53,7 +54,7 @@ We chose 3. The risk of option 1 is sending out a delay notice based on a wrong 
 
 ## Lessons learned
 
-In the [5-line format](https://github.com/coo1white/npi-pm-handbook/blob/main/project/lessons.md) (in Chinese):
+In the [5-line format](../tutorial/07-retro.md#five-lines):
 
 ```
 Date: Week 6, Monday
