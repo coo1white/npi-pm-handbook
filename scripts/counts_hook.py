@@ -3,8 +3,8 @@
 口径（数的是读者在这个站里能打开的，所以中英两站各数各的）：
 - hardware_steps / software_steps：硬件线、软件线教程各有几步。只数 tutorial/ 下「两位编号-」开头的页，编号必须从 01 连续
 - how_to：操作指南篇数，共享内核 + 硬件线 + 软件线三处 how-to/ 的合计，不算各栏的目录页（index.md）
-- questions：题库题数，questions/ 下一题一个文件，和做题页读到的是同一份（qb/build.py 的 load）
-- cards：自测卡张数，docs/practice/decks/ 里手写的卡，和网页复习用的是同一份（qb/build.py 的 load_cards）。
+- questions：题库题数，questions/ 下一题一个文件，和做题页读到的是同一份（qb/build.py 的 load；英文站是 load_en，只数译好的）
+- cards：自测卡张数，docs/practice/decks/ 里手写的卡，和网页复习用的是同一份（qb/build.py 的 load_cards / load_cards_en）。
   不含题库：由题目生成的 Anki 卡组 question-bank.tsv 已经算在 questions 里，再加就重复了
 
 数不准就让构建失败：名字写错、数出来是 0、教程编号断了、页面在目录里却没进导航、卡组文件没登记（网页复习读不到）。
@@ -39,26 +39,34 @@ def steps(files, line: str) -> int:
     return len(found)
 
 
-def questions() -> int:
+def questions(en: bool) -> int:
     found, errs = build.load()
+    if en and not errs:
+        found, report = build.load_en(found)
+        errs = report.errors
     if errs:
         raise ValueError("题库有错，先跑 python scripts/qb/build.py")
     return len(found)
 
 
-def cards() -> int:
+def cards(en: bool) -> int:
     decks = {p.stem for p in (build.DOCS / "practice" / "decks").glob("*.tsv")} - {"question-bank"}
     if decks != set(build.DECKS):
         raise ValueError(f"卡组文件和 scripts/qb/build.py 里登记的 DECKS 对不上：{'、'.join(sorted(decks ^ set(build.DECKS)))}")
-    return len(build.load_cards())
+    if not en:
+        return len(build.load_cards())
+    found, report = build.load_cards_en()
+    if report.errors:
+        raise ValueError("英文卡组有错，先跑 python scripts/qb/build.py")
+    return len(found)
 
 
 COUNTS = {
-    "hardware_steps": lambda files: steps(files, "hardware"),
-    "software_steps": lambda files: steps(files, "software"),
-    "how_to": lambda files: len(pages(files, HOW_TO)),
-    "questions": lambda files: questions(),
-    "cards": lambda files: cards(),
+    "hardware_steps": lambda files, en: steps(files, "hardware"),
+    "software_steps": lambda files, en: steps(files, "software"),
+    "how_to": lambda files, en: len(pages(files, HOW_TO)),
+    "questions": lambda files, en: questions(en),
+    "cards": lambda files, en: cards(en),
 }
 
 
@@ -69,12 +77,14 @@ def on_nav(nav, config, files):
 
 
 def on_page_markdown(markdown, page, config, files):
+    en = pathlib.Path(config.docs_dir).resolve() == build.EN
+
     def fill(match: re.Match) -> str:
         name = match[1]
         try:
             if name not in COUNTS:
                 raise ValueError(f"没有这个名字，可用的：{'、'.join(COUNTS)}")
-            number = COUNTS[name](files)
+            number = COUNTS[name](files, en)
             if not number:
                 raise ValueError("数出来是 0")
         except ValueError as e:

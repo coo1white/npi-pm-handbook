@@ -1,0 +1,20 @@
+id: q119
+dim: english
+type: single
+difficulty: 基础
+lang: en
+stem: A teammate has drafted four sentences for a follow-up email to Customer A. Which one can go out without a language fix?
+options:
+  A: '"The feeder need a new sensor before the build on the 20th."'
+  B: '"We find 18 units with a missing screw on Tuesday last week."'
+  C: '"I''ll get back to you with a firm date by noon on Thursday."'
+  D: '"The root cause is because a bent screw blocked the tube."'
+answer:
+- C
+explanation: C 没有语病：get back to you 是「给你答复」，后面跟上具体时间，就是一句完整的承诺。A 的主语 the feeder 是单数第三人称，动词要写 needs。B 是上周二已经发生的事，find 要改成 found。D 里 root cause 和 because 意思重复，留一个就够：The root cause is a bent screw in the tube。
+followup: 'Now fix this one: "The supplier need provide long-term solution, I will reply you tomorrow."'
+pages:
+- english/common-mistakes.md
+- english/yield-drop-faca-call.md
+source: handbook
+status: 待校验

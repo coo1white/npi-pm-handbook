@@ -1,0 +1,19 @@
+id: q121
+dim: english
+type: single
+difficulty: 进阶
+lang: en
+stem: 'It is Thursday. You have confirmed why clips are coming loose: a worn locating pin. The new pin will be installed next Tuesday, so there is no data yet to prove the fix works. 100% inspection stays in place until the fix is proven. The customer asks: "So, is this solved?" Which reply is best?'
+options:
+  A: '"Not yet. We know the cause: a worn pin. The new pin goes in next Tuesday, and you''ll have test data by Friday next week. We''ll inspect every unit until then."'
+  B: '"Yes. We''ve found the cause, a worn pin, and the new pin goes in next Tuesday. With 100% inspection already running, you can treat this issue as closed on your side."'
+  C: '"We''re still looking into the cause, and I don''t want to guess. We''ve added 100% inspection for now, and I''ll send you an update by Friday next week."'
+  D: '"Almost. The cause is a worn pin, and the fix is on its way. We just need a little more time, and I''ll send you the full report as soon as everything is finished."'
+answer:
+- A
+explanation: 根因有了，但对策没装、效果没数据，还不能说「解决了」。A 先答 Not yet，再讲清已知根因、临时全检、装机日和给数据的日期。B 把「有对策」说成「已关闭」，下周数据不好看就得改口。C 过分保守：根因已经确认，还说在查，等于瞒着客户。D 没提全检，也没有一个日期，a little more time 听起来像拖延。
+followup: 'The data comes back on Friday and two units still fail. What do you write to the customer?'
+pages:
+- english/customer-concern-response.md
+source: handbook
+status: 待校验

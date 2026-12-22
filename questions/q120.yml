@@ -1,0 +1,20 @@
+id: q120
+dim: english
+type: multi
+difficulty: 基础
+lang: en
+stem: 'Today is Wednesday. Supplier S says one of their two machines is down, so the key parts due this Friday won''t arrive until next Friday. Your stock lasts through next Tuesday. Your boss asks: "What''s our short-term fix to protect this build?" Which two actions answer that question?（选 2 个）'
+options:
+  A: '"I''ll ask them to put both machines on monthly maintenance, so a breakdown doesn''t stop our supply again."'
+  B: '"I''ll ask them for a partial shipment, with the finished parts going out by air tomorrow."'
+  C: '"I''ll start qualifying a second source, so we don''t depend on one supplier. It takes about six weeks."'
+  D: '"I''ll ask them to run the other machine on overtime this weekend and get the parts here by Monday."'
+answer:
+- B
+- D
+explanation: short-term fix 是先把这次的货弄到手。B 明天先空运已做好的零件，D 周末加班、周一到货，都赶在库存用完之前，能保住这次 build。A 是 long-term corrective action，防止设备再坏，但这周多不出一个零件。C 也值得做，可是要六周，赶不上下周二，只能算长期方案。A、C 要另外跟进，别拿来回答「眼下怎么办」。
+followup: 'Your boss then asks: "And how do we make sure this doesn''t happen again?" Answer in two sentences.'
+pages:
+- english/supplier-delay.md
+source: handbook
+status: 待校验

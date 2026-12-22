@@ -23,6 +23,9 @@
 #quiz-app .qz-opt.qz-right::before, #quiz-app .qz-opt.qz-wrong::before { font-weight: 700; }
 #quiz-app .qz-opt.qz-right::before { color: var(--qz-ok); content: "✓ "; content: "✓ " / "正确答案："; }
 #quiz-app .qz-opt.qz-wrong::before { color: var(--qz-bad); content: "✗ "; content: "✗ " / "选错了："; }
+/* 斜杠后面是给读屏念的，跟页面语言走。看 <html lang>，不看题目自己的 lang：中文站里也有英文题 */
+:root:lang(en) #quiz-app .qz-opt.qz-right::before { content: "✓ "; content: "✓ " / "Correct answer: "; }
+:root:lang(en) #quiz-app .qz-opt.qz-wrong::before { content: "✗ "; content: "✗ " / "Your wrong choice: "; }
 #quiz-app .qz-verdict { font-weight: 700; margin: .6rem 0 .3rem; }
 #quiz-app .qz-verdict.ok { color: var(--qz-ok); }
 #quiz-app .qz-verdict.bad { color: var(--qz-bad); }

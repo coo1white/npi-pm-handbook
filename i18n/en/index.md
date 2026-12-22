@@ -1,42 +1,51 @@
 ---
 source: index.md
-source_sha: 330456b00a75
+source_sha: fb85bda5667b
 ---
 
 # Loopbook (English)
 
-An open, free handbook for project managers (PMs) who take a new product from first build to stable delivery. No account, no install.
+Loopbook is an open, free handbook for project managers (PMs) who take a new product from kickoff to stable delivery: step-by-step guides, templates, cases and workplace English. No account, no install.
 
-The handbook is written in Chinese. Chinese is the source of truth. This English site is a full translation of the core, the hardware line and the software line. A few parts are still Chinese only (listed below), on the [Chinese site](https://yokoten.app/). A browser translator works on those pages.
+It is written mainly for:
 
-## How the handbook is organized
+- PMs at companies that build or integrate automation equipment for consumer electronics
+- PMs who ship software with AI coding agents
 
-The handbook has one shared PM core and two lines of work.
+## Where to start
+
+The handbook has one shared PM core, two lines of work (hardware and software), and a section on workplace English. You don't have to read from the beginning:
+
+- **You have a task to do now**: pick the matching row in the table.
+- **You want to learn a whole process in order**: follow a fictional project from start to finish, [the Falcon line](hardware/tutorial/index.md) (hardware) or [Kestrel](software/tutorial/index.md) (software).
 
 | Part | What it covers | Start here |
 |---|---|---|
-| **PM core** | Skills that work on any project: stage gates, issue lists (MIL), schedules, FA/CA (failure analysis / corrective action) reports, risk reports, meetings, templates, and how people and AI agents split the work | [Shared core](core/index.md) |
+| **PM core** | Skills that work on any project: stage gates, issue lists (MIL, master issue list), schedules, FACA (failure analysis and corrective action) reports, risk reports, meetings, templates, and how people and AI agents split the work | [Shared core](core/index.md) |
 | **Hardware line** | NPI (New Product Introduction) for 3C (consumer electronics) automation lines. A fictional project, the "Falcon line", is followed in {{ count.hardware_steps }} steps from kickoff to ramp-up and close-out. | [Hardware NPI](hardware/index.md) |
-| **Software line** | Shipping software with AI coding agents, followed through a fictional project, "Kestrel", in {{ count.software_steps }} steps from definition to retrospective | [Software delivery](software/index.md) |
+| **Software line** | Shipping software with AI coding agents, followed through a fictional project, "Kestrel", in {{ count.software_steps }} steps from product definition to project review | [Software delivery](software/index.md) |
+| **Cases** | Anonymized or fictional situations: what happened, how the PM judged it, what was done, the result, and the lessons learned | [Hardware cases](hardware/cases/index.md), [Software cases](software/cases/index.md) |
+| **Workplace English** | Phrases by situation for supplier delays, customer calls about a yield drop, and customer concerns, with common mistakes and exercises. For people whose first language is not English | [Workplace English](english/index.md) |
 
-The two lines use different words for many of the same ideas. The [hardware ↔ software crosswalk](core/reference/crosswalk.md) maps one to the other: for example, DVT ↔ beta, ECN ↔ PR review, MIL ↔ issue board.
+The two lines use different words for many of the same ideas. The [hardware ↔ software crosswalk](core/reference/crosswalk.md) maps one to the other: for example, DVT (Design Verification Test) ↔ beta, ECN (engineering change notice) ↔ PR (pull request) review, MIL ↔ issue board.
+
+To test yourself, use the [online quiz and review](quiz/index.md): scenario questions and flashcards that run in the browser. The same cards are also available as [Anki decks](practice/index.md).
+
+To look up a term or an abbreviation, use the [Chinese–English glossary](core/reference/glossary.md). To see how the topics were chosen, read [About this project](about.md).
 
 ## Still in Chinese only
 
-- [Chinese–English glossary](https://yokoten.app/core/reference/glossary/) (already lists the English term for each entry)
-- [Workplace English](https://yokoten.app/english/) (written for Chinese speakers learning English)
-- [Online quiz and flashcards](https://yokoten.app/quiz/)
-- [AI server extension](https://yokoten.app/hardware/extension/ai-server/)
+The handbook is written in Chinese first, and Chinese is the source of truth. This English site has every page. Only some quiz questions are not translated yet: the [online quiz](quiz/index.md) here has the translated ones, and the [Chinese quiz](https://yokoten.app/quiz/) has all of them. A browser translator works on it.
 
 ## How it is built
 
 - **Requirements first.** Every page traces back to a stated requirement. Gaps are listed openly.
-- **Checks on every change.** Each pull request runs an anonymization check (no real customer, contract-manufacturer or project names), question-bank checks, and a strict site build that fails on any broken link.
-- **Honest numbers.** Case figures are fictional or rewritten. Rules of thumb are labelled as rules of thumb.
+- **Checks on every change.** Each pull request runs an anonymization audit (no real customer, contract-manufacturer or project names), flashcard, question-bank and link checks, a translation check (it only gives a reminder when a page is out of date), and strict builds of both the Chinese and English sites that fail on any broken link.
+- **Honest numbers.** Case figures are fictional or rewritten. Rules of thumb are labeled as rules of thumb.
 
 ## Contributing
 
-Issues and pull requests are welcome, in English or Chinese, on [GitHub](https://github.com/coo1white/npi-pm-handbook). If you translate a page, keep the `source` and `source_sha` lines at the top so we can tell when the Chinese page has changed.
+Issues and pull requests are welcome, in English or Chinese, on [GitHub](https://github.com/coo1white/npi-pm-handbook). You don't need to read Chinese: see the [contributing guide](https://github.com/coo1white/npi-pm-handbook/blob/main/CONTRIBUTING.en.md). If you translate a page, keep the `source` and `source_sha` lines at the top so we can tell when the Chinese page has changed.
 
 ## License
 

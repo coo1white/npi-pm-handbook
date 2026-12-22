@@ -70,12 +70,12 @@ async function until(what, f) {
   assert.fail("等了 10 秒还没有：" + what);
 }
 
-for (const url of ["/", "/core/how-to/run-mil/", "/quiz/", "/quiz/all/", "/en/core/how-to/run-mil/", "/404.html"]) {
+for (const url of ["/", "/core/how-to/run-mil/", "/quiz/", "/quiz/all/", "/en/core/how-to/run-mil/", "/en/quiz/", "/en/quiz/all/", "/404.html"]) {
   test("打开 " + url + "：不请求外站，不下载搜索索引，做题的脚本和样式只在做题页", async () => {
     const a = await open(url);
     assert.deepEqual(a.requests.filter((r) => !r.startsWith("/")), []);
     assert.equal(a.asked(INDEX), 0);
-    assert.equal(a.asked(/\/quiz\.(js|css)$/), url === "/quiz/" ? 2 : 0);
+    assert.equal(a.asked(/\/quiz\.(js|css)$/), /^(\/en)?\/quiz\/$/.test(url) ? 2 : 0);
     if (url !== "/404.html") assert.ok(a.d.querySelector('a.md-source[href^="https://github.com/"]'), "仓库链接要还在");
     a.w.close();
   });

@@ -22,11 +22,11 @@ SITE = ["index.md", "hardware/tutorial/index.md", "hardware/tutorial/01-a.md", "
 
 
 class Counts(unittest.TestCase):
-    def fill(self, text, site=SITE, nav=None):
+    def fill(self, text, site=SITE, nav=None, docs="docs"):
         page = lambda uri: Obj(file=Obj(src_uri=uri))  # noqa: E731
         files = Obj(documentation_pages=lambda: [Obj(src_uri=u) for u in site])
         hook.on_nav(Obj(pages=[page(u) for u in (site if nav is None else nav)]), None, files)
-        return hook.on_page_markdown(text, page("index.md"), None, files)
+        return hook.on_page_markdown(text, page("index.md"), Obj(docs_dir=str(ROOT / docs)), files)
 
     def bad(self, text, expect, **kw):
         with self.assertRaisesRegex(PluginError, expect):
@@ -50,6 +50,14 @@ class Counts(unittest.TestCase):
                  for line in deck.read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#")]
         self.assertEqual(self.fill("{{ count.questions }} {{ count.cards }}"),
                          f"{len(list((ROOT / 'questions').glob('*.yml')))} {len(lines)}")
+
+    def test_english_site_counts_only_what_is_translated(self):
+        lines = [line for deck in (ROOT / "i18n/en/practice/decks").glob("*.tsv")
+                 for line in deck.read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#")]
+        shown, total = self.fill("{{ count.questions }} {{ count.cards }}", docs="i18n/en").split()
+        self.assertEqual(int(total), len(lines))
+        # 原文大改、译文还没跟上的题会先撤下，所以可以比译文文件少
+        self.assertTrue(0 < int(shown) <= len(list((ROOT / "i18n/en/questions").glob("*.yml"))))
 
     def test_broken_questions(self):
         with mock.patch.object(hook.build, "load", return_value=([{}], ["q001: 错"])):

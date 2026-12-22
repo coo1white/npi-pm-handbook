@@ -1,9 +1,8 @@
 "use strict";
-/* 在线做题页的测试。先构建中文站，再在仓库根目录跑：node --test tests/quiz/quiz.test.js */
+/* 在线做题页的测试。先构建中文站和英文站，再在仓库根目录跑：node --test tests/quiz/quiz.test.js */
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const { open, storage, card, record, tick, siteFile, BASE, DATA, NOON, MIN, DAY } = require("./harness");
+const { open, storage, card, record, tick, siteFile, read, DATA, DATA_EN, NOON, MIN, DAY } = require("./harness");
 
 const single = DATA.questions.find((q) => q.type === "single");
 const multi = DATA.questions.find((q) => q.type === "multi" && Object.keys(q.options).length > q.answer.length);
@@ -651,7 +650,7 @@ test("没存上的提示：换题时不重建，读屏不会每题念一遍", as
 
 /* ---------- 回去读 ---------- */
 test("每种题的解析下面都有「题目有错？」：题号是这一题，网址和全部题目页的一样，新标签页打开", async () => {
-  const all = fs.readFileSync(siteFile(BASE + "quiz/all/"), "utf8").replaceAll("&amp;", "&");
+  const all = read("quiz/all/index.html").replaceAll("&amp;", "&");
   for (const type of ["single", "multi", "open"]) {
     const a = await open({ data: only(type) }); await a.practice([type]); a.start();
     assert.equal(a.root.querySelector('a[target="_blank"]'), null, "没答之前不出现");
@@ -669,4 +668,104 @@ test("题目里每个「回去读」和标准链接都指向构建出来的页",
   const links = [...a.root.querySelectorAll('.qz-explain a:not([target="_blank"])')].map((x) => x.href);
   assert.ok(links.length > 50);
   assert.deepEqual(links.filter((h) => !siteFile(h) || /[^:]\/\//.test(h)), []);
+});
+
+/* ---------- 英文站 ---------- */
+const CJK = /[\u3000-\u9fff\uff00-\uffef]/;
+function assertEnglish(text, where) {
+  const m = CJK.exec(text);
+  assert.equal(m && text.slice(Math.max(0, m.index - 40), m.index + 20), null, where + " 里有中文");
+}
+test("界面文字表：中英两种语言的条目一样，英文里没有中文", () => {
+  const src = read("assets/quiz.js"), from = src.indexOf("function n1("), to = src.indexOf("var T = ");
+  assert.ok(from > 0 && to > from, "TEXT 表的位置变了，跟着改这个用例");
+  const { zh, en } = new Function(src.slice(from, to) + "return TEXT;")();
+  const shape = (x) => (x && typeof x === "object" ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, shape(x[k])])) : typeof x);
+  assert.deepEqual(shape(en), shape(zh));
+  const strings = (x) => (typeof x === "object" ? Object.values(x).flatMap(strings) : [String(x)]);
+  assertEnglish(strings(en).join("\n"), "TEXT.en");
+});
+test("样式表里念给读屏听的中文，都有英文站的版本", () => {
+  for (const file of ["assets/quiz.css", "assets/theme.css"]) {
+    const css = read(file).replace(/\/\*[\s\S]*?\*\//g, "");
+    const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /content:/.test(m[2]));
+    const en = new Map(rules.filter((m) => m[1].includes(":lang(en)")).map((m) => [m[1].trim().replace(":root:lang(en) ", ""), m[2]]));
+    for (const [, sel, body] of rules) {
+      if (sel.includes(":lang(en)")) assertEnglish(body, file + " " + sel);
+      else if (CJK.test(body)) assert.ok(en.has(sel.trim()), file + " 的「" + sel.trim() + "」没有英文版");
+    }
+  }
+});
+test("英文站的生成物里没有中文；题目和答案跟中文站一致", () => {
+  assertEnglish(JSON.stringify(DATA_EN), "questions.json");
+  for (const deck of ["question-bank", ...new Set(DATA_EN.cards.map((c) => c.deck))]) assertEnglish(read("en/practice/decks/" + deck + ".tsv"), deck);
+  for (const page of ["quiz/", "quiz/all/", "practice/"]) {
+    const article = /<article[\s\S]*<\/article>/.exec(read("en/" + page + "index.html"));
+    assertEnglish(article[0], page);
+  }
+  for (const q of DATA_EN.questions) {
+    const z = DATA.questions.find((x) => x.id === q.id);
+    for (const k of ["dim", "type", "answer", "standards"]) assert.deepEqual(q[k], z[k], q.id + " 的 " + k);
+    assert.deepEqual(Object.keys(q.options || {}), Object.keys(z.options || {}), q.id);
+  }
+  assert.equal(new Set(DATA_EN.cards.map((c) => c.id)).size, DATA_EN.cards.length);
+  const ids = new Set(DATA.cards.map((c) => c.id)); // 原文刚改过的个别卡可以对不上，整组对不上就是编号算错了
+  for (const deck of Object.keys(DATA_EN.decks)) {
+    const cards = DATA_EN.cards.filter((c) => c.deck === deck);
+    assert.ok(cards.filter((c) => ids.has(c.id)).length >= cards.length / 2, deck + " 的编号和中文站对不上，做题记录没法共用");
+  }
+});
+test("英文站：每道题、每张卡都能走完，屏幕上没有中文，链接都在英文站里", async () => {
+  const links = new Set(), all = read("en/quiz/all/index.html").replaceAll("&amp;", "&");
+  const look = (a) => { assertEnglish(a.root.innerHTML, "屏幕"); a.root.querySelectorAll('a:not([target="_blank"])').forEach((x) => links.add(x.href)); };
+  let a = await open({ lang: "en" });
+  look(a);
+  assert.ok(!/undefined|NaN|\[object/.test(a.text()), a.text());
+  const n = await a.practice(["single", "multi", "open"]);
+  assert.equal(n, DATA_EN.questions.length);
+  a.start();
+  for (let i = 0; i < n; i++) {
+    const q = a.answerNow(i % 2 === 0); look(a);
+    const report = a.root.querySelector('.qz-explain a[target="_blank"]').href;
+    assert.ok(report.endsWith("?template=question-en.md&title=" + q.id) && all.includes('href="' + report + '"'), "全部题目页里没有 " + report);
+    a.click(q.type === "open" ? "Yes, I covered them" : i < n - 1 ? "Next question" : "See results");
+  }
+  look(a); a.click("Back to quiz home"); look(a);
+  assert.equal(Object.keys(a.store.saved().q).length, n);
+  // 除了一张新卡，其他卡都设成今天到期，一轮走完整套自测卡
+  const srs = Object.fromEntries(DATA_EN.cards.slice(1).map((c) => [c.id, card(NOON - MIN)]));
+  a = await open({ lang: "en", store: record({ srs, settings: { newPerDay: 5, scope: ["c"] } }) });
+  a.click("Start review");
+  const seen = new Set();
+  while (a.button("Show answer")) { seen.add(a.answerNow(true).id); look(a); assert.ok(!a.text().includes("<br>")); a.click("Easy"); }
+  assert.equal(seen.size, DATA_EN.cards.length);
+  assert.deepEqual([...links].filter((h) => !siteFile(h, "en") || !h.includes("/en/")), []);
+});
+test("英文站：加载失败、导入错文件、存不进去，提示都是英文", async () => {
+  let a = await open({ lang: "en", data: (d) => { d.questions = null; return d; } });
+  assert.match(a.text(), /did not load/); assertEnglish(a.text(), "加载失败");
+  a = await open({ lang: "en" }); a.store.full = true;
+  await a.importFile("x"); await a.importFile(JSON.stringify(record()));
+  assert.equal(a.dialogs.length, 2); assertEnglish(a.dialogs.join("\n"), "弹窗");
+  assert.match(a.text(), /could not save/); assertEnglish(a.text(), "没存上");
+});
+test("换语言接着复习：中文站学的卡，英文站算学过，再换回来也对", async () => {
+  const ids = new Set(DATA_EN.cards.map((c) => c.id));
+  const only = (d) => { d.cards = d.cards.filter((c) => ids.has(c.id)); return d; }; // 原文新加、还没译的卡先不管
+  const z = await open({ data: only, store: record({ settings: { newPerDay: 5, scope: ["c"] } }) });
+  z.click("开始复习"); const c = z.answerNow(false); z.click("重来");
+  const e = await open({ lang: "en", store: z.store });
+  assert.match(e.text(), /Today: 1 card to review and 4 new cards to learn/);
+  e.click("Start review");
+  assert.equal(e.current().id, c.id); assert.notEqual(e.current().front, c.front);
+  e.answerNow(true); e.click("Easy");
+  assert.deepEqual((await open({ data: only, store: z.store })).due(), [0, 4]);
+});
+test("英文站没有的题：记录原样留着，不显示也不算数", async () => {
+  const wrong = { tries: 1, ok: 0, last: false, at: 1 }, due = card(NOON - MIN), gone = DATA_EN.questions[0].id;
+  const a = await open({ lang: "en", data: (d) => { d.questions = d.questions.slice(1); return d; }, store: record({ q: { [gone]: wrong }, srs: { [gone]: due } }) });
+  assert.match(a.text(), /On your mistake list: 0/);
+  a.click("Start review"); while (a.current().type) { a.answerNow(true); a.click(a.button("Next") ? "Next" : "Good"); }
+  a.answerNow(true); a.click("Good");
+  assert.deepEqual([a.store.saved().q[gone], a.store.saved().srs[gone]], [wrong, due]);
 });

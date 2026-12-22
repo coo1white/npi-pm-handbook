@@ -1,0 +1,22 @@
+id: q122
+dim: english
+type: single
+difficulty: 进阶
+lang: en
+stem: 'You are on an FACA call about 12 units shipped with a missing O-ring. You have already explained why the O-rings were missing. The customer''s QE now asks: "OK, but why did your line let these units through?" Which sentence answers that question?'
+options:
+  A: '"The pick-up nozzle was worn, so it dropped the O-ring before the arm reached the housing."'
+  B: '"We''ve quarantined the lot, and 100% inspection hasn''t found any other bad units so far."'
+  C: '"We''re adding a vision check this Thursday, and you''ll have three days of data by Monday."'
+  D: '"The station only checks that the arm finished its move, not that an O-ring is in place."'
+answer:
+- D
+explanation: 对方问的是流出原因（escape cause）：坏品做出来以后，为什么没被挡住。D 直接回答：工站只判断动作做完，没判断 O 型圈在不在。A 是发生原因（occurrence cause），前面已经讲过，再讲一遍等于没听懂问题。B 是围堵，说的是现在怎么挡，不是当时为什么漏。C 是对策，要等流出原因讲清楚再说，不然客户不知道为什么加这道检查。
+followup: 'The QE asks: "Do your other lines have the same gap?" How do you answer if you haven''t checked yet?'
+standards:
+- 8D
+pages:
+- english/yield-drop-faca-call.md
+- core/how-to/write-faca.md
+source: handbook
+status: 待校验

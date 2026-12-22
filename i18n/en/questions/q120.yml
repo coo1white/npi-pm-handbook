@@ -1,0 +1,20 @@
+id: q120
+source_sha: 2c8ec111d7b1
+source_answer: [B, D]
+stem: >-
+  Today is Wednesday. Supplier S says one of their two machines is down, so the key parts due this Friday won't arrive
+  until next Friday. Your stock lasts through next Tuesday. Your boss asks: "What's our short-term fix to protect this
+  build?" Which two actions answer that question? (Choose 2)
+options:
+  A: '"I''ll ask them to put both machines on monthly maintenance, so a breakdown doesn''t stop our supply again."'
+  B: '"I''ll ask them for a partial shipment, with the finished parts going out by air tomorrow."'
+  C: '"I''ll start qualifying a second source, so we don''t depend on one supplier. It takes about six weeks."'
+  D: '"I''ll ask them to run the other machine on overtime this weekend and get the parts here by Monday."'
+explanation: >-
+  A short-term fix means getting this delivery into your hands first. With B, the finished parts go out by air
+  tomorrow. With D, they work overtime on the weekend and the parts arrive on Monday. Both come before your stock runs
+  out, so both can protect this build. A is a long-term corrective action. It keeps the machines from breaking down
+  again, but it does not give you one extra part this week. C is also worth doing, but it takes six weeks and your
+  stock runs out next Tuesday, so it is only a long-term solution. Follow up on A and C separately. Do not offer them
+  as the answer to "What do we do right now?"
+followup: 'Your boss then asks: "And how do we make sure this doesn''t happen again?" Answer in two sentences.'

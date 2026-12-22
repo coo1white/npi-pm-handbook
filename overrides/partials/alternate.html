@@ -1,5 +1,5 @@
 {#-
-  顶栏的语言菜单，照主题 partials/alternate.html 改：有译文就直接链到译文页，没有才回那个语言的首页（见 scripts/seo_hook.py）。
+  顶栏的语言菜单，照主题 partials/alternate.html 改：有译文就直接链到译文页，没有才回那个语言的首页（见 scripts/seo_hook.py）；语言名标了 lang。
 -#}
 <div class="md-header__option">
   <div class="md-select">
@@ -11,7 +11,7 @@
       <ul class="md-select__list">
         {% for alt in (seo.menu if seo else config.extra.alternate) %}
           <li class="md-select__item">
-            <a href="{{ alt.link | url | e }}" hreflang="{{ alt.lang | e }}" class="md-select__link">
+            <a href="{{ alt.link | url | e }}" hreflang="{{ alt.lang | e }}" lang="{{ alt.lang | e }}" class="md-select__link">
               {{ alt.name | e }}
             </a>
           </li>

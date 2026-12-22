@@ -10,6 +10,7 @@
 - hreflang 用绝对网址，指向真实存在的页面，两边写的完全一样（互指并含自己），有 x-default；
   两站同一路径都有页面就必须互指，没有译文的页不能有
 - 语言菜单指向存在的页面，有译文就到译文页
+- 英文页的标题、描述和分享标签里没有中文
 - noindex 只出现在文件名以下划线开头的投稿模板页上
 - robots.txt 只在根目录有，对各家搜索引擎（SEARCHERS）都不挡任何页面，列出两份 sitemap
 - 两份 sitemap 合起来正好是全部该收录的页，各管各的语言，不重复；写了日期就得是真日期、不在未来；
@@ -33,6 +34,7 @@ from urllib.robotparser import RobotFileParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EN = "en/"
+CJK = re.compile(r"[\u3000-\u9fff\uff00-\uffef]")   # 汉字和全角标点
 META = ["description", "og:site_name", "og:type", "og:title", "og:description", "og:url", "og:locale", "twitter:card"]
 
 
@@ -234,6 +236,8 @@ def main() -> int:
         if h.meta["robots"] != (["noindex"] if template else []):
             errs.append(f"{where}：只有投稿模板页该写 noindex，现在 robots 是 {h.meta['robots']}")
         lang = "en" if path.startswith(EN) else "zh"
+        if lang == "en":
+            errs += [f"{where}：英文页的标题或描述里有中文：{t[:80]}" for t in [*h.titles, *(c for name in META for c in h.meta[name])] if CJK.search(t)]
         seen["标题"][lang, "".join(h.titles).strip()].append(where)
         seen["描述"][lang, "".join(h.meta["description"])].append(where)
 

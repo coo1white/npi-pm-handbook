@@ -5,36 +5,30 @@ search:
 
 # English overview
 
-**An open handbook for NPI project managers on consumer-electronics (3C) automation lines: from new-product introduction to stable mass production.**
+**Reading in English? Go to the [English site](https://yokoten.app/en/).** Every page of the handbook is there in English. This page is a short summary of what the handbook contains.
 
-The handbook is written in Chinese, with English terms alongside the Chinese on first use. This page explains in English what is inside, so you can find your way around (or point a browser translator at any page).
+Loopbook is an open, free handbook for project managers (PMs). It has a shared PM core and two lines of work: NPI (new product introduction) on consumer-electronics (3C) automation lines, and software delivery with AI coding agents. The handbook is written in Chinese first, and Chinese is the source of truth.
 
 ## What it covers
 
-The scope comes from a typical job description for a "PM, 3C automation equipment" role. Each requirement in that JD became a capability requirement (R1 to R13), and every requirement is covered by at least one page. The traceability table is in [`project/requirements.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/requirements.md).
-
-| Area | What you get | Where |
+| Part | What you get | Where |
 |---|---|---|
-| NPI end to end | A fictional project, the "Falcon line", followed in 7 steps: kickoff, design review and DFM, build and FAT, on-site installation and SAT, trial runs, ramp-up, close-out | [Tutorial](hardware/tutorial/index.md) |
-| Getting one job done | Build a schedule, run a MIL (master issue list) meeting, write an FA/CA report, chair an English customer meeting, run a DFM/DFA review, cost-down, handle a line abnormality, write an SOP, write a mass-production risk report, train operators and lead a small team, transfer a line to an overseas factory, deliver and hand over on an overseas site | [How-to guides](hardware/how-to/index.md) |
-| Copy while you work | Templates (MIL, FACA, weekly report, minutes, risk report, SOP), checklists (technical review, FAT/SAT buy-off, MP readiness), metric formulas (UPH, OEE, FPY…), a Chinese–English glossary, quality tools, SMT and test-station basics, industry standards | [Reference](hardware/reference/index.md) |
-| Why it works this way | How NPI phases map onto equipment delivery, why issues never seem to close, root-cause thinking, the cost structure of an equipment project | [Explanation](hardware/explanation/index.md) |
-| Real situations | Anonymized cases written as situation → judgement → action → retrospective, e.g. a UPH gap one week before customer buy-off, or a 3-point yield drop after a line transfer | [Cases](hardware/cases/index.md) |
-| Workplace English | Scenario-based phrases for supplier delays, customer FACA calls on a yield drop, responding to a customer concern (fix it now, or ask for time honestly), meetings, status reports and email, with common mistakes and exercises | [Workplace English](english/index.md), [customer phrases](core/reference/english-phrases.md), [glossary](core/reference/glossary.md) |
-| Practice | {{ count.questions }} scenario questions with interviewer follow-ups and {{ count.cards }} flashcards. Quiz and spaced repetition (FSRS) run in the browser: no account, no install | [Online quiz](quiz/index.md) |
+| Shared core | Skills both lines need: stage gates, schedules, MIL (master issue list) meetings, FACA (failure analysis and corrective action) reports, risk reports, customer meetings in English, leading a small team, and how people and AI agents split the work. Includes templates and a hardware–software crosswalk | [Shared core](https://yokoten.app/en/core/) |
+| Hardware line | A fictional project, the "Falcon line", in {{ count.hardware_steps }} steps from kickoff to close-out. Also DFM/DFA (design for manufacturing / assembly) reviews, cost-down, line abnormalities, SOPs (standard operating procedures), line transfer, overseas site delivery, checklists, metrics and anonymized cases | [Hardware NPI](https://yokoten.app/en/hardware/) |
+| Software line | A fictional project, "Kestrel", in {{ count.software_steps }} steps from product definition to review. Also task cards for AI agents, running a swarm (several agents in parallel), CI (continuous integration) as a quality gate, release and rollback, incidents, checklists and cases | [Software delivery](https://yokoten.app/en/software/) |
+| Workplace English | Phrases by situation for supplier delays, customer calls about a yield drop, and customer concerns, with common mistakes and exercises. Written for people whose first language is not English | [Workplace English](https://yokoten.app/en/english/) |
+| Practice | {{ count.questions }} scenario questions with interviewer follow-ups and {{ count.cards }} flashcards. The flashcards are in English; the English quiz has only the questions that are already translated, and the [Chinese quiz](https://yokoten.app/quiz/) has all of them. The quiz and spaced repetition (FSRS) run in the browser: no account, no install | [Online quiz](https://yokoten.app/en/quiz/) |
 
 ## How it is built
 
-The handbook is run like a small engineering project, using the same habits a PM brings to a production line:
-
-- **Requirements first.** Every chapter traces back to a JD requirement; gaps are listed openly as "next batch".
-- **Guardrails in CI.** Every pull request runs an anonymization audit (no real customer, contract-manufacturer or project names), flashcard and question-bank validation, and a strict site build that fails on any broken link.
-- **Decisions and lessons on record.** Structural choices are logged one line each in [`project/decisions.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md); mistakes get a five-line blameless retrospective.
-- **Honest numbers.** Case figures are fictional or rewritten; rules of thumb are labelled as such; public sources are linked.
+- **Requirements first.** The hardware requirements come from typical PM job descriptions in 3C automation. The software requirements come from the maintainer's own practice with AI agents. [`project/requirements.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/requirements.md) maps each requirement to its pages and lists what is planned next.
+- **Checks on every change.** Each pull request runs an anonymization audit (no real customer, contract-manufacturer or project names), flashcard, question-bank and link checks, a translation check (out-of-date pages only give a reminder), and strict builds of the Chinese and English sites.
+- **Decisions on record.** Structural choices are logged in [`project/decisions.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md).
+- **Honest numbers.** Case figures are fictional or rewritten; rules of thumb are labeled; public sources are linked.
 
 ## Who maintains it
 
-Started and maintained by [@coo1white](https://github.com/coo1white), an NPI and production-transfer project manager working on consumer-electronics automation lines. Issues and pull requests are welcome, in English or Chinese.
+Started and maintained by [@coo1white](https://github.com/coo1white), a project manager for NPI and line-transfer projects on 3C automation lines. Issues and pull requests are welcome on [GitHub](https://github.com/coo1white/npi-pm-handbook), in English or Chinese.
 
 ## License
 

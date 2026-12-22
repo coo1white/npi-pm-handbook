@@ -45,11 +45,14 @@ class Sandbox(unittest.TestCase):
         dst.parent.mkdir(parents=True, exist_ok=True)
         for f in src.parent.glob("*.py"):
             shutil.copy(f, dst.parent)
+        if src.parent.name == "qb":  # qb/build.py 用到 scripts/i18n_check.py 里的几个函数
+            shutil.copy(REPO / "scripts" / "i18n_check.py", self.root / "scripts")
         out = io.StringIO()
         with mock.patch.object(sys, "argv", [str(dst), *args]), mock.patch.object(sys, "path", list(sys.path)), \
                 mock.patch.dict(os.environ, env or {}), mock.patch.object(sys, "dont_write_bytecode", True), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            sys.modules.pop("build", None)  # generate.py 会 import build，别拿到上一个临时目录的
+            for name in ("build", "i18n_check"):  # generate.py 会 import build，别拿到上一个临时目录的
+                sys.modules.pop(name, None)
             try:
                 runpy.run_path(str(dst), run_name="__main__")
                 code = 0

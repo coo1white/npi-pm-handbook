@@ -1,15 +1,15 @@
 ---
 source: core/explanation/index.md
-source_sha: e612d4f3eacf
+source_sha: 6aaa689cc542
 ---
 
 # Explanation (shared core)
 
 These pages explain **why**, for hardware and software alike. They give no steps. They help you build judgment.
 
-- [How to set up stage gates](stage-gates.md): entry criteria, exit criteria, the decision maker, moving on with a known risk
-- [Why issues never seem to close](closed-loop.md): what closing the loop really means
-- [Root-cause thinking](root-cause-thinking.md): from symptom to root cause, and why we split occurrence from escape
+- [How to set up stage gates](stage-gates.md): entry criteria, exit criteria, one decision maker and five possible decisions, moving on with a known risk
+- [Why issues never seem to close](closed-loop.md): the five steps that close the loop, where issues usually get stuck, and three questions to ask before you close one
+- [Root-cause thinking](root-cause-thinking.md): from symptom to root cause, why you look at occurrence and escape separately, and an example of 5 Why with its limits
 - [How people and AI agents split the work](humans-and-agents.md): the doing can be handed over; decisions and accountability cannot
 
-Explanation that belongs to one line only: the [hardware line](../../hardware/explanation/index.md) covers NPI phases and equipment cost; the [software line](../../software/explanation/index.md) covers why review became the bottleneck.
+Explanation that belongs to one line only: the [hardware line](../../hardware/explanation/index.md) covers NPI (New Product Introduction) phases and equipment cost; the [software line](../../software/explanation/index.md) covers why review became the bottleneck.

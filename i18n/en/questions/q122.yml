@@ -1,0 +1,20 @@
+id: q122
+source_sha: c4e9bc99f93e
+source_answer: [D]
+stem: >-
+  You are on an FACA call about 12 units shipped with a missing O-ring. You have already explained why the O-rings
+  were missing. The customer's QE now asks: "OK, but why did your line let these units through?" Which sentence
+  answers that question?
+options:
+  A: '"The pick-up nozzle was worn, so it dropped the O-ring before the arm reached the housing."'
+  B: '"We''ve quarantined the lot, and 100% inspection hasn''t found any other bad units so far."'
+  C: '"We''re adding a vision check this Thursday, and you''ll have three days of data by Monday."'
+  D: '"The station only checks that the arm finished its move, not that an O-ring is in place."'
+explanation: >-
+  They are asking for the escape cause: once the bad units were made, why did nothing stop them? D answers this
+  directly. The station only checks that the motion finished, not whether the O-ring is there. A is the occurrence
+  cause. You have already explained it, and saying it again shows that you did not understand the question. B is
+  containment. It says how you are stopping bad units now, not why they got through then. C is the corrective action.
+  It should wait until you have explained the escape cause. Otherwise the customer does not know why you are adding
+  this check.
+followup: 'The QE asks: "Do your other lines have the same gap?" How do you answer if you haven''t checked yet?'

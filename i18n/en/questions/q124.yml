@@ -1,0 +1,25 @@
+id: q124
+source_sha: fb2d2625fdeb
+stem: >-
+  Open question: Final-test yield dropped from 97.8% to 94.9%. Yesterday you told Customer A's QE it was operator
+  error. Today the machine log shows something else: all 58 units with a loose bracket (out of 2,000) had low press
+  force, because an air cylinder was leaking. The station only checks that the press finished its stroke, not the
+  force. One pallet from the same lot has already shipped; the rest of the lot is on hold. It is Tuesday. The fix goes
+  in tonight, so there is no data yet. The QE opens the call with: "Yesterday it was the operator. Why should I trust
+  today's answer?" Reply in English, in about 90 seconds.
+reference: >-
+  Key points for a good answer (in this order): ① Own it first. Correct yourself before they push, and do not make
+  excuses: "I want to correct what we said yesterday. It wasn't operator error, and we said it before we had checked
+  the machine log." ② Answer "why should I trust you" with evidence: "We found 58 units with a loose bracket out of
+  2,000. That's 2.9%, and it matches the yield drop. All 58 show low press force in the log." ③ Give the occurrence
+  cause and the escape cause separately: "It happened because an air cylinder was leaking. It escaped because the
+  station only checked the stroke, not the force." ④ Bring up the shipped units yourself, before the customer asks:
+  "One pallet from this lot has shipped, and the rest is on hold. We'll check the pallet at your site tomorrow morning
+  and send you the result by noon." ⑤ Give the fix and the date for the evidence. If you have no data, say so: "We're
+  replacing the cylinder and adding a force check tonight. I don't have data to prove it yet. You'll have three days
+  of data by the end of Friday." ⑥ Repeat the action items and invite them to challenge you: "To recap: the pallet
+  result by noon tomorrow, and three days of data by the end of Friday. If anything in the data looks wrong to you,
+  tell me and we'll look again." You can choose your own dates, but you must be able to keep them. Common ways to lose
+  points: blaming the engineer who gave the wrong cause yesterday; only apologizing, with no evidence; leaving out the
+  escape cause or the pallet that has shipped; saying "I promise it won't happen again".
+followup: 'The QE pushes again: "How do I know this won''t happen again?" Answer without the word "promise".'

@@ -60,6 +60,11 @@ class Build(Base):
         self.wrong(MULTI.replace("[A, C]", "[A, A]"), "answer", "重复")
         self.wrong(MULTI.replace("（选 2 个）", "").replace("[A, C]", "[A]"), "至少 2 个")
 
+    def test_explanation_names_the_answer(self):
+        self.good(Q.replace("要点", "选 C，因为"), Q.replace("要点", "选 A 客户熟悉的做法"), MULTI.replace("要点", "选 A、C。"), Q.replace("要点", "A 太早了，选 C"))
+        self.wrong(Q.replace("要点", "选 B，因为"), "解析开头写「选 B」，answer 是 C")
+        self.wrong(MULTI.replace("要点", "选 A、B。"), "answer 是 A、C")
+
     def test_pick_count(self):
         for s in ("选 3 个", "选3个", "选 ３ 个", "选三个", "选 3 项"):
             self.wrong(MULTI.replace("选 2 个", s), "answer 有 2 个")
