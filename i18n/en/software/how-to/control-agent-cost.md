@@ -1,10 +1,10 @@
 ---
 source: software/how-to/control-agent-cost.md
-source_sha: c1d718e00ca7
+source_sha: 877e18ad310f
 description: "How a project manager controls what AI agents cost: set three numbers before work starts, look at them every day and week, and choose the model for each job."
 ---
 
-# Control the cost of agents
+# Control the cost of AI agents
 
 **Who should read this**: the PM (project manager) who looks after the cost. Before a line opens, read only the four things below and section 1. The rest can wait until week two.
 
@@ -28,6 +28,7 @@ The cost of the sample line runs from handing out the work to the merge, includi
 | **Stop opening new lines at** | Keeps enough money for the work in progress | The budget minus what finishing will cost: 3 lines running, each half done (3 × 2 = 6), plus trial 5, total 11 | 52 − 11 = **41**, about 80% |
 
 - **One sample gives only a rough idea.** When lines differ a lot, it is normal for the real cost to reach more than twice the estimate, and a 30% reserve is often not enough. Approve money only for the first 3 lines. After they merge, calculate again with the **average**, then approve the rest. Do not use the median, because it does not see the expensive one. Say 3 lines cost 3, 4 and 8: the median is 4 and the average is 5. Over 8 lines that is a difference of 8. When lines are this different, split the remaining cards into large, medium and small, and estimate each group by itself.
+- **You have no numbers for the upfront review and the trial the first time either.** Do the same: run one line of each first, write down the cost, then multiply by the number of lines.
 - **You need both kinds of limit.** The limit per line stops one line from running away. The budget stops the whole round from going over: 8 lines that all reach their limit cost 64, more than the budget. Ask the developers to set both in the tool or the account. Written on a card, they are only a reminder. Put the number into the "Can spend" field of the [permission sheet](agent-permissions.md#5). A person decides to raise the budget. An agent never does it by itself.
 - **On a flat-rate plan, use percentage points of the weekly quota as the unit.** Run the sample line alone, with nothing else on the account. Look at the quota bar before it starts and after it merges. The difference in points is its cost, and the method above works the same way.
 
@@ -36,7 +37,7 @@ The cost of the sample line runs from handing out the work to the merge, includi
     - **For a group of keys**: a [workspace in the Claude API](https://platform.claude.com/docs/en/build-with-claude/workspaces) can have a monthly spend limit. It counts by month, not by round. Use a workspace you created yourself, because some usage is not covered by the limits of the default one. Give each line its own key, but keep them in the same workspace: caches are separate for each workspace, so with one workspace per line, every line has to build the shared beginning again. If no limit is set at all, pay-as-you-go may have [no hard stop](https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code): you pay for whatever you use. Batch jobs may also go slightly over the workspace limit.
     - **Batch work that is not urgent can be scheduled on its own**, for example tidying up a few hundred records: [Claude's batch interface](https://platform.claude.com/docs/en/build-with-claude/batch-processing) charges half the standard price. Most jobs finish within 1 hour. What has not run within 24 hours is dropped and not charged. You need a script for it.
 
-## 2. See where the money goes { #2 }
+## 2. Is the cost too high? See where the money goes { #2 }
 
 **Where to look.** This uses Claude Code as the example ([documentation](https://code.claude.com/docs/en/costs), read 2026-12-22, will change). For another tool, ask the developers to find the same fields:
 
@@ -46,7 +47,9 @@ The cost of the sample line runs from handing out the work to the merge, includi
 | Pay-as-you-go: the total cost | The Cost page in the provider's console | The total for the dates of this round. Use this one for accounting. The row above is only an estimate |
 | Flat rate: how much quota is left | Type `/usage` as well | The quota bar. On a flat rate, `Estimated cost` is not a bill. Use it only to compare which line used more |
 
-Once a week, put it into one table, **one row per line**: line number, cost, model, hit rate, and whether it was merged in the end. For this to work, every line needs its own session, with the line number in the name. Start with the three most expensive lines:
+**One line often has more than one session.** The cost in `/usage` covers only the current session. The lead agent does its check in a separate session, and a card that was sent back may have been given a new one. Copy the number from each session and add them up. Only the sum is the cost of the line.
+
+Once a week, put it into one table, **one row per line**: line number, cost, model, hit rate, and whether it was merged in the end. For this to work, lines must not share a session, and every session name carries the line number. Start with the three most expensive lines:
 
 | Where the money goes | What the record looks like | What to change |
 |---|---|---|
@@ -87,7 +90,7 @@ Look at two things: **can a machine find the mistake, and how expensive is the r
 | The cost reaches the budget for this round | Stop as described under "Stop conditions" in [Run a swarm](run-a-swarm.md). You decide whether to add money or cut the scope |
 | One line reaches its limit | That line stops. Use the 5-line handoff it has been updating. You choose one of three: add money, split the card, or close it |
 | The cost is rising, with no new commits for half a day | Ask where it is stuck. Do not wait until it reaches the limit |
-| The cost per merged PR is 50% higher than last week, or the hit rate dropped by more than 10 points | Look for the cause the same day with the table in "See where the money goes". Do not jump to a conclusion |
+| The cost per merged PR is 50% higher than last week, or the hit rate dropped by 10 points or more | Look for the cause the same day with the table in "See where the money goes". Do not jump to a conclusion |
 
 **Do not save on these three.** It usually turns into rework: the lead agent's check against the completion criteria; writing tests; running the checks and the comparison again after a PR was sent back and changed. If you have to save, open fewer lines, write smaller and clearer cards, and close lines with a wrong direction early.
 

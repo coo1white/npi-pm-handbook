@@ -14,7 +14,7 @@ CI（Continuous Integration，持续集成）是每次提交或开 PR 时自动�
 
 ### 1. 列出你见过的错
 
-翻 Issue 看板和复盘记录，把「本该被机器挡住」的错列出来：测试没跑、构建坏了、断链、把密钥提交进了仓库、敏感词没脱敏。交给开发者，每类错变成一项检查。
+翻 Issue 看板和复盘记录，把「本该被机器挡住」的错列出来：测试没跑、构建坏了、断链、把密钥提交进了仓库、敏感词没脱敏。新项目还没有记录，就先拿这五样当清单。交给开发者，每类错变成一项检查。
 
 **算做好**：清单上每一行，开发者都能指给你看是哪项检查在管。写不出规则的，标「人看」。
 
@@ -87,15 +87,15 @@ CI（Continuous Integration，持续集成）是每次提交或开 PR 时自动�
 **算做好**：当面试两个 PR，都用代理的账号开：一个只改 CI 配置（试第 3 条），一个只改普通代码（试第 2 条）。等 CI 都绿了，还用代理的账号点合并，两个都合不进去，理由都是「缺批准」，不是「检查没过」。什么时候试，见[开工前把仓库备好](prepare-repo.md)。
 
 ??? note "只有一个人的项目、书面定过自动合并的仓库怎么设（别的项目可跳过）"
-    - **只有一个人的项目**：自己开的 PR 自己批不了，所以 PR 都由代理的账号开，你来批。你自己写的改动，也推上去让代理的账号开 PR。
-    - **人已经书面定过「CI 全绿就自动合」的仓库**（[什么样的仓库可以](../explanation/review-is-the-bottleneck.md#who-merges)）：第 2 条不设，另外三条照设。没定过，就每个都等人批。本手册的仓库以文档为主、容易退回去，定过一次（[决策记录](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md)）。
+    - **只有一个人的项目**：自己开的 PR 自己批不了，所以 PR 都由代理的账号开，你来批。GitHub Copilot 例外：活是你派给它的，它开的 PR [你也批不了](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews)，要换别的代理的账号来开。你自己写的改动，也推上去让代理的账号开 PR。
+    - **人已经书面定过「CI 全绿就自动合」的仓库**（[什么样的仓库可以](../explanation/review-is-the-bottleneck.md#who-merges)）：第 2 条不设，另外三条照设；当面试时，只改普通代码的那个 PR 合得进去才对。没定过，就每个都等人批。本手册的仓库以文档为主、容易退回去，定过一次（[决策记录](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md)）。
 
 ??? note "给配置的人：四件事在 GitHub 上怎么设（2026-12-22 读，部分是 10–12 月的存档）"
     公开仓库免费，私有仓库[要付费版](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)。为什么非设不可：PR 触发的检查，用的是[这个 PR 改过之后的 CI 配置](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)。选项都在[规则集的可用规则](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)里。我们没在真仓库上逐项试过，设完一定要当面试。
 
     1. **主分支规则里点名必需的检查**。没点名的，红了也能合。被条件跳过的检查[算通过](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)，所以「绿」不等于「跑过」；整个 workflow 被路径条件跳过的，反过来一直停在等待，合不了。这项检查[七天内要在这个仓库成功跑过一次](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)，所以先开个小 PR 跑绿，再来点名。能选「由哪个应用报的才算」，就选上，别人报的绿不认。
     2. **批准数设成 1，打开「新提交作废旧批准」**。只开「必须走 PR」，不等于要人批。GitHub 自家的 Copilot 开的 PR，没挂到人名下的，默认还要多一个批准（预览功能，同一页），人手不够就会卡在这。还有两处要补：
-        - **别让一个代理批另一个的**：文档只要求批的账号有写权限，没说代理的账号不算，就当它算。所以 `CODEOWNERS` 第一行写 `* @人甲 @人乙`，配上第 3 条的开关，每个文件都要这两个人之一批。主代理只给读权限。
+        - **别让一个代理批另一个的**：文档只写明 GitHub Copilot 的评审不算数，没说别的代理账号不算；有写权限的，就当它算。所以 `CODEOWNERS` 第一行写 `* @人甲 @人乙`，配上第 3 条的开关，每个文件都要这两个人之一批。主代理只给读权限。
         - **先更新到最新主分支，再批**：点「Update branch」[也可能让批准作废](https://docs.github.com/en/free-pro-team@latest/github/administering-a-repository/about-required-reviews-for-pull-requests)，反过来做要批两次。
     3. **`CODEOWNERS` 写上 `.github/`、整个 `scripts/`、`CODEOWNERS` 自己和规则文件归谁（人），再打开「必须由代码负责人批准」**。只写文件不开开关，只会[自动请人来看](https://docs.github.com/articles/about-code-owners)，不挡合并。负责人写两个，都要有写权限；只写一个，那个人自己改 CI 时没人能批。只有一个开发者的，第二个写 PM；只有一个人的项目，就写自己，PR 都让代理的账号开。同一个文件对上好几行，最后一行算数，所以 `*` 放最前。生效的是目标分支上那份，代理在自己的 PR 里改它没有用。
     4. **代理用自己的账号，不给管理员权限，也不进绕过名单**。分支保护[默认不约束管理员](https://docs.github.com/en/free-pro-team@latest/github/administering-a-repository/about-required-reviews-for-pull-requests)，代理用你的管理员账号，规则对它也不生效。另外，PR 作者[不能批准自己的 PR](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews)，代理用你的账号开 PR，你就批不了。你派给 GitHub Copilot 的活，它开的 PR 你也批不了（同一页）。

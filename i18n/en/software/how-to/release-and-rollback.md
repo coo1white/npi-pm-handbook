@@ -1,6 +1,6 @@
 ---
 source: software/how-to/release-and-rollback.md
-source_sha: bcd3fc029bfb
+source_sha: 43d58ec6d222
 ---
 
 # Ship a release you can roll back

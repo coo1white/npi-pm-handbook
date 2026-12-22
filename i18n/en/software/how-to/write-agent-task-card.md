@@ -1,6 +1,6 @@
 ---
 source: software/how-to/write-agent-task-card.md
-source_sha: bf3fdbd24410
+source_sha: 15039887fd93
 ---
 
 # Write a task card for an AI agent
@@ -38,9 +38,9 @@ See the [task card template](../reference/task-card-template.md). At a minimum, 
 ## Steps
 
 1. **Start from an issue or a review suggestion** (for the words to send to a review agent, see the [template page](../reference/task-card-template.md#reviewer)). One card solves one thing.
-2. **Write the completion criteria first, then the goal.** First ask "how will I accept this?". Then the goal becomes clear by itself. At least one criterion must be something **the agent can run by itself and see whether it passed** (a test, the output of a command, a screenshot compared with the design). Without one, it can only stop when the work "looks done" (the [Claude Code documentation](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) gives the same advice). On a bug-fix card, make the first criterion "first add a test that reproduces the problem, see it fail, then make the change".
+2. **Write the completion criteria first, then the goal.** First ask "how will I accept this?". Then the goal becomes clear by itself. At least one criterion must be something **the agent can run by itself and see whether it passed** (a test, the output of a command, a screenshot compared with the design). Without one, it can only stop when the work "looks done" (the [Claude Code documentation](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) gives the same advice). On a bug-fix card, make the first criterion "first add a test that reproduces the problem, see it fail, then make the change; paste the failing output into the summary". Without that output, all you can see later is a green test, and you cannot tell whether it was ever red.
 3. **Write what the agent must not touch.** By default, list: the CI configuration, the dependency manifest, the rule files (`AGENTS.md`), folders that other lines are changing, external interfaces and data formats. To change any of these, open a separate card and let a person decide. On the card, add "has to change → stop and ask". This is only a reminder. What really stops an agent is [permissions](agent-permissions.md).
-4. **Write the conditions for stopping to ask.** Common ones: one of the completion criteria cannot be met; the problem turns out to be bigger than the card says; the same error remains after a different approach and two retries; the time limit has passed. Do not write limits on spending and on the number of turns only on the card. Ask the developers to **set them in the tool**; see [Control the cost of agents](control-agent-cost.md#1).
+4. **Write the conditions for stopping to ask.** Common ones: one of the completion criteria cannot be met; the problem turns out to be bigger than the card says; the same error remains after a different approach and two retries; the time limit has passed. Do not write limits on spending and on the number of turns only on the card. Ask the developers to **set them in the tool**; see [Control the cost of AI agents](control-agent-cost.md#1).
 5. **Link to definitions. Do not copy them.** If the product definition says what counts as "landed" (Kestrel's definition: in the main branch within 7 days, and not reverted), put a link in the card. Do not write the definition again.
 6. **Read the card yourself.** Imagine you are a new person on your first day and you only have this card. Can you start? Do you know when the work counts as done?
 

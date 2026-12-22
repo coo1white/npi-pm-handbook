@@ -10,7 +10,7 @@ description: "Case: an attachment from a user hides instructions for the AI agen
 
 ## Situation
 
-Week 18 of Kestrel. The code repository is private. There is also a public feedback repository where users open issues. On Tuesday a user opened Issue #131: the cost of one session was too low. A session record was attached.
+Week 18 of Kestrel. The code repository is private. There is also a public feedback repository where users open issues. On Tuesday a user opened Issue #131: the cost shown for one session was too low. A session record was attached.
 
 Developer A opened L41 and asked its agent to reproduce the problem and fix it. Developer A wanted the agent to be able to ask the user directly when information was missing, and gave it one extra thing: it could post comments in the feedback repository. The permission sheet was not filled in again. L41 still used the sheet shared by all the lines that write code.
 

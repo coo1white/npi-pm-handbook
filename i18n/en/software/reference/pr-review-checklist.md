@@ -1,6 +1,6 @@
 ---
 source: software/reference/pr-review-checklist.md
-source_sha: d35093fdcc54
+source_sha: 673e98a37dc9
 description: "Checklist for reviewing a PR from an AI agent: what CI checks, what the lead agent checks, what a PM can check without reading code, and what needs a developer."
 ---
 
@@ -13,7 +13,7 @@ The order of the first three parts is the [order of the gates](../how-to/run-a-s
 ## 1. Machines check first (read on only if CI is green) { #machine }
 
 - [ ] CI is all green (including the secret scan and the anonymization audit), and it ran on the latest main branch: with a [merge queue](../how-to/run-a-swarm.md#merge-order), the queue runs it again; without one, update the branch and run it again before you merge
-- [ ] The PR does not change the CI configuration or the check scripts; it does not skip, delete or loosen tests. If your CI [does not have these checks](ci-gate-examples.md), a green light does not count, and you have to read "Scope of change" in the lead agent's summary. The lines marked [NOTE] in the log are copied there too
+- [ ] The PR does not change the CI configuration or the check scripts; it does not skip, delete or loosen tests. If your CI [does not have these checks](ci-gate-examples.md), a green light does not count, and you have to read "Scope of change" in the lead agent's summary: come back and tick this item when the summary from part 2 has arrived. The lines marked [NOTE] in the log are copied there too
 - [ ] No new dependencies; if there are, someone approved them on the task card or in the decision log. **How to check**: open its page in the official package registry. The name matches letter by letter, it is not a package that has only just appeared, and the source repository it links to is the right one
 
 ## 2. The lead agent checks against the completion criteria (read the summary, spot-check the evidence) { #lead }
@@ -47,9 +47,9 @@ If you have no developer to ask, read the ["Four code checks"](task-card-templat
 ??? note "Do agents really make these mistakes often? Three studies (you can skip this)"
     All are papers from 2026. On 2026-12-22 we read only the abstracts or excerpts. They show that the problems are worth checking for. The ways of checking above are this handbook's suggestions; the studies did not test them.
 
-    - **They like stand-ins (mocks)**: [one study](https://arxiv.org/abs/2602.00409) looked at more than 1.2 million commits in 2,168 repositories from 2025. Among commits that changed tests, 36% of the agents' commits added mocks, against 26% of the others (the abstract does not say what the percentages are based on; "commits that changed tests" is our conclusion from the totals).
-    - **They build things twice**: [one study](https://arxiv.org/html/2601.21276) compared 617 PRs in one Python repository. The agents' redundancy score was about 1.9 times that of people (0.29 against 0.15). In another set of 3,858 PRs, however, reviewers did not complain more about the agents' PRs. It is only one repository, so do not take it as a general ratio.
-    - **They swallow errors**: [one study](https://arxiv.org/pdf/2612.02421) hid traps in Python code on purpose. After seven agents had fixed the warnings, errors were still swallowed in 9.7%–51.5% of the traps; two newer models tested later had 4.7% and 12.4%. In another experiment with three local models, looking only at whether CI was green let through 85.8% of 162 wrong fixes. These were artificial traps, not how often it happens in daily work.
+    - **They like stand-ins (mocks)**: [one study of commits](https://arxiv.org/html/2602.00409) looked at more than 1.2 million commits in 2,168 repositories from 2025. Among commits that changed tests, 36% of the agents' commits added mocks, against 26% of the others (TypeScript, JavaScript and Python only; agents were identified by the names on the commits).
+    - **They build things twice**: [one study of redundancy](https://arxiv.org/html/2601.21276) compared 617 PRs in one Python repository. The agents' redundancy score was about 1.9 times that of people (0.29 against 0.15). In another set of 3,858 PRs, however, the tone of the review comments, as judged by a model, was no worse for the agents' PRs. It is only one repository, so do not take it as a general ratio.
+    - **They swallow errors**: [one study of swallowed errors](https://arxiv.org/pdf/2612.02421) hid traps in Python code on purpose. After seven agents had fixed the warnings, errors were still swallowed in 9.7%–51.5% of the traps; two newer models tested later had 4.7% and 12.4%. In another experiment with three local models, looking only at whether CI was green let through 85.8% of 162 wrong fixes. These were artificial traps, not how often it happens in daily work.
 
 ## There are only three outcomes
 

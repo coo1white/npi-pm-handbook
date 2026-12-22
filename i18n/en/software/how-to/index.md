@@ -18,7 +18,7 @@ The table follows the order in which you need things: before work starts, every 
 | Hand a piece of work to an AI agent | [Write a task card for an AI agent](write-agent-task-card.md) | [Task card template for AI agents](../reference/task-card-template.md) |
 | Run several AI agents at the same time | [Run a swarm](run-a-swarm.md) | [Blank line status table](run-a-swarm.md#line-table) |
 | Judge whether a PR (pull request) can be merged | [Exercise: can this PR be merged?](../tutorial/practice-review.md) | [PR review checklist](../reference/pr-review-checklist.md) |
-| Keep the cost of several agents under control | [Control the cost of agents](control-agent-cost.md) | [How to work out the three numbers](control-agent-cost.md#1) |
+| Keep the cost of several agents under control | [Control the cost of AI agents](control-agent-cost.md) | [How to work out the three numbers](control-agent-cost.md#1) |
 | Make a progress report that others can check | [Make progress reports verifiable](verifiable-progress-report.md) | The scheduled report template is on the same page; for the weekly report to stakeholders, use the [weekly report template](../../core/reference/templates/weekly-report.md) (shared core) |
 | Hand an unfinished line to another agent or person | [How to accept a handoff note](../reference/handoff-template.md#accept) | [Handoff note template](../reference/handoff-template.md#template) |
 | Get a pile of issues closed | [Run a MIL meeting and close issues](../../core/how-to/run-mil.md) (shared core) | [MIL template](../../core/reference/templates/mil.md) |

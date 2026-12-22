@@ -1,6 +1,6 @@
 ---
 source: software/reference/product-definition-template.md
-source_sha: f73f50e3e08e
+source_sha: 64378b70119b
 ---
 
 # Product definition template
@@ -47,7 +47,7 @@ Owner (PM): ____
 
 ## 7. Stage gates (two: entering alpha and leaving beta; write them now, not when the work is done)
 Decision maker: <one person>
-Items that do not pass: fix them and then pass the gate, or the decision maker accepts the risk in writing (see How to set up stage gates); do not relax a criterion at the gate
+Items that do not pass: fix them and then pass the gate, or the decision maker accepts the risk in writing (see How to set up stage gates); a blocker has to be fixed; do not relax a criterion at the gate
 
 ### Gate to enter alpha (week __, counted from <date>; for a small project, write the date): can our own people start using it?
 - Must be ready: <example: it can be installed on the trial users' machines>
