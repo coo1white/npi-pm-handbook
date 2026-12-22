@@ -2,7 +2,7 @@
 /* 在线做题页的测试。先构建中文站和英文站，再在仓库根目录跑：node --test tests/quiz/quiz.test.js */
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { open, storage, card, record, tick, siteFile, read, DATA, DATA_EN, NOON, MIN, DAY } = require("./harness");
+const { open, storage, card, record, tick, siteFile, read, DATA, DATA_EN, KEY, NOON, MIN, DAY } = require("./harness");
 
 const single = DATA.questions.find((q) => q.type === "single");
 const multi = DATA.questions.find((q) => q.type === "multi" && Object.keys(q.options).length > q.answer.length);
@@ -122,6 +122,20 @@ test("存储写满：答完一题就提示没存上，恢复后提示消失", as
   a.answerNow(true); a.click("下一题");
   assert.ok(!a.text().includes(NOT_SAVED));
   assert.equal(Object.keys(a.store.saved().q).length, 2, "没存上的那题要在下一次一起存进去");
+});
+test("没存上、别的标签页也没写过：答题时不重读存储里的整份记录；写过才读", async () => {
+  const store = storage(), a = await open({ store }), b = await open({ store, seed: 7 });
+  await a.practice(["single"]); a.start(); a.answerNow(true); a.click("下一题");
+  const parse = a.w.JSON.parse; let reads = 0;
+  a.w.JSON.parse = (t) => { if (t === store.map[KEY] || t === before) reads++; return parse(t); };
+  const before = store.map[KEY];
+  store.full = true;
+  for (let i = 0; i < 3; i++) { a.answerNow(true); a.click("下一题"); }
+  assert.ok(a.text().includes(NOT_SAVED));
+  assert.equal(reads, 0);
+  store.full = false; perDay(b, 20); store.full = true;
+  a.answerNow(true);
+  assert.equal(reads, 2, "上次的底稿和另一页写的各读一遍");
 });
 test("答完最后一题没存上：不用换题，当场就提示；只提示一次", async () => {
   const a = await open();

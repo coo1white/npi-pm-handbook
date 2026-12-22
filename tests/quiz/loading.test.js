@@ -6,6 +6,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { pathToFileURL } = require("node:url");
 const { JSDOM, VirtualConsole } = require("jsdom");
 
 const SITE = path.resolve(process.env.SITE_DIR || path.join(__dirname, "../../site"));
@@ -171,5 +172,36 @@ test("甘特图宽度固定，不跟窗口变；电脑和手机上字都不小�
   // 670：屏幕 720px 以上时正文最窄的宽度（960px 窗口，右边目录刚出现）
   for (const width of [670, phone])
     for (const size of [g.fontSize, g.sectionFontSize, +dates[1]]) assert.ok(size * width / W >= 11, size + "px 的字缩到 " + size * width / W);
+  a.w.close();
+});
+
+// 这一条用真的 mermaid 画：竖条的类名是它内部起的，升级后改了名，loader 里的样式就悄悄失效。它要用全局的 window，所以放在最后
+test("甘特图写了 excludes weekends：周末竖条的颜色跟主题走，不是 mermaid 写死的浅灰", async () => {
+  const roots = [];
+  const a = await open("/core/how-to/build-schedule/", (w) => {
+    w.document.querySelector("pre.mermaid code").textContent =
+      "gantt\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section A\n  one :a, 2026-01-05, 15d\n  two :after a, 5d";
+    const attach = w.Element.prototype.attachShadow;
+    w.Element.prototype.attachShadow = function (o) { const r = attach.call(this, o); roots.push(r); return r; };
+    w.SVGElement.prototype.getBBox = () => ({ x: 0, y: 0, width: 50, height: 16 }); // jsdom 不排版
+    w.structuredClone = structuredClone;
+    w.fakeImport = (file) => {
+      Object.assign(globalThis, { window: w, document: w.document });
+      for (const k of ["Element", "DOMParser", "CSSStyleSheet"]) globalThis[k] = w[k];
+      return import(pathToFileURL(path.join(SITE, "assets", file)).href);
+    };
+  });
+  await until("图", () => roots.length && roots[0].querySelector("svg"));
+  const style = a.d.createElement("style"), svg = a.d.importNode(roots[0].querySelector("svg"), true); // jsdom 不算 svg 里的样式，搬到页面上
+  style.textContent = svg.querySelector("style").textContent;
+  a.d.head.append(style); a.d.body.append(svg);
+  a.d.body.style.setProperty("--hb-weekend", "rgb(1, 2, 3)"); // 假装换了一个主题
+  const bars = [...svg.querySelectorAll('rect[id*="-exclude-"]')];
+  const theme = fs.readFileSync(path.join(SITE, "assets/theme.css"), "utf8");
+  assert.equal(theme.match(/--hb-weekend:/g).length, 2, "theme.css 里深色、浅色要各定一个");
+  assert.ok(bars.length >= 3, "四个工作周至少隔着三个周末，只画了 " + bars.length + " 条");
+  for (const b of bars) {
+    assert.equal(a.w.getComputedStyle(b).getPropertyValue("fill"), "rgb(1, 2, 3)");
+  }
   a.w.close();
 });

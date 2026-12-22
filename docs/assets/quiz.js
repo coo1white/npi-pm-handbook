@@ -39,7 +39,8 @@
       right: "答对了。", wrong: "不对。", answer: "答案：", points: "要点：", reference: "参考答案要点：", followup: "面试官追问：",
       standards: "相关标准：", standardsLink: "（标准速查）", readAgain: "回去读：", report: "题目有错？提 issue，题号已填好（新标签页）",
       quit: "结束", card: "自测卡 · ", reveal: "显示答案", cardHint: "先在心里（最好出声）答一遍，再翻面。", cardRate: "对照答案，你刚才答得怎么样？",
-      pending: "待校验", pendingTitle: "AI 出题，尚未经从业者逐题核对",
+      pending: "待校验", pendingTitle: "AI 出题或改写，还没有独立核对过",
+      checked: "AI 已核对", checkedTitle: "新题，另一个 AI 独立核对过，还没有从业者看过",
       openReveal: "显示参考答案", openHint: "先自己说一遍（最好出声），再看参考答案。", openRate: "对照参考答案，你能讲到这些要点吗？",
       openYes: "能讲到", openNo: "还讲不到",
       submit: "提交", rateRight: "答对了。这道题对你来说有多难？", next: "下一题", results: "看结果",
@@ -83,7 +84,8 @@
       standards: "Related standards: ", standardsLink: "(quick reference)", readAgain: "Read again: ",
       report: "Something wrong with this question? Open an issue with the number filled in (new tab)",
       quit: "End", card: "Flashcard · ", reveal: "Show answer", cardHint: "Answer first, out loud if you can. Then turn the card over.", cardRate: "Compare with the answer. How well did you do?",
-      pending: "Not yet verified", pendingTitle: "Written by AI, not yet checked by someone who works in the industry",
+      pending: "Not yet verified", pendingTitle: "Written or rewritten by AI, not independently checked yet",
+      checked: "Checked by AI", checkedTitle: "New question. A second AI checked it, but no one who works in the industry has reviewed it yet",
       openReveal: "Show model answer", openHint: "Say your answer first, out loud if you can. Then look at the model answer.", openRate: "Compare with the model answer. Did you cover these points?",
       openYes: "Yes, I covered them", openNo: "Not yet",
       submit: "Submit", rateRight: "Correct. How hard was this question for you?", next: "Next question", results: "See results",
@@ -138,9 +140,10 @@
   }
   // 别的标签页可能写过新记录：改动之前先读最新的，免得整份盖掉。本页还有没存上的，就并进去
   function sync() {
-    var now, mine = unsaved ? store : null, base = mine && parse(raw);
+    var now;
     try { now = localStorage.getItem(KEY); } catch (e) { return false; }
     if (now === raw) return false;
+    var mine = unsaved ? store : null, base = mine && parse(raw); // load 会换掉 raw，底稿要先读
     store = load();
     if (mine) merge(mine, base);
     return true;
@@ -565,6 +568,7 @@
       var q = it.data;
       tags.push(el("span", { class: "qz-tag", text: DATA.dims[q.dim] }), el("span", { class: "qz-tag", text: DATA.types[q.type] }),
         el("span", { class: "qz-tag", text: q.difficulty }));
+      if (q.status === T.checked) tags.push(el("span", { class: "qz-tag", title: T.checkedTitle, text: T.checked }));
       if (q.status === T.pending) tags.push(el("span", { class: "qz-tag qz-warn", title: T.pendingTitle, text: T.pending }));
       tags.push(el("span", { text: q.id }));
       card.appendChild(el("div", { class: "qz-meta" }, tags));

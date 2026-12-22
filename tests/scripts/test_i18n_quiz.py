@@ -23,11 +23,11 @@ FILES = {
     "docs/a.md": "# 甲页\n",
     "docs/b.md": "# 乙页\n",
     "i18n/en/a.md": "---\nsource: a.md\n---\n\n# Page A\n",
-    Q: "id: q001\ndim: npi\ntype: multi\ndifficulty: 基础\nlang: zh\nstem: 哪些对？（选 2 个）\noptions:\n  A: 甲\n  B: 乙\n  C: 丙\n"
+    Q: "id: q001\ndim: npi\ntype: multi\ndifficulty: 基础\nlang: zh\nstem: 哪些对？（选 2 个）\noptions:\n  A: 甲\n  B: 乙\n  C: 丙\n  D: 丁\n"
        "answer:\n- A\n- C\nexplanation: 因为\nfollowup: 然后呢\npages:\n- a.md\n- b.md\nsource: handbook\nstatus: 已校验\n",
     "questions/q002.yml": "id: q002\ndim: comms\ntype: open\ndifficulty: 进阶\nlang: zh\nstem: 讲一次\nreference: 要点\n"
                           "followup: 然后呢\npages:\n- b.md\nsource: handbook\nstatus: 待校验\n",
-    EQ: "id: q001\nstem: Which are right? (choose 2)\noptions:\n  A: First <b> & \"quoted\"\n  B: Second\n  C: Third\n"
+    EQ: "id: q001\nstem: Which are right? (choose 2)\noptions:\n  A: First <b> & \"quoted\"\n  B: Second\n  C: Third\n  D: Fourth\n"
         "explanation: Because\nfollowup: And then?\n",
     DECK: HEAD + "一\t答一\tnpi\n二\t答二\tnpi\n三\t答三\tnpi\n",
     EDECK: HEAD + "One\tFirst\tnpi\nTwo\tSecond\tnpi\nThree\tThird\tnpi\n",
@@ -81,6 +81,7 @@ class EnglishQuiz(unittest.TestCase):
         q, = data["questions"]
         self.assertEqual((q["answer"], q["difficulty"], q["stem"]), (["A", "C"], "Basic", "Which are right? (choose 2)"))
         self.assertEqual(q["options"]["A"], 'First <b> & "quoted"')
+        self.assertTrue(data["issue"].endswith("/issues/new?template=question-en.md&title="), data["issue"])  # 后面接题号
         self.assertEqual(data["pages"], {"a.md": "Page A"})  # b.md 没有英文页，不链
         self.assertEqual(list(self.ids().values()), list(self.ids("zh").values()))
         self.assertEqual(self.script("i18n_check.py")[0], 0)
@@ -110,10 +111,12 @@ class EnglishQuiz(unittest.TestCase):
                 self.edit(EQ, "stem: " + json.dumps(stem), "stem: Which are right? (choose 2)")
 
     def test_all_page_pending_note(self):
-        self.assertNotIn("Not yet verified", self.all_page())
+        md = self.all_page()  # AI 核对过不等于从业者看过，这句一直在
+        self.assertIn('!!! warning "Not yet reviewed by people in the industry"', md)
+        self.assertNotIn("Not yet verified", md)
         self.edit(Q, "status: 已校验", "status: 待校验")
         self.stamp()
-        self.assertIn('!!! warning "Not yet verified"', self.all_page())
+        self.assertIn('Questions marked "Not yet verified" have not had this second check either.', self.all_page())
 
     def test_stamp_twice_changes_nothing(self):
         before = {p: p.read_bytes() for p in (self.root / "i18n").rglob("*.*")}
@@ -153,7 +156,7 @@ class EnglishQuiz(unittest.TestCase):
 
     def test_source_structure_changed_drops_translation(self):
         choice = FILES[Q][FILES[Q].index("type: multi"):FILES[Q].index("followup:")]  # 选择题改成开放题
-        for old, new in [("- A\n- C", "- A\n- B"), ("  C: 丙\n", "  C: 丙\n  D: 丁\n"),
+        for old, new in [("- A\n- C", "- A\n- B"), ("  D: 丁\n", "  D: 丁\n  E: 戊\n"),
                          (choice, "type: open\ndifficulty: 基础\nlang: zh\nstem: 哪些对？\nreference: 要点\n")]:
             with self.subTest(new=new):
                 text = (self.root / Q).read_text(encoding="utf-8")
@@ -181,8 +184,8 @@ class EnglishQuiz(unittest.TestCase):
             ("followup: And then?", "followup:", "followup 是空的"),
             ("followup: And then?", "followup: 然后呢", "followup 里还有中文"),
             ("  B: Second", "  B: No", "options.B 是空的或不是文字"),
-            ("  B: Second\n", "", "选项是 A/C"),
-            ("  C: Third\n", "  C: Third\n  D: Fourth\n", "选项是 A/B/C/D"),
+            ("  B: Second\n", "", "选项是 A/C/D"),
+            ("  D: Fourth\n", "  D: Fourth\n  E: Fifth\n", "选项是 A/B/C/D/E"),
             ("  C: Third\n", "  C: Third\n  C: Other\n", "「C」写了两次"),
             ("  A: First", "  B: First", "「B」写了两次"),
             ("explanation:", "answer: [A]\nexplanation:", "多了 answer"),
