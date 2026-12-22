@@ -1,20 +1,20 @@
 id: q015
-source_sha: 8f8be6f711fc
+source_sha: 8408d2f735d6
 source_answer: [A]
 stem: >-
   A new gauge is going to be used to measure a key dimension. Its GR&R is about 35%, both as a share of the tolerance
   and as a share of the total variation. What is your judgment?
 options:
-  A: Not acceptable. Improve the measurement system first, and do not base any decision on its data until that is done
-  B: Just about usable. It is only a little above 30%, so use it now and improve it after mass production starts
+  A: Not acceptable. Improve the measurement system first, and use its data for decisions only once GR&R passes
+  B: Barely usable. It is only a little above 30%, so use it now and improve it after mass production starts
   C: Usable. The gauge was just calibrated and its certificate is valid, which shows that the readings are accurate
   D: Not acceptable for now. Remove the few readings that are furthest off, recalculate, and release it if it is below 30%
 explanation: >-
   The usual limits are below 10% acceptable, 10%–30% depends on the use, and above 30% not acceptable. A result of 35%
   means that too much error from the gauge and from people is mixed into the readings. You cannot trust a Cpk or a
-  good/bad judgment based on them, so improve the measurement system first. B is wrong because "depends on the use"
-  only applies to 10%–30%, and this is a key dimension. C is wrong because calibration checks how far the gauge is
-  from a reference standard, while GR&R checks whether the readings stay the same when you measure again or change the
-  person. A calibrated gauge can still fail GR&R. D is wrong because it picks the data. The number looks better, but
-  the gauge has not changed.
+  good/bad judgment based on them, so improve the measurement system first. B is wrong because "depends on the use" only
+  applies to 10%–30%, and this is a key dimension. C is wrong because calibration checks how far the gauge is from a
+  reference standard, while GR&R checks whether the readings stay the same when you measure again or change the person.
+  A calibrated gauge can still fail GR&R. D is wrong because it picks the data. The number looks better, but the gauge
+  has not changed.
 followup: When GR&R fails, where do you usually look for improvements?

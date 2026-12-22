@@ -1,17 +1,16 @@
 id: q080
-source_sha: 531aa36fd80d
+source_sha: 24afae1aa8f6
 source_answer: [A]
-stem: >-
-  The customer says: "We need the buyoff report before we can release the PO for the next phase." What do they need?
+stem: 'The customer says: "We need the buyoff report before we can release the PO for the next phase." What do they need?'
 options:
   A: A signed acceptance report, before they can place the next purchase order
   B: An approved price quotation, before they can place the next purchase order
   C: A signed purchase order from you, before they can accept the equipment
   D: A list of all the open issues, before they can close the current phase
 explanation: >-
-  Buyoff = acceptance and sign-off, so the buyoff report is the signed acceptance report. "Release the PO" = place
-  the purchase order. The customer has to see that the equipment has passed acceptance before they can order the next
-  phase. B takes "buy" to mean a purchase, but a price offer is a quotation. C has the direction wrong. The customer
-  sends the PO to you; you do not sign one for the customer. D: the open-issue list is only one part of the
-  acceptance report. On its own it cannot prove that the equipment has passed.
+  Buyoff (also written "buy-off") = acceptance and sign-off, so the buyoff report is the signed acceptance report.
+  "Release the PO" = place the purchase order. The customer has to see that the equipment has passed acceptance before
+  they place the order for the next phase. B takes "buy" to mean a purchase, but a price offer is a quotation. C has
+  the direction wrong. The customer sends the PO to you; you do not sign one for the customer. D: the open-issue list
+  is only one part of the acceptance report. On its own it cannot prove that the equipment has passed.
 followup: What do you put in a buyoff report?

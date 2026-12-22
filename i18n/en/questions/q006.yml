@@ -1,21 +1,20 @@
 id: q006
-source_sha: 5426899a61d9
+source_sha: 04f9c2fe1ad5
 source_answer: [D]
 stem: >-
-  A customer reports 3 field returns, all with the same functional failure. The same model is still shipping today,
-  and two more batches are in transit. What is your top priority in the first 24 hours after the 8D starts?
+  A customer reports 3 field returns, all with the same functional failure. The same model is still shipping today, and
+  two more batches are in transit. What is your top priority in the first 24 hours after the 8D starts?
 options:
-  A: Organize an FA teardown first and try to find the root cause the same day, then use the result to decide whether to hold the goods
+  A: Organize an FA teardown first and try to find the root cause the same day, then use the root cause to decide which goods to hold
   B: Set up the 8D team and the owner first, and discuss which goods to hold after the kickoff meeting
   C: Pull the production history of the 3 units first, and hold the goods only after you confirm that all of them came from the same batch
-  D: Hold the WIP, inventory, goods in transit and goods at the customer and notify the customer first, then narrow the scope with the production history
+  D: First hold the WIP, inventory, goods in transit and goods at the customer, and notify the customer. Then narrow the scope with the production history
 explanation: >-
-  Stop the damage first, then look for the cause. Goods are still shipping, and with every hour you wait, more
-  possibly defective units go out to the customer. First hold the goods in all four places: work in progress,
-  inventory, in transit and at the customer. Within 30 minutes, tell the customer which goods not to use for now. Give
-  a first reply the same day, and then plan the sorting. A is wrong because finding the root cause often takes several
-  days, and defective units keep going out while you wait. B: you do need a team, but one person can order the hold
-  right away, without waiting for a meeting. C: the production history is for narrowing or widening the containment,
-  not a condition for holding the goods. With 3 units failing in the same function, this no longer looks like a single
-  case.
-followup: During the two days you are investigating, what do you do about the goods in transit that reach the customer?
+  Stop the damage first, then look for the cause. Goods are still shipping, and with every hour you wait, more possibly
+  defective units go out to the customer. First hold the goods in all four places: work in progress, inventory, in
+  transit and at the customer. Within 30 minutes, tell the customer which goods not to use for now. Give a first reply
+  the same day, and then plan the sorting. A is wrong because finding the root cause often takes several days, and
+  defective units keep going out while you wait. B: you do need a team, but one person can order the hold right away,
+  without waiting for a meeting. C: the production history is for narrowing or widening the containment, not a condition
+  for holding the goods. With 3 units failing in the same function, this no longer looks like a single case.
+followup: The customer replies that one lot has already been built into finished products. What do you do next?

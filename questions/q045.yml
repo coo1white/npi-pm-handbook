@@ -12,7 +12,7 @@ options:
 answer:
 - C
 explanation: 顺序是：为什么做不到、能做到什么、问对方行不行，客户手里就有了一个能用的选择。A 理由讲清了，但明明能先出 50 台却没说，等于把门关上；B 听着积极，其实明知做不到还给了希望，到时候交不出来更伤信任；D 答应了日期，却把治具没验证的风险留给了生产，良率出问题时整批都要返工。
-followup: Say it without notes.
+followup: 'The customer replies: "50 units isn''t enough. We need at least 200." What do you say?'
 pages:
 - core/how-to/english-customer-meeting.md
 - core/reference/english-phrases.md

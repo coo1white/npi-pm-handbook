@@ -12,10 +12,11 @@ options:
 answer:
 - D
 explanation: Level 3 是 PSW 加产品样件，再加完整的支持资料，全部提交给客户。A 是 Level 1，只交 PSW。B 是 Level 2，样件要交，但支持资料只交一部分；按它准备，客户会以资料不全退回。C 是 Level 5，资料同样要完整，区别是放在供应商的制造现场，由客户来审。容易混的是 3 和 5：资料一样全，差在交过去还是人过来。
-followup: PPAP 18 个要素里，最常被客户打回来的是哪一项？
+followup: Level 3 这一整套资料里，你最担心哪一项被打回来？为什么？
 standards:
 - AIAG PPAP
 pages:
 - hardware/reference/quality-tools.md
+- core/reference/glossary.md
 source: notion
 status: 已校验

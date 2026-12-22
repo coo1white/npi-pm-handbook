@@ -1,19 +1,21 @@
 id: q048
-source_sha: 0aa1a815f0db
+source_sha: 93351da1a818
 source_answer: [D]
 stem: >-
   The customer asks: "Your line-stop rule says to stop the line after 3 defective parts in a row, or after 5 defective
-  parts in total within 1 hour (not necessarily in a row). Where does this rule come from?" Which answer is best?
+  parts in total within 1 hour (not necessarily in a row), counting only the same defect at the same station. Where does
+  this rule come from?" Which answer is best?
 options:
-  A: '"It comes from IPC-A-610. The standard has line-stop requirements both for defects in a row and for total defects, and we follow them as written."'
-  B: '"Another major customer asked for it when they audited our factory. Their standard is quite strict, so we now use the same rule on all our lines."'
-  C: '"It is common practice in the industry. Most factories do it this way. The numbers come from many years of experience and normally do not need to change."'
+  A: '"It comes from IPC-A-610. The standard has line-stop requirements both for defects in a row and for total defects, and we follow it."'
+  B: '"Another major customer asked for it when they audited our factory. Their standard is quite strict, and we have kept the same rule for our other customers."'
+  C: '"It is common practice in the industry. Basically every factory sets it this way. The numbers come from many years of experience and hardly differ between factories."'
   D: '"It is our in-house rule, with no public standard behind it. We judge defects by IPC-A-610 and your specification. We can agree on both thresholds with you."'
 explanation: >-
-  Keep two things apart. What counts as a defect depends on IPC-A-610 and the customer's specification. When to stop
-  the line is set by the factory itself. The two thresholds, 3 in a row or 5 in total within 1 hour (not necessarily
-  in a row), can be adjusted to the output of the station, the severity of the defect and the customer's requirements.
-  A makes up a source. IPC-A-610 covers whether a finished electronic assembly is acceptable, not when to stop the
-  line. B tells this customer about another customer's requirement, and does not explain the reason for the numbers. C
-  has no evidence for "common practice", and it treats numbers that could be discussed as fixed.
+  Keep two things apart. What counts as a defect depends on IPC-A-610 and the customer's specification. When to stop the
+  line is set by the factory itself. The two thresholds, 3 in a row or 5 in total within 1 hour (not necessarily in a
+  row), can be adjusted to the output of the station, the severity of the defect and the customer's requirements. A
+  makes up a source. IPC-A-610 covers whether a finished electronic assembly is acceptable, not when to stop the line. B
+  tells this customer about another customer's requirement, and does not explain the reason for the numbers. C has no
+  evidence for "common practice", and it does not tell the customer that you
+  can agree on the two numbers with them.
 followup: Why stop after only 3 in a row, but wait for 5 in total? How would you adjust the numbers based on output?

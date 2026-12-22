@@ -1,18 +1,19 @@
 id: q046
-source_sha: 3c2c49144000
+source_sha: 1ba147c730f9
 source_answer: [A]
 stem: >-
-  In an interview, you show a yield dashboard that you built yourself. The data in it is simulated. The interviewer
-  says: "This is demo data. How do I know it would work in a real factory?" Which answer is best?
+  You are showing a yield dashboard to a factory. The data in it is simulated. The plant manager says: "This is demo
+  data. How do I know it would work in our factory?" Which answer is best?
 options:
   A: '"Yes, it is simulated. The logic comes from work I did by hand on the line. For real use, I would first try one line''s data for two weeks, then adjust it."'
-  B: '"The data is for demo only, but the algorithm follows industry best practice. Import the factory''s real data and you can use it right away, with no adjustment needed."'
+  B: '"The data is for demo only, but the algorithm follows industry best practice. Import the factory''s real data, and what you see is the real yield."'
   C: '"It already has all the functions: yield, downtime and issue tracking. Let me show you a few more pages, and you will be able to see for yourself."'
-  D: '"The data is actually adapted from real data at my last company, so it is very close to reality. I just cannot tell you which company it is."'
+  D: '"The data is simulated from public industry data. The yield and the defect mix are close to those of a real factory, so you can rest assured."'
 explanation: >-
   First admit that it is a demo, then say where the logic comes from, then offer a small trial. All three sentences
-  hold up when the interviewer asks more. B: "industry best practice" is an empty phrase. Asked which practice, you
-  would have no answer. And if it has never run on real data, you cannot claim that it needs no adjustment. C: many
-  functions do not mean that it works in a factory, so the question is not answered. D is made up, and it sounds as if
-  you took data out of your former company. That is worse than admitting that the data is simulated.
+  hold up when they ask more. B: "industry best practice" is an empty phrase. Asked which practice, you would have no
+  answer. And if it has never run on real data, you cannot claim that the numbers will be right as soon as you import
+  the data. C: many functions do not mean that it works in a factory, so the question is not answered. D only says
+  that the numbers look real. The question is whether the system can be used, and D does not say how you would
+  validate it on a real line. "You can rest assured" has nothing behind it either.
 followup: In the 2-week trial, which metrics do you look at to judge whether it is useful?

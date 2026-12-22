@@ -1,0 +1,20 @@
+id: q106
+source_sha: e61b2b4e2afe
+source_answer: [A, C]
+stem: >-
+  L3 has just merged. This repository has never had any written authorization given in advance. The lead agent sends you
+  a to-do list. Which of these actions must wait until a person clearly says "do it"? (Choose 2)
+options:
+  A: Delete the remote branches of 4 lines that are merged and no longer used by anyone
+  B: Check L4's PR against the completion criteria and write the summary
+  C: Start a paid build machine for macOS signing
+  D: Fix the test that just failed, on L4's own branch
+explanation: >-
+  Merging, releasing, deleting and spending money: by default, all four wait every time until a person clearly says so.
+  A is deleting. For something you can undo, such as deleting a branch, a person can write an authorization in advance,
+  but the question says there is none. So a person still has to check and then say "delete". C spends money, so it also
+  waits for a person. Writing the check summary (B) and fixing a test on its own branch (D) are everyday work for an
+  agent and do not have to wait.
+followup: >-
+  Does "looks good" count as a merge instruction? Is it enough to write this rule in AGENTS.md, or do you need something
+  else to enforce it?

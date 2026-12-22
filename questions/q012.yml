@@ -12,7 +12,7 @@ options:
 answer:
 - B
 explanation: 严重度、发生度打分和 AP 等级写在 PFMEA 里，用来判断哪里风险大；Control Plan 接着写这些风险在线上怎么控，所以选 B。A、C、D 都是 Control Plan 的栏目：A 是控什么、控到多少，C 是测量方法、样本量和抽样频率，D 是反应计划，漏了它，作业员测出超差也不知道该停线还是该隔离。两份文件要联动：PFMEA 改了，Control Plan 要跟着查一遍。
-followup: PFMEA、Control Plan、SOP 三者怎么联动？
+followup: 现场要改一个扭力参数，PFMEA、Control Plan、SOP 各要改哪里？
 standards:
 - AIAG APQP
 pages:

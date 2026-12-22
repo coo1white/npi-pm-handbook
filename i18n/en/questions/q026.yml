@@ -1,5 +1,5 @@
 id: q026
-source_sha: 9b49319e98b7
+source_sha: a4f06c79ad48
 source_answer: [A]
 stem: >-
   Before a build, three tasks start on the same day and run in parallel. Fixtures take 10 days, materials 15 days and

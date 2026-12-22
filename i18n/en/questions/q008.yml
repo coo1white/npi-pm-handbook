@@ -1,5 +1,5 @@
 id: q008
-source_sha: b33d3d83abe5
+source_sha: 9dfabfc8aadf
 source_answer: [A, C]
 stem: >-
   (Choose 2) The root cause is confirmed to be the stencil aperture design, and the corrective action (CA) is a new
@@ -11,12 +11,14 @@ options:
   D: Have the engineering manager review and sign the aperture drawing of the new stencil, and use the signature as evidence that it works
 explanation: >-
   Closing needs two things. Data must prove that the action works, and the new practice must be standardized. A runs
-  enough units for the MIL class. Class A needs 3 days in a row and proof that the defect rate fell to one tenth of
-  the rate before the action. Class B needs 3 days in a row and proof that the target is met. In an on/off test, the
-  defect comes back when you put the old stencil back and disappears again with the new one, which is the strongest
-  evidence. C writes the change into the aperture standard, the PFMEA and the Control Plan, so a new person will also
-  do it this way. Rolling it out to similar products is followed in a separate entry and does not hold this one up,
-  unless the customer requires it. B is wrong because it is only 1 lot. When the defect rate is low to begin with,
-  zero defects by chance is common. D is wrong because a signature is an approval. It only shows that someone agreed
-  to the change, not that the change works.
-followup: How many units do you need to run before the verification is good enough?
+  enough units for the MIL class. Class A needs 3 days in a row and proof that the defect rate fell to one tenth of the
+  rate before the action. Class B needs 3 days in a row and proof that the target is met. In an on/off test, the defect
+  comes back when you put the old stencil back and disappears again with the new one, which is the strongest evidence. C
+  writes the change into the aperture standard, the PFMEA and the Control Plan, so a new person will also do it this
+  way. Rolling it out to similar products is followed in a separate entry and does not hold this one up, unless the
+  customer requires it. B is wrong because it is only 1 lot. When the defect rate is low to begin with, zero defects by
+  chance is common. D is wrong because a signature is an approval. It only shows that someone agreed to the change, not
+  that the change works.
+followup: >-
+  The customer is afraid of making more defective units and does not agree to an on/off test. What other evidence can
+  you use to show that the corrective action works?

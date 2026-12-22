@@ -1,22 +1,24 @@
 id: q110
-source_sha: c0cf71652930
+source_sha: e8b5704a08a7
 source_answer: [C]
 stem: >-
   Kestrel is about to release 1.1.0. This version adds a column to the local database and starts writing data to it.
-  The rollback drill shows that once the new column has been written, the previous version, 1.0.3, cannot open the
-  database. Everything else on the release readiness checklist has passed. What is the most important thing to change
-  first?
+  Users add new records every day, and lost records cannot be recovered. The rollback drill shows that once the new
+  column has been written, the previous version, 1.0.3, cannot open the database. Everything else on the release
+  readiness checklist has passed. What is the most important thing to change first?
 options:
   A: 'The rollout plan: give the first batch to only 5% of users, cut the rollback threshold by half, and go back to 1.0.3 as soon as something goes wrong'
   B: 'The backup: have the new version back up the data automatically on first start. If something goes wrong, restore the backup first, then go back to 1.0.3'
-  C: 'The versions: split the release in two. 1.1.0 can read the new column but does not touch the database. Once it is stable, 1.1.1 starts writing the new column'
-  D: 'The emergency plan: do not prepare a rollback. Have an AI agent watch the errors, and when it finds a problem, write the fix and release it directly'
+  C: 'The versions: split the release in two. 1.1.0 can read the new column but does not touch the database, and 1.1.1 then writes the new column'
+  D: 'The emergency plan: do not prepare a rollback, only fix forward. Put two developers on call, and release a fix the same day a problem is found'
 explanation: >-
-  The old version cannot read data that the new version has written, so treat this step as one you cannot roll back,
-  and ship it in two versions. If 1.1.1 has a problem, going back to 1.1.0 still reads all the data. On first start,
-  before it changes any data, 1.1.1 makes a backup itself: the data is on the user's machine, so you cannot back it up
-  for them. A: however tight the threshold is, users whose new column has been written still cannot open the database
-  after going back to 1.0.3. B: restoring a backup loses the data written after the release. A backup is the last line
-  of protection and does not replace splitting the release in two. D: investigating and fixing on the live version is
-  itself a new change, and it also hands the release decision to an agent.
-followup: What would you write as the rollback threshold for this version? Who decides?
+  The old version cannot read data that the new version has written, so treat this step as one you cannot roll back, and
+  ship it in two versions. Release 1.1.1 only after 1.1.0 is stable. If 1.1.1 has a problem, going back to 1.1.0 still
+  reads all the data. On first start, before it changes any data, 1.1.1 makes a backup itself: the data is on the user's
+  machine, so you cannot back it up for them. A: however tight the threshold is, users whose new column has been written
+  still cannot open the database after going back to 1.0.3. B: restoring a backup loses the records written after the
+  release. A backup is the last line of protection and does not replace splitting the release in two. D: fixing forward
+  is the exception for when you can no longer go back. You have not released yet, and splitting the release keeps the
+  way back open, so do not give it up in advance. A fix rushed out on the live version is also one more change that
+  nobody has verified.
+followup: What would you write as the rollback threshold for 1.1.1? When it is reached, who decides?

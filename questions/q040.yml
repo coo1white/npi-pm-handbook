@@ -14,6 +14,6 @@ answer:
 explanation: 先把做不到的说清楚，再给出自己真能做到的范围和衔接办法，对方才好判断怎么排人；原因不用细讲，问起来再说一句。A 先答应、入职再说，到时候反悔，伤的是信任，项目也会缺人；C 边界是说了，但没讲你其实能分几次去，一个本来谈得成的方案就没了；D 含糊其辞，面试官多半会当成你同意了，结果和 A 一样。
 followup: 如果项目确实必须有人长驻 3 个月，你怎么办？
 pages:
-- core/how-to/english-customer-meeting.md
+- practice/interview.md
 source: notion
 status: 已校验

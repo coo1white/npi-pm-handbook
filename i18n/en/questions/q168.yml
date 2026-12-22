@@ -1,0 +1,25 @@
+id: q168
+source_sha: 9a58afcd1707
+source_answer: [C]
+stem: >-
+  It is 4 p.m. on Friday. The release candidate of the new version is frozen, everything on the release readiness
+  checklist has passed, and the release has been announced to the public for Monday. A trial has just found that the
+  exported monthly bill leaves out part of the cost of sessions that run across two months, and users will use this bill
+  for expense claims. By the severity levels agreed in advance, a wrong amount is a blocker. The fix is ready. It
+  changes only 8 lines, CI is green, and the reviewer is free tonight. Building a new package and going through the
+  checklist again takes one day, and people are on duty this weekend. What do you decide?
+options:
+  A: Release the original package on Monday. Describe this known issue in the release notes, and fix it in a minor version a few days later
+  B: Merge the fix after tonight's review and release a new package on Monday. Keep the checklist results of the old package, and add a test only for these 8 lines
+  C: Take only this one fix. Review it tonight, build a new package and go through the checklist again over the weekend. If not everything has passed by Sunday night, delay the release
+  D: You have to build a new package anyway, so take in the 3 other small fixes that are waiting too. Going through the checklist once over the weekend is enough
+explanation: >-
+  C is right. After the freeze, you take in only fixes for blockers, and each one means building a new package and
+  checking it again. The time works out. If it turns out not to be enough, delay the release instead of rushing out a
+  package nobody has checked. A: the fix takes only one day, so there is no reason to ship with a blocker. Once a bill
+  has been used for an expense claim, you cannot take it back, and few people read release notes. B: it was the old
+  package that passed. Nobody has verified the new one, and even 8 lines can break something else. D: the other 3 are
+  not blockers. Every extra change adds risk and makes it harder to find out which one caused a problem.
+followup: >-
+  On Sunday night, one checklist item has still not passed, and marketing says that the announcement is already out.
+  What do you say?

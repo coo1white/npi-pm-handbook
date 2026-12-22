@@ -1,0 +1,24 @@
+id: q166
+dim: quality
+type: single
+difficulty: 压力
+lang: zh
+stem: 明天要向客户提交 PPAP。一个尺寸测了 30 件，Cpk 是 1.21，客户要求 ≥ 1.33。品质主管说：「那两件明显是量错了，删掉就有 1.41，今晚就能交。」量测记录里看不出异常，30 件实物都还在，量具的 GR&R 合格。今晚你怎么做？
+options:
+  A: 重量那两件：查实量错才更正并写明；没量错就如实报 1.21，附全检和改善计划
+  B: 同意删掉那两件，按 1.41 提交；原始数据在内部存档，客户问起来再拿出来解释
+  C: 删掉那两件，再从同一批里补量两件，凑满 30 件重新算；算出来达标就按新数提交
+  D: 把 30 件重新量一遍，两次结果里取 Cpk 高的那一份提交，并注明是重测数据
+answer:
+- A
+explanation: 选 A：实物还在，今晚就能查清是不是量错。查实了，改数有依据；没量错，那两件就是制程真实的波动，要让客户知道，再商量全检和改善期限。B 没有证据就删数，还瞒着客户，被发现后整份 PPAP 都不可信。C 看着件数够了，其实是把不好看的换成好看的，和删数一样。D 重测可以，但只挑高的那份交，还是在挑数据。
+followup: 如实报 1.21 以后，客户说「那量产日期怎么办？」你带什么方案去谈？
+standards:
+- AIAG PPAP
+- AIAG SPC
+pages:
+- hardware/reference/quality-tools.md
+- hardware/reference/metrics.md
+- core/how-to/write-faca.md
+source: handbook
+status: AI 已核对

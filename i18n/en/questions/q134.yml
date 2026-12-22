@@ -1,23 +1,23 @@
 id: q134
-source_sha: b0bdf7882e89
+source_sha: e8ae4a49813c
 source_answer: [C]
 stem: >-
-  An audit finds that the night-shift operators do not follow the SOP. The SOP says "place the product first, then
-  scan the barcode". The night shift scans first and then places the product, because, they say, the cable is then out
-  of the way. They have worked like this for three weeks. So far there is no visible difference in defects, but nobody
-  has evaluated it. How do you handle this?
+  An audit finds that the night-shift operators do not follow the SOP. The SOP says "place the product first, then scan
+  the barcode". The night shift scans first and then places the product, because, they say, the cable is then out of the
+  way. They have worked like this for three weeks. So far there is no visible difference in defects, but nobody has
+  evaluated it. How do you handle this?
 options:
-  A: Have the night shift change back right away, record a violation, and train them again. The SOP has been signed off, so its content does not need to change
-  B: The night shift's way is easier and has caused no defects. Have the day shift change to it from tomorrow as well, and update the SOP at the next revision
+  A: Have the night shift change back right away, record a violation, and train them again. The SOP has been signed off, so it is the standard
+  B: The night shift's way is easier and has caused no defects. Have the day shift change to it from tomorrow, so that both shifts match, and add it to the next SOP revision
   C: Follow the current SOP for now and have process engineering verify the night shift's way. If it is better, issue a new revision through change control and collect the old one
   D: Ask the shift leader to write "scanning first is allowed" by hand on the SOP at the station and sign it, so that the document matches the actual practice first
 explanation: >-
   When the SOP and the actual practice do not match, you have to deal with both. Stop a method that has not been
   verified, and turn a method that makes sense into the new standard through change control. C is right. After it is
-  verified, process, quality and production sign it off, the revision number changes, and the old revision is
-  collected. A only deals with the people. The cable is still in the way, so in a few days the night shift will go
-  back to their own way, and a good method is lost too. B rolls out a method that nobody has evaluated to the whole
-  line. For example, if the wrong product is placed after scanning, the barcode and the part no longer match, and
-  yield will not show this kind of problem. D: a handwritten line has not been signed off, other stations and shifts
-  do not know about it, and from then on anyone can add to the SOP.
+  verified, process, quality and production sign it off, the revision number changes, and the old revision is collected.
+  A only deals with the people. The cable is still in the way, so in a few days the night shift will go back to their
+  own way, and a good method is lost too. B rolls out a method that nobody has evaluated to the whole line. For example,
+  if the wrong product is placed after scanning, the barcode and the part no longer match, and yield will not show this
+  kind of problem. D: a handwritten line has not been signed off, other stations and shifts do not know about it, and
+  from then on anyone can add to the SOP.
 followup: What is the most likely risk of "scan first, then place the product"? How would you verify it?

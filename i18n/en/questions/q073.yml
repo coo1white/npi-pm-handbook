@@ -1,21 +1,20 @@
 id: q073
-source_sha: ebd83e6fe830
+source_sha: 14f8c08a69e3
 source_answer: [B]
 stem: >-
-  In the MIL meeting, one issue is overdue for the 3rd time. The date was changed each time, and each time the owner
+  In the MIL meeting, one issue is overdue for the third time. The date was changed each time, and each time the owner
   only said "I'm following up". You have not yet talked to the owner one to one. You are the PM. What do you do?
 options:
   A: Set another new date in the meeting, mark the item red at the top of the list, and ask the owner to report progress in the group chat every day until it is closed
   B: 'After the meeting, ask the owner privately what blocks it: resources, technology or priority. If you must escalate, take data and a specific request to their manager'
-  C: Email the owner's manager right after the meeting, attach the record of the three missed dates, and ask the manager to make sure that the item is closed this week
-  D: Move the item to your own name for now and coordinate everyone yourself until it is closed, so that it does not go overdue again and slow the whole project down
+  C: Email the owner's manager after the meeting, attach the record of the three missed dates, and ask the manager to get this item closed within the week
+  D: Move the item to your own name for now, coordinate everyone involved every day, set a new date and follow it until it is closed
 explanation: >-
-  When someone misses three dates and still says "I'm following up", they are probably stuck and do not want to say
-  so in the meeting. Ask privately whether it is resources, technology or priority, and then you know how to help.
-  If you need to escalate, bring data and a specific request, because only then can the manager help. A is wrong
-  because new dates have already been set three times. The red mark and the daily report add pressure but do not
-  remove the blocker. C is wrong because it hands the manager a record of missed dates without asking for the
-  reason. It looks like a complaint, and the owner will be even less open with you in the future. D is wrong because
-  once you take over, the issue has no real owner, and you may not have the expertise. The next item will be passed
-  to you in the same way.
+  When someone misses three dates and still says "I'm following up", they are probably stuck and do not want to say so
+  in the meeting. Ask privately whether it is resources, technology or priority, and then you know how to help. If you
+  need to escalate, bring data and a specific request, because only then can the manager help. A is wrong because new
+  dates have already been set three times. The red mark and the daily report add pressure but do not remove the blocker.
+  C is wrong because it hands the manager a record of missed dates without asking for the reason. It looks like a
+  complaint, and the owner will be even less open with you in the future. D is wrong because once you take over, the
+  issue has no real owner, and you may not have the expertise. The next item will be passed to you in the same way.
 followup: When you escalate, what is the first sentence you say?

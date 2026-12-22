@@ -1,6 +1,7 @@
 ---
 source: about.md
-source_sha: bd5c7c121725
+source_sha: 62969c024e22
+description: "Where this handbook comes from: 13 requirements from a typical 3C equipment PM job description and the pages that cover them, plus anonymization rules."
 ---
 
 # About this project
@@ -25,7 +26,7 @@ The table of contents of this handbook is not guesswork. It starts from a typica
 
 ## Anonymization rules
 
-The handbook never shows real names of customers or contract manufacturers (CMs), project code names, or screenshots of internal systems. Customers are written as "Customer A" or "Customer N", contract manufacturers as "CM F", and equipment makers as "Equipment maker T". All numbers in the cases are rewritten or fictional. CI (continuous integration) runs an anonymization audit script. A change that contains a word on its list cannot be merged. The script cannot find words that are not on the list or text inside images, so a person has to check those.
+The handbook never shows real names of customers or contract manufacturers (CMs), project code names, or screenshots of internal systems. Customers are written as "Customer A" or "Customer N", contract manufacturers as "CM F", and equipment makers as "Equipment maker T". All numbers in the cases are rewritten or fictional. CI (continuous integration) runs an anonymization audit script. A change that contains a word on its public list cannot be merged. The script cannot find words that are not on its lists or text inside images, so a person has to check those.
 
 ## Maintainer
 

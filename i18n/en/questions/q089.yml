@@ -1,16 +1,15 @@
 id: q089
-source_sha: 8709afc35bae
-stem: >-
-  Open question: you have just taken over a project that is already late. What do you do in the first two weeks?
+source_sha: 0c258ea3037b
+stem: 'Open question: you have just taken over a project that is already late. What do you do in the first two weeks?'
 reference: >-
-  Scoring points (1 point each, 5 points in total): ① Find out the real progress: go to the site and compare with
-  the contract, the baseline plan and the MIL. Do not rely only on what people report. ② Hear the customer, the team
-  and your boss separately: which milestone each of them cares about most, and what has not been said yet. ③ Rework
-  the critical path: first check whether the delay is on it. If so, compare three ways to catch up: add resources,
-  work in parallel, or reduce the scope (needs the customer's agreement). ④ Present a recovery plan within two
-  weeks: the new date, what it is based on, the top risks, and which resources you need from whom. ⑤ Tell the
-  customer early: in the first week, say that you are checking and on which day they will get the new plan. After
-  that, send an update every week in a fixed format. Common ways to lose points: going to one of two extremes.
-  Either you give a new date before you know the facts and change it two weeks later, or you investigate quietly for
-  two weeks and the customer hears nothing.
+  Scoring points (1 point each, 5 points in total): ① Find out the real progress: go to the site and compare with the
+  contract, the baseline plan and the MIL. Do not rely only on what people report. ② Hear the customer, the team and
+  your boss separately: which milestone each of them cares about most, and what has not been said yet. ③ Rework the
+  critical path: first check whether the delay is on it. If so, compare three ways to catch up: add resources, work in
+  parallel, or reduce the scope (needs the customer's agreement). ④ Present a recovery plan within two weeks: the new
+  date, what it is based on, the top risks, and which resources you need from whom. Show it to your boss first, then to
+  the customer. ⑤ Tell the customer early: in the first week, say that you are checking and on which day they will get
+  the new plan. After that, send an update every week in a fixed format. Common ways to lose points: going to one of two
+  extremes. Either you give a new date before you know the facts and change it two weeks later, or you investigate
+  quietly for two weeks and the customer hears nothing.
 followup: Your boss wants you to give the customer a new date in the first week. What do you do?

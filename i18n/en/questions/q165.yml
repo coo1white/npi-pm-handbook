@@ -1,0 +1,26 @@
+id: q165
+source_sha: bdaa564a16ec
+source_answer: [B]
+stem: >-
+  At 3 p.m., the routine check shows that the torque meter used to judge torque at the screw station reads 8% too high.
+  Products whose reading was just above the lower limit may really be out of specification. The last calibration it
+  passed was 7 days ago, and nobody knows on which day it started to drift. 12,000 units were built in these 7 days, and
+  the functional test later in the line cannot detect low torque. 4,000 of them are in the customer's warehouse and go
+  on their line at 8 a.m. tomorrow. 3,000 are due to be loaded on a truck at 6 p.m. today. 5,000 are still in the
+  factory. What do you do?
+options:
+  A: Hold all 8,000 units that have not shipped and retest a sample of 200 tonight. Notify the customer at noon tomorrow, with the retest conclusion in hand
+  B: Hold and retest all 8,000 units that have not shipped. Notify the customer right away and ask them not to use the 4,000 units in their warehouse for now
+  C: Hold and retest only today's units and the ones due to be loaded. The customer has not complained about the first 6 days, so put them on the MIL and follow up daily
+  D: Load the 3,000 units as planned to keep the delivery date. Switch to a good torque meter right away, and judge every unit again from now on
+explanation: >-
+  B is right. You do not know on which day the drift started, so you have to go back to the day it last passed
+  calibration, and all 7 days of goods are suspect. When defects may have gotten out, notify the customer within 30
+  minutes, and here they will use the units at 8 a.m. tomorrow. Even without a conclusion, you can tell them the
+  symptom, the quantity, what you have done so far and the time of the next update. A does the right thing inside the
+  factory, but it speaks up only at noon tomorrow, when the customer has already used the units. C: no complaint does
+  not mean no problem, and the drift may have been there through all of the first 6 days. D controls only future units,
+  and it ships another 3,000 suspect ones.
+followup: >-
+  The customer asks: "Do we send the 4,000 units back, or do you send people here to retest them?" What do you answer?
+  Who pays?

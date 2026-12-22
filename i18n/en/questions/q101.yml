@@ -1,5 +1,5 @@
 id: q101
-source_sha: f9719ef58893
+source_sha: 479723a4e9be
 source_answer: [B, D]
 stem: >-
   You are writing a task card for an AI coding agent. Which of these should go into "Do not touch" by default? (Choose
@@ -10,11 +10,13 @@ options:
   C: The old code in this card's folder. Only adding new code is allowed, not changing what is there
   D: Folders that other lines of work are changing, and skipping or deleting tests
 explanation: >-
-  Changing CI, or skipping or deleting tests, makes the checks meaningless. A new dependency affects the whole
-  project, so the agent should stop and ask when it needs one. Touching an area that another line is changing causes
-  conflicts. So all of these are off limits by default. The card tells the agent where the limits are. What really
-  stops it is permissions and branch protection. A goes too far: the completion criteria often require new tests to
-  prove that the work is right. What you forbid is skipping and deleting tests. C also goes too far: this card's
-  folder is the scope, exactly where changes are allowed. If the old code may not be touched, the agent can only work
-  around it and write a second copy.
-followup: Halfway through, the agent finds that it cannot finish without changing a dependency. What do you want it to do?
+  Changing CI, or skipping or deleting tests, makes the checks meaningless. A new dependency affects the whole project,
+  so the agent should stop and ask when it needs one. Touching an area that another line is changing causes conflicts.
+  So all of these are off limits by default. The card tells the agent where the limits are. What really stops it is
+  permissions and branch protection. A goes too far: the completion criteria often require new tests to prove that the
+  work is right. What you forbid is skipping and deleting tests. C also goes too far: this card's folder is the scope,
+  exactly where changes are allowed. If the old code may not be touched, the agent can only work around it and write a
+  second copy.
+followup: >-
+  The agent stops and says that it cannot finish without adding a new dependency. Which points do you look at to decide
+  whether to approve it?

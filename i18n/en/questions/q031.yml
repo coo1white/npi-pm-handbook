@@ -1,19 +1,18 @@
 id: q031
-source_sha: f205693bf79f
+source_sha: 4a6cb741b628
 source_answer: [C]
-stem: >-
-  Which of these statements about L6, L10 and L11 is right?
+stem: Which of these statements about L6, L10 and L11 is right?
 options:
   A: L6 is a barebone with the motherboard fitted, L10 is rack integration, and L11 is installing and accepting the rack at the customer's data center
   B: L6 is a barebone with the motherboard fitted, L10 is a complete server before testing, and L11 is the same server tested and ready to ship
   C: L6 is a barebone with the motherboard fitted, L10 is one complete server, and L11 is a rack of several servers plus switches and power shelves
   D: L6 is one complete server, L10 is a full rack, and L11 is a compute cluster made of several racks connected together
 explanation: >-
-  C is right. It goes from barebone to complete server to full rack, and each level contains the one before. L10 is
-  one server with CPUs, GPUs, memory and storage installed and tested. L11 then integrates several servers,
-  switches, power shelves and cables into one rack, and tests the interconnects and the full load. A moves L10 up to
-  the rack level, and L11 is not installation at the customer's site. B splits "build" and "test" into two levels,
-  but L10 already includes testing. D is shifted all the way through: a complete server is L10 and a full rack is
-  L11. L6 is not used in the same way everywhere. Some people use it for board-level products such as motherboards
-  and GPU boards. Before you quote, agree with the customer on what is delivered and how far it is tested.
-followup: Walk me through the L10 to L11 test flow for a GPU rack.
+  C is right. It goes from barebone to complete server to full rack, and each level contains the one before. L10 is one
+  server with CPUs, GPUs, memory and storage installed and tested. L11 then integrates several servers, switches, power
+  shelves and cables into one rack, and tests the interconnects and the full load. A moves L10 up to the rack level, and
+  L11 is not installation at the customer's site. B splits "build" and "test" into two levels, but L10 already includes
+  testing. D is shifted all the way through: a complete server is L10 and a full rack is L11. L6 is not used in the same
+  way everywhere. Some people use it for board-level products such as motherboards and GPU boards. Before you quote,
+  agree with the customer on what is delivered and how far it is tested.
+followup: From L10 to L11, which tests does a GPU server have to pass, and in what order?

@@ -12,7 +12,7 @@ options:
 answer:
 - D
 explanation: 先给结论，再说唯一的例外、完成日期和备用方案，客户一听就知道 build 日期保得住。A 错在把没验完的治具藏起来，周五一旦没过，你之前说的话就都要打折扣。B 错在过度悲观：旧治具能顶上，没有理由推迟，会让客户白白改计划。C 这句话适合你真的不清楚的时候用；现在情况、日期和备用方案你都知道，再说「回去问问」只显得你没掌握项目。
-followup: 不看稿，用嘴把这段说出来。
+followup: 'The customer then asks: "What if the old fixture fails too?" What do you say?'
 pages:
 - core/how-to/english-customer-meeting.md
 - core/reference/english-phrases.md

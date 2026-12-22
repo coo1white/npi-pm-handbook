@@ -1,5 +1,5 @@
 id: q014
-source_sha: b51205967b73
+source_sha: 6d02422f935e
 source_answer: [B]
 stem: >-
   The SPC control chart for a key dimension shows no out-of-control points and no unusual trend, but Cpk = 0.9. The
@@ -13,10 +13,10 @@ options:
 explanation: >-
   A control chart tells you whether the process is stable, and Cpk tells you whether it is good enough. These are two
   different things. No out-of-control points means the process is stable. With a Cpk of 0.9 and a normal distribution,
-  about 0.35%–0.7% is out of specification, so first catch those parts with 100% inspection, then center the process
-  and reduce variation. A is wrong because the chart shows no special cause to look for; the problem is in the process
-  itself. C is wrong because in control does not mean within specification, and defective parts keep going out while
-  you wait for data. D is wrong because control limits are calculated from process data. Narrowing them by hand only
-  produces more false alarms and does not make the dimension any better. The gauge has just passed MSA, so this Cpk
-  can be trusted. If it had not, MSA would come first and the process second.
-followup: If CP and Cpk are far apart, what does that tell you?
+  about 0.35%–0.7% is out of specification, so first catch those parts with 100% inspection, then center the process and
+  reduce variation. A is wrong because the chart shows no special cause to look for; the problem is in the process
+  itself. C is wrong because in control does not mean within specification, and defective parts keep going out while you
+  wait for data. D is wrong because control limits are calculated from process data. Narrowing them by hand only
+  produces more false alarms and does not make the dimension any better. The gauge has just passed MSA, so this Cpk can
+  be trusted. If it had not, MSA would come first and the process second.
+followup: If Cp and Cpk are far apart, what does that tell you?

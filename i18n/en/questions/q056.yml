@@ -14,6 +14,6 @@ explanation: >-
   station, station 3, sets the pace of the whole line, so theoretical UPH = 3,600 ÷ 8 = 450, and C is right. A divides
   the fastest station by the slowest (5 ÷ 8) and leaves out the other stations. B calculates UPH from the average CT
   of 6 seconds, but station 3 finishes one unit only every 8 seconds, however fast the others are. D takes the fastest
-  stations as the bottleneck, which is the wrong way round. The line can never reach the 720 calculated from 5
+  stations as the bottleneck, which is the wrong way around. The line can never reach the 720 calculated from 5
   seconds.
 followup: If you split station 3 into two stations, what do the balance rate and the UPH become?

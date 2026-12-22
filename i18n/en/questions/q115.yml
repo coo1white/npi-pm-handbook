@@ -1,24 +1,23 @@
 id: q115
-source_sha: fa0161558d3d
+source_sha: 115e16f21ca3
 source_answer: [D]
 stem: >-
-  The queue table says that line 7 starts after line 3 has merged, but line 7 started early, and both lines changed
-  core/pricing/rates.py. Line 3 merged first, on Thursday. On Friday, line 7's agent rebased and resolved the conflict
-  by itself. CI was green, line 7 was merged too, and nothing else has been merged since. The next Monday the trial
-  line found that costs for flat-rate subscribers show as 0 again, because the conflict resolution overwrote line 3's
-  unit prices. Nobody can say for sure whether other rows were overwritten too. There are no external users yet. How
-  do you handle this?
+  Two lines of work, L3 and L7, both have to change core/pricing/rates.py. The queue table says that L7 starts after
+  L3 has merged, but L7 started early. L3 merged on Thursday. On Friday, L7's agent rebased and resolved the conflict
+  by itself. CI was green, L7 was merged too, and nothing else has been merged since. The next Monday the trial line
+  found that costs for flat-rate subscribers show as 0 again, because the conflict resolution overwrote L3's unit
+  prices. Nobody can say for sure whether other rows were overwritten too. There are no external users yet. How do you
+  handle this?
 options:
-  A: Have line 7's agent put the subscription price rows back, and merge this fix PR when CI is green
+  A: Have L7's agent put the flat-rate price rows back, and merge this fix PR when CI is green
   B: The PM opens the file and pieces the two sides' changes together by hand from the two PRs. It can be done the same day
-  C: Just record it on the board for now. Only internal people use the product, so fix it together with other items before beta
-  D: 'Revert line 7''s merge, redo it on the new main branch, and make the rule strict: a queued line must not start early'
+  C: Open an Issue with the cause and the impact, make it a must-close item before beta, and fix it together with the other unit price problems
+  D: "Revert L7's merge, redo it on the new main branch, and make the rule strict: a queued line must not start early"
 explanation: >-
   First go back to a known-good state. The conflict itself no longer exists, and you do not have to guess what else
   was overwritten. Then make the queue strict: a queued line gets no branch and no agent. And when a rebase hits a
-  conflict, the agent stops and reports instead of resolving it, so that it does not happen again. A lets the agent
-  that just made a mistake here guess once more. It puts back only the rows you can see, and CI did not catch this
-  mistake last time either. B needs one person to understand the intent of both lines at the same time, and no check
-  stands behind the result. C leaves the mistake on the main branch, and every later line is built on a wrong price
-  table.
-followup: Each of the two PRs was green on its own. Why were they wrong together? What test would you add?
+  conflict, the agent stops and reports instead of resolving it. A lets the agent that just made a mistake here guess
+  once more. It puts back only the rows you can see, and CI did not catch this mistake last time either. B needs one
+  person to understand the intent of both lines at the same time, and no check stands behind the result. C leaves the
+  mistake on the main branch, and every later line is built on a wrong price table.
+followup: L7 is redone. What do you add to its task card so that L3's unit prices are not overwritten again?

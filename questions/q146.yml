@@ -3,7 +3,7 @@ dim: npi
 type: single
 difficulty: 进阶
 lang: zh
-stem: 合同要求实测良品 UPH ≥ 600，整线 OEE 按 90% 计。点胶站做一件要 17 秒，准备用几台相同的设备并行，其他工站都比它快。整线 CT 要按多少设计？点胶站至少要几台？
+stem: 合同要求实测良品 UPH ≥ 600，整线 OEE 按 90% 计。点胶站做一件要 17 秒，准备用几台相同的设备并行，其他工站都已做到 5 秒以内。整线 CT 要按多少设计？点胶站至少要几台？
 options:
   A: CT ≤ 6.0 秒，点胶站 3 台：并行后折合 5.7 秒，还有余量
   B: CT ≤ 6.7 秒，点胶站 3 台：并行后折合 5.7 秒，余量不小
@@ -17,4 +17,4 @@ pages:
 - hardware/reference/metrics.md
 - hardware/tutorial/01-kickoff.md
 source: handbook
-status: 待校验
+status: AI 已核对

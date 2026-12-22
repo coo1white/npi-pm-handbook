@@ -16,5 +16,6 @@ followup: 哪些换型动作最容易改成外部作业？
 pages:
 - hardware/tutorial/06-ramp.md
 - hardware/reference/metrics.md
+- core/reference/glossary.md
 source: handbook
 status: 已校验

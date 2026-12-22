@@ -1,17 +1,18 @@
 id: q084
-source_sha: c9b406df2396
+source_sha: a11068d0f171
 stem: >-
   Open question: in 2 minutes, explain the phases of NPI to someone from outside the industry, and say what the PM
   watches most closely in each phase.
 reference: >-
-  Scoring points (1 point each, 5 points in total): ① EVT (engineering verification): does the design do what it
-  should? The PM watches whether the key processes work and where the design will still change. ② DVT (design
-  verification): does it meet all specifications and pass reliability tests? The PM watches the open issues and the
-  FAT of the equipment. ③ PVT (production validation): can the product be made reliably with the mass production
-  line, workers and shifts? The PM watches yield, UPH and SAT. ④ MP (mass production and ramp-up): can output climb
-  as planned? The PM watches weekly output, yield and the handover. ⑤ Give the main thread: the first two phases
-  verify the design, the last two verify production, and you only move on when you meet exit criteria that were
-  written in advance. In words an outsider understands: first prove that it can be made, then that it is strong
-  enough, then that the factory can make it reliably, and only then make a lot of it. Common ways to lose points:
+  Scoring points (1 point each, 5 points in total): ① You can open with one sentence: "Some companies have a Proto phase
+  before all this, to see whether the concept can be built at all." EVT (engineering verification): does the design do
+  what it should? The PM watches whether the key processes work and where the design will still change. ② DVT (design
+  verification): does it meet all specifications and pass reliability tests? The PM watches the open issues and the FAT
+  of the equipment. ③ PVT (production validation): can the product be made reliably with the mass production line,
+  workers and shifts? The PM watches yield, UPH and SAT. ④ MP (mass production and ramp-up): can output climb as
+  planned? The PM watches weekly output, yield and the handover. ⑤ Give the main thread: the first two phases verify the
+  design, the last two verify production, each phase has entry and exit criteria written in advance, and you only move
+  on when you have enough evidence. In words an outsider understands: first prove that it can be made, then that it is
+  strong enough, then that the factory can make it reliably, and only then make a lot of it. Common ways to lose points:
   only reciting the abbreviations and their full names, without saying which question each phase answers.
-followup: What happens if you enter PVT before DVT is finished?
+followup: What were the exit criteria for PVT in your last project?

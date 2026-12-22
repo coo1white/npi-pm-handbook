@@ -1,5 +1,5 @@
 id: q067
-source_sha: d0d13ad6f1f8
+source_sha: 32e2dc0f4ddd
 source_answer: [C]
 stem: >-
   A lot of 3,000 incoming parts is inspected to ANSI/ASQ Z1.4, with general inspection level II, AQL 0.65, normal
@@ -8,15 +8,17 @@ stem: >-
   Which statement is right?
 options:
   A: The inspector missed defects. 2% is already 3 times the AQL, so a sample of 125 is certain to have more than 2 defective pieces, and the lot should have been rejected
-  B: The supplier mixed in other material afterwards. The defect rate of an accepted lot is never above 0.65%, so 2% can only mean that the goods were swapped
+  B: The supplier mixed in other material afterward. The defect rate of an accepted lot is never above 0.65%, so 2% can only mean that the goods were swapped
   C: The sampling itself may have been done correctly. Under this plan, a lot with a defect rate of 2% still has about a 50-50 chance of being accepted
   D: The AQL is set too strictly. With AQL 1.0, the result would be closer to the real defect rate, and a lot like this one would be stopped
 explanation: >-
   C is right. A sample of 125 from a lot with 2% defects contains 2.5 defective pieces on average, and the probability
   of finding 2 or fewer is about 54%, so it is quite normal that the lot was accepted. AQL controls the probability of
-  acceptance. It does not guarantee the quality of every lot. A treats an average as a certainty, so "certain" is
-  wrong. B treats the AQL as the upper limit for the defect rate of accepted lots, which is the most common
-  misunderstanding. D goes in the wrong direction. The larger the AQL number, the looser the plan. At 1.0, 3 defective
-  pieces are allowed, so a lot like this gets in more easily. For key materials you also need the supplier's process
-  control and traceability on the line.
-followup: For key materials, is IQC sampling enough on its own? What else do you need?
+  acceptance. It does not guarantee the quality of every lot. A treats an average as a certainty, so "certain" is wrong.
+  B treats the AQL as the upper limit for the defect rate of accepted lots, which is the most common misunderstanding. D
+  goes in the wrong direction. The larger the AQL number, the looser the plan. At 1.0, 3 defective pieces are allowed,
+  so a lot like this gets in more easily. For key materials you also need the supplier's process control and
+  traceability on the line.
+followup: >-
+  The supplier says: "Your own incoming inspection accepted this lot, so the 2% defects are not on us." How do you
+  answer?
