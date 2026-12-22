@@ -1,6 +1,6 @@
 ---
 source: software/explanation/review-is-the-bottleneck.md
-source_sha: aaeed57e9201
+source_sha: 7e8347b5fef2
 ---
 
 # Why the bottleneck moved from writing code to acceptance
@@ -17,6 +17,8 @@ Draw software delivery as a line too:
 
 ```mermaid
 flowchart LR
+  accTitle: Software delivery drawn as a line, with review as the bottleneck
+  accDescr: Six stations from left to right: define, done by a person → write code, done by agents, very fast → CI, run by a machine, very fast → check against the completion criteria, done by the lead agent, fast → review and merge, done by a person, slow → release
   A[Define<br>person] --> B[Write code<br>agents, very fast]
   B --> C[CI<br>machine, very fast]
   C --> D[Check against completion criteria<br>lead agent, fast]

@@ -1,6 +1,6 @@
 ---
 source: software/reference/delivery-metrics.md
-source_sha: 0e372c6b3290
+source_sha: 47502cf2d7c9
 description: "The five DORA delivery metrics plus two cost metrics for AI agents (usage cost and cache hit rate): definitions, how to read them, and a weekly example."
 ---
 
@@ -29,6 +29,8 @@ They fall into two groups. The first three look at **throughput** (how fast chan
 
     Stop looking for "elite / high / medium / low" bands to match yourself against: the [2025 DORA report](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf) no longer uses them and describes seven team profiles instead. It still shows how the survey answers for each metric are spread (pages 20–21). Use that for a rough idea, not as a target (read 2026-12-22; the latest annual report at that time).
 
+**For lead time, first decide which commit you count from.** One PR often has several commits. Counting from the first or from the last can differ by days, so choose one and keep to it. If the repository uses squash merge, the main branch has only the one new commit made at the merge. Counting from that commit leaves out the time spent on coding and on waiting for review, so look up the original commits on the PR page.
+
 As soon as you settle a definition for the first time, write it in the decision log. After that, use the same definition every week. For example, for a desktop app, Kestrel defines "released to users" as "the new version reaches the first batch of external users". Internal batches do not count. A rollback only points the update channel back to the old version, so it does not count as a release. The fixed version shipped afterward does count, and it also counts as rework.
 
 ## Two cost metrics { #cost }
@@ -42,7 +44,7 @@ As soon as you settle a definition for the first time, write it in the decision 
 - **Cost ÷ number of PRs has a weakness: PRs come in different sizes.** Split one job into five PRs and this number looks better at once, although you saved nothing. So compare it only with your own past, and show the total cost and the PR size (median lines changed) next to it. If the way you split work changes, divide by completed task cards instead.
 - **Why watch the cache hit rate**: input that hits the cache is much cheaper, so a low hit rate means paying full price again and again to re-read the same context.
 - **If the hit rate is low, check three things first**: whether the rule files and the tool list change often (they are at the start of the input; change one place, and everything after it has to be read again); whether sessions are restarted often, or the model is switched partway through; whether the gap between two calls is so long that the cache has expired.
-- **For where to see these two numbers and how to set a budget**, see [Control the cost of agents](../how-to/control-agent-cost.md).
+- **For where to see these two numbers and how to set a budget**, see [Control the cost of AI agents](../how-to/control-agent-cost.md).
 
 ??? note "For the developer who calculates these numbers: prices, API fields, how the cache stops matching (you can skip this)"
 
@@ -97,6 +99,6 @@ How to read it:
 
 - **It looks faster, but it is not.** Week 21 had one more release than week 20. But 1 of the 3 releases had a problem and was rolled back (failure rate 33%), and another 1 was the fixed version shipped because of it (rework rate 33%). There were still only 2 planned releases.
 - **In the same week, lead time grew and cost went up.** The cause: 6 lines ran at the same time and reviews piled up. The rule file was also changed several times that week, and after each change every new session had to build its cache again.
-- **Week 22 went back to normal.** All 3 releases were planned. For what changed that week, and how to spread the total cost over each line, see [Control the cost of agents](../how-to/control-agent-cost.md#kestrel).
+- **Week 22 went back to normal.** All 3 releases were planned. For what changed that week, and how to spread the total cost over each line, see [Control the cost of AI agents](../how-to/control-agent-cost.md#kestrel).
 
 On the hardware line, the counterpart is the [metrics quick reference](../../hardware/reference/metrics.md): OEE, FPY, MTTR. The same idea holds: no matter how short the cycle time is, if yield falls, it is not an efficiency gain.

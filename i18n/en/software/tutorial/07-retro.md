@@ -1,6 +1,6 @@
 ---
 source: software/tutorial/07-retro.md
-source_sha: 379282dcce86
+source_sha: 46d94e670280
 ---
 
 # 7. Review
@@ -48,7 +48,7 @@ Before adding rules to `AGENTS.md`, the PM searched it first. "Merging, releasin
 
 ## What the PM does
 
-1. **Put together plan vs actual**, with the source and time for every number. Numbers from memory do not go into the review.
+1. **Put together plan vs actual**, with the source and time for every number. Numbers from memory do not go into the review. Use the [project review report template](../../core/reference/templates/retrospective.md); where it asks which document you changed, write `AGENTS.md`, the CI check or the decision log.
 2. **Write a 5-line postmortem for every incident**{ #five-lines }, and for near misses too. Copy these five lines:
     ```
     Date:

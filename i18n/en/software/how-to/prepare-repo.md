@@ -48,7 +48,7 @@ The reason for the order: **put things in first, get the checks green once, then
     - Details: [Use an isolated environment](agent-permissions.md#3), [Control dependencies](agent-permissions.md#4).
 - **Step 10: set the cost limit and connect the rule file.** Set the limit on the account or key, so that it stops by itself. For each tool, open a new session in a copy of the practice repository and ask which things wait for a person.
     - Done means: it can name merging, releasing, deleting and spending money, and it can say that it read this in `AGENTS.md`.
-    - Details: [Control the cost of agents](control-agent-cost.md), [Connect it to each tool](../reference/agents-md-template.md#tools).
+    - Details: [Control the cost of AI agents](control-agent-cost.md), [Connect it to each tool](../reference/agents-md-template.md#tools).
 
 ## Acceptance: steps 11 and 12
 

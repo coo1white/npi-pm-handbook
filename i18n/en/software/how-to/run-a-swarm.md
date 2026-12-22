@@ -166,7 +166,7 @@ The "stop and ask" conditions for a single line are on its task card. The whole 
 | The PRs waiting for review add up to more than one day of review work, or the oldest has waited 2 days or more | No new lines | The PRs waiting for review are back to one day of review work or less |
 | Two lines are found changing the same area | The line that opened later stops and goes into the queue table | The line that opened first has merged |
 | On one line, the same error remains after a different approach and two retries | That line stops and reports | A person has answered |
-| Agent spending reaches this round's budget (how to set it: [Control the cost of agents](control-agent-cost.md)) | No new lines. Running lines finish the current step, then stop | A person decides to add budget or cut scope |
+| Agent spending reaches this round's budget (how to set it: [Control the cost of AI agents](control-agent-cost.md)) | No new lines. Running lines finish the current step, then stop | A person decides to add budget or cut scope |
 | A definition in the product definition is overturned | All affected lines stop | The definition is settled and the cards are updated |
 | There is a production incident (level 1 or 2) | All releases and rollout steps stop, except on the line that fixes the incident | The "service restored" notice is out, **and** the change that caused it is fixed or reverted in the next version. You do not have to wait until the issue is closed; see [Handle a production incident](handle-incident.md) |
 

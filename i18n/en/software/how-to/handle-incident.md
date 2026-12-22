@@ -1,6 +1,6 @@
 ---
 source: software/how-to/handle-incident.md
-source_sha: a1ff21f72274
+source_sha: 0af2a425a1e1
 ---
 
 # Handle a production incident
@@ -11,10 +11,12 @@ You handle it in the same order as a line abnormality on the hardware line: **st
 
 **Result**: users stop being affected as fast as possible, you find the cause, the same kind of problem does not happen again, and users and other stakeholders know what is going on.
 
-## Flow
+## When there is an incident, follow this flow {#flow}
 
 ```mermaid
 flowchart TD
+  accTitle: How to handle an incident in production
+  accDescr: When something looks wrong, set the severity first. Level 3: put it on the Issue board and fix it by priority. Level 1 or 2: name one owner → stop the damage by rolling back or turning off the flag → notify within 30 minutes → find what changed → root-cause analysis and postmortem → permanent action, verified and added as a check → close the issue
   A[Something looks wrong] --> B{Set the severity}
   B -- Level 1 or 2 --> C[Name one owner]
   B -- Level 3 --> D[Put it on the Issue board<br>Fix by priority]
