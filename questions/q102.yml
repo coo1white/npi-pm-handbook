@@ -3,7 +3,7 @@ dim: software
 type: single
 difficulty: 进阶
 lang: zh
-stem: 团队加了 6 个 AI 编码代理后，每天产出约 18 个 PR，而人每天能认真评审约 8 个（数字为示意）。一周后打开的 PR 已经 50 多个。最该先做什么？
+stem: 团队加了 6 个 AI 编码代理后，每天产出约 18 个 PR，而人每天能认真评审约 8 个（数字为示意）。一周后打开的 PR 已经 50 个左右。最该先做什么？
 options:
   A: 再加几个代理专门负责修 PR 之间的冲突，让积压消化得更快
   B: 让人加快评审，每个 PR 快速扫一眼就合，先把积压清掉
@@ -17,4 +17,4 @@ pages:
 - software/explanation/review-is-the-bottleneck.md
 - software/how-to/ci-as-quality-gate.md
 source: handbook
-status: 待校验
+status: 已校验

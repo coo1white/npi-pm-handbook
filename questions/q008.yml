@@ -3,7 +3,7 @@ dim: quality
 type: multi
 difficulty: 进阶
 lang: zh
-stem: （多选）根因确认是钢网开孔设计问题，纠正措施是换新钢网。怎么证明 CA 有效，可以关闭？
+stem: （多选）根因确认是钢网开孔设计问题，纠正措施是换新钢网。要证明 CA 有效并关闭这一项，需要做到哪些？
 options:
   A: 换钢网后跑 1 个 lot，没有再出现不良，就关闭
   B: 连续跑几个 lot，量够大，不良率和改善前基线对比有明显下降；条件允许做 on/off 验证
@@ -22,4 +22,4 @@ pages:
 - core/how-to/run-mil.md
 - core/explanation/closed-loop.md
 source: notion
-status: 待校验
+status: 已校验
