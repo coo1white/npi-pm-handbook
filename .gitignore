@@ -1,5 +1,6 @@
 site/
 __pycache__/
+node_modules/
 *.pyc
 .venv/
 .DS_Store

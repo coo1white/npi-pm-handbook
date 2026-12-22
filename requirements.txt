@@ -1,3 +1,4 @@
+-c constraints.txt        # 确切版本都锁在这里；升级办法也写在里面
 mkdocs==1.6.1
 mkdocs-material>=9.5,<10
 mkdocs-redirects==1.2.3   # 改版后旧网址跳新网址（mkdocs.yml 的 redirects 插件）

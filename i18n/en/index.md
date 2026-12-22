@@ -1,6 +1,6 @@
 ---
 source: index.md
-source_sha: 8382fc43edb3
+source_sha: 330456b00a75
 ---
 
 # Loopbook (English)
@@ -16,8 +16,8 @@ The handbook has one shared PM core and two lines of work.
 | Part | What it covers | Start here |
 |---|---|---|
 | **PM core** | Skills that work on any project: stage gates, issue lists (MIL), schedules, FA/CA (failure analysis / corrective action) reports, risk reports, meetings, templates, and how people and AI agents split the work | [Shared core](core/index.md) |
-| **Hardware line** | NPI (New Product Introduction) for 3C (consumer electronics) automation lines. A fictional project, the "Falcon line", is followed in 7 steps from kickoff to ramp-up and close-out. | [Hardware NPI](hardware/index.md) |
-| **Software line** | Shipping software with AI coding agents, followed through a fictional project, "Kestrel", in 7 steps from definition to retrospective | [Software delivery](software/index.md) |
+| **Hardware line** | NPI (New Product Introduction) for 3C (consumer electronics) automation lines. A fictional project, the "Falcon line", is followed in {{ count.hardware_steps }} steps from kickoff to ramp-up and close-out. | [Hardware NPI](hardware/index.md) |
+| **Software line** | Shipping software with AI coding agents, followed through a fictional project, "Kestrel", in {{ count.software_steps }} steps from definition to retrospective | [Software delivery](software/index.md) |
 
 The two lines use different words for many of the same ideas. The [hardware ↔ software crosswalk](core/reference/crosswalk.md) maps one to the other: for example, DVT ↔ beta, ECN ↔ PR review, MIL ↔ issue board.
 

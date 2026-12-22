@@ -1,0 +1,7 @@
+{
+  "name": "quiz-tests",
+  "private": true,
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}

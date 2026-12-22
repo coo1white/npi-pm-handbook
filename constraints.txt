@@ -1,0 +1,37 @@
+# 全部依赖的确切版本，包括间接依赖。requirements.txt 第一行引用它，所以照常 `pip install -r requirements.txt` 就会装这一套。
+# 目的：同一个提交，什么时候构建结果都一样；上游发新版不会让 CI 忽然变红。
+# 升级（在新的虚拟环境里）：
+#   grep -v '^-c' requirements.txt > /tmp/r.txt && pip install -r /tmp/r.txt
+#   把 `pip freeze` 的输出替换掉下面的列表，跑完 CONTRIBUTING.md 里的检查，看一眼网站，再提 PR。
+# 要 Python 3.11.5 以上；CI 用 3.12。
+babel==2.19.0
+backrefs==8.3.3
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6
+ghp-import==2.1.0
+idna==3.22
+Jinja2==3.1.6
+Markdown==3.11.4
+MarkupSafe==3.0.4
+mergedeep==1.3.4
+mkdocs==1.6.1
+mkdocs-get-deps==0.2.2
+mkdocs-material==9.8.3
+mkdocs-material-extensions==1.3.1
+mkdocs-redirects==1.2.3
+packaging==26.4
+paginate==0.5.7
+pathspec==1.1.1
+platformdirs==4.16.0
+properdocs==1.6.7
+Pygments==2.21.0
+pymdown-extensions==14.0.1
+python-dateutil==4.0.0
+PyYAML==6.0.5
+pyyaml_env_tag==1.1
+requests==2.34.2
+tzdata==2026.6
+urllib3==2.8.1
+watchdog==7.1.1

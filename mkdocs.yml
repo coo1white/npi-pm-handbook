@@ -8,6 +8,8 @@ copyright: 内容 CC BY-SA 4.0 · 脚本 MIT
 
 theme:
   name: material
+  custom_dir: overrides   # 每页 <head> 信息、语言菜单、只在有图的页引用 mermaid，见 overrides/main.html；404 页和 sitemap 也在里面
+  static_templates: [robots.txt]   # overrides/robots.txt
   language: zh
   features:
     - navigation.tabs
@@ -37,32 +39,44 @@ theme:
 
 hooks:
   - scripts/qb/hook.py   # 构建时从 questions/*.yml 生成题库页面和数据
+  - scripts/counts_hook.py   # 首页的步数、篇数、题数、卡数，写成 {{ count.… }}，构建时数
+  - scripts/seo_hook.py  # 每页的描述、译文互指、分享信息、语言菜单
+  - scripts/lang_hook.py # 中文页里整段的英文标 lang="en"，读屏软件换英文语音。只有中文站需要
 
 # 语言切换：中文站（默认）和英文站是两次独立构建，见 mkdocs.en.yml
+# docs_dir 给 scripts/seo_hook.py 找译文用（同路径的 .md），locale 给 og:locale 用
 extra:
+  mermaid_loader: assets/mermaid-loader.js   # 这三个由 overrides/main.html 引用，只在用得到的页
+  quiz_css: assets/quiz.css
+  quiz_js: assets/quiz.js
   alternate:
     - name: 中文
       link: /
       lang: zh
+      docs_dir: docs
+      locale: zh_CN
     - name: English
       link: /en/
       lang: en
+      docs_dir: i18n/en
+      locale: en_US
 
 # docs/en.md 的网址 /en/ 现在是英文站首页；这页不进导航，留着给翻译参考
 not_in_nav: |
   /en.md
 
 extra_css:
-  - assets/theme.css     # 全站配色、排版、首页
-  - assets/quiz.css
-
-extra_javascript:
-  - assets/quiz.js       # 只在在线做题页生效
+  - assets/theme.css     # 全站配色、排版、首页。在线做题页的 quiz.css、quiz.js 由 overrides/main.html 只在那一页引用
 
 plugins:
   - search:
       lang: [zh, en]
-      separator: '[\s​\-]'
+      # 按所有标点和中英文交界处切开，「FAT/SAT」「提升UPH」里的词才搜得到。主题只能从一段的开头匹配，不切开就搜不到后面的词。
+      # 写成 (?=\b) 而不是 \b：主题高亮时只认得前一种写法。不要改成逐字切：主题会丢掉查询的最后一个字，搜「试产」会先出「试用」
+      separator: '[^\w\u4e00-\u9fff]+|(?=\b)'
+      # 关掉中文默认带的英文词干处理：它只改索引不改查询（FPY 存成 fpi），搜 FPY、WBS、README、agents 会一条都没有。
+      # 主题本来就按词头匹配，搜 agent 照样找得到 agents。英文站的默认配置没有词干处理，不用写
+      pipeline: []
   # 2026-12 改版把页面挪进 core/ hardware/ 后，旧网址自动跳到新网址，外面已有的链接和收藏不失效。
   # 左边是旧路径（相对 docs/），右边是新路径。只增不删。
   - redirects:

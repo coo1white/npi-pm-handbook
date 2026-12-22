@@ -1,0 +1,86 @@
+{#-
+  每页的 <head> 信息。值由 scripts/seo_hook.py 算好放在 seo 里；MkDocs 的模板默认不转义，所以每个属性都要写 |e。
+  site_meta 块照主题 base.html 重写，因为主题会给每一页都输出指向两个首页的 hreflang，没有开关；
+  没用到的作者和 RSS 两段没有抄。404 页没有 seo，它的 <head> 写在 404.html 里。
+-#}
+{% extends "base.html" %}
+
+{% block site_meta %}
+  {% if seo %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="{{ seo.description | e }}">
+    {% if seo.noindex %}
+      <meta name="robots" content="noindex">
+    {% endif %}
+    {% if page.canonical_url %}
+      <link rel="canonical" href="{{ page.canonical_url | e }}">
+    {% endif %}
+    {% if page.previous_page %}
+      <link rel="prev" href="{{ page.previous_page.url | url | e }}">
+    {% endif %}
+    {% if page.next_page %}
+      <link rel="next" href="{{ page.next_page.url | url | e }}">
+    {% endif %}
+    {% if seo.versions %}
+      {% for v in seo.versions %}
+        <link rel="alternate" href="{{ v.url | e }}" hreflang="{{ v.lang | e }}">
+      {% endfor %}
+      {% for v in seo.versions if v.default %}
+        <link rel="alternate" href="{{ v.url | e }}" hreflang="x-default">
+      {% endfor %}
+      {#-
+        主题脚本把每个 link[rel=alternate] 都当成一个语言站的首页：各请求一次 <网址>/sitemap.xml（逐页网址下必然 404），
+        还会改写指向这些网址下面的点击。菜单已经直接指向译文页，用不着它。rel 末尾加空格含义不变，但主题脚本的选择器匹配不上。
+      -#}
+      <script>document.querySelectorAll("link[rel=alternate][hreflang]").forEach(function(e){e.rel="alternate "})</script>
+    {% endif %}
+    <meta property="og:site_name" content="{{ config.site_name | e }}">
+    <meta property="og:type" content="{{ 'website' if page.is_homepage else 'article' }}">
+    <meta property="og:title" content="{{ seo.title | e }}">
+    <meta property="og:description" content="{{ seo.description | e }}">
+    {% if page.canonical_url %}
+      <meta property="og:url" content="{{ page.canonical_url | e }}">
+    {% endif %}
+    {% if seo.locale %}
+      <meta property="og:locale" content="{{ seo.locale | e }}">
+    {% endif %}
+    {% for v in seo.versions if not v.current %}
+      <meta property="og:locale:alternate" content="{{ v.locale | e }}">
+    {% endfor %}
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="{{ config.theme.favicon | url }}">
+    <meta name="generator" content="mkdocs-{{ mkdocs_version }}, mkdocs-material">
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block htmltitle %}
+  {% if seo %}
+    <title>{{ seo.title | e }}{% if not page.is_homepage %} - {{ config.site_name | e }}{% endif %}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{# 在线做题页自己的样式和脚本，别的页不下载 #}
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.content and 'id="quiz-app"' in page.content %}
+    <link rel="stylesheet" href="{{ config.extra.quiz_css | url }}">
+  {% endif %}
+{% endblock %}
+
+{# 只有带 mermaid 图的页才引用加载脚本；放在主题脚本前面，主题就不会去 unpkg 下载。搜索索引推迟下载的脚本也要在主题脚本前面 #}
+{% block scripts %}
+  {#- 只看 <pre …> 标签里面，不写死整个标签：``` {.mermaid #图名} 会在里面多出 id。正文里讲写法的 < 已转义，不会算进来 #}
+  {% for pre in (page.content or '' if page else '').split('<pre ')[1:] if 'mermaid' in pre.split('>')[0] %}
+    {% if loop.first %}<script src="{{ config.extra.mermaid_loader | url }}"></script>{% endif %}
+  {% endfor %}
+  {% include "partials/search-on-demand.html" %}
+  {{ super() }}
+  {% if page and page.content and 'id="quiz-app"' in page.content %}
+    <script src="{{ config.extra.quiz_js | url }}"></script>
+  {% endif %}
+{% endblock %}

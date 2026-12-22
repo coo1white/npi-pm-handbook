@@ -1,0 +1,26 @@
+{#-
+  搜索索引是一页里最大的下载（中文站 gzip 后约 180 KB），主题每页一打开就下载，还要在后台重建一遍索引，没有开关。
+  这里让它等到读者碰到搜索框（指针移上去、点放大镜、按 / 或 s）再发出。等待时主题自己会显示「正在初始化搜索引擎」，
+  先打的字不会丢。网址带 ?q=（直达搜索）或 ?h=（从搜索结果点进来，要高亮）时照旧马上下载。
+  主题换了取索引的办法时这段不起作用，搜索照常，只是又变回一打开就下载；tests/quiz/loading.test.js 会发现。
+-#}
+<script>
+  (function () {
+    var box = document.querySelector("[data-md-component=search-query]"), proto = XMLHttpRequest.prototype, open = proto.open, wanted, go;
+    if (!box || /[?&][qh]=/.test(location.search)) return;
+    function want() { wanted = true; if (go) go(); go = null; }
+    document.querySelectorAll("[data-md-component=search], label[for=__search]").forEach(function (e) {
+      ["pointerover", "click", "focusin"].forEach(function (type) { e.addEventListener(type, want); });
+    });
+    proto.open = function (method, url) {
+      if (/\/search\/search_index\.json$/.test(url)) {
+        proto.open = open;
+        this.send = function () {
+          go = proto.send.bind(this);
+          if (wanted || document.activeElement === box) want();
+        };
+      }
+      return open.apply(this, arguments);
+    };
+  })();
+</script>
