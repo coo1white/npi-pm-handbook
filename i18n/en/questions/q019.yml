@@ -1,22 +1,22 @@
 id: q019
-source_sha: 179988cac752
+source_sha: 52042bb67ccf
 source_answer: [D]
 stem: >-
   IQC checks a key part that the customer specified, using AQL sampling, and rejects the whole lot. The defect is a
   dimension, and it can be measured on every piece. The line will run out of parts in 1 day. What do you do?
 options:
   A: Return the whole lot. Restart the line when the supplier has sent a good lot, and charge the line-stop loss to the supplier
-  B: Have the plant manager sign a concession and use the parts today. Send the supplier a SCAR at the same time, and give the customer an explanation afterward
+  B: Have the plant manager and the quality manager sign a concession that states the quantity and the time limit, use the parts today, and send the supplier a SCAR at the same time
   C: Sample this lot again under tightened inspection. If the sample passes, release it to the line, with no need for an MRB or for telling the customer
   D: Open an MRB to assess 100% sorting, and tell the customer. Get the customer's written approval before using any out-of-spec parts, and issue a SCAR
 explanation: >-
-  Go through the MRB. The dimension can be measured piece by piece, so assess 100% sorting and use the good pieces
-  to keep the line going. To use parts that are out of specification, first get a written deviation from the
-  customer that states the quantity and the time limit. At the same time, tell the customer and send the supplier a
+  Go through the MRB. The dimension can be measured piece by piece, so assess 100% sorting and use the good pieces to
+  keep the line going. To use parts that are out of specification, first get a written waiver from the customer that
+  states the lot number, the quantity and the time limit. At the same time, tell the customer and send the supplier a
   SCAR (supplier corrective action request: the supplier must find the root cause and submit corrective actions by a
-  deadline). A is wrong because it accepts a line stop without looking at sorting, and this lot may well contain
-  enough good parts. B is wrong because the customer specified this part, so the plant manager has no authority to
-  make a concession for them. Explaining afterward means that you released it quietly. C is wrong because the lot
-  has already been rejected. Sampling again without removing the defective parts is just trying your luck, and the defective
-  parts are still in there.
+  deadline). A is wrong because it accepts a line stop without looking at sorting, and this lot may well contain enough
+  good parts. B is wrong because the customer specified this part, so neither the plant manager nor the quality manager
+  has the authority to make a concession for them. Using the parts without the customer knowing means that you released
+  them quietly. C is wrong because the lot has already been rejected. Sampling again without removing the defective
+  parts is just trying your luck, and the defective parts are still in there.
 followup: Who would you ask to pay for the 100% sorting?

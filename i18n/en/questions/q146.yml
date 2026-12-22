@@ -1,11 +1,11 @@
 id: q146
-source_sha: fa9621b0d914
+source_sha: 79a75898f796
 source_answer: [D]
 stem: >-
-  The contract requires a measured UPH of ≥ 600 good units, and OEE for the whole line is taken as 90%. The
-  dispensing station needs 17 seconds per unit, and you plan to run several identical machines in parallel there.
-  All other stations are faster. What line CT must you design for, and what is the minimum number of machines for
-  the dispensing station?
+  The contract requires a measured UPH of ≥ 600 good units, and OEE for the whole line is taken as 90%. The dispensing
+  station needs 17 seconds per unit, and you plan to run several identical machines in parallel there. All other
+  stations are already within 5 seconds. What line CT must you design for, and what is the minimum number of machines
+  for the dispensing station?
 options:
   A: CT ≤ 6.0 seconds, 3 dispensing machines. In parallel they give 5.7 seconds per unit, which still leaves some margin
   B: CT ≤ 6.7 seconds, 3 dispensing machines. In parallel they give 5.7 seconds per unit, which leaves a good margin
@@ -13,8 +13,10 @@ options:
   D: CT ≤ 5.4 seconds, 4 dispensing machines. In parallel they give 4.25 seconds per unit, which is enough
 explanation: >-
   D is right. First make up for the OEE losses: 3,600 ÷ 600 × 90% = 5.4 seconds. 17 ÷ 5.4 ≈ 3.15, and the number of
-  machines can only be rounded up, so you need 4. To check: 3 machines give about 5.67 seconds per unit, and the UPH
-  of good units would be only about 572. A uses 3,600 ÷ 600 = 6.0 seconds directly and forgets to allow for OEE. B
-  applies the 90% the wrong way round. With 6.0 ÷ 0.9 ≈ 6.7 seconds, a lower OEE would allow a slower line. C has
-  the right CT but rounds 3.15 to 3 machines.
-followup: The customer thinks a 4th machine is too expensive. What other ways can you suggest to bring the 17 seconds down? How many seconds do you have to reach for 3 machines to be enough?
+  machines can only be rounded up, so you need 4. To check: 3 machines give about 5.67 seconds per unit, and the UPH of
+  good units would be only about 572. A uses 3,600 ÷ 600 = 6.0 seconds directly and forgets to allow for OEE. B applies
+  the 90% the wrong way around. With 6.0 ÷ 0.9 ≈ 6.7 seconds, a lower OEE would allow a slower line. C has the right CT
+  but rounds 3.15 to 3 machines.
+followup: >-
+  The customer thinks a 4th machine is too expensive. What other ways can you suggest to bring the 17 seconds down? How
+  many seconds do you have to reach for 3 machines to be enough?

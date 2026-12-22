@@ -16,5 +16,6 @@ followup: 回滚完成后，你要确认哪三件事？
 pages:
 - software/how-to/release-and-rollback.md
 - software/how-to/handle-incident.md
+- software/tutorial/06-release.md
 source: handbook
 status: 已校验

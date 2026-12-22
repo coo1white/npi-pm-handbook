@@ -1,7 +1,7 @@
 id: q132
 dim: npi
 type: single
-difficulty: 进阶
+difficulty: 基础
 lang: zh
 stem: FAT 跑完，客户同意带遗留问题出货，条件是每一项都写进清单、双方签字。其中一项是「扫码枪偶发读码失败」。下面四种写法，哪一种签完字以后最不容易扯皮？
 options:
@@ -17,4 +17,4 @@ pages:
 - hardware/tutorial/03-build-fat.md
 - hardware/reference/checklists/buyoff.md
 source: handbook
-status: 待校验
+status: AI 已核对

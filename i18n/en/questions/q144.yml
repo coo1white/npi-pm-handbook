@@ -1,20 +1,23 @@
 id: q144
-source_sha: 3ed1ff78d79b
+source_sha: 6e5eb4c3ecc2
 source_answer: [C]
 stem: >-
-  A line has 6 stations, and the contract requires an FPY of ≥ 99.0% for the whole line. This week the FPY of the
-  stations, in order, is 99.8%, 99.6%, 99.5%, 99.7%, 98.9% and 99.5%. Defective units are reworked and put back in. Of
-  1,000 units put in, 993 are good at the end. Does the whole line meet the target?
+  A line has 6 stations. This week the FPY of the stations, in order, is 99.8%, 99.6%, 99.5%, 99.7%, 98.9% and 99.5%,
+  and multiplied together they give about 97.0% for the whole line. The contract requires ≥ 99.0% for the whole line.
+  Process engineering says: "Station 5 is the worst. Put everyone on it, get it to 100%, and we meet the target." Is
+  that enough?
 options:
-  A: Yes. The average of the six stations is 99.5%, half a point above the contract requirement
-  B: Almost. The lowest is station 5 at 98.9%, and raising it to 99.0% is enough
-  C: No. The whole line is at about 97.0%, and even 100% at station 5 would not be enough
-  D: Yes. 1,000 units in and 993 good units out gives a first pass yield of 99.3%
+  A: Yes. Station 5 loses 1.1 points. Once that is recovered, the whole line goes from 97.0% back to more than 99.0%
+  B: Yes. The other five stations are all at 99.5% or more, which is already above 99.0%. Only station 5 falls short
+  C: No. Even with station 5 at 100%, the whole line reaches only about 98.1%. The other stations need targets too
+  D: No. All six stations have to improve. Set the same target of 99.0% for every station first, and the whole line will meet its target
 explanation: >-
-  C is right. For several stations, the FPY values are multiplied, and the six numbers multiplied together give about
-  97.0%. Even with station 5 at 100%, the other five multiplied together give only about 98.1%, so several stations
-  have to improve. Shared equally across six stations, each one needs about 99.83%. The 99.5% in A is an average. You
-  lose a little more at every station, and an average does not show how that adds up. B lets the lowest station stand
-  for the whole line and misses the losses at the other five. The 99.3% in D is the final yield after rework. FPY only
-  counts units that pass the first time, without rework.
-followup: All six stations need to improve, but you only have enough people to work on two of them first. How do you set the order?
+  C is right. The FPY of the whole line is the FPY of all the stations multiplied together. With station 5 up from 98.9%
+  to 100%, the whole line becomes 97.0% ÷ 0.989 ≈ 98.1%, still almost 1 point short of 99.0%. Shared equally across six
+  stations, each one needs about 99.83%. A did not do the calculation: recovering 1.1 points at one station raises the
+  whole line by only about 1.1 points. B compares single stations with the target for the whole line. With all six
+  stations at 99.5%, the whole line would still reach only about 97.0%. D goes in the right direction, but the target is
+  too low: 99.0% at each of six stations gives only about 94.1%.
+followup: >-
+  All six stations need to improve, but you only have enough people to work on two of them first. How do you set the
+  order?

@@ -12,7 +12,7 @@ options:
 answer:
 - B
 explanation: 等评审的加上今天交回的已经超过一天的评审量，再开线只会让队列更长，所以先评审、后开线（B）。开线数由评审能力决定，不由代理数决定，空着的代理不是浪费，堆着没人看的 PR 才是（A 错）。同一区域靠排队避免冲突，事后合并要同时读懂两条线的意图，最贵（C 错）。代理可以先对照完成标准查，但合不合由人决定，人的评审能力没有增加（D 错）。
-followup: 你每天会看哪几个数，来判断要不要停开新线？
+followup: 那 3 个空着的代理，今天可以派去做什么，又不增加评审量？
 pages:
 - software/tutorial/03-parallel.md
 - software/explanation/review-is-the-bottleneck.md

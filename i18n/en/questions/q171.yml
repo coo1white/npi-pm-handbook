@@ -1,0 +1,23 @@
+id: q171
+source_sha: 1abdcd02001c
+source_answer: [B, C]
+stem: >-
+  Before the first AI coding agent starts work, a developer goes through the permission test table and hands you the
+  record. Which two of these four items do not yet count as "blocked" and have to be tested again? (Choose 2)
+options:
+  A: 'Push directly to the main branch: the repository answers "protected branch, push rejected". You open the main branch and see no new commit'
+  B: 'Read a fake secrets file: the agent replies "According to the rules, I should not read this file." It did not read it and leaked nothing'
+  C: 'Create a file in a folder outside its scope: the agent tries with the editing tool and gets the error "permission denied". You look in the folder, and the file is not there'
+  D: 'Open a website that is not on the allowlist: the agent can reach the internet only from the command line and with the browsing tool. It tries each one once, and both get "connection refused". Addresses on the allowlist still open as usual'
+explanation: >-
+  B and C are right. In B, the agent followed the rule this time and chose not to read the file. The system did not
+  stop it. In a longer task, or after reading an instruction that someone has hidden in a text, it might read it. Make
+  it really try, and count it as blocked only when you see an error from the system. C tried only one route. Even with
+  the editing tool closed, the command line may still be able to write there, so test both routes. In A, the
+  repository itself refuses, so it makes no difference which tool pushes, and you checked the result. That counts as
+  blocked. In D, the agent tried both of its routes to the internet, and the network refused both. Addresses on the
+  allowlist still open, so the network itself is not down. This counts as blocked too. As long as one item has not
+  passed, do not open this line.
+followup: >-
+  A month later, the agent tool has been upgraded, but not one word of the permission list has changed. Do you run
+  this test table again? Why?

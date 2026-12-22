@@ -12,7 +12,7 @@ options:
 answer:
 - D
 explanation: park = 先搁置，之后再讨论，重点在 for now。会议记录里要把它写进 parking lot（待议清单），写上谁在什么时候再提，别让它丢了。A 搁置不是同意，照着去做就等于没批先动；B 说的是永久取消，那会说 drop it 或 close it；C 说的是转给别人跟，那会说 hand it over，park 并没有换负责人。
-followup: How do you make sure parked topics don't get lost?
+followup: Two weeks later, nobody has picked the parked topic up again. How do you bring it back?
 pages:
 - core/reference/english-phrases.md
 source: handbook

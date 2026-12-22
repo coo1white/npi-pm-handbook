@@ -1,18 +1,16 @@
 id: q027
-source_sha: 5e2d22446d19
+source_sha: 830c9d969889
 source_answer: [D]
-stem: >-
-  Which of these risk register entries is the most useful?
+stem: Which of these risk register entries is the most useful?
 options:
   A: '"Supplier risk is high. The connector supplier delivered late twice last year. Purchasing and SQE, please pay close attention"'
   B: '"PVT materials may arrive late. There are many long-lead parts, so the PM will track deliveries every day and warn the team early"'
-  C: '"All risks are reviewed with the stakeholders every week and rated on a 5×5 matrix. Red risks are escalated to the VP"'
-  D: '"If the new connector mold is not approved by Dec 5, PVT slips 1 week. Likelihood medium. Owner SQE. Contingency: air-freight parts from the old mold"'
+  C: '"Every week we review the risks with the stakeholders and rate them on a 5×5 matrix. Red risks are escalated to the VP"'
+  D: '"If the new connector mold is not approved by Dec 5, PVT slips 1 week. Likelihood medium. Owner SQE. Contingency: air-freight parts made on the old mold"'
 explanation: >-
   D is right. After reading a good risk entry, people know when the risk counts as having happened, how big the impact
-  is, how likely it is, who owns it and how to respond. D has all of these. In the formal entry, also add the
-  preventive action (such as samples from a second supplier) and the cost of air freight. A has only a level and "pay
-  attention", with no trigger and no impact, and when two departments share a risk, nobody owns it. B has an owner,
-  but it does not say which part, how late counts as a problem, or what to do if it happens. C describes a review
-  process, not a risk.
+  is, how likely it is, who owns it and how to respond. D has all of these. In the formal entry, also add the preventive
+  action (such as samples from a second supplier) and the cost of air freight. A has only a level and "pay attention",
+  with no trigger and no impact, and when two departments share a risk, nobody owns it. B has an owner, but it does not
+  say which part, how late counts as a problem, or what to do if it happens. C describes a review process, not a risk.
 followup: Show me the top 3 risks from your last project.

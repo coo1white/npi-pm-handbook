@@ -1,5 +1,5 @@
 id: q094
-source_sha: 088891cc50d0
+source_sha: 16e85f124cf4
 source_answer: [A]
 stem: >-
   A line has been moved from China to a factory in Vietnam, and the original line has already stopped. After the
@@ -7,9 +7,9 @@ stem: >-
   stock built in advance will last only 18 days. What do you do first?
 options:
   A: Compare item by item with the baseline frozen before the move, and find out whether programs, environment or consumables changed
-  B: Have the engineers adjust the dispensing and vision parameters from experience. Bring yield back up first, then take time to analyze the cause
+  B: Have experienced engineers adjust the dispensing and vision parameters, bring yield back up first, and record every change
   C: Ask the customer to delay requalification by two weeks. Win some time first, then check the equipment and materials from the beginning
-  D: Give the local operators more training first. Run a full week before you look at the data, and check the equipment if yield has not recovered
+  D: Give the local operators more training first, test each of them again, and judge by the new data after one week
 explanation: >-
   A line transfer is measured against "the same as the original line", so A is right. You have the baseline, and an
   item-by-item comparison shows whether the equipment, the environment or the consumables changed, which narrows the
@@ -17,4 +17,6 @@ explanation: >-
   original line, so you will be questioned at requalification. In C, the stock lasts only 18 days. With a two-week
   delay, requalification is 28 days away, and supply will break in between. A delay is the last resort. D decides
   without evidence that the people are not skilled enough, and waiting a week to look uses up half of the two weeks.
-followup: Suppose the comparison shows that humidity in the workshop is 25 percentage points higher than in China. How do you prove that it is causing the defects?
+followup: >-
+  Suppose the comparison shows that humidity in the workshop is 25 percentage points higher than in China. How do you
+  prove that it is causing the defects?

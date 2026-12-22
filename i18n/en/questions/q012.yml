@@ -1,5 +1,5 @@
 id: q012
-source_sha: d010771fe6a1
+source_sha: 8989df96ec21
 source_answer: [B]
 stem: >-
   In the standard AIAG Control Plan format, which of the items below is not one of its columns, but is written in a
@@ -13,7 +13,7 @@ explanation: >-
   The severity and occurrence scores and the AP level are written in the PFMEA, where they show which risks are large.
   The Control Plan then says how those risks are controlled on the line, so B is right. A, C and D are all columns of
   the Control Plan. A is what to control and to what limits. C is the measurement method, the sample size and the
-  sampling frequency. D is the reaction plan. Without it, an operator who measures a part out of tolerance does not
-  know whether to stop the line or quarantine the parts. The two documents work together, so when the PFMEA changes,
-  go through the Control Plan as well.
-followup: How do the PFMEA, the Control Plan and the SOP work together?
+  sampling frequency. D is the reaction plan. Without it, an operator who measures a part out of tolerance does not know
+  whether to stop the line or quarantine the parts. The two documents work together, so when the PFMEA changes, go
+  through the Control Plan as well.
+followup: The line wants to change one torque parameter. What has to change in the PFMEA, the Control Plan and the SOP?

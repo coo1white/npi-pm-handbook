@@ -5,8 +5,8 @@ difficulty: 进阶
 lang: zh
 stem: 稽核发现夜班作业员没按 SOP 做：SOP 写「先放产品，再扫码」，夜班是「先扫码，再放产品」，说这样线缆不挡手。这样做了三周，目前没看到不良差异，但没人评估过。你怎么处理？
 options:
-  A: 要求夜班马上改回来，记一次违规，再培训一遍；SOP 是签核过的，内容不用动
-  B: 夜班的做法更顺手，也没出不良，让白班明天起一起改；SOP 等下次改版时再更新
+  A: 要求夜班马上改回来，记一次违规，再培训一遍；SOP 是签核过的，以它为准
+  B: 夜班的做法更顺手，也没出不良，让白班明天起一起改，两班统一；SOP 列入下次改版
   C: 先按现行 SOP 做；请工艺验证夜班做法，更好就走变更，换新版、收旧版
   D: 请班长在现场的 SOP 上手写补一句「可先扫码」并签名，先让文件和实际做法对上
 answer:
@@ -18,4 +18,4 @@ pages:
 - hardware/reference/templates/sop.md
 - core/how-to/change-control.md
 source: handbook
-status: 待校验
+status: AI 已核对

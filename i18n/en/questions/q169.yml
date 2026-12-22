@@ -1,0 +1,28 @@
+id: q169
+source_sha: af85fbdbb185
+source_answer: [C]
+stem: >-
+  You are a PM at an equipment maker. At 11 p.m., customer N's production line stops: a new lot of incoming material
+  is more reflective, and the AOI judges all the good units NG. The engineer has found a way out. It changes only the
+  exposure and the light source brightness, it judged both good and bad units correctly on golden samples and limit
+  samples, and the old program can be restored in 5 minutes. The parameters on this line are locked, and any change has
+  to be approved by the customer's quality manager. The approval system can do that at 9 a.m. tomorrow at the earliest.
+  The customer's change rules include an emergency route, and the quality manager can be reached by phone right now.
+  What do you do?
+options:
+  A: Change the parameters and restart the line first, and record the change and all the sample data. Submit the request before 9 a.m. and ask the quality manager to approve it afterward
+  B: Submit the change request now, marked urgent, and leave the parameters alone tonight. Once it is approved in the morning, the change and the restart take 5 minutes
+  C: Call the quality manager now, get their verbal approval and record it. Change only these two parameters, and complete the paperwork tomorrow
+  D: Call now and get verbal approval. While the line is down, also make the two program improvements that are waiting for approval
+explanation: >-
+  C is right. The line is down and the loss keeps growing, so you can use the emergency route. The request, the
+  assessment and the other paperwork can follow later. The approval cannot. A yes on the phone counts as approval, but
+  write down who gave it, at what time and in what words. A treats the emergency route as permission to act first and
+  ask later. However good the records are, locked parameters were changed without approval, and if something goes wrong,
+  you have nothing to stand on. B is the right way on a normal day, but tonight it leaves the line down for 10 hours for
+  nothing, when the person who can approve is one phone call away. D makes the right call, but the other two changes
+  have nothing to do with the restart and nobody has assessed them. If units are judged wrongly, you cannot tell which
+  change caused it.
+followup: >-
+  The assessment the next day shows that the new parameters miss one kind of shallow scratch. What do you do about this
+  change, and about the units built last night?

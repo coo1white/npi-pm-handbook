@@ -1,22 +1,23 @@
 id: q153
-source_sha: 89bfa83635e3
+source_sha: a98b376508e6
 source_answer: [B]
 stem: >-
   The customer has already signed off the equipment concept, but your internal calculation shows that the cost is 8%
-  over. Engineering proposes replacing the automatic sorting of NG parts with a manual re-check, which saves
-  90,000 yuan. The calculated cycle time still meets the target, but the customer's line will need 1 more person on
-  every shift. You and the department head both think it is workable. What do you do next?
+  over. Engineering proposes replacing the automatic sorting of NG parts with a manual re-check, which saves RMB
+  90,000. The calculated cycle time still meets the target, but the customer's line will need 1 more person on every
+  shift. You and the department head both think it is workable. What do you do next?
 options:
-  A: Make the change now. None of the acceptance targets have changed, so internal approval is enough. Explain it to the customer in person at FAT
-  B: Show the customer the saving, the 1 extra person per shift and the effect on cycle time. Once they agree in writing, make the change through change control
-  C: Build it with a manual re-check first, and leave an interface for automatic sorting on the machine. If the customer is not happy, add it back later
-  D: Keep the automatic sorting, and cut 90,000 yuan of on-site person-days from the site budget instead. That way you do not have to bother the customer
+  A: Make the change once it is approved in the internal change process. None of the acceptance targets have changed, so point it out to the customer in the FAT documents
+  B: Write the saving, the 1 extra person per shift and the effect on cycle time into a change request, and make the change only after the customer has agreed in writing
+  C: Build it with a manual re-check first, but leave the interface and the space for automatic sorting on the machine. If the customer wants it, it can be added back in two days
+  D: Keep the automatic sorting and leave the concept the customer signed off alone. Cut RMB 90,000 of on-site person-days from the site budget instead
 explanation: >-
-  Simplifying the concept is an effective way to cut cost, but this change moves the cost to the customer: 1 more
-  person per shift, paid for by the customer for years. A change that affects the customer needs the customer's
-  agreement. The concept is also signed off, so you need written confirmation and the change process. A is wrong
-  because if you wait until FAT to say it, the customer can refuse acceptance, and changing it back costs more. C is
-  wrong because it is also acting first and asking later, and leaving an interface does not mean that adding it back
-  costs no money or time. D is wrong because on-site work is already the item most likely to overrun. You only cut a
-  number in the budget; the days needed on site do not get fewer.
+  Simplifying the concept is an effective way to cut cost, but this change moves the cost to the customer: 1 more person
+  per shift, paid for by the customer for years. A change that affects the customer needs the customer's agreement. The
+  concept is also signed off, so it has to go through change control: write down the impact first, get written agreement
+  from someone on the customer side who has the authority to sign, and only then start. A is wrong because if you wait
+  until FAT to say it, the customer can refuse acceptance, and changing it back costs more. C is wrong because it is
+  also acting first and asking later, and leaving an interface does not mean that adding it back costs no money or time.
+  D is wrong because on-site work is already the item most likely to overrun. You only cut a number in the budget; the
+  days needed on site do not get fewer.
 followup: The customer agrees to the change but wants a share of the savings. How do you negotiate?

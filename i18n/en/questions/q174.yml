@@ -1,0 +1,25 @@
+id: q174
+source_sha: b4aacccef130
+source_answer: [B]
+stem: >-
+  A line has to stop for 60 minutes for a changeover, and the contract requires no more than 30. You time it on site.
+  The six steps are done one after another: fetch the fixture and material, 12 minutes; remove the old fixture, 7; mount
+  the new fixture, 7; mount and adjust the sensors on the new fixture, 20; call up the program, 4; first article
+  inspection, 10. The mechanical engineer confirms that the sensors can be mounted and adjusted off the line and go on
+  together with the fixture, and that with quick clamps, removing and mounting together take only 4 minutes. The
+  customer requires the first article to pass before production starts. Which plan do you choose?
+options:
+  A: Fetch the fixture and material in advance and change to quick clamps. Still adjust the sensors after the line has stopped and the fixture is mounted, to be sure of their position
+  B: Fetch the fixture and material in advance, and mount and adjust the sensors on the new fixture off the line. Stop the line and swap the whole set, with the same way of removing and mounting
+  C: Fetch the fixture and material in advance and change to quick clamps. Do the first article inspection while production is already running, and stop to adjust only if it fails
+  D: Leave the order and the method of the six steps as they are. Train the changeover team first, and when every step is 30% faster, make it the standard work
+explanation: >-
+  B is right. Fetching the material (12 minutes) and mounting and adjusting the sensors (20 minutes) can both be done
+  while the line is still running. The line then stops for only 60 − 12 − 20 = 28 minutes, which meets the target. A
+  saves 12 + 10 = 22 minutes and still stops the line for 38. The longest step, 20 minutes, has not changed. C also
+  comes to 28 minutes, but only by starting production before the first article has passed. That breaks the customer's
+  rule, and if the article fails, you have already built a batch. D: even with every step 30% faster, it still takes 42
+  minutes. However well the team is trained, they are still doing work during the stop that does not need a stop. Keep
+  the quick clamps for the next step, to bring the time down further.
+followup: >-
+  After the plan is in place, the measured stop is 33 minutes, 5 more than calculated. Which steps do you look at first?

@@ -1,20 +1,22 @@
 id: q023
-source_sha: b9b54e8049c1
+source_sha: 843c165ab57a
 source_answer: [A]
 stem: >-
-  Your internal team says that the DVT build is at risk of a 3-day delay on the critical path, but "we should be able
-  to catch up". The recovery plan is ready, and by Friday you will know whether it is working. The customer's people
-  are due to travel next week, based on the original date. What do you tell the customer?
+  Your internal team says that the DVT build is at risk of a 3-day delay on the critical path, but "we should be able to
+  catch up". The recovery plan is ready, and by Friday you will know whether it is working. The customer's people are
+  due to travel next week, based on the original date. What do you tell the customer?
 options:
   A: 'Tell the customer now: there is a 3-day risk, this is the recovery plan, you will have a firm answer on Friday, and this is the support you need from them'
-  B: Push as hard as you can first. Tell the customer only if Friday shows that you cannot catch up, so that you do not alarm them about a delay that may never happen
+  B: Put all your resources into catching up first. Once you have a definite answer on Friday, explain everything to the customer at once, with complete data and a new plan
   C: Tell the customer now that the build date has changed. Replan for the worst case, 3 days later, and move the date back if you do catch up
-  D: Change the status to yellow in the weekly report to the customer, without giving a reason. Explain the risk and the recovery plan when they ask about it
+  D: Change the status to yellow in this week's report to the customer, with the note "Internal recovery in progress", and leave the details for an update on Friday
 explanation: >-
   Customers want to be able to prepare. If you tell them now, together with the recovery plan and the latest day by
   which you will know, they can manage the risk on their side. B is wrong because you speak up only when you have
   already failed to catch up. The customer then has just a few days left, too late even to change travel plans. The
   later you give bad news, the more it costs. C is wrong because it presents a risk as a fact. The customer changes
-  their plans for nothing, and once you catch up, they no longer believe your dates. D is wrong because a yellow
-  light with no reason only makes the customer guess. By the time they ask, you are already on the defensive.
-followup: Tell me about a time you gave an early warning and the problem never happened. What did the customer think of you?
+  their plans for nothing, and once you catch up, they no longer believe your dates. D is wrong because it says only
+  "recovery in progress". It does not say how many days the delay might be or when you will know. The customer sees a
+  yellow light, can only guess, and cannot settle next week's travel.
+followup: >-
+  Tell me about a time you gave an early warning and the problem never happened. What did the customer think of you?

@@ -1,19 +1,20 @@
 id: q033
-source_sha: 33045d7a25fb
+source_sha: f79c06beb237
 source_answer: [A]
 stem: >-
   The cold plate loop of a liquid-cooled rack must be leak-tested on the line before shipping. The test has to find
   leaks too small to see, and no liquid may touch the electronics. Which of these methods fits best?
 options:
-  A: Fill the loop with gas, hold the pressure and see how much it drops (pressure decay), or test with helium
-  B: Fill the loop with coolant, leave it overnight, and check every joint with test paper the next day
+  A: Fill the loop with gas, hold the pressure, see how much it drops and compare that with the pass limit
+  B: Fill the loop with coolant and leave it overnight. The next day, check the coolant level, then test every joint for seepage with test paper
   C: Fill the loop, run at full load for a few hours, and see if the leak sensors in the rack raise an alarm
-  D: Circulate hot water and scan all the joints with a thermal camera to look for unusual temperatures
+  D: Circulate hot water and scan the joints one by one with a thermal camera to look for unusual temperatures
 explanation: >-
-  A is right. When you test with gas, a leak does not wet the electronics. The pressure reading or the helium signal
-  also gives you a pass limit. When the loop holds a large volume, the pressure hardly moves, so very small leaks
-  need helium. B and C both put liquid in first and look for the leak afterward. If there really is one, the boards
-  are already wet. A very small leak may also dry as fast as it comes out, so neither the paper nor the sensors are
-  sure to react. The camera in D sees temperature, not leaks, and a small leak hardly changes the temperature of a
-  joint. Besides leak testing, you also have to control the quick disconnects and the cleanliness of the coolant.
+  A is right. A pressure hold test (pressure decay) uses gas, so a leak does not wet the electronics, and you can set a
+  limit for how much pressure drop counts as a failure. Helium leak testing also works. It uses no liquid either, and it
+  is more sensitive: when the loop holds a large volume, the pressure hardly moves, so very small leaks need helium. B
+  and C both put liquid in first and look for the leak afterward. If there really is one, the boards are already wet. A
+  very small leak may also dry as fast as it comes out, so the coolant level, the paper and the sensors may all show
+  nothing. The camera in D sees temperature, not leaks, and a small leak hardly changes the temperature of a joint.
+  Besides leak testing, you also have to control the quick disconnects and the cleanliness of the coolant.
 followup: Who sets the pass criteria for the leak test? What do you do with the whole rack if it leaks?

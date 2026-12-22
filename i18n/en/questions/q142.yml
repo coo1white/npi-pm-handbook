@@ -1,24 +1,24 @@
 id: q142
-source_sha: a24771cb9338
+source_sha: 6e790fbf6ab0
 source_answer: [B]
 stem: >-
-  You are the incident lead. When the new version, 1.2, went live, it converted users' local databases to a new
-  format. This cannot be undone, and the previous version, 1.1, cannot open the new format. Now you find that
-  auto-sync in 1.2 overwrites some session records with empty ones, and it is still happening. Sync has its own
-  feature flag that you can turn off remotely, and turning it off does not affect any other feature. What do you do
-  first?
+  You are the incident lead. When the new version, 1.2, went live, it converted users' local databases to a new format.
+  This cannot be undone, and the previous version, 1.1, cannot open the new format. Now you find that auto-sync in 1.2
+  overwrites some session records with empty ones, and it is still happening. Sync has its own feature flag that you can
+  turn off remotely, and turning it off does not affect any other feature. What do you do first?
 options:
   A: 'Follow the rule "roll back first, fix later": point the update channel back to 1.1 right away, then tell users to reinstall'
   B: Turn off the sync flag so that no more data is corrupted, write down why you are not rolling back, then work out how to restore the data
-  C: Leave sync on for now. Have a developer fix the overwriting on the spot and release 1.2.1 within an hour. Users only need to update
+  C: Have a developer fix the overwriting on the spot, release 1.2.1 within an hour and push it to users automatically. Sync keeps working as usual
   D: First restore the empty records from the backup that was made automatically before the upgrade. Turn off sync once users can see that their data is back
 explanation: >-
   When you suspect that data is being corrupted, the first thing is to stop further writes. Sync can be turned off on
   its own, so this has the smallest impact and works fastest. Normally the first choice for stopping the damage is a
-  rollback. But this time 1.1 cannot open databases in the new format, so after a rollback nobody could use the
-  product, which is worse than the incident itself. That makes it an exception: the incident lead decides and writes
-  down the reason. A is wrong because it follows the rule without looking at what the rollback would do. C is wrong
-  because records keep being emptied during the hour of fixing, and a rushed patch may also bring new problems. D is
-  wrong because the order is reversed. While sync is still on, the records you just restored will be overwritten
-  again.
-followup: What could you have done before releasing 1.2 so that this version could be rolled back in the first place?
+  rollback. But this time 1.1 cannot open databases in the new format, so after a rollback nobody could use the product,
+  which is worse than the incident itself. That makes it an exception: the incident lead decides and writes down the
+  reason. A is wrong because it follows the rule without looking at what the rollback would do. C is wrong because
+  records keep being emptied during the hour of fixing, and a rushed patch may also bring new problems. D is wrong
+  because the order is reversed. While sync is still on, the records you just restored will be overwritten again.
+followup: >-
+  After sync is switched off, how do you restore the records that are already empty? How do you make sure you have not
+  missed any users?

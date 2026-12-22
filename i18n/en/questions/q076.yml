@@ -1,18 +1,17 @@
 id: q076
-source_sha: 1342e6acbcba
+source_sha: bc8a139ff91d
 source_answer: [D]
-stem: >-
-  At the end of a meeting, which of these actions does the most to make sure that the decisions are carried out?
+stem: At the end of a meeting, which of these actions does the most to make sure that the decisions are carried out?
 options:
-  A: Before everyone leaves, ask each person to repeat their own tasks out loud. Once everyone has agreed, work goes ahead on that basis
-  B: After the meeting, put the recording and the slides on the shared drive and send everyone the link, so that anyone with a question can go back and check
+  A: Before everyone leaves, ask each person to repeat their own tasks and dates out loud. If nobody objects, work goes ahead on that basis
+  B: After the meeting, put the recording, the slides and photos of the whiteboard on the shared drive and post the link in the group chat, so that anyone with a question can check
   C: The next day, write up the discussion as a full text record with what each person said, and send it to everyone who attended to keep on file
-  D: Send the minutes within 2 hours, with the decisions, action items, owners and dates, and check them one by one in the next meeting
+  D: Send the minutes within 2 hours, with the owner and date of every action item, and check them one by one in the next meeting
 explanation: >-
   Whether a decision is carried out depends on three things: it says who will finish what by which day, it goes out
-  while people still remember, and someone checks every item in the next meeting. A is wrong because spoken
-  agreement leaves no record. In two days everyone remembers something different, and nobody follows up. B is wrong
-  because a recording and slides do not give clear owners and dates, and nobody goes back to listen. C is wrong
-  because it records who said what, not who has to do what. The action items are buried in a long text that arrives
-  late, and nobody follows them up.
+  while people still remember, and someone checks every item in the next meeting. A is wrong because spoken agreement
+  leaves no record. In two days everyone remembers something different, and nobody follows up. B is wrong because a
+  recording, slides and photos do not give clear owners and dates, and nobody goes back to listen. C is wrong because it
+  records who said what, not who has to do what. The action items are buried in a long text that arrives late, and
+  nobody follows them up.
 followup: The customer does not accept one of the points in the minutes. What do you do?

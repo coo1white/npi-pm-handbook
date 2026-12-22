@@ -13,9 +13,9 @@ answer:
 - A
 - C
 explanation: 机器能查的 CI 已经查过，人要看的是意图、范围和冲突。A 要改：设置页不在任务卡里，合进来以后没法单独评审和回滚，该拆出去另开卡。C 要改：解决冲突可能把别人的改动盖掉，CI 不一定看得出来，要在摘要第一行写明冲突在哪、保留了哪一边；以后遇到冲突应该先停下来报告，不自己解决。B 不用打回：「不确定」一栏明确写「无」就算交代过了，空着才不行。D 不用打回：个人习惯不是任务卡的要求，为它来回改，只会占用评审时间。
-followup: A 里的设置页改动确实好，你怎么让它走完流程、又不拖住导出修复？
+followup: 设置页的改动确实好，你怎么让它走完流程，又不拖住导出修复？
 pages:
 - software/reference/pr-review-checklist.md
 - software/cases/two-agents-one-file.md
 source: handbook
-status: 待校验
+status: AI 已核对

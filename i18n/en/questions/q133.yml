@@ -1,21 +1,25 @@
 id: q133
-source_sha: c6026344fdc7
+source_sha: 7eb58b39e679
 source_answer: [A, C]
 stem: >-
-  (Choose 2) On the first day of a PVT build, 1,000 units go in and the equipment judges 60 of them NG. The re-check
-  and a first FA show 30 AOI false calls, 18 units with broken glue beads and 12 with raised screws. The customer
-  wants an NG analysis before 9 p.m. today. Which two of these are handled correctly?
+  (Choose 2) You are the equipment maker, and the customer supplies the material. On the first day of a PVT build,
+  1,000 units go in and the equipment judges 60 of them NG. The re-check and a first FA show 30 AOI false calls, 18
+  units with broken glue beads and 12 with raised screws. The customer wants an NG analysis before 9 p.m. today. Which
+  two of these are handled correctly?
 options:
   A: The raised screws trace back to burrs in the screw holes of the incoming parts. List them separately as an incoming-material issue, send the customer an incoming-material abnormality report, and do not count them in the equipment yield
-  B: All the AOI false calls are good units. Relax the judgment threshold tonight, use it on the line tomorrow morning, and recalculate today's yield with the new threshold before you report it
+  B: All the AOI false calls are good units. Relax the judgment threshold tonight, start the line with it tomorrow morning, and report today's yield only after recalculating it with the new threshold
   C: The broken glue beads trace back to glue residue on the needle. List them as an equipment issue, write down the temporary action, the owner and the due date, put them in the MIL, and go through them in tomorrow's morning meeting
-  D: Do not sort the 60 units by cause yet. Rank them by symptom, from most to least, and send the top 3. Sort them into groups together when you write the summary report after the build
+  D: Count all 60 units as process defects, rank them by symptom from most to least, and send the customer the top 3 with photos and quantities before 9 p.m. today
 explanation: >-
-  The analysis that evening first sorts the NG units into four groups: equipment, incoming material, operator method
-  and false calls. Then it ranks the main items within each group, and each main item needs an owner and a date. A and
-  C both use the right group and have a next step. B is wrong because the threshold is relaxed without checking
-  escapes on known defective samples, so real defects may get through to the customer. Today's units were judged with
-  the old threshold, so you also cannot recalculate today's yield with the new one. D is wrong because the customer
-  cannot see that half of the 60 units are false calls, and will think the process is very poor. If the sorting waits
-  until the build is over, nobody knows what to improve each day.
-followup: On the second day there are still 30 false calls. How do you explain this to the customer, and what help do you need from them?
+  The analysis that evening first sorts the NG units into four groups: equipment, incoming material, operator method and
+  false calls. Then it ranks the main items within each group, and each main item needs an owner and a date. The burrs
+  in A came with the material, so they get their own group and the customer is told. C is a problem of the equipment
+  itself, and the action, the owner and the date are all there. B is wrong because the threshold is relaxed without
+  checking escapes on known defective samples, so real defects may get through to the customer. Today's units were
+  judged with the old threshold, so you also cannot recalculate today's yield with the new one. D is on time, but it
+  also counts the false calls and the incoming material as process defects. Half of the 60 units are good, so the
+  customer will think the process is very poor, and nobody can say who should fix what.
+followup: >-
+  On the second day there are still 30 false calls. How do you explain this to the customer, and what help do you need
+  from them?

@@ -1,0 +1,24 @@
+id: q173
+source_sha: c7427845aee2
+source_answer: [A]
+stem: >-
+  An outside diameter has the specification 10.00 ± 0.10 mm. Every piece is measured with the same caliper, and readings
+  are recorded to 0.01 mm. Today's calibration shows that the caliper reads 0.04 mm more than the actual size. The
+  routine check records prove that it was off by exactly this much for the whole week and was accurate before that. You
+  want to miss no bad piece, chase no good piece for nothing and throw no good piece away. Which of this week's parts do
+  you go after? (Ignore other measurement error)
+options:
+  A: Among the released parts, trace those with readings from 9.90 to 9.93. Among the rejected parts, take back those with readings from 10.11 to 10.14 and remeasure them
+  B: Among the released parts, trace those with readings from 10.07 to 10.10. Among the rejected parts, take back those with readings from 9.86 to 9.89 and remeasure them
+  C: Among the released parts, trace those with readings from 9.90 to 9.93 and from 10.07 to 10.10. The rejected parts have already been stopped, so you do not need to look at them again
+  D: Trace no released parts. All readings are within specification, and 0.04 mm is only 20% of the tolerance band. Replace the caliper and go on measuring every piece as usual
+explanation: >-
+  A is right. Actual size = reading − 0.04. Parts with readings from 9.90 to 9.93 are really only 9.86 to 9.89. They are
+  below the lower limit but were released as good. Parts with readings from 10.11 to 10.14 are really 10.07 to 10.10.
+  They are good parts that were rejected by mistake. B has the direction wrong. When the reading is too high, the parts
+  that get through are the ones that are too small. C chases parts at the upper end for nothing: readings from 10.07 to
+  10.10 are really 10.03 to 10.06, all good. It also leaves good parts among the rejected ones. D: a reading within
+  specification does not mean that the actual size is within specification.
+followup: >-
+  If there were no routine check records and you did not know on which day the drift started, how far back would you
+  have to trace?

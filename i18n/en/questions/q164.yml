@@ -1,0 +1,21 @@
+id: q164
+source_sha: d275a80f0700
+source_answer: [C]
+stem: >-
+  You are a PM at an equipment maker, and only one engineer can change the vision program. At 7 p.m., customer N's
+  production line stops because of false calls from the vision system. Two hours of remote support have not solved it.
+  The site is 3 hours away, and the repair should take about 4 hours. At 9 a.m. tomorrow, customer A arrives for a
+  two-day FAT. The order of the test items is not fixed. The vision items take half a day, and this engineer must be
+  there for them. How do you arrange it?
+options:
+  A: Keep the engineer here to prepare for the FAT and continue remote support for customer N. When the two days of FAT are over, the engineer travels to the site the same night
+  B: Send the engineer to customer N tonight, and ask customer A to delay the whole FAT by one week, so that there is enough time to prepare
+  C: Send the engineer to customer N tonight, and agree with customer A, also tonight, to move the vision items to the afternoon of the second day
+  D: Send the engineer to customer N tonight, have a mechanical engineer run the vision items from the SOP, and leave the two-day FAT schedule as it is
+explanation: >-
+  C is right. The stopped line loses money every hour, and remote support has not worked, so the engineer has to go there first. The FAT needs this engineer for only half a day. With the vision items on the second afternoon, there is time
+  to get back and to rest. A leaves customer N's line down for two more days. B: the other test items do not have to
+  wait for this engineer, and a one-week delay turns a half-day conflict into a much bigger one. D: the stand-in cannot
+  change the program. As soon as something goes wrong with the vision, you are stuck in front of customer A, who will
+  start to doubt the whole machine. Tell customer A about the new order tonight, not when they arrive.
+followup: Customer A does not agree to move the vision items and insists on the original order. What do you do?

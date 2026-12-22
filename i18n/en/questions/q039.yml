@@ -1,19 +1,19 @@
 id: q039
-source_sha: e2b3e6bec4c4
+source_sha: dc592b0e8589
 source_answer: [D]
 stem: >-
-  You have always worked in consumer electronics, and now you are interviewing for an AI server NPI PM role. The
-  interviewer asks: "You have never worked on servers. What makes you think you can do this?" Which answer is best?
+  You used to work on a different kind of electronic product, and now you are interviewing for an AI server NPI PM
+  role. The interviewer asks: "You have never worked on servers. What makes you think you can do this?" Which answer
+  is best?
 options:
-  A: '"In the end a server is just PCBAs plus assembly and test, and the process is much the same as for phones. Give me three months and I will certainly be able to work on my own."'
-  B: '"I learn fast. When I moved from watches to earphones, nobody trained me either, and I was running projects on my own within two months. Moving to servers will be the same."'
+  A: '"In the end a server is just PCBAs plus assembly and test, and the process is much the same as for my old products. Give me three months and I will certainly be able to work on my own."'
+  B: '"I learn fast. When I last changed product lines, nobody trained me either, and I was running projects on my own within two months. Moving to servers will be the same."'
   C: '"It is true that I have not done it, so I am willing to start as an assistant. We can also agree on a lower salary first and raise it once I have shown results."'
-  D: '"Phase management, yield ramp-up and closing the loop on FA carry over directly. Full racks and liquid cooling are my gaps. Every week I learn from a former colleague who works on L11."'
+  D: '"Phase management, yield ramp-up and closing the loop on FA carry over directly. Full racks and liquid cooling are my gaps. Every week I learn from people who work on L11."'
 explanation: >-
   D covers all three points: which skills carry over directly, exactly where the gaps are, and what you are already
-  doing to close them. A: rack integration, leak testing of liquid cooling and full-load burn-in never come up in
-  consumer electronics. Saying "much the same" makes the interviewer think you do not know the field. B: moving from
-  watches to earphones is still inside consumer electronics. It does not prove that you can move to full racks, and it
-  does not say where the gaps are. C: a lower salary does not answer "what makes you think you can do this". It only
-  makes you look less capable.
+  doing to close them. A: rack integration, leak testing of liquid cooling and full-load burn-in of a whole rack never
+  came up on your old products. Saying "much the same" makes the interviewer think you do not know the field. B: one
+  change of product line does not prove that you can move to full racks, and it does not say where the gaps are. C: a
+  lower salary does not answer "what makes you think you can do this". It only makes you look less capable.
 followup: Name one specific thing about servers that you have already learned to close the gap.

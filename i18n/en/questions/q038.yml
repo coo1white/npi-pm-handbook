@@ -1,19 +1,18 @@
 id: q038
-source_sha: a503addb4d9f
+source_sha: afcdbccf0279
 source_answer: [C]
 stem: >-
-  In an interview for an NPI project manager role, the interviewer says: "Tell me about a time you failed." Which
-  answer is best?
+  In an interview for an NPI project manager role, the interviewer says: "Tell me about a time you failed." Which answer
+  is best?
 options:
   A: '"I am too strict about details. Once I wanted a report to be perfect and worked overtime for a whole week. Since then I have learned to focus on the key points first."'
-  B: '"On one project, FAT was two weeks late because the supplier''s motors did not arrive. I chased them every day, and in the end we caught up only by switching to a backup supplier."'
+  B: '"On one project, FAT was two weeks late because the supplier''s motors did not arrive. I chased them every day, and in the end we solved it only by switching to a backup supplier."'
   C: '"FAT was two weeks late because I had not checked the motor lead time early. After that I reviewed long-lead parts every week, and none of my next three projects was late."'
   D: '"Once FAT was two weeks late. It was my responsibility, and the customer was very unhappy. I have never forgotten it, and I have been extra careful on every project since."'
 explanation: >-
-  The interviewer wants to see whether you can learn from a failure. That takes a real failure, your own
-  responsibility, the impact, the process you changed, and evidence that the change worked. C has all of these. A
-  dresses up a strength as a failure, which is the same as not answering. B pushes the responsibility onto the
-  supplier and does not say what you missed. Watching lead times early is the PM's job. D accepts the responsibility,
-  but "extra careful" is not a process change. With another person or another project it would happen again, and there
-  is no evidence either.
+  The interviewer wants to see whether you can learn from a failure. That takes a real failure, your own responsibility,
+  the impact, the process you changed, and evidence that the change worked. C has all of these. A dresses up a strength
+  as a failure, which is the same as not answering. B pushes the responsibility onto the supplier and does not say what
+  you missed. Watching lead times early is the PM's job. D accepts the responsibility, but "extra careful" is not a
+  process change. With another person or another project it would happen again, and there is no evidence either.
 followup: If you could do it again, what is the earliest point at which you could have found the problem?

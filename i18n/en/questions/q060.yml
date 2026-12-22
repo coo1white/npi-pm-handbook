@@ -1,21 +1,22 @@
 id: q060
-source_sha: b9509d573bb1
+source_sha: 63c2af435a15
 source_answer: [C]
 stem: >-
-  The customer has signed the final acceptance. There are still 4 small open issues on the MIL, and next week the team
-  will be split up across new projects. In this last week before close-out, which of these is the most important to
-  get done first?
+  The customer has signed the final acceptance. There are still 4 small open issues on the MIL. Next week the team will
+  be assigned to new projects, and company rules say that after-sales takes over any issues left after close-out. In
+  this last week before close-out, which of these is the most important to get done first?
 options:
-  A: File all the weekly reports, meeting minutes and emails by date, so that you can look things up whenever someone asks
-  B: Let after-sales know verbally, mark the 4 issues as "handed over" on the MIL and close them, then send out the close-out report
-  C: Hand over the 4 issues one by one in writing to the team taking over, with owners and close dates, then hold a project review
-  D: Put together the project highlights and customer feedback, present them to management, and help the team get a bonus and the next project
+  A: File the weekly reports, meeting minutes and emails by date, so that you can look things up whenever someone asks
+  B: Hold a short meeting with after-sales to explain the 4 issues, mark them as "handed over" on the MIL and close them, then send out the close-out report
+  C: Hand over the 4 issues one by one in writing to after-sales, with owners and close dates, then hold a project review
+  D: Hold the project review first and turn the lessons into checklists. The original owners take the 4 issues with them and keep following up from their new projects
 explanation: >-
   The biggest danger at close-out is that the team breaks up before anyone has taken over the open issues. C is right.
   Every open issue has a new owner and a date, and both sides confirm in writing. Hold the review while the people are
-  still here, and write the lessons into the checklists for the next project. The filing in A should be done, but it
-  can still be done two weeks later. Once the people have left, you can no longer ask them how an issue came about. B
-  is the most dangerous. It is only said out loud, with no owner and no close date. The list goes to zero but nobody
-  follows up, and the next time the customer asks, it will be a complaint. D is good for the team, but it can come
-  later, and it does not solve the 4 issues.
+  still here, and write the lessons into the checklists for the next project. The filing in A should be done, but it can
+  still be done two weeks later. Once the people have left, you can no longer ask them how an issue came about. B is the
+  most dangerous. The issues were talked through, but nobody wrote down an owner or a close date. The list goes to zero
+  first, so nobody follows up and nobody notices, and the next time the customer asks, it will be a complaint. D: the
+  review should be held, but once people are on new projects they have no time for old issues. It also breaks the
+  company rule, and the customer does not know whom to contact.
 followup: How do you run a review meeting so that it does not turn into people blaming each other?

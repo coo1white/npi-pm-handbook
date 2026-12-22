@@ -12,7 +12,7 @@ options:
 answer:
 - B
 explanation: 控制图看稳不稳，Cpk 看够不够，是两回事。没有失控点说明稳定；Cpk 0.9 按正态估算，约有 0.35%–0.7% 超规格，所以先全检挡住，再调居中、降变异。A 错在图上没有特殊原因可查，毛病在过程本身。C 错在受控不等于合格，等数据时不良一直在流出。D 错在控制限由过程数据算出来，人为收窄只会多出假警报，尺寸不会变好。量具刚过 MSA，这个 Cpk 才可信；没做过就要先补 MSA，再谈过程。
-followup: CP 和 Cpk 差得多说明什么？
+followup: Cp 和 Cpk 差得多说明什么？
 standards:
 - AIAG SPC
 - AIAG MSA

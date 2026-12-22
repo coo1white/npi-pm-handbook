@@ -14,7 +14,7 @@ answer:
 explanation: 空窗不是问题，说不清楚才是。A 一句话讲清原因，有当场能看的成果，又落回到要应聘的岗位。B 说的也是实情，但只讲了等机会，没讲你还学了什么、做出了什么；C 休息可以说，但白白丢掉了你手里最有用的证据；D 列了一串工具，跑题了，面试官听不出你能拿它们在 NPI 里做什么。
 followup: 「报告是照公开案例写的。你怎么判断里面的根因站得住？」
 pages:
-- core/how-to/english-customer-meeting.md
+- practice/interview.md
 - core/how-to/write-faca.md
 source: notion
 status: 已校验

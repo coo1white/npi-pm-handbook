@@ -57,15 +57,15 @@ hide:
 
 -   :material-translate:{ .lg } **练职场英语**
 
-    按情境收录的句型：供应商延期、良率掉了讲 FACA、回应客户疑虑，附常见错误和练习。
+    按情境收录的句型：项目会议、汇报延误、催邮件、产线停了、良率掉了讲 FACA……附常见错误和练习。
 
     [:octicons-arrow-right-24: 职场英语](english/index.md)
 
 -   :material-checkbox-marked-circle-outline:{ .lg } **做题和复习**
 
-    情境题带面试官追问，自测卡间隔复习，记录只存在你的浏览器里。
+    情境题带面试官追问，自测卡间隔复习，记录只存在你的浏览器里。另有每日练习计划和面试怎么答。
 
-    [:octicons-arrow-right-24: 在线做题](quiz/index.md)
+    [:octicons-arrow-right-24: 在线做题](quiz/index.md) · [练习](practice/index.md)
 
 </div>
 

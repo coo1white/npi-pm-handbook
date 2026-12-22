@@ -1,22 +1,22 @@
 id: q072
-source_sha: 1deaba50a5e1
+source_sha: f558852ef782
 source_answer: [D]
 stem: >-
-  A custom part has a lead time of 8 weeks, and 4 of those weeks are for preparing the raw material. The project
-  plan allows only 6 weeks. The material and the blank size are already fixed, but a few key dimensions are not
-  expected to be frozen for another 2 weeks. Which approach makes the most sense?
+  A custom part has a lead time of 8 weeks, and 4 of those weeks are for preparing the raw material. The project plan
+  allows only 6 weeks. The material and the blank size are already fixed, but a few key dimensions are not expected to
+  be frozen for another 2 weeks. Which approach makes the most sense?
 options:
-  A: Wait until the key dimensions are frozen, then place one order, so that no parts are scrapped by a drawing change. Win back the lost time with overtime in assembly
-  B: Order the complete part to the current drawing. Do not change the drawing along the way; finish the parts, and arrange rework if the dimensions change afterward
-  C: Ask the customer now to delay the build by 2 weeks. Once they agree, place the order at the normal lead time
+  A: Place one order for the complete part once the key dimensions are frozen, because the drawing will not change again. Win back the lost time with overtime in assembly
+  B: Order the complete part to the current drawing and do not change the drawing along the way. Rework the finished parts if the dimensions change
+  C: Ask the customer now to delay the build by 2 weeks, order at the normal lead time of 8 weeks and save the expedite fee
   D: Order the material and the blanks first, push to freeze the dimensions within 2 weeks, and look for a backup supplier who can expedite
 explanation: >-
-  The lead time is 2 weeks longer than the plan, so win time wherever you can. The material and the blanks are fixed,
-  so order them now. The 4 weeks of material preparation then overlap with the 2 weeks for freezing the dimensions.
-  Close the remaining 2-week gap with expedited machining and a backup supplier. A is wrong because the parts arrive
-  only in week 10, 4 weeks later than planned, and overtime will hardly win that back. B is wrong because it takes a
-  risk for nothing. The material alone takes 4 weeks, so there is plenty of time to switch to the frozen drawing
-  before machining starts. If you finish the parts without switching, one change in the dimensions may scrap them all,
-  and it still takes 8 weeks. C is wrong because it asks for a delay before trying to catch up, and no order is placed
-  while you wait for the answer. Do tell the customer about the impact early, but bring a recovery plan with you.
+  The lead time is 2 weeks longer than the plan, so win time wherever you can. The material and the blanks are fixed, so
+  order them now. The 4 weeks of material preparation then overlap with the 2 weeks for freezing the dimensions. Close
+  the remaining 2-week gap with expedited machining and a backup supplier. A is wrong because the parts arrive only in
+  week 10, 4 weeks later than planned, and overtime will hardly win that back. B is wrong because it takes a risk for
+  nothing. The material takes 4 weeks and the dimensions are frozen in 2, so there would have been time to switch to the
+  new drawing before machining. If you insist on the old drawing to the end, one change may scrap all the parts, and it
+  still takes 8 weeks. C is wrong because it asks for a delay before trying to catch up. Do tell the customer early, but
+  bring a recovery plan with you.
 followup: You ordered early and then the design changed. Who pays for the loss?

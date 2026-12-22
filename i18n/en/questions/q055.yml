@@ -1,18 +1,19 @@
 id: q055
-source_sha: 370321cf440b
+source_sha: 492d800a4ad3
 source_answer: [A, B, D]
-stem: >-
-  (Choose 3) In a DFM review, which of these questions should you raise from the automation point of view?
+stem: (Choose 3) In a DFM review, which of these questions should you raise from the automation point of view?
 options:
   A: Is there a reliable locating datum, and can the robot pick the part up consistently?
   B: After the incoming-material tolerances stack up, can vision and press-fitting still work reliably?
-  C: Do the drop and water-resistance test conditions for the finished product represent how people use it?
+  C: Are the drop and water-resistance test conditions for the finished product strict enough, and do they make sense?
   D: Can the parts be assembled from one direction, with few flips and few re-clamps?
+  E: Does the housing material resist aging, or will it turn yellow or fade after two years of use?
 explanation: >-
   The automation point of view asks only one question: can the equipment make the product both reliably and fast? A
   decides whether parts can be placed accurately and held firmly. B decides whether the equipment still works when the
   incoming material varies. D matters because every extra flip or re-clamp adds cycle time and one more chance to go
-  wrong. C is about validating product reliability. It is a fair question, but it belongs in the product test plan.
-  The equipment maker cannot decide it, and it does not affect whether the line can be automated. In a DFM report it
-  would only take attention away from the main points.
+  wrong. C is about validating product reliability. It is a fair question, but it belongs in the product test plan. The
+  equipment maker cannot decide it, and it does not affect whether the line can be automated. In a DFM report it would
+  only take attention away from the main points. E is the same. How the housing ages is a choice of material, and it has
+  nothing to do with whether the robot can hold the part and place it accurately during assembly.
 followup: You raised an issue in the DFM report and the customer will not change the design. What do you do?

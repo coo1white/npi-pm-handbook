@@ -1,23 +1,24 @@
 id: q024
-source_sha: 75f86c2759ae
+source_sha: 09405650232a
 source_answer: [B]
 stem: >-
-  Your factory and the customer agreed on a rule in advance: after 3 defective parts in a row, or 5 defective parts
-  in total within 1 hour (not necessarily in a row), stop the line and restart only when the cause is known. Now 3
-  units in a row have failed the same test, and the cause is unknown. Quality wants to stop the line. Production
-  says that the goods must ship today, and the customer is pushing too. You are the PM. What do you do?
+  Your factory and the customer agreed on a rule in advance: after 3 defective parts in a row, or 5 defective parts in
+  total within 1 hour (not necessarily in a row), stop the line and restart only when the cause is known. Only the same
+  defect at the same station counts. Now 3 units in a row have failed at the same station with the same defect, and the
+  cause is unknown. Quality wants to stop the line. Production says that the goods must ship today, and the customer is
+  pushing too. You are the PM. What do you do?
 options:
-  A: Keep producing, but add 100% inspection, with written sign-off from the quality and production managers. This protects today's shipment, and you do a full review afterward
+  A: Keep producing, but add 100% inspection, with written sign-off from the quality and production managers. Review the data every hour and protect today's shipment
   B: Support the line stop. Start a quick FA at once, assess whether finished units that already passed the test can ship first, and warn the customer early that you may deliver short
-  C: Stop the line first. Ask the plant manager to discuss with the customer whether the rule can be relaxed this time, and wait for their answer before you decide whether to start an FA
-  D: Stop the line and do the routine check on the machine again. If 10 trial pcs all pass, restart, finish today's shipment first, and do the FA after the goods have shipped
+  C: Stop the line first. Ask the plant manager to discuss with the customer whether the rule can be relaxed this time, and restart under the relaxed terms once they agree
+  D: Stop the line and go through the routine check on the machine again. Restart if 10 trial pcs all pass, and send the 3 defective units to FA at the same time
 explanation: >-
-  The rule was set in advance so that nobody has to negotiate it at the moment when shipping pressure is highest.
-  While the line is stopped, move three things forward together: a quick FA, whether the units that already passed
-  can ship, and an early warning to the customer. A looks thorough, but you are producing with a known problem. The
-  cause is unknown, so even 100% inspection may miss defects, and the sign-off only means that more people share the
-  blame. C is wrong because a rule that is relaxed whenever someone pushes is no rule at all, and the FA is left
-  waiting for nothing. D is wrong because the cause has not been found. 10 good pcs prove nothing, and they do not
-  meet the agreed condition for restarting. "3 in a row, or 5 in total within 1 hour" is a rule agreed between this
-  factory and this customer, not a public standard.
+  The rule was set in advance so that nobody has to negotiate it at the moment when shipping pressure is highest. While
+  the line is stopped, move three things forward together: a quick FA, whether the units that already passed can ship,
+  and an early warning to the customer. A looks thorough, but you are producing with a known problem. The cause is
+  unknown, so even 100% inspection may miss defects, and the sign-off only means that more people share the blame. C is
+  wrong because even if the customer agrees, defects with an unknown cause will keep coming. You negotiate the rule
+  first, and nobody is looking for the cause. D is wrong because the cause has not been found. 10 good pcs prove
+  nothing, and they do not meet the agreed condition for restarting. "3 in a row, or 5 in total within 1 hour" is a rule
+  agreed between this factory and this customer, not a public standard.
 followup: Tell me about a real line stop you went through.

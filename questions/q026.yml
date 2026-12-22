@@ -1,7 +1,7 @@
 id: q026
 dim: npi
 type: single
-difficulty: 进阶
+difficulty: 基础
 lang: zh
 stem: build 前有三项任务同一天开始、并行做：治具 10 天、物料 15 天、软件 8 天，三项全部完成后才能开始 build（2 天）。现在治具延误了 4 天，其他两项按计划。build 日期会受什么影响？
 options:

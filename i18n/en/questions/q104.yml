@@ -1,0 +1,19 @@
+id: q104
+source_sha: 291ea3f95d4b
+source_answer: [B]
+stem: >-
+  5 read-only review agents hand back 23 suggestions. This round's one-sentence goal is: "At alpha in week 4, 3 internal
+  users can install it and see the cost of each of their sessions from last month and whether the work landed." The UI
+  review agent suggests a chart grouped by project. It is well written, and both developers want to build it. What do
+  you do with it?
+options:
+  A: Pick it for this round. The suggestion is clear, the developers want to do it, and an agent happens to be free
+  B: Put it on the Issue board marked "candidate". Pick for this round only suggestions that move you toward the one-sentence goal
+  C: Cross it off the list. It is out of scope for this round, and keeping it would distract both developers
+  D: Have the UI review agent that suggested it build the chart too. It has already read the code, so this is the fastest way
+explanation: >-
+  When you pick suggestions, only one thing counts: does it move you toward this round's one-sentence goal? The chart
+  does not bring alpha closer (A is wrong). What you do not pick goes on the board, so that nobody has to review it all
+  over again next round (C is wrong). Review agents are read-only. If they change code, several agents get in each
+  other's way, and the picking is no longer in the PM's hands (D is wrong).
+followup: 'The developer who wants it says: "The chart takes only half a day. Why not do it?" How do you answer?'

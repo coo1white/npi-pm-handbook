@@ -1,5 +1,5 @@
 id: q113
-source_sha: b4b8a18111da
+source_sha: 56fb132ac59f
 source_answer: [A]
 stem: >-
   Your team plans to open-source one folder, docs-public/, from its private monorepo. Which of these approaches is the
@@ -8,12 +8,13 @@ options:
   A: Extract this folder's history on its own, scan it, then make it public. After that, publish one way only, from the monorepo outward
   B: Clone the repository, delete the folders that must stay private, commit the deletion, and then make this clone public
   C: Scan the current files in docs-public/ with a tool. If there are no secrets, push them to the public repository together with the commit history
-  D: Scan the full history, then make it public. After that, outside contributors change the public repository directly, and a maintainer syncs it back every month
+  D: Scan the full history, then make it public. After that, outside PRs are merged into the public repository, and a maintainer syncs them back every month
 explanation: >-
-  What you scan must be exactly what you really publish. So first extract this folder's history on its own, then scan
-  it for secrets and sensitive words. And publish from one side only, so that the two sides cannot drift apart. B: the
+  What you scan must be exactly what you really publish. So first extract this folder's history on its own, then scan it
+  for secrets and sensitive words. And publish from one side only, so that the two sides cannot drift apart. B: the
   deleted files are still in the commit history, and once the repository is public, anyone can find them. C looks only
-  at the current files. A secret that was committed earlier and then deleted goes out with the history. D gets the
-  scan right, but both sides can be changed, so they soon stop matching. Outside PRs should be moved back into the
-  monorepo and published from there.
-followup: The scan finds an API key that was committed three months ago and deleted later. What is the first thing you do?
+  at the current files. A secret that was committed earlier and then deleted goes out with the history. D gets the scan
+  right, but both sides can be changed, so they soon stop matching. Outside PRs should be moved back into the monorepo
+  and published from there.
+followup: >-
+  The scan finds an API key that was committed three months ago and deleted later. What is the first thing you do?

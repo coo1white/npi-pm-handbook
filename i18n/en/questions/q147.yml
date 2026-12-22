@@ -1,5 +1,5 @@
 id: q147
-source_sha: 0d7dc8b22432
+source_sha: 3433b3114009
 source_answer: [A]
 stem: >-
   One type of defect occurs at a rate of 1%. After changing to a new fixture, you sample 50 units and find 0 defects.
@@ -15,7 +15,7 @@ explanation: >-
   A is right. The probability that one unit is not defective is 0.99. For 50 units in a row it is 0.99 to the power of
   50, about 60%. Even a fixture that does nothing has a 60% chance of giving this result, so it proves nothing. To
   bring that chance below 5%, you need about 300 units in a row with no defects. The 40% in B is 1 − 60%. That is the
-  probability of finding at least 1 defect, so it is the wrong way round. With 100 units in total, there is still a
+  probability of finding at least 1 defect, so it is the wrong way around. With 100 units in total, there is still a
   chance of about 37% that all of them are good by luck. C uses 50 × 1% = 0.5, which is the average number of defects
   in the sample, not a probability. D takes the 1% defect rate as the probability of this result.
 followup: The line only makes 200 units a day, and the customer wants to see the result of the improvement tomorrow. How do you write this report?

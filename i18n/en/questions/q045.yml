@@ -1,5 +1,5 @@
 id: q045
-source_sha: d86d4bbc0cb5
+source_sha: 147ddfee55d5
 source_answer: [C]
 stem: >-
   The customer asks: "Can you pull in the build by one week?" The only way to do that is to skip fixture validation.
@@ -10,9 +10,9 @@ options:
   C: '"A full week would mean skipping fixture validation. We can ship 50 units 4 days early instead. Would that work for you?"'
   D: '"OK, we can pull it in by a week if we skip fixture validation. We''ll catch any yield issues during the build."'
 explanation: >-
-  The order is: why you cannot do it, what you can do, and whether that works for the customer. The customer then has
-  an option they can use. A explains the reason clearly, but it does not mention that 50 units could ship early, so it
-  closes the door. B sounds positive, but you give hope when you know you cannot do it. When you then miss the date,
-  it damages trust even more. D agrees to the date but leaves the risk of an unvalidated fixture to production. If
-  there is a yield problem, the whole batch has to be reworked.
-followup: Say it without notes.
+  The order is: why you cannot do it, what you can do, and whether that works for the customer. The customer then has an
+  option they can use. A explains the reason clearly, but it does not mention that 50 units could ship early, so it
+  closes the door. B sounds positive, but you give hope when you know you cannot do it. When you then miss the date, it
+  damages trust even more. D agrees to the date but leaves the risk of an unvalidated fixture to production. If there is
+  a yield problem, the whole batch has to be reworked.
+followup: 'The customer replies: "50 units isn''t enough. We need at least 200." What do you say?'

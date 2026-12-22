@@ -1,25 +1,24 @@
 id: q117
-source_sha: ba6fb85cb10e
+source_sha: c7ecd98d2e6a
 stem: >-
   Open question: your team has added 6 AI agents. Which metrics do you use to judge whether delivery has really
   improved, or whether you are only pushing problems downstream? Compare them with production line metrics (shipping
   frequency, first pass yield, OEE): which ways of reading can you borrow, and what can you not copy across?
 reference: >-
-  Scoring points (1 point each, 5 points in total): ① Use the five DORA metrics in two groups. Throughput: lead time
-  for changes, deployment frequency, failed deployment recovery time. Instability: change failure rate, deployment
-  rework rate. ② Read the two groups in pairs, for the same reason that you never read OEE by one factor. If
-  deployment frequency goes up and the failure rate and rework rate go up too, it is like a line that rushes
-  shipments out while customer returns rise: you are pushing problems downstream. ③ Say what you cannot copy across.
-  Deployment frequency is like shipping frequency: it counts batches, not units like UPH. Change failure rate
-  measures what has already reached users, so it is not 1 − FPY. And the five cannot be multiplied into one total
-  score like OEE. ④ Read the signals after adding agents. Deployment frequency does not rise but lead time grows:
-  PRs are queueing for review, and the bottleneck is people. Deployment frequency and rework rate rise together: the
-  extra releases are repairing earlier ones. AI cost per merged PR rises while the number of merges and the PR size
-  stay about the same: there is more rework and retrying. ⑤ Read them in a way that holds up: look at a trend of at
-  least 4 weeks, keep the definitions the same, and give every number a source and a time. Do not turn metrics into
-  performance targets, or agents will split PRs to improve the numbers. An answer with the older four metrics also
-  counts, but you should know that time to restore has been renamed and moved to throughput, and that the deployment
-  rework rate was added. Common ways to lose points: using the number of PRs or lines of code to prove that you are
-  faster, which only shows that the earlier stations are fast, not that delivery is better; or treating deployment
-  frequency as UPH.
-followup: If lead time is growing, what is the first thing you limit?
+  Scoring points (1 point each, 5 points in total): ① Use the five DORA metrics in two groups. Throughput: lead time for
+  changes, deployment frequency, failed deployment recovery time. Instability: change failure rate, deployment rework
+  rate. ② Read the two groups in pairs, for the same reason that you never read OEE by one factor. If deployment
+  frequency goes up and the failure rate and rework rate go up too, it is like a line that rushes shipments out while
+  customer returns rise: you are pushing problems downstream. ③ Say what you cannot copy across. Deployment frequency is
+  like shipping frequency: it counts batches, not units like UPH. Change failure rate measures what has already reached
+  users, so it is not 1 − FPY. And the five cannot be multiplied into one total score like OEE. ④ Read the signals after
+  adding agents. Deployment frequency does not rise but lead time grows: PRs are queueing for review, and the bottleneck
+  is people. Deployment frequency and rework rate rise together: the extra releases are repairing earlier ones. AI cost
+  per merged PR rises while the number of merges and the PR size stay about the same: there is more rework and retrying.
+  ⑤ Read them in a way that holds up: look at a trend of at least 4 weeks, keep the definitions the same, and give every
+  number a source and a time. Do not turn metrics into performance targets, or agents will split PRs to improve the
+  numbers. An answer with the older four metrics also counts, but you should know that time to restore has been renamed
+  and moved to throughput, and that the deployment rework rate was added. Common ways to lose points: using the number
+  of PRs or lines of code to prove that you are faster, which only shows that the earlier stations are fast, not that
+  delivery is better; or treating deployment frequency as UPH.
+followup: How do you count the change failure rate? What kind of release counts as a "failure"?

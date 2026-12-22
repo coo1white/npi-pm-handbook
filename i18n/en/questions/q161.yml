@@ -1,22 +1,24 @@
 id: q161
-source_sha: a9ac5683367f
+source_sha: dfbb60750e15
 source_answer: [A]
 stem: >-
-  On the first day of installing the line at an overseas site, you measure an air pressure of only 0.4 MPa. Both
-  sides confirmed 0.5–0.6 MPa in writing. The customer's facilities engineer says: "Go ahead and install. The air
-  will be fine next week." SAT is in 12 days. What do you do?
+  On the first day of installing the line at an overseas site, you measure an air pressure of only 0.4 MPa. Both sides
+  confirmed 0.5–0.6 MPa in writing. The customer's facilities engineer says: "Go ahead and install. The air will be fine
+  next week." SAT is in 12 days. What do you do?
 options:
-  A: Send a written notice today with the measured value, the agreed value and the effect on SAT, and ask the customer for a fix date. Carry on with the work that needs no air
-  B: Tune the cylinder and vacuum parameters until everything moves at 0.4 MPa, so that no time is lost. When the pressure is back to normal next week, set the parameters back
-  C: Stop all installation work and tell the customer that you will restart when the pressure meets the requirement. The customer pays for the delay and the people in the meantime
-  D: Agree verbally to install first, and note it only in the internal daily report to your head office. If the pressure is still low next week, raise it formally with the customer
+  A: Send a written notice today and ask the customer for a date by which it will be fixed. Carry on with the work that needs no air
+  B: Tune the cylinder and vacuum parameters until everything moves at 0.4 MPa, so that no time is lost, and record every change in the debugging log
+  C: 'Stop the installation work and notify the customer in writing: you restart when the pressure meets the requirement, and the customer pays the daily cost of every person until then'
+  D: Agree verbally to install first, note the measured pressure in your own daily site report, and arrange to measure it again together next Monday
 explanation: >-
-  When site conditions do not match what was agreed, tell the customer in writing the same day: how big the
-  difference is, what it affects, and by which day they need to fix it. Meanwhile, do the work that is not affected.
-  If there is a temporary solution, such as a booster valve, include it and say who pays. B is wrong because
-  parameters tuned at low pressure all have to be tuned again when the pressure is back. It may also hide other
-  problems, and it leaves no record. C is wrong because it also stops the mechanical installation and wiring that
-  you could do. 12 days is already tight, and starting with a talk about cost damages the relationship. D is wrong
-  because the customer never got a formal notice. If you raise it next week when it is still not fixed, they will
-  ask why you did not say so on the first day, and the delay will be counted as yours.
-followup: Three days later, the customer still has not given you a fix date. Who do you escalate to, and what do you say?
+  When site conditions do not match what was agreed, tell the customer in writing the same day: how big the difference
+  is, what it affects, and by which day they need to fix it. Meanwhile, do the work that is not affected. If there is a
+  temporary solution, such as a booster valve, include it and say who pays. B is wrong because parameters tuned at low
+  pressure all have to be tuned again when the pressure is back. It may also hide other problems, and the customer never
+  receives a written notice. C is wrong because it also stops the mechanical installation and wiring that you could do.
+  12 days is already tight, and asking the customer to pay all the cost on the first day damages the relationship. D is
+  wrong because there is only a verbal agreement and your own daily report. The customer never got a formal notice, and
+  if the pressure is still not fixed next week, the delay will be counted as yours.
+followup: >-
+  Three days later, the customer still has not given you a date for the fix. Who do you escalate to, and what do you
+  say?

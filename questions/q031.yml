@@ -12,7 +12,7 @@ options:
 answer:
 - C
 explanation: 选 C：从准系统到整机再到整柜，一级包着一级。L10 是一台服务器装齐 CPU、GPU、内存、存储并测过；L11 再把多台服务器、交换机、电源架和线缆整合成一柜，做互连和满载测试。A 把 L10 抬成了整柜，L11 也不是到客户现场的安装。B 把「装」和「测」拆成两级，其实 L10 自己就包含测试。D 整体错位：整机是 L10，整柜是 L11。L6 的叫法不统一，也有人用它指主板、GPU 板这些板级成品，报价前先和客户对清交付什么、测到哪一步。
-followup: Walk me through the L10 to L11 test flow for a GPU rack.
+followup: 一台 GPU 服务器从 L10 到 L11，依次要过哪些测试？
 pages:
 - hardware/extension/ai-server.md
 source: notion

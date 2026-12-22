@@ -15,7 +15,6 @@ explanation: 同样的不良以差不多的比例回来，说明根因没打到�
 followup: 验证窗口定多长合适？依据是什么？
 standards:
 - 8D
-- AIAG-VDA FMEA
 - IPC-7525
 pages:
 - core/explanation/closed-loop.md

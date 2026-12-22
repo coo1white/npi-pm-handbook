@@ -1,23 +1,26 @@
 id: q136
-source_sha: 7ffe2a79f51f
+source_sha: 503a5b7e21e6
 source_answer: [B]
 stem: >-
-  The customer has issued an ECN that changes a screw from 6 mm to 5 mm, effective from the first unit of tonight's
-  night shift. The customer has confirmed the impact assessment. The new screws have passed IQC, the old screws are
-  quarantined, the old-revision WIP is labeled and kept apart, and the BOM and drawings have been updated. Production
-  asks: "All the parts are here. Can we start the line?" What should you confirm first before the line starts?
+  The customer has issued an ECN that changes the length of a screw from 6 mm to 5 mm, effective from the first unit of
+  tonight's night shift. The customer has confirmed the impact assessment. The new screws have passed IQC, the old
+  screws are quarantined, the old-revision WIP is labeled and kept apart, and the BOM and drawings have been updated.
+  Production asks: "All the parts are here. Can we start the line?" What should you confirm first before the line
+  starts?
 options:
-  A: Who pays for scrapping the old screws. Get the customer's written reply before you start the line, so that nobody can refuse to pay after the switch
+  A: Who pays for scrapping the old screws. The quantity can be counted today, so start the line once you have the customer's written reply
   B: Whether the screw-fastening program, the SOP and the inspection standard have all been changed to the 5 mm version, and whether the first serial number of the new revision is recorded
-  C: Whether all the old-revision WIP left by the day shift is finished and in the warehouse. Only an empty line keeps the new revision from getting mixed with the old one
-  D: The fastening yield of a 50-unit trial at the start of the night shift. If nothing is abnormal, the switch counts as successful, and process engineering updates the program and the SOP tomorrow
+  C: Whether all the old-revision WIP left by the day shift is finished and in the warehouse. The new revision cannot get mixed with the old one once the line is clear
+  D: The fastening yield of a 50-unit trial at the start of the night shift. If torque and screw height are normal, the current program and SOP can be used
 explanation: >-
-  An ECN is more than a change of parts. The BOM and drawings are updated, but the fastening program in the machine,
-  the SOP the operators read and the inspection standard that quality uses may still be the 6 mm version. Then the
-  screws are not tight, or good units are judged NG. If the first serial number is not recorded, you cannot tell later
+  An ECN is more than a change of parts. The BOM and drawings are updated, but the fastening program in the machine, the
+  SOP the operators read and the inspection standard that quality uses may still be the 6 mm version. Then the screws
+  may not be tight, or good units may be judged NG. If the first serial number is not recorded, you cannot tell later
   which units are the new revision. A needs to be discussed, but the impact assessment has already been confirmed, and
-  the details of the cost do not affect whether tonight's work is done right. C is right to want to prevent mixing,
-  but the old-revision WIP is already labeled and kept apart, so it does not all have to go into the warehouse first.
-  Even with an empty line, the wrong program would still make defective units. D uses 50 units to test whether the documents
+  the details of the cost do not affect whether tonight's work is done right. C is right to want to prevent mixing, but
+  the old-revision WIP is already labeled and kept apart, so it does not all have to go into the warehouse first. Even
+  with an empty line, the wrong program would still make defective units. D uses 50 units to test whether the documents
   were updated, which is the wrong order.
-followup: If the night shift has already made 200 units with the old program, how do you contain them, and how do you trace them?
+followup: >-
+  If the night shift has already made 200 units with the old program, how do you contain them, and how do you trace
+  them?
