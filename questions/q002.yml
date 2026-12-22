@@ -3,15 +3,15 @@ dim: npi
 type: single
 difficulty: 基础
 lang: zh
-stem: 离 PVT build 还有 2 周。下面哪一项最容易让 build 当天开不了线？
+stem: 离 PVT build 还有 2 周，下面四件事都没完成。哪一件最可能让 build 当天开不了线？
 options:
-  A: 治具和测试程序没有验证完
-  B: 长交期物料或 ECN 后的新版物料没到齐
-  C: 作业员培训和 SOP/WI 没有签核
-  D: build 计划和 build matrix 没有和客户对齐
+  A: ECN 换了新版连接器，库存的旧版装不上，供应商说还要 3 周到货
+  B: 治具已经到厂，测试程序还有 3 个测项没验证完，工程师说要 4 天
+  C: 新来的作业员只培训了一半，SOP 还差客户签核，计划下周做完
+  D: build matrix 里还有两个配置的数量没定，客户约了这周五开会拍板
 answer:
-- B
-explanation: 长交期物料和 ECN 后的新版物料到不了是补不回来的，其他项还能在 build 前几天补救。
+- A
+explanation: 选 A。ECN 后的新版料要 3 周才到，build 只剩 2 周，料不到就没有东西可装，厂内加班也补不回来，所以要最先追。B 要盯，但人、治具、程序都在厂里，4 天能做完，还剩一周多余量。C 靠安排班次和催签核能赶上，下周做完也来得及。D 只差客户定数量，周五就有结论。判断方法：先看哪件事的完成时间超出 build 日期，再看它是不是自己人加班就能补的。
 followup: 你怎么提前发现物料要出问题？shortage list 怎么追？
 pages:
 - core/how-to/build-schedule.md

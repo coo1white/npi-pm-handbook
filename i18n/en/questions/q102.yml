@@ -1,0 +1,20 @@
+id: q102
+source_sha: aebe44802e2a
+source_answer: [A]
+stem: >-
+  After your team adds 6 AI coding agents, it produces about 18 PRs a day, but people can carefully review only about
+  8 a day (illustrative numbers). After a week, there are already around 50 open PRs. The code in this repository
+  reads and writes user data directly. What should you do first?
+options:
+  A: Cut the number of lines of work running in parallel to what you can review in a day, and leave the mechanical checks to CI
+  B: Add two more agents that only resolve conflicts and re-run CI for the waiting PRs, so that they are ready to merge at any time
+  C: Spend two days clearing the backlog first. Glance at the changes in each PR and merge it if nothing looks obviously wrong
+  D: Turn on auto-merge, so that a PR merges when CI is all green. People only spot-check the few PRs with the biggest changes each day
+explanation: >-
+  18 PRs come in every day and you can only read 8, so the bottleneck is human review. First limit how much flows in.
+  Then let CI stop the mechanical mistakes and let the lead agent write a summary against the completion criteria, so
+  that people spend their time only on judgment. B means fewer conflicts, but not one PR fewer waiting for a person to
+  read it. C turns review into a formality, and 18 new PRs still arrive every day, so the pile comes back as soon as
+  you clear it. D gives away the decision to merge. Auto-merge only fits repositories where the risk is low and
+  changes are easy to undo, and this one touches user data.
+followup: Which three numbers would you watch to tell whether you are piling up WIP in front of the bottleneck?

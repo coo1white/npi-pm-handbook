@@ -1,0 +1,21 @@
+id: q001
+source_sha: 83f39dfe0745
+source_answer: [D]
+stem: >-
+  At the DVT exit review, 2 issues are still open. One is cosmetic. The other is an intermittent functional failure at
+  about 0.3%. Its root cause has not been found, but a trial showed that an added test catches the defective units, and it
+  does not affect what PVT has to validate. The customer wants to enter PVT on schedule. What do you do?
+options:
+  A: Do not enter PVT yet. A functional issue with no root cause does not count as closed, so wait until both issues are closed, then pass the gate
+  B: Enter PVT on schedule. Put both issues on the open list, assign an owner to each, and follow the progress in the weekly meeting
+  C: Ask for a delay of 1 to 2 weeks. Put your people on the 0.3% issue to find the root cause first, then enter PVT on the new date
+  D: Enter PVT with conditions. Set containment, an owner and a close date for the 0.3% issue, and have the customer accept the risk in writing
+explanation: >-
+  D is right. This is called a conditional exit. The cosmetic issue is carried forward. The functional issue needs
+  containment, an owner, a close date and the customer's written risk acceptance. This only works if the issue does
+  not affect what PVT has to validate, and the question says it does not. If it did, you would not be "carrying it
+  forward"; you would be "not done yet". A shuts the gate completely. The defective units can be caught, but you still stop
+  and wait, and you miss the customer's milestone. B has no containment, close date or written confirmation, so if
+  something goes wrong, nobody can say who agreed to it. C: nobody can promise when the root cause will be found, so a
+  delay of 1 to 2 weeks may gain nothing.
+followup: What exactly would you do to contain the 0.3%? At which station would you add it, how would you sample, and under what conditions would you remove it?

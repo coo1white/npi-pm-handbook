@@ -1,0 +1,19 @@
+id: q093
+source_sha: c404cfd783eb
+source_answer: [D]
+stem: >-
+  During ramp-up, the yield judged by AOI has been low for several days in a row. The re-checks show that many of the
+  rejected parts are good parts wrongly judged NG. When you report yield to the customer every day, how do you handle
+  these two numbers?
+options:
+  A: Report only the AOI yield. It comes straight from the equipment with no manual adjustment, so it is also the easiest for the customer to accept
+  B: Report the AOI yield first. When the false calls are fixed, change the numbers for the earlier days to the real yield and send them to the customer
+  C: Report only the real yield after the manual re-checks. The false calls were good parts all along, not defects, so the customer does not need to see them
+  D: Report "real yield" and "AOI yield" to the customer separately every day, and state how much comes from false calls and how much from real defects
+explanation: >-
+  D is right. With two separate numbers, the customer can see whether the problem is in the AOI judgment or in the
+  process, and knows where to improve. A mixes false calls with real defects, and the customer will think that the
+  process has a serious problem. B changes numbers afterwards, which damages trust the most. The customer will doubt
+  the numbers you reported before, and during those days they were making decisions based on wrong ones. C amounts to
+  hiding the overkill. Nobody sees the labor and capacity lost to re-checks, so nobody pushes to improve the AOI.
+followup: The customer asks why the two yields are so far apart. What data do you use to explain it?

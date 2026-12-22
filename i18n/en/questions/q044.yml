@@ -1,0 +1,17 @@
+id: q044
+source_sha: fb7a855a2206
+source_answer: [B]
+stem: >-
+  Customer email: "Please advise the root cause and CA by EOD." What do they want?
+options:
+  A: Your advice on whether they need a root-cause analysis today
+  B: The root cause and corrective action, by the end of their day
+  C: The root cause and a cost analysis, by the end of their day
+  D: The root cause and corrective action, by the end of the design phase
+explanation: >-
+  CA = corrective action. EOD = end of day, before the end of today's working day. It normally follows the sender's
+  time zone, so if you are in different time zones, first confirm whose end of day it is. A misreads "advise". In an
+  email, "Please advise" means "please tell us", not "please give us your advice". C guesses that CA is cost analysis.
+  Next to a root cause, CA means corrective action. D guesses that the D in EOD stands for design, which would make
+  you think you still have several weeks.
+followup: If you cannot give the root cause today, how do you reply?

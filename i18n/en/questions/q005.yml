@@ -1,0 +1,20 @@
+id: q005
+source_sha: 5c20bebcffe8
+source_answer: [D]
+stem: >-
+  The customer asks in a meeting: "Are we ready for PVT?" You know the facts: everything is ready except one
+  functional test fixture, which should finish validation this Friday. If it slips, you can test on the old, already
+  approved fixture and still keep the build date. Which answer is best?
+options:
+  A: '"Yes, we are ready. The line, the materials and the operators are all in place, and we are fully on track for the build date."'
+  B: '"Not yet. The functional test fixture is still in validation, so I suggest we push back the PVT date until it is fully released."'
+  C: '"Let me check the fixture status with the engineering team first, and I will get back to you with a full answer by noon tomorrow."'
+  D: '"Yes, with one exception: a test fixture is still in validation, due Friday. If it slips, we''ll use the old one and keep the date."'
+explanation: >-
+  D gives the answer first, then the only exception, its due date and the backup, so the customer knows at once that
+  the build date is safe. A is wrong because it hides a fixture that has not finished validation. If it fails on
+  Friday, the customer will trust everything else you said a little less. B is wrong because it is too pessimistic.
+  The old fixture can cover, so there is no reason to delay, and the customer would change their plan for nothing. C
+  is the right thing to say when you really do not know. Here you know the status, the date and the backup, so
+  saying "let me check" only shows that you are not on top of the project.
+followup: Now say it out loud, without looking at your notes.

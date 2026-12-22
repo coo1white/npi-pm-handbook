@@ -3,19 +3,20 @@ dim: quality
 type: single
 difficulty: 基础
 lang: zh
-stem: 一个新量具的 GR&R 结果是 35%。怎么判断？
+stem: 一个新量具准备用来测关键尺寸，GR&R 占公差、占总变差都约 35%。怎么判断？
 options:
-  A: 可以接受
-  B: 勉强可以接受，看应用场合再定
-  C: 不可接受，要先改善测量系统，再用它的数据做判断
-  D: GR&R 只对客户审核有用，内部不用管
+  A: 不可接受：先改善测量系统，改好前不用它的数据做判断
+  B: 勉强可用：只比 30% 高一点，先用着，量产后再安排改善
+  C: 可以用：量具刚校准过，证书在有效期内，说明读数是准的
+  D: 暂不接受：把偏差大的几个读数剔掉重算，低于 30% 就放行
 answer:
-- C
-explanation: 小于 10% 可接受，10% 到 30% 看情况，大于 30% 不可接受。
+- A
+explanation: 常用线是：小于 10% 可接受，10%–30% 看用途，大于 30% 不可接受。35% 说明读数里混进了太多量具和人的误差，拿它算 Cpk、判良品都不可信，所以先改善。B 错在「看用途」只适用于 10%–30%，何况这是关键尺寸。C 错在校准看的是和标准件差多少，GR&R 看的是重复量、换人量稳不稳，校准合格照样可能不过。D 错在挑数据，数字好看了，量具没变。
 followup: GR&R 不过关，一般从哪几个方向改善？
 standards:
 - AIAG MSA
 pages:
 - hardware/reference/metrics.md
+- hardware/reference/quality-tools.md
 source: notion
 status: 已校验

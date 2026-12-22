@@ -1,0 +1,21 @@
+id: q075
+source_sha: 0542e8a834af
+source_answer: [A]
+stem: >-
+  A machine raises an alarm from time to time. The mechanical engineer says it is an electrical problem, and the
+  electrical engineer says it is a mechanical problem. Neither has any data, and this has gone on for a week. What
+  do you do?
+options:
+  A: Take both engineers to the machine, agree on a test that can tell the two causes apart, such as swapping parts or recording signals, and set a time to finish it
+  B: Ask each of them for a written analysis of why the problem is not on their side. Read both, decide who is responsible, and set a deadline for the improvement
+  C: Have both managers meet and agree from past experience whose problem it is. That side then investigates and fixes it alone, so that the issue closes quickly
+  D: Stop arguing about whose problem it is. Put the mechanical and the electrical actions in at the same time, close the issue when it disappears, and skip the testing to save time
+explanation: >-
+  Neither side has evidence, so more arguing leads nowhere. Design an experiment that can tell the two causes apart.
+  For example, move the part to a good machine and see whether the alarm follows it, or record the signals before
+  and after the alarm. Let the data decide who owns it, and agree on the day you will have the result. B is wrong
+  because each report will only argue its own side, and you would be judging by who writes better. C is wrong
+  because it assigns responsibility by experience. If that is wrong, the fix goes in the wrong direction and the
+  problem is still there. D is wrong because with both changes made together, you do not know which one worked. If
+  the problem comes back, the argument starts again from zero, and you have also paid for an extra fix.
+followup: The test result is in, and the side that turned out to be wrong does not accept it. What do you do?

@@ -1,0 +1,19 @@
+id: q063
+source_sha: ce7acbc9ac20
+source_answer: [D]
+stem: >-
+  A new kind of defect appears on the line, and the team does not have a clear suspect yet. You first want to list the
+  possible causes as completely as you can, without missing any. Which tool fits best?
+options:
+  A: 5 Why. Take one cause and keep asking why, one level after another, until you reach the system level
+  B: DOE. Pick a few factors, run experiments that combine them, and find the one with the biggest effect
+  C: Pareto chart. Rank the defect types by quantity from most to least, and work on the biggest few first
+  D: Fishbone diagram. Go through people, machine, material, method, environment and measurement one by one
+explanation: >-
+  What is missing now is the full picture of what the causes could be. With a fishbone diagram you think through six
+  categories one at a time, so you are less likely to miss something, and then you rule causes out one by one with
+  data. So D is right. In A, 5 Why digs deeper into one cause. When you have no suspect yet, it is easy to start
+  digging in the wrong place. In B, a DOE needs you to know which factors to test, so it comes after you have narrowed
+  the search. In C, a Pareto chart answers "which defect do we solve first". Here you already know which defect it is,
+  and the chart cannot give you its cause.
+followup: After you finish the fishbone diagram, what is the next step?

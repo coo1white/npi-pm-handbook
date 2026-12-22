@@ -1,0 +1,19 @@
+id: q099
+source_sha: c4c0ac7323cd
+source_answer: [B]
+stem: >-
+  You are running 4 AI coding agents at the same time. Two of the task cards (subscription estimate and multiple
+  currencies, which are two separate jobs) both need to change the core/pricing/ folder. The agents say they can each
+  open a branch, make their changes at the same time, and merge at the end. How do you arrange the work?
+options:
+  A: Agree. Both branches change the folder at the same time, and the lead agent resolves the merge conflicts at the end. This is the fastest
+  B: Queue them. The second card starts only after the first one has merged into the main branch. Lines in other areas keep running in parallel
+  C: Combine the two cards into one big card, give it to one agent, and make all the changes in a single PR
+  D: Let both agents make their changes. Merge whichever passes CI first, then close the other one and redo it
+explanation: >-
+  One code area is changed by only one line at a time. You avoid conflicts by queueing. A: to merge afterwards,
+  someone has to understand the intent of both lines at once, and that is the most expensive work in review. C makes
+  the PR big and hard to review, and it breaks the rule of one card, one job. D: the two cards are two separate jobs,
+  so whichever one you close has to be redone. You waste the whole output of one line, and there is still just as much
+  work to do.
+followup: How do you make sure that everyone (agents included) always knows which line is using which area?

@@ -3,19 +3,20 @@ dim: comms
 type: single
 difficulty: 基础
 lang: en
-stem: 'Day 5 of the 8D. Root cause is still not confirmed. The customer emails: "Any update?" Which reply is best?'
+stem: 'Day 5 of the 8D. Root cause is still not confirmed: you have two hypotheses, and the DOE results are due Thursday. 1,200 pcs have been screened with 0 failures. The customer emails: "Any update?" Which reply is best?'
 options:
-  A: '"We are still working on it. Will update you soon."'
-  B: '"Root cause is not confirmed yet. Containment is in place: 1,200 pcs screened, 0 failures found. We are verifying two hypotheses, solder paste volume and BGA warpage. Next update: Thursday 5 PM, with DOE results."'
-  C: '"Sorry for the delay. Our engineering team is very busy, but we will try our best."'
-  D: '"The root cause is probably solder paste. We will send the full 8D report next week."'
+  A: '"We are still working on the root cause with the full team. The analysis is taking longer than planned, but we will update you as soon as we have a clear result."'
+  B: '"Root cause is not confirmed yet. Containment: 1,200 pcs screened, 0 failures. We are testing two hypotheses, paste volume and BGA warpage. Next update: Thursday 5 PM."'
+  C: '"Sorry for the delay. The root cause is most likely solder paste volume, so we are already adjusting the stencil. The full 8D report will follow early next week."'
+  D: '"Containment is in place and we have found no new failures, so your shipments are safe. We will send you the complete 8D report once the root cause is confirmed."'
 answer:
 - B
-explanation: 结构：现状、围堵数据、正在验证的假设、下次更新的时间。
+explanation: 没有定论时，照样可以给现状、围堵数据、正在验证的假设和下次更新的时间，客户拿着就能向上汇报。A 错在没有数据也没有日期，客户明天还得再问一次。C 错在把没验证的假设说成「很可能」，还先动了钢网，DOE 结果一反转就要收回，信用受损。D 错在说过头：根因没确认，筛了 1,200 pcs 没有不良也不等于出货安全，而且没说什么时候再更新。
 followup: 用英文口头给一次同样结构的更新。
 standards:
 - 8D
 pages:
+- english/customer-concern-response.md
 - core/reference/english-phrases.md
 - core/how-to/write-faca.md
 source: notion

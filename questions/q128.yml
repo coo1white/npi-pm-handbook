@@ -1,0 +1,22 @@
+id: q128
+dim: npi
+type: single
+difficulty: 进阶
+lang: zh
+stem: 一条锁螺丝线准备明天宣布量产。最近 7 天的 UPH、良率、OEE 都达标，A 类问题全部关闭。你过量产准备度检查表时，看到下面四个情况。哪一个不解决，明天就不能宣布？
+options:
+  A: MIL 里还有 2 个 B 类问题没关，对策正在验证，都有负责人和计划关闭日期
+  B: 风险报告里有一条剩余风险为中，临时措施已落地，决策人已书面接受，也定了关闭日期
+  C: 扭力参数昨天刚调过，新参数还没备份，也没走变更管控，今天只跑了半天
+  D: 批头现场只剩 3 周的用量，下一批已经下单，供应商确认两周后送到现场
+answer:
+- C
+explanation: C 有两处不过关：参数没固化、没备份，机器一重置就找不回来；而且 7 天达标的数据是旧参数跑出来的，证明不了新参数也行。要先走变更、备份，再重新累计数据。A 检查表只要求 A 类全关，B 类有明确计划就行。B 剩余风险为中，措施已经落地、有关闭日期、决策人书面接受，就可以有条件量产；剩余是高才不建议。D 有库存，补货也赶在用完之前到，盯住交期就好。
+followup: 客户说：「参数只动了一点点，明天照常宣布吧。」你怎么回？要补哪些数据才放行？
+pages:
+- hardware/reference/checklists/mp-readiness.md
+- hardware/tutorial/06-ramp.md
+- core/how-to/mass-production-risk-report.md
+- core/how-to/change-control.md
+source: handbook
+status: 待校验

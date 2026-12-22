@@ -1,0 +1,20 @@
+id: q064
+source_sha: 9cb45bf6e10c
+source_answer: [B]
+stem: >-
+  On the same line, for the same defect, the night-shift rate has been 3 times the day-shift rate for two weeks in a
+  row. The suspect parts are already quarantined, and now you need to find the cause. What do you check first?
+options:
+  A: The skill of the night-shift people. Pull the training records, and move the new operators to the day shift to learn first
+  B: The differences between the two shifts. Compare people, material batches, temperature and humidity, and maintenance times
+  C: The condition of the equipment at night. Ask the equipment engineer to stop the line, then service and calibrate all the key stations
+  D: The strength of inspection at night. Add an inspector at every station to see at which one the defects are missed
+explanation: >-
+  The day shift does well and the night shift does not, so whatever is different between the two shifts is the clue. B
+  is right. List all the differences in people, machine, material, method, environment and measurement, then check
+  them one by one with data. A decides at the start that people are the problem, but it could also be the lower
+  temperature at night or a different batch of material. C bets on the equipment alone. Once everything has been
+  serviced and calibrated, the original condition is gone, and even if the equipment was the cause, you can no longer
+  find out which part of it. D looks at why the defects were not caught, not at why the night shift makes more of
+  them.
+followup: How would you design an experiment to confirm which difference is the cause?

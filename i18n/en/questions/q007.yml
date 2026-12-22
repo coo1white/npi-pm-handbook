@@ -1,0 +1,19 @@
+id: q007
+source_sha: bd13f6aac333
+source_answer: [A, D]
+stem: >-
+  (Choose 2) ICT finds a large number of opens on one BGA, and X-ray has already shown head-in-pillow. You want to
+  find the occurrence cause of this defect. Which two directions do you check first?
+options:
+  A: Incoming material. Check the warpage of this batch of BGAs and the oxidation of the solder balls
+  B: ICT fixture. Check that probe pressure and contact are stable, then change the probes and test again
+  C: AOI after reflow. Check the threshold for solder joints and why it did not flag the defect
+  D: SMT process. Check the solder paste volume data from SPI and the reflow temperature profile
+explanation: >-
+  In head-in-pillow, the solder ball and the solder paste both melt but do not join into one. Common causes are part
+  warpage that lifts the balls off the paste, oxidized solder balls, too little solder paste, and an unsuitable reflow
+  profile. So first check the incoming material (A) and the printing and reflow (D). B is wrong because X-ray has
+  already shown that the joints really are not connected, so the opens are not false calls from the probes. C is wrong
+  because AOI inspects appearance with light and cannot see the joints under a BGA, so changing the threshold would
+  not catch them either. AOI also only detects defects; it does not cause this one.
+followup: What can SPI, AOI, AXI, ICT and FCT each find, and what can each of them not find?

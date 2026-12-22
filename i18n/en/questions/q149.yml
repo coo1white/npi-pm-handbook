@@ -1,0 +1,24 @@
+id: q149
+source_sha: a4419d173fb0
+source_answer: [C]
+stem: >-
+  For an equipment cost-down, someone proposes a cheaper module that saves 120,000 yuan in materials. The price for
+  this: 20,000 yuan of extra validation; FAT one week late, so you switch to air freight to keep the customer's
+  date, which costs another 50,000 yuan; and an expected 2 more people on site for debugging, 21 days each, at 2,000
+  yuan per person per day (example numbers). Everything else stays the same. Looking only at the money, what do you
+  think of the proposal?
+options:
+  A: 'Do it: a net saving of 100,000 yuan'
+  B: 'Do it: a net saving of 8,000 yuan'
+  C: 'Do not do it: a net loss of 34,000 yuan'
+  D: 'Do not do it: a net loss of 14,000 yuan'
+explanation: >-
+  The extra time on site costs 2 × 21 × 2,000 = 84,000 yuan. Add 20,000 for validation and 50,000 for air freight,
+  and the total is 154,000 yuan. That is 34,000 more than the 120,000 you save, so the answer is C. A takes off only
+  the validation cost (120,000 − 20,000 = 100,000) and leaves out the air freight and the on-site cost that come
+  from the one-week delay. B counts only one person on site (120,000 − 20,000 − 50,000 − 42,000 = 8,000), and the
+  conclusion turns into the opposite. D forgets the validation cost (120,000 − 50,000 − 84,000 = −14,000). The
+  direction is right, but the number is wrong. You can see at a glance how much cheaper the material is. You have to
+  work out the impact on the milestones and the site yourself, and if you miss one item, a loss may look like a
+  saving.
+followup: What if 5 more projects could use this module later? Would your conclusion change? How would you calculate it?

@@ -1,0 +1,18 @@
+id: q103
+source_sha: 20ecfd9ab8f1
+stem: >-
+  Open question: you know hardware NPI. Explain what the hardware PVT phase corresponds to in software delivery,
+  what each side is validating, and why software cannot skip this step.
+reference: >-
+  Scoring points (1 point each, 5 points in total): ① The match: PVT corresponds to the release candidate (RC) plus
+  the release pipeline. Both validate the delivery system, not the product itself. ② What hardware validates: with
+  the mass production line, workers and shifts, can the factory make the product reliably? ③ What software
+  validates: builds from a clean environment are reproducible, the installer signature is valid, updates reach the
+  users, and the rollback has been practiced with user data intact. ④ Why you cannot skip it: however good the
+  product is, with an unstable pipeline you cannot get it out, or you get it out and cannot take it back.
+  Certificates and app store reviews are like long-lead parts and must be scheduled early. ⑤ Name the difference:
+  software can usually be rolled back after the rollout widens, while shipped hardware cannot be taken back. But
+  data migrations, external interfaces and installers that are already out are also expensive to roll back, so set
+  gates for them to the hardware standard. Common ways to lose points: calling PVT "a few more rounds of functional
+  testing". That tests the product, not the delivery system.
+followup: How would you design a rollback drill? How do you prove that user data is intact?

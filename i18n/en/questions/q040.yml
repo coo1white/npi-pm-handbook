@@ -1,0 +1,19 @@
+id: q040
+source_sha: c693fcc89c45
+source_answer: [B]
+stem: >-
+  The interviewer asks: "The project needs you on site at an overseas factory for 3 months in a row. Can you do that?"
+  You cannot go for that long. One month at a time is your limit, but you can make several trips. Which answer is best?
+options:
+  A: '"Yes. If the project needs me, I will go. After I join, we can look at the project schedule and decide when I go and for how long."'
+  B: '"I cannot do three months in a row. One month at a time is my limit. I can go three times, follow up remotely in between, and plan the handovers."'
+  C: '"Long on-site stays do not really suit me. I would prefer to be based locally. Do you have any projects that are run from headquarters?"'
+  D: '"It depends. If the project is really urgent, I will try to work something out. It should not be a big problem. We can decide when the time comes."'
+explanation: >-
+  First say clearly what you cannot do, then offer what you can really do and how you would cover the time in between.
+  Then the interviewer can judge how to plan the staffing. You do not need to explain the reason in detail. If they ask,
+  one sentence is enough. A says yes now and leaves the details for after you join. When you go back on it, you damage
+  trust and leave the project short of a person. C states the limit but does not say that you can go in several trips,
+  so a solution that could have worked is lost. D is vague. The interviewer will most likely take it as a yes, and the
+  result is the same as A.
+followup: If the project really must have someone on site for the full 3 months, what do you do?

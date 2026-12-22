@@ -1,0 +1,21 @@
+id: q128
+source_sha: e1b5a7196ed5
+source_answer: [C]
+stem: >-
+  A screw-fastening line plans to announce mass production tomorrow. UPH, yield and OEE have met their targets for the
+  last 7 days, and all class A issues are closed. Going through the mass-production readiness checklist, you find the
+  four situations below. Which one must be solved before you can make the announcement tomorrow?
+options:
+  A: 2 class B issues in the MIL are still open. Their actions are being verified, and each one has an owner and a planned close date
+  B: The risk report has one risk with a medium residual level. The temporary action is in place, the decision maker has accepted it in writing, and it has a close date
+  C: The torque parameters were adjusted yesterday. The new ones are not backed up and did not go through change control, and they have run for only half a day
+  D: The screwdriver bits on site will last only 3 more weeks. The next batch is ordered, and the supplier has confirmed delivery to the site in two weeks
+explanation: >-
+  C fails in two ways. The parameters are not locked or backed up, so if the machine is reset, they are gone. And the
+  7 days of on-target data were run with the old parameters, so they do not prove that the new ones work. Go through
+  change control and make the backup first, then start collecting the data again. A: the checklist only requires all
+  class A issues to be closed. Class B issues just need a clear plan. B: a medium residual risk allows mass production
+  with conditions, as long as the action is in place, there is a close date, and the decision maker has accepted it in
+  writing. Only a high residual risk means "not recommended". D: there is stock, and the new batch arrives before it
+  runs out. Just keep an eye on the delivery date.
+followup: 'The customer says: "The parameters only changed a little. Let''s announce it tomorrow as planned." How do you reply? What data do you need before you agree?'

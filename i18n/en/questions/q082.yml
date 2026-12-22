@@ -1,0 +1,17 @@
+id: q082
+source_sha: dfa42449c15e
+source_answer: [D]
+stem: >-
+  In a project meeting, someone says: "Let's park this for now." What do they mean?
+options:
+  A: Approve it as it is for now so we can move on
+  B: Drop it for good and take it off the action list
+  C: Hand it over to another team to follow up
+  D: Set it aside for now and come back to it later
+explanation: >-
+  Park = set aside for now and discuss later. The key words are "for now". In the meeting minutes, put it in the
+  parking lot (the list of topics to come back to), and write down who will bring it up again and when, so it does not
+  get lost. A: setting something aside is not approving it. If you go ahead, you start without approval. B means
+  canceling it for good. For that, people say "drop it" or "close it". C means passing it to someone else. For that,
+  people say "hand it over". Parking a topic does not change its owner.
+followup: How do you make sure parked topics don't get lost?

@@ -1,0 +1,23 @@
+id: q021
+source_sha: 5229813c4adc
+source_answer: [C]
+stem: >-
+  You work in a weak matrix. A test engineer, who reports to the test department manager, keeps pushing back the
+  fixture validation. When you chase it in the group chat, the only answer is "my department has higher priorities".
+  The build is two weeks away. You have not yet talked to the engineer one to one, and you have not contacted their
+  manager. What do you do?
+options:
+  A: Email the test department manager and that manager's boss directly. Explain that the build date will be affected, and ask them to assign someone at once to finish the validation
+  B: Mark the fixture validation red in the project weekly report, name the department responsible and the days of delay, and ask management to coordinate resources at the next regular meeting
+  C: Talk to the engineer face to face first and find out what is really blocking the work. If it is a resource conflict, take the impact on the build to their manager and agree on priorities
+  D: Borrow an engineer from your own project team who knows testing, get the validation done to protect the build date, and sort out the formalities with the test department afterward
+explanation: >-
+  "Higher priorities" may mean that there really is no time, or that the work is stuck on a technical problem. Ask
+  first, and then you know who to go to. If it is a resource conflict, take the data on the build impact to the
+  engineer's manager and ask them to set the priority. Escalate further only if that fails. A is wrong because it
+  goes over people's heads without asking for the reason. Both the engineer and the manager will turn against you,
+  and the next request will be even harder. B is wrong because it puts something you could settle face to face into
+  a weekly report and waits for others to deal with it. That is slow, and it looks like a complaint. D is wrong
+  because the test department may not accept the results, nobody is responsible if something goes wrong, and the
+  conflict over priorities is still there.
+followup: Give me a real example of how you got someone who did not report to you to move, in a weak matrix.

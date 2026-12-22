@@ -1,0 +1,19 @@
+id: q068
+source_sha: 29bdc5777d7a
+source_answer: [B]
+stem: >-
+  You are quoting a custom automation equipment project for an overseas customer. Going by common experience with
+  equipment projects, which of these is the most likely to be underestimated and make the project lose money?
+options:
+  A: 'Standard parts: unit prices, quantities and spares for motors, air cylinders, cameras and PLCs'
+  B: 'On-site debug and support: person-days, travel, and repeated machine changes after SAT slips'
+  C: 'Custom machined parts: material, outsourced machining and surface treatment for frames, fixtures and grippers'
+  D: 'Packing and shipping: wooden crates, sea freight, customs clearance, and unloading and moving at the site'
+explanation: >-
+  The site is the easiest part to lose control of. One person-day on an overseas site costs several times as much as
+  one in your own factory. The number of days depends on the customer's site conditions, a delayed build and open
+  issues, and once SAT slips, your people cannot leave. When you quote, estimate the on-site days from past projects
+  and add a margin. A and C are both materials. They are the largest share, but you have lists and supplier quotes,
+  so they are the easiest block to estimate correctly. For D you can get a quote from a freight forwarder, and the
+  share is small. Being a little off will not make the project lose money.
+followup: How do you estimate the on-site debug days for a type of project you have never done before?

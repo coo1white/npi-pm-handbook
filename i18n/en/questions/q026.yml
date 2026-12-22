@@ -1,0 +1,20 @@
+id: q026
+source_sha: 9b49319e98b7
+source_answer: [A]
+stem: >-
+  Before a build, three tasks start on the same day and run in parallel. Fixtures take 10 days, materials 15 days and
+  software 8 days. The build (2 days) can start only after all three are finished. The fixtures are now 4 days late,
+  and the other two are on plan. What is the effect on the build date?
+options:
+  A: No effect. The fixtures are finished on day 14, still earlier than the materials, which arrive on day 15
+  B: 4 days late. The fixtures must be ready before the build, so the build slips by as many days as they do
+  C: 1 day late. The fixtures (14 days) plus the build (2 days) make 16 days, which is 1 day more than 15
+  D: Impossible to say. The float of each task is not given, so you cannot work out how late the build will be
+explanation: >-
+  A is right. The build waits for the slowest task, the 15 days for materials, and that is the critical path. The
+  fixtures originally had 15 − 10 = 5 days of float. With a delay of 4 days they are finished on day 14, with 1 day of
+  float left. The build still starts after day 15 and finishes on day 17. B ignores the float. When an earlier task is
+  late, the later ones are not always late too. C compares "fixtures plus build" with "materials only", which is not a
+  like-for-like comparison. The materials path also needs the 2 days added, which makes 17 days. D is wrong because
+  you can calculate the float yourself, and the durations in the question are enough.
+followup: There is only 1 day of float left. What would you do now?

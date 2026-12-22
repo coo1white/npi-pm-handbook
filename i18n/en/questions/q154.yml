@@ -1,0 +1,23 @@
+id: q154
+source_sha: 4e147ccdc02c
+source_answer: [A]
+stem: >-
+  A factory is building a test line for liquid-cooled racks (L11). It has 4 test positions, and each rack draws
+  about 120 kW at full load. The customer's specification says that every rack must run at full load for 24 hours
+  without a break. After other equipment and a safety margin, the test line can use 500 kW of power, and the cooling
+  (liquid plus air conditioning) can remove 300 kW of heat in total. The customer wants 4 racks out per day. How do
+  you plan it?
+options:
+  A: Plan 2 racks per day, because the cooling is only enough for 2 at a time. Meanwhile, get the cooling expanded, and then plan 4
+  B: Plan 4 racks per day. 4 racks at full load draw 480 kW, the 500 kW of power is enough, and there are exactly 4 test positions
+  C: Plan 4 racks per day and run each one at only half load. 4 racks then draw 240 kW, so both power and cooling are enough
+  D: Plan 4 racks per day and cut the full-load time to 12 hours per rack. With 2 racks per round, one day is exactly two rounds
+explanation: >-
+  A is right. How many racks can run at the same time depends on the tightest limit. There are 4 test positions.
+  Power is enough for 4 racks (500 ÷ 120). Cooling gives 300 ÷ 120 = 2.5, so only 2 racks. Each rack takes 24 hours,
+  so that is 2 racks per day. Tell the customer early, and put the cooling expansion into the plan. B only
+  calculates the power. Almost all the electricity a rack takes in turns into heat, and if you cannot remove it, the
+  GPUs overheat and throttle. C at half load does not show cooling and power problems that appear at full power. D
+  breaks the customer's specification of 24 hours. You cannot cut it in half yourself, and any change needs the
+  customer's written agreement.
+followup: Expanding the cooling takes 8 weeks, and the customer will not lower the quantity. Which options do you take into the discussion?

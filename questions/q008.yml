@@ -3,16 +3,16 @@ dim: quality
 type: multi
 difficulty: 进阶
 lang: zh
-stem: （多选）根因确认是钢网开孔设计问题，纠正措施是换新钢网。要证明 CA 有效并关闭这一项，需要做到哪些？
+stem: （选 2 个）根因确认是钢网开孔设计问题，纠正措施是换新钢网。要证明 CA 有效并关闭这一项，需要做到哪些？
 options:
-  A: 换钢网后跑 1 个 lot，没有再出现不良，就关闭
-  B: 连续跑几个 lot，量够大，不良率和改善前基线对比有明显下降；条件允许做 on/off 验证
-  C: 工程主管签字确认
-  D: 更新 PFMEA 和 Control Plan，同类产品横向展开
+  A: 按严重度跑够天数和片数，不良率达到关闭要求，条件允许再做 on/off 验证
+  B: 换新钢网后首批 1 个 lot 零不良，附上当天的良率数据就申请关闭
+  C: 更新开孔规范、PFMEA 和 Control Plan 并生效，同类产品另开条目排查
+  D: 工程主管审核新钢网的开孔图纸并签字，以签字作为有效性证据
 answer:
-- B
-- D
-explanation: 签字是审批，不是有效性的证据。证明有效要数据：对比基线、on/off 验证；再固化到 PFMEA 和 Control Plan 并横向展开。
+- A
+- C
+explanation: 关闭要两样东西：数据证明有效，再把做法固化。A 按 MIL 的级别跑够量：A 类连续 3 天，证明降到对策前的十分之一；B 类连续 3 天，证明达到目标；on/off 是换回旧钢网不良重现、换上新的又消失，证据最硬。C 把改动写进开孔规范、PFMEA 和 Control Plan，换个人来也会照做；推广到同类产品另开条目跟，不卡这一条关闭，除非客户要求。B 错在只有 1 个 lot，不良率本来就低时，碰巧零不良很常见。D 错在签字是审批，只说明有人同意这样改，不说明改了有用。
 followup: 验证要跑多少量才算够？
 standards:
 - IPC-7525
@@ -21,5 +21,6 @@ standards:
 pages:
 - core/how-to/run-mil.md
 - core/explanation/closed-loop.md
+- core/how-to/write-faca.md
 source: notion
 status: 已校验

@@ -1,0 +1,18 @@
+id: q036
+source_sha: 6dd03277fa61
+source_answer: [B]
+stem: >-
+  An interviewer points at your resume and asks: "You left this job after only 8 months. Why?" The facts: it was a
+  project contract that ran only until DVT was finished, and then it ended. Which answer is best?
+options:
+  A: '"Project management was messy there. The requirements changed three times a week, and nobody listened when I raised it. I had nothing more to learn, so I left."'
+  B: '"It was a project contract, and it ended when DVT was finished. I got all 12 issues closed. Next, I want a role that goes all the way to mass production."'
+  C: '"It was mainly for personal reasons, and I would rather not go into details. It was a short stay. I would prefer to talk about the projects I did at the company before that."'
+  D: '"The contract ended and the company did not renew it, so there was nothing I could do. I really wanted to stay. I even talked to my manager twice, but it did not work out."'
+explanation: >-
+  Give one neutral reason, then say what you delivered in those 8 months, then what you want next. Three sentences bring
+  the conversation back to what you can do. A does not mention the contract and only blames the former employer. Even if
+  things really were messy there, the interviewer will worry that you will talk about them the same way later. C avoids
+  the question, so the interviewer will assume the worst and keep asking. D gives the right reason, but it only says how
+  helpless you were. It does not say what you got done or what you want next.
+followup: '"When the contract ended, did the company ask you to stay?"'

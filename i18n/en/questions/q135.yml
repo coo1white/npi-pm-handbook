@@ -1,0 +1,22 @@
+id: q135
+source_sha: 783aa8cdcbda
+source_answer: [A]
+stem: >-
+  In a trial run of 500 boards, all of them pass ICT. At FCT, 10 boards fail on the same communication function, and
+  they fail again when retested. Production says: "They all passed ICT, so the hardware is fine. It must be the
+  software." What do you do next?
+options:
+  A: First check whether ICT covers the nets that this function uses, then compare failed boards with good boards in an FA
+  B: Treat it as a software issue first. ICT has already tested opens, shorts and component values, so ask the software team to finish checking and release a fix within two days
+  C: First send the 10 boards for repair, replace the communication chip and test again. If they pass, the chip is defective, and you take it up with the supplier
+  D: First add a 100% X-ray station before FCT to catch bad joints under the packages. Look for the specific cause after the failure rate comes down
+explanation: >-
+  ICT works by touching test points with probes. It cannot test nets that have no test point, and it does not test
+  function or performance, so "passed ICT" does not mean that the hardware is fine. FCT only tells you that a function
+  failed. Finding which part or which joint is bad takes FA. B is wrong because it rules out hardware straight away.
+  The other 490 boards passed with the same software, so checking only the software will probably waste two days. C is
+  wrong because replacing the chip also solders its joints again. Even if the board then works, you cannot tell
+  whether the chip or the soldering was at fault, and the evidence is gone. D is wrong because it adds a station
+  before you know whether the joints under the packages are the problem. It costs money and time, and may catch
+  nothing.
+followup: You find that this net has no test point. Would you ask for a board change to add one, or rely on FCT to catch the failures? How do you weigh the two?

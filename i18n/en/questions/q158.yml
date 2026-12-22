@@ -1,0 +1,21 @@
+id: q158
+source_sha: f4613a58d53e
+source_answer: [C]
+stem: >-
+  On a call, the customer's quality lead says how many pallets to hold from today's shipment. The line is bad: you
+  think you heard "fifteen", but it could be "fifty". The truck leaves in one hour, and the lead is already moving
+  on to the next topic. What do you do?
+options:
+  A: Hold fifty pallets to be safe, and tell the customer after the truck has left that the rest can go tomorrow.
+  B: Write "hold fifteen pallets" in the minutes, send them within two hours, and ask for corrections by end of day.
+  C: 'Cut in politely: "Sorry, just to make sure I got that right: hold fifteen pallets, one-five. Is that correct?"'
+  D: Let the lead finish, then ask your own team after the call which number they heard, and go with the majority.
+explanation: >-
+  If you did not hear a number clearly, repeat it back on the spot and ask. Saying "fifteen" again as "one-five"
+  clears it up in a few seconds. Cutting in for a moment is not rude; holding the wrong quantity is the real
+  trouble. A looks safe, but you are making the decision for the customer. If the number was really 15, then 35
+  pallets that should have shipped did not. B is normally good practice, but the truck leaves in one hour and the
+  minutes may take two. And because no reply counts as agreement, a wrong number in the minutes becomes the official
+  one. D asks people who heard the same bad line. What most of them think they heard is not the same as what the
+  customer said.
+followup: The customer says "Yes, that's right" but still sounds unsure. What do you say next?

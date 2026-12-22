@@ -1,0 +1,22 @@
+id: q141
+source_sha: 9d6502b1426c
+source_answer: [C]
+stem: >-
+  During a rebase, one line of work overwrote a few rows in the real exchange rate table. Every exported amount was
+  wrong, but CI was green. It turns out that the currency conversion tests are still there, but they use exchange
+  rates written inside the tests and do not read the real table. The wrong merge has already been reverted. What is
+  the most important thing to add, so that CI catches this kind of problem next time?
+options:
+  A: Add more sets of test rates for the conversion function, to cover edge cases such as zero, negative numbers and very large amounts
+  B: Raise the test coverage threshold from 70% to 90%, and do not let any PR below the threshold merge
+  C: Add a test that reads the real exchange rate table directly, and confirm that it goes red on the version that was wrong
+  D: Add an "exchange rate table checked" line to the summary template, and have the agent on each line tick it before handing in a PR
+explanation: >-
+  This time the data table broke, not the conversion function, and the existing tests never look at that table. So add
+  a test that reads the real table, then run it on the version that was wrong. Seeing it go red is the proof that it
+  really catches the problem. A is wrong because it still uses rates written inside the tests. However thoroughly you
+  test the function, you will not notice that the table was overwritten. B is wrong because coverage only counts
+  whether the code was run. The conversion function was already being run, so CI stays green however high the number
+  is. D is wrong because it relies on the agent's own word and is not a CI check. The agent that overwrote someone
+  else's changes would also believe that it had checked.
+followup: Besides adding a test, how can you schedule the work so that two lines do not touch the same table again?

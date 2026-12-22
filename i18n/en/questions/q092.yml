@@ -1,0 +1,22 @@
+id: q092
+source_sha: 2f1f65bc9413
+source_answer: [A]
+stem: >-
+  An AI server rack passed all its full-load tests before it left the factory. At the customer's data center,
+  several nodes do not start. The power supply, water temperature and flow rate there have all been confirmed to
+  meet the requirements. Which direction should you check first?
+options:
+  A: 'Shipping: go through the vibration and shock records, and check for loose or shifted connectors, cables and cooling modules'
+  B: 'Factory testing: suspect that the test missed something, send the rack back, and run the original process again from start to finish'
+  C: 'Firmware: ask the customer to update all nodes to the latest version first, then see whether they start normally'
+  D: 'Component life: treat it as early failure, send the motherboards of the bad nodes to their maker, and wait for the report'
+explanation: >-
+  A is right. The rack was good in the factory and bad on site, and the data center conditions are fine, so what
+  changed in between is the shipping. First go through the shipping monitor records and the factory test records.
+  Check whether connectors, cables or cooling modules are loose, and whether anything is wrong with the liquid
+  cooling loop. You can do all of this on the spot. With B, the factory records already show a pass. Sending the
+  rack back adds another trip, and the evidence on site is lost. With C, the nodes started with this version in the
+  factory, and firmware does not change by itself on the road. Updating everything also touches the good nodes. D
+  can be kept for later. Several nodes failing at once looks more like one common cause, and waiting for a report
+  takes too long.
+followup: Which checks and protection would you add before shipping a full rack?

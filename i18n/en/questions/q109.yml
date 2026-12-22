@@ -1,0 +1,21 @@
+id: q109
+source_sha: fa75972eb3d3
+stem: >-
+  Open question: the rollback drill for Kestrel's RC1 failed. After going back to the previous version, the
+  application showed an error at startup and could not open the local data (no data was lost), so GA was delayed by
+  one week. Write the 5-line blameless postmortem for this, and say which lessons belong in AGENTS.md, in the
+  decision log, in CI and on the Issue board.
+reference: >-
+  Scoring points (1 point each, 5 points in total): ① All 5 lines are there: the date, what happened, the cause (one
+  sentence), how it was fixed, and how to prevent it next time. State that no data was lost. ② The cause names a gap
+  in the process, not a person: the data migration only considered upgrading, and neither the task card nor the
+  checklist required that the old version can read the new structure. ③ The fix has evidence: automatic backup
+  before the migration, the new column optional for the old version, and the drill passed on RC2, with the drill
+  record and the time. ④ Prevention has an action, an owner and a date: add "the old version can read it when the
+  data structure changes" to the task card template, and move the rollback drill forward to beta. ⑤ The lessons go
+  to the right places: rules to follow every time go into AGENTS.md (first search for a similar one, and change it
+  if it exists); the decision to delay by one week and the reason go into the decision log; the test that the old
+  version can read new data goes into CI; unfinished work goes onto the Issue board with an owner. Common ways to
+  lose points: writing all the lessons only in the postmortem document. The next agent does not read it when it
+  starts work, so it is as if nothing had been written.
+followup: How do you make sure that others can verify the numbers in the postmortem?

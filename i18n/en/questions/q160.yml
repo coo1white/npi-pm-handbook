@@ -1,0 +1,20 @@
+id: q160
+source_sha: ef96db75b0e4
+source_answer: [D]
+stem: >-
+  You lead a small team of 5 people, and only the vision engineer can change the AOI program. The build starts in 4
+  weeks with two shifts, and one person cannot cover both. A controls engineer has the basics and is willing to
+  learn. What do you arrange?
+options:
+  A: Ask the vision engineer to write down the steps for changing the program in a detailed document on the shared drive, so that the night shift can follow it during the build when needed
+  B: Agree with the vision engineer to be reachable by phone at night during the build and to solve any problem remotely, with time off in return afterward
+  C: Ask your manager to hire another vision engineer right away. Leave things as they are for these weeks, and staff the two shifts when the new person has started
+  D: Put it on the risk list and train the controls engineer as backup. Before the build, they make several changes alone while the vision engineer watches, and work nights only if they pass
+explanation: >-
+  A skill that only one person has is a project risk. Set up the backup before the build, and prove it with "has
+  done it alone", not "has been taught". 4 weeks is enough for someone with the basics to learn the common changes.
+  The document in A should be written, but nobody has ever worked from it. The first use at night would be trial and
+  error on the production line. B makes one person carry both shifts. They will wear out, and if one call is missed,
+  the line stays down. With C, hiring, starting and getting to know the equipment will most likely take more than 4
+  weeks, and in the meantime the risk does not go down at all.
+followup: How good does the controls engineer have to be to "pass"? How would you show it in the skill matrix?
