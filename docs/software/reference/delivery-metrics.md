@@ -2,6 +2,9 @@
 
 衡量一个软件团队「交付系统」的速度和稳定性，常用 DORA 四项指标（DORA, DevOps Research and Assessment，一个长期研究软件交付表现的项目，见 [dora.dev](https://dora.dev/)）。用 AI 代理干活后，再加两个成本指标：**AI 用量花费**和**缓存命中率**。
 
+!!! note "DORA 现在是五项"
+    本页讲的是 DORA 经典四项，最常用，也最好和产线指标对上。DORA 现行模型（[dora.dev 指标页](https://dora.dev/guides/dora-metrics/)，2026-12-22 读）扩成了五项：多了**部署返工率**（deployment rework rate，计划外为修线上问题而做的部署占比），「恢复时间」改叫**失败部署恢复时间**（failed deployment recovery time），并归到速度一侧。刚起步的小团队先把四项量起来，够用。
+
 熟悉产线的读者可以这样记：四项指标是软件的 UPH、良率和 MTTR，合起来看就像 OEE，**不能只看一个因子**。
 
 ## 四项交付指标
