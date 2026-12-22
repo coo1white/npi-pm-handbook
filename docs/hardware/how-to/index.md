@@ -9,9 +9,11 @@
 | 评审产品可制造性 | [做 DFM/DFA 检讨](dfm-dfa-review.md) | [技术方案检讨](../reference/checklists/tech-review.md) |
 | 算成本、找降本 | [做成本分析与降本](cost-down.md) | — |
 | 产线突然出问题 | [处理现场异常](handle-line-abnormality.md) | — |
+| 跑 FAT/SAT 的 4 小时实测 | [跑 4 小时验收实测](run-buyoff-test.md) | [FAT/SAT 验收](../reference/checklists/buyoff.md)、[验收报告](../reference/templates/buyoff-report.md) |
+| 定备件备什么、备几件 | [定备件和易损件的数量](plan-spare-parts.md) | [量产准备度](../reference/checklists/mp-readiness.md) |
 | 写作业指导书 | [写 SOP 作业指导书](write-sop.md) | [SOP](../reference/templates/sop.md) |
-| 把一条线搬到海外工厂 | [把产线转移到海外工厂](line-transfer.md) | [转产检查表](../reference/checklists/line-transfer.md) |
-| 派人去海外现场、安排撤场 | [海外现场交付与驻场](overseas-site-delivery.md) | [量产准备度](../reference/checklists/mp-readiness.md) |
+| 把一条线搬到海外工厂 | [把产线转移到海外工厂](line-transfer.md) | [转产检查表](../reference/checklists/line-transfer.md)、[倒推排程](../reference/templates/transfer-schedule.md) |
+| 派人去海外现场、安排撤场 | [海外现场交付与驻场](overseas-site-delivery.md) | [现场日报和差异确认单](../reference/templates/site-daily-report.md)、[量产准备度](../reference/checklists/mp-readiness.md) |
 
 ## 硬件项目也常用（在共享内核）
 

@@ -214,6 +214,8 @@ nav:
           - 做 DFM/DFA 检讨: hardware/how-to/dfm-dfa-review.md
           - 做成本分析与降本: hardware/how-to/cost-down.md
           - 处理现场异常: hardware/how-to/handle-line-abnormality.md
+          - 跑 4 小时验收实测: hardware/how-to/run-buyoff-test.md
+          - 定备件和易损件的数量: hardware/how-to/plan-spare-parts.md
           - 写 SOP 作业指导书: hardware/how-to/write-sop.md
           - 把产线转移到海外工厂: hardware/how-to/line-transfer.md
           - 海外现场交付与驻场: hardware/how-to/overseas-site-delivery.md
@@ -221,10 +223,18 @@ nav:
           - hardware/reference/index.md
           - 指标速查: hardware/reference/metrics.md
           - 质量工具速查: hardware/reference/quality-tools.md
+          - 质量算例（AOI 一致性、DOE）: hardware/reference/worked-examples.md
           - SMT 与测试站速查: hardware/reference/smt-inspection.md
           - 物料与变更管理速查: hardware/reference/materials-and-changes.md
           - 行业标准速查: hardware/reference/standards.md
+          - 设备安全验收速查: hardware/reference/machine-safety.md
           - SOP 作业指导书模板: hardware/reference/templates/sop.md
+          - 立项 Q&A 清单模板: hardware/reference/templates/qa-list.md
+          - ERS 逐条回复表模板: hardware/reference/templates/compliance-matrix.md
+          - FAT/SAT 验收报告模板: hardware/reference/templates/buyoff-report.md
+          - 现场日报与条件差异确认单: hardware/reference/templates/site-daily-report.md
+          - 试产 NG 日报模板: hardware/reference/templates/build-daily-report.md
+          - 转产倒推排程模板: hardware/reference/templates/transfer-schedule.md
           - 检查表:
               - hardware/reference/checklists/index.md
               - 技术方案检讨: hardware/reference/checklists/tech-review.md
@@ -242,6 +252,9 @@ nav:
           - 验收前一周的 UPH 缺口: hardware/cases/uph-gap-before-buyoff.md
           - 转产后良率掉了 3 个点: hardware/cases/yield-drop-after-transfer.md
           - 驻场撤了，线就停了: hardware/cases/handover-after-site-exit.md
+          - build 做到一半，客户改了图纸: hardware/cases/ecn-mid-build.md
+          - 8D 被退了两次: hardware/cases/8d-rejected-twice.md
+          - 两台旧炉子差点卡住整条线: hardware/cases/used-machine-import.md
           - 案例模板: hardware/cases/_template.md
       - 扩展:
           - AI 服务器: hardware/extension/ai-server.md

@@ -1,6 +1,7 @@
 ---
 source: hardware/explanation/cost-structure.md
-source_sha: 7ff8ad5e06d1
+source_sha: 9e6cca71113f
+description: "Where the money goes in a custom automation equipment project: five cost blocks with rough shares, why site cost runs over, and how the margin gets eaten."
 ---
 
 # The cost structure of an equipment project
@@ -39,9 +40,20 @@ The margin in an equipment project's quote is often eaten by these things:
 - **Long on-site stays**: ramp-up gets stuck, and the people cannot come back.
 - **Warranty issues**: no money was set aside for handling problems after mass production starts.
 
-A small cost overrun takes away much more of the margin. Say the quote is 12.5 million yuan and the cost budget is 10 million, so the margin is 2.5 million (20%). If the cost runs 4% over, to 10.4 million, only 2.1 million of margin is left (16.8%): **16% less**.
+A small cost overrun takes away much more of the margin. Say the quote is RMB 12.5 million and the cost budget is 10 million, so the margin is 2.5 million (20%). If the cost runs 4% over, to 10.4 million, only 2.1 million of margin is left (16.8%): **16% less**.
 
 The PM (project manager) can mainly control the first three: **record every change and assess its cost, write the acceptance criteria clearly at kickoff, and solve all the problems in the factory**.
+
+## Builds at a contract manufacturer: who pays for NRE and scrap {#nre-scrap}
+
+Everything above is about equipment projects. When a contract manufacturer runs an NPI (New Product Introduction) build for a customer, two more costs must be clear from the start:
+
+- **NRE (Non-Recurring Engineering)**: costs you pay only once, such as development, fixtures and trial runs. Quote them separately from the unit price.
+- **Scrap**: almost every NPI build has some. In the quote, state three things: how big the scrap allowance is, whether it is in the build price or in the NRE, and how scrap above the allowance is handled.
+
+When nobody wrote down how to handle the extra scrap, common practice is to split it by root cause: the customer pays for what the product design caused, and the factory pays for what the process caused. So **keep a failure analysis record for every scrapped unit**. Without records, nobody can tell which is which.
+
+Example: a build of 500 units, with a 5% scrap allowance in the contract, or 25 units. The build scraps 75. The 25 within the allowance are already in the price, so the talk is about the other 50. Nobody can say which 50 are the "extra" ones, so look at the failure analysis of all 75: 45 were design problems and 30 were process problems, or 3 to 2. So go into the talk with a split of the extra 50: 30 for the customer and 20 for the factory. (The numbers are fictional. Contracts differ, and the contract decides.)
 
 ## Cost-down priorities
 

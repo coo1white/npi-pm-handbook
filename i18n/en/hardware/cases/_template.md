@@ -1,6 +1,8 @@
 ---
 source: hardware/cases/_template.md
-source_sha: dcaabc28ecac
+source_sha: 873ca5bd7f43
+search:
+  exclude: true
 ---
 
 # Case template

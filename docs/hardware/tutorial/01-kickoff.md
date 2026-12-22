@@ -4,7 +4,7 @@
 
 ## Falcon 线这一步发生了什么
 
-A 客户的设备工程师发来一份 ERS（Equipment Requirement Specification，设备需求规格）和产品 3D 图，要求两周内报方案和价格。ERS 里写了 UPH 600、良率 99%，但没写来料公差、换线时间、MES 对接方式。
+A 客户的设备工程师发来一份 ERS（Equipment Requirement Specification，设备需求规格书）和产品 3D 图，要求两周内报方案和价格。ERS 里写了 UPH 600、良率 99%，但没写来料公差、换线时间、MES 对接方式。
 
 ## PM 要做的事
 
@@ -16,8 +16,8 @@ A 客户的设备工程师发来一份 ERS（Equipment Requirement Specification
 
 ## 交付物
 
-- [ ] ERS 逐条回复（Compliance Matrix：每条写「满足 / 部分满足 / 不满足 + 说明」）
-- [ ] Q&A 清单及客户回复
+- [ ] ERS 逐条回复（Compliance Matrix：每条写「满足 / 部分满足 / 不满足 + 说明 + 怎么验」），见[模板和填好的例子](../reference/templates/compliance-matrix.md)
+- [ ] Q&A 清单及客户回复，见[模板和填好的例子](../reference/templates/qa-list.md)
 - [ ] 验收标准草案（UPH、良率、Cpk、GR&R、OEE 的定义和测试方法）
 - [ ] 项目主计划 v0.1（见[排项目进度计划](../../core/how-to/build-schedule.md)）
 - [ ] 项目组织与 RACI

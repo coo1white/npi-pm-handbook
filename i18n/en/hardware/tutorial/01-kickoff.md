@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/01-kickoff.md
-source_sha: e57f83f607b1
+source_sha: f5c3a4e76bd4
 ---
 
 # 1. Kickoff and requirements
@@ -21,8 +21,8 @@ Customer A's equipment engineer sent an ERS (equipment requirement specification
 
 ## Deliverables
 
-- [ ] Line-by-line reply to the ERS (Compliance Matrix: for each line, write "meets / partly meets / does not meet + explanation")
-- [ ] Q&A list and the customer's replies
+- [ ] Line-by-line reply to the ERS (Compliance Matrix: for each line, write "comply / partially comply / do not comply + explanation + how to verify"); see the [template and filled-in example](../reference/templates/compliance-matrix.md)
+- [ ] Q&A list and the customer's replies; see the [template and filled-in example](../reference/templates/qa-list.md)
 - [ ] Draft acceptance criteria (definitions and test methods for UPH, yield, Cpk, GR&R (gauge repeatability & reproducibility) and OEE (overall equipment effectiveness))
 - [ ] Project master schedule v0.1 (see [Build a project schedule](../../core/how-to/build-schedule.md))
 - [ ] Project organization and RACI

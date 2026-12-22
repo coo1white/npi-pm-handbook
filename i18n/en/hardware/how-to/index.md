@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/index.md
-source_sha: 44f36158bea0
+source_sha: 4c2fce9143ff
 ---
 
 # How-to guides (hardware NPI line)
@@ -14,13 +14,15 @@ How to do one thing: **steps only**. This section covers work that is specific t
 | Review a product's manufacturability | [Do a DFM/DFA review](dfm-dfa-review.md) | [Technical design review](../reference/checklists/tech-review.md) |
 | Work out costs and find savings | [Do cost analysis and cost-down](cost-down.md) | — |
 | Handle a sudden problem on the line | [Handle an abnormality on the line](handle-line-abnormality.md) | — |
+| Run the 4-hour test at FAT/SAT | [Run the 4-hour acceptance test](run-buyoff-test.md) | [FAT/SAT acceptance](../reference/checklists/buyoff.md), [acceptance report](../reference/templates/buyoff-report.md) |
+| Decide what spare parts to stock, and how many | [Decide how many spare parts and wear parts to stock](plan-spare-parts.md) | [Mass-production readiness](../reference/checklists/mp-readiness.md) |
 | Write a work instruction | [Write an SOP (work instruction)](write-sop.md) | [SOP](../reference/templates/sop.md) |
-| Move a line to an overseas factory | [Move a production line to an overseas factory](line-transfer.md) | [Line transfer checklist](../reference/checklists/line-transfer.md) |
-| Send people to an overseas site and plan when they leave | [Overseas site delivery and on-site support](overseas-site-delivery.md) | [Mass-production readiness](../reference/checklists/mp-readiness.md) |
+| Move a line to an overseas factory | [Move a production line to an overseas factory](line-transfer.md) | [Line transfer checklist](../reference/checklists/line-transfer.md), [backward schedule](../reference/templates/transfer-schedule.md) |
+| Send people to an overseas site and plan when they leave | [Overseas site delivery and on-site support](overseas-site-delivery.md) | [Daily site report and condition notice](../reference/templates/site-daily-report.md), [mass-production readiness](../reference/checklists/mp-readiness.md) |
 
-DFM / DFA = design for manufacturing / assembly. SOP = standard operating procedure.
+DFM / DFA = design for manufacturing / assembly. SOP = standard operating procedure. FAT / SAT = factory / site acceptance test.
 
-## Also common in hardware projects (mostly in the shared core)
+## Also common in hardware projects (in the shared core)
 
 | I want to… | Read this page | Matching template |
 |---|---|---|

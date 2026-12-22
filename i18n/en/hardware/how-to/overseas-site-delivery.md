@@ -1,6 +1,7 @@
 ---
 source: hardware/how-to/overseas-site-delivery.md
-source_sha: 88ad365b1a28
+source_sha: cb2a73ba6b5b
+description: "How to run an overseas equipment site: what to prepare before you leave, four things to do every day, building a local team, and the criteria for leaving."
 ---
 
 # Overseas site delivery and on-site support
@@ -25,8 +26,8 @@ The equipment is shipped to the customer's overseas factory. From installation a
 ## 2. On site: four things to do every day
 
 1. **Align at the morning meeting**: agree on the day's goals with the customer's production line manager. Use short sentences, write them down, and repeat the conclusion at the end (*So today we'll…, and you'll help us with…*).
-2. **Put issues in the MIL**: every issue found on site goes into the [MIL](../../core/how-to/run-mil.md) (Master Issue List) the same day, clearly marked as ours, the customer's or a third party's. When site conditions do not match what was agreed, **always tell the customer in writing**. Do not make verbal promises.
-3. **Daily site report**: what was done today, issues and actions, the plan for tomorrow, and what support is needed from the customer. What the customer wants to see most is "what is still missing before the next milestone".
+2. **Put issues in the MIL**: every issue found on site goes into the [MIL](../../core/how-to/run-mil.md) (Master Issue List) the same day, clearly marked as ours, the customer's or a third party's. When site conditions do not match what was agreed, **always tell the customer in writing**, with a [site condition notice](../reference/templates/site-daily-report.md#scn-example). Do not make verbal promises.
+3. **Daily site report**: what was done today, issues and actions, the plan for tomorrow, and what support is needed from the customer. What the customer wants to see most is "what is still missing before the next milestone". Use the [daily site report template](../reference/templates/site-daily-report.md).
 4. **Sync with head office**: the team at home schedules meetings around the time difference with the site, so that site issues get support from design, controls and software the same day.
 
 ## 3. Working with the local team
@@ -40,16 +41,16 @@ The equipment is shipped to the customer's overseas factory. From installation a
 
 The on-site team can only leave if someone can take over. Train in levels using the method in [Line training and running a small team](../../core/how-to/team-and-training.md), and also:
 
-- **The skill matrix covers every shift**: for every key skill, at least one local person on each shift can handle it on their own.
+- **The skill matrix covers every shift**: for every key skill, at least one local person on each shift can handle it on their own. For a blank table and a filled-in example, see the [skill matrix template](../../core/reference/templates/skill-matrix.md).
 - **Localize the documents**: SOPs, the alarm-handling checklist and the routine check sheet have local-language versions, posted next to the equipment.
-- **Let local people take the lead**: in the later part of the stay, local technicians lead the work. The on-site team only watches and reviews afterwards.
+- **Let local people take the lead**: in the later part of the stay, local technicians lead the work. The on-site team only watches and reviews afterward.
 
 ## 5. Exit criteria
 
-Leaving the site needs criteria. Do not go by feeling, and do not leave just because head office wants people back. Set the criteria with the customer and sign them.
+Leave the site only by clear criteria. Do not go by feeling, and do not leave just because head office wants people back. Agree on the criteria with the customer, and have them signed.
 
-- [ ] UPH (units per hour), yield and OEE (overall equipment effectiveness) on target for a number of days in a row (agreed with the customer)
-- [ ] All class A issues (severity A: they stop the line or let a defect escape) in the MIL closed; class B issues have a closing plan and an owner
+- [ ] UPH (units per hour), yield and OEE (overall equipment effectiveness) at the contract targets for a number of days in a row (agreed with the customer); **on those days local people handle the alarms**, and the on-site team only watches
+- [ ] All class A issues (severity A: they stop the line, are a safety risk, or let a defect escape) in the MIL closed; every class B or C issue still open has a temporary action, an owner (someone who is still in charge after the team leaves), a close date and closure criteria, and the customer has accepted it in writing
 - [ ] The skill matrix covers every shift; every key skill is held by at least two people
 - [ ] Local-language SOPs, alarm-handling checklist, routine check and maintenance plans released
 - [ ] Wear parts and key spare parts in stock on site; the resupply channel is working
@@ -70,4 +71,4 @@ Leaving the site needs criteria. Do not go by feeling, and do not leave just bec
 4. Why "let local people take the lead", with the on-site team only watching?
 
 [^permit]: Vietnam as an example: Decree 393/2026/ND-CP took effect on 2026-12-05 and replaced Decree 219 of 2025. Managers, experts and technical workers who work there for no more than 90 days in total in a calendar year do not need a work permit, but the employer must notify the authorities at least 3 working days before the work starts. People who are employed and paid locally still need a permit. See [Baker McKenzie's explanation](https://www.bakermckenzie.com/en/insight/publications/2026/11/vietnam-new-decree-on-foreign-employees) and the [English translation of the decree](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html) (viewed 2026-12-22). The visa is a separate matter; confirm it separately. Laws change. Follow the rules in force when you leave.
-[^ot]: Vietnam as an example: overtime needs the employee's own consent. It may not exceed 50% of normal hours per day, 40 hours per month, or 200 hours per year. Some industries, such as the manufacture of electronics for export, and certain situations may go up to 300 hours per year. See [Article 107 of the Labor Code](https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf), published in Vietnam's official gazette in February 2026, and a [Q&A on the Vietnamese government website, September 2026](https://baochinhphu.vn/xac-dinh-so-gio-lam-them-vuot-quy-dinh-102260828111110724.htm) (both in Vietnamese, viewed 2026-12-22). In 2022, [Resolution 17/2022/UBTVQH15](https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-quyet-17-2022-UBTVQH15-so-gio-lam-them-trong-nam-phong-COVID19-phuc-hoi-kinh-te-508238.aspx) raised the limit to 60 hours per month for the cases that may go up to 300 hours per year. We found no official statement on whether it still applies. Plan with 40 hours; if the customer says 60 is possible, ask the customer's HR to confirm it in writing. The customer's site rules may be stricter; follow the stricter one.
+[^ot]: Vietnam as an example: overtime needs the employee's own consent. It may not exceed 50% of normal hours per day, 40 hours per month, or 200 hours per year. Some industries, such as the manufacture of electronics for export, and certain situations may go up to 300 hours per year. See [Article 107 of the Labor Code](https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf), published in Vietnam's official gazette in February 2026, and a [Q&A on the Vietnamese government website, September 2026](https://baochinhphu.vn/xac-dinh-so-gio-lam-them-vuot-quy-dinh-102260828111110724.htm) (both in Vietnamese, viewed 2026-12-22). The 60 hours per month that some people still quote was a temporary COVID-19 measure (Resolution 17/2022/UBTVQH15). It ended on 2023-01-01; see Article 4(2) and the appendix of [Resolution 80/2023/QH15](https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Resolution-80-2023-QH15-continuation-implementation-certain-covid-19-management-policies-561318.aspx) (viewed 2026-12-22). Plan with 40 hours. If the customer says 60 is possible, ask the customer's HR to state the current legal basis in writing; without it, stay at 40. The customer's site rules may be stricter; follow the stricter one.

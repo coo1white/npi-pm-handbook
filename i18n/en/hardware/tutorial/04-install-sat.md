@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/04-install-sat.md
-source_sha: b8bd497cca2c
+source_sha: 9a59c68dc672
 ---
 
 # 4. Site installation and site acceptance test (SAT)
@@ -15,16 +15,16 @@ The equipment arrived at the overseas factory of CM F (the contract manufacturer
 
 1. **Pre-entry checklist**: visas, work permits, tools, spare parts, confirmation of site conditions (power, air, floor, network, cleanliness; get the customer's measured values in writing), and training on the customer's site rules.
 2. **Installation plan**: unload → move into position → level → connect power and air → re-debug each machine on its own → link the machines → run with material. Estimate the hours for each step and plan it day by day.
-3. **Handle differences in site conditions**: when something does not match what was agreed (such as air pressure), **tell the customer in writing first**. At the same time, give a temporary solution (add a booster valve). Write down clearly who pays and who is responsible.
-4. **Daily site report**: what was done today, issues, the plan for tomorrow, and what support is needed from the customer. Write it in both Chinese and English, or in English only.
-5. **Run the SAT**: run against the acceptance criteria and confirm the data with the customer on the spot. Then get the report signed.
+3. **Handle differences in site conditions**: when something does not match what was agreed (such as air pressure), **tell the customer in writing first**. At the same time, give a temporary solution (add a booster valve). Write down clearly who pays and who is responsible. For what the Falcon line team wrote that day, see the [filled-in notice](../reference/templates/site-daily-report.md#scn-example).
+4. **Daily site report**: what was done today, issues, the plan for tomorrow, and what support is needed from the customer. Write it in both Chinese and English, or in English only. [Here is the template](../reference/templates/site-daily-report.md).
+5. **Run the SAT**: run against the acceptance criteria and confirm the data with the customer on the spot. Then get the report signed. For how to run the 4 hours without a break and which stops count, see [Run the 4-hour acceptance test](../how-to/run-buyoff-test.md).
 
 ## Deliverables
 
 - [ ] Pre-entry preparation checklist
 - [ ] Installation plan and daily site reports
-- [ ] Confirmation form for differences in site conditions
-- [ ] SAT report (customer signature)
+- [ ] Site condition notice (for each difference between the site and what was agreed)
+- [ ] SAT report (customer signature); see the [template and filled-in example](../reference/templates/buyoff-report.md#sat-example)
 - [ ] Training records; handover of the operation and maintenance manuals
 
 ## Common traps
