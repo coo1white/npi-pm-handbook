@@ -1,6 +1,6 @@
 ---
 source: core/explanation/stage-gates.md
-source_sha: eb7af8095d75
+source_sha: 4a2c886a54ec
 ---
 
 # How to set up stage gates
@@ -81,8 +81,8 @@ The two tabs below describe the two lines with the same structure. When you pick
     |---|---|---|---|
     | EVT → DVT | Functions meet requirements; key processes have a workable process window (a range of settings that gives good parts) | Customer's product owner | Customer R&D, equipment maker |
     | DVT → PVT | All specifications and reliability tests pass; equipment FAT (factory acceptance test) passed | Customer's product owner | Customer quality, CM (contract manufacturer), equipment maker |
-    | PVT → MP | Continuous, stable output under mass-production conditions that meets the target for week 1 of the ramp-up plan; equipment SAT (site acceptance test) passed | Customer's product owner | Customer quality, CM, equipment maker |
-    | End of ramp-up (full output) | UPH (units per hour), yield and OEE (overall equipment effectiveness) meet the contract targets for a sustained period; see the [Mass-production readiness checklist](../../hardware/reference/checklists/mp-readiness.md) | Customer's product owner | CM (operations and takeover), equipment maker (data and open issues) |
+    | PVT → MP | Continuous, stable output under mass-production conditions, at the week 1 target in the ramp-up plan; equipment SAT (site acceptance test) passed; see the [Mass-production readiness checklist](../../hardware/reference/checklists/mp-readiness.md) | Customer's product owner | Customer quality, CM, equipment maker |
+    | End of ramp-up (full output) | UPH (units per hour), yield and OEE (overall equipment effectiveness) meet the contract targets for a sustained period; go through the same checklist again | Customer's product owner | CM (operations and takeover), equipment maker (data and open issues) |
 
     The decision makers here are common practice, not a standard. Companies split the work differently, so write down who decides at each gate when the project starts.
 

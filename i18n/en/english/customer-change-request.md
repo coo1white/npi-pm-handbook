@@ -1,6 +1,6 @@
 ---
 source: english/customer-change-request.md
-source_sha: 6b1fca6802b2
+source_sha: c3f0edf33b47
 description: "English for when the customer asks for \"one small feature\": respond on the spot, report the impact with two options, and use change control."
 ---
 
@@ -10,7 +10,7 @@ description: "English for when the customer asks for \"one small feature\": resp
 
 ## Situation
 
-On the weekly call on Wednesday, Customer A's equipment engineer says in passing: "Could you move the third screw hole on the mid-frame in by 1.5 mm while you're at it?" The concept was signed off in week 3, and the drawing is Rev.A. You are the PM (project manager), and you have to answer in English. The third hole is on the left side of the mid-frame. The hole that cannot move, from the [DFM review](dfm-review.md), is the one on the right side (there is an antenna behind it). It is not the same hole.
+On the weekly call on Wednesday, Customer A's equipment engineer says in passing: "Could you move the screw hole on the left side of the mid-frame in by 1.5 mm while you're at it?" The concept was signed off in week 3, and the drawing is Rev.A. You are the PM (project manager), and you have to answer in English. The hole that cannot move, from the [DFM review](dfm-review.md), is the one on the right side (there is an antenna behind it). It is not the same hole.
 
 Adding a barcode scan or moving a hole: you handle both in the same way. The example is CR-004 (CR = change request) from the [change request template](../core/reference/templates/change-request.md#example). The numbers are illustrative, and the dates follow the 2026 calendar.
 
@@ -30,7 +30,7 @@ Order: repeat it → ask why → say you need to assess it → give a time for y
 
 | What you want to say | English |
 |---|---|
-| Repeat what changes | ⭐ *Let me make sure I got it. You want to move the third screw hole in by 1.5 mm. Everything else stays the same. Is that right?* |
+| Repeat what changes | ⭐ *Let me make sure I got it. You want to move the left screw hole in by 1.5 mm. Everything else stays the same. Is that right?* |
 | Repeat it (a new feature) | *So you'd like to add a barcode scan at this station. Is that right?* |
 | Ask why | *Can you tell me what's behind the change?* |
 | Say you need to assess it | *It sounds small, but it may affect the fixtures and the tests. Let me check with the team first.* |
@@ -73,9 +73,9 @@ A change can be approved verbally first, with the paperwork completed later, onl
 
 Your lines are in **bold**.
 
-> **Customer:** Oh, one more thing. Can you move the third screw hole in by 1.5 mm? It's a small change.
+> **Customer:** Oh, one more thing. Can you move the left screw hole in by 1.5 mm? It's a small change.
 >
-> **PM:** **Let me make sure I got it. The third hole moves in by 1.5 mm, and everything else stays the same. Is that right?**
+> **PM:** **Let me make sure I got it. The left hole moves in by 1.5 mm, and everything else stays the same. Is that right?**
 >
 > **Customer:** Yes. We saw cracks near that hole in the drop test.
 >
@@ -99,7 +99,7 @@ Your lines are in **bold**.
 
 **On Friday**, when the quote is ready, send this email to the person with the authority, and copy the engineer who asked:
 
-> **Subject:** CR-004: your decision needed by June 16 (move screw hole 3, Rev.A to Rev.B)
+> **Subject:** CR-004: your decision needed by June 16 (move left screw hole, Rev.A to Rev.B)
 >
 > Hi [Name],
 >
@@ -119,7 +119,7 @@ Your lines are in **bold**.
 > Best regards,
 > [Your name]
 
-No reply does not mean yes. When the deadline passes, [chase it](follow-up-email.md), and keep working to Rev.A.
+No reply does not mean yes. When the deadline passes, [send a follow-up email](follow-up-email.md), and keep working to Rev.A.
 
 ## Key terms
 

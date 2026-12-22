@@ -4,7 +4,7 @@
 
 ## 情境
 
-周三的周会电话上，A 客户的设备工程师顺口说：「中框第 3 个螺丝孔往里移 1.5 mm，你们顺便改一下。」方案第 3 周已经签核，图纸是 Rev.A。你是项目经理，要用英文接住这句话。第 3 个孔在中框左侧。[DFM 评审](dfm-review.md)时说不能移的是右侧那个（后面有天线），不是同一个孔。
+周三的周会电话上，A 客户的设备工程师顺口说：「中框左侧那个螺丝孔往里移 1.5 mm，你们顺便改一下。」方案第 3 周已经签核，图纸是 Rev.A。你是项目经理，要用英文接住这句话。[DFM 评审](dfm-review.md)时说不能移的是右侧那个（后面有天线），不是同一个孔。
 
 加一个扫码功能、改一个孔位，接法都一样。例子是[变更申请模板](../core/reference/templates/change-request.md#example)里的 CR-004，数字为示意，日期按 2026 年日历。
 
@@ -24,7 +24,7 @@
 
 | 想表达 | 英文 |
 |---|---|
-| 复述要改什么 | ⭐ *Let me make sure I got it. You want to move the third screw hole in by 1.5 mm. Everything else stays the same. Is that right?* |
+| 复述要改什么 | ⭐ *Let me make sure I got it. You want to move the left screw hole in by 1.5 mm. Everything else stays the same. Is that right?* |
 | 复述（加功能） | *So you'd like to add a barcode scan at this station. Is that right?* |
 | 问原因 | *Can you tell me what's behind the change?* |
 | 说要评估 | *It sounds small, but it may affect the fixtures and the tests. Let me check with the team first.* |
@@ -67,9 +67,9 @@
 
 **粗体**是你说的话。
 
-> **Customer:** Oh, one more thing. Can you move the third screw hole in by 1.5 mm? It's a small change.
+> **Customer:** Oh, one more thing. Can you move the left screw hole in by 1.5 mm? It's a small change.
 >
-> **PM:** **Let me make sure I got it. The third hole moves in by 1.5 mm, and everything else stays the same. Is that right?**
+> **PM:** **Let me make sure I got it. The left hole moves in by 1.5 mm, and everything else stays the same. Is that right?**
 >
 > **Customer:** Yes. We saw cracks near that hole in the drop test.
 >
@@ -93,7 +93,7 @@
 
 **周五**报价出来，再发这封给有权批的人，抄送提需求的工程师：
 
-> **Subject:** CR-004: your decision needed by June 16 (move screw hole 3, Rev.A to Rev.B)
+> **Subject:** CR-004: your decision needed by June 16 (move left screw hole, Rev.A to Rev.B)
 >
 > Hi [Name],
 >
@@ -113,7 +113,7 @@
 > Best regards,
 > [Your name]
 
-没回复不等于同意。到期去[追](follow-up-email.md)，继续按 Rev.A 做。
+没回复不等于同意。到期[发跟进邮件去追](follow-up-email.md)，继续按 Rev.A 做。
 
 ## 关键词
 

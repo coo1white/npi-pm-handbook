@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/skill-matrix.md
-source_sha: c6b6e30502a7
+source_sha: 9a3fc6c0eada
 ---
 
 # Skill matrix and test sheet template
@@ -39,7 +39,7 @@ Two shifts on the customer's line (illustrative). ★ marks a key skill: if nobo
 - **Shift gap**: one shift has 0. Two people can do the routine check and maintenance, but both are on the day shift, so at night nobody does it.
 - **Single point of failure**: only 1 person can do it across all shifts. When B takes leave, nobody can handle a robot alarm.
 
-Each shift has 1 person for changeover. That meets the minimum of "someone on every shift, and at least two people for each key skill". But if one of them takes leave, the shift has a gap, so agree in advance on who covers.
+Each shift has 1 person for changeover. That is "just enough": it meets the minimum of "someone on every shift, and at least two people for each key skill". But if one of them takes leave, the shift has a gap, so agree in advance on who covers.
 
 ## Turn each gap into an action
 
@@ -50,16 +50,24 @@ Each shift has 1 person for changeover. That meets the minimum of "someone on ev
 
 Until the gap is closed, the on-site engineer covers robot alarms on the night shift and does not leave. When people change shifts or leave, or when an SOP (standard operating procedure) is revised, update the matrix the same day.
 
+## How to fill it in so people can trust it
+
+- **Go by evidence, not by feeling.** "They say they can do it" and "they have watched it many times" are level 1. "They fixed it last time, with an engineer guiding them on the phone" is level 2. Full marks on a written test show that someone knows it, not that they can do it.
+- **The person who fills it in must have watched them do the job.** People do not rate themselves, and the PM (project manager) does not fill it in from the office.
+- **Levels expire.** If someone has not used a key skill for 3 months, move them back to level 2 and test them again (rule of thumb).
+- **Safety authorization is separate.** Going inside the guarding, or stopping the machine and hanging a lockout tag, needs training and authorization under the customer's site rules. Without it, even a level 3 may not go in.
+- **Do not use it to rank people or cut their pay.** Once pay depends on it, people rate too high, and the matrix is useless.
+
 ## Test sheet: the minimum fields
 
-One row per person per skill. Before the test, each person must have done the job correctly at least once with someone watching and no hints. For skills that nobody can back up after the on-site team leaves, at least twice. See the case [The on-site team left, and the line stopped](../../../hardware/cases/handover-after-site-exit.md).
+One row per person per skill. Before the test, each person must have done the job correctly at least once with someone watching and no hints. For skills that nobody can back up after the on-site team leaves, at least twice. See the case [The on-site team left, and the line stopped](../../../hardware/cases/handover-after-site-exit.md). Write the dates of these practice runs in the "Actual result" field.
 
 | Field | Completed example |
 |---|---|
 | Name, role, shift | D, technician, night shift |
 | Skill, SOP number and version | Robot alarm handling, SOP-07 Rev. B |
 | What is tested, and what counts as a pass | Two common alarms are set up on site; with no hints, each one is cleared within 10 minutes; no safety step is missed |
-| Actual result | First: 6 minutes; second: 8 minutes; stopped the machine and hung the lockout tag |
+| Actual result | Before the test: done correctly once on June 10 and once on June 11. Test: first alarm, 6 minutes; second: 8 minutes; stopped the machine and hung the lockout tag |
 | Key points repeated back | 3 of 3 correct: stop the machine and hang the tag first; confirm there is no part in the gripper; after the reset, run one cycle at low speed |
 | Result and level | Pass, 1 → 3 |
 | Examiner's signature, date | On-site engineer, June 12 |
@@ -71,11 +79,13 @@ One wrong safety step is a fail. Do not average it with the other items. The tim
 ## Blank tables
 
 ```markdown
+# <line name> Skill Matrix — updated YYYY-MM-DD
+
 | Person | Role | Shift | Skill 1 ★ | Skill 2 | Skill 3 |
 |---|---|---|---|---|---|
 | | | | | | |
 | Level 3 or above: day / night | | | / | / | / |
-| Result (enough / shift gap / single point of failure) | | | | | |
+| Result (enough / just enough / shift gap / single point of failure) | | | | | |
 
 | Gap | Who learns | Who teaches | Target level | Test date |
 |---|---|---|---|---|

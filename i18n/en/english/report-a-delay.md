@@ -1,6 +1,6 @@
 ---
 source: english/report-a-delay.md
-source_sha: 219c6da061d8
+source_sha: a6d2f27b313a
 description: "English for telling the customer about a delay yourself: the message in six steps, answers to follow-up questions, an example call and a short email."
 ---
 
@@ -33,7 +33,7 @@ PVT = Production Validation Test. A build is a planned production run.
 
 ⭐ Learn these 3 sentences first.
 
-### 1. The whole message in six steps
+### 1. How to report the delay: the whole message in six steps
 
 | Step | English |
 |---|---|

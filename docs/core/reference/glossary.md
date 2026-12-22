@@ -25,6 +25,7 @@
 | AP | Action Priority | 措施优先级 | AIAG-VDA FMEA（2019）用它代替 RPN：先看严重度 S，再看发生度 O 和探测度 D，分高、中、低 | 质量 |
 | APQP | Advanced Product Quality Planning | 先期产品质量策划 | 从立项到量产，质量工作按什么顺序做的整套框架，见[质量工具速查](../../hardware/reference/quality-tools.md) | 质量 |
 | AQL | Acceptance Quality Limit | 接收质量限 | 抽样检验查表用的质量水平；抽检合格不等于整批不良率低于它 | 质量 |
+| Attribute agreement analysis | — | 属性一致性分析 | 检测只给 OK / NG、没有读数时，拿一组已知好坏的样件给它判，看判对多少；这种检测做不了 GR&R，见[算例](../../hardware/reference/worked-examples.md#aoi-agreement) | 质量 |
 | Auto-merge | — | 自动合并 | PR 的 CI 全绿就自动合进主分支，不用每次等人点；开不开由人先定好并写下来 | 软件 |
 | Availability | — | 可用率（稼动率） | 实际运行时间 ÷ 计划生产时间，OEE 三个因子之一；午休、计划保养要不要从分母里扣，合同要写清 | 产线 |
 | AVL | Approved Vendor List | 合格供应商清单 | 管**向谁买**：只能从清单里的供应商买；换供应商要先走认可 | 产线 |
@@ -44,6 +45,7 @@
 | CA | Corrective Action | 纠正措施 | 针对已发生问题的根因，让它不再发生；防止还没发生的问题，叫预防措施（PA, Preventive Action） | 质量 |
 | Cache hit rate | — | 缓存命中率 | 代理调用模型时输入里直接取自缓存的比例，见[交付指标](../../software/reference/delivery-metrics.md) | 软件 |
 | CAPA | Corrective and Preventive Action | 纠正与预防措施 | CA 和 PA 合起来的叫法，常指公司里管这两件事的整套流程；写给客户的单份报告，本手册叫 FACA | 质量 |
+| Cavity | — | 模穴（穴） | 一套模具里做出一件零件的空腔；1 套 2 穴就是一次出两件。每个穴的尺寸可能不一样，要分开量 | 产线 |
 | CCB | Change Control Board | 变更控制委员会 | 定期一起审批变更的固定几个人；小项目一个决策人就够 | 项目 |
 | Change control | — | 变更控制 | 已确认的东西要改：先评估影响，由有权的人书面同意，再动手，见[管好一次变更](../how-to/change-control.md) | 项目 |
 | Change failure rate | — | 变更失败率 | DORA 五项之一（不稳定）：发布后要马上回滚或紧急修复的比例；dora.dev 现在写 change fail rate | 软件 |
@@ -52,15 +54,19 @@
 | Changeover time | — | 换型时间（换线时间） | 从上一型号最后一个良品到下一型号第一个良品；起止点要先和客户约好 | 产线 |
 | CI | Continuous Integration | 持续集成 | 每次提交自动跑的检查，当作质量门 | 软件 |
 | Clean point | — | 干净点 | 从哪个批次、序列号或日期开始，出去的货保证是好的，见[写 FACA](../how-to/write-faca.md) | 质量 |
+| CMM | Coordinate Measuring Machine | 三坐标测量机 | 用探头逐点量零件尺寸的精密设备，常用来核对别的量具 | 质量 |
 | CODEOWNERS | — | 代码负责人清单 | 写着哪个文件归谁管；仓库规则打开后，改到这些文件要负责人批准才能合 | 软件 |
 | Commit | — | 提交 | 存一次改动，写明改了什么 | 软件 |
+| Compression ratio (seal) | — | 压缩率（密封圈） | 密封圈被压掉的厚度 ÷ 原来的线径。压少了会漏，压多了难装、容易坏 | 质量 |
 | Conditional exit | — | 有条件放行 | 带着遗留问题过阶段门；每项要有临时措施、负责人、关闭日期、关闭标准和书面风险接受 | 项目 |
 | Containment | — | 围堵 | 先隔离、全检，不让不良继续流出；只是止血，不算解决 | 质量 |
+| Contingency reserve | — | 预备金 | 预算里专门留给意外的钱，动用要批准，每次记明原因 | 项目 |
+| Control limits | — | 控制限 | 用过程自己的数据算出来的上下界，出界说明过程变了；和图纸给的规格限是两回事 | 质量 |
 | Control Plan | — | 控制计划 | 每个关键特性怎么控、怎么测、多久测一次、失控怎么办 | 质量 |
 | CPI | Cost Performance Index | 成本绩效指数 | EV ÷ AC，小于 1 就是花得比预算多 | 项目 |
 | Cpk | Process Capability Index | 过程能力指数 | 过程稳定时，尺寸落在规格内的余量有多大，越大越好；常见要求 ≥ 1.33（经验值）。σ 怎么算，按客户用的那版 SPC 手册。全书只写 Cpk、Ppk，不写全大写，见[指标速查](../../hardware/reference/metrics.md) | 质量 |
 | CPM | Critical Path Method | 关键路径法 | 正推、倒推算浮动时间，浮动最小（通常为 0）的那条链就是关键路径，见[排项目进度计划](../how-to/build-schedule.md) | 项目 |
-| Crash rate | — | 崩溃率 | 崩溃的比例：崩溃次数 ÷ 启动次数，或崩过的机器 ÷ 这一批的机器；先说清用哪一种 | 软件 |
+| Crash rate | — | 崩溃率 | 先说清分母：beta 常用崩溃次数 ÷ 启动次数，灰度常用崩过的机器 ÷ 这一批的机器，两个数不能直接比 | 软件 |
 | Crashing | — | 赶工 | 给关键路径上的任务加人、加班、加急来缩短工期，主要代价是钱，见[排项目进度计划](../how-to/build-schedule.md) | 项目 |
 | CT | Cycle Time | 节拍（周期时间） | 每隔多少秒出一件；整线看最慢的那个工站。按客户需求倒算出来的节拍叫 takt time，是另一个数 | 产线 |
 | Decision log | — | 决策记录 | 一行一条：日期、定了什么、为什么；被推翻的划掉并指向新的一条 | 项目 |
@@ -82,6 +88,7 @@
 | ECO | Engineering Change Order | 工程变更指令 | ECR 批准后写明改什么、谁来改；和 ECN 谁先谁后各公司不同，也有合成一张的，本手册统称 ECN，见[物料与变更](../../hardware/reference/materials-and-changes.md) | 产线 |
 | ECR | Engineering Change Request | 工程变更申请 | 申请改设计或工艺，写明理由和影响；批准后才发 ECN | 产线 |
 | Effectivity | — | 生效点 | 新版从哪一天、哪个批次或序列号开始用；变更批准时就要写明 | 项目 |
+| EHS | Environment, Health and Safety | 环境、健康与安全 | 客户工厂里管安全、职业健康和环保的部门；设备要满足哪些当地要求，立项时就书面问他们 | 项目 |
 | Emergency change | — | 紧急变更 | 先口头批准、先做，再补书面手续；补的是手续，不是批准 | 项目 |
 | Entry / Exit criteria | — | 进入标准 / 退出标准 | 阶段门前后必须满足的条件，阶段开始时写 | 项目 |
 | EOD | End of Day | 当天下班前 | 说不清是谁的下班；写给客户时改成哪天、几点、谁的时间 | 项目 |
@@ -94,7 +101,7 @@
 | EVT | Engineering Verification Test | 工程验证测试阶段 | 证明设计能实现功能，外观和良率还不是重点；对应软件 alpha | 项目 |
 | FA | Failure Analysis | 失效分析 | 拆开不良品查证据，弄清为什么坏 | 质量 |
 | FACA | Failure Analysis & Corrective Action | 失效分析与纠正措施 | 给客户的问题报告：现象、围堵、根因、对策、验证、预防，见[写 FACA](../how-to/write-faca.md) | 质量 |
-| FAI | First Article Inspection | 首件检验 | 新产品、新版本，或换线、换料后的第一件，按图纸逐项量，合格才批量做 | 质量 |
+| FAI | First Article Inspection | 首件检验 | 新产品、新版本的第一件按图纸逐项量；换线、换料后的首件多半只查关键项，合格才批量做。航空客户说的 FAI 要求不同，见[首件和样品](../../hardware/reference/quality-tools.md#first-article-samples) | 质量 |
 | Failed deployment recovery time | — | 失败部署恢复时间 | DORA 五项之一（吞吐）：发布引起的故障，从发现到恢复要多久；旧名「恢复时间」（time to restore） | 软件 |
 | False reject / Overkill | — | 过杀（误判） | 好品被判 NG，浪费产能和成本；和漏杀要一起看 | 质量 |
 | Fast tracking | — | 快速跟进 | 把本来先后做的任务交叠起来做，主要代价是返工和质量风险，见[排项目进度计划](../how-to/build-schedule.md) | 项目 |
@@ -125,13 +132,15 @@
 | IPPC | International Plant Protection Convention | 国际植物保护公约 | 实木箱、实木托盘上的 IPPC 标识，说明木材按国际标准 ISPM 15 做过除害处理；没有它，设备跨国运输可能被海关扣下 | 项目 |
 | IQC | Incoming Quality Control | 来料检验 | 物料进厂先检再上线；生产过程中的检验叫 IPQC（制程检验），出货前的叫 OQC | 质量 |
 | Is / Is not | — | 对比分析 | 问题出现在哪、不出现在哪，差别往往就是线索 | 质量 |
+| Kappa | — | Kappa 系数 | 检测和标准判定有多一致，已扣掉碰巧一致的部分，1 是完全一致；它把过杀和漏杀看成一样重，所以先看漏杀率，见[算例](../../hardware/reference/worked-examples.md#aoi-agreement) | 质量 |
 | Kickoff | — | 项目启动会 | 和客户第一次正式开会，说定范围、验收、日期、联系人和规则 | 项目 |
 | Lead agent | — | 主代理 | 对照任务卡逐条核对、写摘要的那个代理；不改代码，不合并，不是放行的人 | 软件 |
 | Lead time for changes | — | 变更前置时间 | DORA 五项之一（吞吐）：一个改动从提交到用户能用上要多久；dora.dev 现在写 change lead time | 软件 |
+| Leak test | — | 气密测试 | 往产品里充气，看规定时间内压力掉多少，判断漏不漏 | 质量 |
 | Least privilege | — | 最小权限 | 只给完成这件事用得上的权限，用完收回；对 AI 代理，落到纸上就是权限单 | 软件 |
 | Lessons learned | — | 经验教训 | 结案时记下哪里做对、哪里做错，改进流程或标准，不只是写文档，见[项目复盘报告模板](templates/retrospective.md) | 项目 |
 | Lethal trifecta | — | 致命三件套 | 一个 AI 代理同时读得到私密数据、读外人写的内容、能往外发；凑齐了，一句藏着的话就能泄密，见[给 AI 代理划权限](../../software/how-to/agent-permissions.md) | 软件 |
-| Limit sample | — | 限度样本（极限样品） | 刚好还能接受的那一件，用来判边界；它是合格品，不是不良品 | 质量 |
+| Limit sample | — | 限度样本（极限样品） | 标着合格边界的样品。常见是刚好还能接受的那一件；有的厂另封一件刚好不能接受的，标签上写明是哪一种，见[几种样品](../../hardware/reference/quality-tools.md#first-article-samples) | 质量 |
 | Line balance | — | 平衡率（线平衡） | 各工站 CT 之和 ÷（瓶颈 CT × 工站数），越高说明等待越少 | 产线 |
 | Line stop | — | 停线 | 到了约定的不良标准就停。本手册用「连续 3 件不良，或 1 小时内累计 5 件不良，只算同一道工序、同一种不良」，实际按和客户的约定；恢复生产叫复线 | 产线 |
 | Line transfer | — | 转产 | 把产线搬到另一个工厂；要先记下原线基线，到新厂再比，见[把产线转移到海外工厂](../../hardware/how-to/line-transfer.md) | 项目 |
@@ -144,6 +153,7 @@
 | MES | Manufacturing Execution System | 制造执行系统 | 工厂记录每件产品过了哪站、结果如何的系统；设备要和它对接，接口要早谈 | 产线 |
 | MIL | Master Issue List | 问题清单（问题总清单） | 项目里所有问题的一张总表，一条一个负责人、一个日期，跟到关闭。也叫 Open Issue List；和美军标 MIL-STD 无关 | 项目 |
 | Milestone | — | 里程碑 | 对客户承诺的关键日期，如 DR、FAT、SAT | 项目 |
+| Mold insert | — | 镶件 | 模具里可以单独拆换的一块；尺寸错了可以只换它，不用重开整套模 | 产线 |
 | Monorepo | — | 单仓库 | 多个项目放在一个仓库；一次改动只动一个文件夹 | 软件 |
 | MP | Mass Production | 量产 | 正式大批量生产；宣布前先过量产准备度检查 | 项目 |
 | MRB | Material Review Board | 物料评审 | 不合格的料怎么办：退货、挑选、返工，还是让步接收；有权的人书面决定，见[物料与变更](../../hardware/reference/materials-and-changes.md) | 质量 |
@@ -151,6 +161,7 @@
 | MSL | Moisture Sensitivity Level | 湿敏等级 | 元件拆封后多久内要焊完；MSL 1 不限时，MSL 3 是 168 小时 | 产线 |
 | MTBF | Mean Time Between Failures | 平均故障间隔 | 平均跑多久坏一次，越长越好；用于能修的设备 | 产线 |
 | MTTR | Mean Time To Repair | 平均修复时间 | 坏一次平均多久修好，越短越好；旧的软件资料用它指「恢复时间」 | 产线 |
+| ndc | Number of Distinct Categories | 可区分类别数 | 量具能把产品分成几档；≥ 5 才算可接受（经验值），见[质量工具速查](../../hardware/reference/quality-tools.md#msa) | 质量 |
 | NG | No Good | 不良品 | 判定不合格的件；合格的叫 OK。亚洲工厂的说法，对英语母语的客户说 reject 或 bad part | 质量 |
 | NPI | New Product Introduction | 新产品导入 | 把新产品从设计带到能稳定量产的全过程，按 EVT、DVT、PVT、MP 分阶段 | 项目 |
 | NRE | Non-Recurring Engineering | 一次性开发费 | 开发、治具、测试程序这类只花一次的费用，通常和单价分开报；试产报废算不算在里面，报价时写清 | 项目 |
@@ -177,11 +188,13 @@
 | Ppk | Process Performance Index | 过程性能指数 | 公式像 Cpk，但 σ 用全部数据的总变差（长期），Cpk 常用组内变差（短期）；比 Cpk 低很多，说明批次、班次之间在漂 | 质量 |
 | ppm / DPPM | (Defective) Parts Per Million | 百万分之几 / 每百万件不良数 | 不良率很低时用的单位；1% = 10,000 ppm | 质量 |
 | PR | Pull Request | 合并请求 | 把一个分支的改动交上去评审，通过后合进主分支；一条线一次交一个 | 软件 |
+| Project charter | — | 立项书 | 写明为什么做、做到什么算成、多少钱、什么时候交、谁负责；批准后项目才算开始 | 项目 |
 | Prompt injection | — | 提示注入 | 外来的网页、邮件、文件里夹着指令，AI 代理可能当成命令照做；没有办法完全防住，要靠权限兜底，见[给 AI 代理划权限](../../software/how-to/agent-permissions.md) | 软件 |
 | Proto | Prototype | 原型 | EVT 之前，先做几件看想法行不行；对应软件 spike | 项目 |
 | PSW | Part Submission Warrant | 零件提交保证书 | 供应商签字声明零件符合客户要求的那一页；各级别还要交什么，见 PPAP | 质量 |
 | Punch list | — | 遗留项清单 | 验收后还没关的问题；每项要有负责人、关闭日期、关闭标准 | 项目 |
 | PVT | Production Validation Test | 生产验证测试阶段 | 用量产的设备、人和工艺小批做，证明能稳定生产；对应软件的发布候选 | 项目 |
+| QFN | Quad Flat No-lead | 方形扁平无引脚封装 | 主要焊点在芯片底下的封装，外观看不到，要靠 X 光查；侧面没爬锡不等于焊接不良 | 产线 |
 | Quality gate | — | 质量门 | 不合格就不让往下走的检查点；产线是检测站，软件是 CI | 质量 |
 | RACI | Responsible / Accountable / Consulted / Informed | 责任分配矩阵 | 每件事写清谁做（R）、谁拍板担责（A，只能一个）、先问谁（C）、事后告诉谁（I） | 项目 |
 | Ramp-up | — | 爬坡 | 从开始量产到达到计划产能的那段时间，每周盯 UPH、良率、OEE | 项目 |
@@ -202,26 +215,35 @@
 | RTY | Rolled Throughput Yield | 滚动直通率 | 各工站 FPY 相乘，即一件从头到尾每站都一次通过的比例；98% × 97% × 99% ≈ 94.1%。有的六西格玛资料按缺陷数算每站良率，不按件数，比数之前先问口径 | 质量 |
 | Rule of three | — | 三倍法则 | N 片 0 不良时，95% 置信度下不良率不高于约 3 ÷ N | 质量 |
 | Runbook | — | 运行手册 | 常见故障怎么判断、怎么处理、找谁 | 软件 |
+| Safe Launch | — | 量产初期加严控制 | 量产头一段时间多测、多检；开始前就写明看什么数据、达到什么条件可以退出 | 质量 |
+| Safety distance | — | 安全距离 | 安全光栅到危险点的最短距离：手走到危险点的时间，要比设备停下来的时间长。验收时用实测停机时间重算；ISO 13855 叫 separation distance，见[怎么算](../../hardware/reference/machine-safety.md#distance) | 产线 |
 | SAT | Site Acceptance Test | 现场验收 | 设备装到客户工厂后，用当地的人、料、环境再验一遍 | 项目 |
+| SC | Special Characteristic | 关键特性 | 做偏了会影响安全、功能或客户要求的尺寸或性能，要单独标出来、单独控制 | 质量 |
 | SCAR | Supplier Corrective Action Request | 供应商纠正措施要求 | 发给供应商的正式要求：说明根因、怎么改、怎么防再发，常要求按 8D 回复 | 质量 |
 | Scope creep | — | 范围蔓延 | 活一点点变多，日期和费用没跟着改，也没有记录 | 项目 |
 | Screw fastening | — | 锁付（锁螺丝） | 自动打螺丝，看扭力和曲线；常见不良是浮高、滑牙、漏锁 | 产线 |
 | Secret scan | — | 密钥扫描 | 扫文件和全部提交历史，找误提交的密码、密钥；仓库首次公开前必做 | 软件 |
+| Self-discharge | — | 自放电 | 电池放着不用，电也会慢慢减少；算几年寿命时要扣掉 | 产线 |
 | Separation distance | — | 安全距离（也叫 safety distance） | 光栅或双手启动按钮到危险点的最短距离，要保证设备停稳之前手到不了；用实测停机时间算，见[设备安全验收速查](../../hardware/reference/machine-safety.md#distance) | 产线 |
 | Sign-off | — | 签字认可 | 有权的人书面同意；FAT、SAT 没签字就不算过 | 项目 |
+| Sink mark | — | 缩水 | 注塑件厚的地方冷得慢，表面往里凹一块 | 质量 |
 | Skill Matrix | — | 技能矩阵 | 人 × 技能的表，标 0–4 级，看谁能独立、哪个班缺人，见[模板](templates/skill-matrix.md) | 项目 |
 | Slopsquatting | — | 抢注假包名 | AI 代理会编出不存在的软件包名，有人抢先注册同名的恶意包等你装；装新包前先查它是不是真的 | 软件 |
 | SMED | Single-Minute Exchange of Die | 快速换型 | 把换型压到 10 分钟以内的方法：先分清停机才能做的（内部作业）和不停机就能做的（外部作业），能挪到停机外的都挪出去，再缩短剩下的 | 产线 |
 | SMT | Surface Mount Technology | 表面贴装技术 | 把元件贴到电路板上再过炉焊接的工艺 | 产线 |
+| Soft tooling / Hard tooling | — | 软模 / 硬模 | 软模便宜、寿命短，试制用；硬模是量产用的模具。看 EVT、DVT 的数据前，先问零件是哪种模做的 | 产线 |
 | SOP | Standard Operating Procedure | 标准作业程序 | 一件事的标准做法。严格说 SOP 管流程（谁、何时、按什么顺序），WI 管一个工位的每个动作；产线上常混着叫 | 产线 |
 | Spare part / Wear part | — | 备件 / 易损件 | 备件是现场存着换的；易损件会磨损，要写寿命、到数就换 | 产线 |
 | SPC | Statistical Process Control | 统计过程控制 | 用控制图看过程稳不稳；先稳，再谈 Cpk | 质量 |
 | SPI | Solder Paste Inspection | 锡膏检测 | 锡膏印完、贴件之前，量每个焊盘上锡膏的体积、面积、高度和偏移，见[SMT 与测试站速查](../../hardware/reference/smt-inspection.md) | 质量 |
 | Spike | — | 技术验证 | 短期试做以验证技术路线，对应 Proto | 软件 |
+| Sponsor | Project Sponsor | 项目发起人 | 批项目、批钱的管理者；项目经理定不了的事找这个人 | 项目 |
 | SQE | Supplier Quality Engineer | 供应商质量工程师 | 管供应商来料质量的人；料有问题先找他们 | 质量 |
 | Stage gate | — | 阶段门 | 进下一阶段前的正式判断：证据够不够 | 项目 |
-| Staged rollout | — | 灰度发布（灰度放量） | 先放一部分用户，观察后再放大；开发者也说金丝雀发布（canary） | 软件 |
+| Staged rollout | — | 灰度发布（灰度放量） | 新版本先放给一部分用户，观察后再放大；开发者也说金丝雀发布（canary）。对应硬件的爬坡，不是试产 | 软件 |
 | Staging | — | 预发布环境 | 尽量和正式环境一样的测试环境，上线前先在这里验；对应硬件的 FAT / SAT | 软件 |
+| Stripped thread | — | 滑牙 | 螺纹被拧坏，螺丝锁不紧，一直空转 | 质量 |
+| T1 | — | 模具首样 | 新模具第一次试模打出来的零件；每个穴都要量 | 产线 |
 | Task card | — | 任务卡 | 交给 AI 代理的一页说明：目标、完成标准、不能碰什么 | 软件 |
 | Time to restore | — | 恢复时间 | 「失败部署恢复时间」的旧名，旧资料的 DORA 四项之一，也写成 MTTR | 软件 |
 | Token | — | 令牌 / 词元 | 两个意思：程序登录用的凭证（令牌），或模型计量文字的单位（词元，算花费用） | 软件 |
@@ -236,5 +258,5 @@
 | WI | Work Instruction | 作业指导书 | 贴在工位上，一步一图，教一个工位怎么操作。产线上也常直接叫 SOP | 产线 |
 | WIP | Work In Progress | 在制品 | 已经开始、还没做完的：线上的半成品，或打开着的 PR | 产线 |
 | Won't Fix | — | 不修 | 问题属实但决定不修，须决策人书面接受风险；不算关闭 | 项目 |
-| Working copy | git clone / git worktree | 工作副本 | 代码在硬盘上单独的一份，只给一条线用；只隔开代码，隔不开电脑上别的文件和网络，见[隔离](../../software/how-to/run-a-swarm.md#isolation) | 软件 |
+| Working copy | git clone / git worktree | 工作副本 | 代码在硬盘上单独的一份，只给一条线用。两种做法：各自克隆（clone），完全分开；工作树（worktree），几份共用一个 git 库。都只隔开代码，隔不开电脑上别的文件和网络，见[隔离](../../software/how-to/run-a-swarm.md#isolation) | 软件 |
 | Yield | — | 良率 | 良品数 ÷ 投入数；先说清算不算返工和来料不良 | 质量 |

@@ -1,6 +1,6 @@
 ---
 source: core/how-to/team-and-training.md
-source_sha: 53e9c2800f8f
+source_sha: 4cc084e55688
 description: "How a project manager trains the customer's operators and technicians so the on-site team can leave, and runs a small team of 3–8 people."
 ---
 
@@ -18,7 +18,7 @@ A PM (project manager) often leads a small team of 3–8 people (mechanical, con
 4. **Teach in four steps**, at the machine. See the table below.
 5. **Test**: a hands-on test. Fill in the [test sheet](../reference/templates/skill-matrix.md) and sign it; the customer's auditors will check it. Only people who pass may work alone.
 
-### Teaching one person: four steps
+### Teaching a new person: four steps
 
 The four steps come from TWI Job Instruction ([four-step card](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf); TWI = Training Within Industry). The examples were written for this handbook. If you only "explain → demonstrate → let them do it → correct", you have done only the two steps in the middle. The first and the last step are the easiest to miss:
 

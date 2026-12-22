@@ -1,6 +1,6 @@
 ---
 source: english/buyoff-meeting.md
-source_sha: c4d8d5f77d3a
+source_sha: 0f92615024fc
 description: "English for FAT day: report the results item by item, handle a dispute about the test method, and get a signature with conditions. Phrases and a conversation."
 ---
 
@@ -139,7 +139,7 @@ What you agreed out loud has to be in the report before the signature. Fill it i
 > | Open item | Glue width Cpk is 1.21 (50 parts). The target is 1.33. |
 > | Risk | If the Cpk stays low, the glue width may go out of spec in production |
 > | Action | Replace the nozzle and run 50 more real parts |
-> | Owner | Li, Equipment maker T |
+> | Owner | Li, Equipment Maker T |
 > | Due date | Wednesday, July 29 |
 > | Closure criteria | Cpk ≥ 1.33 on 50 real parts, and Customer A confirms by email |
 > | Until closed | The dispensing station does not ship |

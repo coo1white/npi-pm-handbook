@@ -14,6 +14,7 @@
 |---|---|---|---|
 | DR | | | |
 | FAT | | | |
+| 出货 | | | |
 | SAT | | | |
 | MP（开始量产） | | | |
 | 满产 | | | |
@@ -27,9 +28,9 @@
 ## 5. Key Metrics 关键指标（调试 / 试产 / 爬坡期）
 | 指标 | 目标 | 本周 | 上周 | 来源，时间 |
 |---|---|---|---|---|
-| UPH | 600 | | | |
-| Yield | 99.0% | | | |
-| OEE | 85% | | | |
+| UPH | | | | |
+| Yield | | | | |
+| OEE | | | | |
 | MIL Open | — | | | |
 
 ## 6. Top Issues 重点问题（≤ 3 条）
@@ -57,7 +58,7 @@
 - 延误只改预测日期，不改基线日期。改基线要走[变更](../../how-to/change-control.md)。
 - 该黄就报黄。一直报绿、最后一周变红，客户就没有时间准备了。
 
-## 填之前
+## 怎么写周报：填之前先看
 
 - **每个数字带来源和时间**，没测就写没测，不拿旧数充新数。规则见[进度报告怎么做到可核对](../../../software/how-to/verifiable-progress-report.md)。
 - **内外分开**：内部的人手、成本、和供应商的纠纷，不放进客户版。
@@ -91,8 +92,9 @@
 >
 > **4. Next week**
 >
-> - Aug 10: finish debugging the other 3 stations.
-> - Aug 11–12: run the full line for 4 hours with real parts.
+> - Aug 10: install the booster valve once CR-005 is approved.
+> - Aug 11: finish debugging the other 3 stations by 12:00, then link all 6 stations.
+> - Aug 12: run the full line for 4 hours with real parts.
 > - Aug 13–14: SAT.
 >
 > **5. Key metrics**
@@ -101,13 +103,13 @@
 > |---|---|---|---|---|
 > | UPH | 600 | Not measured on site yet | 608 at FAT | FAT report, Jul 24 |
 > | Screw torque Cpk | 1.33 | Not measured on site yet | 1.52 at FAT | FAT report, Jul 24 |
-> | Open MIL items | – | 9 (no severity A) | 12 last week | MIL export, Aug 7, 12:00 |
+> | Open MIL items | – | 9 (no class A) | 12 last week | MIL export, Aug 7, 12:00 |
 >
 > **6. Top issues**
 >
 > | Issue | Impact | Action | Owner | Due |
 > |---|---|---|---|---|
-> | MIL-031: Air pressure on site is 0.45 MPa. The line needs 0.5 MPa. | We can't start the full-line run on Aug 11. | Install a booster valve (CR-005, needs your approval) | Li Wei, Equipment Maker T | Aug 10 |
+> | MIL-031: Air pressure on site is 0.45 MPa. The line needs 0.5 MPa. | We can't start the full-line run on Aug 12. | Install a booster valve (CR-005, needs your approval) | Li Wei, Equipment Maker T | Aug 10 |
 > | MIL-032: We don't have the MES interface document. We asked for it on Jul 24. | We can't test the MES connection before SAT. | Send the document | Ken, CM F | Aug 10 |
 >
 > Open changes: 1 (CR-005). Total impact: RMB 8,000, and no delay if it is approved on time.

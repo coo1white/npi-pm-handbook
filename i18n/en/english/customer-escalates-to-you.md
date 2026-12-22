@@ -28,7 +28,7 @@ You supply Customer A. The barcode on your labels does not scan, for the third t
 
 ⭐ Learn these 3 sentences first.
 
-### 1. Listen to the end first, then repeat the impact
+### 1. The customer is angry: listen to the end first, then repeat the impact { #1-listen-to-the-end-first-then-repeat-the-impact }
 
 For the first minute or two, only listen and take notes. When they stop, first repeat the impact, then apologize, and only then explain your plan.
 

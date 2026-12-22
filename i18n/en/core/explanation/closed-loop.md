@@ -1,6 +1,6 @@
 ---
 source: core/explanation/closed-loop.md
-source_sha: d9ce9e6b6d41
+source_sha: 5fb2b65d6187
 description: "Why project issues get found and discussed but never closed, the five steps an issue must go through to count as closed, and a three-question test."
 ---
 
@@ -14,6 +14,8 @@ An issue is closed only when it has gone through all five steps:
 
 ```mermaid
 flowchart LR
+  accTitle: Five steps to close an issue
+  accDescr: From left to right: find and record it → analyze and find the root cause → act and put the action in place → verify with data that it works → standardize, so it no longer depends on someone remembering
   A[Find<br>record it] --> B[Analyze<br>find the root cause]
   B --> C[Act<br>put the action in place]
   C --> D[Verify<br>data shows it works]
