@@ -11,9 +11,9 @@ options:
   D: Assign the topic to the parking team
 answer:
 - B
-explanation: park = 先搁置，之后再讨论。会议记录里要把它写进 parking lot，别让它丢了。
+explanation: park = 先搁置，之后再讨论。意思和手册里「拉回主题」那句 take it offline（放到会后单独谈）相近。会议记录里要把它写进 parking lot（待议清单），别让它丢了。
 followup: How do you make sure parked topics don't get lost?
 pages:
 - core/reference/english-phrases.md
 source: handbook
-status: 待校验
+status: 已校验

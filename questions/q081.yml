@@ -11,10 +11,10 @@ options:
   D: Say nothing and wait
 answer:
 - C
-explanation: 先问清楚对方担心哪一点，再给替代方案。直接妥协或者直接反驳都没解决问题。
+explanation: 先问清楚对方担心哪一点，再给替代方案。直接妥协（A）、直接反驳（B）或者不说话（D）都没解决问题。
 followup: Rephrase it more briefly, for a quick hallway chat.
 pages:
 - core/how-to/english-customer-meeting.md
 - core/reference/english-phrases.md
 source: handbook
-status: 待校验
+status: 已校验

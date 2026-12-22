@@ -8,5 +8,6 @@ reference: 参考要点：先承认问题和对方的感受，不辩解、不甩
 followup: 如果客户说的情况不完全属实，你什么时候、怎么纠正？
 pages:
 - core/how-to/english-customer-meeting.md
+- hardware/how-to/handle-line-abnormality.md
 source: handbook
-status: 待校验
+status: 已校验
