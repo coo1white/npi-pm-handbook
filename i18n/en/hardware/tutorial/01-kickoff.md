@@ -1,29 +1,29 @@
 ---
 source: hardware/tutorial/01-kickoff.md
-source_sha: 5653701a8c0a
+source_sha: e57f83f607b1
 ---
 
 # 1. Kickoff and requirements
 
-**Goal**: take the customer's spoken, scattered requests and turn them into a specification that **both sides sign and that can be used for acceptance**. Every later dispute goes back to this document.
+**Goal**: take the customer's spoken, scattered requests and turn them into a specification that **both sides sign and that can be used for acceptance**. In every later dispute, both sides will go back to this document.
 
 ## What happened on the Falcon line at this step
 
-Customer A's equipment engineer sent an ERS (Equipment Requirement Specification) and a 3D model of the product, and asked for a concept and a price within two weeks. The ERS said UPH (units per hour) 600 and yield 99%. It did not say anything about incoming-material tolerances, changeover time, or how to connect to the MES (manufacturing execution system).
+Customer A's equipment engineer sent an ERS (equipment requirement specification) and a 3D model of the product, and asked for a concept and a price within two weeks. The ERS said UPH (units per hour) 600 and yield 99%. It did not say anything about incoming-material tolerances, changeover time, or how to connect to the MES (manufacturing execution system).
 
-## What the PM does
+## What the PM (project manager) does
 
 1. **Break down the requirements**: read the ERS line by line and mark each line "clear / vague / missing". Put the vague and missing items into a **Q&A list** and send it to the customer to confirm.
-2. **Set the acceptance criteria**: Is UPH calculated from the theoretical CT (cycle time), or measured in a continuous 4-hour run? Does yield count defects from incoming material? How many samples for CPK (process capability index)? **If these are not written down at kickoff, there will be an argument at acceptance.**
+2. **Set the acceptance criteria**: Is UPH calculated from the theoretical CT (cycle time), or measured in a continuous 4-hour run? Does yield count defects from incoming material? How many samples for Cpk (process capability index)? **If these are not written down at kickoff, there will be an argument at acceptance.**
 3. **Kickoff meeting**: get mechanical, controls, vision, process, purchasing and quality aligned. Make clear each person's deliverables and their first milestone.
-4. **Set up the basic project files**: the project master schedule (milestone level), the MIL (Master Issue List), the contact list (RACI: Responsible / Accountable / Consulted / Informed), and the weekly report template.
+4. **Set up the basic project files**: the project master schedule (milestone level), the MIL (master issue list), the contact list (RACI: Responsible / Accountable / Consulted / Informed), and the weekly report template.
 5. **Register risks**: make the first version of the risk list. It must include at least technical risks (new processes, accuracy at its limit), delivery risks (long-lead parts), and commercial risks (payment milestones).
 
 ## Deliverables
 
 - [ ] Line-by-line reply to the ERS (Compliance Matrix: for each line, write "meets / partly meets / does not meet + explanation")
 - [ ] Q&A list and the customer's replies
-- [ ] Draft acceptance criteria (definitions and test methods for UPH, yield, CPK, GR&R (gauge repeatability & reproducibility) and OEE (overall equipment effectiveness))
+- [ ] Draft acceptance criteria (definitions and test methods for UPH, yield, Cpk, GR&R (gauge repeatability & reproducibility) and OEE (overall equipment effectiveness))
 - [ ] Project master schedule v0.1 (see [Build a project schedule](../../core/how-to/build-schedule.md))
 - [ ] Project organization and RACI
 - [ ] Risk list v0.1
@@ -32,7 +32,7 @@ Customer A's equipment engineer sent an ERS (Equipment Requirement Specification
 
 !!! warning "Common traps"
     - **Spoken promises never put on paper**: when sales says "no problem", the PM must follow up until it is in writing.
-    - **UPH is not clearly defined**: a theoretical CT of 6 s is not the same as a measured UPH of 600. You must also take off loading and unloading waits, material changes and alarm stops. Write the acceptance as "continuous 4 h, with uptime counted at X%".
+    - **UPH is not clearly defined**: a theoretical CT of 6 s is not the same as a measured UPH of 600. You must also subtract loading and unloading waits, material changes and alarm stops. At 85% OEE, a line with a CT of 6 s makes only about 510 good parts per hour. The Falcon line wrote it as "measured over 4 consecutive hours, good parts ÷ 4 ≥ 600", then worked backward to a design CT ≤ 5.1 s. See the [worked example](../reference/metrics.md#uph-oee-example).
     - **Nobody owns incoming-material tolerances**: however accurate the equipment is, out-of-tolerance material ruins the result. In the ERS reply, write: "Incoming material must meet the drawing tolerances. Out-of-tolerance parts are not counted in yield."
     - **Site conditions are ignored**: voltage, air pressure, floor load, cleanliness, network. Ask early, especially for overseas factories.
 
@@ -40,4 +40,4 @@ Customer A's equipment engineer sent an ERS (Equipment Requirement Specification
 
 1. What goes into each row of the ERS Compliance Matrix?
 2. Why must the UPH test method be set at kickoff? Give one example of what goes wrong if it is not.
-3. Which three kinds of risk must the first version of the risk list include at least?
+3. What three kinds of risk must the first version of the risk list cover, at a minimum?

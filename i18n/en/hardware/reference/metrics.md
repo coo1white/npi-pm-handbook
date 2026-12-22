@@ -1,6 +1,7 @@
 ---
 source: hardware/reference/metrics.md
-source_sha: 789b2853ba7f
+source_sha: 7a9ee73f26ec
+description: "Quick reference for production-line metrics: CT, takt time, UPH, yield, OEE, Cpk and more, with definitions, formulas and worked examples."
 ---
 
 # Metrics quick reference
@@ -10,10 +11,11 @@ source_sha: 789b2853ba7f
 | Metric | Definition | Formula / notes |
 |---|---|---|
 | CT (Cycle Time) | The time between two finished products | Line CT = CT of the slowest station (the bottleneck) |
-| UPH (Units Per Hour) | Output per hour | Theoretical UPH = 3600 / CT; measured UPH must subtract downtime and waiting |
+| Takt time | How often the customer needs one product | 3600 ÷ target UPH. The design CT must be shorter than this |
+| UPH (Units Per Hour) | Output per hour | Theoretical UPH = 3600 / CT; measured UPH = actual output ÷ actual time, so downtime and waiting are already included. The contract must state whether only good parts count, or all parts |
 | Line balance rate | Whether the load is even across stations | Sum of all station CTs ÷ (bottleneck CT × number of stations) |
 
-Example: CT 6 s → theoretical UPH 600. With 90% uptime, measured UPH is about 540.
+A CT of 6 s only tells you that the **theoretical** UPH is 600. The measured UPH will always be lower. For how to convert one to the other, see the [worked example](#uph-oee-example) below.
 
 ## Efficiency
 
@@ -21,33 +23,100 @@ Example: CT 6 s → theoretical UPH 600. With 90% uptime, measured UPH is about 
 
 | Factor | Formula | Example losses |
 |---|---|---|
-| Availability | Actual run time ÷ planned production time | Breakdowns, changeover, material change, waiting for material |
-| Performance | (Theoretical CT × total output) ÷ actual run time | Minor stops, reduced speed |
-| Quality | Good parts ÷ total output | Defects, rework |
+| Availability | Actual run time ÷ planned production time | Breakdowns, changeover, changing material, waiting for material |
+| Performance | (Theoretical CT × total output) ÷ actual run time. For theoretical CT, use the design CT, not the takt time | Minor stops, reduced speed |
+| Quality | Parts that are good the first time ÷ total output. Parts that pass only after rework do not count as good[^oee] | Defects, rework |
 
-Example: availability 92% × performance 95% × quality 99% ≈ 86.5%. For 3C (consumer electronics) automation lines, the acceptance target is often around 85% (a rule of thumb; the contract decides).
+For 3C (consumer electronics) automation lines, the acceptance target is often around 85% (a rule of thumb; the contract decides).
+
+### Worked example: how CT, UPH and OEE connect {#uph-oee-example}
+
+When you multiply the three factors, the middle terms cancel out. Two useful formulas are left:
+
+- OEE = theoretical CT × good parts ÷ planned production time
+- Good-part UPH = theoretical UPH × OEE
+
+**First, work backward to the design CT.** The Falcon line's contract requires a measured good-part UPH ≥ 600 and OEE ≥ 85%:
+
+- Takt time = 3600 ÷ 600 = 6.0 s
+- Design CT = 6.0 × 85% = **5.1 s**; theoretical UPH = 3600 ÷ 5.1 ≈ 706
+- If the design CT is only 6.0 s, then at 85% OEE the good-part UPH is only 600 × 85% = 510. The two targets cannot both be met
+
+**Then check it with the data from one shift.** Planned production 480 min, downtime 36 min, total output 4,920 parts, 4,880 of them good the first time:
+
+| Item | Calculation | Result |
+|---|---|---|
+| Availability | (480 − 36) ÷ 480 | 92.5% |
+| Performance | 5.1 × 4,920 ÷ (444 × 60) | 94.2% |
+| Quality | 4,880 ÷ 4,920 | 99.2% |
+| OEE | Multiply the three, or 5.1 × 4,880 ÷ (480 × 60) | 86.4% |
+| Good-part UPH | 4,880 ÷ 8, or 706 × 86.4% | 610 |
+
+!!! warning "Two common mistakes"
+    - **Using the takt time as the theoretical CT**: with 6.0 s, the data above gives a performance of 110.8% and an OEE of 101.7%. When performance is above 100%, the theoretical CT is most likely set too long[^oee].
+    - **Using a 4-hour UPH run in place of OEE**: a short continuous run can prove UPH, but it does not show changeovers or occasional breakdowns. Measure OEE shift by shift over many days in a row, and write the number of days into the contract.
 
 ## Quality
 
 | Metric | Definition |
 |---|---|
-| Yield | Good parts ÷ parts put in |
-| FPY (First Pass Yield) | Share of good parts that pass the first time, without rework. With several stations = the product of each station's FPY |
-| False reject rate (overkill) | Share of good parts judged NG (no good); costs capacity and money |
-| Escape rate (underkill) | Share of defective parts judged OK; **affects the customer**; usually required to be 0 |
-| DPPM | Defective parts per million |
+| Yield | Good parts ÷ parts put in. State whether parts that pass after rework count. If they do, it is called final yield |
+| FPY (First Pass Yield) | Parts that pass the first time, without rework ÷ parts put in. Multiply the FPY of all the stations together and you get the RTY (Rolled Throughput Yield) of the whole line |
+| Overkill rate (false reject rate) | Share of good parts judged NG (no good); costs capacity and money. First state whether you divide by the number of good parts or by all parts inspected |
+| Escape rate (underkill) | Share of defective parts judged OK, divided by the actual number of defective parts; **affects the customer**; usually required to be 0. For how to verify it, see [below](#escape-zero) |
+| DPPM (Defective Parts Per Million) | Number of **defective parts** in every million parts. A part with three defects still counts as one |
+
+Example: 1,000 parts go in, 980 pass the first time, 15 pass after rework, 5 are scrapped. FPY = 98.0%, final yield = 99.5%. To calculate OEE, use 98.0%. If you report only 99.5%, nobody sees the capacity that rework uses up.
+
+### How to verify an escape rate that is "required to be 0" {#escape-zero}
+
+A limited sample cannot prove that the escape rate equals 0. It can only prove that it is **below a certain value**. If you test n parts known to be defective and not one escapes:
+
+n = ln(1 − confidence level) ÷ ln(1 − upper limit of the escape rate), rounded up[^zero]
+
+| To prove that the escape rate is no more than | 90% confidence | 95% confidence |
+|---|---|---|
+| 5% | 45 parts | 59 parts |
+| 1% | 230 parts | 299 parts |
+| 0.1% | 2,302 parts | 2,995 parts |
+
+- **Write it in the report like this**: "59 known defective parts, 0 escapes; escape rate ≤ 5% at 95% confidence". Do not write only "0 escapes".
+- **If even 1 part escapes, this table no longer applies**: find the cause and fix it first, then test a full new round.
+- **Calculate each defect type separately**: 59 parts that all have broken glue beads say nothing about whether glue overflow will escape.
+- **Testing one part 10 times is not the same as testing 10 parts**: repeated tests only show whether the inspection is stable.
+- When you cannot collect several hundred samples for a high-risk defect, do not rely on inspection alone. Add mistake-proofing or a second check.
 
 ## Process capability and measurement
 
 | Metric | Definition | Common requirement (rule of thumb) |
 |---|---|---|
-| CPK (Process Capability Index) | How well the process stays within specification, taking off-center into account. CPK = min(USL − μ, μ − LSL) ÷ 3σ | ≥ 1.33; key dimensions ≥ 1.67 |
-| CPK sample size | — | Commonly ≥ 30 parts; the customer may ask for 50 or 125 |
-| GR&R (Gauge Repeatability & Reproducibility) | Variation of the measurement system itself, as a share of the tolerance | < 10% acceptable; 10–30% depends on the case; > 30% not acceptable |
+| Cpk (Process Capability Index) | How well the process stays within specification, taking into account how far it is off center. Cpk = min(USL − μ, μ − LSL) ÷ 3σ | ≥ 1.33; key dimensions ≥ 1.67 |
+| Cpk sample size | The smaller the sample, the less accurate the calculated Cpk | Commonly ≥ 30 parts; the customer may ask for 50 or 125; the NIST handbook suggests ≥ 100 in general for capability studies[^cpk] |
+| GR&R (Gauge Repeatability & Reproducibility) | Variation of the measurement system itself, as a share of the **tolerance** or of the **total variation**; the report must state which one | < 10% acceptable; 10–30% depends on the case; > 30% not acceptable |
 | MTBF | Mean Time Between Failures | Agreed in the contract |
 | MTTR | Mean Time To Repair | Agreed in the contract |
 
 (USL / LSL: upper / lower specification limit; μ: mean; σ: standard deviation.)
 
+**How much the Cpk sample size matters.** With the same measured Cpk = 1.33, at one-sided 95% confidence, you can only guarantee that the true value is no lower than:
+
+| Sample size | 30 | 50 | 125 |
+|---|---|---|---|
+| Lower limit of Cpk | 1.03 | 1.10 | 1.18 |
+
+Exactly 1.33 from 30 parts is not safe. With only 30 parts, you need to measure about 1.71 to guarantee a true value of at least 1.33. If you cannot reach that, add samples.
+
+**Which share to use for GR&R depends on what the gauge is for**[^grr]:
+
+- **Judging pass / fail** (final inspection, AOI (automated optical inspection) of glue width): use the share of the tolerance (%Tolerance) = 6σ of the measurement ÷ (USL − LSL)
+- **Watching process variation** (SPC (statistical process control), Cpk, DOE (design of experiments)): use the share of the total variation (%Study Variation) = σ of the measurement ÷ total σ
+
+Example: the tolerance band is 0.10 mm wide, σ of the measurement = 0.0016 mm, total σ = 0.005 mm. Share of the tolerance: 9.6%, so the gauge can be used to judge pass / fail. Share of the total variation: 32%, so it cannot be used for SPC. One gauge, two conclusions.
+
 !!! note
     The values in these tables are common rules of thumb in the industry. The customer's specifications and the contract decide.
+
+[^oee]: For the definitions, see [OEE.com: Calculating OEE](https://www.oee.com/calculating-oee/): good parts are parts that pass the first time, without rework; performance should not be above 100%, and if it is, the theoretical CT is most likely set wrong.
+[^zero]: This is the zero-failure sampling formula. For a worked example (escape rate 1%, 95% confidence → 299 parts), see [Pocket Stats: Sample size for pass-fail tests](https://processexcellencenetwork.com/lean-six-sigma-business-performance/columns/pocket-stats-part-3-sample-size-for-pass-fail-test). It assumes that the samples are independent of each other and represent the defects in mass production.
+[^cpk]: For the approximate formula of the confidence limit and the sample size advice, see [NIST/SEMATECH e-Handbook 6.1.6](https://itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm). Lower limit in the table = Cpk − 1.645 × √(1/(9n) + Cpk²/(2(n − 1))).
+[^grr]: For what each of the two shares is used for, see [Minitab: interpreting the results of a crossed gage R&R study](https://support.minitab.com/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/how-to/gage-study/crossed-gage-r-r-study/interpret-the-results/all-statistics-and-graphs). The 10% / 30% limits apply to both shares; see the [Minitab Blog](https://blog.minitab.com/en/quality-data-analysis-and-statistics/how-to-interpret-gage-output-part-2).

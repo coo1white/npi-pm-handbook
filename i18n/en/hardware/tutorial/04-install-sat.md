@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/04-install-sat.md
-source_sha: a1db4d1fe582
+source_sha: b8bd497cca2c
 ---
 
 # 4. Site installation and site acceptance test (SAT)
@@ -9,21 +9,21 @@ source_sha: a1db4d1fe582
 
 ## What happened on the Falcon line at this step
 
-The equipment arrived at CM F's overseas factory (CM: contract manufacturer). The air pressure on site was only 0.45 MPa (we designed for 0.5). The network needed approval from the customer's IT team. The interface document for connecting to the MES (manufacturing execution system) had not been sent after two weeks. The customer's line manager speaks only English.
+The equipment arrived at the overseas factory of CM F (the contract manufacturer). The air pressure on site was only 0.45 MPa (we designed for 0.5). The network needed approval from the customer's IT team. After two weeks, the customer still had not sent the interface document for connecting to the MES (manufacturing execution system). The customer's production line manager speaks only English.
 
-## What the PM does
+## What the PM (project manager) does
 
-1. **Pre-entry checklist**: visas, work permits, tools, spare parts, confirmation of site conditions (power, air, floor, network, cleanliness), and training on the customer's site rules.
+1. **Pre-entry checklist**: visas, work permits, tools, spare parts, confirmation of site conditions (power, air, floor, network, cleanliness; get the customer's measured values in writing), and training on the customer's site rules.
 2. **Installation plan**: unload → move into position → level → connect power and air → re-debug each machine on its own → link the machines → run with material. Estimate the hours for each step and plan it day by day.
 3. **Handle differences in site conditions**: when something does not match what was agreed (such as air pressure), **tell the customer in writing first**. At the same time, give a temporary solution (add a booster valve). Write down clearly who pays and who is responsible.
-4. **Daily site report**: what was done today, issues, the plan for tomorrow, and what support is needed from the customer. In Chinese and English, or in English.
-5. **Run the SAT**: run against the acceptance criteria and confirm the data with the customer on the spot. Sign.
+4. **Daily site report**: what was done today, issues, the plan for tomorrow, and what support is needed from the customer. Write it in both Chinese and English, or in English only.
+5. **Run the SAT**: run against the acceptance criteria and confirm the data with the customer on the spot. Then get the report signed.
 
 ## Deliverables
 
 - [ ] Pre-entry preparation checklist
 - [ ] Installation plan and daily site reports
-- [ ] Site-condition difference confirmation form
+- [ ] Confirmation form for differences in site conditions
 - [ ] SAT report (customer signature)
 - [ ] Training records; handover of the operation and maintenance manuals
 

@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/index.md
-source_sha: 1e30b6de44b1
+source_sha: 270399504290
 ---
 
 # Tutorial: walk through NPI with the Falcon line
@@ -16,18 +16,19 @@ This section uses one **fictional project** to walk through the whole NPI (New P
 | End customer | Customer A (a consumer-electronics brand) |
 | User | CM F (Customer A's contract manufacturer for assembly). The equipment is installed in CM F's overseas factory. |
 | Product | Phone mid-frame assembly: screw fastening + glue dispensing + pressure holding + AOI (automated optical inspection) of appearance |
-| Full line | Loading → screw fastening ×2 → dispensing → pressure holding → AOI → unloading / NG sorting, 6 stations |
-| Targets | UPH (units per hour) ≥ 600 (CT, cycle time, ≤ 6 s), FPY (first pass yield) ≥ 99.0%, OEE (overall equipment effectiveness) ≥ 85%, CPK (process capability index) ≥ 1.33 |
-| Quantity | First batch of 4 lines; ramp up to full output within 6 weeks of mass production |
+| Full line | Loading → screw fastening (two screwdriver bits) → dispensing → pressure holding → AOI → unloading / NG (no good) sorting, 6 stations |
+| Targets | Good-part UPH (units per hour) ≥ 600 (measured over 4 consecutive hours), OEE (overall equipment effectiveness) ≥ 85%, FPY (first pass yield) ≥ 99.0%, Cpk (process capability index) ≥ 1.33 |
+| Design CT (cycle time) | ≤ 5.1 s (theoretical UPH about 706). Do not design to 6 s; for the calculation, see the [metrics quick reference](../reference/metrics.md#uph-oee-example) |
+| Quantity | First batch of 4 lines; mass-production ramp-up to full output within 6 weeks |
 | Key milestones | DR (design review) week 3 · FAT (factory acceptance test) week 10 · shipment week 11 · SAT (site acceptance test) week 14 · mass production week 16 |
 
 ## Seven steps
 
-1. [Kickoff and requirements](01-kickoff.md): turn what the customer says into a specification you can accept against
-2. [Design review and DFM](02-design-review.md): can it be done, what does it cost, and where must the product change
+1. [Kickoff and requirements](01-kickoff.md): turn what the customer says into a specification that can be used for acceptance
+2. [Design review and DFM](02-design-review.md): can it be done, what does it cost, and where must the product change (DFM: design for manufacturing)
 3. [Build and FAT](03-build-fat.md): bring out every problem in your own factory
 4. [Site installation and SAT](04-install-sat.md): move to the customer's site and prove it again
-5. [Trial run validation](05-trial-run.md): support the customer's build and run with real material
+5. [Trial run validation](05-trial-run.md): support the customer's build (a trial production run) and run with real material
 6. [Mass-production ramp-up](06-ramp.md): from "it runs" to "it runs stably", from 300 UPH to 600 UPH
 7. [Close-out and review](07-closeout.md): hand over, get paid, and keep the lessons
 

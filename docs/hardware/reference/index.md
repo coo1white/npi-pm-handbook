@@ -4,13 +4,13 @@
 
 ## 产线专用
 
-- [指标速查](metrics.md)：UPH、CT、OEE、FPY、CPK、GR&R 的公式和经验值
+- [指标速查](metrics.md)：UPH、CT、OEE、FPY、Cpk、GR&R 的公式和经验值
 - [质量工具速查](quality-tools.md)
 - [SMT 与测试站速查](smt-inspection.md)
 - [物料与变更管理速查](materials-and-changes.md)
 - [行业标准速查](standards.md)：IPC、AIAG、JEDEC 等，题库里引用的标准都在这里登记
 - [SOP 作业指导书模板](templates/sop.md)
-- [检查表](checklists/index.md)：技术方案检讨、FAT/SAT 验收、量产准备度
+- [检查表](checklists/index.md)：技术方案检讨、FAT/SAT 验收、量产准备度、转产
 
 ## 共享内核里常用的
 
