@@ -1,0 +1,19 @@
+id: q012
+source_sha: d010771fe6a1
+source_answer: [B]
+stem: >-
+  In the standard AIAG Control Plan format, which of the items below is not one of its columns, but is written in a
+  different document?
+options:
+  A: Product and process characteristics, with the specification and tolerance of each
+  B: The severity score, occurrence score and AP (action priority) level of each failure mode
+  C: What each characteristic is measured with, how many pieces are checked each time, and how often
+  D: Who responds, and how, when a characteristic is out of specification or the process is out of control
+explanation: >-
+  The severity and occurrence scores and the AP level are written in the PFMEA, where they show which risks are large.
+  The Control Plan then says how those risks are controlled on the line, so B is right. A, C and D are all columns of
+  the Control Plan. A is what to control and to what limits. C is the measurement method, the sample size and the
+  sampling frequency. D is the reaction plan. Without it, an operator who measures a part out of tolerance does not
+  know whether to stop the line or quarantine the parts. The two documents work together, so when the PFMEA changes,
+  go through the Control Plan as well.
+followup: How do the PFMEA, the Control Plan and the SOP work together?

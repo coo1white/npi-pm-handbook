@@ -1,0 +1,19 @@
+id: q034
+source_sha: 4d6b90a2a395
+source_answer: [D]
+stem: >-
+  For high-speed boards with PCIe Gen5/Gen6 or 112G/224G SerDes, the signals must run at full speed without errors.
+  What is the most important thing to control at PCB level?
+options:
+  A: 'Routing density: use the finest lines and spaces, route every chip fan-out, and pass the electrical test for opens and shorts'
+  B: 'Copper thickness and heat: use thicker copper for the maximum current. A cooler board keeps the signals stable'
+  C: 'Warpage and flatness: large boards bend easily in reflow, so first make sure that every BGA joint is soldered well'
+  D: 'Signal integrity: use low-loss laminates, remove via stubs by backdrilling, and control and measure the impedance'
+explanation: >-
+  D is right. The faster the signal, the more of it is lost in the laminate, and via stubs and sudden impedance
+  changes also cause reflections. So you choose low-loss laminates, backdrill, control the impedance, and measure it
+  by TDR on a test coupon made on the same panel. A only makes sure that everything is connected. A board that
+  passes the electrical test can still have bit errors at high speed, and very fine lines lose even more signal. B
+  is about power supply and temperature, and does not solve reflection or loss. C is about soldering yield. Good
+  solder joints do not mean that the signals are good.
+followup: How is incoming inspection different for high-speed boards and ordinary boards?

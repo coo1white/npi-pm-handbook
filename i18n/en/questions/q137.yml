@@ -1,0 +1,22 @@
+id: q137
+source_sha: 9ba152d4240a
+source_answer: [A, C]
+stem: >-
+  You are reviewing four PRs handed back by AI agents. All of them have run CI on the latest main branch and are all
+  green. Each summary says "all completion criteria met" and gives evidence. Going only by the extra information
+  below, which ones must you send back for changes instead of merging now? (Choose 2)
+options:
+  A: The task card only asks for a fix to the export date. The PR also rearranges the settings page along the way. It is well done and comes with tests
+  B: The "uncertain" section of the summary contains only the word "none". All the other sections are very specific and come with evidence
+  C: Item 6 of the summary says "resolved 1 conflict during rebase". It does not say where, or which side was kept
+  D: A new function is written in a different style from what you are used to and reads a little awkwardly, but the format check and the unit tests all pass
+explanation: >-
+  CI has already checked what machines can check. People look at intent, scope and conflicts. A must change: the
+  settings page is not on the task card. Once it is merged, you cannot review it or roll it back on its own, so split
+  it out and open a separate card. C must change: resolving a conflict can overwrite someone else's changes, and CI
+  will not always notice. The first line of the summary must say where the conflict was and which side was kept. Next
+  time, the agent should stop and report when a conflict appears, not resolve it by itself. B does not need to go
+  back: a clear "none" in the "uncertain" section counts as an answer. Only an empty section is not acceptable. D does
+  not need to go back: your personal habits are not a requirement on the task card, and sending changes back and forth
+  over them only uses up review time.
+followup: The settings page change in A really is good. How do you get it through the process without holding up the export fix?

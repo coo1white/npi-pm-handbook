@@ -5,13 +5,13 @@ difficulty: 基础
 lang: en
 stem: 'Customer email: "Please advise the root cause and CA by EOD." What do they want?'
 options:
-  A: Advice on whether a root cause analysis is needed
-  B: A meeting to give advice on the case
-  C: The root cause and CA by the end of design
-  D: The root cause and corrective action by the end of the day, usually in the sender's time zone
+  A: Your advice on whether they need a root-cause analysis today
+  B: The root cause and corrective action, by the end of their day
+  C: The root cause and a cost analysis, by the end of their day
+  D: The root cause and corrective action, by the end of the design phase
 answer:
-- D
-explanation: CA = corrective action，EOD = end of day，通常按发件人的时区算。
+- B
+explanation: CA = corrective action（纠正措施），EOD = end of day（当天下班前），通常按发件人的时区算，有时差就先确认是哪边的几点。A 的误会出在 advise：邮件里 Please advise 是「请告知」，不是请你给建议；C 把 CA 猜成了 cost analysis，和根因一起出现时 CA 指纠正措施；D 把 EOD 的 D 猜成了 design，会让你以为还有好几周。
 followup: 如果今天给不出根因，你怎么回？
 standards:
 - 8D

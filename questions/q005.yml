@@ -3,15 +3,15 @@ dim: comms
 type: single
 difficulty: 基础
 lang: en
-stem: 'The customer asks in a meeting: "Are we ready for PVT?" Your honest view is: mostly yes, but one test fixture is still under validation. Which answer is best?'
+stem: 'The customer asks in a meeting: "Are we ready for PVT?" You know the facts: everything is ready except one functional test fixture, which should finish validation this Friday. If it slips, you can test on the old, already approved fixture and still keep the build date. Which answer is best?'
 options:
-  A: '"Yes, we are ready. Everything is on track."'
-  B: '"Not yet. The fixture is not ready, so we may need to delay."'
-  C: '"We are ready with one exception: the functional test fixture is still in validation. We expect to close it by Friday. If it slips, the backup plan is to run that test offline on the old fixture, which keeps the build date."'
-  D: '"I need to check with the engineering team and come back to you."'
+  A: '"Yes, we are ready. The line, the materials and the operators are all in place, and we are fully on track for the build date."'
+  B: '"Not yet. The functional test fixture is still in validation, so I suggest we push back the PVT date until it is fully released."'
+  C: '"Let me check the fixture status with the engineering team first, and I will get back to you with a full answer by noon tomorrow."'
+  D: '"Yes, with one exception: a test fixture is still in validation, due Friday. If it slips, we''ll use the old one and keep the date."'
 answer:
-- C
-explanation: 结构：结论 + 例外 + 日期 + 备案。
+- D
+explanation: 先给结论，再说唯一的例外、完成日期和备用方案，客户一听就知道 build 日期保得住。A 错在把没验完的治具藏起来，周五一旦没过，你之前说的话就都要打折扣。B 错在过度悲观：旧治具能顶上，没有理由推迟，会让客户白白改计划。C 这句话适合你真的不清楚的时候用；现在情况、日期和备用方案你都知道，再说「回去问问」只显得你没掌握项目。
 followup: 不看稿，用嘴把这段说出来。
 pages:
 - core/how-to/english-customer-meeting.md

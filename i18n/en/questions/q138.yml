@@ -1,0 +1,22 @@
+id: q138
+source_sha: 6e0a150ea485
+source_answer: [D]
+stem: >-
+  You are moving three old repositories into a monorepo, one at a time. The first is the website. The baseline is
+  recorded, the code has been moved together with its commit history, and CI in the new place has just gone all green,
+  but nothing has been released from the new place yet. A developer asks what to do with the old repository. What is
+  the next step?
+options:
+  A: Make the old repository read-only today. CI is all green, so the new place works, and with two places open, people easily change the wrong one
+  B: Keep both the old and the new place open for changes, sync the old repository's commits over once a week, and close it after a stable month
+  C: Move the other two repositories in as well while the steps are still fresh in everyone's mind, then do one practice release for all three projects at the end
+  D: First do one full build and a practice release from the new place, and update the links in the docs. Then make the old repository read-only
+explanation: >-
+  A fully green CI run only shows that the code passes the checks. It does not show that you can release from the new
+  place. Deployment permissions, secrets and the paths in the release scripts often fail only at the release step. So
+  do a practice release first, and close the old repository only after it passes. A closes it too early. If the
+  practice release fails, there is no working old repository to go back to. B lets both sides change. They soon stop
+  matching, and nobody can say which one is right. C validates all three together. If something goes wrong, you cannot
+  tell which move broke it, and you would have to move all three back together. After the old repository is read-only,
+  do not delete it right away either. Keep it for a while so that you can look things up.
+followup: The practice release fails. What state should the old repository be in at that point? How do you decide whether to go back or keep fixing?

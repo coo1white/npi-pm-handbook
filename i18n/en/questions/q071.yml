@@ -1,0 +1,19 @@
+id: q071
+source_sha: 106d8731f050
+source_answer: [A, B, D]
+stem: >-
+  (Choose 3) For equipment cost-down, which of these approaches usually work and keep the risk under control?
+options:
+  A: 'Standardize: use common modules for similar mechanisms, and reduce the types and number of custom parts'
+  B: 'Reuse: carry over mechanisms and programs proven on the last project, and then check the differences'
+  C: 'Substitute: put a cheaper, new sensor model on the key inspection station first, and watch the false-call rate during mass production'
+  D: 'Move earlier: in the DFM phase, push for a product design that is easier to automate, and reduce the number of stations'
+explanation: >-
+  A, B and D all save money in the design phase, with solutions that are mature or can be reviewed in advance. The
+  earlier you do it, the cheaper it is. A reduces custom parts, which saves on design, purchasing and spares. B reuses
+  proven work, so you avoid detours in debugging and only have to check carefully what is different on the new
+  product. D makes the product easier to build. One station fewer means one full set of equipment fewer, though the
+  customer has to decide on any product change. C is wrong because it changes a component on a key inspection station
+  without validation, so mass production becomes the experiment. One escape can lead to a customer complaint that
+  costs far more than you saved. Cheaper parts are fine, but validate them first.
+followup: How would you negotiate with the customer about sharing the savings from a cost-down proposal?

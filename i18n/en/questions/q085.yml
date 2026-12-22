@@ -1,0 +1,16 @@
+id: q085
+source_sha: 5fdaef45e9b5
+stem: >-
+  Open question: talk about an FA/8D report you wrote: the problem, the root cause, the actions, and how you proved
+  that the actions worked.
+reference: >-
+  Scoring points (1 point each, 5 points in total): ① The problem description has data: what the defect is, how many
+  units, the rate, which station, and when it was found. ② Containment first: how much you quarantined and inspected
+  100%, and what you found. ③ Two root causes: the occurrence cause (why the defect was made) and the escape cause
+  (why it was not detected), each with evidence. ④ The actions change the system behind the root cause
+  (mistake-proofing, parameters, routine checks, standards), and are not "more training". You can tell temporary
+  actions from permanent ones. ⑤ Proof that they work: you can reproduce the defect, and with the action in place
+  you no longer can. Then give the data after introduction, over how many days and how many units in a row, update
+  the PFMEA, Control Plan and SOP, and check similar stations. Common ways to lose points: giving only the
+  occurrence cause and leaving out the escape cause, or using "the customer has not complained again" as proof.
+followup: How did you reproduce the root cause?

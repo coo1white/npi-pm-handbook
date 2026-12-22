@@ -1,0 +1,21 @@
+id: q156
+source_sha: 5cf660e3b59a
+source_answer: [C]
+stem: >-
+  A liquid-cooled rack (L11) has run at full load for 2 hours. The GPUs in the nodes at the top two positions
+  overheat and throttle, and the other nodes are normal. Both servers had no problem in their single-server
+  full-load tests. You swap them with two servers from the middle and run again. It is still the top two positions
+  that throttle. What do you do first?
+options:
+  A: Send the two servers that throttled first back to single-server testing, recheck their cooling, and replace the cold plates if needed
+  B: Lower the supply temperature of the coolant for the whole rack by a few degrees, so that all nodes cool down, and finish this run
+  C: 'Check the cooling at the top two positions: is the branch flow high enough, is air trapped, are the quick disconnects fully seated?'
+  D: Lower the GPU power limit for the whole rack by one step, finish the 24 hours first, and list the throttling as an open issue
+explanation: >-
+  C is right. After the swap, the problem stayed with the position and did not move with the nodes. So the cause is
+  at rack level, not in those two servers. First check the coolant that reaches these two positions. A single-server
+  test cannot show this problem; it only appears with the whole rack at full load. A checks the wrong thing, because
+  those two servers already run normally in the middle. B may stop the throttling, but the uneven flow is still
+  there, and the problem comes back at the customer's site as soon as the water is warmer. With D, a test at lower
+  power is not a full-load test, so nothing has been verified.
+followup: It turns out to be trapped air. At which step do you add which check, so that it does not happen on the next rack?

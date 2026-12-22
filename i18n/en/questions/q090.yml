@@ -1,0 +1,14 @@
+id: q090
+source_sha: 2daa571200b1
+stem: >-
+  Open question: In English, give a 1-minute weekly status update to the customer on a line that is behind schedule.
+reference: >-
+  Scoring points (1 point each, 5 points in total): ① The first sentence gives the conclusion and the new date, such
+  as "SAT will slip by one week, to the 18th." ② One sentence on the cause, without blaming others, such as "The
+  cause is a late delivery of the servo motors." ③ How you are catching up: action, owner, date, such as "To
+  recover, we've added a second shift. Our site lead will finish debugging by Friday." ④ What you need from the
+  customer and by when, such as "We need 200 sample parts from you by Wednesday." ⑤ The time of the next update,
+  such as "I'll send you the next update on Thursday afternoon." Use short sentences throughout, with numbers and
+  dates. Common ways to lose points: a long story about what happened, and the one-week delay only at the end; or
+  "we'll try our best" in place of actions and dates.
+followup: 'Now handle the customer''s follow-up: "Why didn''t you tell us earlier?"'

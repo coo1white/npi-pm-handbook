@@ -1,0 +1,18 @@
+id: q042
+source_sha: 6189ee7c5f17
+source_answer: [C]
+stem: >-
+  In a weekly call, two engineers start debating a sensor setting. The customer says: "Let's take this offline." What
+  do they mean?
+options:
+  A: Drop the topic, because it isn't worth any more time
+  B: Stop using that sensor until the setting is agreed
+  C: Talk about it after the call, with just the people involved
+  D: Write it up in the minutes so everyone on the call can comment
+explanation: >-
+  "Take this offline" = discuss it separately after the meeting with the people involved, so it does not use up
+  everyone's time. After the meeting, set up the discussion yourself, and send the conclusion by email. A: the topic
+  is not dropped, only moved to another time. If you treat it as finished, an issue gets lost. B takes the words
+  literally. You can also "take equipment offline", but here "this" is the discussion, not the sensor. D asks everyone
+  to comment, which is the opposite of "just the people involved".
+followup: What do you write in your first email after the meeting?

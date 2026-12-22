@@ -1,0 +1,19 @@
+id: q079
+source_sha: 1df43ac69152
+source_answer: [D]
+stem: >-
+  You have quarantined the suspect parts, so no more defects can get out, but the root-cause analysis is still going
+  on. How do you say this in an email to the customer?
+options:
+  A: '"The issue is closed. We''re still analyzing the root cause and will update you by Wednesday."'
+  B: '"The issue is under control, so please don''t worry. We''ll send you the root cause soon."'
+  C: '"The issue is fixed on our side. We''re still analyzing the root cause and will update you by Wednesday."'
+  D: '"The issue is contained. We''re still analyzing the root cause and will update you by Wednesday."'
+explanation: >-
+  The word is "contained": the suspect parts are quarantined and no more defects get out, but the root cause has not
+  been found yet. D states the current status clearly and gives the date of the next update. A: "closed" means the
+  issue is finished, which is not possible before the root cause is found. B: "under control" does not say what you
+  did, and "soon" is not a date, so the customer will have to chase you. C: "fixed" means it is already repaired. The
+  customer will think there is nothing left to investigate, and when they find out later that the defects were only
+  being contained, the trust is gone.
+followup: What does "containment" include in your case?

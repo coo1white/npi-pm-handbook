@@ -1,0 +1,20 @@
+id: q069
+source_sha: 86a268f74e56
+source_answer: [C]
+stem: >-
+  The total project budget (BAC) is 2,000,000 yuan. So far you have actually spent 1,200,000 yuan, and measured by
+  budgeted value, 50% of the work is done. Assume that the rest of the work continues at the current cost efficiency
+  (CPI does not change). What is the estimate at completion (EAC)?
+options:
+  A: 2,000,000 yuan
+  B: 2,200,000 yuan
+  C: 2,400,000 yuan
+  D: 3,200,000 yuan
+explanation: >-
+  Earned value EV = 2,000,000 × 50% = 1,000,000 yuan, and CPI = 1,000,000 ÷ 1,200,000 (about 0.83). The question
+  says that CPI does not change, so EAC = BAC ÷ CPI = 2,000,000 ÷ (1,000,000 ÷ 1,200,000) = 2,400,000 yuan, which is
+  400,000 yuan over budget. You can also think of it this way: the first half cost 1,200,000, so the second half
+  will cost another 1,200,000. A is the original budget and ignores what has already been overspent. B is 1,200,000
+  + 1,000,000. It assumes that the rest goes back to the budgeted efficiency, which is not what the question says. D
+  is 1,200,000 + 2,000,000, which counts the finished half a second time.
+followup: Your EAC shows an overrun. What do you do next?

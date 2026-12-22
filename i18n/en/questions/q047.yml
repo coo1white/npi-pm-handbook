@@ -1,0 +1,21 @@
+id: q047
+source_sha: 2f47dad3ebe3
+source_answer: [C]
+stem: >-
+  The issue "insufficient solder paste" was closed after the action was verified as effective in a 7-day verification
+  window. About 4 weeks later, the same defect comes back at about the same rate. What does this most likely mean, and
+  what do you do?
+options:
+  A: Try a different action. Make the stencil apertures even larger, run another 7 days, and close the issue if there are no defects
+  B: Open a new entry and start the 8D from the beginning. The original action was verified as effective, so keep that entry closed
+  C: The root cause was missed or the action did not hold. Reopen the original entry, look for change points, and review the window
+  D: The operators did not do the job properly. Find the shift with the most defects, arrange retraining, and follow up for two more weeks
+explanation: >-
+  The same defect is back at about the same rate, so either the action did not hit the root cause or it was not kept
+  up afterwards. Reopen the original entry and mark it as a recurrence. Check what changed in 5M1E before and after
+  the defect came back. Then check whether the 7-day window was too short to cover a batch change, a shift change and
+  a maintenance cycle. A is wrong because it changes the action without finding the cause, and it uses the same 7-day
+  window that already missed the problem once. B is wrong because it cuts off the history and hides the recurrence
+  rate, and "effective" is exactly the conclusion that now has to be overturned. D is wrong because it stops at people
+  without any evidence.
+followup: How long should the verification window be? What do you base that on?

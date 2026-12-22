@@ -3,16 +3,16 @@ dim: quality
 type: multi
 difficulty: 进阶
 lang: zh
-stem: （选 2 个）ICT 在一颗 BGA 上测出大量开路，X-ray 看到 head-in-pillow。你会先查哪两个方向？
+stem: （选 2 个）ICT 在一颗 BGA 上测出大量开路，X-ray 已经看到 head-in-pillow（枕头效应）。要找不良的发生原因，你会先查哪两个方向？
 options:
-  A: ICT 治具的探针接触不良
-  B: SMT 段的锡膏印刷量（SPI 数据）和回流曲线
-  C: 这批 BGA 来料的翘曲和焊球氧化
-  D: AOI 程序漏检
+  A: 来料：这批 BGA 的翘曲量和焊球氧化情况
+  B: ICT 治具：探针压力和接触是否稳定，换针复测
+  C: 炉后 AOI：焊点判定阈值，为什么没报出来
+  D: SMT 段：SPI 的锡膏体积数据和回流炉温曲线
 answer:
-- B
-- C
-explanation: head-in-pillow 是焊接问题，方向是锡膏/回流和来料。AOI 是光学检测，看不到 BGA 底部焊点，要用 X-ray（AXI），所以 D 不是方向。题目说选 2 个就选 2 个。
+- A
+- D
+explanation: 枕头效应是焊球和锡膏都熔了却没融成一体，常见原因是器件翘曲把焊球抬离锡膏、焊球氧化、锡膏量不足、炉温曲线不合适，所以先查来料（A）和印刷、回流（D）。B 错在 X-ray 已经看到焊点真的没连上，开路不是探针误报。C 错在 AOI 靠光学看外观，照不到 BGA 底部焊点，调阈值也抓不到；而且它只管检出，不会产生这个不良。
 followup: SPI、AOI、AXI、ICT、FCT 各自能查什么、查不到什么？
 standards:
 - IPC-7095

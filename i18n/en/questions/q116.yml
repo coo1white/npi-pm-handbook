@@ -1,0 +1,22 @@
+id: q116
+source_sha: a253b02e900e
+source_answer: [C]
+stem: >-
+  CI got a new check, but in three days 11 agent PRs went red because the check had not been run locally. It turns out
+  that "which checks to run before committing" is written in five places: CONTRIBUTING, the root AGENTS.md, the
+  README, a special rule file for one tool, and the task card template. Only the first two were updated. What is the
+  best fix?
+options:
+  A: Update all five places to the new list today, so that the PRs go green again. Look at everything else later
+  B: 'Add a rule to AGENTS.md: whoever adds a check to CI also updates the list in all five places, and the reviewer checks this'
+  C: Write a check script that matches CI and describe how to use it in CONTRIBUTING only. Remove the list from the other four places and just point there
+  D: Delete the list in all five places. After handing in a PR, agents look at which CI check is red and fix it from the failure message
+explanation: >-
+  If there is only one copy, it cannot disagree with itself. When CI gets another check, you change only the script,
+  and people and agents all run the new version. A fixes it only this once. Next time a check is added, someone has to
+  remember all five places again. B relies on people to remember, and gives them one more thing to remember. This time
+  it went wrong precisely because nobody remembered. D makes today's problem permanent: every PR goes red once and has
+  to be reworked, CI runs again, and the review queue stays just as blocked. Point to it in a way that agents can act
+  on: AGENTS.md gives the one command that runs the script, and the special rule file is connected to AGENTS.md with
+  import syntax or configuration. If a file only says "see CONTRIBUTING", an agent might not open it.
+followup: The special rule file for that tool is now connected. How do you confirm that the agent has really read the rules?

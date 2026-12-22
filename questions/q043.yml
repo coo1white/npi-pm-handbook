@@ -5,13 +5,13 @@ difficulty: 基础
 lang: en
 stem: How do you say 「还在查，周五前给你答复」 in a professional email?
 options:
-  A: '"We are checking, give you answer Friday."'
-  B: '"This problem is checking by us, Friday reply."'
-  C: '"We''re still investigating and will get back to you by Friday."'
-  D: '"We will try to answer you maybe Friday if possible."'
+  A: '"We''re still investigating and will get back to you by Friday."'
+  B: '"We''re still checking and will try to reply by Friday if we can."'
+  C: '"We still investigate this and will give you the answer until Friday."'
+  D: '"We''ve looked into it and will get back to you by Friday."'
 answer:
-- C
-explanation: still investigating + get back to you by + 日期。D 里 try / maybe / if possible 叠在一起，听起来没有承诺。
+- A
+explanation: 「还在查」用现在进行时 still investigating，「周五前给答复」用 get back to you by Friday。B 语法没错，但 try 和 if we can 叠在一起，等于没有承诺；C 两处语法错：正在做的事不能用一般现在时，「周五前」要用 by，until Friday 是「一直持续到周五」；D 的 We've looked into it 意思是已经查过了，客户会以为马上就有结论。
 followup: 把「已经找到两个可能原因」加进这句话。
 pages:
 - core/reference/english-phrases.md

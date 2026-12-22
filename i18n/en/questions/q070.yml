@@ -1,0 +1,22 @@
+id: q070
+source_sha: 04f479d265cb
+source_answer: [A]
+stem: >-
+  The equipment is in assembly when the customer asks for an extra inspection function. It needs one more camera and
+  one more program, and it is outside the original contract scope. The customer says it is urgent and hopes you can
+  start today. What do you do?
+options:
+  A: First assess the effect on cost, schedule and acceptance criteria. Start only after the price and date are confirmed in writing
+  B: Have the engineers start first, and email the customer at the same time to say that this cost will be included in the final settlement
+  C: Reply that the design is frozen and this function will not be added. Ask the customer to set up a separate project after acceptance
+  D: Add it for free this time to protect the relationship. Take the cost from the risk reserve and keep an internal record of it
+explanation: >-
+  Any function outside the contract goes through the change process (ECR/ECN). Work out how much more it costs, how
+  many days it adds and which acceptance criteria have to be added, and start after the person authorized to sign for
+  the customer confirms in writing. If it is urgent, you can hand over the assessment the same day, but you cannot
+  skip the confirmation. B is wrong because it only announces that there will be a charge. Neither the amount nor the
+  date is agreed, so there will certainly be an argument at settlement. C is wrong because it refuses without an
+  assessment. After the freeze, a change has to go through the process; it does not mean that nothing can change. D is
+  wrong because the risk reserve is for unknown issues. If you spend it on giving away functions, the profit is gone,
+  and the acceptance criteria become unclear as well.
+followup: The customer says this function "should have been there from the start". What do you say?

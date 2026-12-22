@@ -1,0 +1,19 @@
+id: q009
+source_sha: acecc45664e3
+source_answer: [A]
+stem: >-
+  An 8D report gives the root cause as "the operator did not follow the SOP" and the corrective action as
+  "retraining". You are the PM reviewing this report. What is your judgment?
+options:
+  A: Not acceptable. Ask why the system let the operator get it wrong, for example whether there is any mistake-proofing
+  B: Acceptable, but add the training sign-in sheet and the test scores, and spot-check the operator's work for a week
+  C: Acceptable, as long as video or interviews can confirm that the operator really did not follow the SOP at the time
+  D: Not acceptable. The action is not strong enough, so add a performance penalty and a notice to the whole line before closing
+explanation: >-
+  "Did not follow the SOP" is only the direct cause. Go on and ask why the system allowed the mistake. Is the SOP
+  clear? Is there any mistake-proofing? Is it easy to make a mistake at this station? The corrective actions must address these points too.
+  B is wrong because, however complete the training records are, a different person or a tiring night shift will bring
+  the same mistake back. C is wrong because video only proves that the operator made a mistake. It does not answer why
+  the mistake was possible. D is right to send the report back, but for the wrong reason. A penalty still stops at the
+  person, and next time people will just hide the problem.
+followup: Give me a real example where you traced a "human error" back to a cause in the system.

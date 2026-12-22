@@ -1,0 +1,19 @@
+id: q050
+source_sha: b9a946e5d3b5
+source_answer: [C]
+stem: >-
+  Pressure question. You come from another industry and are applying for an NPI project manager role. The interviewer
+  says: "You have never worked in this industry. Why should I choose you, and not someone with 3 years in the same
+  field?" Which answer is best?
+options:
+  A: '"You are right, I cannot compete on industry experience. If there is someone more suitable, I understand. I only hope to get a chance to try."'
+  B: '"Project management methods work everywhere. A new industry is just a new product. I have always learned on the job, and I will catch up quickly."'
+  C: '"I do lack industry experience. But I have driven work across departments and closed issues, with project results to show. I have a plan for closing the gap in the first 90 days."'
+  D: '"People with 3 years in the same field are often stuck in old processes, and other companies hire them away more easily. I have no old habits, and I am more likely to stay."'
+explanation: >-
+  Use the projects you have done and their results to prove which skills carry over, admit the gap openly, then give a
+  specific plan for closing it in your first 90 days. A agrees with the interviewer and puts you down, and hands the
+  question "why should I choose you" straight back. B says there is little difference between industries, which makes
+  the interviewer think you do not know what you lack. "Quickly" has no plan behind it either. D criticizes a person
+  you have never met. It has no evidence, and it does not say what you can do yourself.
+followup: What exactly is in your 90-day plan?

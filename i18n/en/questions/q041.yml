@@ -1,0 +1,17 @@
+id: q041
+source_sha: d0e6c6de4e31
+source_answer: [D]
+stem: >-
+  The customer asks: "Can you give me an ETA on the fixture?" What does ETA mean here?
+options:
+  A: How long it takes to build one from scratch
+  B: Roughly how much it will cost to make
+  C: Whether it has been tested and approved
+  D: When it will arrive or be ready to use
+explanation: >-
+  ETA = estimated time of arrival. In factories, people also use it to ask when something will be ready. Answer with a
+  specific date, not just "soon". A asks how long it takes to make, which is lead time. A lead time of three weeks
+  does not mean that it arrives in three weeks, because the work may not have started yet. B asks about the cost. For
+  that, people say "cost estimate" or "quote". C asks whether it passed acceptance. For that, people say "Has it been
+  approved?"
+followup: Give the ETA in one sentence, with a backup plan.

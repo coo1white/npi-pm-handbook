@@ -1,0 +1,20 @@
+id: q130
+source_sha: 3b7e75f8c4cd
+source_answer: [A]
+stem: >-
+  This morning, the leak-test station judged 3 leaking units as OK. They moved on to the next station and were caught
+  only there, in a 100% inspection of 500 units. The line did not stop. The equipment engineer suspects that the
+  sensor is worn out, but has not verified it yet. Using the MIL template, which is the best way to fill in this row?
+options:
+  A: 'Description: leak-test station missed 3 of 500 units, caught at the next station; Severity: A; Root cause: TBD; Owner: Engineer Zhang'
+  B: 'Description: leak-test station sensor worn out, missed 3 units; Severity: A; Root cause: worn-out sensor; Owner: Engineer Zhang'
+  C: 'Description: leak-test station missed 3 of 500 units, caught at the next station; Severity: B; Root cause: TBD; Owner: Engineer Zhang'
+  D: 'Description: leak-test station missed 3 of 500 units, caught at the next station; Severity: A; Root cause: TBD; Owner: equipment team'
+explanation: >-
+  Every column in A is right. The description gives only what you see and the data, the root cause is TBD because it
+  is not verified, and the owner is one person. B writes a suspicion as a fact. The next person will simply replace
+  the sensor, and nobody will look for the real cause. C sets the severity too low. In the template, class A covers
+  line stops and also escapes, and a defective unit judged OK is an escape. The line kept running and there were only 3
+  units, but neither is a reason to lower it to B. D puts a department as the owner, which means that nobody owns it.
+  When the due date comes, you do not know whom to ask.
+followup: One day after the sensor was replaced, there have been no more escapes, and Engineer Zhang asks to close this entry. What else do you need to see before you agree?

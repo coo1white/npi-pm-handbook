@@ -1,0 +1,21 @@
+id: q057
+source_sha: f21e4fb995da
+source_answer: [A]
+stem: >-
+  A project is kicking off, and the customer's requirement is only one sentence, "UPH 1,000, yield 99.5%". They want
+  to see a concept and a quote in two weeks. What do you do first?
+options:
+  A: List material tolerances, judgment criteria, metric definitions and acceptance methods, and ask the customer to confirm them in writing
+  B: Prepare the concept and the quote from these two numbers first, and ask about unclear points as you go, so that you keep the date
+  C: Take the specification of a similar past project, adapt it and send it to the customer. If they have no comments, start the design from it
+  D: Design everything that is unclear for the worst case, add an extra 15% buffer to the quote, and discuss the details at acceptance
+explanation: >-
+  UPH and yield only mean something together with the incoming-material conditions, the judgment criteria, the
+  metric definitions and the acceptance method. So A is right. Send the list of questions first, and base both the concept
+  and the quote on the written answers. Anything still unanswered on the due date goes into the quote as an
+  assumption. In B, the concept and the quote are both built on guesses, and when the customer adds a requirement
+  later, you have to change the design and quote again. In C, an old specification is fine as a first draft. The
+  mistake is to treat "no comments" as agreement, because at acceptance the customer can say that they never confirmed
+  it. In D, however much buffer you add, it still does not say how yield is calculated or how long the run must be,
+  and a quote that is too high may lose you the project.
+followup: The customer says, "Just get started, we'll settle the spec later." What do you answer?

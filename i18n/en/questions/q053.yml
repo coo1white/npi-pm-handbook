@@ -1,0 +1,18 @@
+id: q053
+source_sha: e0043b592841
+source_answer: [A]
+stem: >-
+  A line is planned to run for 8 hours. Breakdowns and changeovers stop it for 48 minutes. The theoretical CT is 4
+  seconds, and the actual output is 6,000 units, of which 120 are defective. What is the approximate OEE?
+options:
+  A: About 82%
+  B: About 88%
+  C: About 91%
+  D: About 94%
+explanation: >-
+  A is right. Availability = (480 − 48) ÷ 480 = 90%. Performance = 4 × 6,000 ÷ (432 × 60) ≈ 92.6%. Quality = (6,000 −
+  120) ÷ 6,000 = 98%. Multiplied together, they give about 81.7%. B leaves out performance and only calculates 90% ×
+  98%. C leaves out availability and only calculates 92.6% × 98%, so the 48 minutes of downtime are not counted. D
+  takes the average of the three numbers. In OEE you multiply them, because the three kinds of loss come one on top of
+  the other.
+followup: Which factor would you improve first on this line? Why?

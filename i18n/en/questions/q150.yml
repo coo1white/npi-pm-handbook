@@ -1,0 +1,21 @@
+id: q150
+source_sha: 560ad3a48cb8
+source_answer: [B, D]
+stem: >-
+  (Choose 2) An equipment project was quoted with a gross margin of 18% and closed with only 6%. The review found
+  two holes. At acceptance, the customer added several requirements at short notice, and you did them all for free
+  to get the signature. During the warranty period, replacement parts and travel cost a lot of money, and the quote
+  had no line for that. What should you do when you quote and kick off the next project of this kind?
+options:
+  A: Raise the total price by a flat 10% without saying what it is for, and pay for both the extra acceptance requests and the warranty from it
+  B: At kickoff, write down the acceptance items and how each one is judged, and have both sides sign. Quote anything added later as a change
+  C: Do the small requests that the customer adds at acceptance. Signing one day earlier means getting the final payment one day earlier, which pays off better
+  D: Estimate the warranty cost from what past projects actually spent, and list it as a separate reserve in the quoted cost
+explanation: >-
+  Each hole gets its own fix. B covers acceptance. With the criteria signed in advance, you have a basis for
+  discussing money and time when requirements are added. D covers the warranty. This money will be spent sooner or
+  later. When you list it from past data, the quote is realistic, and you can see it if you overspend. A is wrong
+  because nobody can follow the numbers. When the customer asks why the price is high, you have no answer, and with
+  both costs mixed together, you do not know which one went over. C is exactly how this project lost money. Small
+  requests add up, and once you have done the first one, it is harder to refuse the next.
+followup: 'The customer says: "These points are common knowledge in the industry, so they don''t need to be in the criteria." What do you say?'

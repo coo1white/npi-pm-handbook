@@ -1,0 +1,23 @@
+id: q162
+source_sha: aabfffab4705
+stem: >-
+  Open question: on the fifth day after your on-site team last left, nobody on the night shift could handle an
+  alarm, and the line stopped for 6 hours. You sent one engineer back, who spent two weeks completing the handover.
+  Now you are preparing to leave for the second time. The customer's production line manager says: "Last time you
+  also said the team was ready. Why should I believe you this time?" What do you answer, and what do you show them?
+reference: >-
+  Scoring points (1 point each, 5 points in total): ① Admit it first: last time we left too early, and it was our
+  fault that the night shift was not covered. Do not make excuses, and do not blame the local technicians. ② Bring
+  evidence, not promises: show the skill matrix for every shift. For each key skill, a local person has handled it
+  themselves at least twice while an on-site engineer watched (simulate the alarm if no real one comes up), with
+  dates and records. ③ Go through the exit criteria that both sides signed, one by one: the number of days in a row
+  that UPH, yield and OEE have been on target; all class A issues in the MIL closed; the alarm-handling checklist in
+  the local language posted next to the equipment; key spare parts in stock. Where something is not met yet, say
+  directly what is missing and on which day it will be done. ④ Invite them to test it themselves: for example, they
+  pick a night shift, the local technicians take the lead, the on-site team only watches and does not touch
+  anything, and the manager judges the result. ⑤ Explain the safety net after you leave: who answers a night-shift
+  alarm, how fast they respond, and in which cases someone will be on site and how soon. Write it down and sign it
+  together. Common ways to lose points: only saying "the training was very thorough this time" or "we guarantee it
+  will not happen again", with nothing to show who handled what alone on which day; or telling the customer the exit
+  date as if it were already decided, instead of leaving only when the criteria are met.
+followup: They test one night shift, and the local technician needs 50 minutes to clear one alarm. Do you still leave?

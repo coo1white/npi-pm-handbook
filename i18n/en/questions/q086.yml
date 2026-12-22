@@ -1,0 +1,18 @@
+id: q086
+source_sha: 995f5e0a2cd8
+stem: >-
+  Open question: explain the difference between Cpk and PPK, and in which cases Cpk looks good but the product still
+  has problems.
+reference: >-
+  Scoring points (1 point each, 5 points in total): ① State the difference: Cpk uses only the variation within
+  subgroups and shows what the process can do while it is stable (often called short-term capability). PPK uses the
+  total variation of all the data and shows how the process really performed over a period. ② Read the gap: high Cpk
+  and low PPK mean that the subgroups drift from one to the next, so check lots, shifts and changeovers. When the
+  process is stable, the two numbers should be close. ③ The process is not stable: the control chart has
+  out-of-control points or a trend. A Cpk calculated now means nothing, and you have to make the process stable
+  first. If you must report the current state, report PPK. ④ The data cannot be trusted: the gauge fails GR&R, the
+  sample is too small, or samples were taken only in stable periods. ⑤ The assumptions do not hold: the data is
+  clearly not normally distributed, so the defect rate from the usual formula is wrong, or the characteristic you
+  calculated is not the one that causes the problem. Common ways to lose points: only saying "one is short term, the
+  other is long term", without knowing what to check when the two are far apart.
+followup: How large must the sample be before you can calculate Cpk?

@@ -15,6 +15,6 @@ explanation: 挑建议只看能不能推进本轮那一句话，图表不推进 
 followup: 首批你会开几条线？这个数由什么决定？
 pages:
 - software/tutorial/02-cards-and-lines.md
-- software/how-to/write-agent-task-card.md
+- software/how-to/run-a-swarm.md
 source: handbook
 status: 已校验

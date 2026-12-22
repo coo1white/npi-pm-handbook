@@ -1,0 +1,20 @@
+id: q051
+source_sha: b95a73ce2208
+source_answer: [B]
+stem: >-
+  You run the FAT for a machine in your own factory, and the customer comes to accept it. Which approach best prevents
+  "the FAT passed, but there is a pile of problems at the SAT on site"?
+options:
+  A: Run in-house replica parts continuously for 8 hours. Their dimensions are stable and the data is clean, so ship when CT and stability meet the targets
+  B: Run the customer's real material against the contract metrics one by one, then list the site differences in power, air, floor, temperature and humidity
+  C: Run the customer's real material against the contract metrics, but first take out the parts close to the tolerance limits, so that material variation does not lower the equipment yield
+  D: Check functions and safety first, and test yield, overkill and escapes together after the equipment reaches the site, where the environment is real
+explanation: >-
+  B is right. An FAT should be as close to the site as possible. Real material brings real tolerances, every contract
+  metric (CT, yield, overkill, escapes) is checked, and the environment differences are listed early so that you can
+  prepare. The in-house parts in A are too uniform, and the numbers will most likely drop on site. If the real
+  material has not arrived, you can run UPH on them first, but yield must be run later on real material. C takes out
+  parts that are within tolerance but close to the limits, and such parts will come up on site. The right way is to
+  run them, and list only the incoming parts that are out of tolerance separately. D leaves the metrics most likely to
+  fail for the site, where solving a problem costs 5 to 10 times as much as in the factory (a rule of thumb).
+followup: What do you do if the customer cannot supply enough material for the FAT?

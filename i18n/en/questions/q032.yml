@@ -1,0 +1,18 @@
+id: q032
+source_sha: ac2f4d70b50b
+source_answer: [B]
+stem: >-
+  Before an AI server rack ships, which of these tests is one that traditional servers usually skip, and that
+  matters most for the rack?
+options:
+  A: ICT and FCT on every board before assembly, to stop soldering and functional defects at board level
+  B: Running the GPUs of the whole rack at full load for a long time, to check the GPU interconnects and the cooling together
+  C: A system test and single-server burn-in for every finished server, so that only servers that pass go into the rack
+  D: Powering on the rack and starting the servers one by one, to check that every node is detected and has the same firmware version
+explanation: >-
+  B is right. What makes an AI rack hard is that dozens of GPUs are connected and run at full load at the same time.
+  Bit errors on the interconnects and local hot spots often show up only at full power and after enough hours. A and
+  C should both be done, but traditional servers go through them too. They also look at only one board or one
+  server, so they cannot show the interconnects between servers or the cooling of the rack. D only proves that the
+  nodes start and are detected. There is no load, so it finds none of the problems that appear at full power.
+followup: When a rack test fails, how do you tell which level the problem is at?

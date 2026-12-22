@@ -1,0 +1,23 @@
+id: q096
+source_sha: 83a92e8a14a3
+source_answer: [D]
+stem: >-
+  Your side decided to bring the on-site team home from an overseas site. On the fifth day after they left, a robot
+  arm raised an alarm on the night shift. None of the local technicians on duty could handle it, and the line
+  stopped for 6 hours until a remote login from your head office got it running again. The customer's production
+  line manager emails you and your boss: "We were told the team was ready." How do you reply?
+options:
+  A: Reply the same day. Explain that the local technicians all attended the training, that this was an operating problem, and that remote support did its best to help
+  B: Do not reply yet. Wait until the engineer you send has reached the site and looked into everything, then give the customer one complete, accurate and formal answer
+  C: Ask your boss to reply the same day. Say that the company takes this very seriously, will train the local team better, and guarantees that it will not happen again
+  D: 'Reply the same day: why the line stopped, that it is running again, someone back on site within 48 hours, and a handover plan and exit criteria within a week'
+explanation: >-
+  Leaving the site was our decision, and if nobody on the night shift could handle the alarm, the handover was not
+  finished. When you give the facts, the actions to stop the damage and a timeline on the same day, the customer has
+  something to tell their own management at once. The handover plan and the exit criteria within a week then deal
+  with the root of the problem. A does not stand up against the facts. Attending training is not the same as being
+  able to handle an alarm alone, and arguing about it only hurts the relationship. B is wrong because the cause is
+  already clear, and the customer hears nothing at the moment when they are most worried. C is wrong because it
+  shows attitude but no action. The promise that it "will not happen again" has nothing behind it, and a reply from
+  the boss does not replace a plan.
+followup: Which points would you put in your exit criteria? Who signs them?

@@ -1,0 +1,22 @@
+id: q151
+source_sha: aba807230beb
+source_answer: [D]
+stem: >-
+  A batch of housings is slightly out of specification on one dimension. The customer has approved a written
+  deviation: at most 3,000 pcs, valid until the end of the month. You have now used 2,900 pcs, and assembly and test
+  have found no problems. Tomorrow you need another 400 pcs, but good new parts arrive only the day after tomorrow.
+  The production supervisor asks what to do about the rest. What do you do?
+options:
+  A: Keep using this batch for tomorrow's 400 pcs. It is the same batch, and the customer has already accepted the risk. Note it in the weekly report
+  B: Have the quality manager sign an internal extension that raises the quantity to 3,300 pcs, and get the customer's approval afterward
+  C: Stop using this batch now. Quarantine and re-inspect all 2,900 finished units, and wait until the customer has confirmed again
+  D: Use only the 100 pcs left. Today, apply to the customer for a larger quantity with the data so far. If it is not approved, wait for the new parts
+explanation: >-
+  A deviation approves "this many pieces, until this day". It does not approve the batch. You can use the 100 pcs
+  left within the limit. To use more, apply with the assembly and test data from the first 2,900 pcs. That makes it
+  easy for the customer to approve, and it leaves a record. A is wrong because nobody approved the 300 pcs over the
+  limit. If something goes wrong, you released them quietly. B is wrong because the specification belongs to the
+  customer. The quality manager has no authority to raise the quantity for them, and "afterward" means acting first
+  and asking later. C is wrong because it overreacts. The 2,900 pcs are within the deviation, and with no new
+  problem there is no reason to quarantine them.
+followup: How do you mark the products built with the deviated parts, so that you can find them by serial number later?

@@ -16,5 +16,6 @@ followup: 你每天会看哪几个数，来判断要不要停开新线？
 pages:
 - software/tutorial/03-parallel.md
 - software/explanation/review-is-the-bottleneck.md
+- software/how-to/run-a-swarm.md
 source: handbook
 status: 已校验

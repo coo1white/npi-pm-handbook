@@ -1,0 +1,22 @@
+id: q126
+source_sha: e0c778ae4e55
+source_answer: [A, C]
+stem: >-
+  (Choose 2) A functional test line is in ramp-up. For 6 days in a row, yield has moved between 93% and 95%, and the
+  target is 98%. The team changes two or three parameters every day, and the result is sometimes better, sometimes
+  worse. The equipment team says the incoming material is bad, and the quality team says the equipment is not stable.
+  You have 580 NG records that nobody has broken down, and no NG unit has been retested. To find out where the problem
+  really is, which two things should you do first today?
+options:
+  A: Break down the 580 NG records by tester, failed test item, shift and material batch, and see where they concentrate
+  B: Keep adjusting parameters, but change only one a day and run a full shift before you compare yield. That shows which change works
+  C: Take 50 NG units and retest them on another tester that has been verified, to see how many are in fact good units
+  D: Ask the customer to change the material batch and try it for a full day first. If yield is back above 95%, the incoming material is confirmed as the problem
+explanation: >-
+  Six days of adjusting without converging means that you still do not know where the problem is, so understand the
+  data before you change anything. A shows which tester, test item or material batch the defects concentrate on. C
+  shows how many of these NG results are false calls. If the test itself is not accurate, the yield number cannot be
+  trusted. B is more orderly than random changes, but you do not know which machine or which item to adjust, so one
+  try a day is still a matter of luck. D: yield already moves up to 95% on its own, so one better day proves little,
+  and the customer will feel that you are pushing the blame onto them.
+followup: The retest shows that 30 of the 50 units are good. What do you tell the customer today? Do you fix the tester next, or first look into the remaining real defects?

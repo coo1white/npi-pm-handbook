@@ -1,0 +1,23 @@
+id: q127
+source_sha: 7d3f43a89201
+source_answer: [D]
+stem: >-
+  Today is Monday. SAT is next Monday, and the customer's build starts next Tuesday. The contract UPH is 800, and the
+  measured UPH is stable at 690. The gap has been broken down, all three actions have an owner, and you expect to
+  catch up around Friday. If you do not, the customer has to use a manual line instead. Preparing the manual line
+  takes 4 days (weekends count) and also costs money, and the customer says they do not want to spend it unless they
+  have to. What do you agree with the customer?
+options:
+  A: Tell the customer about the gap and the plan today, update them on progress every day, and on Sunday evening give the final answer on whether SAT can pass
+  B: Tell the customer about the gap today, and ask them to start preparing the manual line right away, so the build is safe whether you catch up or not
+  C: Push hard internally first. If the Saturday retest is still below 800, tell the customer about the gap, the causes and the manual-line backup together
+  D: Tell the customer about the gap and the plan today, and agree that if UPH is still below 760 by end of day Thursday, you will tell them to prepare the manual line
+explanation: >-
+  The manual line takes 4 days to prepare, weekends included, and the build starts next Tuesday, so the work has to
+  start on Friday at the latest. The warning point therefore has to be Thursday, and it must also say which number you
+  look at. D does this: you speak up today, and you leave the customer enough time. A also speaks up today and updates
+  every day, but the answer comes only on Sunday, when it is too late for the customer to prepare. B goes too far. The
+  actions may well close the gap, and the customer has said they do not want to spend this money unless they have to,
+  so it is too early to start preparing today. C speaks up only on Saturday. The customer has no time to prepare, and
+  will also ask why you hid it for five days.
+followup: At the end of Thursday, the measured UPH is 755, 5 short. Do you tell the customer to prepare the manual line? How do you say it?

@@ -1,0 +1,20 @@
+id: q002
+source_sha: 1d9879a5e0fd
+source_answer: [A]
+stem: >-
+  The PVT build is 2 weeks away, and none of the four items below is finished. Which one is most likely to stop the
+  line from starting on build day?
+options:
+  A: An ECN changed the connector to a new revision. The old revision in stock does not fit, and the supplier needs 3 more weeks to deliver
+  B: The fixtures have arrived at the factory, but 3 items in the test program are not verified yet. The engineer says it will take 4 days
+  C: The new operators are only halfway through their training, and the SOP still needs the customer's sign-off. Both should be done next week
+  D: The quantities for two configurations in the build matrix are still not set. The customer has a meeting this Friday to decide
+explanation: >-
+  A is right. The new parts for the ECN need 3 weeks, and the build is only 2 weeks away. Without the parts there is
+  nothing to assemble, and overtime in the factory cannot make up for that, so chase this one first. B needs watching,
+  but the people, fixtures and program are all in the factory, and 4 days of work still leaves more than a week of
+  margin. C can be solved by arranging shifts and pushing for the sign-off, and finishing next week is still in time.
+  D only needs the customer to set the quantities, and there will be an answer on Friday. How to judge this kind of
+  question: first look for the item that finishes after the build date, then ask whether your own people could make up
+  the time by working overtime.
+followup: How do you find out early that a part is going to be a problem? How do you work through the shortage list?

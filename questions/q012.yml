@@ -3,15 +3,15 @@ dim: quality
 type: single
 difficulty: 基础
 lang: zh
-stem: 下面哪一项不属于 Control Plan 应该包含的内容？
+stem: 按 AIAG 的 Control Plan（控制计划）标准格式，下面哪一项不是它的栏目，而是写在另一份文件里的？
 options:
-  A: 产品或过程特性，以及规格和公差
-  B: 测量方法、样本量和抽样频率
-  C: 失控时的反应计划
-  D: 每项控制措施的成本预算
+  A: 产品特性和过程特性，以及各自的规格和公差
+  B: 每条失效模式的严重度、发生度打分和 AP 等级
+  C: 每个特性用什么量、每次抽几件、多久抽一次
+  D: 特性超规格或过程失控时，谁来处理、怎么处理
 answer:
-- D
-explanation: Control Plan 包含特性和规格、测量方法和抽样频率、反应计划；不含成本预算。
+- B
+explanation: 严重度、发生度打分和 AP 等级写在 PFMEA 里，用来判断哪里风险大；Control Plan 接着写这些风险在线上怎么控，所以选 B。A、C、D 都是 Control Plan 的栏目：A 是控什么、控到多少，C 是测量方法、样本量和抽样频率，D 是反应计划，漏了它，作业员测出超差也不知道该停线还是该隔离。两份文件要联动：PFMEA 改了，Control Plan 要跟着查一遍。
 followup: PFMEA、Control Plan、SOP 三者怎么联动？
 standards:
 - AIAG APQP

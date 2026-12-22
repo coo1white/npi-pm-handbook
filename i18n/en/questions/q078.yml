@@ -1,0 +1,20 @@
+id: q078
+source_sha: f0a6ac0e3c6f
+source_answer: [A]
+stem: >-
+  You are training the operators and technicians on the customer's line to run the equipment. The goal is that every
+  shift can produce on its own after your on-site team leaves. Which way works best?
+options:
+  A: Group people by role and have them practice on the equipment. Each person works alone only after passing a test. Keep training records and a skill matrix
+  B: Give one 2-hour session in a meeting room that covers operation, alarms and maintenance. Have everyone sign in at the end, then send the slides to each person
+  C: Train the shift leaders first, and let them train their own teams. You test only the shift leaders, and they tell you how well their team members have learned
+  D: Give everyone an illustrated SOP in the local language to study for a week. Then the on-site engineers hold one Q&A session and solve any problems on the spot
+explanation: >-
+  You only know whether people can run the equipment when they have done it with their own hands and passed a test.
+  With levels by role, each person learns what they need. The records and the skill matrix show which shift still
+  has gaps, and the customer's auditors will check them too. B is wrong because people listen but do not practice.
+  Signing in proves that they were there, not that they can do it. C is wrong because a shift leader who can do it
+  does not mean that the whole shift can. The content changes as it is passed on, and with no test for each person,
+  you find the gaps only when something goes wrong. D is wrong because understanding the pictures does not mean that
+  the hands get it right, and a Q&A session only solves the problems that people already know how to ask about.
+followup: What do you record in a skill matrix?

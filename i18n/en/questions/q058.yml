@@ -1,0 +1,19 @@
+id: q058
+source_sha: 4972f96fdfe7
+source_answer: [B]
+stem: >-
+  An equipment SOP is about to be handed to the customer's production line. Which of these best proves that it is good
+  enough?
+options:
+  A: The customer's process, quality and production teams have all reviewed and signed it, and the revision numbers are complete
+  B: Someone who has never worked at this station follows it, with nobody giving hints, and gets the job right on their own
+  C: The most skilled engineer follows it in a demonstration. The steps match reality, and the time is within the standard time
+  D: Start-up, changeover, maintenance and all alarm handling are covered, with a detailed written explanation for every step
+explanation: >-
+  An SOP is written for new people, so the way to check it is to have someone who has never done the job follow it and
+  see where they get stuck. So B is right. To get there, the key steps need pictures and judgment criteria, and the
+  SOP must say what to do when something is abnormal. The sign-off in A is a required step before release, but the
+  reviewers read it at a desk and cannot see where an operator will get stuck. In C, a skilled person fills in a
+  missing step without noticing, which hides exactly the problem you are looking for. In D, complete does not mean
+  easy to use. Operators will not read long text, and if it does not fit on one page, split it into several.
+followup: After the SOP is written, how do you validate it? Who signs it?

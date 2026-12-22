@@ -1,0 +1,19 @@
+id: q061
+source_sha: 91b24bb8f095
+source_answer: [C]
+stem: >-
+  A vision inspection station has an overkill rate of 3% and an escape rate of 0.05%. The people who re-check parts by
+  hand are already at full capacity, and production wants the overkill rate to come down. What do you do?
+options:
+  A: Loosen the threshold by one step. Get overkill below 1% first, and tighten it again if the customer reports escapes
+  B: Borrow two people from another line for more re-checks. Recover the good parts that were judged NG, and leave the vision program alone
+  C: Analyze the false-call images using samples known to be good or bad, make the change, then retest overkill and escapes on the same samples
+  D: Collect a week of false-call images and tune the parameters again. When the overkill rate reaches the target, lock the program and put it into use
+explanation: >-
+  Escapes affect the customer and overkill affects cost, so you may reduce overkill only if escapes do not get worse.
+  C is right. Start with a set of samples known to be good or bad, look for the cause of the false calls in the
+  lighting, the algorithm parameters and incoming-material variation, and check both metrics after the change. A
+  trades overkill for escapes, and by the time the customer reports them, the defective parts are already out. B only
+  recovers good parts. The overkill rate does not come down at all, and it takes two more people. The first half of D
+  is fine, but it locks the program when overkill alone meets the target, and nobody knows whether escapes got worse.
+followup: How do you build a golden sample set? How many pieces are enough?
