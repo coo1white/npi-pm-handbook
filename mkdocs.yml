@@ -37,18 +37,18 @@ theme:
       accent: custom
       toggle: {icon: material/weather-sunny, name: 切换到浅色}
 
+# 中英两站共用，mkdocs.en.yml 直接继承
 hooks:
   - scripts/qb/hook.py   # 构建时从 questions/*.yml 生成题库页面和数据
   - scripts/counts_hook.py   # 首页的步数、篇数、题数、卡数，写成 {{ count.… }}，构建时数
   - scripts/seo_hook.py  # 每页的描述、译文互指、分享信息、语言菜单
-  - scripts/lang_hook.py # 中文页里整段的英文标 lang="en"，读屏软件换英文语音。只有中文站需要
+  - scripts/lang_hook.py # 中文页里整段的英文标 lang="en"，英文页里的汉字标 lang="zh"，读屏软件才会换语音
 
 # 语言切换：中文站（默认）和英文站是两次独立构建，见 mkdocs.en.yml
 # docs_dir 给 scripts/seo_hook.py 找译文用（同路径的 .md），locale 给 og:locale 用
 extra:
-  mermaid_loader: assets/mermaid-loader.js   # 这三个由 overrides/main.html 引用，只在用得到的页
-  quiz_css: assets/quiz.css
-  quiz_js: assets/quiz.js
+  mermaid_loader: assets/mermaid-loader.js   # 由 overrides/main.html 引用
+  quiz_assets: assets/quiz                   # 同上，后面接 .css / .js
   alternate:
     - name: 中文
       link: /
@@ -173,20 +173,25 @@ nav:
       - 操作指南:
           - core/how-to/index.md
           - 排项目进度计划: core/how-to/build-schedule.md
+          - 管好一次变更: core/how-to/change-control.md
           - 开 MIL 会并推动闭环: core/how-to/run-mil.md
           - 写一份 FACA 报告: core/how-to/write-faca.md
           - 写量产风险报告: core/how-to/mass-production-risk-report.md
           - 主持英文客户会议: core/how-to/english-customer-meeting.md
           - 产线培训与小团队统筹: core/how-to/team-and-training.md
+          - 中途接手一个项目: core/how-to/take-over-project.md
       - 参考:
           - core/reference/index.md
           - 模板:
               - core/reference/templates/index.md
               - MIL 问题清单: core/reference/templates/mil.md
+              - 变更申请: core/reference/templates/change-request.md
               - FACA 报告: core/reference/templates/faca.md
+              - 项目计划表: core/reference/templates/schedule.md
               - 项目周报: core/reference/templates/weekly-report.md
               - 会议纪要: core/reference/templates/meeting-minutes.md
               - 量产风险报告: core/reference/templates/risk-report.md
+              - 技能矩阵与考核表: core/reference/templates/skill-matrix.md
           - 术语中英对照: core/reference/glossary.md
           - 英文客户沟通句式: core/reference/english-phrases.md
           - 软硬件对照表: core/reference/crosswalk.md
@@ -254,6 +259,7 @@ nav:
           - software/how-to/index.md
           - 给 AI 代理写任务卡: software/how-to/write-agent-task-card.md
           - 跑一次蜂群: software/how-to/run-a-swarm.md
+          - 给 AI 代理划权限: software/how-to/agent-permissions.md
           - 把 CI 当质量门: software/how-to/ci-as-quality-gate.md
           - 发布一个版本并能回滚: software/how-to/release-and-rollback.md
           - 处理线上故障: software/how-to/handle-incident.md
@@ -279,15 +285,33 @@ nav:
       - english/index.md
       - 供应商与物料:
           - 供应商说零件要晚一周到: english/supplier-delay.md
+      - 项目会议:
+          - 第一次项目启动会: english/kickoff-meeting.md
+          - DFM 评审会，拿到一个决定: english/dfm-review.md
+          - 和客户过问题清单，主持 MIL 会: english/mil-review-meeting.md
+          - FAT 当天逐项过结果，拿到签字: english/buyoff-meeting.md
+      - 进度汇报:
+          - 我们这边要晚了，主动告诉客户: english/report-a-delay.md
+      - 邮件:
+          - 客户一直不回，写邮件催: english/follow-up-email.md
+      - 现场异常:
+          - 产线刚停，通知客户: english/line-stop-notice.md
       - 客户沟通:
-          - 良率掉了，用英文讲 FACA: english/yield-drop-faca-call.md
           - 客户提出疑虑，怎么回应: english/customer-concern-response.md
+          - 良率掉了，用英文讲 FACA: english/yield-drop-faca-call.md
+          - 客户随口要加功能，走变更: english/customer-change-request.md
+          - 问题推不动，用英文升级: english/escalate-an-issue.md
+          - 客户的上级打来，「第三次了」: english/customer-escalates-to-you.md
+          - 中途接手项目，第一次和客户通话: english/take-over-a-project.md
+      - 速查:
+          - 数字和术语怎么读: english/say-numbers-and-terms.md
       - 常见错误: english/common-mistakes.md
       - 情境模板: english/_template.md
   - 练习:
+      - 每天练什么、Anki 卡组: practice/index.md
+      - 入职前 4 周每日练习: practice/daily-plan.md
       - 在线做题与复习: quiz/index.md
       - 全部题目: quiz/all.md
-      - Anki 卡组（可选）: practice/index.md
   - 关于本项目:
       - about.md
       - English site: https://yokoten.app/en/

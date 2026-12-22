@@ -1,6 +1,7 @@
-"""MkDocs 钩子：中文站正文里整段的英文自动标 lang="en"，读屏软件才会换英文语音，浏览器也不会当中文断行、翻译。
+"""MkDocs 钩子：正文里的另一种语言自动标 lang，读屏软件才会换语音，浏览器也不会用错字形、断行和翻译。中英两站共用，作者不用做任何事。
 
-只在中文站登记（mkdocs.yml；mkdocs.en.yml 的 hooks 是另一份）。作者不用做任何事。
+英文站：连着的汉字包一层 <span lang="zh">（术语表的中文列、CI 步骤名）。英文页里有汉字就一定是中文，不用判断。
+中文站：整段的英文标 lang="en"。
 - 判断：一个段落、单元格、列表项、标题、强调里没有汉字，而且至少有 3 个带小写字母的英文词。
   所以「FAT / SAT」「OEE」这类缩写不标：中文句子里的缩写该照中文语境念。
 - 只标最外面那一层；已经写了 lang 的不动；代码里的词不算数。
@@ -17,6 +18,9 @@ VOID = {"area", "br", "col", "embed", "hr", "img", "input", "link", "meta", "sou
 CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
 WORD = re.compile(r"(?<!\S)\S*[a-z]\S*")   # 按空格分，文件名 question-bank.tsv 只算一个
 MIN_WORDS = 3
+TAG = re.compile(r"""(<!--.*?-->|<(?:"[^"]*"|'[^']*'|[^'">])*>)""", re.S)
+HAN = r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]+"   # 带全角标点，「【内容】」算一段
+CHINESE = re.compile(rf"{HAN}(?:[ /]+{HAN})*")   # 「供应商 / 设备商」也算一段
 
 
 class _Finder(HTMLParser):
@@ -69,5 +73,11 @@ def mark(html: str) -> str:
     return html
 
 
+def mark_zh(html: str) -> str:
+    parts = TAG.split(html)   # 单数位是标签和注释，不动
+    parts[::2] = [CHINESE.sub(r'<span lang="zh">\g<0></span>', text) for text in parts[::2]]
+    return "".join(parts)
+
+
 def on_page_content(html, page, config, files):
-    return mark(html)
+    return (mark_zh if config.theme["language"] == "en" else mark)(html)

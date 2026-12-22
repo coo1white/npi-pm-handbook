@@ -32,7 +32,7 @@ SITES = [
     (ROOT / "docs", ROOT / "mkdocs.yml"),
     (ROOT / "i18n" / "en", ROOT / "mkdocs.en.yml"),
 ]
-# scripts/qb/build.py 的 outputs() 在构建时生成，不在仓库里；只有中文站有
+# scripts/qb/build.py 的 outputs() 在构建时生成，不在仓库里；中英两站都有
 GENERATED = {"quiz/all.md", "quiz/questions.json", "practice/decks/question-bank.tsv"}
 
 FENCE = re.compile(r"^[\s>]*(`{3,}(?=[^`]*$)|~{3,})(.*)")  # 一行写完的 ```x``` 是行内代码，不是代码块开头
@@ -133,7 +133,6 @@ def main() -> int:
         if not root.is_dir():
             continue
         planned = planned_pages(config)
-        generated = GENERATED if root == SITES[0][0] else set()
         site = root.relative_to(ROOT).as_posix()
         for md in sorted(root.rglob("*.md")):
             files += 1
@@ -157,7 +156,7 @@ def main() -> int:
                 if any(c.startswith("../") for c in cands):
                     failures.append(f"{site}/{page}:{n}: 链接「{target}」跑出了 {site}/，每个语言站只能链本站文件")
                     continue
-                if any((root / c).is_file() or c in generated for c in cands):
+                if any((root / c).is_file() or c in GENERATED for c in cands):
                     continue
                 if any(c in planned for c in cands):
                     pending.append(f"{site}/{page}:{n}: 「{target}」已登记在导航里，文件还没写")

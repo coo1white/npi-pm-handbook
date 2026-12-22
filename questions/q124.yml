@@ -1,0 +1,16 @@
+id: q124
+dim: english
+type: open
+difficulty: 压力
+lang: en
+stem: 'Open question: Final-test yield dropped from 97.8% to 94.9%. Yesterday you told Customer A''s QE it was operator error. Today the machine log shows something else: all 58 units with a loose bracket (out of 2,000) had low press force, because an air cylinder was leaking. The station only checks that the press finished its stroke, not the force. One pallet from the same lot has already shipped; the rest of the lot is on hold. It is Tuesday. The fix goes in tonight, so there is no data yet. The QE opens the call with: "Yesterday it was the operator. Why should I trust today''s answer?" Reply in English, in about 90 seconds.'
+reference: '参考要点（按这个顺序讲）：① 先认下来，主动改口，不辩解：I want to correct what we said yesterday. It wasn''t operator error, and we said it before we had checked the machine log. ② 拿证据回答「凭什么信」：We found 58 units with a loose bracket out of 2,000. That''s 2.9%, and it matches the yield drop. All 58 show low press force in the log. ③ 发生原因和流出原因分开说：It happened because an air cylinder was leaking. It escaped because the station only checked the stroke, not the force. ④ 已出货的主动说，别等客户问：One pallet from this lot has shipped, and the rest is on hold. We''ll check the pallet at your site tomorrow morning and send you the result by noon. ⑤ 对策和证据日期，没有数据就直说：We''re replacing the cylinder and adding a force check tonight. I don''t have data to prove it yet. You''ll have three days of data by the end of Friday. ⑥ 复述行动项，请对方挑错：To recap: the pallet result by noon tomorrow, and three days of data by the end of Friday. If anything in the data looks wrong to you, tell me and we''ll look again. 具体日期可以自己定，但要做得到。常见失分：把责任推给昨天报错的工程师；只道歉，没有证据；漏掉流出原因或已出货的那一托；说 I promise it won''t happen again。'
+followup: 'The QE pushes again: "How do I know this won''t happen again?" Answer without the word "promise".'
+standards:
+- 8D
+pages:
+- english/yield-drop-faca-call.md
+- english/customer-concern-response.md
+- hardware/cases/fa-conclusion-overturned.md
+source: handbook
+status: 待校验

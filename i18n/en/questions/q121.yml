@@ -1,0 +1,20 @@
+id: q121
+source_sha: 539bb3acf287
+source_answer: [A]
+stem: >-
+  It is Thursday. You have confirmed why clips are coming loose: a worn locating pin. The new pin will be installed
+  next Tuesday, so there is no data yet to prove the fix works. 100% inspection stays in place until the fix is
+  proven. The customer asks: "So, is this solved?" Which reply is best?
+options:
+  A: '"Not yet. We know the cause: a worn pin. The new pin goes in next Tuesday, and you''ll have test data by Friday next week. We''ll inspect every unit until then."'
+  B: '"Yes. We''ve found the cause, a worn pin, and the new pin goes in next Tuesday. With 100% inspection already running, you can treat this issue as closed on your side."'
+  C: '"We''re still looking into the cause, and I don''t want to guess. We''ve added 100% inspection for now, and I''ll send you an update by Friday next week."'
+  D: '"Almost. The cause is a worn pin, and the fix is on its way. We just need a little more time, and I''ll send you the full report as soon as everything is finished."'
+explanation: >-
+  You have the root cause, but the fix is not installed and there is no data to show that it works, so you cannot say
+  "solved" yet. A first answers "Not yet". Then it gives the known root cause, the temporary 100% inspection, the
+  installation day and the date for the data. B presents "we have a fix" as "closed". If next week's data looks bad,
+  you will have to take it back. C is too cautious. The root cause is confirmed, and saying that you are still looking
+  for it means hiding it from the customer. D does not mention the 100% inspection and gives no date at all, and "a
+  little more time" sounds like stalling.
+followup: The data comes back on Friday and two units still fail. What do you write to the customer?

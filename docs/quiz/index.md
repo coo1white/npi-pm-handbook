@@ -11,7 +11,7 @@ hide:
 - **自选练习**：按维度、难度、题型挑题，可以只做错题。
 - **我的掌握度**：按维度的雷达图（硬件五维、AI 服务器扩展、软件交付与 AI 协作），看哪一块最弱。
 
-做题记录只存在你自己的浏览器里，不会上传。换设备前用页面底部的「导出记录」带走。
+做题记录只存在你自己的浏览器里，不会上传。中文站和英文站共用这一份，换语言可以接着做。换设备前用页面底部的「导出记录」带走。
 
 <div id="quiz-app" data-src="questions.json" data-fsrs="../assets/vendor/ts-fsrs.umd.js" markdown="0">
   <noscript>在线做题需要开启 JavaScript。也可以去 <a href="all/">全部题目</a> 页直接看题和答案。</noscript>

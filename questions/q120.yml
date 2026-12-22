@@ -1,20 +1,20 @@
 id: q120
-dim: quality
-type: single
-difficulty: 进阶
-lang: zh
-stem: 一台样机在 3 号测试设备上 fail，换到 1 号设备 pass，换回 3 号又 fail。金样在 3 号上也 fail。你先推动哪一步？
+dim: english
+type: multi
+difficulty: 基础
+lang: en
+stem: 'Today is Wednesday. Supplier S says one of their two machines is down, so the key parts due this Friday won''t arrive until next Friday. Your stock lasts through next Tuesday. Your boss asks: "What''s our short-term fix to protect this build?" Which two actions answer that question?（选 2 个）'
 options:
-  A: 让研发拆这台样机做失效分析，因为它已经在同一台设备上 fail 了两次
-  B: 以 1 号设备的 pass 结果为准，把样机放行，3 号设备等保养时再检查
-  C: 停用 3 号设备，查治具、程序和校准，并回头评估它之前测过的数据
-  D: 把 3 号设备的判定门槛放宽一点，让金样能通过，先保证当天的测试进度
+  A: '"I''ll ask them to put both machines on monthly maintenance, so a breakdown doesn''t stop our supply again."'
+  B: '"I''ll ask them for a partial shipment, with the finished parts going out by air tomorrow."'
+  C: '"I''ll start qualifying a second source, so we don''t depend on one supplier. It takes about six weeks."'
+  D: '"I''ll ask them to run the other machine on overtime this weekend and get the parts here by Monday."'
 answer:
-- C
-explanation: 不良跟着设备走，金样也 fail，先怀疑测量系统。A 会浪费样机和研发时间；B 只处理了这一台，3 号之前的结果是否可信没人管；D 用改门槛掩盖设备问题，可能造成漏判。
-followup: 3 号设备昨天测过的 40 台，你怎么决定要不要重测？
+- B
+- D
+explanation: short-term fix 是先把这次的货弄到手。B 明天先空运已做好的零件，D 周末加班、周一到货，都赶在库存用完之前，能保住这次 build。A 是 long-term corrective action，防止设备再坏，但这周多不出一个零件。C 也值得做，可是要六周，赶不上下周二，只能算长期方案。A、C 要另外跟进，别拿来回答「眼下怎么办」。
+followup: 'Your boss then asks: "And how do we make sure this doesn''t happen again?" Answer in two sentences.'
 pages:
-- hardware/how-to/manage-test-project.md
-- hardware/reference/quality-tools.md
+- english/supplier-delay.md
 source: handbook
 status: 待校验

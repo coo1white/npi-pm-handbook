@@ -1,19 +1,20 @@
 id: q119
-dim: npi
+dim: english
 type: single
-difficulty: 进阶
-lang: zh
-stem: DVT 有 120 台样机要测，单台 45 分钟，重测率按 10% 估。你有 4 台设备，每天开 20 小时，稼动率 85%。客户问几天能测完，你怎么答？
+difficulty: 基础
+lang: en
+stem: A teammate has drafted four sentences for a follow-up email to Customer A. Which one can go out without a language fix?
 options:
-  A: 约 1.1 天，按 120 台乘 45 分钟，再除以 4 台设备每天 20 小时计算
-  B: 计算约 1.5 天，计划排 2 天，并说明如果坏一台设备，2 天就几乎没有余量
-  C: 先答应 1 天，测试开始后再看实际进度，来不及就安排加班赶回来
-  D: 先不给天数，等第一天测试结束，有了实际数据再回复客户具体日期
+  A: '"The feeder need a new sensor before the build on the 20th."'
+  B: '"We find 18 units with a missing screw on Tuesday last week."'
+  C: '"I''ll get back to you with a firm date by noon on Thursday."'
+  D: '"The root cause is because a bent screw blocked the tube."'
 answer:
-- B
-explanation: 需要 120 × 0.75 × 1.1 = 99 机时，每天可用 4 × 20 × 0.85 = 68 机时，约 1.5 天，排 2 天。A 漏了重测和稼动率；C 是没有依据的承诺；D 让客户没法排后面的节点。给日期时要同时说出假设和最大风险。
-followup: 客户坚持要 1 天测完，你会给哪几个选项？
+- C
+explanation: C 没有语病：get back to you 是「给你答复」，后面跟上具体时间，就是一句完整的承诺。A 的主语 the feeder 是单数第三人称，动词要写 needs。B 是上周二已经发生的事，find 要改成 found。D 里 root cause 和 because 意思重复，留一个就够：The root cause is a bent screw in the tube。
+followup: 'Now fix this one: "The supplier need provide long-term solution, I will reply you tomorrow."'
 pages:
-- hardware/how-to/manage-test-project.md
+- english/common-mistakes.md
+- english/yield-drop-faca-call.md
 source: handbook
 status: 待校验

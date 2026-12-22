@@ -64,11 +64,11 @@
   {% endif %}
 {% endblock %}
 
-{# 在线做题页自己的样式和脚本，别的页不下载 #}
+{# 在线做题页自己的样式和脚本，别的页不下载。中英两站都有做题页，用同一份文件，路径在 extra.quiz_assets #}
 {% block extrahead %}
   {{ super() }}
   {% if page and page.content and 'id="quiz-app"' in page.content %}
-    <link rel="stylesheet" href="{{ config.extra.quiz_css | url }}">
+    <link rel="stylesheet" href="{{ (config.extra.quiz_assets ~ '.css') | url }}">
   {% endif %}
 {% endblock %}
 
@@ -81,6 +81,6 @@
   {% include "partials/search-on-demand.html" %}
   {{ super() }}
   {% if page and page.content and 'id="quiz-app"' in page.content %}
-    <script src="{{ config.extra.quiz_js | url }}"></script>
+    <script src="{{ (config.extra.quiz_assets ~ '.js') | url }}"></script>
   {% endif %}
 {% endblock %}

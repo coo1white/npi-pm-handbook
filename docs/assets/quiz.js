@@ -1,13 +1,105 @@
 /* 在线做题与复习：纯前端，无后端、无登录，记录只存在本浏览器的 localStorage。
    数据：构建时由 questions/*.yml 和 docs/practice/decks/*.tsv 生成的 quiz/questions.json。
-   复习排程：开源的 FSRS 算法（ts-fsrs，MIT），只在本页按需加载。 */
+   复习排程：开源的 FSRS 算法（ts-fsrs，MIT），只在本页按需加载。
+   中文站和英文站用同一个文件，界面文字都在下面的 TEXT 里，按 <html lang> 选；加一句界面文字要两种语言都写。 */
 (function () {
   "use strict";
   var root = document.getElementById("quiz-app");
   if (!root) return;
 
+  /* ---------- 界面文字 ---------- */
+  function n1(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  var TEXT = {
+    zh: {
+      rating: { 1: "重来", 2: "困难", 3: "良好", 4: "简单" },
+      rateAria: function (rating, when) { return rating + "，" + when + "后再出现"; },
+      progress: "做题进度", progressText: function (i, total) { return "已完成 " + i + " / " + total; },
+      minutes: function (n) { return n + " 分钟"; }, hours: function (n) { return n + " 小时"; },
+      days: function (n) { return n + " 天"; }, months: function (n) { return n + " 个月"; },
+      sep: "、", semi: "；",
+      radar: "各维度最近一次答对率雷达图",
+      radarDim: function (d) { return DATA.dims[d].replace("扩展：", ""); },
+      mastery: "我的掌握度",
+      masteryText: function (done, total, ok, wrong) { return "题库做过 " + done + " / " + total + " 题，最近一次答对 " + ok + " 题，错题本 " + wrong + " 题。"; },
+      dim: "维度", thDone: "做过 / 总数", thOk: "最近一次答对",
+      review: "今日复习", newPerDayAria: "每天新卡数", newPerDay: "每天新卡", scope: "范围", scopes: { q: "题库", c: "自测卡" },
+      todo: function (due, fresh) { return "今天要复习 " + due + " 张到期的，学 " + fresh + " 张新的。"; },
+      doneToday: "今天的任务完成了。想多学点，可以把每天新卡数调高。", doneAll: "全部内容都学过了，等到期再来。",
+      streak: function (n) { return "已连续学习 " + n + " 天"; }, dayOne: "今天开始第一天",
+      left: function (n) { return "未学过的还有 " + n + " 张"; },
+      startReview: "开始复习", fsrs: "复习时间由 FSRS 间隔重复算法安排：记得牢的隔得久，容易忘的很快再出现。每天花 10 分钟就够。",
+      practice: "自选练习", level: "难度", type: "题型", mode: "方式",
+      modes: { rand10: "随机 10 题", all: "全部（乱序）", fresh: "只做没做过的", wrong: "只做错题本" },
+      startPractice: "开始练习", count: function (n) { return "这组共 " + n + " 题。"; }, empty: "这个范围里没有题，换个条件试试。",
+      records: "我的记录", recordsText: "记录只存在这个浏览器里。换手机或电脑前，先导出，再到新设备上导入。",
+      exportBtn: "导出记录", importBtn: "导入记录", clearBtn: "清空记录",
+      importAsk: "用这个文件替换本浏览器里的记录？", importBad: "这个文件不是本站导出的做题记录。",
+      clearAsk: "清空本浏览器里的全部做题和复习记录？此操作无法撤销。",
+      unsaved: "浏览器没能保存做题记录（可能是存储空间满了，或禁用了本站的存储），关掉这一页就会丢。离开前请在首页「导出记录」。",
+      right: "答对了。", wrong: "不对。", answer: "答案：", points: "要点：", reference: "参考答案要点：", followup: "面试官追问：",
+      standards: "相关标准：", standardsLink: "（标准速查）", readAgain: "回去读：", report: "题目有错？提 issue，题号已填好（新标签页）",
+      quit: "结束", card: "自测卡 · ", reveal: "显示答案", cardHint: "先在心里（最好出声）答一遍，再翻面。", cardRate: "对照答案，你刚才答得怎么样？",
+      pending: "待校验", pendingTitle: "AI 出题，尚未经从业者逐题核对",
+      openReveal: "显示参考答案", openHint: "先自己说一遍（最好出声），再看参考答案。", openRate: "对照参考答案，你能讲到这些要点吗？",
+      openYes: "能讲到", openNo: "还讲不到",
+      submit: "提交", rateRight: "答对了。这道题对你来说有多难？", next: "下一题", results: "看结果",
+      endReview: "今天的复习先到这里", endPractice: "这一组做完了",
+      summary: function (seen, ok) { return "看了 " + seen + " 次，答对或记得 " + ok + " 次。"; },
+      afterReview: "下次复习的时间已经排好，明天再来。", afterPractice: "错的题进了错题本，也会出现在今日复习里。", back: "回到首页",
+      failed: ["加载失败。可以刷新重试，或去 ", "全部题目", " 页直接看。"]
+    },
+    en: {
+      rating: { 1: "Again", 2: "Hard", 3: "Good", 4: "Easy" },
+      rateAria: function (rating, when) { return rating + ", comes back in " + when; },
+      progress: "Progress in this set", progressText: function (i, total) { return i + " of " + total + " done"; },
+      minutes: function (n) { return n + " min"; }, hours: function (n) { return n1(n, "hour", "hours"); },
+      days: function (n) { return n1(n, "day", "days"); }, months: function (n) { return n1(n, "month", "months"); },
+      sep: ", ", semi: "; ",
+      radar: "Radar chart: share of questions you got right last time, by topic",
+      radarDim: function (d) { return DATA.short[d]; },
+      mastery: "My progress",
+      masteryText: function (done, total, ok, wrong) {
+        return "Questions tried: " + done + " of " + total + ". Right last time: " + ok + ". On your mistake list: " + wrong + ".";
+      },
+      dim: "Topic", thDone: "Tried / total", thOk: "Right last time",
+      review: "Today's review", newPerDayAria: "New cards per day", newPerDay: "New cards per day", scope: "Include", scopes: { q: "Questions", c: "Flashcards" },
+      todo: function (due, fresh) { return "Today: " + n1(due, "card", "cards") + " to review and " + n1(fresh, "new card", "new cards") + " to learn."; },
+      doneToday: "You are done for today. To learn more, raise the number of new cards per day.",
+      doneAll: "You have been through everything. Come back when cards are due.",
+      streak: function (n) { return n1(n, "day", "days") + " in a row"; }, dayOne: "Today is day one",
+      left: function (n) { return "Not learned yet: " + n1(n, "card", "cards"); },
+      startReview: "Start review",
+      fsrs: "The FSRS spaced-repetition algorithm sets the review dates: what you remember well comes back later, what you forget comes back soon. 10 minutes a day is enough.",
+      practice: "Practice by topic", level: "Level", type: "Question type", mode: "Which questions",
+      modes: { rand10: "10 at random", all: "All (shuffled)", fresh: "Only ones I have not tried", wrong: "Only my mistakes" },
+      startPractice: "Start practice", count: function (n) { return n1(n, "question", "questions") + " in this set."; },
+      empty: "No questions match. Try other filters.",
+      records: "My records", recordsText: "Your records are stored only in this browser. Before you change phone or computer, export them here and import them on the new device.",
+      exportBtn: "Export records", importBtn: "Import records", clearBtn: "Clear records",
+      importAsk: "Replace the records in this browser with this file?", importBad: "This file was not exported from this site's quiz.",
+      clearAsk: "Clear all quiz and review records in this browser? This cannot be undone.",
+      unsaved: "The browser could not save your records (storage may be full, or turned off for this site). They will be lost when you close this page. Before you leave, use \"Export records\" on the quiz home page.",
+      right: "Correct. ", wrong: "Not correct. ", answer: "Answer: ", points: "Key points: ", reference: "Model answer (key points): ", followup: "Interviewer follow-up: ",
+      standards: "Related standards: ", standardsLink: "(quick reference)", readAgain: "Read again: ",
+      report: "Something wrong with this question? Open an issue with the number filled in (new tab)",
+      quit: "End", card: "Flashcard · ", reveal: "Show answer", cardHint: "Answer first, out loud if you can. Then turn the card over.", cardRate: "Compare with the answer. How well did you do?",
+      pending: "Not yet verified", pendingTitle: "Written by AI, not yet checked by someone who works in the industry",
+      openReveal: "Show model answer", openHint: "Say your answer first, out loud if you can. Then look at the model answer.", openRate: "Compare with the model answer. Did you cover these points?",
+      openYes: "Yes, I covered them", openNo: "Not yet",
+      submit: "Submit", rateRight: "Correct. How hard was this question for you?", next: "Next question", results: "See results",
+      endReview: "That is all for today's review", endPractice: "You finished this set",
+      summary: function (seen, ok) { return "Cards seen: " + seen + ". Right or remembered: " + ok + ". "; },
+      afterReview: "Your next reviews are scheduled. Come back tomorrow.",
+      afterPractice: "Questions you got wrong are on your mistake list and will also come up in today's review.", back: "Back to quiz home",
+      failed: ["The quiz did not load. Refresh the page, or read the questions on the ", "All questions", " page."]
+    }
+  };
+  var T = /^en/i.test(document.documentElement.lang) ? TEXT.en : TEXT.zh;
+
+  // 两种语言共用一份记录：题号相同，英文自测卡的编号也取自对应的中文卡（见 scripts/qb/build.py），
+  // 两站又在同一个域名下。所以换语言接着复习，不用从头来，连续天数和每天新卡名额也只算一份。
+  // 某种语言里没有的题，记录原样留着，不丢也不显示。
   var KEY = "npi-pm-handbook:quiz:v1";
-  var RATING_LABEL = { 1: "重来", 2: "困难", 3: "良好", 4: "简单" };
   var NEW_PER_DAY = [5, 10, 20, 30, 50];
   var SOON = 20 * 60000; // 学习阶段的卡：这段时间内又到期，就算这一轮的
   var DATA = null, F = null, scheduler = null, ITEMS = {};
@@ -98,7 +190,7 @@
     var old = root.querySelector(".qz-unsaved");
     if (old && !unsaved) old.remove();
     if (!old && unsaved) root.insertBefore(el("p", { class: "qz-panel qz-verdict bad qz-unsaved", role: "alert",
-      text: "浏览器没能保存做题记录（可能是存储空间满了，或禁用了本站的存储），关掉这一页就会丢。离开前请在首页「导出记录」。" }), root.firstChild);
+      text: T.unsaved }), root.firstChild);
   }
   function today(d) {
     d = d || new Date();
@@ -131,12 +223,12 @@
   function pageUrl(p) { return "../" + p.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "/"); }
   function span(ms) {
     var m = Math.max(1, Math.round(ms / 60000));
-    if (m < 60) return m + " 分钟";
+    if (m < 60) return T.minutes(m);
     var h = Math.round(m / 60);
-    if (h < 24) return h + " 小时";
+    if (h < 24) return T.hours(h);
     var d = Math.round(h / 24);
-    if (d < 31) return d + " 天";
-    return (Math.round(d / 3) / 10) + " 个月";
+    if (d < 31) return T.days(d);
+    return T.months(Math.round(d / 3) / 10);
   }
   function loadScript(src) {
     return new Promise(function (ok, bad) {
@@ -210,7 +302,7 @@
   function wrongIds() { return DATA.questions.map(function (q) { return q.id; }).filter(function (id) { return store.q[id] && !store.q[id].last; }); }
   function radar(stats) {
     var dims = Object.keys(DATA.dims), n = dims.length, cx = 230, cy = 150, R = 95;
-    var svg = '<svg viewBox="0 0 460 300" role="img" aria-label="各维度最近一次答对率雷达图" aria-describedby="qz-dims">';
+    var svg = '<svg viewBox="0 0 460 300" role="img" aria-label="' + T.radar + '" aria-describedby="qz-dims">';
     function pt(i, r) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
     [0.25, 0.5, 0.75, 1].forEach(function (f) {
       svg += '<polygon class="qz-radar-grid" points="' + dims.map(function (_, i) { return pt(i, R * f).join(","); }).join(" ") + '"/>';
@@ -221,7 +313,7 @@
       var anchor = Math.abs(l[0] - cx) < 5 ? "middle" : (l[0] > cx ? "start" : "end");
       var pct = st.done ? Math.round(100 * st.ok / st.done) + "%" : "–";
       svg += '<text class="qz-radar-label" x="' + l[0] + '" y="' + l[1] + '" text-anchor="' + anchor + '" dominant-baseline="middle">' +
-        DATA.dims[d].replace("扩展：", "") + " " + pct + "</text>";
+        T.radarDim(d) + " " + pct + "</text>";
     });
     svg += '<polygon class="qz-radar-shape" points="' + dims.map(function (d, i) {
       var st = stats[d]; return pt(i, R * (st.done ? st.ok / st.done : 0)).join(",");
@@ -238,11 +330,11 @@
         el("td", { text: s.done ? Math.round(100 * s.ok / s.done) + "%" : "–" })]);
     });
     return el("div", { class: "qz-panel" }, [
-      el("h2", { text: "我的掌握度" }),
+      el("h2", { text: T.mastery }),
       el("div", { class: "qz-dash" }, [fig, el("div", { class: "qz-stats" }, [
-        el("p", { text: "题库做过 " + done + " / " + DATA.questions.length + " 题，最近一次答对 " + ok + " 题，错题本 " + wrongIds().length + " 题。" }),
+        el("p", { text: T.masteryText(done, DATA.questions.length, ok, wrongIds().length) }),
         el("table", { id: "qz-dims" }, [
-          el("thead", {}, [el("tr", {}, [el("th", { text: "维度" }), el("th", { text: "做过 / 总数" }), el("th", { text: "最近一次答对" })])]),
+          el("thead", {}, [el("tr", {}, [el("th", { text: T.dim }), el("th", { text: T.thDone }), el("th", { text: T.thOk })])]),
           el("tbody", {}, rows)])
       ])])
     ]);
@@ -264,49 +356,49 @@
 
   function reviewPanel() {
     var rq = reviewQueue(), n = rq.due.length + rq.fresh.length, st = streak();
-    var sel = el("select", { "aria-label": "每天新卡数", onchange: function () { sync(); store.settings.newPerDay = +sel.value; save(); home(); } },
+    var sel = el("select", { "aria-label": T.newPerDayAria, onchange: function () { sync(); store.settings.newPerDay = +sel.value; save(); home(); } },
       NEW_PER_DAY.map(function (v) { return el("option", { value: v, selected: v === store.settings.newPerDay, text: v }); }));
-    var scope = el("span", { role: "group", "aria-labelledby": "qz-l-scope" }, checks("scope", { q: "题库", c: "自测卡" }, store.settings.scope));
+    var scope = el("span", { role: "group", "aria-labelledby": "qz-l-scope" }, checks("scope", T.scopes, store.settings.scope));
     scope.addEventListener("change", function () {
       var v = Array.prototype.map.call(scope.querySelectorAll("input:checked"), function (i) { return i.value; });
       if (!v.length) { home(); return; }
       sync(); store.settings.scope = v; save(); home();
     });
     var msg = n
-      ? "今天要复习 " + rq.due.length + " 张到期的，学 " + rq.fresh.length + " 张新的。"
-      : (rq.freshLeft ? "今天的任务完成了。想多学点，可以把每天新卡数调高。" : "全部内容都学过了，等到期再来。");
+      ? T.todo(rq.due.length, rq.fresh.length)
+      : (rq.freshLeft ? T.doneToday : T.doneAll);
     return el("div", { class: "qz-panel qz-review" }, [
-      el("h2", { text: "今日复习" }),
+      el("h2", { text: T.review }),
       el("p", { class: "qz-big", text: msg }),
       el("p", { class: "qz-meta" }, [
-        el("span", { text: st ? "已连续学习 " + st + " 天" : "今天开始第一天" }),
-        el("span", { text: "未学过的还有 " + rq.freshLeft + " 张" })
+        el("span", { text: st ? T.streak(st) : T.dayOne }),
+        el("span", { text: T.left(rq.freshLeft) })
       ]),
-      el("div", { class: "qz-row" }, [el("b", { id: "qz-l-scope", text: "范围" }), scope, el("b", { text: "每天新卡" }), sel]),
-      el("div", { class: "qz-actions" }, [el("button", { class: "qz-primary", disabled: !n, text: "开始复习", onclick: function () {
+      el("div", { class: "qz-row" }, [el("b", { id: "qz-l-scope", text: T.scope }), scope, el("b", { text: T.newPerDay }), sel]),
+      el("div", { class: "qz-actions" }, [el("button", { class: "qz-primary", disabled: !n, text: T.startReview, onclick: function () {
         sync(); rq = reviewQueue(); // 首页可能是昨天画的
         var list = rq.due.concat(rq.fresh);
         if (!list.length) { home(); return; }
         session = { mode: "review", list: list, i: 0, ok: 0, seen: 0 }; show();
       } })]),
-      el("p", { class: "qz-hint", text: "复习时间由 FSRS 间隔重复算法安排：记得牢的隔得久，容易忘的很快再出现。每天花 10 分钟就够。" })
+      el("p", { class: "qz-hint", text: T.fsrs })
     ]);
   }
 
   // old：重画前的表单，选好的条件照搬过来
   function practicePanel(old) {
     var levels = {}; DATA.levels.forEach(function (l) { levels[l] = l; });
-    var modes = { rand10: "随机 10 题", all: "全部（乱序）", fresh: "只做没做过的", wrong: "只做错题本" };
+    var modes = T.modes;
     var form = el("form", { class: "qz-panel" }, [
-      el("h2", { text: "自选练习" }),
-      group("维度", "dim", checks("dim", DATA.dims)),
-      group("难度", "lvl", checks("lvl", levels)),
-      group("题型", "type", checks("type", DATA.types)),
-      group("方式", "mode", Object.keys(modes).map(function (k) {
+      el("h2", { text: T.practice }),
+      group(T.dim, "dim", checks("dim", DATA.dims)),
+      group(T.level, "lvl", checks("lvl", levels)),
+      group(T.type, "type", checks("type", DATA.types)),
+      group(T.mode, "mode", Object.keys(modes).map(function (k) {
         return el("label", {}, [el("input", { type: "radio", name: "mode", value: k, checked: k === "rand10" }), " " + modes[k]]);
       }), "radiogroup"),
       el("p", { class: "qz-count", role: "status" }),
-      el("div", { class: "qz-actions" }, [el("button", { type: "submit", text: "开始练习" })])
+      el("div", { class: "qz-actions" }, [el("button", { type: "submit", text: T.startPractice })])
     ]);
     var was = old && old.querySelectorAll("input");
     if (was) Array.prototype.forEach.call(form.querySelectorAll("input"), function (i, n) { i.checked = was[n].checked; });
@@ -324,7 +416,7 @@
     }
     function update() {
       var n = pool().length;
-      form.querySelector(".qz-count").textContent = n ? "这组共 " + n + " 题。" : "这个范围里没有题，换个条件试试。";
+      form.querySelector(".qz-count").textContent = n ? T.count(n) : T.empty;
       form.querySelector("button[type=submit]").disabled = !n;
     }
     form.addEventListener("change", update);
@@ -345,22 +437,22 @@
       text.then(function (t) {
         var s = JSON.parse(t);
         if (!isObj(s) || !isObj(s.q) || !isObj(s.srs) || !isObj(s.days)) throw new Error("bad");
-        if (window.confirm("用这个文件替换本浏览器里的记录？")) replace(tidy(s));
-      }).catch(function () { window.alert("这个文件不是本站导出的做题记录。"); });
+        if (window.confirm(T.importAsk)) replace(tidy(s));
+      }).catch(function () { window.alert(T.importBad); });
     } });
     return el("div", { class: "qz-panel" }, [
-      el("h2", { text: "我的记录" }),
-      el("p", { text: "记录只存在这个浏览器里。换手机或电脑前，先导出，再到新设备上导入。" }),
+      el("h2", { text: T.records }),
+      el("p", { text: T.recordsText }),
       el("div", { class: "qz-actions" }, [
-        el("button", { text: "导出记录", onclick: function () {
+        el("button", { text: T.exportBtn, onclick: function () {
           sync();
           var a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(store)], { type: "application/json" })),
             download: "npi-pm-handbook-progress-" + today() + ".json" });
           document.body.appendChild(a); a.click(); a.remove();
         } }),
-        el("button", { text: "导入记录", onclick: function () { file.click(); } }),
-        el("button", { text: "清空记录", onclick: function () {
-          if (window.confirm("清空本浏览器里的全部做题和复习记录？此操作无法撤销。")) replace(blank());
+        el("button", { text: T.importBtn, onclick: function () { file.click(); } }),
+        el("button", { text: T.clearBtn, onclick: function () {
+          if (window.confirm(T.clearAsk)) replace(blank());
         } }),
         file
       ])
@@ -402,18 +494,18 @@
   function explain(q) {
     var open = q.type === "open";
     var box = el("div", { class: "qz-explain" }, [
-      el("p", { id: "qz-key" }, [el("b", { text: open ? "参考答案要点：" : "要点：" }), open ? q.reference : q.explanation])]);
-    box.appendChild(el("p", {}, [el("b", { text: "面试官追问：" }), q.followup]));
-    if (q.standards) box.appendChild(el("p", {}, [el("b", { text: "相关标准：" }), q.standards.join("、") + " ",
-      el("a", { href: "../hardware/reference/standards/", text: "（标准速查）" })]));
-    var links = el("p", {}, [el("b", { text: "回去读：" })]);
-    q.pages.forEach(function (p, i) {
-      if (i) links.appendChild(document.createTextNode("；"));
+      el("p", { id: "qz-key" }, [el("b", { text: open ? T.reference : T.points }), open ? q.reference : q.explanation])]);
+    box.appendChild(el("p", {}, [el("b", { text: T.followup }), q.followup]));
+    if (q.standards) box.appendChild(el("p", {}, [el("b", { text: T.standards }), q.standards.join(T.sep) + " ",
+      el("a", { href: "../hardware/reference/standards/", text: T.standardsLink })]));
+    var links = el("p", {}, [el("b", { text: T.readAgain })]);
+    (q.pages || []).forEach(function (p, i) {
+      if (i) links.appendChild(document.createTextNode(T.semi));
       links.appendChild(el("a", { href: pageUrl(p), text: DATA.pages[p] || p }));
     });
-    box.appendChild(links);
+    if (q.pages) box.appendChild(links);
     if (DATA.issue) box.appendChild(el("p", {}, [ // 新标签页打开，做到一半的这组题不会丢
-      el("a", { href: DATA.issue + q.id, target: "_blank", rel: "noopener", text: "题目有错？提 issue，题号已填好（新标签页）" })]));
+      el("a", { href: DATA.issue + q.id, target: "_blank", rel: "noopener", text: T.report })]));
     return box;
   }
   // 复习模式下的打分按钮，按钮上写着下次什么时候再出现
@@ -422,8 +514,8 @@
     var row = el("div", { class: "qz-actions qz-rate" });
     ratings.forEach(function (g) {
       var when = span(pv[g].card.due.getTime() - now);
-      row.appendChild(el("button", { class: g === 3 ? "qz-primary" : null, "aria-label": RATING_LABEL[g] + "，" + when + "后再出现",
-        onclick: function () { after(g, at); } }, [RATING_LABEL[g], el("small", { text: when })]));
+      row.appendChild(el("button", { class: g === 3 ? "qz-primary" : null, "aria-label": T.rateAria(T.rating[g], when),
+        onclick: function () { after(g, at); } }, [T.rating[g], el("small", { text: when })]));
     });
     return row;
   }
@@ -444,7 +536,7 @@
     var tags = [el("span", { text: (session.i + 1) + " / " + total })];
     var card = el("div", { class: "qz-panel" });
     var actions = el("div", { class: "qz-actions" });
-    var quit = el("button", { text: "结束", onclick: finish });
+    var quit = el("button", { text: T.quit, onclick: finish });
     var en = it.data.lang === "en" ? "en" : null; // 英文题让读屏换成英文语音
     var stem = el("div", { class: "qz-stem", id: "qz-stem", role: "heading", "aria-level": 2, lang: en, text: it.kind === "c" ? it.data.front : it.data.stem });
     function put(n) { card.insertBefore(n, actions); return n; }
@@ -459,40 +551,40 @@
 
     if (it.kind === "c") {
       var c = it.data;
-      tags.push(el("span", { class: "qz-tag", text: "自测卡 · " + DATA.decks[c.deck] }));
+      tags.push(el("span", { class: "qz-tag", text: T.card + DATA.decks[c.deck] }));
       card.appendChild(el("div", { class: "qz-meta" }, tags));
       card.appendChild(stem);
-      var flip = el("button", { class: "qz-primary", text: "显示答案", onclick: function () {
+      var flip = el("button", { class: "qz-primary", text: T.reveal, onclick: function () {
         flip.remove();
         reveal(el("div", { class: "qz-back", id: "qz-key", text: c.back }));
-        ask("对照答案，你刚才答得怎么样？", ratingRow(id, [1, 2, 3, 4], function (g, at) { if (g > 1) session.ok++; advance(id, g, at); }));
+        ask(T.cardRate, ratingRow(id, [1, 2, 3, 4], function (g, at) { if (g > 1) session.ok++; advance(id, g, at); }));
       } });
-      card.appendChild(el("p", { class: "qz-hint", text: "先在心里（最好出声）答一遍，再翻面。" }));
+      card.appendChild(el("p", { class: "qz-hint", text: T.cardHint }));
       actions.appendChild(flip);
     } else {
       var q = it.data;
       tags.push(el("span", { class: "qz-tag", text: DATA.dims[q.dim] }), el("span", { class: "qz-tag", text: DATA.types[q.type] }),
         el("span", { class: "qz-tag", text: q.difficulty }));
-      if (q.status === "待校验") tags.push(el("span", { class: "qz-tag qz-warn", title: "AI 出题，尚未经从业者逐题核对", text: "待校验" }));
+      if (q.status === T.pending) tags.push(el("span", { class: "qz-tag qz-warn", title: T.pendingTitle, text: T.pending }));
       tags.push(el("span", { text: q.id }));
       card.appendChild(el("div", { class: "qz-meta" }, tags));
       card.appendChild(stem);
 
       if (q.type === "open") {
-        var show2 = el("button", { class: "qz-primary", text: "显示参考答案", onclick: function () {
+        var show2 = el("button", { class: "qz-primary", text: T.openReveal, onclick: function () {
           show2.remove();
           reveal(explain(q));
-          ask("对照参考答案，你能讲到这些要点吗？", review
+          ask(T.openRate, review
             ? ratingRow(id, [1, 2, 3, 4], function (g, at) { recordQ(id, g > 1); if (g > 1) session.ok++; advance(id, g, at); })
-            : el("div", { class: "qz-actions" }, [["能讲到", true], ["还讲不到", false]].map(function (b) {
+            : el("div", { class: "qz-actions" }, [[T.openYes, true], [T.openNo, false]].map(function (b) {
               return el("button", { text: b[0], onclick: function () { recordQ(id, b[1]); if (b[1]) session.ok++; advance(id, b[1] ? 3 : 1); } });
             })));
         } });
-        card.appendChild(el("p", { class: "qz-hint", text: "先自己说一遍（最好出声），再看参考答案。" }));
+        card.appendChild(el("p", { class: "qz-hint", text: T.openHint }));
         actions.appendChild(show2);
       } else {
         var chosen = [], btns = {}, done = false;
-        var submit = el("button", { class: "qz-primary", text: "提交", disabled: true });
+        var submit = el("button", { class: "qz-primary", text: T.submit, disabled: true });
         var opts = el("div", { role: "group", "aria-labelledby": "qz-stem" });
         var result = el("div", { class: "qz-explain", role: "status" }); // 先空着放好，后面加进去的字读屏才会念
         var grade = function () {
@@ -506,14 +598,14 @@
           recordQ(id, ok);
           if (ok) session.ok++;
           submit.remove();
-          result.appendChild(el("p", { class: "qz-verdict " + (ok ? "ok" : "bad"), text: (ok ? "答对了。" : "不对。") + "答案：" + q.answer.join("、") }));
+          result.appendChild(el("p", { class: "qz-verdict " + (ok ? "ok" : "bad"), text: (ok ? T.right : T.wrong) + T.answer + q.answer.join(T.sep) }));
           put(explain(q));
           if (review && ok) {
             // 焦点放在整排上，不放在某个按钮上：按住回车也不会误打分
-            land(ask("答对了。这道题对你来说有多难？", ratingRow(id, [2, 3, 4], function (g, at) { advance(id, g, at); })));
+            land(ask(T.rateRight, ratingRow(id, [2, 3, 4], function (g, at) { advance(id, g, at); })));
           } else {
             settle(id, ok ? 3 : 1); // 现在就打分：接着点「结束」或关掉页面也算数
-            var next = el("button", { class: "qz-primary", text: session.i + 1 < session.list.length ? "下一题" : "看结果",
+            var next = el("button", { class: "qz-primary", text: session.i + 1 < session.list.length ? T.next : T.results,
               onclick: step });
             actions.insertBefore(next, quit); next.focus(); swapped = Date.now();
           }
@@ -537,8 +629,8 @@
     }
     actions.appendChild(quit);
     card.appendChild(actions);
-    root.appendChild(el("div", { class: "qz-progress", role: "progressbar", "aria-label": "做题进度", "aria-valuemin": 0, "aria-valuemax": total,
-      "aria-valuenow": session.i, "aria-valuetext": "已完成 " + session.i + " / " + total }, [el("i", { style: "width:" + (100 * session.i / total) + "%" })]));
+    root.appendChild(el("div", { class: "qz-progress", role: "progressbar", "aria-label": T.progress, "aria-valuemin": 0, "aria-valuemax": total,
+      "aria-valuenow": session.i, "aria-valuetext": T.progressText(session.i, total) }, [el("i", { style: "width:" + (100 * session.i / total) + "%" })]));
     root.appendChild(card);
     land(stem, true);
   }
@@ -546,10 +638,10 @@
     var s = session; swapped = Date.now();
     wipe();
     root.appendChild(el("div", { class: "qz-panel" }, [
-      el("h2", { text: s.mode === "review" ? "今天的复习先到这里" : "这一组做完了" }),
-      el("p", { text: "看了 " + s.seen + " 次，答对或记得 " + s.ok + " 次。" +
-        (s.mode === "review" ? "下次复习的时间已经排好，明天再来。" : "错的题进了错题本，也会出现在今日复习里。") }),
-      el("div", { class: "qz-actions" }, [el("button", { class: "qz-primary", text: "回到首页", onclick: function () { home(true); } })])
+      el("h2", { text: s.mode === "review" ? T.endReview : T.endPractice }),
+      el("p", { text: T.summary(s.seen, s.ok) +
+        (s.mode === "review" ? T.afterReview : T.afterPractice) }),
+      el("div", { class: "qz-actions" }, [el("button", { class: "qz-primary", text: T.back, onclick: function () { home(true); } })])
     ]));
     land(root.querySelector("h2"), true);
   }
@@ -575,6 +667,6 @@
     home();
   }).catch(function () {
     root.innerHTML = "";
-    root.appendChild(el("p", { role: "alert" }, ["加载失败。可以刷新重试，或去 ", el("a", { href: "all/", text: "全部题目" }), " 页直接看。"]));
+    root.appendChild(el("p", { role: "alert" }, [T.failed[0], el("a", { href: "all/", text: T.failed[1] }), T.failed[2]]));
   });
 })();

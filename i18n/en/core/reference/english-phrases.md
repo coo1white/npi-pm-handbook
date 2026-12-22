@@ -1,50 +1,63 @@
 ---
 source: core/reference/english-phrases.md
-source_sha: 8230003c10e5
+source_sha: 00de6994a489
 ---
 
 # English phrases for customer communication
 
-Grouped by situation. These are phrases people really use on site and in meetings: simple, direct, no detours.
+Grouped by situation. These are phrases people really use on site and in meetings: simple, direct and to the point.
 
-For the full wording of a situation, common mistakes and practice, see [Workplace English](https://yokoten.app/english/) (in Chinese).
+For complete wording by situation, with common mistakes and practice, see [Workplace English](../../english/index.md).
+
+When you need an answer by a deadline, say **which day, what time, and whose time**. Do not say *EOD* (end of day): when the two sides are in different time zones, nobody knows whose day it is.
+
+FAT / SAT = factory / site acceptance test. FACA = failure analysis and corrective action. SQE = supplier quality engineer.
 
 ## Running a meeting
 
 | Situation | English |
 |---|---|
 | Opening | *Let's get started. The goal of today's meeting is to …* |
-| Confirming the agenda | *We have three items today: schedule, top issues, and one decision we need from you.* |
+| Confirming the agenda | *We have three items today: the schedule, the top issues, and one decision we need from you.* |
 | Getting back on topic | *That's a good point. Can we take it offline and come back to the agenda?* |
 | Managing time | *We have five minutes left, so let me go through the action items.* |
+| Interrupting | *Sorry to jump in. Can I ask a quick question about that?* |
+| You did not understand; asking them to slow down | *Sorry, I didn't catch that. Could you say it again, a bit more slowly?* |
+| The line is bad in an online meeting | *Sorry, you're breaking up. Could you say that again, please?* |
+| You still can't hear it; asking them to type | *Could you type that in the chat, please? I want to get it right.* |
 | Closing | *To recap: … Did I miss anything?* |
+
+If you did not understand, do not say *yes* or *OK* first. The other side will think you agreed. For what to do when people talk at once or nobody speaks, see [Run a customer meeting in English](../how-to/english-customer-meeting.md).
 
 ## Reporting progress
 
 | Situation | English |
 |---|---|
-| On track | *We're on track for FAT on Dec 20.* |
-| At risk | *There is a risk to the SAT date. The main reason is … Our mitigation plan is …* |
-| Already late | *SAT will slip by three days, to the 18th. The cause is … To recover, we've added a second shift.* |
-| Data first | *Yield is 98.6% against a target of 99%. The gap is mainly from glue breakage.* |
+| On track | *We're on track for FAT on July 17.* |
+| At risk | *SAT is still planned for the 15th, but the date is at risk. The main reason is … Our mitigation plan is …* |
+| Already late | *SAT will slip by three days, to the 18th. The cause is … We've added a second shift to hold the new date.* |
+| Data first | *Yield is 98.6% against a target of 99%. The gap is mainly due to glue overflow after pressure holding.* |
 
 ## Talking about issues and FACA
 
+The example is the raised screws in the [FACA template](templates/faca.md#example). Give the root cause in two parts: why it happened, and why the machine did not stop it.
+
 | Situation | English |
 |---|---|
-| Describing what you see | *We found 12 units with loose screws out of 2,000, about 0.6%, all from station 2.* |
+| Describing what you see (the screw is raised, not *loose*) | *We found a screw that wasn't fully seated on 12 out of 2,000 units. That's 0.6%, all from station 2.* |
 | Containment | *We've quarantined the suspect lot and are doing 100% inspection.* |
-| Root cause | *The root cause is wear on the screwdriver bit. It wasn't detected because there was no bit life counter.* |
-| Corrective action | *As a corrective action, we've added a life counter that forces replacement at 20,000 cycles.* |
-| Verification | *After the fix, we ran 5,000 units over three days with zero recurrence.* |
-| No conclusion yet | *Our current hypothesis is X. We're verifying Y and will share the conclusion by Thursday.* |
+| Root cause: why it happened | *The screwdriver bit was worn, so it slipped and didn't drive the screw all the way down. The machine had no bit life counter, so nobody knew the bit was due for a change.* |
+| Root cause: why nothing stopped it | *The machine didn't catch it because it only checked the final torque, not the torque curve. When the bit slips, the final torque can still look normal.* |
+| Corrective action | *We made two changes. The machine now stops at 20,000 cycles until the bit is changed. It also checks the torque curve on every screw.* |
+| Verification | *After the fix, we ran 5,000 units over three days and didn't see the problem again.* |
+| No conclusion yet | *Our current hypothesis is X. We're verifying Y and will share the result by Thursday.* |
 
 ## Asking for resources or a decision
 
 | Situation | English |
 |---|---|
-| Asking for the customer's support | *To meet the date, we need your support on two things: …* |
-| Asking for a decision | *We need your decision on A or B by Friday. If we don't decide by then, FAT will be delayed.* |
+| Asking for the customer's support | *To meet the date, we need your help with two things: …* |
+| Asking for a decision | *We need your decision, A or B, by noon on Friday, factory time. That's when we order the parts. If we don't have your decision by then, FAT will slip.* |
 | Proposing options | *We see two options. Option A … Option B … We recommend A because …* |
 
 ## Clarifying and pushing back
@@ -52,19 +65,18 @@ For the full wording of a situation, common mistakes and practice, see [Workplac
 | Situation | English |
 |---|---|
 | Checking you understood | *Just to make sure I understand, you'd like us to … Is that correct?* |
-| Didn't hear clearly | *Sorry, could you say that again? The connection was breaking up.* |
-| Can't commit on the spot | *Let me check with the team and get back to you by tomorrow noon.* |
-| Out of scope | *This is outside the original scope. We're happy to support it. Let us send you an estimate of time and cost.* |
-| Not our responsibility | *Based on the data, the issue comes from incoming material. Here's the evidence. Could your SQE team help follow up with the supplier?* |
+| Can't commit on the spot | *Let me check with the team and get back to you by noon tomorrow, your time.* |
+| Can't do it; offering something else | *We can't start the build a full week earlier. We'd have to skip fixture validation. What we can do is ship 50 units four days early. Would that work for you?* |
+| Out of scope | *This is outside the original scope, so we'd handle it as a change. We'll send you the cost and schedule impact by Wednesday. We'll start once you approve it in writing.* |
+| The problem is in the incoming material (chosen or supplied by the customer) | *The data points to the incoming material. Let me show you what we found. Could your SQE team follow up with the supplier? In the meantime, we'll keep screening the parts.* |
 
-SQE = supplier quality engineer.
+When something is out of scope, do not start with *We're happy to support it*. The customer will take it as a yes. Give the impact first, and start only after written approval. See [Manage a change](../how-to/change-control.md). If you bought the material yourself, chase the supplier yourself. Do not push it to the customer's SQE.
 
 ## Email
 
 | Situation | English |
 |---|---|
-| Minutes | *Please find the meeting minutes below. Let me know by EOD if anything is missing.* |
-| Chasing a reply | *Just following up on the item below. We need your input by Wednesday to keep the schedule.* |
-| Reporting bad news | *I want to flag an issue early: …* |
-
-EOD = end of day.
+| Minutes | *Here are the minutes from today's meeting. Please send any corrections by Monday, 12:00 (factory time). After that, we'll work from this version.* |
+| Items in the minutes that need written approval | *Please reply "Approved" or "Not approved". No reply means not approved.* |
+| Chasing a reply | *Just following up on the item below. We need your input by noon on Wednesday (factory time) to stay on schedule.* |
+| Warning early | *I want to flag a risk early: … Here's the impact, and here's our plan.* |

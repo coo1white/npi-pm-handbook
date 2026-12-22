@@ -44,10 +44,10 @@ for (const [name, site, cases] of [
     SAT: / .*SAT/,
   }],
   ["英文站", en, {
-    FPY: /line-transfer|metrics|yield/,
+    FPY: /line-transfer|metrics|yield|glossary/,
     SAT: / .*SAT/,
     agents: / .*agents/i,
-    Ishikawa: /root-cause|quality-tools/,
+    Ishikawa: /root-cause|quality-tools|glossary/,
     "stage gate": /stage-gates/,
   }],
 ]) {

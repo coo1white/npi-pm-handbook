@@ -1,0 +1,12 @@
+id: q127
+dim: comms
+type: open
+difficulty: 压力
+lang: zh
+stem: 开放题：离 DVT 节点还有 3 天，测试还差 5 天的量。项目负责人让你「把不重要的测试砍掉」。你怎么处理？
+reference: 参考思路：先确认差 5 天是怎么算的，找出瓶颈是设备、样机还是人。先试不减测的办法：并行、加班次、借设备、外发实验室，各能省几天、花多少钱。仍然不够，再按风险列出可以延后或减少的项目，写清不测可能漏掉什么、以后在哪个阶段补。最后给客户两到三个方案，由客户书面同意 waiver。PM 可以建议，不能自己砍，也不能只有口头同意。
+followup: 客户口头说可以不测，但不愿意发邮件确认，你怎么办？
+pages:
+- hardware/how-to/manage-test-project.md
+source: handbook
+status: 待校验
