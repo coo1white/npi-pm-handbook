@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/yield-drop-after-transfer.md
-source_sha: ff7de007fcc6
+source_sha: 27022d7de4e9
 ---
 
 # Yield drops 3 points after a line transfer
@@ -21,7 +21,7 @@ Possible options:
 2. Ask to delay requalification, and go back to China to find the cause.
 3. **Compare item by item against the baseline, and first find out which variable changed.**
 
-We chose 3. The reason: before taking the line apart, we had kept a full baseline (parameters, golden samples (parts already known to be good or bad), environment, consumable batches), so we could compare. Adjusting parameters directly might bring yield up. But requalification asks for "the same as the original line". An adjustment we cannot explain would get questioned in the audit. Delaying requalification was the last resort, and the stock would not last.
+We chose 3. The reason: before taking the line apart, we had kept a full baseline (parameters, golden samples (parts already known to be good or bad), environment, consumable batches), so we could compare. Adjusting parameters directly might bring yield up. But requalification asks for "the same as the original line". An adjustment we cannot explain would get questioned in the audit. The price was a few days of comparing with no gain in yield. With two weeks left before requalification, we could afford that. Delaying requalification was the last resort, and the stock would not last.
 
 ## What we did
 

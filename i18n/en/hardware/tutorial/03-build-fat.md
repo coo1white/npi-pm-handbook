@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/03-build-fat.md
-source_sha: c39f76c58ad4
+source_sha: dfeb2655992e
 ---
 
 # 3. Build and factory acceptance test (FAT)
@@ -9,14 +9,14 @@ source_sha: c39f76c58ad4
 
 ## What happened on the Falcon line at this step
 
-The lead time of the purchased servo motors went from 4 weeks to 6 weeks. After assembly, debugging found that the screw-fastening torque varied a lot, and the Cpk (process capability index) was only 0.9. The customer asked to run 500 pieces of real material at FAT, but the customer's material had not arrived yet.
+The lead time of the purchased servo motors went from 4 weeks to 6 weeks. After assembly, debugging found that the screw-fastening torque varied a lot, and the Cpk (process capability index) was only 0.9. The customer asked to run 500 real parts at FAT, but the customer's material had not arrived yet.
 
 ## What the PM (project manager) does
 
 1. **Watch long-lead parts**: in the first week after the DR (design review), order the long-lead parts (motors, cameras, custom parts). Check their delivery status every week. If one is late, find a substitute or adjust the schedule right away.
 2. **Make assembly and debugging progress visible**: split the debugging work by station and check the completion rate every day. Issues go into the MIL (master issue list) and are covered in the daily stand-up.
 3. **Internal pre-acceptance**: before FAT, run the equipment yourself against the customer's acceptance criteria (a dry run + a run with material). Invite the customer only when every metric meets the target.
-4. **Prepare FAT material**: confirm the material quantity and arrival date with the customer early. If the material does not arrive, explain the impact in writing. Work the quantity out backward from the acceptance criteria: a continuous 4-hour run at UPH (units per hour) 600 needs at least 2,400 parts. 500 parts are used up in less than an hour.
+4. **Prepare FAT material**: first decide which test needs which parts, then work out the quantities. Yield and Cpk need the customer's real parts: 500 on the Falcon line. UPH (units per hour) 600 counts good parts only, so a continuous 4-hour run needs 2,400 good parts. At 99% yield, that means at least 2,425 parts going in. If there are not enough real ones, you can use replica parts, but write this into the acceptance procedure beforehand. The escape test needs known defective parts. Get the arrival date from the customer in writing. If the parts do not arrive, explain the impact in writing.
 5. **Run the FAT**: follow the [FAT/SAT acceptance checklist](../reference/checklists/buyoff.md): appearance, safety, function, UPH, yield, Cpk, GR&R (gauge repeatability & reproducibility), documents. Get the rules for the 4-hour run signed first; see [Run the 4-hour acceptance test](../how-to/run-buyoff-test.md).
 6. **Ship**: for packing, customs documents, spare parts that travel with the equipment and spare time in the schedule, follow items 2–5 in section 3 of [Move a production line to an overseas factory](../how-to/line-transfer.md). They apply to new equipment too.
 
@@ -25,7 +25,8 @@ The lead time of the purchased servo motors went from 4 weeks to 6 weeks. After 
 - [ ] Debugging progress table, daily MIL
 - [ ] Internal pre-acceptance report
 - [ ] FAT report (data + open-issue list + customer signature); see the [acceptance report template](../reference/templates/buyoff-report.md)
-- [ ] Shipping list, packing plan, spare parts list
+- [ ] Shipping list, packing plan, spare parts list ([how to set the quantities](../how-to/plan-spare-parts.md))
+- [ ] The customer's measured values for site conditions (power, air, floor, network, cleanliness), in writing, **before shipping**
 
 ## How the Falcon line handled it
 

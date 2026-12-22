@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/plan-spare-parts.md
-source_sha: 94364cb4b77c
+source_sha: 5ef7781e3f20
 ---
 
 # Decide how many spare parts and wear parts to stock
@@ -11,7 +11,7 @@ With too few spare parts, one broken part stops a line. With too many, money sit
 
 First separate two kinds of parts. They are calculated in different ways:
 
-| | Wear parts | Critical spare parts |
+| What to compare | Wear parts | Critical spare parts |
 |---|---|---|
 | Examples | Screwdriver bits, dispensing needles, suction nozzles | Sensors, servo motors, cameras |
 | How they fail | Replaced at the end of their life; you **can calculate it** | At random; you **can only calculate a probability** |

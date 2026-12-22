@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/templates/qa-list.md
-source_sha: d261598a96e1
+source_sha: a9bbe292c20f
 ---
 
 # Kickoff Q&A list template
@@ -9,7 +9,7 @@ Read the ERS (Equipment Requirement Specification). Put everything that is missi
 
 It comes one step before the [compliance matrix](compliance-matrix.md):
 
-| | Q&A list | Compliance matrix |
+| What to compare | Q&A list | Compliance matrix |
 |---|---|---|
 | What goes in | What we don't know yet | What we commit to |
 | When | Within a few days of getting the ERS, before the quote | First version with the quote; at the DR (design review), go through every open row |
@@ -137,7 +137,7 @@ Best regards,
 
 The other two emails also made the question smaller:
 
-| | First asked for | The reminder asked for |
+| What to compare | First asked for | The reminder asked for |
 |---|---|---|
 | Q7 | The date of the interface document | Who owns the MES interface: a name and an email address |
 | Q10 | The list of local mandatory requirements | The date we can have the list |

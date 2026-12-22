@@ -23,7 +23,7 @@
 
 ### 老化、HASS、ORT、HALT 怎么分 { #burn-in-hass-ort-halt }
 
-| | 什么时候做 | 测哪些件 | 应力 | 回答什么问题 |
+| 试验 | 什么时候做 | 测哪些件 | 应力 | 回答什么问题 |
 |---|---|---|---|---|
 | HALT | 设计阶段 | 几台样机，加到坏为止 | 一级级往上加，超过规格 | 最先坏的是哪里？离规格还有多少余量？ |
 | 老化（burn-in） | 量产 | 每件，或按客户约定 | 规格以内，通电、加温 | 这一件会不会用不久就坏？ |
@@ -86,7 +86,7 @@
 自动化设备里的视觉检测（外观、尺寸、有无、方向）有同样的问题：
 
 - **过杀**（false reject）：好品判 NG，吃产能和成本。
-- **漏杀**（escape）：不良判 OK，**流到客户**，通常要求为 0。但样本只能证明漏杀率低于某个值：59 件已知不良一件没漏，95% 置信度下也只能说 ≤ 5%（0.95 的 59 次方 ≈ 4.9%）。更多见[漏杀怎么验证](metrics.md#escape-zero)。
+- **漏杀**（escape）：不良判 OK，**流到客户**，通常要求为 0。但样本只能证明漏杀率低于某个值：59 件已知不良一件没漏，95% 置信度下也只能说 ≤ 5%（0.95 的 59 次方 ≈ 4.8%）。更多见[漏杀怎么验证](metrics.md#escape-zero)。
 - 调参数前先建一套**已知好坏的样本**：确认是好的金样（golden sample）、每种缺陷的已知不良件、刚好卡在合格边缘的限度样本（limit sample）。改完同时验证过杀和漏杀，不能拿漏杀换过杀。用 50 件样本从头算一遍，见[算例](worked-examples.md#aoi-agreement)。
 
 ## 判定标准
@@ -107,7 +107,7 @@
 [^qfn]: 见[德州仪器 SSZTBN6](https://ti.com/lit/pdf/ssztbn6)：侧面露铜易氧化、难上锡；侧面镀锡后可以目视判断，但底部仍可能脱焊，要做到零漏杀还得靠 X 光。
 [^hip]: 成因，以及能通过 ICT 和功能测试、之后才失效，见 [IPC APEX 论文 E7-S15-01](https://www.electronics.org/system/files/technical_resource/E7%26S15_01.pdf)。
 [^hip-axi]: 见 [IPC APEX EXPO 2013 论文 E2-S19-01](https://www.electronics.org/system/files/technical_resource/E2%26S19_01.pdf)：漏检率从 2.13%（1/47）到 97.87%（46/47），47 个是按 2D X 光图数的，其中 45 个在同一块板上；论文没写清每台设备是不是两块板都测了。断层合成（tomosynthesis）的三台好于分层摄影（laminography）的那台。样本少、论文早，新设备要重新验证。
-[^bscan]: 测试点不够时用边界扫描补，见 [Keysight: Enhancing Board Test Coverage with Boundary-Scan](https://www.keysight.com/blogs/en/tech/bench/2024/08/13/enhancingboardtestcoveragewithboundary-scan)；飞针不用专用治具，见 [Keysight: In-Circuit Test](https://www.keysight.com/blogs/en/tech/educ/2024/in-circuit-test)。
+[^bscan]: 测试点不够时用边界扫描补，见 [Keysight: Enhancing Board Test Coverage with Boundary-Scan](https://www.keysight.com/blogs/en/tech/bench/2024/08/13/enhancingboardtestcoveragewithboundary-scan)；针床要按每款板子定做治具，见 [Keysight: In-Circuit Test](https://www.keysight.com/blogs/en/tech/educ/2024/in-circuit-test)。飞针不用治具、单板测得慢，是通行说法，这篇没有直接写。
 [^hass]: 先做 HALT 再做 HASS，见 [ESPEC: Performing HASS Testing](https://espec.com/na/chamber_faq/answer/performing_hass_testing)；老化不超出设计限值，见 [PCBSync: HALT & HASS](https://pcbsync.com/halt-hass-testing/)。
 [^halt]: HALT、HASS、HASA 的定义见 [IEC 62506:2023 公开页](https://standards.iteh.ai/catalog/standards/iec/22d810c5-0dd8-4cb9-b4da-f4c424649ca1/iec-62506-2023)第 3.1.4–3.1.6 条，那里注明 L 是 Limit（极限），写成 Life（寿命）是早年叫错的；HALT 和 DVT 的分工见 [ESPEC](https://espec.com/na/chamber_faq/answer/accelerated_reliability_getting_started)。
 [^ort]: 量产期间从产线随机抽，见 [Ongoing reliability test](https://en.wikipedia.org/wiki/Ongoing_reliability_test)；抽多少、多久抽一次由客户定。追整批是经验做法。

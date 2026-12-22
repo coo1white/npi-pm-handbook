@@ -1,15 +1,17 @@
 ---
 source: hardware/reference/checklists/tech-review.md
-source_sha: 55d22e9df666
+source_sha: 3e4ee5a05414
 ---
 
 # Technical design review checklist
+
+Go through it before the DR (design review). For every item, you must be able to point to the document that shows it. If you cannot, do not tick it.
 
 **Requirements**
 
 - [ ] Every item of the ERS (equipment requirement specification) has a reply (meets / partly meets / does not meet)
 - [ ] Definitions and test methods for the acceptance criteria (UPH (units per hour), yield, Cpk (process capability index), GR&R (gauge repeatability & reproducibility), OEE (overall equipment effectiveness)) are clear
-- [ ] Incoming material specifications and tolerances confirmed
+- [ ] Incoming material specifications and tolerances have a source: a written reply from the customer, or a drawing revision
 
 **Cycle time**
 
@@ -33,14 +35,14 @@ source_sha: 55d22e9df666
 
 **Layout and ergonomics**
 
-- [ ] Layout drawing confirmed; dimensions fit the space on site
-- [ ] Loading and unloading method and material supply route make sense
-- [ ] Enough space for operation and maintenance; wear parts such as suction cups, screwdriver bits and glue valves can be changed without taking mechanisms apart
+- [ ] Layout drawing sent to the customer, who has confirmed in writing that it fits; doors, columns, air pressure and power on site have measured values, or the drawing says who will give them and by when
+- [ ] Loading, unloading and the material supply route are on the layout drawing, with how often material is refilled and how much each time
+- [ ] Space for operation and maintenance is dimensioned on the layout drawing; wear parts such as suction cups, screwdriver bits and glue valves can be changed without taking mechanisms apart
 
 **Changeover and expansion**
 
-- [ ] Changeover time and method defined
-- [ ] Compatibility with later product models considered
+- [ ] If the line changes over: time, steps and parts to change are written down. If not: the customer has confirmed in writing that it runs one model only
+- [ ] For later product models, a list shows what can be shared and what must change; if there are none, write "none"
 
 **Safety**
 
@@ -50,11 +52,11 @@ source_sha: 55d22e9df666
 
 **Software and data**
 
-- [ ] MES (manufacturing execution system) / traceability connection method confirmed
+- [ ] MES (manufacturing execution system) / traceability interface document received, or the concept says who will give it and by when
 - [ ] Every scanning station can read the code: its position, whether it is covered after assembly, and what happens when it cannot be read
-- [ ] How data (parameters, results, images) is stored, and for how long, confirmed
+- [ ] Where data (parameters, results, images) is stored, and for how long, is written into the design
 
 **Cost and delivery**
 
 - [ ] Cost breakdown within budget, or the difference explained
-- [ ] Long-lead parts identified
+- [ ] Long-lead parts listed with lead time, latest order date and who orders them. For each part: what happens if it is 2 weeks late, and whether to order it before the DR (design review)

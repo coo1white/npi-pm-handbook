@@ -1,9 +1,9 @@
 ---
 source: hardware/how-to/handle-line-abnormality.md
-source_sha: 33006789f7c8
+source_sha: 845e1aa129d5
 ---
 
-# Handle an abnormality on the line
+# Handle an abnormality on the line: line stop, yield drop, customer complaint
 
 Use this page when yield on the line suddenly drops, the equipment stops again and again, or the customer complains about defects.
 
@@ -13,28 +13,30 @@ Use this page when yield on the line suddenly drops, the equipment stops again a
 
 ```mermaid
 flowchart TD
+  accTitle: How to handle a problem on the line
+  accDescr: When you find an abnormality, first ask: could defective parts get out? If yes, stop the line or quarantine the suspect parts, then tell the customer and the team within 30 minutes. If no, ask: has the line stopped, or is shipment affected? If yes, also tell the customer and the team within 30 minutes. If no, tell the team, put it in the daily report, keep producing and watch. After that, every case follows the same path: collect data on 5M1E change points → temporary action, restart production → root-cause analysis, FACA → permanent action, verify and standardize → close in MIL
   A[Abnormality found] --> B{Could defective parts<br>get out?}
   B -- Yes --> C[Stop the line or quarantine<br>suspect parts]
   B -- No --> D{Line stopped<br>or shipment affected?}
   C --> E[Tell the customer and the team<br>within 30 minutes]
   D -- Yes --> E
   D -- No --> K[Tell the team, put it in the daily report<br>keep producing and watch]
-  E --> F[Collect data<br>5M1E change points]
+  E --> F[Change points → temporary action → root cause → prevention<br>see steps 3–6]
   K --> F
-  F --> G[Temporary action<br>restart production]
-  G --> H[Root-cause analysis<br>FACA]
-  H --> I[Permanent action<br>verify · standardize]
-  I --> J[Close in MIL]
 ```
 
-1. **Decide whether to stop the line**: if defective parts could get out, stop or quarantine first. Agree on the line-stop criteria with the customer in advance, and write down three cases:
-    - Sudden failure: 3 defective parts in a row
-    - Slow decline: 5 defective parts in total within 1 hour (not necessarily in a row)
+1. **Decide whether to stop the line**: if defective parts could get out, stop the line or quarantine first (for which parts, see [below](#suspect-parts)). Agree on the line-stop criteria with the customer in advance, and write down three cases:
+    - Sudden failure: 3 parts in a row with the same defect at the same station
+    - Slow decline: 5 parts in total within 1 hour (not necessarily in a row) with the same defect at the same station
     - Defects you cannot see: a key parameter is outside its routine-check range (such as air pressure or torque). AOI (automated optical inspection) cannot see this kind of defect. By the time you see defective parts, it is too late.
 
-    For the first two, **count only the same defect at the same station**. Count different stations and different kinds of defect separately, and do not add them together. These are shop-floor rules of thumb, not public standards, and the numbers can be adjusted by station and by customer requirement. If you agreed something else with the customer, follow that. See ["Rules" that are not standards](../reference/standards.md#house-rules).
+    The first two are this handbook's example. They come from shop-floor experience and are not public standards. In practice, follow what you agreed with the customer; the numbers can be adjusted by station. See ["Rules" that are not standards](../reference/standards.md#house-rules).
 
-    **Before you agree on the numbers, try them with your normal figures, so that the line does not stop all day.** Example: 600 parts per hour, and one kind of defect at one station normally has a rate of 0.1%. That is about 0.6 parts per hour, so 5 parts in an hour means it has clearly become worse. But if you added up every kind of defect on the whole line, a line with an FPY (first pass yield) of 99.2% normally has about 5 defective parts every hour. On average it would stop after little more than an hour. That is why you count only the same defect at the same station. Also agree with the customer in advance whether AOI false calls count, and write it into the line-stop criteria.
+    **Count only the same defect at the same station.** When the same defect keeps coming, there is most likely one cause behind it, and it is worth stopping to look for it. 1 part with glue overflow plus 2 parts with a missing screw is not 3 in a row: quarantine and record them as usual, and count each defect separately.
+
+    **Before you agree on the numbers, try them with your normal figures, so that the line does not stop all day.** Example: 600 parts per hour, and one kind of defect at one station is normally 0.1%. That is about 0.6 parts per hour, so 5 parts means it has clearly got worse. If you mixed all the defects of the whole line together, a line with an FPY (first pass yield) of 99.2% would normally have about 5 defective parts every hour. On average it would stop after little more than an hour.
+
+    Three more points often cause arguments. Agree on them with the customer too, and write them into the line-stop criteria: whether incoming-material defects count, whether AOI false calls are taken out, and which process step a defect belongs to when a later station finds it.
 
 2. **Notify within 30 minutes** of finding the problem if any one of these three is true: defective parts could get out, the line has stopped (a jam cleared in a few minutes does not count), or shipment is affected. Tell the customer's production line manager and your internal team. For anything else, tell the internal team first and put it in that day's report. State clearly: what you see, how far the impact reaches, what you have already done, and when the next update will come.
 3. **Find the change points** (5M1E; called 4M1E when measurement is not listed separately): what changed before and after the abnormality?
@@ -68,7 +70,7 @@ Week 6 of ramp-up, line 2, about 10 parts per minute (600 per hour). The pressur
 | 11:20 | Shut off the air, released the pressure and fitted the spare booster valve. Pressure back to 0.53; first-article check passed |
 | 11:30 | Restarted production after the customer agreed, and sent the second email. The line was stopped for 87 minutes, about 870 parts not made |
 
-### How to identify the suspect parts
+### How to identify the suspect parts {#suspect-parts}
 
 1. **Start from the last time the check was confirmed good** (09:00), not from the time the problem was found (10:00). End at the line stop (10:03).
 2. **Search serial numbers by the time they went through the pressure-holding station**, not by packing time. Do not quarantine only the parts close at hand.
@@ -115,5 +117,5 @@ Best regards,
 
 1. What does 5M1E stand for? Why do you look for change points first when handling an abnormality?
 2. When you notify the customer of an abnormality, what four things must you state clearly?
-3. Why should you agree on the line-stop criteria with the customer in advance?
+3. Why should you agree on the line-stop criteria with the customer in advance? Why count only the same defect at the same station?
 4. When you identify the suspect parts, why do you start from the last time the check was confirmed good?

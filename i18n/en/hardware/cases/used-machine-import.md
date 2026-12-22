@@ -54,11 +54,11 @@ The RMB 15,000 saved on stock: 2 days × 7,000 parts × 1.1 × RMB 1 per part (o
 
 Stopping the line earlier, so that A arrives before the new year, is not possible this time: the stock is built from September 26 to December 13 and is ready just in time.
 
-If you look only at the totals, A is 467,000 yuan cheaper than B. But A bets that the ship reaches the port by December 31. What if that bet is lost?
+If you look only at the totals, A is RMB 467,000 cheaper than B. But A bets that the ship reaches the port by December 31. What if that bet is lost?
 
 - The ovens are too old. Only CM F, which already produces in Vietnam, can apply to the Ministry of Science and Technology for approval. It must explain why it has to be this old machine, and prove that the remaining capacity is at least 85% and the energy use no more than 115% of the design value. The time limits of the steps add up to about 12 working days[^over], but the broker cannot promise that the answer is yes
 - If the answer is no, the only way is back to B: order on January 5, 2027, 56 days to build + 10 shipping and customs + 3 installation + 10 comparison + 7 requalification, and the line ships on April 1
-- Supply breaks for 58 days × 7,000 parts × 15 yuan per part (price difference for replacement parts, and penalties) = 6.09 million, plus 543,000 for B, **about 6.63 million yuan in total**
+- Supply breaks for 58 days × 7,000 parts × RMB 15 per part (price difference for replacement parts, and penalties) = 6.09 million, plus 543,000 for B, **about RMB 6.63 million in total**
 
 **The probability at which A and B cost the same = 467,000 ÷ 6.63 million ≈ 7%.** If the chance of "the ship arrives in the new year, and the approval is refused" is above 7%, do not choose A. The broker says that at the end of the year one ship in four is a week or more late. Even if 60% of applications are approved, 25% × 40% = 10%, which is still too much.
 

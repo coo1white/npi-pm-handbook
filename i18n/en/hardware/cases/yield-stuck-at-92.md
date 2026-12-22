@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/yield-stuck-at-92.md
-source_sha: ada81bf8ba8a
+source_sha: 12f1467fcc63
 ---
 
 # Yield stuck at 92%
@@ -19,7 +19,7 @@ Possible options:
 2. Ask the customer to try a different batch of incoming material (this might help, but it could look like we were pushing the blame onto them).
 3. **Stop, and first break down the NG (no good) data.**
 
-We chose 3. The reason: a week of parameter changes had not converged. That meant we still did not know where the problem was. More changes would only mean looking for a pattern in noise.
+We chose 3. The reason: a week of parameter changes had not converged. That meant we still did not know where the problem was. More changes would only mean looking for a pattern in noise. The price: yield would not move while we sorted the data, and the customer would still ask about it every morning.
 
 ## What we did
 

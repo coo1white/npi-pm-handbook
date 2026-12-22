@@ -1,11 +1,11 @@
 ---
 source: hardware/tutorial/index.md
-source_sha: 270399504290
+source_sha: b1437848c566
 ---
 
 # Tutorial: walk through NPI with the Falcon line
 
-This section uses one **fictional project** to walk through the whole NPI (New Product Introduction) process. Each step explains: the goal of the step, what the PM (project manager) does, what must be delivered, and where things most often go wrong. After all seven steps, you should be able to lead a line on your own, from kickoff to mass production.
+This section uses one **fictional project** to walk through the whole NPI (New Product Introduction) process. Each step covers the goal, what happened on the Falcon line, what the PM (project manager) does, and what must be delivered. After all seven steps, you will know what to do in each phase and where to find the templates.
 
 ## Project background (fictional)
 
@@ -20,7 +20,7 @@ This section uses one **fictional project** to walk through the whole NPI (New P
 | Targets | Good-part UPH (units per hour) ≥ 600 (measured over 4 consecutive hours), OEE (overall equipment effectiveness) ≥ 85%, FPY (first pass yield) ≥ 99.0%, Cpk (process capability index) ≥ 1.33 |
 | Design CT (cycle time) | ≤ 5.1 s (theoretical UPH about 706). Do not design to 6 s; for the calculation, see the [metrics quick reference](../reference/metrics.md#uph-oee-example) |
 | Quantity | First batch of 4 lines; mass-production ramp-up to full output within 6 weeks |
-| Key milestones | DR (design review) week 3 · FAT (factory acceptance test) week 10 · shipment week 11 · SAT (site acceptance test) week 14 · mass production week 16 |
+| Key milestones (plan) | DR (design review) week 3 · FAT (factory acceptance test) week 10 · shipment week 11 · SAT (site acceptance test) week 14 · trial run weeks 15–16 · mass production from the end of week 16 |
 
 ## Seven steps
 
@@ -33,4 +33,4 @@ This section uses one **fictional project** to walk through the whole NPI (New P
 7. [Close-out and review](07-closeout.md): hand over, get paid, and keep the lessons
 
 !!! tip "How to read this"
-    Read it in order the first time, to see the whole picture. After that, jump to the [how-to guides](../how-to/index.md) when you need to know how to do a specific thing, and go to the [reference](../reference/index.md) to copy templates.
+    Read it in order the first time. At each step, open the filled-in example and fill in the template yourself. If you don't know an abbreviation, look it up in the [glossary](../../core/reference/glossary.md). After that, jump to the [how-to guides](../how-to/index.md) when you need to know how to do a specific thing, and go to the [reference](../reference/index.md) to copy templates.

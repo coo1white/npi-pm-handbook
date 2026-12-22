@@ -178,9 +178,9 @@ GR&R 只看**重复测、换人测时数字散不散**。整体偏了一截，�
 | 样品 | 是什么 | 用来做什么 | 常见的错 |
 |---|---|---|---|
 | 金样（golden sample） | 双方签过、确认合格的实物 | 确认检测程序和治具能放行好品；比新线和旧线 | 拿它校准量具 |
-| 限度样本（limit sample，也叫极限样品） | 刚好还能接受的那一件，多用在外观上[^limit] | 判边界：比它差就不收 | 当成标准好品，照着它做 |
-| 已知不良件 | 每种缺陷的实物 | 确认检测抓得到，算漏杀率 | 和限度样本混在一起：一个该判 NG，一个该判 OK |
-| 校准用的标准件（量块、环规等） | 有标定值和不确定度，能追溯到上级标准[^trace] | 校准量具，查偏倚 | 用产品实物代替 |
+| 限度样本（limit sample，也叫极限样品） | 标着合格边界的实物，多用在外观上[^limit]。常见是刚好还能接受的一件（OK 限）；有的厂再封一件刚好不能接受的（NG 限） | 判边界：比 OK 限差就不收 | 标签没写是哪一种，判反了；或当成标准好品，照着它做 |
+| 已知不良件 | 每种缺陷的实物 | 确认检测抓得到，算漏杀率 | 只挑很明显的不良，边缘的漏了也不知道 |
+| 校准用的标准件（量块、环规等） | 有标定值和不确定度，能追溯到上级标准[^trace] | 校准量具，查读数偏了多少 | 拿没有标定值的产品实物（比如金样）代替 |
 
 金样和限度样本会褪色、磨损。标签上写批准人、日期、有效期和图纸版本，到期复核，图纸改版就重签。
 
@@ -234,7 +234,7 @@ GR&R 只看**重复测、换人测时数字散不散**。整体偏了一截，�
 [^core]: [AIAG：Quality Core Tools](https://www.aiag.org/expertise-areas/quality/quality-core-tools)，列的是 APQP、CP、PPAP、FMEA、MSA、SPC。
 [^ppap]: 各等级内容见 [Plex：PPAP 指南](https://plex.rockwellautomation.com/en-us/knowledge-articles/mes/guide-production-part-approval-process-ppap.html)。这是软件商的说明；AIAG PPAP 手册收费，没有核对原文。外观件另附外观批准报告，没交的资料也要留存，见 [Prestolite 供应商 PPAP 手册](https://www.prestolite.com/wp-content/uploads/2024/01/Prestolite-Supplier-PPAP-Handbook-Rev-D.pdf)，这是一家客户自己的规定。
 [^ppap-sup]: 例如 [Littelfuse 供应商 PPAP 手册](https://www.littelfuse.com/~/media/15259A6205AC414A9C1EDBC0A72624E4.pdf)（2021）：能力没达标，要交纠正计划和改过的控制计划，通常全检到达标为止；临时批准限时间或数量。上面的 Prestolite 手册写明不给临时批准。别的客户以它自己的手册为准。
-[^cp]: 样件、试生产、量产三份，和 Safe Launch 放在试生产、量产计划里，见 [Quality Magazine：AIAG 控制计划手册](https://qualitymag.com/articles/98156-the-aiag-control-plan-manual)；先约定退出条件，见 [Umbrex：AIAG Control Plan](https://umbrex.com/resources/frameworks/automotive-mobility-frameworks/aiag-control-plan/)。都不是手册原文。
+[^cp]: 样件、试生产、量产三份，和 Safe Launch 放在试生产、量产计划里，见 [Quality Magazine：AIAG 控制计划手册](https://qualitymag.com/articles/98156-the-aiag-control-plan-manual)；要先写好退出条件，常见是 90 天客户端没出问题，见 [AIAG 宣讲稿](https://www.aiag.org/docs/default-source/quality-/new-aiag-apqp-cp-what-you-need-to-know-to-be-ready.pdf)。都不是手册原文。
 [^ap]: 三档的要求，和文中几组分数各查到哪一档，见 [Relyence：FMEA 措施优先级](https://relyence.com/help/user-guide/fmea-ap.html)。这是软件商的说明；AIAG-VDA 手册收费，没有核对原文。文中用到四格：S 9–10、O 2–3、D 2–4 是低；S 7–8、O 6–7、D 2–4 是高；S 4–6、O 6–7、D 5–6 是中；S 4–6、O 4–5、D 5–6 是低。
 [^dqs]: 见 [DQS：AIAG-VDA SPC 手册第 1 版发布](https://www.dqsglobal.com/en/explore/blog/release-of-aiag-vda-spc-manual-1st-edition)：Cp、Cpk 只用于统计上稳定的过程，图上有特殊原因时用 Pp、Ppk。这是认证机构的文章，不是手册原文。
 [^limits]: 两种限不要混淆，见下面征求意见稿第 7.5 节；σ 指图上那个统计量的标准差，见 [NIST 手册 6.3.2](https://itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm)。

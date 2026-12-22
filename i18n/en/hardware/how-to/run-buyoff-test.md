@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/run-buyoff-test.md
-source_sha: d2e9ca056f99
+source_sha: 3da24bed7a60
 description: "How to run the 4-hour FAT/SAT acceptance test without an argument: six rules to sign first, what to record, how to calculate UPH and yield, and disputes."
 ---
 
@@ -12,7 +12,7 @@ The part of FAT and SAT (factory and site acceptance tests) most likely to end i
 
 Most arguments are not about the machine. They start because **nobody wrote the rules down first**. For the same run, different rules can give a good-part UPH of 572 or 648 (see the [worked example](#four-hour-example) below). For what else to check in the whole acceptance, see the [FAT/SAT acceptance checklist](../reference/checklists/buyoff.md). Write the results into the [acceptance report](../reference/templates/buyoff-report.md).
 
-## 1. Before the run: sign six rules
+## 1. Before the run: sign six rules {#before}
 
 It is best to put them into the acceptance procedure at kickoff. At the latest, sign them the day before the run. The right column shows what the Falcon line (the fictional project in the [tutorial](../tutorial/index.md)) wrote. Change it to fit your line.
 
@@ -102,7 +102,11 @@ False triggers are minor stops, so they count in performance, not in availabilit
 
 **This 85.1% cannot be used as the OEE acceptance result.** Four hours do not show shift changes, changeovers or occasional breakdowns. OEE must be counted shift by shift over many days in a row; see the [metrics quick reference](../reference/metrics.md#uph-oee-example).
 
-## 4. When there is a dispute {#dispute}
+## 4. When the test fails or there is a dispute {#dispute}
+
+**It really failed**: follow the rules you signed in [section 1](#before). Write down the cause and the action first, then agree on a time to run again. If the customer is willing to move on first, discuss a [conditional pass](../reference/templates/buyoff-report.md), and write down what will be retested and on what date.
+
+**You disagree about the facts or the calculation**:
 
 1. **Facts first, then rules.** When did it stop, for how long, how many parts came out? Sign these first. Once the facts are signed, only the calculation is left.
 2. **Go back to the signed rules.** If the rules cover it, follow the rules, not the loudest voice.

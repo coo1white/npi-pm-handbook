@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/overseas-site-delivery.md
-source_sha: cb2a73ba6b5b
+source_sha: 3d43adc71d39
 description: "How to run an overseas equipment site: what to prepare before you leave, four things to do every day, building a local team, and the criteria for leaving."
 ---
 
@@ -55,6 +55,8 @@ Leave the site only by clear criteria. Do not go by feeling, and do not leave ju
 - [ ] Local-language SOPs, alarm-handling checklist, routine check and maintenance plans released
 - [ ] Wear parts and key spare parts in stock on site; the resupply channel is working
 - [ ] Remote support method and response times agreed (who answers, how fast they reply, how fast they can be on site)
+
+For the last four items, the evidence is the [handover list](../../core/reference/templates/handover-list.md), signed by the people who take over. It also covers how to hand over accounts and access rights.
 
 ## Common traps
 

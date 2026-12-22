@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/templates/transfer-schedule.md
-source_sha: 086bd5062128
+source_sha: 680b3a720c2f
 ---
 
 # Line transfer schedule template
@@ -12,8 +12,9 @@ Use this for a hard switch: there is only one set of equipment, so the line stop
 Count in calendar days, first and last day included: **end = start + days − 1**.
 
 ```markdown
-Line-stop day D0 (last part made on the original line):          Daily demand:      parts/day
-Original line, measured good parts:     parts/day                 Stock to build:      parts
+| Line-stop day D0 (last part made on the original line) | | Daily demand (parts/day) | |
+|---|---|---|---|
+| Original line, measured good parts (parts/day) | | Stock to build (parts) | |
 
 | Stage | Days | Start | End | How to set the start day | Owner |
 |---|---|---|---|---|---|
@@ -22,6 +23,7 @@ Original line, measured good parts:     parts/day                 Stock to build
 | Build stock in advance | | | D0 | D0 − days + 1 | |
 | Inspection while running, certificate received (where local rules ask for it) | | | | Finish before D0, with time left for fixes | |
 | Freeze the baseline | | | D0 | D0 − days + 1 | |
+| Original line stops | — | D0 | — | Only after the customer agrees in writing | |
 | Take apart, pack | | | | D0 + 1 | |
 | Sea freight | | | | end of the previous stage + 1 | |
 | Customs clearance | | | | end of the previous stage + 1 | |
@@ -60,6 +62,8 @@ The numbers are the same as in the [stock example](../../how-to/line-transfer.md
 
 ```mermaid
 gantt
+  accTitle: Gantt chart of the line transfer
+  accDescr: This draws the table above, and all the dates are in the table. Before the stop: build stock for 79 days, and in the same period inspect the equipment while running and freeze the baseline. The line is stopped for 50 days, in this order: take apart and pack, sea freight, customs, buffer 1, restart and compare, requalification, buffer 2. Then the new line ships and ramps up for 14 days
   dateFormat  YYYY-MM-DD
   axisFormat  %b %d
   title Line transfer schedule (fictional)
@@ -106,4 +110,4 @@ If requalification passes the first time, the line can ship from August 8, and 1
 
 - **Count holidays separately.** The example leaves them out. Each day the original line does not work costs 12,000 parts, so you must start 2.4 days earlier to make up for it. With 3 days off for the May holiday, for example, the start moves from April 13 to April 6, and the customer confirmation must move with it: it has to be settled by April 5. Add holidays at the new factory to the days for customs and restart.
 - **Can the stock be kept that long?** Even with first in, first out, the last parts made before the stop will be stored for almost two months. Ask the customer for the longest storage time allowed, and check that the warehouse has room.
-- **Not enough time to build the stock**: if the start day has already passed, go back to the step [two lines in parallel, or a hard switch](../../how-to/line-transfer.md) and discuss it again.
+- **Not enough time to build the stock**: if the start day has already passed, go back to the step [two lines in parallel, or a hard switch](../../how-to/line-transfer.md#dual-or-cut) and discuss it again.

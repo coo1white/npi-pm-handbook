@@ -1,18 +1,19 @@
 ---
 source: hardware/reference/templates/compliance-matrix.md
-source_sha: 22cca3709043
+source_sha: 887c3b5fa43b
 ---
 
 # ERS compliance matrix template
 
-The customer sends an ERS (Equipment Requirement Specification). The equipment maker replies to it line by line: can we do it, and how will we verify it? This table is the compliance matrix. Once both sides confirm it, FAT and SAT (factory and site acceptance tests) are judged against it.
+The customer sends an ERS (Equipment Requirement Specification). The equipment maker replies to it line by line: can we do it, and how will we verify it? This table is the compliance matrix. Once both sides confirm it, FAT and SAT (factory and site acceptance tests) are judged against it. If the ERS is unclear, ask first with a [Q&A list](qa-list.md).
 
 ## Blank template
 
 One row for each ERS item. Use it in a spreadsheet, with the seven column names as the header row.
 
 ```markdown
-Project:          ERS version:          Version of this table:          Date:
+| Project | | ERS version | | Version of this table | | Date | |
+|---|---|---|---|---|---|---|---|
 
 | # | ERS text (clause no.) | Reply | Explanation | How to verify | Customer's answer | Status |
 |---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/materials-and-changes.md
-source_sha: ea16bcd4ae4d
+source_sha: 4debf49efe0a
 description: "Quick reference for materials and changes in NPI: BOM, AVL and ECN terms, substitute parts, EOL, late deliveries, price increases and failed incoming material."
 ---
 
@@ -77,11 +77,13 @@ The figures below are for one line only, L2, from a stock count before work star
 
 Three things that are easy to miss:
 
-- **To see who pays, look at the drawing first.** The Rev B drawing said nothing about burrs or a chamfer, and the supplier made the parts to the drawing. So this is a design change, and Customer A pays. If the drawing had said it and the supplier had not done it, it would be an incoming-material defect, and the supplier would pay. In the end, the contract decides. The hours Equipment maker T needs to verify screw fastening and AOI again with Rev C are also quoted separately as a design change. They are not in the 16,000 yuan.
+- **To see who pays, look at the drawing first.** The Rev B drawing said nothing about burrs or a chamfer, and the supplier made the parts to the drawing. So this is a design change, and Customer A pays. If the drawing had said it and the supplier had not done it, it would be an incoming-material defect, and the supplier would pay. In the end, the contract decides. The hours Equipment maker T needs to verify screw fastening and AOI again with Rev C are also quoted separately as a design change. They are not in the RMB 16,000.
 - **The 8,000 parts on hold are your fallback.** If Rev C has a problem right after the switch, they are enough to go back to Rev B for one day.
 - **Split "in transit" when you ask**: what has already been shipped, what is finished at the supplier but not shipped, and what has only just been started? Parts you can stop and change at the supplier's factory are the cheapest.
 
-## Substitute parts (including "pin-to-pin compatible" parts the original manufacturer recommends after EOL)
+## Changing a part: substitute parts (including "pin-to-pin compatible" parts the original manufacturer recommends after EOL)
+
+**Tell the customer when you change a part, and wait for the customer's written approval before it goes on the line.** This means changing to a different part number, not loading a new reel of the same part.
 
 "Compatible" is only what the original manufacturer says. Before using it on the line, at least:
 
@@ -105,7 +107,7 @@ Estimate the "5 months" on the late side: if verification slips, you run out of 
 
 Before you order, ask the customer one thing: if the substitute part is approved early and the LTB stock is not used up, who pays for the rest? Put it in an email.
 
-## When a supplier cannot deliver on time
+## Material shortage: when a supplier cannot deliver on time
 
 1. First confirm the impact: how big is the shortage, which build does it affect, and is there float (spare time) on the critical path?
 2. Work on several options at the same time: ask the supplier to expedite or deliver in batches, use other sources on the AVL (even when it is urgent, do not go around the AVL; see [above](#why-avl)), transfer stock from other projects, or change the build order.

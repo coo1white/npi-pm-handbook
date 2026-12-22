@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/ecn-mid-build.md
-source_sha: 6b7c82521b12
+source_sha: be42f4d8504b
 description: "Case: 800 of 2,000 DVT units are started when the customer changes the drawing. When to switch, how many fixtures to change, and who pays."
 ---
 
@@ -36,7 +36,7 @@ The team chooses 4. But the equipment maker cannot guess what "enough" means. Th
 
 **Second, decide how many fixtures to change.** A new set of locating blocks for one fixture costs RMB 600 at the normal price and arrives next Wednesday. Expedited, it costs RMB 1,200 and arrives on Thursday evening.
 
-| | Expedite 10, the other 10 at the normal price | Expedite all 20 |
+| What to compare | Expedite 10, the other 10 at the normal price | Expedite all 20 |
 |---|---|---|
 | Rev B capacity | 30 units/h, 240 a day | 60 units/h, 480 a day |
 | Days to build 480 units | 2 days (next Monday and Tuesday) | 1 day (next Monday) |

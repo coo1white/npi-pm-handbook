@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/01-kickoff.md
-source_sha: f5c3a4e76bd4
+source_sha: bd8699b85c22
 ---
 
 # 1. Kickoff and requirements
@@ -14,10 +14,10 @@ Customer A's equipment engineer sent an ERS (equipment requirement specification
 ## What the PM (project manager) does
 
 1. **Break down the requirements**: read the ERS line by line and mark each line "clear / vague / missing". Put the vague and missing items into a **Q&A list** and send it to the customer to confirm.
-2. **Set the acceptance criteria**: Is UPH calculated from the theoretical CT (cycle time), or measured in a continuous 4-hour run? Does yield count defects from incoming material? How many samples for Cpk (process capability index)? **If these are not written down at kickoff, there will be an argument at acceptance.**
-3. **Kickoff meeting**: get mechanical, controls, vision, process, purchasing and quality aligned. Make clear each person's deliverables and their first milestone.
-4. **Set up the basic project files**: the project master schedule (milestone level), the MIL (master issue list), the contact list (RACI: Responsible / Accountable / Consulted / Informed), and the weekly report template.
-5. **Register risks**: make the first version of the risk list. It must include at least technical risks (new processes, accuracy at its limit), delivery risks (long-lead parts), and commercial risks (payment milestones).
+2. **Set the acceptance criteria**: Is UPH calculated from the theoretical CT (cycle time), or measured in a continuous 4-hour run? Does yield count defects from incoming material? How many samples for Cpk (process capability index)? **If these are not written down at kickoff, there will be an argument at acceptance.** Put the answers in the "How to verify" column of the line-by-line reply.
+3. **Internal kickoff meeting**: get mechanical, controls, vision, process, purchasing and quality aligned. Make clear each person's deliverables and their first milestone. The [kickoff meeting with the customer](../../english/kickoff-meeting.md) is a separate one, also in week 1.
+4. **Set up the basic project files**: the project master schedule (milestone level), the [MIL](../../core/reference/templates/mil.md) (master issue list), the contact list, the RACI (for each task: who does it, who has the final say, who to ask first, who to tell afterward), and the [weekly report template](../../core/reference/templates/weekly-report.md).
+5. **Register risks**: make the first version of the risk list. It must include at least technical risks (new processes, accuracy at its limit), delivery risks (long-lead parts), and commercial risks (payment milestones). To write and score them, borrow the steps and the scoring table from the [mass-production risk report](../../core/how-to/mass-production-risk-report.md).
 
 ## Deliverables
 
@@ -32,7 +32,7 @@ Customer A's equipment engineer sent an ERS (equipment requirement specification
 
 !!! warning "Common traps"
     - **Spoken promises never put on paper**: when sales says "no problem", the PM must follow up until it is in writing.
-    - **UPH is not clearly defined**: a theoretical CT of 6 s is not the same as a measured UPH of 600. You must also subtract loading and unloading waits, material changes and alarm stops. At 85% OEE, a line with a CT of 6 s makes only about 510 good parts per hour. The Falcon line wrote it as "measured over 4 consecutive hours, good parts ÷ 4 ≥ 600", then worked backward to a design CT ≤ 5.1 s. See the [worked example](../reference/metrics.md#uph-oee-example).
+    - **UPH is not clearly defined**: a theoretical CT of 6 s is not the same as a measured UPH of 600. You must also subtract loading and unloading waits, material changes and alarm stops. At 85% OEE (overall equipment effectiveness), a line with a CT of 6 s makes only about 510 good parts per hour. The Falcon line wrote it as "measured over 4 consecutive hours, good parts ÷ 4 ≥ 600", then worked backward to a design CT ≤ 5.1 s. See the [worked example](../reference/metrics.md#uph-oee-example).
     - **Nobody owns incoming-material tolerances**: however accurate the equipment is, out-of-tolerance material ruins the result. In the ERS reply, write: "Incoming material must meet the drawing tolerances. Out-of-tolerance parts are not counted in yield."
     - **Site conditions are ignored**: voltage, air pressure, floor load, cleanliness, network. Ask early, especially for overseas factories.
 
