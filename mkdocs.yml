@@ -1,6 +1,6 @@
 site_name: Loopbook 循环手册
 site_description: 项目经理手册：共享的 PM 内核，加 3C 自动化产线 NPI 和用 AI 代理做软件交付两条线。流程、模板、案例与自测卡
-site_url: https://coo1white.github.io/npi-pm-handbook/
+site_url: https://yokoten.app/
 repo_url: https://github.com/coo1white/npi-pm-handbook
 repo_name: npi-pm-handbook
 edit_uri: edit/main/docs/
@@ -42,10 +42,10 @@ hooks:
 extra:
   alternate:
     - name: 中文
-      link: /npi-pm-handbook/
+      link: /
       lang: zh
     - name: English
-      link: /npi-pm-handbook/en/
+      link: /en/
       lang: en
 
 # docs/en.md 的网址 /en/ 现在是英文站首页；这页不进导航，留着给翻译参考
@@ -271,4 +271,4 @@ nav:
       - Anki 卡组（可选）: practice/index.md
   - 关于本项目:
       - about.md
-      - English site: https://coo1white.github.io/npi-pm-handbook/en/
+      - English site: https://yokoten.app/en/

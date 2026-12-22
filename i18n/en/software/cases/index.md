@@ -13,6 +13,6 @@ Situations from the fictional project Kestrel. Every case uses the same structur
 | [Two agents change one file](two-agents-one-file.md) | Parallel work, merge conflicts, rollback | One line per area at a time, stop and ask on a conflict, go back to a known-good state first |
 | [One rule in five places](rule-in-five-places.md) | AGENTS.md, managing rules | One rule lives in one place only; if a rule can be a script, let the script be the single source |
 
-Want to add a case? Copy the [case template](https://coo1white.github.io/npi-pm-handbook/hardware/cases/_template/) (in Chinese), rewrite it following the anonymization rules, and open a PR (pull request).
+Want to add a case? Copy the [case template](https://yokoten.app/hardware/cases/_template/) (in Chinese), rewrite it following the anonymization rules, and open a PR (pull request).
 
 On the hardware line, the counterpart is the [hardware cases](../../hardware/cases/index.md).
