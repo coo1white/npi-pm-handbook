@@ -3,20 +3,20 @@ dim: quality
 type: single
 difficulty: 基础
 lang: zh
-stem: PFMEA 里有两条失效模式：甲 S=9、O=2、D=2（RPN 36）；乙 S=4、O=6、D=6（RPN 144）。资源只够先处理一条，先处理哪条？
+stem: 按 AIAG-VDA FMEA（2019）的 AP（行动优先级）表排序。PFMEA 里有两条失效模式：甲 S=9、O=2、D=2（RPN 36）；乙 S=4、O=6、D=6（RPN 144）。资源只够先处理一条，先处理哪条？
 options:
-  A: 乙，RPN 高的先处理
-  B: 甲，严重度 9 涉及安全或法规，不管 RPN 多少都优先
+  A: 乙，AP 表里乙是中、甲是低
+  B: 甲，严重度 9 涉及安全或法规，不管 O、D 多少都优先
   C: 两条同时处理，平分资源
   D: 哪条改起来便宜先改哪条
 answer:
-- B
-explanation: 先看严重度 S，再看 AP（Action Priority），RPN 只作参考。S=9 到 10 涉及安全或法规，不管 RPN 多少都优先。
-followup: AIAG-VDA 新版和旧版 FMEA 有什么区别？
+- A
+explanation: 按 2019 版 AP 表，甲（S9/O2/D2）是低，乙（S4/O6/D6）是中，所以先处理乙。B 是旧版「S 为 9–10 一律优先」的做法。甲也不能不管：要确认 O、D 的低分有证据，现有控制真的有效。
+followup: 客户要求按旧版 RPN 加严重度规则排序，你怎么办？
 standards:
 - AIAG-VDA FMEA
 pages:
 - hardware/reference/quality-tools.md
 - core/how-to/mass-production-risk-report.md
 source: notion
-status: 待校验
+status: 已校验

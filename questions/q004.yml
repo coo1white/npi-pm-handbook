@@ -8,13 +8,13 @@ options:
   A: 马上加人加班，先把出货量补上
   B: 做 line balance，找到瓶颈站，看 cycle time 和等待时间
   C: 让 IE 重新做工时测定，修改 UPH 目标
-  D: 先看是不是良率问题导致的大量返修和重测在吃产能
+  D: 先用 OEE 拆损失：看可用率、性能率、良品率哪个最低，返修和重测吃掉的产能算在良品率里
 answer:
 - D
-explanation: 先排除便宜的原因：良率数据是现成的，10 分钟就能看返修和重测有没有吃产能；line balance 要几天，放第二步。
-followup: 如果瓶颈站的 cycle time 正常，UPH 还是上不去呢？
+explanation: 先用现成数据定位损失在哪：OEE 把损失拆成可用率、性能率、良品率三块，哪块最低就往下拆到具体原因。加人、改目标都是没找到原因就动手；line balance 只看节拍，查不到停机和良率损失，放在定位之后。
+followup: 拆完发现可用率最低，下一步怎么查？
 pages:
 - hardware/tutorial/06-ramp.md
 - hardware/reference/metrics.md
 source: notion
-status: 待校验
+status: 已校验
