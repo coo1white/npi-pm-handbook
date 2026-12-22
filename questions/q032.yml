@@ -8,12 +8,12 @@ options:
   A: 外观检查
   B: ICT
   C: 包装检验
-  D: 整柜跑 GPU 负载的长时间 burn-in 和压力测试，验证 NVLink 等高速互连，并检查满功率下的散热表现
+  D: 整柜跑 GPU 负载的长时间 burn-in 和压力测试，验证 GPU 之间的高速互连，并检查满功率下的散热表现
 answer:
 - D
-explanation: 整柜跑 GPU 负载做长时间 burn-in，验证高速互连，检查满功率下的散热。
+explanation: 整柜跑 GPU 负载做长时间 burn-in，验证 GPU 之间的高速互连，检查满功率下的散热。
 followup: 整柜测试 fail 了，怎么判断是哪一级的问题？
 pages:
 - hardware/extension/ai-server.md
 source: notion
-status: 待校验
+status: 已校验

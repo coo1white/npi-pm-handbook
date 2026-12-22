@@ -11,12 +11,13 @@ options:
   D: 跟客户争取推迟 PVT 1 到 2 周，先找根因
 answer:
 - C
-explanation: 有条件放行（conditional exit）：cosmetic 带着走；0.3% 的功能问题要有围堵、负责人、关闭日期，客户书面确认风险。
+explanation: 有条件放行（conditional exit）：cosmetic 带着走；0.3% 的功能问题要有围堵、负责人、关闭日期，客户书面确认风险。前提是这个问题不影响 PVT 要验证的东西，否则就不是「带着走」，而是还没做完。
 followup: 0.3% 的 containment 具体怎么做？加在哪个站、怎么抽样、什么条件下撤掉？
 standards:
 - IPC-A-610
 pages:
 - hardware/explanation/npi-phases.md
 - core/how-to/run-mil.md
+- core/explanation/stage-gates.md
 source: notion
-status: 待校验
+status: 已校验

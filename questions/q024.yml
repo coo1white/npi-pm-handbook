@@ -11,11 +11,9 @@ options:
   D: 打电话问客户的意见
 answer:
 - A
-explanation: 规则事先定好就执行；同时快速 FA、评估已测合格成品能否先出、提前通知客户可能少交。B 是看着周全的错误选项：带病生产。
+explanation: 规则事先定好就执行；同时快速 FA、评估已测合格成品能否先出、提前通知客户可能少交。B 是看着周全的错误选项：带病生产。停线阈值是厂内或客户约定的规则，不是公开标准。
 followup: 讲一次真实的停线经历。
-standards:
-- IPC-A-610
 pages:
 - hardware/how-to/handle-line-abnormality.md
 source: notion
-status: 待校验
+status: 已校验
