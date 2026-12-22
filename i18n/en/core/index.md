@@ -1,6 +1,6 @@
 ---
 source: core/index.md
-source_sha: 3169607d8d6a
+source_sha: 633bcc920784
 ---
 
 # Shared core
@@ -23,7 +23,7 @@ After that, pick from the table below according to what you have to do. If you w
 |---|---|---|
 | Stage gates | What evidence is enough to move on, who makes the call, which five decisions there are, how to move on with a known risk; how to plan the dates | [How to set up stage gates](explanation/stage-gates.md), [Build a project schedule](how-to/build-schedule.md), [Project schedule template](reference/templates/schedule.md) |
 | Change control | Who approves a change to scope, requirements, design, dates or acceptance criteria, and how it is recorded | [Manage a change](how-to/change-control.md), [Change request template](reference/templates/change-request.md); hardware ECR/ECN details are in [Materials and change management quick reference](../hardware/reference/materials-and-changes.md) |
-| Risk | See risks early, describe them clearly, and let the right person decide whether to accept them | [Write a mass-production risk report](how-to/mass-production-risk-report.md), [Mass-production risk report template](reference/templates/risk-report.md) |
+| Risk | See risks early, describe them clearly, and let the right person decide whether to accept them | [Write a mass-production risk report](how-to/mass-production-risk-report.md), [Mass-production risk report template](reference/templates/risk-report.md), [The supplier wants a higher price: sign, or no deliveries](how-to/supplier-price-hike.md) |
 | Issue list and closing the loop | Take an issue from found to verified and closed, without relying on anyone's memory | [Run a MIL meeting and drive issues to closure](how-to/run-mil.md), [MIL template](reference/templates/mil.md), [Write a FACA report](how-to/write-faca.md), [Why issues never seem to close](explanation/closed-loop.md), [Root-cause thinking](explanation/root-cause-thinking.md) |
 | Reporting and communication | Weekly reports, meeting minutes, customer meetings in English | [Weekly report](reference/templates/weekly-report.md) and [Meeting minutes](reference/templates/meeting-minutes.md) (both with a completed example), [Run a customer meeting in English](how-to/english-customer-meeting.md), [English phrases for customer communication](reference/english-phrases.md) |
 | Team | How to lead people; how to take over a project; how to split work between people and AI agents | [Line training and running a small team](how-to/team-and-training.md), [Take over a project midway](how-to/take-over-project.md), [Skill matrix and test sheet](reference/templates/skill-matrix.md), [How people and AI agents split the work](explanation/humans-and-agents.md) |

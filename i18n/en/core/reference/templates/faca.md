@@ -1,6 +1,7 @@
 ---
 source: core/reference/templates/faca.md
-source_sha: 192dd3d45288
+source_sha: 3cbb7c62985f
+description: "FACA report template in English, from problem description (5W2H) and containment to root cause, corrective actions and verification, with a completed example."
 ---
 
 # FACA report template
@@ -66,7 +67,7 @@ Suspect range: from <last time confirmed good> to <line stop>, __ units in total
 
 ## 7. Prevention and roll-out to similar stations
 - Check of similar equipment / stations:
-- Documents updated (SOP, routine check sheet, design standard, FMEA):
+- Documents updated (PFMEA, Control Plan, SOP, routine check sheet, design standard):
 ```
 
 ## Completed example: raised screws on the Falcon line { #example }
@@ -87,23 +88,25 @@ A fictional project; all numbers are illustrative. It is the same project as the
 ### 1. Problem Description
 
 - **What**: raised screws on the mid-frame assembly
-- **Where**: found at CM F's final inspection; all defects came from ST2, screw fastening
+- **Where**: found at CM F's final inspection; all defects came from bit 1 at ST2, screw fastening
 - **When**: 2026-08-24, night shift
 - **Who**: final inspector at CM F
 - **Why**: above the raised-screw limit on the drawing; the screw would push against parts assembled later
 - **How**: measured with a height gauge at final inspection
-- **How many**: 12 / 2,000 = 0.6%, mostly in the last 100 units made
+- **How many**: 12 / 2,000 = 0.6%, all in the last 100 units made
 
 ### 2. Containment
 
 Suspect range: from the last height sample check that passed, on the day shift of August 23, to the line stop on the night shift of August 24; 2,000 units in total. The routine torque check cannot be the starting point, because the final torque value can still pass when the bit slips. All units were inspected with a height gauge.
 
+A sample check measures only a few units, so a pass may be just luck. After the 100% inspection, we therefore checked the starting point again: all 12 defects were in the last 100 units made, and there were none in the 1,900 before them, so the range starts early enough. If there had been any, we would have had to move the start back further.
+
 | Place | Action | Quantity | Defects found | Completion date |
 |---|---|---|---|---|
-| WIP | Line stopped, line cleared, 100% inspection | 60 | 7 | 08-24 |
-| Inventory (CM F) | Quarantined and tagged, 100% inspection | 1,340 | 5 | 08-25 |
-| In transit | Freight forwarder told to stop the shipment; returned, 100% inspection | 600 | 0 | 08-26 |
-| At the customer | Shipping records checked; nothing in the suspect range was delivered | 0 | — | 08-24 |
+| WIP | Line stopped, line cleared, 100% inspection | 60 | 7 | Aug 24 |
+| Inventory (CM F) | Quarantined and tagged, 100% inspection | 1,340 | 5 | Aug 25 |
+| In transit | Freight forwarder told to stop the shipment; returned, 100% inspection | 600 | 0 | Aug 26 |
+| At the customer | Shipping records checked; nothing in the suspect range was delivered | 0 | — | Aug 24 |
 
 - **Clean point**: from the first unit of the day shift on 2026-08-27, batch 0827A, green label on the outer carton
 - **When it ends**: the 100% height-gauge inspection stops after the verification in section 6 meets the target and the customer confirms
@@ -111,7 +114,7 @@ Suspect range: from the last height sample check that passed, on the day shift o
 ### 3. Failure Analysis
 
 - **Comparison**: the final torque value of all 12 units with raised screws was within the specification, but every curve had the sawtooth that shows slipping. The curves of 50 sampled good units did not.
-- **Bit**: ST2 has two bits, and each drives one screw per unit. Bit 1 had driven all 12 raised screws. The edges of bit 1 were clearly worn round. Working back from output (counting from debug at the factory), it had driven about 46,000 screws. There were no records on site. The edges of bit 2 were normal. The technician said it had been changed once, also with no record.
+- **Bit**: ST2 has two bits, and each drives one screw per unit. Bit 1 had driven all 12 raised screws. The edges of bit 1 were clearly worn round. Working back from output (counting from debugging at the equipment maker's factory), it had driven about 46,000 screws. There were no records on site. The edges of bit 2 were normal. The technician said it had been changed once, also with no record.
 - **Reproduction**: in position 1, 50 units with the old bit, 5 raised screws; 50 units with a new bit, 0; 50 more units with the old bit put back, 6.
 - **Ruled out**: 50 incoming screws and 50 screw holes were measured, and all passed. The day shift and the night shift use the same work method.
 
@@ -124,9 +127,9 @@ Suspect range: from the last height sample check that passed, on the day shift o
 
 | Root cause | Action | Type | How it was tried before going onto the line | Owner | Completion date | Status |
 |---|---|---|---|---|---|---|
-| Occurrence | A separate life counter for each of the two bits: the machine stops when either one reaches 20,000 cycles and continues only after that bit is changed | Mistake-proofing | Set each counter to the limit in turn; the machine stopped both times | Equipment engineer | 08-26 | In place |
-| Occurrence | New SOP step: check first-article torque after a bit change | Standard | Tried once on each of the two shifts | Process engineer | 08-26 | In place |
-| Escape | Torque curves of both bits judged in real time; NG units rejected automatically | Mistake-proofing | All 11 raised-screw units from the reproduction test judged NG; 0 false calls on 50 good units | Software engineer | 08-26 | In place |
+| Occurrence | A separate life counter for each of the two bits: the machine stops when either one reaches 20,000 cycles and continues only after that bit is changed | Mistake-proofing | Set each counter to the limit in turn; the machine stopped both times | Equipment engineer | Aug 26 | In place |
+| Occurrence | New SOP step: first-article check after a bit change; measure the screw height with a height gauge, then check the torque curve | Standard | Tried once on each of the two shifts | Process engineer | Aug 26 | In place |
+| Escape | Torque curves of both bits judged in real time; NG units rejected automatically | Mistake-proofing | All 11 raised-screw units from the reproduction test judged NG; 0 false rejects on 50 good units | Software engineer | Aug 26 | In place |
 
 ### 6. Verification
 
@@ -140,8 +143,8 @@ Suspect range: from the last height sample check that passed, on the day shift o
 
 ### 7. Prevention and roll-out to similar stations
 
-- The other three lines: all must have a bit-life counter and curve judgment by 09-04, tracked in separate MIL entries. ST2 on L1 already has the counter (MIL-041), so it only needs curve judgment.
-- Documents to update (finished before closing): design standard (bit added to the wear-part list), SOP for ST2, routine check sheet, PFMEA.
+- The other three lines: all must have a bit-life counter and curve judgment by September 4, tracked in separate MIL entries. ST2 on L1 already has the counter (MIL-041), so it only needs curve judgment.
+- Documents to update (finished before closing): design standard (bit added to the wear-part list), and for ST2: PFMEA, Control Plan (add torque-curve judgment and the first-article check after a bit change), SOP, routine check sheet.
 
 !!! note "Do not mix these numbers with MIL-041"
     The 24/2,000 (1.2%) in the [MIL template](mil.md) is **torque NG that the machine itself stopped** on L1. The 12/2,000 here is **raised screws that the machine judged OK and that reached final inspection** on L2. The two have different definitions, so count them separately and work out the number of verification units for each on its own.

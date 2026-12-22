@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true   # 投稿用的模板，不进站内搜索
+---
+
 # 情境模板
 
 复制下面这段，新建 `docs/english/<英文短名>.md`。

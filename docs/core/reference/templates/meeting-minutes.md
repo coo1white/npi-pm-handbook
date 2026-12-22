@@ -45,7 +45,7 @@ This does not apply to section 2. Those items need your written reply.
 
 > **Subject: [Falcon] Weekly Review Minutes, Aug 7, 2026: 2 items need your approval**
 >
-> **Attendees:** Dana (Customer A), Ken (Factory F), Li Wei and [your name] (Equipment Supplier T)
+> **Attendees:** Dana (Customer A), Ken (CM F), Li Wei and [your name] (Equipment Maker T)
 >
 > **Absent:** None
 >

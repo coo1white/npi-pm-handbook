@@ -1,13 +1,13 @@
 ---
 source: english/say-numbers-and-terms.md
-source_sha: c25b06551a80
+source_sha: 1807c050497a
 ---
 
 # How to say numbers and terms: a quick look before a meeting
 
 > Category: quick reference · Added: 2026-12-22
 
-You can read them and write them, but in a meeting they do not come out smoothly. Most of the time it is these. Three rules help everywhere:
+You can read and write them, but in a meeting they do not come out smoothly: this page covers the numbers and terms that cause the most trouble. Three rules help everywhere:
 
 - **After the decimal point, say each digit**: 98.75 is *ninety-eight point seven five*, not *point seventy-five*.
 - **When you report a change, say from what to what.** Then nobody has to guess which kind of percentage you mean.
@@ -51,6 +51,8 @@ English groups digits by three: thousand, million, billion. **Write the number o
 
 The most common mistake is to say *one point two thousand* for 12,000. That is 1,200, only one tenth. After an exact number, there is no *-s*: *twelve thousand units*, not *twelve thousands*.
 
+**Money**: write *RMB 8,000* and say *eight thousand yuan* or *eight thousand RMB*. It is all the same money: RMB (renminbi) is the name of the currency, yuan is its unit, and CNY is its code at banks and in contracts.
+
 ## Dates, times, version numbers
 
 | Written | Spoken | Where people go wrong |
@@ -88,15 +90,15 @@ Do not guess from the spelling. Open the dictionary and listen once, repeat it t
 | Word | British | American | Meaning | Practice it in a sentence |
 |---|---|---|---|---|
 | [schedule](https://dictionary.cambridge.org/pronunciation/english/schedule) | /ˈʃedjuːl/ | /ˈskedʒuːl/ | The plan with dates | *We're on schedule.* (say it the way your customer does) |
-| [yield](https://dictionary.cambridge.org/pronunciation/english/yield) | Click to listen | Click to listen | The share of good units | *Yield is up 3 points.* |
-| [gauge](https://dictionary.cambridge.org/pronunciation/english/gauge) | Click to listen | Click to listen | A measuring tool | *Let's check the gauge first.* |
+| [yield](https://dictionary.cambridge.org/pronunciation/english/yield) | /jiːld/ | /jiːld/ | The share of good units | *Yield is up 3 points.* |
+| [gauge](https://dictionary.cambridge.org/pronunciation/english/gauge) | /ɡeɪdʒ/ | /ɡeɪdʒ/ | A measuring tool (also spelled *gage* in the US) | *Let's check the gauge first.* |
 | [torque](https://dictionary.cambridge.org/pronunciation/english/torque) | /tɔːk/ | /tɔːrk/ | The turning force on a screw | *The torque is too low.* |
-| [fixture](https://dictionary.cambridge.org/pronunciation/english/fixture) | Click to listen | Click to listen | A tool that holds the product | *We'll add a fixture.* |
+| [fixture](https://dictionary.cambridge.org/pronunciation/english/fixture) | /ˈfɪkstʃə(r)/ | /ˈfɪkstʃər/ | A tool that holds the product | *We'll add a fixture.* |
 | [adhesive](https://dictionary.cambridge.org/pronunciation/english/adhesive) | /ədˈhiːsɪv/, /ədˈhiːzɪv/ | /ədˈhiːsɪv/, /ədˈhiːzɪv/ | Glue | *The adhesive hasn't cured yet.* (*cure* = become hard) |
 | [solder](https://dictionary.cambridge.org/us/pronunciation/english/solder) | /ˈsəʊldə(r)/, /ˈsɒldə(r)/ | /ˈsɑːdər/ (the *l* is silent) | The metal that joins parts to a board; to join them | *We found a bad solder joint.* |
 | [quarantine](https://dictionary.cambridge.org/pronunciation/english/quarantine) | /ˈkwɒrəntiːn/ | /ˈkwɔːrəntiːn/ | Keep suspect units apart | *We've quarantined the lot.* |
 
-The phonetic symbols come from the Oxford Learner's Dictionaries ([schedule](https://www.oxfordlearnersdictionaries.com/us/definition/english/schedule_1), [torque](https://www.oxfordlearnersdictionaries.com/definition/english/torque), [adhesive](https://www.oxfordlearnersdictionaries.com/us/definition/english/adhesive_1), [solder](https://www.oxfordlearnersdictionaries.com/us/definition/english/solder_2), [quarantine](https://www.oxfordlearnersdictionaries.com/definition/english/quarantine_1), viewed on 2026-12-22). British and American were told apart by the order in the dictionary, British first. If you are not sure, trust the recording. "Click to listen" means that we have not found the symbols yet.
+The phonetic symbols come from the Oxford Learner's Dictionaries ([schedule](https://www.oxfordlearnersdictionaries.com/us/definition/english/schedule_1), [yield](https://www.oxfordlearnersdictionaries.com/definition/english/yield_1), [gauge](https://www.oxfordlearnersdictionaries.com/definition/english/gauge_1), [torque](https://www.oxfordlearnersdictionaries.com/definition/english/torque), [fixture](https://www.oxfordlearnersdictionaries.com/definition/english/fixture), [adhesive](https://www.oxfordlearnersdictionaries.com/us/definition/english/adhesive_1), [solder](https://www.oxfordlearnersdictionaries.com/us/definition/english/solder_2), [quarantine](https://www.oxfordlearnersdictionaries.com/definition/english/quarantine_1), viewed on 2026-12-22). British and American were told apart by the order in the dictionary, British first. If you are not sure, trust the recording.
 
 ## When you hear a number, repeat it
 

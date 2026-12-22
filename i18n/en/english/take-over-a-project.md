@@ -1,6 +1,7 @@
 ---
 source: english/take-over-a-project.md
 source_sha: 409e957d4f1b
+description: "English for the first customer call after you take over a project: a 30-second introduction, the handover, and promises you do not know about."
 ---
 
 # Taking over a project midway: the first call with the customer
@@ -21,7 +22,7 @@ An equipment project is half finished. The previous PM (project manager), Tom, i
 
 Ask the previous PM, and then check each point with the commercial team and the technical team.
 
-| What to ask | How to ask it in English | You have a clear answer when you hold |
+| What to ask | How to ask it in English | You have a clear answer when you get |
 |---|---|---|
 | Open items in the MIL (master issue list) | *Which items are still open, and which ones worry you most?* | The latest list, with an owner and a date for each |
 | Verbal promises | *Did you promise the customer anything that isn't in writing?* | What was promised, to whom, on which day, and who approved it. If there is nothing, have them say "nothing" out loud |
@@ -154,4 +155,4 @@ It is best if the previous PM first sends one line to introduce you. Then you se
 - [Take over a project midway](../core/how-to/take-over-project.md): what to do in the first two weeks, and how to write the handover sheet and the one-page status
 - [The customer raises a concern](customer-concern-response.md): how to answer each of the three concerns
 - [Run a MIL meeting and drive issues to closure](../core/how-to/run-mil.md): after you take over, go through the open issues first
-- [Manage a change](../core/how-to/change-control.md): how to put verbal promises and waiting changes into writing
+- [Manage a change](../core/how-to/change-control.md): how to put verbal promises and pending changes into writing

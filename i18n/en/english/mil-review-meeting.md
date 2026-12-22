@@ -1,6 +1,7 @@
 ---
 source: english/mil-review-meeting.md
-source_sha: 272316057958
+source_sha: ca87a58ccf84
+description: "English for running a 15-minute issue-list (MIL) meeting with the customer: new, late and ready-to-close items, with phrases and two conversations."
 ---
 
 # Go through the issue list with the customer: run a 15-minute MIL meeting in English
@@ -129,9 +130,9 @@ The same issue, MIL-041: on Monday it is late, and on Friday you ask to close it
 | owner, DRI | The one person who is responsible | DRI = Directly Responsible Individual, used by some customers |
 | due date, ECD | The planned day of completion | ECD = Estimated Completion Date |
 | verifying | The fix is in place, and you are collecting data to prove it | Some customers write *monitoring*. Check first that you both mean the same thing |
-| closing condition | What has to be true before the issue can close | Some customers write *closure criteria*. In speech: *what you need to see to close it* |
+| closure criteria | What has to be true before the issue can close | *Criteria* is plural. In speech: *what you need to see to close it* |
 | go live | Start working for real | |
-| bit life counter | Counts how many screws a bit has driven | The first time, say what it does: *the counter that tracks bit life* |
+| bit-life counter | Counts how many screws a bit has driven | The first time, say what it does: *the counter that tracks bit life* |
 
 ## Common mistakes
 
@@ -140,11 +141,11 @@ The same issue, MIL-041: on Monday it is late, and on Friday you ask to close it
 | *We suggest to close this item.* | *We suggest **closing** this item.* / *We'd like **to close** this item.* | *Suggest* takes *-ing*, not *to do*. |
 | *We will finish it until Thursday.* | *We'll finish it **by** Thursday.* | Use *by* for "no later than Thursday". *Until* means it goes on up to that point: *We'll keep checking until Thursday.* |
 | *Let's discuss about it offline.* | *Let's **discuss it** offline.* | *Discuss* takes the topic directly, with no *about*. |
-| *This item is closed.* (before the customer has said yes) | *We'd like to close this item. Here's the data.* | If an issue involves the customer, it closes only when the customer confirms. Announcing it first and showing the data afterwards sounds like you are giving orders. |
+| *This item is closed.* (before the customer has said yes) | *We'd like to close this item. Here's the data.* | If an issue involves the customer, it closes only when the customer confirms. If you announce it first and show the data later, it sounds as if you are only informing them of a decision you have already made. |
 
 ## Practice
 
-??? question "1. The customer asks: The fixture is fixed. Can we close this one? It is a class A issue, and the defect rate was 0.6% before the fix. You have run only 100 units, and you need 5,000 units over 3 days."
+??? question "1. The customer asks: The fixture is fixed. Can we close this one? What you know: it is an A item, and the defect rate was 0.6% before the fix. You have run only 100 units, and you need 5,000 units over 3 days."
     Possible answer: *Not yet. We've only run 100 units. This is an A item, so we need 5,000 units over three days with zero failures. The status is still Verifying.*
 
     When you do not have enough data, it is better to say so yourself than to wait until the customer asks. For how to work out the 5,000 units, see the [severity table](../core/how-to/run-mil.md#set-the-severity-first).

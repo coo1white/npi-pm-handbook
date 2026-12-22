@@ -1,6 +1,7 @@
 ---
 source: english/dfm-review.md
-source_sha: 693528800d8e
+source_sha: 4ecece4c7020
+description: "English for a DFM review: raise an issue in five sentences, handle a designer who does not want to change, and read back the decisions. With a conversation."
 ---
 
 # DFM review: tell the customer's designer "this is hard to make", and get a decision
@@ -21,7 +22,7 @@ Falcon line (a fictional project), week 3, Tuesday, May 26. You are the PM (proj
 
 - Present every issue in the same order: **location → what you see → consequence with numbers → suggestion → the decision you need**.
 - Every issue ends with one of three decisions: **change the design; no change, and the machine side finds a way; no change, and the risk is accepted**. "We'll take another look" is not a decision.
-- Talk about the part, not the person: say "this hole is hard for a machine to fasten", not "your design is wrong".
+- Talk about the part, not the person: say "it's hard to drive a screw into this hole by machine", not "your design is wrong".
 
 ## Key phrases
 
@@ -44,11 +45,11 @@ Unless marked, you say all of these to the customer's designer.
 
 | Decision | Confirm it on the spot | Write in the minutes |
 |---|---|---|
-| Change the design | *Great. Which drawing revision will have the change, and when can we get it?* | What changes, the drawing version, the date |
-| No change; the machine side finds a way | *OK, the hole stays. We'll add a fixture to hold the edge down, and we'll cover the cost.* | What you will do, who pays, what counts as working, and what happens if it does not work |
+| Change the design | *Great. Which drawing revision will have the change, and when can we get it?* | What changes, the drawing revision, the date |
+| No change; the machine side finds a way | *OK, the hole stays. We'll add a fixture to hold the edge down. The cost is still open. We'll send you a quote by Friday.* | What you will do, who pays, what counts as working, and what happens if it does not work |
 | No change; accept the risk | *OK, no change. So you'll accept scratches on up to 1% of the parts, and we'll list them separately from the yield. Is that right?* | What is accepted, the upper limit, how acceptance counts it, who approves |
 
-Say "we'll cover the cost" only after it has been approved inside your company. Accepting a risk affects acceptance, and a designer often cannot decide that alone. So ask one more question: *Who needs to approve that on your side?*
+"The design stays" and "who pays" are two separate decisions. Do not say "we'll cover the cost" unless it has been approved inside your company. Say when you will send a quote; see [who pays](../hardware/how-to/dfm-dfa-review.md#who-pays). Accepting a risk affects acceptance, and a designer often cannot decide that alone. So ask one more question: *Who needs to approve that on your side?*
 
 ### 3. When the designer does not want to change
 
@@ -91,7 +92,7 @@ Your lines are in **bold**.
 >
 > **Designer:** No, that part is new. But I can't move the hole. There's an antenna behind it.
 >
-> **PM:** **Understood. Then the hole stays. We'll add a fixture to hold the edge down, and we'll cover the cost. We'll test it by June 5. If the edge still bends 0.02 mm or more, we'll come back to you. Is that OK?**
+> **PM:** **Understood. Then the hole stays. We'll add a fixture to hold the edge down. We'll test the idea with a simple clamp by June 5. If the edge still bends 0.02 mm or more, we'll come back to you. The cost is still open. We'll send you a quote by Friday, and we won't build the fixture until we both agree in writing. Is that OK?**
 >
 > **Designer:** Yes, that's fine.
 >
@@ -111,7 +112,7 @@ Your lines are in **bold**.
 >
 > **Designer:** Yes. It'll be in the Rev.A drawing. You'll have it on Thursday.
 >
-> **PM:** **Great. Let me read back the decisions. Number 1: you change the holes in the Rev.A drawing by Thursday. Number 2: no change, you accept scratches on up to 1% of the parts. That one is still waiting for approval. Number 3: no change, we add a fixture and test it by June 5. Did I get that right?**
+> **PM:** **Great. Let me read back the decisions. Number 1: you change the holes in the Rev.A drawing by Thursday. Number 2: no change, you accept scratches on up to 1% of the parts. That one is still waiting for approval. Number 3: no change, we add a fixture. You'll get our quote by Friday and the clamp test result by June 5. Did I get that right?**
 
 The record you send out the same day (you can copy it as it is):
 
@@ -120,7 +121,7 @@ The record you send out the same day (you can copy it as it is):
 | 1 | Change design | Locating holes: ±0.1 → ±0.05 mm, in the Rev.A drawing | Customer (design) | May 28 |
 | 2 | No change, accept risk | Scratches on the side wall on up to 1% of the parts, listed separately from yield. **Open until approved by email.** | Customer (PM) | May 28 |
 | 2 | Test | 300 parts, sent by June 1. If over 1%, discuss the design again. | Supplier | June 5 |
-| 3 | No change, fix on machine side | Hold-down fixture, supplier pays. Target: edge bends less than 0.02 mm. If not, discuss the hole again. | Supplier | June 5 |
+| 3 | No change, fix on machine side | Hold-down fixture. Test with a simple clamp first. Target: edge bends less than 0.02 mm. If not, discuss the hole again. **Cost open: no build until both sides agree in writing.** | Supplier | Quote: May 29<br>Test: June 5 |
 
 ## Key terms: how to use them and how to say them
 

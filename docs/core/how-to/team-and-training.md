@@ -14,7 +14,7 @@ PM 往往带一个 3–8 人的小团队（机构、电控、视觉、现场工�
 
 ### 教一个人：四步
 
-四步出自 TWI 工作指导（TWI Job Instruction，[四步卡](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf)），例子是本手册写的。「讲 → 示范 → 让对方做 → 纠正」是中间两步，前后两步最容易漏：
+四步出自 TWI 工作指导（TWI Job Instruction，[四步卡](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf)），例子是本手册写的。只做「讲 → 示范 → 让对方做 → 纠正」，等于只做了中间两步，前后两步最容易漏：
 
 | 步骤 | 做什么 | 例：教换批头 |
 |---|---|---|

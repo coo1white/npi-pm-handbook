@@ -1,6 +1,7 @@
 ---
 source: english/supplier-delay.md
-source_sha: 6dd671d3606f
+source_sha: 9c8b29b40204
+description: "English for when a supplier says parts will be late: get the facts, ask for a solution, report the impact inside your company, and tell the customer."
 ---
 
 # The supplier says the parts will be one week late
@@ -123,5 +124,6 @@ Your lines are in **bold**.
 - [An issue is stuck: escalate it in English](escalate-an-issue.md): you have warned them, the deadline has passed, and there is still no date
 - [Chase by email](follow-up-email.md): how to write emails that get firmer each time; it works for suppliers too
 - [We are going to be late: tell the customer yourself](report-a-delay.md): how to tell the customer the whole story when your own milestone moves
+- [The supplier wants a higher price, or will not ship](supplier-price-increase.md): when it is not just a delay, and they use the delivery to push the price
 - [Build a project schedule](../core/how-to/build-schedule.md): how to adjust the plan when key materials are late
 - [Materials and change management quick reference](../hardware/reference/materials-and-changes.md)

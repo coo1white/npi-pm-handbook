@@ -19,7 +19,7 @@
 | 0–2 min | 开场、确认议程 | *Let's get started. Today we'll cover the schedule, the top issues, and one item that needs your decision.* |
 | 2–8 min | 进度 | *Our overall status is yellow. SAT is still planned for August 14, but we have no buffer left.* |
 | 8–20 min | 问题 | *The top issue is air pressure. We measured 0.45 MPa on site, and the line needs 0.5. We can fix it with a booster valve.* |
-| 20–27 min | 需要决定的事 | *The valve costs 8,000 RMB. We need your written approval by noon on Monday. Without it, SAT will slip.* |
+| 20–27 min | 需要决定的事 | *The valve costs RMB 8,000. We need your written approval by noon on Monday. Without it, SAT will slip.* |
 | 27–30 min | 复述行动项 | *Let me recap the action items. Ken, you'll send the MES document by 5 pm on Monday. Is that right?* |
 
 行动项要**负责人自己当场说「可以」**。别人替他答应的，会后单独确认。
@@ -56,6 +56,7 @@
 - **数字先说**：*Yield is 98.6% against a target of 99%. The gap is mainly due to …* 比先讲过程好懂。
 - **不当场承诺做不到的日期**：*Let me check with the team and get back to you by noon tomorrow, your time.*
 - **坏消息配方案**：说完问题，马上说措施和新日期。
+- **客户当众用错了数据**：会上先接住担忧，不争对错，不报没核对过的数，只说几点给结果：*Thanks for raising this. Let me go through the numbers with you right after this meeting. I'll send everyone the confirmed data by 5 pm today, your time.* 会后先和他一对一核对，当天把核对后的数据发给**所有与会人**：写明以哪一版为准，不点名谁用错了；是我方的数错了，就直接承认。客户正要拿这个数做决定，就请他等核对完再定。
 
 ## 自测
 
@@ -63,7 +64,7 @@
 2. 会上有人替 Ken 说「他周一交文件」，Ken 本人没出声。这算定下来了吗？你接着做什么？
 3. 客户当场要你承诺一个你不确定的日期，用英文怎么回答？
 4. 纪要写了两条：Ken 当场答应周一交文件；客户加一个 8,000 元的增压阀。发出后没人回复，更正期限也过了。哪条可以按纪要做，哪条不行？
-5. 你问完一个决定，客户不出声。接下来怎么说？
+5. 客户当着他老板的面，拿一份旧报表说你们良率差。会上怎么说？会后发什么、发给谁？
 
 ??? note "第 2、4 题答案"
     第 2 题：不算，要负责人自己答应。Ken 在场就当场问他：*Ken, you'll send the document by 5 pm on Monday. Is that right?* 不在场就会后单独确认。

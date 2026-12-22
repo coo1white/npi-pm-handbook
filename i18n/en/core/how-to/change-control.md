@@ -1,6 +1,6 @@
 ---
 source: core/how-to/change-control.md
-source_sha: 28428638931b
+source_sha: 41f109bf5b42
 ---
 
 # Manage a change
@@ -21,7 +21,7 @@ A baseline is the version that both sides have confirmed and frozen: the specifi
 | Requirements | UPH (units per hour) goes from 600 to 700 | From desktop only to mobile as well |
 | Design | A signed-off concept switches to a different vision solution | A data format already agreed needs a new field |
 | Dates | FAT (factory acceptance test) moves one week earlier | GA (general availability) moves one week later |
-| Acceptance criteria | Yield no longer counts incoming-material defects | Cold start relaxed from ≤ 2 s to ≤ 3 s |
+| Acceptance criteria | Yield no longer counts incoming-material defects | Cold start (the time to open the app when it is not running) relaxed from ≤ 2 s to ≤ 3 s |
 
 The last two are the easiest to miss. No drawing or code has to change, and often one sentence is enough to change them. Above all, do not change acceptance criteria just before a gate to fit the data you have. See [How to set up stage gates](../explanation/stage-gates.md).
 
@@ -50,7 +50,7 @@ If every little thing goes through the full process, people will work around it.
 
 Examples: fine-tuning a parameter within the range already validated during debug; fixing a typo on a screen. If you are not sure, treat it as a normal change.
 
-Two exceptions always need the process, however small they are: a change that the contract or the customer's rules say you must notify; and a change made after the mass-production parameters are locked, or during a line transfer.
+Two exceptions always need the process, however small they are: a change that you must report to the customer under the contract or the customer's rules; and a change made after the mass-production parameters are locked, or during a line transfer.
 
 ## Five steps
 
@@ -64,7 +64,7 @@ The PM (project manager) leads. The people who will really do the work make the 
 
 | Area | Questions to answer |
 |---|---|
-| Schedule | How many more days? Is it on the critical path? How much buffer is left? (See [Build a project schedule](build-schedule.md)) |
+| Schedule | How many more days? Is it on the critical path (the chain of tasks that sets the end date)? How much buffer is left? (See [Build a project schedule](build-schedule.md)) |
 | Cost | How much more? Does finished work have to be scrapped or reworked? |
 | Quality | Which validations that already passed must be repeated? Do the acceptance criteria still hold? |
 | Risk | What new risks does it bring? If it goes wrong, can you go back? |
@@ -119,9 +119,11 @@ To use the emergency route, meet all of these:
 - You change only what you must to stop the damage, and nothing else goes in with it
 - You know how to go back if it goes wrong
 
-Afterwards, complete the request, the impact assessment and the written confirmation within the agreed time (for example 24 hours, a rule of thumb). If the assessment shows that the impact is bigger than you thought, decide again: keep it, modify it or go back.
+Afterward, complete the request, the impact assessment and the written confirmation within the agreed time (for example 24 hours, a rule of thumb). If the assessment shows that the impact is bigger than you thought, decide again: keep it, modify it or go back.
 
 "The customer is pushing" or "we have to make the date" is not an emergency change. It is a normal change with faster approval.
+
+**Rolling software back to the previous version**: if the conditions were approved before the release, act as soon as they are met, with no second approval. This does not cover restoring data from a backup, which still needs a person to say so. See [Release a version and be able to roll back](../../software/how-to/release-and-rollback.md). For a case the plan does not cover, the incident lead decides on the spot and writes down the reason.
 
 ## When the customer asks for a change verbally { #verbal }
 
@@ -168,13 +170,12 @@ Changes that nobody charges for eat the margin (see [The cost structure of an eq
 
 The [change request template page](../reference/templates/change-request.md#example) has two completed requests, written through all five steps to the close:
 
-- **Hardware, CR-004**: on the Falcon line, the customer asks verbally to move a screw hole on the mid-frame 1.5 mm inward. FAT stays the same, the buffer drops from 3 days to 1, and it costs an extra 31,000 yuan.
-- **Software, CR-006**: on Kestrel, a beta user wants one more column in the exported CSV. It takes only 2 days, but it changes an external interface, so it goes through change control.
+- **Hardware, CR-004**: on the Falcon line (a fictional automation line), the customer asks verbally to move a screw hole on the mid-frame 1.5 mm inward. FAT stays the same, the buffer drops from 3 days to 1, and it costs an extra 31,000 yuan.
+- **Software, CR-006**: for Kestrel (a fictional small desktop app that shows what AI coding agents cost), a beta user wants one more column in the exported CSV. It takes only 2 days, but it changes an external interface, so it goes through change control.
 
 ## Common traps
 
-- **Assessing only your own part**: Mechanical says "one hole, half a day", and forgets the program, the AOI template and the revalidation.
-- **Approved, but nobody was told**: the supplier is still machining to the old drawing.
+- **Assessing only your own part**: The mechanical engineer says "one hole, half a day", and forgets the program, the AOI (automated optical inspection) template and the revalidation.
 - **Five changes in one request**: one is rejected and all of them get stuck. If they can be approved separately, write them separately.
 
 ## Check yourself

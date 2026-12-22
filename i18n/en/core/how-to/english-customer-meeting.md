@@ -1,6 +1,6 @@
 ---
 source: core/how-to/english-customer-meeting.md
-source_sha: 70364ca52db0
+source_sha: 8c8a5f0bb82a
 ---
 
 # Run a customer meeting in English
@@ -17,24 +17,24 @@ For a full list of phrases, see [English phrases for customer communication](../
 
 ## During the meeting (structure of a 30-minute weekly meeting)
 
-The example follows the Falcon line (this handbook's example project) in week 13: debugging on site, one week before SAT (site acceptance test). The [weekly report](../reference/templates/weekly-report.md#example) and the [minutes](../reference/templates/meeting-minutes.md#example) for the same week both have a completed version.
+The example follows the Falcon line (this handbook's example project) in week 13: debugging on site, one week before SAT (site acceptance test). The [weekly report](../reference/templates/weekly-report.md#example) and the [minutes](../reference/templates/meeting-minutes.md#example) for the same week both have a completed version. MES = manufacturing execution system.
 
 | Time | Part | What you say (example) |
 |---|---|---|
 | 0–2 min | Opening, confirm the agenda | *Let's get started. Today we'll cover the schedule, the top issues, and one item that needs your decision.* |
 | 2–8 min | Schedule | *Our overall status is yellow. SAT is still planned for August 14, but we have no buffer left.* |
 | 8–20 min | Issues | *The top issue is air pressure. We measured 0.45 MPa on site, and the line needs 0.5. We can fix it with a booster valve.* |
-| 20–27 min | Decisions needed | *The valve costs 8,000 RMB. We need your written approval by noon on Monday. Without it, SAT will slip.* |
+| 20–27 min | Decisions needed | *The valve costs RMB 8,000. We need your written approval by noon on Monday. Without it, SAT will slip.* |
 | 27–30 min | Repeat the action items | *Let me recap the action items. Ken, you'll send the MES document by 5 pm on Monday. Is that right?* |
 
-An action item counts only when **its owner says "yes" personally, in the meeting**. If someone else agreed for them, confirm it with the owner separately afterwards.
+An action item counts only when **its owner says "yes" personally, in the meeting**. If someone else agreed for them, confirm it with the owner separately afterward.
 
 ## When you don't understand, people talk at once, or nobody speaks
 
 | Situation | What to do | What you say |
 |---|---|---|
 | You did not understand | Ask right away. Do not say *yes* or *OK* first, or they will think you agreed | *Sorry, I didn't catch that. Could you say it again, a bit more slowly?* |
-| You asked once and still don't understand | Ask them to type it, above all numbers, dates and model names | *Could you type that in the chat, please? I want to get it right.* |
+| You asked once and still don't understand | Ask them to type it, above all numbers, dates and model numbers | *Could you type that in the chat, please? I want to get it right.* |
 | You more or less understood | Repeat it in your own words and let them say whether it is right | *Just to make sure I understand, you'd like us to … Is that correct?* |
 | Several people talk at once | Call names to set the order, and remember to come back to the ones who waited | *Sorry, can we go one at a time? Dana first, then Ken.* |
 | The customer says nothing | Wait about 5 seconds first (a rule of thumb), then call a name and ask one specific question. Do not ask *Any questions?* | *Dana, are you OK with starting SAT on August 13?* |
@@ -58,17 +58,18 @@ An action item counts only when **its owner says "yes" personally, in the meetin
 
 ## A few habits
 
-- **Numbers first**: *Yield is 98.6% against a target of 99%. The gap is mainly due to …* This is easier to follow than starting with the process.
+- **Numbers first**: *Yield is 98.6% against a target of 99%. The gap is mainly due to …* This is easier to follow than starting with how you got there.
 - **Do not promise a date on the spot that you cannot meet**: *Let me check with the team and get back to you by noon tomorrow, your time.*
 - **Bad news comes with a plan**: as soon as you have stated the problem, give the action and the new date.
+- **The customer uses wrong data in front of everyone**: in the meeting, first show that you take the concern seriously. Do not argue about who is right, and do not give a number you have not checked. Only say when you will have the result: *Thanks for raising this. Let me go through the numbers with you right after this meeting. I'll send everyone the confirmed data by 5 pm today, your time.* After the meeting, first check the numbers with that person alone. The same day, send the checked data to **everyone who was in the meeting**. State which version counts, and do not name who used the wrong one. If your own numbers were wrong, say so. If the customer is about to make a decision based on that number, ask them to wait until it is checked.
 
 ## Check yourself
 
 1. In tomorrow's meeting, you need the customer to approve some money. What do you find out before the meeting? What goes into the agenda?
 2. In the meeting, someone else says, "Ken will send the document on Monday." Ken says nothing. Is this settled? What do you do next?
 3. The customer asks you, in the meeting, to promise a date you are not sure about. How do you answer in English?
-4. The minutes have two items: Ken agreed in the meeting to send a document on Monday, and the customer pays for an 8,000 RMB booster valve. Nobody replied to the minutes, and the deadline for corrections has passed. Which item can you act on, and which one can you not?
-5. You ask for a decision, and the customer says nothing. What do you say next?
+4. The minutes have two items: Ken agreed in the meeting to send a document on Monday, and the customer adds a booster valve for RMB 8,000. Nobody replied to the minutes, and the deadline for corrections has passed. Which item can you act on, and which one can you not?
+5. In front of their boss, the customer uses an old report to say that your yield is poor. What do you say in the meeting? What do you send afterward, and to whom?
 
 ??? note "Answers to questions 2 and 4"
     Question 2: no. The owner has to agree personally. If Ken is there, ask right away: *Ken, you'll send the document by 5 pm on Monday. Is that right?* If Ken is not, confirm it with Ken separately after the meeting.

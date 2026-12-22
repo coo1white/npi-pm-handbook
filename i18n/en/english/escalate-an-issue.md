@@ -1,6 +1,7 @@
 ---
 source: english/escalate-an-issue.md
-source_sha: e989b1fc33f7
+source_sha: c48ea475b9b3
+description: "English for escalating a stuck issue to your boss, the supplier's management or the customer: the message in four steps, phrases and an example call."
 ---
 
 # An issue is stuck: escalate it in English and get a decision
@@ -13,16 +14,16 @@ The feeder at station 1 jams 3 times an hour. The line makes only 520 units an h
 
 | Date | What happened |
 |---|---|
-| Mon 8/2 | You opened the issue as class B. The same day you cleaned the track and adjusted the settings. It did not help |
-| Wed 8/4, Fri 8/6 | Two agreed visits. Nobody came |
-| Fri 8/6, afternoon | You told Chen: with no date by noon on Monday, you will go to Chen's manager, Lin |
-| Mon 8/9 | One full week with no new progress: the [escalation time limit](../core/how-to/run-mil.md) is reached. In the morning you talk to your own boss, in the afternoon you call Lin |
-| Thu 8/12 | The last day the engineer can arrive: fixed on Friday, three days of continuous running from Saturday to Monday to check UPH (units per hour), SAT on Tuesday |
+| Mon, Aug 2 | You opened the issue as class B. The same day you cleaned the track and adjusted the settings. It did not help |
+| Wed, Aug 4 and Fri, Aug 6 | Two agreed visits. Nobody came |
+| Fri, Aug 6, afternoon | You told Chen: with no date by noon on Monday, you will go to Chen's manager, Lin |
+| Mon, Aug 9 | One full week with no new progress: the [escalation time limit](../core/how-to/run-mil.md) is reached. In the morning you talk to your own boss, in the afternoon you call Lin |
+| Thu, Aug 12 | The last day the engineer can arrive: fixed on Friday, three days of continuous running from Saturday to Monday to check UPH (units per hour), SAT on Tuesday |
 
 ## Goals
 
 - Within one minute, the other person understands the issue and knows **what they have to decide, and by when**.
-- Your original contact is not the last to know, and will still take your calls afterwards.
+- Your original contact is not the last to know, and will still take your calls afterward.
 - You go to the lowest level that can decide. You do not skip levels. You tell your own boss before you talk to anyone outside.
 - You do not wait past the time limit. If you can see that the key date cannot wait that long, you escalate earlier.
 
@@ -36,7 +37,7 @@ The feeder at station 1 jams 3 times an hour. The line makes only 520 units an h
 |---|---|
 | Opening | ⭐ *Do you have five minutes? I need one decision from you today.* |
 | The facts | *The feeder at station 1 jams three times an hour. We're making 520 units an hour, and the target is 600.* |
-| The impact and the date | *If it isn't fixed by Friday, we can't show the full speed at the SAT on August 17.* |
+| The impact and the date | *If it isn't fixed by Friday, we can't run at full speed at the SAT on August 17.* |
 | What you have tried | *We cleaned the track and changed the settings. It didn't help. Supplier S has missed two visit dates.* |
 | Who decides what, by when | *If they can't confirm a visit by noon tomorrow, can I spend RMB 15,000 on a local shop? Could you let me know by 5 pm today?* |
 | Mention the next step | *If Chen has no date by noon, I'd like to call Chen's manager this afternoon. Are you okay with that?* |
@@ -64,19 +65,19 @@ The same four steps, plus three things: say something good about your contact, n
 
 ### 4. To the customer's senior manager
 
-Dana says a conditional exit needs someone above. On Tuesday the two of you go to Alex. Talk only about the impact on the customer. Do not complain about the supplier.
+Dana says a conditional exit needs approval from someone more senior. On Tuesday the two of you go to Alex. Talk only about the impact on the customer. Do not complain about the supplier.
 
 | What you want to say | English |
 |---|---|
 | Opening | *Hi Alex, thanks for joining. Dana and I need one decision from you.* |
-| The facts and the impact | *A feeder jams, so the line makes 520 units an hour, not 600. We plan to fix it by Friday. If that works, nothing changes for you.* |
+| The facts and the impact | *A feeder keeps jamming, so the line is making 520 units an hour, not 600. We plan to fix it by Friday. If that works, nothing changes for you.* |
 | Two options | *If it isn't fixed by Friday, we have two options. Option A is to keep the SAT on August 17, and repeat only the speed test on August 24. Option B is to move the whole SAT to August 24.* |
 | Your recommendation and why | *We recommend A. You can still check everything else on time.* |
 | Ask for a written decision | *Could you email us "A" or "B" by 5 pm on Thursday, California time?* |
 
 Option A means passing the gate with an open issue, so the customer has to agree in writing. For the conditions, see [How to set up stage gates](../core/explanation/stage-gates.md#4-conditional-exit).
 
-### 5. When they ask you back
+### 5. When they question you
 
 | They ask | You answer | Key point |
 |---|---|---|
@@ -102,7 +103,7 @@ Option A means passing the gate with an open issue, so the customer has to agree
 >
 > **PM:** **Thank you. So you'll send me a name and an arrival time by noon tomorrow. I'll put that in a short email to you and Chen.**
 
-## Afterwards: repair the relationship with your contact
+## Afterward: repair the relationship with your contact
 
 Call your contact the same day. Do not let Chen hear the result from Lin.
 
@@ -154,5 +155,5 @@ Three things changed. Feelings became facts and dates. A complaint became a requ
 
 - [The supplier says the parts will be one week late](supplier-delay.md): before you escalate, how to push for a date and a solution
 - [Chase by email](follow-up-email.md): escalating to the customer's boss step by step, by email
-- [The customer's boss calls](customer-escalates-to-you.md): the other way round, when someone above your contact comes to you
+- [The customer's boss calls](customer-escalates-to-you.md): the other way around, when someone above your contact comes to you
 - [Run a MIL meeting and drive issues to closure](../core/how-to/run-mil.md): when class A, B and C issues have to be escalated
