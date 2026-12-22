@@ -4,6 +4,7 @@
 
 | 我要… | 看这页 | 配套模板 |
 |---|---|---|
+| 把一个想法定义成能验收的产品 | [教程第 1 步：定义产品和验收标准](../tutorial/01-define.md) | [产品定义模板](../reference/product-definition-template.md) |
 | 把一件事交给 AI 代理去做 | [给 AI 代理写任务卡](write-agent-task-card.md) | [任务卡模板](../reference/task-card-template.md) |
 | 同时调度多个 AI 代理 | [跑一次蜂群](run-a-swarm.md) | [任务卡模板](../reference/task-card-template.md) |
 | 让机器先挡住明显的错 | [把 CI 当质量门](ci-as-quality-gate.md) | — |

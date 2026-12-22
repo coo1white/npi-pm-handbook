@@ -11,12 +11,11 @@ options:
   D: 170 万
 answer:
 - B
-explanation: CPI = 挣值 / 实际成本 = (200×50%)/120 ≈ 0.83；EAC = BAC / CPI = 200/0.83 ≈ 240 万。如果之后效率不变，要超支约 40 万。
+explanation: CPI = 挣值 / 实际成本 = (200×50%)/120 ≈ 0.83；EAC = BAC / CPI = 200/0.83 ≈ 240 万，也就是已花 120 万 + 剩下一半工作按同样效率还要花约 120 万。按这个效率，要超支约 40 万。
 followup: EAC 算出来超支，你下一步做什么？
 standards:
 - PMBOK
 pages:
 - hardware/how-to/cost-down.md
-- core/reference/templates/weekly-report.md
 source: handbook
-status: 待校验
+status: 已校验

@@ -51,6 +51,6 @@
 
 ## 真实例子
 
-本手册仓库的 [PR 模板](https://github.com/coo1white/npi-pm-handbook/blob/main/.github/pull_request_template.md)只有三段：改了什么、对应需求、自查（脱敏、数字来源、nav 和严格构建、决策记录）。机器能查的四项交给 [CI](https://github.com/coo1white/npi-pm-handbook/blob/main/.github/workflows/ci.yml)。这个仓库风险低、能轻松回退，所以维护者做过一个决定：CI 全绿就自动合并，记在[决策记录](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md)里。自动合并本身也是人做的决定，只是做了一次、写了下来。
+本手册仓库的 [PR 模板](https://github.com/coo1white/npi-pm-handbook/blob/main/.github/pull_request_template.md)只有三段：改了什么、对应需求、自查（脱敏、数字来源、nav 和严格构建、决策记录）。机器能查的交给 [CI](https://github.com/coo1white/npi-pm-handbook/blob/main/.github/workflows/ci.yml)。这个仓库风险低、能轻松回退，所以维护者做过一个决定：CI 全绿就自动合并，记在[决策记录](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md)里。自动合并本身也是人做的决定，只是做了一次、写了下来。
 
 另一条线里对应的是……硬件线的 [FAT/SAT 验收检查表](../../hardware/reference/checklists/buyoff.md)：都是拿交付物对照事先写好的标准逐项判断，判断「过不过」的是人。

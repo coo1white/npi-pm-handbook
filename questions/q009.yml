@@ -11,7 +11,7 @@ options:
   D: 不能接受，应该处罚作业员并全线通报
 answer:
 - C
-explanation: 继续问为什么系统允许他犯错：SOP 清不清楚、有没有防呆、工站设计是否容易出错。
+explanation: 继续问为什么系统允许作业员犯错：SOP 清不清楚、有没有防呆、工站设计是否容易出错。
 followup: 讲一个你把「人为失误」追到系统原因的真实例子。
 standards:
 - 8D
@@ -19,4 +19,4 @@ pages:
 - core/explanation/root-cause-thinking.md
 - core/how-to/write-faca.md
 source: notion
-status: 待校验
+status: 已校验

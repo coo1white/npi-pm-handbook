@@ -14,6 +14,7 @@ answer:
 explanation: 客户要听的是一条完整的控制链：识别（PFMEA）、控制（Control Plan）、监控（SPC）、测量可信（MSA）、失控怎么办（反应计划）。
 followup: 失控时的反应计划具体写了什么？
 standards:
+- AIAG-VDA FMEA
 - AIAG APQP
 - AIAG SPC
 - AIAG MSA
@@ -21,4 +22,4 @@ pages:
 - hardware/reference/quality-tools.md
 - hardware/reference/metrics.md
 source: handbook
-status: 待校验
+status: 已校验

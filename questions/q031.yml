@@ -13,9 +13,7 @@ answer:
 - A
 explanation: L6 板级、L10 整机级、L11 整柜级。价值和难点越来越集中在 L11。
 followup: Walk me through the L10 to L11 test flow for a GPU rack.
-standards:
-- OCP
 pages:
 - hardware/extension/ai-server.md
 source: notion
-status: 待校验
+status: 已校验
