@@ -1,0 +1,24 @@
+id: q182
+source_sha: ea82c5d75a4c
+source_answer: [C]
+stem: >-
+  A line is moving to an overseas factory, and today you decide how. A hard switch (build stock, then stop and move
+  the line) costs RMB 1.5 million. Two lines in parallel (a new line in the new factory, delivered in 5 months,
+  while the original line keeps shipping) costs RMB 6.9 million net. Both figures include import duty. The original
+  line has limited capacity, so the stock lasts only until the planned restart date. The team sees a 30% chance of
+  restarting 20 days late. The customer would then have no supply on those days, at a loss of RMB 1.1 million a day.
+  In the other 70% of cases, the restart is on time. What do you recommend?
+options:
+  A: Hard switch. There is a 70% chance of restarting on time. In the most likely case, you save RMB 5.4 million. If the line is late, talk to the customer then
+  B: Hard switch. On average there are 6 days without supply, a loss of RMB 6.6 million. That is RMB 0.3 million less than the RMB 6.9 million for two lines
+  C: Two lines. With the average loss added, a hard switch comes to RMB 8.1 million, more than 6.9 million. Report the worst case of 20 days to your manager separately
+  D: Hard switch. Move as planned. If you see halfway through that the restart will be late, order a second line for the new factory at once to make up the days without supply
+explanation: >-
+  C is right. Average days without supply = 20 × 30% = 6, a loss of RMB 6.6 million. Add the RMB 1.5 million for the
+  hard switch itself, and the total is RMB 8.1 million, 1.2 million more than two lines. If the restart really is 20
+  days late, the loss is RMB 22 million, and you may lose the customer. Report that separately. A looks only at the
+  most likely case and treats a 30% chance of a large loss as zero. B leaves out the RMB 1.5 million for the move,
+  so it does not compare like with like. In D, a new line takes 5 months to arrive and the delay is only 20 days. By
+  then the break in supply is long over.
+followup: >-
+  The 30% is the team's estimate. How low would it have to be for the answer to change? How would you check it?

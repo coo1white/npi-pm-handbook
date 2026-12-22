@@ -1,0 +1,24 @@
+id: q179
+source_sha: 29f3e91e9d73
+source_answer: [D]
+stem: >-
+  Your on-site team plans to leave on Friday. On the night shift, only one technician, Chen, is learning to reset
+  alarms. The agreement: do it correctly twice with no prompting, then pass a hands-on test, and only then move up
+  to level 3 (can work alone). By Wednesday, the first try was a simulated alarm, and Chen did it correctly with no
+  prompting. The second was a real alarm. Chen got the machine running again, but the engineer had to say "lock out
+  and tag out first" along the way. The written test score was 95. You have to update the skill matrix today. What
+  do you enter?
+options:
+  A: Level 3. Chen got the machine running both times, once after a real alarm, and scored 95 on the written test. Leave on Friday as planned
+  B: No change yet. The simulated try cannot count. Wait for two more real alarms on the night shift that Chen handles alone, then set up the test
+  C: Level 3, with the note "needs remote support". Leave on Friday as planned, and keep an engineer on call at night for the first two weeks
+  D: No change yet. The prompted try does not count. Simulate one more, then test. If Chen has not passed by Friday, the team leaves later
+explanation: >-
+  D is right. Only a try with no prompting counts as independent. The missed step was also lockout/tagout, a safety
+  step, and one missed safety step means a fail. One more simulation takes a day or two. A treats "got it done" as
+  "can do it", and a written test shows only that someone knows the steps, not that they can do them. B is too
+  strict. If no real alarm comes, a simulation is fine as long as you mark it as one. You could wait weeks for real
+  alarms. C uses a note in place of a skill. With a 3 in the matrix, everyone assumes that the night shift is
+  covered, and the person on the phone cannot do the lockout for Chen.
+followup: >-
+  The customer says that the flights are booked and the team has to leave on Friday. Which two options do you offer?

@@ -15,7 +15,7 @@ hide:
 
 [开始教程 :material-arrow-right:](hardware/tutorial/index.md){ .md-button .md-button--primary }
 [在线做题](quiz/index.md){ .md-button }
-[English](en.md){ .md-button }
+[English](en.md){ .md-button lang=en }
 
 <div class="hb-stats">
   <div><b>{{ count.hardware_steps }}</b><span>步教程，跟一条线走到量产</span></div>

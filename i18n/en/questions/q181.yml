@@ -1,0 +1,21 @@
+id: q181
+source_sha: 6181614a2b63
+source_answer: [A]
+stem: >-
+  It is day 2 of the trial run. The reporting period is exactly 10 hours. The bottleneck station has a cycle time of
+  6 seconds, and the line made 3,600 parts today. The downtime logs from all stations add up to 170 minutes. It is
+  now 8:40 p.m., and you promised the customer the daily report by 9 p.m. What do you write in the downtime section?
+options:
+  A: Send it by 9. Report 170 minutes recorded and, on its own line, 70 minutes with "no cause recorded". From tomorrow, every station has a downtime log sheet
+  B: Send it by 9. Report 170 minutes of downtime. Every station signed its log, and the line was running normally the rest of the time, so there is nothing to add
+  C: Hold it. Go through the machine logs line by line tonight, find the cause of every minute, and send a complete report at noon tomorrow
+  D: Send it by 9. Report 240 minutes of downtime, and spread the extra 70 minutes over the causes that were recorded, in proportion to their size
+explanation: >-
+  A is right. 3,600 parts × 6 seconds = 360 minutes. Add 170 minutes of downtime and you get 530, which is 70 short
+  of 600. Most likely these are short stops and slow running that nobody wrote down. Say so yourself, and go after
+  them tomorrow. B skips the check. The customer only has to multiply output by cycle time to see the gap, and then
+  they stop trusting your other numbers too. C makes the whole report half a day late for 70 minutes, and the
+  customer cannot use it in their morning meeting. Send it even if a number is missing, and say when it will follow.
+  In D the total is right, but the causes are made up, and people will fix the wrong things.
+followup: >-
+  The next day every station has a log sheet, but 40 minutes are still missing. What do you check next?

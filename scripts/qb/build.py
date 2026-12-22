@@ -89,7 +89,7 @@ ZH = SimpleNamespace(
     warn_pending="标着「待校验」的连这一步也还没做。",
     report_hint="发现题目有错，展开那道题的答案，点最后一行的链接告诉我们。",
     toc_width=20, jump="跳到：", jump_item="[{label}](#{dim})（{n}）",
-    wrong="题目有错", wrong_links="[提 issue，题号已填好]({issue})，或 [看这道题的源文件]({file})", issue="question.md", source="questions",
+    wrong="题目有错", wrong_links="[给 {id} 提 issue]({issue})（题号已填好），或 [看 {id} 的源文件]({file})", issue="question.md", source="questions",
     fold="答案与要点", reference="参考答案要点", answer="答案", followup="面试官追问", followup_short="追问",
     standards="相关标准", see="（见 [行业标准速查](../hardware/reference/standards.md)）", pages="相关章节",
 )
@@ -129,7 +129,7 @@ EN_TEXT = SimpleNamespace(
     warn_pending=" Questions marked \"Not yet verified\" have not had this second check either.",
     report_hint="Found a mistake? Open the answer to that question and use the links in the last line to tell us.",
     toc_width=28, jump="Jump to: ", jump_item="[{label}](#{dim}) ({n})",
-    wrong="Report a mistake", wrong_links="[open an issue with the question number filled in]({issue}), or [see the source file of this question]({file})",
+    wrong="Report a mistake", wrong_links="[open an issue for {id}]({issue}) (the number is already filled in), or [see the source file of {id}]({file})",
     issue="question-en.md", source="i18n/en/questions",
     fold="Answer and key points", reference="Model answer (key points)", answer="Answer", followup="Interviewer follow-up",
     followup_short="Follow-up",
@@ -524,7 +524,7 @@ def to_markdown(qs: list[dict], t: SimpleNamespace = ZH, missing: int = 0) -> st
             if q["pages"]:
                 out += ["", f"    **{t.pages}**{t.colon}{t.semi.join(link(p, t) for p in q['pages'])}"]
             out += ["", f"    **{t.wrong}**{t.colon}" + t.wrong_links.format(
-                issue=issue_url(t) + q['id'], file=f"{REPO}/blob/main/{t.source}/{q['id']}.yml"), ""]
+                id=q['id'], issue=issue_url(t) + q['id'], file=f"{REPO}/blob/main/{t.source}/{q['id']}.yml"), ""]
     return "\n".join(out)
 
 

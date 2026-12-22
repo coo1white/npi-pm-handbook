@@ -1,5 +1,5 @@
 id: q024
-source_sha: 09405650232a
+source_sha: 1191ace81960
 source_answer: [B]
 stem: >-
   Your factory and the customer agreed on a rule in advance: after 3 defective parts in a row, or 5 defective parts in
@@ -13,12 +13,13 @@ options:
   C: Stop the line first. Ask the plant manager to discuss with the customer whether the rule can be relaxed this time, and restart under the relaxed terms once they agree
   D: Stop the line and go through the routine check on the machine again. Restart if 10 trial pcs all pass, and send the 3 defective units to FA at the same time
 explanation: >-
-  The rule was set in advance so that nobody has to negotiate it at the moment when shipping pressure is highest. While
-  the line is stopped, move three things forward together: a quick FA, whether the units that already passed can ship,
-  and an early warning to the customer. A looks thorough, but you are producing with a known problem. The cause is
-  unknown, so even 100% inspection may miss defects, and the sign-off only means that more people share the blame. C is
-  wrong because even if the customer agrees, defects with an unknown cause will keep coming. You negotiate the rule
-  first, and nobody is looking for the cause. D is wrong because the cause has not been found. 10 good pcs prove
-  nothing, and they do not meet the agreed condition for restarting. "3 in a row, or 5 in total within 1 hour" is a rule
-  agreed between this factory and this customer, not a public standard.
+  3 units in a row failing the same test at the same station already meets the agreed line-stop criteria. The rule was
+  set in advance so that nobody has to negotiate it at the moment when shipping pressure is highest. While the line is
+  stopped, move three things forward together: a quick FA, whether the units that already passed can ship, and an early
+  warning to the customer. A looks thorough, but you are producing with a known problem. The cause is unknown, so even
+  100% inspection may miss defects, and the sign-off only means that more people share the blame. C is wrong because
+  even if the customer agrees, defects with an unknown cause will keep coming. You negotiate the rule first, and nobody
+  is looking for the cause. D is wrong because the cause has not been found. 10 good pcs prove nothing, and they do not
+  meet the agreed condition for restarting. "3 in a row, or 5 in total within 1 hour, counting only the same defect at
+  the same station" is a rule agreed between this factory and this customer, not a public standard.
 followup: Tell me about a real line stop you went through.
