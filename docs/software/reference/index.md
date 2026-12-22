@@ -4,6 +4,7 @@
 
 | 用途 | 页面 |
 |---|---|
+| 开工前写一页产品定义 | [产品定义模板](product-definition-template.md) |
 | 正式发布前逐项检查 | [发布准备度检查表](release-readiness.md) |
 | 给 AI 代理派活 | [任务卡模板](task-card-template.md) |
 | 评审一个 PR | [PR 评审检查表](pr-review-checklist.md) |
@@ -20,7 +21,7 @@
 |---|---|
 | PR 模板：改了什么、对应需求、自查 | [pull_request_template.md](https://github.com/coo1white/npi-pm-handbook/blob/main/.github/pull_request_template.md) |
 | 贡献流程：分支命名、本地检查、只走 PR | [CONTRIBUTING.md](https://github.com/coo1white/npi-pm-handbook/blob/main/CONTRIBUTING.md) |
-| CI 质量门：四项检查，失败分【内容】和【环境】 | [ci.yml](https://github.com/coo1white/npi-pm-handbook/blob/main/.github/workflows/ci.yml) |
+| CI 质量门：七项内容检查，失败分【内容】和【环境】；翻译检查只提醒 | [ci.yml](https://github.com/coo1white/npi-pm-handbook/blob/main/.github/workflows/ci.yml) |
 | 决策记录：一行一条，被推翻的划掉并指向新条目 | [decisions.md](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md) |
 | 5 行复盘：不追责，只找怎么防 | [lessons.md](https://github.com/coo1white/npi-pm-handbook/blob/main/project/lessons.md) |
 | 发布记录 | [CHANGELOG.md](https://github.com/coo1white/npi-pm-handbook/blob/main/CHANGELOG.md) |
