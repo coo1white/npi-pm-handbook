@@ -1,0 +1,17 @@
+id: q013
+source_sha: df8b3d4c8c87
+source_answer: [D]
+stem: The customer asks for a PPAP Level 3 submission. Which of these is the right way to submit?
+options:
+  A: Submit only the PSW (Part Submission Warrant), and keep all the other documents at the supplier for reference
+  B: Submit the PSW and product samples, and select some of the supporting documents to submit to the customer
+  C: Keep the PSW, samples and complete documents ready at the supplier's site, and invite the customer to review them
+  D: Submit the PSW and product samples, and submit the complete supporting documents to the customer as well
+explanation: >-
+  Level 3 is the PSW plus product samples plus the complete supporting documents, all submitted to the customer. A is
+  Level 1, the PSW only. B is Level 2, where samples are submitted but only part of the supporting documents. If you
+  prepare for that, the customer will send it back as incomplete. C is Level 5. The documents must be just as complete,
+  but they stay at the supplier's manufacturing site and the customer comes to review them. Levels 3 and 5 are easy to
+  mix up. The documents are equally complete; the difference is whether the documents go to the customer or the customer
+  comes to the documents.
+followup: In a full Level 3 package, which item are you most worried will be sent back? Why?

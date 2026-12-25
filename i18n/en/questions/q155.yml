@@ -1,0 +1,21 @@
+id: q155
+source_sha: 784e41848b96
+source_answer: [B]
+stem: >-
+  During the full-load test of a liquid-cooled rack (L11), a GPU in one compute tray drops out. The tray is replaced
+  with a new one on the line, and the liquid cooling quick disconnects are unplugged and plugged in again to do it. The
+  new tray passed all its tests on its own. The truck comes tonight. What must you still do before shipping?
+options:
+  A: Power on and run a startup check. Ship if the number of GPUs is right and there is no alarm. The separate test report of the new tray replaces the full-load run
+  B: Leak-test again, then power on, rerun the full-load rack test, and update the serial number links. If time runs out, move the shipping date
+  C: Leak-test again, and ship if there is no leak. The interconnects and cooling were tested in the full rack before the swap, so that result still holds
+  D: Power on first and rerun the full-load rack test, watching the joints for drips as it runs. Ship if there are no drips and no alarms by the end
+explanation: >-
+  B is right. Replacing the tray changed two things: the liquid cooling loop and the GPU interconnects. A loop that has
+  been opened must be leak-tested again, and before power-on. The interconnects and the cooling can only be verified
+  with the whole rack at full load. And if the serial numbers are not updated, a later problem cannot be traced to the
+  new tray. With A, detecting the GPUs does not mean that everything is fine at full load, and testing the tray alone
+  does not test the interconnects and the cooling inside the rack. With C, the earlier result belongs to the old tray,
+  and proves nothing about the new tray in this rack. D looks for leaks with the power on. A leak may burn the boards,
+  and you cannot see a slow leak by eye.
+followup: Rerunning the full-load test takes a day. How do you tell the customer that the rack cannot ship tonight?

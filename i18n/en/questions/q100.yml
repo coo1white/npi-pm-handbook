@@ -1,0 +1,19 @@
+id: q100
+source_sha: 4e1e8e30a029
+source_answer: [C]
+stem: >-
+  An AI agent sends a scheduled report every morning. Today it says "the main repository has had no new commits for 6
+  days; the project may have stalled", and a developer is already drafting a notice to external users that the beta will
+  be delayed. You remember that 5 PRs were merged just last Friday. What do you do first?
+options:
+  A: Trust the report. The agent calculated the data from the repository, which is more accurate than a person's impression. Agree to send the delay notice
+  B: Decide that the report is wrong, withdraw it, tell the group that 5 PRs were merged just last week, and carry on as planned
+  C: First stop the external notice. Look at the commit history on the remote main branch yourself, then check which data the report used
+  D: Have the reporting agent run again. If both runs give the same result, it is not a one-time error, so agree to send the delay notice
+explanation: >-
+  When a result contradicts what people know, verify it first. A sends out a notice you cannot take back, based on
+  numbers that may be wrong. B does not look for the cause, so the same mistake will happen again, and the report might
+  even be right. D: if the agent is reading the same out-of-date local copy, running it again only gives the same wrong
+  number.
+followup: >-
+  Once you have found the cause, which rules would you write into AGENTS.md? How would you change the report template?

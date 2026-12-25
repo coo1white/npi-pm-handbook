@@ -1,9 +1,12 @@
 """scripts/audit.py 的测试。词都是编的，这个文件自己也要过脱敏审计。"""
+import base64
 import os
 import pathlib
 import re
 import struct
 import subprocess
+import time
+import urllib.parse
 import zlib
 from unittest import mock
 
@@ -35,20 +38,21 @@ class Audit(Sandbox):
         self.assertEqual([t for i, t in enumerate(texts) if f"docs/{i}.md:2: " not in out], [], out)
 
     def test_clean(self):
-        self.ok({"docs/a.md": "正常内容 acmeology placeme 说明里有逗号 不算词 foobarista 13q 3 q 本 3qa\n"}, "0 命中")
+        self.ok({"docs/a.md": "正常内容 acmeology placeme foo. bar 说明里有逗号 不算词 foobarista 13q 3 q 本 3qa\n"}, "0 命中")
 
     def test_variants(self):
         for text in ("Acme", "ACME", "acme1", "acme_x", "在acme上班", "ａｃｍｅ", "ＡＣＭＥ", "ac\u200bme", "ac\u00adme", "\ufeffacme", "a\u2060cme",
-                     "acme™", "acme®", "虚构公司", "虚\u200b构公司", "Foo Bar", "foo  bar", "foo\u00a0bar", "foo\u3000bar", "foo-bar", "foo_bar", "FooBar", "3Q"):
+                     "acme™", "acme®", "虚构公司", "虚\u200b构公司", "Foo Bar", "foo  bar", "foo\u00a0bar", "foo\u3000bar", "foo-bar", "foo_bar", "foo.bar@example.com", "FooBar", "3Q"):
             self.bad({"docs/a.md": f"第一行\n{text}\n"}, "docs/a.md:2: ")
 
     def test_merge_conflict_markers(self):
-        ours, mid, theirs = "<" * 7, "=" * 7, ">" * 7  # 拼出来，这个文件自己不能有
-        for path in ("docs/a.md", "questions/q001.yml", "docs/assets/x.js", ".github/workflows/ci.yml", "a.tsv"):
+        ours, base, mid, theirs = "<" * 7, "|" * 7, "=" * 7, ">" * 7  # 拼出来，这个文件自己不能有
+        for path in ("docs/a.md", "questions/q001.yml", "docs/assets/x.js", ".github/workflows/ci.yml", "a.tsv", "docs/assets/vendor/x.js"):
             self.bad({path: f"一\n{ours} HEAD\n二\n{mid}\n三\n{theirs} 分支名\n"}, f"{path}:2: 合并冲突没解完")
         self.bad({"a.md": f"一\r\n{ours}\r\n二"}, "a.md:2: 合并冲突")    # 没有分支名、CRLF
         self.bad({"a.md": f"一\n二\n{theirs} x"}, "a.md:3: 合并冲突")      # 只删了一半
-        self.ok({"a.md": f"标题\n{mid}\n\n> 引用\n\n{'>' * 6} 六层\n\n{ours}{ours} 长\n\n {ours} HEAD 举例\n\n```\ncat {ours} x\n```\n"})
+        self.bad({"a.md": f"一\n{base} 1a2b3c4\n二"}, "a.md:2: 合并冲突")   # diff3 样式多出来的那行
+        self.ok({"a.md": f"标题\n{mid}\n\n{base}\n|---|\n\n> 引用\n\n{'>' * 6} 六层\n\n{ours}{ours} 长\n\n {ours} HEAD 举例\n\n```\ncat {ours} x\n```\n"})
 
     def test_word_broken_across_lines(self):
         self.bad({"docs/a.md": "一\n二 foo\nbar 三\n"}, "docs/a.md:2: ")
@@ -60,7 +64,21 @@ class Audit(Sandbox):
     def test_markup_inside_a_word(self):
         self.each(("**A**cme", "A**cm**e", "A<b>c</b>me", "ac<wbr>me", "<tspan x='1'>Ac</tspan><tspan>me</tspan>", "**foo** bar", "`foo` *bar*", "~~foo~~ bar",
                      "[foo](https://example.com/x) bar", "foo[^1] bar", "foo <b>bar</b>", "**虚构**公司", "[虚构](a.md)公司", "foo\\_bar",
+                     "ac==me==", "==虚构==公司", "==foo== bar",
                      "> foo\n> bar", "# foo\n# bar", "// foo\n// bar"))
+
+    def test_tags_that_start_a_new_line_or_cell(self):
+        """换行、分格的标签两边不是同一个词；带空格的词写成两行，图里很常见，照样要报。"""
+        self.each(("supplier<br>**foo** bar", "FAT<br/>**FOO** BAR", "<td>FAT</td><td>**foo** bar</td>", "Foo<br>Bar", "虚构<BR />公司"))
+        self.bad({"docs/a.md": "foo<br\n>**foo**<td\n>**foo** bar"}, "docs/a.md:3: ")  # 标签里的换行还算行号
+        self.ok({"docs/a.md": "<td>ac</td><td>me</td>\n\nac<br>me\n\n<li>ac</li><li>me</li>\n\n<h2>foo</h2><p>bar</p>\n"})
+
+    def test_very_long_line(self):
+        """一行里几十万个没关上的括号（压缩过的文件、坏掉的导出）：要在几秒内跑完，后面的词照样报。"""
+        start = time.monotonic()
+        self.each(mark * 50_000 + " acme" for mark in ("[^", "](", "](a(b", "][", "<a", "==", "==a", "== a"))
+        self.each(["<" + "a" * 200_000 + " acme"])
+        self.assertLess(time.monotonic() - start, 10)
 
     def test_encoded_text(self):
         """复制网址、导出 JSON、手写 HTML 时会带进来的编码写法。"""
@@ -71,6 +89,29 @@ class Audit(Sandbox):
         self.bad({"docs/a.md": "x\n%0A&#10;\\n <b\n> acme\n"}, "docs/a.md:3: ")  # 解码出来的换行不能算进行号
         for word, text in (("a&b", "A&amp;B"), ("a&b", "A & B"), ("o'zed", "O’Zed")):
             self.bad({"docs/a.md": text}, "docs/a.md:1: ", env={"AUDIT_EXTRA_WORDS": word})
+
+    def test_copied_from_other_tools(self):
+        """国内网站的 GBK 链接、套了两层的跳转链接、终端打印的中文文件名、邮件源码、网页源码里的注释。"""
+        word = "虚构公司"
+        octal = "".join(f"\\{b:o}" for b in word.encode())
+        qp = "".join(f"={b:02X}" for b in word.encode())
+        self.each((f"https://example.com/?q={urllib.parse.quote(word.encode('gbk'))}", f"https://example.com/?u={urllib.parse.quote(urllib.parse.quote(word))}",
+                   f'modified: "docs/{octal}.md"', "".join(f"\\x{b:02x}" for b in word.encode()), qp, f"{qp[:12]}=\n{qp[12:]}", "\\u{865a}\\u{6784}公司",
+                   "https://xn--" + word.encode("punycode").decode() + ".example", "ac<!-- -->me", "foo<!-- --> bar", "<!-- ac**me** -->", "<!-- [foo](a.md) bar -->", "x<!-- x -->ac**me**", "ac\ufe0fme", "ac\u034fme", "虚\u3164构公司",
+                   "".join(chr(0x24D0 + ord(c) - 97) for c in "acme"), "".join(chr(0x1D400 + ord(c) - 97 + 26) for c in "acme")))
+
+    def test_base64(self):
+        """流程图软件的原文、在线画图的分享链接、嵌进网页的图、邮件正文：看着是乱码，解开就是原文。"""
+        text = ("graph TD; A[来料] --> B[虚构公司]; " + "B --> C; " * 9).encode()
+        deflate = zlib.compressobj(9, zlib.DEFLATED, -15)
+        drawio = deflate.compress(urllib.parse.quote(text).encode()) + deflate.flush()
+        mail = base64.encodebytes(text).decode().strip()
+        self.assertIn("\n", mail)
+        image = png((b"tEXt", b"Author\0Acme Line"), (b"IDAT", bytes(40)))
+        self.each((base64.b64encode(text).decode(), "https://example.com/edit#pako:" + base64.urlsafe_b64encode(zlib.compress(text)).decode(),
+                   f"<diagram>{base64.b64encode(drawio).decode()}</diagram>", mail, f"![](data:image/png;base64,{base64.b64encode(image).decode()})"))
+        self.bad({"docs/a.eml": f"{mail}\n\nacme\n"}, f"docs/a.eml:{mail.count(chr(10)) + 3}: ")  # 解开之后行号不能错
+        self.ok({"docs/a.md": "a" * 41 + "\n" + "docs/core/how-to/" * 5 + "\n" + base64.b64encode(bytes(range(256))).decode()})
 
     def test_pdf_and_word_processor_habits(self):
         """从 PDF 复制：行尾连字符断词、部首字形、连字、汉字间多出空格；自动更正把连字符换成长横。"""
@@ -101,6 +142,21 @@ class Audit(Sandbox):
                            ("b.jpg", b"\xff\xd8\xff"), ("b.png", b"\x89PNG\r\n\x1a\n\0"), ("a.webp", b"RIFF\0\0\0\0WEBPXMP"), ("a.mp4", b"\xffacme\xff"), ("c.png", b"")):
             self.ok({f"docs/{name}": data}, "0 命中")
 
+    def test_media_metadata_in_gbk(self):
+        for name, data in (("a.png", png((b"tEXt", b"Author\0" + "虚构公司".encode("gbk")))), ("a.jpg", jpeg((0xFE, "虚构公司".encode("gbk"))))):
+            self.bad({f"docs/{name}": data}, f"docs/{name}: 元数据里出现敏感词")
+
+    def test_ascii_only_pdf(self):
+        """有的 PDF 全是可打印字符，能当文本读，但字是压缩过的。"""
+        self.bad({"docs/a.pdf": "%PDF-1.4\nstream\nGatU0;,<\n"}, "docs/a.pdf: 读不了")
+
+    def test_big_file(self):
+        """几 MB 的一行：不能卡住，也不能跳过。"""
+        for filler in ("](", "[^", "<a ", "x- ", "虚 ", "%E8", "ab+/" * 3, "<!-- "):
+            start = time.monotonic()
+            self.bad({"docs/a.txt": filler * (300_000 // len(filler)) + "\n虚构公司"}, "docs/a.txt:2: ")
+            self.assertLess(time.monotonic() - start, 10, filler)
+
     def test_every_text_file_is_scanned(self):
         for name in ("a.md", "docs/a.csv", "docs/a.yaml", "docs/a.html", "docs/assets/a.svg", "docs/assets/quiz.js", "mkdocs.yml", ".github/workflows/ci.yml", "docs/assets/vendor/README.md", "docs/x.json", "docs/A.MD",
                      "questions/q1.yaml", "questions/sub/q1.yml", "overrides/404.html", "project/a.yml", ".github/ISSUE_TEMPLATE/a.md",
@@ -120,17 +176,33 @@ class Audit(Sandbox):
             self.assertEqual(code, 1, out)
             self.assertIn("docs/notes", out)
 
+    def test_file_name_in_gbk(self):
+        """Windows 压缩包里的中文文件名：认得出里面的词，但不能把字节打印出来。"""
+        self.run_script()
+        name = os.fsencode(self.root) + b"/" + "虚构公司".encode("gbk") + b".md"
+        try:
+            pathlib.Path(os.fsdecode(name)).write_text("ok")
+        except OSError:
+            self.skipTest("这个系统不让建这种文件名")
+        code, out = self.again(env={"AUDIT_EXTRA_WORDS": "虚构公司"})
+        self.assertEqual(code, 1, out)
+        self.assertIn("***.md: 文件名不是 UTF-8", out)
+        self.assertIn("***.md: 文件名里出现敏感词", out)
+        self.assertNotRegex(out, r"[\ud800-\udfff]|\\udc")
+
     def test_binary_and_bad_encoding(self):
         self.ok({"docs/a.png": b"\x89PNG\r\n\x00\xff acme"}, "只查了文件名和元数据", "docs/a.png")
         for name, data in (("docs/a.md", "中文 虚构公司".encode("gbk")), ("docs/a.tsv", "acme".encode("utf-16")),
-                           ("docs/b.md", "acme".encode("utf-16-le")), ("docs/a.docx", b"PK\x03\x04\x00\xff")):
+                           ("docs/b.md", "acme".encode("utf-16-le"))):
             self.bad({name: data}, f"{name}: ", "UTF-8")
 
     def test_third_party_and_tech_names(self):
         fruit = "app" + "le"  # 拆开写，这个文件自己也要过审计
         self.ok({"docs/assets/vendor/x.js": "acme", "docs/assets/x.css": f"font-family: -{fruit}-system", f"docs/{fruit}-touch-icon.png": b"\x89",
                  "scripts/banned-words.txt": f"acme\n{fruit}\n"})
-        self.ok({"package-lock.json": '"integrity": "sha512-' + "Ab/acme+AcmeX3Q/" * 5 + '=="'})
+        hashes = [f"sha{n}-" + ("Ab/acme+AcmeX3Q/" * 6)[:size] + "=" * pad for n, size, pad in ((256, 43, 1), (384, 64, 0), (512, 86, 2))]
+        self.ok({"package-lock.json": "".join(f'"integrity": "{h}"\n' for h in hashes)})
+        self.each(h + s for h in hashes for s in ("虚构公司", "/acme/notes", "acme"))  # 紧跟在哈希后面的词不能一起删掉
         for text in (fruit, f"-{fruit.title()}-System"):
             self.bad({"docs/a.md": text, "scripts/banned-words.txt": fruit}, f"「{fruit}」")
 
@@ -165,6 +237,33 @@ class Audit(Sandbox):
         self.assertIn("docs/***.md: 读不了", out)
         self.assertNotIn("hushhush", out)
 
+    def test_crash_does_not_print_the_file(self):
+        """没料到的错：说清哪个文件、第几行，不打印堆栈，后面的文件照查。"""
+        self.run_script({"docs/hushhush.md": "ok", "docs/z.md": "acme"})
+        real = pathlib.Path.read_bytes
+        def crash(path):
+            if path.name == "hushhush.md":
+                raise RuntimeError("内容是 hushhush")
+            return real(path)
+        with mock.patch.object(pathlib.Path, "read_bytes", crash):
+            code, out = self.again(env={"AUDIT_EXTRA_WORDS": "hushhush"})
+        self.assertEqual(code, 1)
+        self.assertRegex(out, r"docs/\*\*\*\.md: 没查完，脚本出错（RuntimeError，第 \d+ 行）")
+        self.assertIn("docs/z.md:1: ", out)
+        self.assertNotIn("hushhush", out)
+
+    def test_crash_outside_files_does_not_print_words(self):
+        self.run_script()
+        with mock.patch.object(re, "escape", side_effect=RuntimeError("hushhush")):
+            code, out = self.again(env={"AUDIT_EXTRA_WORDS": "hushhush"})
+        self.assertEqual(code, 1)
+        self.assertIn("没跑完", out)
+        self.assertNotIn("hushhush", out)
+
+    def test_long_suffix_is_masked(self):
+        out = self.bad({"docs/hushhush.某地分公司": "x"}, "docs/***: ", env={"AUDIT_EXTRA_WORDS": "hushhush"})
+        self.assertNotIn("某地", out)
+
     def test_script_does_not_contain_short_words(self):
         """脚本自己也在审计范围里：注释里举例用编的词，别写真公司名和「数字 + 字母」的短词。"""
         self.assertEqual(re.findall(r"(?i)(?<![a-z0-9])[1-9][a-z](?![a-z0-9])", (REPO / "scripts" / "audit.py").read_text(encoding="utf-8")), [])
@@ -174,7 +273,8 @@ class Audit(Sandbox):
         self.assertNotIn("hushhush", out)
 
     def test_private_list_formats(self):
-        for words in ("aaa,hushhush", "aaa，hushhush", "aaa、hushhush", "aaa\r\nhushhush\r\n", "\ufeffhushhush", "hushhush  # 某客户", "# 说明\nHushHush", "ｈｕｓｈhush"):
+        for words in ("aaa,hushhush", "aaa，hushhush", "aaa、hushhush", "aaa\r\nhushhush\r\n", "\ufeffhushhush", "hushhush  # 某客户", "# 说明\nHushHush", "ｈｕｓｈhush",
+                      "aaa;hushhush", "aaa；hushhush", '"hushhush"', "“hushhush”", "- hushhush", "aaa\\nhushhush"):
             with self.subTest(words=words):
                 out = self.bad({"docs/a.md": "hushhush"}, "docs/a.md:1: ", env={"AUDIT_EXTRA_WORDS": words})
                 self.assertNotIn("hushhush", out)
@@ -196,3 +296,26 @@ class Audit(Sandbox):
         code, out = self.again()
         self.assertEqual(code, 1)
         self.assertIn("docs/中文.md:1: ", out)
+
+    def test_without_git_program(self):
+        """没装 git：全扫，不能崩。只跳过最外层的 site/ 和 private/。"""
+        self.run_script({"docs/site/a.md": "acme", "docs/private/a.md": "acme", "site/a.md": "acme", "node_modules/x/a.md": "acme"})
+        with mock.patch.object(subprocess, "run", side_effect=FileNotFoundError("git")):
+            code, out = self.again()
+        self.assertEqual(code, 1, out)
+        for name, found in (("docs/site/a.md", True), ("docs/private/a.md", True), ("\nsite/a.md", False), ("node_modules", False)):
+            self.assertEqual(name in "\n" + out, found, name + out)
+
+    def test_nothing_is_skipped_silently(self):
+        """git 里有、磁盘上没有的，嵌在里面的别的仓库：都要说一声。"""
+        self.run_script({"docs/gone.md": "ok"})
+        git = ["git", "-C", str(self.root)]
+        subprocess.run([*git, "init", "-q"], check=True)
+        subprocess.run([*git, "add", "docs"], check=True)
+        (self.root / "docs/gone.md").unlink()
+        self.write({"other/a.md": "x"})
+        subprocess.run(["git", "init", "-q", str(self.root / "other")], check=True)
+        code, out = self.again()
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 个文件 git 里有、磁盘上没有", out)
+        self.assertIn("other: 里面是另一个 git 仓库", out)

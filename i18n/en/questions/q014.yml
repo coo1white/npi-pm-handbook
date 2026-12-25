@@ -1,0 +1,22 @@
+id: q014
+source_sha: 6d02422f935e
+source_answer: [B]
+stem: >-
+  The SPC control chart for a key dimension shows no out-of-control points and no unusual trend, but Cpk = 0.9. The
+  gauge has just been through MSA, and its GR&R is 8% of the total variation. The product is still shipping every day.
+  What does this tell you, and what do you do next?
+options:
+  A: The process is out of control. Stop the line at once, and check shift by shift for the special cause behind it
+  B: The process is stable but not capable. Contain it with 100% inspection first, then center the process and reduce variation
+  C: The process is already in control. Keep shipping as usual, and calculate again when you have collected 125 samples
+  D: The process is stable but the alarm is too loose. Tighten the control limits to inside the specification so that the chart alarms earlier
+explanation: >-
+  A control chart tells you whether the process is stable, and Cpk tells you whether it is good enough. These are two
+  different things. No out-of-control points means the process is stable. With a Cpk of 0.9 and a normal distribution,
+  about 0.35%–0.7% is out of specification, so first catch those parts with 100% inspection, then center the process and
+  reduce variation. A is wrong because the chart shows no special cause to look for; the problem is in the process
+  itself. C is wrong because in control does not mean within specification, and defective parts keep going out while you
+  wait for data. D is wrong because control limits are calculated from process data. Narrowing them by hand only
+  produces more false alarms and does not make the dimension any better. The gauge has just passed MSA, so this Cpk can
+  be trusted. If it had not, MSA would come first and the process second.
+followup: If Cp and Cpk are far apart, what does that tell you?

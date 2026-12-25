@@ -1,0 +1,20 @@
+id: q157
+source_sha: 11b6c95f05a0
+source_answer: [D]
+stem: >-
+  A motherboard uses PCIe Gen6. The PCB maker says that the original low-loss laminate needs 6 weeks, and suggests a
+  low-loss laminate from another supplier with the same thickness and number of layers, which can ship next week. The
+  factory has built 10 trial boards with the new laminate, and all of them passed ICT. What do you do?
+options:
+  A: Agree to use one batch as an emergency measure. All boards passed ICT, so the board is fine. If FCT passes too, do the ECN paperwork later
+  B: Refuse the switch. A new laminate on a high-speed board is the same as a new design, so there is no point in validating it. Replan for 6 weeks
+  C: Ask the PCB maker for the datasheets of both laminates. If the nominal dielectric constant and loss are the same, treat them as equivalent and switch by ECN
+  D: Do not switch yet. Measure impedance and insertion loss on the trial boards and test the high-speed signals. If the data passes, submit an ECN for the customer to approve
+explanation: >-
+  D is right. Whether high-speed signals get through depends on measured impedance and loss, and the customer has to
+  approve the change. So validate first, then go through the ECN. ICT in A mainly finds shorts, opens and wrong
+  component values. It cannot show the loss of high-speed signals, so the problem may only appear in the rack test. B
+  rejects something that could be validated, and gives away the chance of a shorter lead time. With C, even if the
+  nominal values are the same, a different dielectric thickness after pressing, copper roughness and processing give a
+  different board, so you need measurements.
+followup: Validation takes 2 weeks. How do you plan it so that neither the old nor the new laminate delays this build?

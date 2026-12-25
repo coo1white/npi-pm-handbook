@@ -1,0 +1,23 @@
+id: q131
+source_sha: 52f98a06f818
+source_answer: [D]
+stem: >-
+  Tomorrow you have to send Customer A the line-by-line reply to the ERS (equipment requirement specification). One line
+  says "changeover time ≤ 15 minutes". The mechanical team's estimate: a changeover within the same product family takes
+  12 minutes. A changeover to another family needs a fixture change and takes about 40 minutes, and this version of the
+  concept cannot change that. Sales has already told the customer verbally that it is "no problem". What do you write
+  for this line?
+options:
+  A: Write "meets". Most changeovers are within one family and meet the target at 12 minutes, and this matches what sales told the customer
+  B: Write "does not meet". Give only the 40 minutes for changeovers to another family. Replying for the worst case avoids an argument at acceptance
+  C: Leave this line blank for now. Ask sales to correct their verbal promise with the customer, and send the reply for this line once both sides say the same thing
+  D: Write "partly meets". Give 12 minutes within a family and about 40 minutes to another family, attach the test method, and ask the customer to confirm in writing
+explanation: >-
+  The line-by-line reply is what acceptance will be based on later. Each line needs "meets", "partly meets" or "does not
+  meet", plus an explanation. With D, the customer can decide now whether to accept it, pay more for a different
+  concept, or adjust the production schedule. A turns a verbal promise from sales into a written one, and the first
+  changeover to another family at acceptance will expose it. B does not say that you can achieve 12 minutes within one
+  family. The customer will think that every changeover takes 40 minutes and cannot make a decision. C leaves a blank
+  exactly where you most need to be clear, and the customer will take it as "no problem". This reply is a good chance to
+  correct what sales said.
+followup: 'The customer says: "Sales promised us this. 15 minutes is a must." How do you respond?'

@@ -10,14 +10,14 @@ Loopbook (formerly the NPI PM Handbook) is an open, free handbook for **project 
 
 **English site:** <https://yokoten.app/en/> · **Chinese site:** <https://yokoten.app/> (both searchable and mobile-friendly)
 
-The handbook is written in Chinese first, and Chinese is the source of truth. Every page is also in English. Only some quiz questions are still in Chinese only.
+The handbook is written in Chinese first, and Chinese is the source of truth. Every page, quiz question and flashcard is also in English. When a Chinese page changes, the English one can be out of date for a short time.
 
 ## Who it is for
 
 - Project managers and project engineers at equipment makers and automation integrators who want to go through the whole NPI process in order
 - Process, equipment or quality engineers moving into project management
 - PMs who run software projects with several AI coding agents working in parallel
-- Anyone preparing for a 3C automation or manufacturing PM interview: scenario questions with interviewer follow-ups, and flashcards, with an in-browser quiz and spaced repetition (the English quiz has only the questions that are already translated; the Chinese quiz has all of them)
+- Anyone preparing for a 3C automation or manufacturing PM interview: scenario questions with interviewer follow-ups, and flashcards, with an in-browser quiz and spaced repetition
 
 ## What is inside
 
@@ -26,12 +26,12 @@ Organized with [Diátaxis](https://diataxis.fr/), plus cases, workplace English 
 | Section | Purpose |
 |---|---|
 | **Tutorials** | Two fictional projects, 7 steps each: the "Falcon line" (hardware) and "Kestrel" (software) |
-| **How-to guides** | One task each: write a FACA (failure analysis and corrective action) report, run a MIL (master issue list) meeting, build a schedule, write a task card for an AI agent… |
-| **Reference** | Templates, checklists, metric formulas, a Chinese–English glossary, English phrases, a hardware–software crosswalk |
+| **How-to guides** | One task each: write a FACA (failure analysis and corrective action) report, run a MIL (master issue list) meeting, build a schedule, control a change, run a buyoff test, decide how many spare parts to stock, respond to a supplier price increase, prepare a repository for AI agents, write a task card, control what the agents cost… |
+| **Reference** | Templates (schedule, kickoff Q&A list, ERS (equipment requirement specification) compliance matrix, buyoff report, trial-run daily report, handoff note…), checklists, a machine safety quick reference, worked quality examples, CI (continuous integration) gate examples, metric formulas, a Chinese–English glossary, English phrases, a hardware–software crosswalk |
 | **Explanation** | Why it works this way: stage gates, closing issues, root-cause thinking, cost structure, why review is the bottleneck when agents write the code |
 | **Cases** | Anonymized or fictional situations: situation → decision → what we did → result → lessons learned |
 | **Workplace English** | Phrases by situation, with common mistakes and exercises, for people whose first language is not English |
-| **Practice** | Online question bank and flashcards with spaced repetition (FSRS, an algorithm that decides when you see each card again), a mistake log and a mastery radar chart; no account needed |
+| **Practice** | Online question bank and flashcards with spaced repetition (FSRS, an algorithm that decides when you see each card again), a mistake log and a mastery radar chart; no account needed. Also a four-week daily practice plan and a guide to job interviews |
 
 ## Principles
 
@@ -55,7 +55,7 @@ Organized with [Diátaxis](https://diataxis.fr/), plus cases, workplace English 
 
 1. **Requirements:** every chapter maps to a requirement in [`project/requirements.md`](project/requirements.md). The hardware requirements come from typical PM job descriptions; the software ones come from the maintainer's own practice with AI agents.
 2. **Decisions:** structural changes are logged in [`project/decisions.md`](project/decisions.md).
-3. **Checks:** CI (continuous integration) runs on every pull request: anonymization audit, flashcard format, question bank, internal links, translation status (out-of-date pages only give a reminder), strict builds of the Chinese and English sites, checks on the built pages, and tests of the scripts and the quiz page.
+3. **Checks:** CI runs on every pull request: anonymization audit, flashcard format, question bank, internal links, translation status (out-of-date pages only give a reminder), strict builds of the Chinese and English sites, checks on the built pages, and tests of the scripts and the quiz page.
 4. **Release:** merging to `main` publishes both sites once the same checks pass; each release gets a line in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Local preview and checks

@@ -1,0 +1,23 @@
+id: q111
+source_sha: 01d515687433
+source_answer: [D]
+stem: >-
+  Six hours after batch 2 of a staged rollout (5% of users) goes out, "cost calculation error" reports reach 26 within
+  1 hour. That is over the threshold of 20 that was written before the release. The rollback steps were practiced in
+  the test environment, and the data was intact. A developer says, "I have a good idea where it is. Give me one hour
+  and I'll fix it and release again." You are on call. What do you do?
+options:
+  A: Give the developer one hour and hold the rollout at 5% in the meantime. If it is not fixed by then, roll back as planned
+  B: First get product, development and the PM into a short 15-minute meeting. Confirm that the problem is real, then decide whether to roll back
+  C: First cut the rollout from 5% to 1% to reduce the impact. Then watch for a few hours to see whether the error reports go down
+  D: 'Roll back by the release plan: stop the release, turn off the flag for the new feature, move updated machines back. Then notify people and find the cause'
+explanation: >-
+  The threshold, who acts and how to go back were all written before the release. When the threshold is reached, you
+  act. First stop users from being affected, then find the cause. Changing only the update channel does not finish the
+  job: it only protects people who have not updated yet. Machines that already have the new version must go back to
+  the previous one in the way you practiced. A: a rushed fix is a new change that nobody has verified, and users keep
+  seeing wrong numbers during that hour. B: an argument in a last-minute meeting is exactly what a threshold set in
+  advance is meant to avoid. C changes the rules on the spot, and people who already installed the new version are
+  still affected. The only exception is when the rollback is riskier than the incident. Here the rollback was
+  practiced and the data was intact, so the exception does not apply.
+followup: After the rollback is finished, which three things do you confirm?

@@ -1,6 +1,6 @@
 ---
 source: practice/daily-plan.md
-source_sha: 24414711d285
+source_sha: 1441205869c8
 ---
 
 # Daily practice for the 4 weeks before you start
@@ -16,13 +16,13 @@ If you work on the software line, keep the speaking practice, and read the [soft
 | Time | What | How |
 |---|---|---|
 | 5 minutes | **Review cards** | Open the [online review](../quiz/index.md), include only "Flashcards", 5 new cards per day. Answer out loud first, then turn the card over |
-| 5 minutes | **Read one page** | Read only the sections named in the table. If the page ends with "Check yourself", close it and answer the questions about the sections you read |
+| 5 minutes | **Read one page** | Read only the sections named in the table. On most days that is about 1,000 words or less; the pages for week 3 day 3 and week 4 day 1 are longer (1,300–1,500 words), so allow a few more minutes. If the page ends with "Check yourself", close it and answer the questions about the sections you read |
 | 8 minutes | **Speak English** | Do a "phrase day" or a "conversation day", as below |
 
 - **Phrase day**: read "Situation" and "Goals" (2 minutes) → choose the 5 sentences you are most likely to use, and say them aloud (2 minutes) → cover the English sentence, look at "What you want to say", and say it (3 minutes) → record yourself once and listen once (1 minute).
 - **Conversation day**: read it aloud once (2 minutes) → cover the bold lines; for each line the other person says, give your answer (4 minutes) → do one exercise from "Practice" (2 minutes). The meaning has to be right; the words can be different. If the conversation is long, practice only the part named in the table, and stop when the time is up.
 
-The cards come in this order: NPI → schedule → MIL/FACA → English → software. That is roughly the order of the topics below, a few days behind. At 6 days a week and 5 cards a day, you learn 120 new cards in 4 weeks. The first three decks have fewer than 100 cards, so you finish them all. In the English deck you reach only the first twenty or so (running a meeting, reporting progress, explaining a problem, pushing back on a request). From week 5 you go on with the sentences from the other situations, still 5 a day, and finish in a little over a week. During these 4 weeks, the daily speaking practice covers them. After that come the software cards. If you work on the hardware line, you can skip them.
+The cards come in this order: NPI → schedule → MIL/FACA → English → software. That is roughly the order of the topics below, a few days behind. At 6 days a week and 5 cards a day, you learn 120 new cards in 4 weeks. The first three decks have about 110 cards, so you finish them all. In the English deck you only get started (running a meeting, reporting progress, explaining a problem). From week 5 you go on with the sentences from the other situations, still 5 a day, and finish in less than two weeks. During these 4 weeks, the daily speaking practice covers them. After that come the software cards. If you work on the hardware line, you can skip them.
 
 !!! tip "No time, or you missed a few days"
     If you have only 10 minutes, do the review cards and the speaking. If you missed a few days, go on from the day where you stopped. Don't catch up and don't do double. For the cards, first finish the ones that are due.
@@ -31,7 +31,7 @@ The cards come in this order: NPI → schedule → MIL/FACA → English → soft
 
 | Day | Read one page | Speak English |
 |---|---|---|
-| 1 | [Kickoff and requirements](../hardware/tutorial/01-kickoff.md) | Introduce yourself in 1 minute. Write 5 short sentences and learn them: what you do now; two or three results with numbers that fit this job; why you want this job and what you bring to it |
+| 1 | [Kickoff and requirements](../hardware/tutorial/01-kickoff.md) | Introduce yourself in 1 minute (key points: [this question](../quiz/all.md#q091)). Write 5 short sentences and learn them: what you do now; two or three results with numbers that fit this job; why you want this job and what you bring to it |
 | 2 | [Design review and DFM](../hardware/tutorial/02-design-review.md) | Phrase day: [DFM review](../english/dfm-review.md), only section 1, "Raise one issue in five sentences" |
 | 3 | [Build and FAT](../hardware/tutorial/03-build-fat.md) | Conversation day: [DFM review](../english/dfm-review.md), only the part about issue 3 (the screw hole) |
 | 4 | [Site installation and SAT](../hardware/tutorial/04-install-sat.md) | [When you don't understand, people talk at once, or nobody speaks](../core/how-to/english-customer-meeting.md): learn all six sentences |
@@ -84,7 +84,7 @@ Do this on day 6 of each week. It takes about 20 minutes: 8 minutes of questions
 | 1 | Topic: only "NPI and yield fundamentals". Level: only "Basic" | Exercise 1 on the [DFM review](../english/dfm-review.md) page | Draw DR → FAT → shipping → SAT → trial run → mass production, and write one deliverable for each step. Compare with the [tutorial](../hardware/tutorial/index.md) |
 | 2 | Only "Customer communication and cross-functional work". Levels "Basic" and "Advanced" | The six steps for [reporting a delay](../english/report-a-delay.md), with a new date that you make up | Two parts of a [weekly report](../core/reference/templates/weekly-report.md#example) in English: one sentence of overall status, and one top issue |
 | 3 | Only "Quality tools and FA". Levels "Basic" and "Advanced" | Exercise 1 on the [Explain the FACA](../english/yield-drop-faca-call.md) page, plus one sentence for the root cause and one for the fix | Fill in one row of the [MIL](../core/reference/templates/mil.md), and state what data will close it |
-| 4 | Only "English and interview skills". Levels "Basic" and "Advanced" | One sentence for each of the [five parts of a meeting](../core/how-to/english-customer-meeting.md) | Write 5 questions to ask in your first week: who you report to, which project you follow, which day the next milestone is, who can approve money and new dates, and what format the weekly report uses |
+| 4 | Only "English and interview skills". Levels "Basic" and "Advanced" | One sentence for each of the [five parts of a meeting](../core/how-to/english-customer-meeting.md) | Write 5 questions to ask in your first week: who you report to, which project you will work on, which day the next milestone is, who can approve money and new dates, and what format the weekly report uses |
 
 DR = design review. FAT / SAT = factory / site acceptance test.
 

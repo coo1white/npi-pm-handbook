@@ -1,6 +1,7 @@
 ---
 source: english/customer-change-request.md
-source_sha: d456c0994445
+source_sha: c3f0edf33b47
+description: "English for when the customer asks for \"one small feature\": respond on the spot, report the impact with two options, and use change control."
 ---
 
 # The customer casually says "add one small feature": welcome it, but use change control
@@ -9,7 +10,7 @@ source_sha: d456c0994445
 
 ## Situation
 
-On the weekly call on Wednesday, Customer A's equipment engineer says in passing: "Could you move the third screw hole on the mid-frame in by 1.5 mm while you're at it?" The concept was signed off in week 3, and the drawing is Rev.A. You are the PM (project manager), and you have to answer in English. The third hole is on the left side of the mid-frame. The hole that cannot move, from the [DFM review](dfm-review.md), is the one on the right side (there is an antenna behind it). It is not the same hole.
+On the weekly call on Wednesday, Customer A's equipment engineer says in passing: "Could you move the screw hole on the left side of the mid-frame in by 1.5 mm while you're at it?" The concept was signed off in week 3, and the drawing is Rev.A. You are the PM (project manager), and you have to answer in English. The hole that cannot move, from the [DFM review](dfm-review.md), is the one on the right side (there is an antenna behind it). It is not the same hole.
 
 Adding a barcode scan or moving a hole: you handle both in the same way. The example is CR-004 (CR = change request) from the [change request template](../core/reference/templates/change-request.md#example). The numbers are illustrative, and the dates follow the 2026 calendar.
 
@@ -23,13 +24,13 @@ Adding a barcode scan or moving a hole: you handle both in the same way. The exa
 
 ⭐ Learn these 3 sentences first.
 
-### 1. Take it in on the spot
+### 1. Respond on the spot
 
 Order: repeat it → ask why → say you need to assess it → give a time for your answer → say which version you work to now → ask who approves.
 
 | What you want to say | English |
 |---|---|
-| Repeat what changes | ⭐ *Let me make sure I got it. You want to move the third screw hole in by 1.5 mm. Everything else stays the same. Is that right?* |
+| Repeat what changes | ⭐ *Let me make sure I got it. You want to move the left screw hole in by 1.5 mm. Everything else stays the same. Is that right?* |
 | Repeat it (a new feature) | *So you'd like to add a barcode scan at this station. Is that right?* |
 | Ask why | *Can you tell me what's behind the change?* |
 | Say you need to assess it | *It sounds small, but it may affect the fixtures and the tests. Let me check with the team first.* |
@@ -53,7 +54,7 @@ Call before noon on Thursday, and explain the impact and what the cost is made o
 | Recommendation | *We recommend Option A, because you'd see the final design at FAT.* |
 | Ask for a written decision | *Once you have the quote, could you give us a written decision by noon on Tuesday, June 16?* |
 
-FAT = factory acceptance test. The cost you worked out internally is 31,000 yuan. That is a cost, not a quote, so **do not say it on the phone**. The commercial team sends the quote.
+FAT = factory acceptance test. The cost you worked out internally is RMB 31,000. That is a cost, not a quote, so **do not say it on the phone**. The commercial team sends the quote.
 
 ### 3. When the customer pushes back
 
@@ -66,15 +67,15 @@ FAT = factory acceptance test. The cost you worked out internally is 31,000 yuan
 | (the same question) | *We'll finish the impact check first, so we're ready to start as soon as it's approved.* | Offer something you can do now |
 | *Can't you just say yes?* | *I don't want to say yes today and then miss the FAT date.* | The reason is that you are protecting their date |
 
-You can approve verbally first and complete the paperwork later only when the loss keeps growing if you do not change it right now (a line stop, a safety problem). Even then, someone with the authority has to agree first: *Is your line down right now? If so, who can approve this over the phone?* See emergency changes in [Manage a change](../core/how-to/change-control.md).
+A change can be approved verbally first, with the paperwork completed later, only when the loss keeps growing if you do not change it right now (a line stop, a safety problem). Even then, someone with the authority has to agree first: *Is your line down right now? If so, who can approve this over the phone?* See emergency changes in [Manage a change](../core/how-to/change-control.md).
 
 ## Example conversation (Wednesday, phone)
 
 Your lines are in **bold**.
 
-> **Customer:** Oh, one more thing. Can you move the third screw hole in by 1.5 mm? It's a small change.
+> **Customer:** Oh, one more thing. Can you move the left screw hole in by 1.5 mm? It's a small change.
 >
-> **PM:** **Let me make sure I got it. The third hole moves in by 1.5 mm, and everything else stays the same. Is that right?**
+> **PM:** **Let me make sure I got it. The left hole moves in by 1.5 mm, and everything else stays the same. Is that right?**
 >
 > **Customer:** Yes. We saw cracks near that hole in the drop test.
 >
@@ -94,22 +95,22 @@ Your lines are in **bold**.
 
 ## Short emails
 
-**The same day**, send four sentences first, and copy the person with the authority: *You asked us to move the third screw hole, on the left side of the middle frame, in by 1.5 mm. We're checking the impact and will reply by noon on Thursday, June 11, factory time. Until we have written approval, we'll keep working to Rev.A. If I got anything wrong, please tell me today.*
+**The same day**, send four sentences first, and copy the person with the authority: *You asked us to move the third screw hole, on the left side of the mid-frame, in by 1.5 mm. We're checking the impact and will reply by noon on Thursday, June 11, factory time. Until we have written approval, we'll keep working to Rev.A. If I got anything wrong, please tell me today.*
 
 **On Friday**, when the quote is ready, send this email to the person with the authority, and copy the engineer who asked:
 
-> **Subject:** CR-004: your decision needed by June 16 (move screw hole 3, Rev.A to Rev.B)
+> **Subject:** CR-004: your decision needed by June 16 (move left screw hole, Rev.A to Rev.B)
 >
 > Hi [Name],
 >
 > Here is the change your team asked for on Wednesday, and what it means for the project.
 >
-> - **Change:** screw hole 3, on the left side of the middle frame, moves in by 1.5 mm, away from the edge; nothing else changes
+> - **Change:** screw hole 3, on the left side of the mid-frame, moves in by 1.5 mm, away from the edge; nothing else changes
 > - **Reason:** cracks near the hole in your drop test
 > - **Schedule:** two more working days; FAT stays on July 17, with one day of buffer left
 > - **Cost:** see the attached quote from our sales team
 > - **Risk:** if the new fixtures are more than one day late, FAT will move
-> - **What we need from you:** Rev.B middle frames by Wednesday, July 8
+> - **What we need from you:** Rev.B mid-frames by Wednesday, July 8
 >
 > We recommend **Option A**: remake the fixtures now and run FAT with Rev.B parts. Option B is to run FAT with Rev.A parts and change the fixtures on site. It keeps the buffer, but it costs more, and we'd have to repeat the tests there.
 >
@@ -118,7 +119,7 @@ Your lines are in **bold**.
 > Best regards,
 > [Your name]
 
-No reply does not mean yes. When the deadline passes, [chase it](follow-up-email.md), and keep working to Rev.A.
+No reply does not mean yes. When the deadline passes, [send a follow-up email](follow-up-email.md), and keep working to Rev.A.
 
 ## Key terms
 
@@ -137,7 +138,7 @@ No reply does not mean yes. When the deadline passes, [chase it](follow-up-email
 |---|---|---|
 | *No problem, we can do it.* | *It may be possible. Let me check the impact first.* | You mean "it is technically possible". The customer hears "agreed, at no extra cost". |
 | *It will take more two days.* | *It will take **two more** days.* | The number goes before *more*. |
-| *Move the hole 1.5 mm to inside.* | *Move the hole **in by** 1.5 mm.* | Use *by* for how far, and *to* for where. |
+| *Move the hole 1.5 mm to inside.* | *Move the hole **in by** 1.5 mm.* | For the direction, say *in*, not *to inside*. Use *by* for how far, and *to* for where. |
 | *You changed the design, so you must pay.* | *This is a change to the signed-off design. We'll send you a quote.* | State the fact and the next step. Do not discuss whose fault it is. |
 
 ## Practice

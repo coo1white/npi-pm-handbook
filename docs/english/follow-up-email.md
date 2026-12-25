@@ -131,7 +131,7 @@ A 客户把外壳从 Rev.A 改到 Rev.B，两套治具（fixture）要跟着改�
 |---|---|---|
 | 跟进、催 | follow up on | *I'm following up on my email of March 1.* |
 | 提前打招呼 | heads-up | |
-| 抄送 | copy, cc | *I'll copy Alex.* / *Alex is in cc.* |
+| 抄送 | copy, cc | *I'll copy Alex.* / *Alex is cc'd.* |
 | 书面答复 | written answer | 邮件回一个「A」就算 |
 
 ## 易错点

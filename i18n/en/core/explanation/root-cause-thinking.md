@@ -1,6 +1,7 @@
 ---
 source: core/explanation/root-cause-thinking.md
-source_sha: 05506d36e460
+source_sha: eb2b1612fd25
+description: "Symptom, direct cause and root cause: how to tell them apart, why a defect has an occurrence cause and an escape cause, with Is / Is Not and 5 Why examples."
 ---
 
 # Root-cause thinking
@@ -14,7 +15,7 @@ source_sha: 05506d36e460
 To judge whether something is the root cause, ask two questions:
 
 1. **If you remove it, does the defect disappear, or clearly go down?** If you can try it, try it: remove it and see whether the defect stops; put it back and see whether the defect returns.
-2. **Can an action on the system control this level?** If all you can write is "change it" or "remind people", you have not reached the bottom yet.
+2. **Can an action on the system control this level?** If all you can write is "replace the part" or "remind people", you have not reached the bottom yet.
 
 A problem often has more than one cause, so you need to know how to read the answer to question 1:
 
@@ -48,13 +49,13 @@ Raised screws on the Falcon line. The numbers match the [completed FACA](../refe
 | Question | Is | Is not | What the difference suggests |
 |---|---|---|---|
 | What | Raised screws, with a sawtooth on the torque curve that shows slipping | Incoming screws or screw holes out of tolerance (50 of each sampled, all passed) | The problem is in the fastening process, not in the incoming material |
-| Where | Bit 1 at ST2 | Bit 2 at the same station | Both bits share the fixture and the incoming parts, so first check what belongs only to bit 1: wear, program |
-| When | Mostly in the last 100 units made | The first 1,900 units | Something that gets worse with use, such as wear |
+| Where | Bit 1 at ST2 (station 2) | Bit 2 at the same station | Both bits share the fixture and the incoming parts, so first check what belongs only to bit 1: wear, program |
+| When | All in the last 100 units made | The first 1,900 units | Something that gets worse with use, such as wear |
 | How many | 12 of 2,000 units | Not every unit | Not like a wrong parameter setting, which would make whole batches bad |
 
 "Bit wear" explains all four rows, so test it first. **A cause that explains everything is still not proven**: in position 1, with the old bit, 5 of 50 units had raised screws; with a new bit, 0; with the old bit put back, 6. Only at this point is it confirmed.
 
-## 5 Why example
+## 5 Whys example {#5-why-example}
 
 Ask **a separate chain for occurrence and for escape**. Every level needs evidence. You do not have to reach five levels. Stop at the level that an action on the system can control.
 
@@ -81,7 +82,7 @@ Writing a replacement interval in a document is not enough. Without a counter, n
 
 Actions: judge the torque curve in real time, and reject NG (no good) units automatically (level 2). Add slipping to the PFMEA, and check new equipment designs against it (level 3).
 
-## The limits of 5 Why
+## The limits of 5 Whys {#the-limits-of-5-why}
 
 5 Why is simple and useful, but it is easy to go wrong if you use nothing else. These are common criticisms in published sources, and how to make up for each:
 

@@ -1,0 +1,21 @@
+id: q143
+source_sha: 664c67280ff6
+source_answer: [B]
+stem: >-
+  A key dimension has a specification of 10.00 ± 0.15 mm, and the customer requires Cpk ≥ 1.67. The SPC control chart is
+  stable, the mean is 10.06 mm, and the within-subgroup standard deviation is 0.02 mm. What is the Cpk, and what is the
+  right conclusion?
+options:
+  A: 2.50, meets the target. The tolerance band is 2.5 times 6 standard deviations, so there is capability to spare. Keep producing
+  B: 1.50, does not meet the target. The variation is already small enough, but the mean is off center. First move it toward 10.00 mm
+  C: 0.75, does not meet the target. The variation takes up too much of the tolerance. First change the equipment to bring the standard deviation down
+  D: 3.50, meets the target. The mean is 0.21 mm from the lower limit, which is a long way. Keep the current settings
+explanation: >-
+  B is right. Cpk uses the side where the mean is closer to the limit. Upper side: (10.15 − 10.06) ÷ (3 × 0.02) = 1.50.
+  Lower side: (10.06 − 9.85) ÷ 0.06 = 3.50. Take the smaller one, 1.50. With the mean moved back to 10.00, both sides
+  reach 2.50. The 2.50 in A is 0.30 ÷ 0.12, which is Cp and ignores the offset. The 0.75 in C is 0.09 ÷ 0.12. It divides
+  by 6 standard deviations where it should use 3. D only calculates the far side, but the risk of going out of
+  specification is on the near side.
+followup: >-
+  After the mean is back at the center, how many parts would you sample, and which data would you check, before you tell
+  the customer that Cpk meets the target?

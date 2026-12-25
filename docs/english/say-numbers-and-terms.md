@@ -46,6 +46,8 @@
 
 最常错的是把 1.2 万说成 *one point two thousand*，那是 1,200，只有十分之一。前面有具体数字时不加 *-s*：*twelve thousand units*，不说 *twelve thousands*。
 
+**人民币**：写 *RMB 8,000*，念 *eight thousand yuan* 或 *eight thousand RMB*。说的都是同一种钱：RMB（renminbi）是货币名，yuan 是单位「元」，CNY 是银行和合同里用的代码。
+
 ## 日期、时间、版本号
 
 | 写法 | 念法 | 容易错在哪 |
@@ -83,15 +85,15 @@
 | 词 | 英式 | 美式 | 意思 | 放进句子里练 |
 |---|---|---|---|---|
 | [schedule](https://dictionary.cambridge.org/pronunciation/english/schedule) | /ˈʃedjuːl/ | /ˈskedʒuːl/ | 进度计划 | *We're on schedule.*（跟着客户念） |
-| [yield](https://dictionary.cambridge.org/pronunciation/english/yield) | 点开听 | 点开听 | 良率 | *Yield is up 3 points.* |
-| [gauge](https://dictionary.cambridge.org/pronunciation/english/gauge) | 点开听 | 点开听 | 量具 | *Let's check the gauge first.* |
+| [yield](https://dictionary.cambridge.org/pronunciation/english/yield) | /jiːld/ | /jiːld/ | 良率 | *Yield is up 3 points.* |
+| [gauge](https://dictionary.cambridge.org/pronunciation/english/gauge) | /ɡeɪdʒ/ | /ɡeɪdʒ/ | 量具（美式也写 *gage*） | *Let's check the gauge first.* |
 | [torque](https://dictionary.cambridge.org/pronunciation/english/torque) | /tɔːk/ | /tɔːrk/ | 扭力 | *The torque is too low.* |
-| [fixture](https://dictionary.cambridge.org/pronunciation/english/fixture) | 点开听 | 点开听 | 治具 | *We'll add a fixture.* |
+| [fixture](https://dictionary.cambridge.org/pronunciation/english/fixture) | /ˈfɪkstʃə(r)/ | /ˈfɪkstʃər/ | 治具 | *We'll add a fixture.* |
 | [adhesive](https://dictionary.cambridge.org/pronunciation/english/adhesive) | /ədˈhiːsɪv/、/ədˈhiːzɪv/ | /ədˈhiːsɪv/、/ədˈhiːzɪv/ | 胶 | *The adhesive hasn't cured yet.*（*cure* 是固化） |
 | [solder](https://dictionary.cambridge.org/us/pronunciation/english/solder) | /ˈsəʊldə(r)/、/ˈsɒldə(r)/ | /ˈsɑːdər/（*l* 不发音） | 焊锡、焊接 | *We found a bad solder joint.* |
 | [quarantine](https://dictionary.cambridge.org/pronunciation/english/quarantine) | /ˈkwɒrəntiːn/ | /ˈkwɔːrəntiːn/ | 隔离 | *We've quarantined the lot.* |
 
-音标抄自牛津学习词典（[schedule](https://www.oxfordlearnersdictionaries.com/us/definition/english/schedule_1)、[torque](https://www.oxfordlearnersdictionaries.com/definition/english/torque)、[adhesive](https://www.oxfordlearnersdictionaries.com/us/definition/english/adhesive_1)、[solder](https://www.oxfordlearnersdictionaries.com/us/definition/english/solder_2)、[quarantine](https://www.oxfordlearnersdictionaries.com/definition/english/quarantine_1)，2026-12-22 查看）。英式、美式是按词典先英后美的排列分的，拿不准以录音为准。写「点开听」的，音标还没查到。
+音标抄自牛津学习词典（[schedule](https://www.oxfordlearnersdictionaries.com/us/definition/english/schedule_1)、[yield](https://www.oxfordlearnersdictionaries.com/definition/english/yield_1)、[gauge](https://www.oxfordlearnersdictionaries.com/definition/english/gauge_1)、[torque](https://www.oxfordlearnersdictionaries.com/definition/english/torque)、[fixture](https://www.oxfordlearnersdictionaries.com/definition/english/fixture)、[adhesive](https://www.oxfordlearnersdictionaries.com/us/definition/english/adhesive_1)、[solder](https://www.oxfordlearnersdictionaries.com/us/definition/english/solder_2)、[quarantine](https://www.oxfordlearnersdictionaries.com/definition/english/quarantine_1)，2026-12-22 查看）。英式、美式是按词典先英后美的排列分的，拿不准以录音为准。
 
 ## 听到数字，复述一遍
 

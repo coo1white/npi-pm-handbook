@@ -1,0 +1,25 @@
+id: q177
+source_sha: d63e9a40fc30
+source_answer: [C]
+stem: >-
+  You need to set the temperature and time for heat staking. The team ran a 2×2 DOE with 4 parts per combination in
+  random order. The spread within each group was very small. Mean results (flash must be ≤ 0.20 mm, pull force ≥ 80
+  N): low temperature, short time: 0.10 mm, 72 N; low temperature, long time: 0.12 mm, 90 N; high temperature, short
+  time: 0.14 mm, 84 N; high temperature, long time: 0.24 mm, 95 N. All four meet the cycle time. What is the next
+  step?
+options:
+  A: Choose the exact middle for temperature and time. Two combinations pass and two fail, so the middle is far from both ends and the safest. Write it into the SOP
+  B: Choose low temperature, long time. Both results pass, and the 4 parts are close together, so the process is stable. Change the SOP and machine settings today for the night shift
+  C: Choose low temperature, long time. Both results pass with the most margin. Confirm it with another batch, try the upper and lower limits, then change the SOP through change control
+  D: Choose high temperature, long time. It has the highest pull force. Flash is only 0.04 mm over the limit, so add a step to trim it and check pull force on samples
+explanation: >-
+  C is right. Low temperature with long time is 0.08 mm below the flash limit and 10 N above the pull force limit,
+  the most margin of the combinations that pass both. The mean of 4 parts only helps you choose a direction. You
+  need another batch and a test at the limits before it goes into the SOP. A picks a point that nobody has tested,
+  and two levels cannot show whether the result curves in between. Temperature and time also interact, so you cannot
+  guess the middle. B chooses the right combination, but 4 parts do not prove yield, and without change control the
+  night shift and the control plan will no longer match. D adds a process step to make up for a setting that fails.
+  It costs labor, and the setting still makes too much flash.
+followup: >-
+  At low temperature, a longer time adds only 0.02 mm of flash. At high temperature, it adds 0.10 mm. What does that
+  tell you, and how do you report it?

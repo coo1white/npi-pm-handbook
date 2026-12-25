@@ -1,0 +1,21 @@
+id: q059
+source_sha: 53493c0c3251
+source_answer: [D]
+stem: >-
+  The equipment has been in mass production for 2 weeks. The customer's line reports that a changeover takes 90
+  minutes, but the contract says 30 minutes. Both sides agree on when the timing starts and ends. What do you do
+  first?
+options:
+  A: Retrain the customer's changeover team. Send an engineer to practice with them until they are skilled, then look at the time again
+  B: Use your experience to change the fixtures to a quick-change design. Order the parts now, install them within two weeks, then time a changeover again
+  C: Agree with the customer to schedule orders of the same model together. Reduce the number of changeovers first, and improve when things are stable
+  D: Go to the line and time one changeover from start to finish. Separate what must be done with the machine stopped from what can be done in advance
+explanation: >-
+  You do not know yet where the 90 minutes go, so first go and see, and measure. D is right. It uses the idea of SMED
+  (Single-Minute Exchange of Die, or quick changeover). Separate the work that must be done with the machine stopped
+  (internal work) from the work that can be prepared in advance (external work), then start with the steps that take
+  the most time. A decides at once that the people are not skilled enough. If the time goes into waiting for fixtures
+  and adjusting parameters, no amount of practice will help. B changes things without measuring. You spend the money
+  and may not change the slowest step. In C there are fewer changeovers, but each one still takes 90 minutes. The
+  contract requirement is not met, and the customer has to plan production around you.
+followup: Which changeover steps are the easiest to turn into external work?

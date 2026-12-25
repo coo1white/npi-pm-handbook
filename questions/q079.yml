@@ -5,16 +5,17 @@ difficulty: 基础
 lang: en
 stem: How do you say 「这个问题我们已经围堵，根因还在分析」 in an email to the customer?
 options:
-  A: '"The issue is contained. Root cause analysis is still in progress, and we will share the result by Wednesday."'
-  B: '"We stopped the problem, the reason is analyzing."'
-  C: '"Don''t worry, it is under control."'
-  D: '"The issue is closed."'
+  A: '"The issue is closed. We''re still analyzing the root cause and will update you by Wednesday."'
+  B: '"The issue is under control, so please don''t worry. We''ll send you the root cause soon."'
+  C: '"The issue is fixed on our side. We''re still analyzing the root cause and will update you by Wednesday."'
+  D: '"The issue is contained. We''re still analyzing the root cause and will update you by Wednesday."'
 answer:
-- A
-explanation: contained（已围堵）和 closed（已关闭）是两回事。说清现状，再给下次更新的日期。
+- D
+explanation: 「已围堵」是 contained：可疑品隔离了，不良不再流出，但根因还没找到。D 说清了现状，也给了下次更新的日期。A 的 closed 是「已关闭」，根因没找到不可能关；B 的 under control 没说做了什么，soon 也不是日期，客户还得来追；C 的 fixed 是「已经修好了」，客户会以为不用再查，事后发现只是挡住了，信任就没了。
 followup: What does "containment" include in your case?
 pages:
 - core/reference/english-phrases.md
 - core/how-to/write-faca.md
+- core/how-to/run-mil.md
 source: handbook
 status: 已校验

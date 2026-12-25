@@ -25,7 +25,7 @@
 
 ⭐ 先背这 3 句。
 
-### 1. 六步讲完
+### 1. 延期怎么说：六步讲完
 
 | 步骤 | 英文 |
 |---|---|
@@ -55,7 +55,7 @@ build 不动，也要说余量少了多少。只说 *not affected*，下次再�
 | 想表达 | 英文 |
 |---|---|
 | 直说还没有 | *We'll miss July 22, but I don't have a firm new date yet.* |
-| 给范围，说明不是承诺 | *Right now it looks like three to five working days late. That's an estimate, not a commitment.* |
+| 给范围，说明不是承诺 | *Right now, it looks like we'll be three to five working days late. That's an estimate, not a commitment.* |
 | 卡在哪 | *It depends on when the valves ship. The supplier will tell us tomorrow.* |
 | 哪天能定 | *You'll have a firm date from me by noon on Thursday, July 15, your time.* |
 

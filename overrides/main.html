@@ -75,7 +75,7 @@
 {# 只有带 mermaid 图的页才引用加载脚本；放在主题脚本前面，主题就不会去 unpkg 下载。搜索索引推迟下载的脚本也要在主题脚本前面 #}
 {% block scripts %}
   {#- 只看 <pre …> 标签里面，不写死整个标签：``` {.mermaid #图名} 会在里面多出 id。正文里讲写法的 < 已转义，不会算进来 #}
-  {% for pre in (page.content or '' if page else '').split('<pre ')[1:] if 'mermaid' in pre.split('>')[0] %}
+  {% for pre in ((page.content or '' if page else '') | split('<pre ') | list)[1:] if 'mermaid' in pre | split('>') | first %}
     {% if loop.first %}<script src="{{ config.extra.mermaid_loader | url }}"></script>{% endif %}
   {% endfor %}
   {% include "partials/search-on-demand.html" %}

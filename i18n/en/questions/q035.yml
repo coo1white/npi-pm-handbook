@@ -1,0 +1,18 @@
+id: q035
+source_sha: 5e2042938921
+source_answer: [B]
+stem: >-
+  Take the generation of liquid-cooled racks with 72 GPUs announced in 2024. According to public industry documents,
+  roughly how much power does the whole rack draw?
+options:
+  A: 'About 40 kW: somewhat more than a traditional rack. Stronger fans and separate hot and cold aisles let air cooling cope'
+  B: 'About 120 kW: ten times an ordinary rack or more. Air can hardly remove that much heat, so it needs liquid cooling'
+  C: 'About 20 kW: similar to a high-end traditional rack. Liquid cooling is mainly there to save power and reduce noise'
+  D: 'About 1 MW: one rack equals a small server room. It needs its own substation and cooling tower before it can start'
+explanation: >-
+  B is right. You can estimate it yourself. Each GPU draws up to about 1.2 kW, so 72 of them draw more than 80 kW.
+  Add the CPUs, the switches and the power losses, and the total is about 120 to 135 kW. Most data center racks draw
+  less than 10 kW. The heat is ten times as much or more, and air cooling alone cannot remove it, so the rack needs
+  liquid cooling. A and C are not even enough for the 72 GPUs. D is 7 to 8 times the real figure. The number changes
+  with each product generation, so check the manufacturer's current specification before you give it to a customer.
+followup: What does such a high power draw mean for the test line in the factory?

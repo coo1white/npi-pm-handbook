@@ -1,0 +1,20 @@
+id: q018
+source_sha: 0ae63852bd8e
+source_answer: [C]
+stem: >-
+  The supplier of a key connector tells you that delivery will be 2 weeks late. The part is on the critical path for the
+  next build, with no float. What do you do?
+options:
+  A: Go to the supplier's general manager, ask them to commit personally to a new delivery date, and replan internally around that date for now
+  B: Try to win back the 2 weeks internally by shortening assembly and test. If you are still behind one week before the build, escalate and tell the customer
+  C: Get a day-by-day recovery plan from the supplier, look at partial deliveries and alternative sources, and report the impact internally and to the customer
+  D: Switch at once to a connector of the same specification from a backup supplier. The datasheets match item by item, so order today and put the part on the line
+explanation: >-
+  With no float, 2 weeks late hits the build directly, so you have to work on several things at the same time. Have
+  purchasing and the SQE get a day-by-day recovery plan, see whether the supplier can deliver in batches, assess
+  alternative sources in parallel, and tell your own team and the customer about the impact early. A is wrong because
+  all you get is a spoken date with no plan to follow, and the customer is still in the dark. B is wrong because with
+  only one week left, the customer has no time to adjust. Catching up internally is fine, but do it at the same time as
+  you report. D is wrong because a new source needs validation and the customer's approval. If you act first and ask
+  later, the customer may refuse to accept the whole build.
+followup: Tell me about a real supplier delay you had to handle.

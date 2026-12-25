@@ -1,0 +1,25 @@
+id: q125
+source_sha: d93320bf420f
+source_answer: [B]
+stem: >-
+  In the leak test of an earbud charging case, 36 leaking units turned up this afternoon. The FA draft says "Root
+  cause: incoming sealing rings are too small" and "Action: the supplier tightens outgoing inspection". It has to go to
+  the customer at 10 a.m. tomorrow. Looking at the data, you notice that all 36 came from fixture 2 (400 units tested).
+  Fixture 1 also tested 400 units with the same batch of sealing rings, and none of them leaked. What do you do?
+options:
+  A: Send this version on time tomorrow. Look into fixture 2 internally at the same time, and send the customer a second version the day you have a new conclusion
+  B: Stop using fixture 2 tonight and retest the 36 units on fixture 1. Tomorrow, send the containment results on time and write "still being verified" for the root cause
+  C: Ask the supplier to measure this batch of sealing rings again tonight. If the size really is too small, the root cause is confirmed, and you send the original draft tomorrow
+  D: Change the root cause tonight to "fixture 2 abnormal" and the action to "repair fixture 2", and still send the report to the customer on time tomorrow morning
+explanation: >-
+  The same batch of sealing rings gave 0 leaks on fixture 1, so "incoming rings too small" cannot explain why only
+  fixture 2 leaks. So B is right. Stop using fixture 2 first. Send the containment results on time; a root cause that
+  comes a little later costs less than a wrong one. If the 36 units do not leak on fixture 1, they were most likely
+  false calls. If they still leak, the leaks are real. The two results send you in different directions. A knows about
+  the doubt and still sends a root cause and an action that do not hold up. The customer will not believe your next
+  report. C only looks for evidence that supports the original conclusion. Even if the rings really are too small, that
+  does not explain why fixture 1 is fine. D points in a more likely direction, but nobody has checked yet what is wrong
+  with the fixture or whether the units really leak, so it replaces one guess with another.
+followup: >-
+  You retest the 36 units on fixture 1 and none of them leak. How do you find out exactly which part of fixture 2 is the
+  cause? Do the units that fixture 2 judged OK earlier need to be retested?

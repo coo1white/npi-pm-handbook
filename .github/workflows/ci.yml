@@ -48,6 +48,8 @@ jobs:
         run: python scripts/check_cards.py
       - name: 【内容】题库校验
         run: python scripts/qb/build.py
+      - name: 【内容】术语表没有重复的词
+        run: python scripts/check_glossary.py
       - name: 【内容】断链检查
         run: python scripts/check_links.py
       - name: 【内容】翻译检查（过期和未翻译只提醒）

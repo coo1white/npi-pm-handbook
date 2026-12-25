@@ -1,0 +1,21 @@
+id: q098
+source_sha: 4f08cdb7b7df
+source_answer: [D]
+stem: >-
+  Day one of a new project. The product definition is a single sentence: "Build a tool that shows how much each AI
+  coding agent costs, and whether its work landed." Nobody has decided yet how to count "cost" or "landed". Two
+  developers say that three agents can produce a prototype in one afternoon, and they want to start right away. What do
+  you do?
+options:
+  A: Let them start now and use the prototype as the first version. Settle the two counting rules once everyone has seen real data. This saves the most time
+  B: Have an AI agent write the full product definition and acceptance criteria, filling in the two counting rules the usual way. The PM reads it through once, then work starts
+  C: Split the work into three task cards and send them out. For the counting rules, write "the agent chooses the most reasonable method based on the real data"
+  D: Stop for one day. The PM writes the product definition, the won't-do list and the two counting rules, has read-only agents look for gaps, and then work starts
+explanation: >-
+  A person has to settle the counting rules first. Otherwise three agents will count in three different ways. Once the
+  product definition is written, agents are well suited to a read-only review that looks for what is vague or
+  contradictory. A uses a prototype with no agreed counting rules as the first version. When the rules are settled, most
+  of it will probably have to be rewritten. B: the agent does not know who your users are or what you are willing to
+  give up. The counting rules it picks for you read smoothly, so one read-through will not show you the problem. C lets
+  each of the three agents make a decision for you, and the three sets of numbers will not match.
+followup: How would you define "landed"? How do you measure it, and where does the data come from?

@@ -1,6 +1,6 @@
 ---
 source: index.md
-source_sha: fb85bda5667b
+source_sha: 93066c8165b8
 ---
 
 # Loopbook (English)
@@ -25,17 +25,17 @@ The handbook has one shared PM core, two lines of work (hardware and software), 
 | **Hardware line** | NPI (New Product Introduction) for 3C (consumer electronics) automation lines. A fictional project, the "Falcon line", is followed in {{ count.hardware_steps }} steps from kickoff to ramp-up and close-out. | [Hardware NPI](hardware/index.md) |
 | **Software line** | Shipping software with AI coding agents, followed through a fictional project, "Kestrel", in {{ count.software_steps }} steps from product definition to project review | [Software delivery](software/index.md) |
 | **Cases** | Anonymized or fictional situations: what happened, how the PM judged it, what was done, the result, and the lessons learned | [Hardware cases](hardware/cases/index.md), [Software cases](software/cases/index.md) |
-| **Workplace English** | Phrases by situation for supplier delays, customer calls about a yield drop, and customer concerns, with common mistakes and exercises. For people whose first language is not English | [Workplace English](english/index.md) |
+| **Workplace English** | Phrases by situation: project meetings, reporting a delay, follow-up emails, line stops, customer calls about a yield drop, escalations and more, with common mistakes and exercises. For people whose first language is not English | [Workplace English](english/index.md) |
 
 The two lines use different words for many of the same ideas. The [hardware ↔ software crosswalk](core/reference/crosswalk.md) maps one to the other: for example, DVT (Design Verification Test) ↔ beta, ECN (engineering change notice) ↔ PR (pull request) review, MIL ↔ issue board.
 
-To test yourself, use the [online quiz and review](quiz/index.md): scenario questions and flashcards that run in the browser. The same cards are also available as [Anki decks](practice/index.md).
+To test yourself, use the [online quiz and review](quiz/index.md): scenario questions and flashcards that run in the browser. The same questions and cards are also available as [Anki decks](practice/index.md#decks). There is also a [four-week daily practice plan](practice/daily-plan.md) and a guide to [job interviews](practice/interview.md).
 
 To look up a term or an abbreviation, use the [Chinese–English glossary](core/reference/glossary.md). To see how the topics were chosen, read [About this project](about.md).
 
-## Still in Chinese only
+## Chinese and English
 
-The handbook is written in Chinese first, and Chinese is the source of truth. This English site has every page. Only some quiz questions are not translated yet: the [online quiz](quiz/index.md) here has the translated ones, and the [Chinese quiz](https://yokoten.app/quiz/) has all of them. A browser translator works on it.
+The handbook is written in Chinese first, and Chinese is the source of truth. Every page, quiz question and flashcard is also in English. When a Chinese page changes, the English one can be out of date for a short time. If the two disagree, go by the [Chinese site](https://yokoten.app/).
 
 ## How it is built
 

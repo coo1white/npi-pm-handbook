@@ -3,16 +3,16 @@ dim: english
 type: single
 difficulty: 进阶
 lang: en
-stem: In a meeting, the customer says your proposal "is not feasible" without explaining. Which reply is best?
+stem: In a meeting, the customer says your station layout "is not feasible" without explaining why. Which reply is best?
 options:
-  A: '"OK, we will change it."'
-  B: '"Why? It is feasible."'
-  C: '"Could you help me understand which part is the concern, the cycle time, the cost, or the floor space? Then we can come back with an alternative."'
-  D: Say nothing and wait
+  A: '"Understood. We''ll drop this layout and send you a new proposal with fewer stations by Friday."'
+  B: '"What''s your main concern with it? Once we know, we can come back with an alternative."'
+  C: '"We''ve run this layout on two other lines at 600 units an hour, so I''m confident it will work here too."'
+  D: '"Let me walk you through the layout again, station by station, so you can see how the parts move."'
 answer:
-- C
-explanation: 先问清楚对方担心哪一点，再给替代方案。直接妥协（A）、直接反驳（B）或者不说话（D）都没解决问题。
-followup: Rephrase it more briefly, for a quick hallway chat.
+- B
+explanation: 对方只说了结论，没说原因。先问清楚最担心什么（节拍、成本还是场地），再带替代方案回来，才改得对地方。A 不知道哪里不行就整个推翻，新方案很可能踩同一个坑，周五的日期也是白许的；C 拿别的线来反驳，这条线的场地和节拍可能不一样，对方会觉得你没在听；D 假设对方没听懂，再讲一遍也问不出真正的顾虑。
+followup: 'They answer: "Floor space." What do you ask next?'
 pages:
 - core/how-to/english-customer-meeting.md
 - core/reference/english-phrases.md

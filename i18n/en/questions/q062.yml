@@ -1,0 +1,21 @@
+id: q062
+source_sha: 1a95b8e30453
+source_answer: [A]
+stem: >-
+  An FA report gives the root cause as "fixture wear caused the locating position to shift", with the amount of wear
+  and the reproduction data attached. The only action is "replace the fixture". This has been done, and the next 500
+  pieces in a row were all located correctly. You are the PM reviewing this report. What is the most important
+  question to ask?
+options:
+  A: Why was the wear not found earlier? Do similar fixtures at other stations have the same risk?
+  B: Are 500 pieces after the change enough? Should we run a few hundred more to confirm that locating is stable?
+  C: Did the replacement go through the change process? Are the request form, sign-off and new fixture number complete?
+  D: How much did the line stop and the scrap cost? Should the fixture supplier pay for it, or do we?
+explanation: >-
+  "Replace the fixture" is only a correction. The new fixture will wear too, and the defect will come back. A is
+  right. Find out why life management and routine checks did not catch the wear, then check similar fixtures
+  elsewhere. Only that gives you a real corrective action. B: all 500 pieces were already good. Running more would
+  again only prove that the new fixture is good now, not that the problem will not happen again. C checks the
+  paperwork, and complete paperwork does not stop the next fixture from wearing. D is about cost. It can be discussed
+  separately and has nothing to do with preventing recurrence.
+followup: How do you set the replacement interval when you manage fixture life?

@@ -1,0 +1,19 @@
+id: q145
+source_sha: 5f37baa2e1a3
+source_answer: [A]
+stem: >-
+  A line plans to produce for 600 minutes in a shift. Breakdowns and material changes stop it for 60 minutes in total.
+  The theoretical CT is 6 seconds, and the total output is 4,500 units, of which 90 are defective. The contract
+  requires OEE ≥ 85%. What is the OEE, roughly, and which loss do you work on first?
+options:
+  A: OEE is about 73.5%. Work on performance first, because minor stops and reduced speed cost the most output
+  B: OEE is about 66.2%. Work on performance first, because the equipment only runs at 75% of its theoretical speed
+  C: OEE is about 88.2%. It already meets the target, and the biggest loss left is the 60 minutes of downtime
+  D: OEE is about 73.5%. Work on availability first, because the 60 minutes of downtime are the biggest single loss
+explanation: >-
+  A is right. Availability is 540 ÷ 600 = 90%. Performance is 4,500 × 6 seconds ÷ 32,400 seconds ≈ 83.3%. Quality is
+  4,410 ÷ 4,500 = 98%. Multiplied together, that is about 73.5%. In units: the downtime costs 600 units, minor stops
+  and reduced speed cost 900, and defects cost 90. B uses the 600 minutes of planned time to calculate performance and
+  gets 75%, so the downtime is subtracted twice. C only multiplies availability by quality and leaves out performance.
+  D has the right OEE. Downtime is easier to see, but it costs less than the performance loss.
+followup: The equipment log shows no alarms for the performance loss of 900 units. How do you break it down?

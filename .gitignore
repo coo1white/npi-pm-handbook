@@ -3,11 +3,24 @@ __pycache__/
 node_modules/
 *.pyc
 .venv/
+venv/
 .DS_Store
 # 个人材料、真实客户资料永远不进仓库
 private/
 *.xlsx
+*.docx
 *.pptx
+*.xls
+*.xlsm
+*.xlsb
+*.doc
+*.ppt
+*.zip
+# 只有这一处例外：给读者下载的公开模板。别处仍挡，免得顺手把客户的表提交进来。
+# 放进来的每个文件都会被 scripts/audit.py 拆开扫（禁词、作者、公司），扫不过 CI 就失败。
+!docs/assets/downloads/*.xlsx
+# Excel 打开文件时生成的临时文件，里面有用户名
+~$*
 docs/quiz/all.md
 docs/quiz/questions.json
 docs/practice/decks/question-bank.tsv

@@ -1,0 +1,23 @@
+id: q152
+source_sha: cd6c33619d2f
+source_answer: [A]
+stem: >-
+  Next week's build is short of 5,000 chips, and the current supply channel needs at least 4 weeks. Purchasing has found
+  a broker who is not on the customer-approved AVL (the contract says that parts used on the line may only come from the
+  AVL). The broker says they have the same part number from the same original manufacturer, can ship tomorrow, and
+  charges 50% more. What do you do?
+options:
+  A: First check other AVL sources and the stock of other projects. Use the broker's parts only after the customer has approved them and they have passed an authenticity check
+  B: The same manufacturer and the same part number count as an AVL part. Buy them now, and after IQC has checked the appearance and the labels, use them on the line
+  C: Buy them and use them on the line to protect the build. Label the finished products and keep them separate, and ship them only once the customer has approved this broker
+  D: Stay away from the broker. Tell the customer openly about the shortage today, delay the build by 4 weeks based on the fastest delivery, and replan
+explanation: >-
+  An AVL controls not only the part number but also who you buy from. Start with the routes that need no extra approval:
+  other sources on the list, and stock you can move from other projects. If that is not enough, propose the broker to the
+  customer, and use the parts only after they are approved and proven to be genuine. B is wrong because parts from
+  brokers may include refurbished or counterfeit ones, and a check of only the appearance and the labels may not find
+  them. C is wrong because it uses the parts without approval, which breaks the contract, and by then they are already
+  soldered on. If they turn out to be counterfeit, or the customer does not approve, all the boards have to be reworked
+  or scrapped. D is wrong because it asks for a delay before trying anything else. Do tell the customer about the
+  shortage early, but bring a plan with you.
+followup: The customer agrees to use the broker's parts. Which inspections would you ask for? Who pays for them?

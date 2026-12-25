@@ -1,6 +1,7 @@
 {#-
   找不到页面时看到的页。GitHub Pages 只认根目录的 404.html（中文站构建出来的这份），英文网址打错也显示它，所以中英文都写在里面。
-  没有 JS 时两段都在，中文在前；有 JS 且网址在英文站下面时，只留英文那段。页头和导航仍是中文站的：这份文件只构建一次。
+  没有 JS 时两段都在，中文在前；有 JS 且网址在英文站下面时，只留英文那段。
+  页头和导航仍是中文站的（这份文件只构建一次），所以整页标英文后，body 要标回中文，读屏才不会用英文语音念中文菜单；正文两段各有自己的 lang。
   英文站也会构建出一份 en/404.html，GitHub Pages 不会用它；本地预览英文站时看得到，所以那份只写英文。
   不用主题的 site_meta：它会写指向两个首页的 rel=alternate，主题脚本据此改写点击，可能把「/en/core/」这类链接带回英文首页。
 -#}
@@ -19,9 +20,15 @@
     <title>{% if not only_en %}页面找不到 / {% endif %}Page not found - Loopbook</title>
 {% endblock %}
 
+{#- 主题只给有目录的页加「跳到正文」，这一页没有目录，自己补 #}
+{% block header %}
+  <a href="#not-found" class="md-skip">{% if not only_en %}<span lang="zh" data-zh>跳到正文 / </span>{% endif %}<span lang="en">Skip to content</span></a>
+  {{ super() }}
+{% endblock %}
+
 {% block content %}
   {% set zh, en = config.extra.alternate[0].link, config.extra.alternate[1].link %}
-  <h1>{% if not only_en %}<span lang="zh" data-zh>页面找不到 / </span>{% endif %}<span lang="en">Page not found</span></h1>
+  <h1 id="not-found">{% if not only_en %}<span lang="zh" data-zh>页面找不到 / </span>{% endif %}<span lang="en">Page not found</span></h1>
   {% if not only_en %}
   <section lang="zh" data-zh>
     <p>这个网址没有对应的页面，可能是打错了，或者页面已经挪走。可以从这里接着找：</p>
@@ -44,6 +51,7 @@
     if (location.pathname.indexOf({{ en | tojson }}) === 0) {
       document.querySelectorAll("[data-zh]").forEach(function (e) { e.hidden = true })
       document.documentElement.lang = "en"
+      {% if not only_en %}document.body.lang = "zh"{% endif %}
       document.title = "Page not found - Loopbook"
     }
   </script>

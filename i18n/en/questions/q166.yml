@@ -1,0 +1,23 @@
+id: q166
+source_sha: 57e17c8e693d
+source_answer: [A]
+stem: >-
+  Tomorrow you submit the PPAP to the customer. For one dimension, 30 pieces were measured and Cpk is 1.21. The customer
+  requires ≥ 1.33. The quality manager says: "Those two pieces were clearly measured wrong. Take them out and it is
+  1.41, and we can submit tonight." The measurement records show nothing unusual, all 30 pieces are still here, and the
+  gauge has passed GR&R. What do you do tonight?
+options:
+  A: Measure those two again. Correct the data only if a measuring error is confirmed, and say so. If not, report 1.21 as it is, with 100% inspection and an improvement plan
+  B: Agree to take out the two pieces and submit 1.41. Keep the original data on file internally, and explain it if the customer asks
+  C: Take out the two pieces, measure two more from the same batch to get back to 30, and calculate again. If the result meets the target, submit the new number
+  D: Measure all 30 pieces again, submit whichever of the two results has the higher Cpk, and note that it is remeasured data
+explanation: >-
+  A is right. The pieces are still here, so you can find out tonight whether they were measured wrong. If they were, you
+  have a reason to change the data. If not, those two pieces are the real variation of the process. The customer has to
+  know, and then you agree on 100% inspection and a date for the improvement. B deletes data without evidence and hides
+  it from the customer. Once that comes out, nobody will trust any part of the PPAP. C seems to have enough pieces, but
+  it swaps the ugly ones for better ones, which is the same as deleting them. D: you may measure again, but if you
+  submit only the higher result, you are still picking your data.
+followup: >-
+  You report 1.21 as it is, and the customer asks: "So what about the mass production date?" What plan do you bring to
+  the discussion?

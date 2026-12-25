@@ -1,0 +1,24 @@
+id: q167
+source_sha: ca10d478b217
+source_answer: [A, C]
+stem: >-
+  (Choose 2) Your main supplier suddenly wants 15% more for one part and will stop shipping if you do not sign tomorrow.
+  The contract price is locked until the end of the year, which is 7 months away. Purchasing has sounded them out: they
+  would accept a deal for just a few weeks. Stock will last 5 days. The customer has already approved this part from a
+  second supplier, who can deliver 3 weeks after an order placed today. The new price costs RMB 20,000 more per week,
+  and a line stop costs RMB 400,000 per day (example numbers). Which two things should you do today?
+options:
+  A: Sign a temporary price for the next 4 weeks only. State that the original contract stays in force and that you keep the right to claim back the difference
+  B: Refuse the increase based on the contract. Have legal send a letter today demanding supply at the original price, and negotiate while the 5 days of stock last
+  C: Place an order with the second supplier today. They cover part of the demand in 3 weeks, so you no longer depend on one supplier, and your position in later price talks is stronger
+  D: Sign the new price until the end of the year in return for a written promise not to stop shipping again. Supply is then stable, and the second supplier stays in reserve
+explanation: >-
+  A and C are right. First protect the supply with a small amount of money, then use those weeks to build a second
+  route. The temporary price costs about RMB 80,000 more over 4 weeks, far less than the 400,000 for one day of line
+  stop. Get purchasing and finance to approve it before you sign. B: we are in the right, but there are only 5 days of
+  stock, and the second supplier needs 3 weeks. If the main supplier does not give in, the line stops for about 16 days,
+  which costs about RMB 6.4 million. D: 7 months are about 30 weeks, so you pay about RMB 600,000 more and still depend
+  on this one supplier. It worked for them once, so they will do it again.
+followup: >-
+  The supplier says: "Raw materials really have gone up." What evidence do you ask for? Which increases are you willing
+  to accept?

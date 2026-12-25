@@ -1,6 +1,7 @@
 ---
 source: practice/index.md
-source_sha: 8e31015f82df
+source_sha: 7228cf277cac
+description: "What to practice each day in 15–20 minutes: review cards, one page to read, and spoken English. Use the online review, or download the Anki decks."
 ---
 
 # Practice: what to do each day
@@ -9,12 +10,13 @@ source_sha: 8e31015f82df
 
 - You start the job in a few weeks: follow the [daily practice plan for the 4 weeks before you start](daily-plan.md). It says which page to read and which sentences to say each day.
 - You already have the job: do only the review cards each day. On the day before a meeting, or before you report a delay, go to [Workplace English](../english/index.md) and practice the matching page.
+- You are preparing for an interview: first read [How to answer in an interview](interview.md). Then write down 3 or 4 real things you did, using its four steps, and practice them out loud.
 
 ## The web page or Anki
 
-Start with the web page. The [online quiz and review](../quiz/index.md) already includes all the cards below and the whole question bank, and it also decides which day you review each card. The two do not share progress, so **review your cards in only one of them**.
+Start with the web page. The [online quiz and review](../quiz/index.md) already includes all the cards below and the whole question bank, and it also uses spaced repetition to decide which day you review each card. The two do not share progress, so **review your cards in only one of them**.
 
-| | Web page | Anki |
+| What to compare | Web page | Anki |
 |---|---|---|
 | Installation | None. Open it and start | Install the software and import the files |
 | Marks choice questions for you, keeps a list of your mistakes, shows your strong and weak topics | Yes | No. You rate yourself |
@@ -33,7 +35,7 @@ Start with the web page. The [online quiz and review](../quiz/index.md) already 
 - **Say it out loud**: say your answer first, then turn the card over. This matters most for the English cards.
 - **Rate honestly**: if you did not remember it, press "Again". Don't press "Good" because it "looks familiar".
 
-Why cards and not reading the page again? A 2013 paper by Dunlosky and colleagues compared many ways of studying. Testing yourself and spreading your review over several days worked well. Reading again and underlining worked poorly ([introduction by the Association for Psychological Science (APS)](https://www.psychologicalscience.org/publications/journals/pspi/learning-techniques.html)).
+Why review with cards, and not by reading the page again? A 2013 paper by Dunlosky and colleagues compared many ways of studying. Testing yourself and spreading your review over several days got the highest ratings. Reading again and underlining got low ratings ([introduction by the Association for Psychological Science (APS)](https://www.psychologicalscience.org/publications/journals/pspi/learning-techniques.html)).
 
 ## The self-test on each page
 
@@ -50,14 +52,26 @@ Every tutorial page in both lines and every how-to guide ends with 3–5 questio
 | Software delivery and working with AI | Product definition, task cards, parallel work, CI (continuous integration), release, incidents, review (only if you work on the software line) | [software.tsv](decks/software.tsv) |
 | Question bank (all questions) | Single-answer, multiple-answer and open questions. The back has the answer, the key points and the interviewer's follow-up | [question-bank.tsv](decks/question-bank.tsv) |
 
+### If you imported an older deck: delete it first, then import { #old-decks }
+
+The English decks are new in the version of December 22, 2026. If you imported nothing before that day, skip this section. It is for people who imported the older Chinese decks, and for anyone who imports a later update.
+
+That version changed a lot. Compared with the decks before it, about 30 Chinese flashcards were removed or got a new front, and 105 of the 118 old questions got a new question text or new options. **Anki recognizes a card by the text on its front.** If the front is the same, a new import updates the card. If the front has changed, Anki adds a new card and keeps the old one. So if you do not delete the old deck first, you will see two cards for the same thing, and the old one may be wrong.
+
+1. If you added your own cards to the old deck, move them to another deck first.
+2. Delete the old deck. **Your review progress for those cards is deleted with it**, so you start again from zero. If you want to keep it, first export a backup in Anki.
+3. Import the new decks with the steps below.
+
+If you review only on the web page, you don't have to do anything. Removed cards no longer appear, and you keep your progress on every question and on every card whose front did not change.
+
 ### How to import
 
 1. Install [Anki](https://apps.ankiweb.net/) on a **computer**, and download the `.tsv` files above.
 2. For each file, first create a deck with the same name, for example "Customer communication in English".
 3. Choose "File → Import" and select the file. The file header already sets the separator (tab) and the tags column, so leave those as they are. **You have to choose the deck yourself**, because the file does not name one. For the note type, choose "Basic": column 1 goes to the front and column 2 to the back.
-4. After the import, turn over one card and check that the front and the back are the right way round.
+4. After the import, turn over one card and check that the front and the back are the right way around.
 5. To review on your phone, sign in to the same AnkiWeb account on the computer and the phone, and sync once on each. AnkiDroid, for Android, is free. AnkiMobile, for iOS, is a paid app; if you don't want to pay, use the web page.
 
-If a button has a different name from the one here, follow the [text import page in the official Anki manual](https://docs.ankiweb.net/manual/importing/text-files).
+If the import window does not match the steps here, follow the [text import page in the official Anki manual](https://docs.ankiweb.net/manual/importing/text-files).
 
 When you meet a new term or phrase at work, add it to your own deck in the same format. Pull requests with new cards are welcome.

@@ -1,0 +1,23 @@
+id: q107
+source_sha: 441be89bfd3f
+source_answer: [D]
+stem: >-
+  During the beta trial, the AI agent that sees only the docs reports a problem: the README says kestrel export --month,
+  but the command really accepts only --period, and the error message just says "parse failed". On the same day, a
+  first-time user says they do not know how to write the export command. A developer says, "Next time, give the trial
+  agent the source code. It can read the code and find the parameters." How do you handle this?
+options:
+  A: Give it the source code, but tell it to read the docs first and open the code only when it is stuck, so that each round completes a few more tasks
+  B: Do not give it the source code. Correct the parameter name in the README today, and have a developer explain the usage to the new user the same day
+  C: Do not give it the source code. Keep both findings in the trial line's own notes for now, and move them all to the board after beta ends
+  D: Do not give it the source code. Merge the two findings into one item on the Issue board, and fix the docs, the parameter and the error message together
+explanation: >-
+  What the trial agent tests is exactly this: are the docs and the error messages enough on their own? The two findings
+  are about the same thing, and only when you merge them into one item can you see how big the impact is. When the error
+  message states the correct usage, people and agents can fix the command themselves. A: the places where it gets stuck
+  are the very problems you are looking for, and once it reads the code, it goes around them. B fixes only half. Nobody
+  can act on the error message, and there is no record of the new user's problem. C leaves problems scattered in notes,
+  so nobody knows the total and they never get into the next round of fixes.
+followup: >-
+  The docs, the parameter and the error message have all been changed. How do you verify that the problem is really
+  fixed?

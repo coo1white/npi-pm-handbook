@@ -1,0 +1,26 @@
+id: q170
+source_sha: 4dd0da218465
+source_answer: [D]
+stem: >-
+  In Monday's meeting, the customer's on-site engineer asks verbally to move the holes on the fixture base plate. You
+  send a confirmation email the same day, and on Wednesday you send the customer's project manager the assessment:
+  RMB 12,000 more, FAT 2 days later, please reply by noon on Thursday. The contract says that changes need written
+  agreement from the customer's project manager. It is now 2 p.m. on Thursday and there is no reply. The on-site
+  engineer writes in the group chat: "Should be fine. Go ahead with the new version." The machine shop needs the final
+  drawing by 5 p.m. today; otherwise even the original version will miss the FAT date. What do you do?
+options:
+  A: Start with the new version. The assessment was sent with a deadline, the customer did not object, the on-site engineer has agreed too, and all of it is on record
+  B: Ask the on-site engineer to put that message in an email, with a copy to their project manager. Start with the new version once you have it
+  C: Tell the machine shop to hold off and not to build the old version either. If the customer wants the new one, the old base plate is wasted. Wait for the written reply, then release the drawing
+  D: Before 5 p.m., call the customer's project manager to get a written reply. If you cannot get one, start with the current version and tell them what a later change will cost
+explanation: >-
+  D is right. No reply does not mean agreement. First try to reach the person who has the authority to approve. If you
+  cannot, build the version that both sides have confirmed, so that at least the original FAT date holds. At the same
+  time, say how much more a later change will cost, so that the customer knows that waiting has a price too. A treats
+  silence and a remark from someone else as approval. Later, nobody will accept the RMB 12,000 or the 2 days. B turns
+  the message into an email, but the person who wrote it has no authority to approve, and a copy to the project manager
+  does not mean that they agree. C is afraid of wasting one base plate and makes the whole FAT late. The customer has
+  not approved the new version, so the original date is still your commitment.
+followup: >-
+  The base plate is half finished in the current version when the customer's project manager replies: "Agreed, go ahead
+  with the change." What do you do next?

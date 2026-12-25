@@ -1,0 +1,21 @@
+id: q105
+source_sha: 61717b2673ba
+source_answer: [B]
+stem: >-
+  In week 3 of parallel development, 3 agents are idle, and a developer wants to open the remaining lines L6, L7 and L8
+  together. 4 PRs are waiting for review and 2 more will be handed back today. The oldest has already waited 2 days.
+  Three people can review about 5 PRs carefully in a day (illustrative numbers). L7 has to change core/pricing/, which
+  L3 is changing right now. How do you arrange the work?
+options:
+  A: Open all three. Idle agents are a waste, and it does not matter if review is a little slower
+  B: Review the waiting PRs first. When the queue is shorter, open lines by the queue table. L7 waits until L3 has merged
+  C: Open L7 and L8, let them make their changes alongside the lines already running, and resolve all the merge conflicts at the end
+  D: Add 3 more agents that only do review, then open all three lines
+explanation: >-
+  The PRs waiting for review plus the ones coming back today are already more than one day of review work. More lines
+  only make the queue longer, so review first and open lines later (B). Review capacity decides how many lines you open,
+  not the number of agents. An idle agent is not waste. A pile of PRs that nobody reads is (A is wrong). Avoid conflicts
+  in the same area by queueing. Resolving them after the merge means understanding the intent of both lines at once,
+  which is the most expensive way (C is wrong). Agents can check against the completion criteria first, but people
+  decide whether to merge, and their review capacity has not grown (D is wrong).
+followup: What can those 3 idle agents do today that does not add to the review work?

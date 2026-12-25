@@ -1,18 +1,18 @@
 ---
 source: core/reference/templates/meeting-minutes.md
-source_sha: 3cbbb1c88f75
-description: "Meeting minutes template in English for customer project meetings: decisions, items waiting for written approval, action items with owners and due dates, open items, and a completed example."
+source_sha: e98f517dd050
+description: "Meeting minutes template in English for customer project meetings: decisions, written approvals, action items with owners and due dates, and an example."
 ---
 
 # Meeting minutes template
 
-Send them within 2 hours after the meeting. The first half of this page is the blank template. The second half is a [completed customer version](#example). For how to run the meeting, see [Run a customer meeting in English](../../how-to/english-customer-meeting.md). "Falcon" is this handbook's example project: put your own project name there.
+Send them within 2 hours after the meeting. The first half of this page is the blank template. The second half is a [completed customer version](#example). For how to run the meeting, see [Run a customer meeting in English](../../how-to/english-customer-meeting.md).
 
 ```markdown
-Subject: [Falcon] Weekly Review Minutes — YYYY-MM-DD
+Subject: [Project name] Weekly Review Minutes — YYYY-MM-DD
 
-Attendees: 
-Absent: 
+- Attendees: 
+- Absent: 
 
 ## 1. Decisions (settled in the meeting; write who agreed)
 1.
@@ -51,7 +51,7 @@ A fictional project; the names and numbers are illustrative. For the background,
 
 > **Subject: [Falcon] Weekly Review Minutes, Aug 7, 2026: 2 items need your approval**
 >
-> **Attendees:** Dana (Customer A), Ken (Factory F), Li Wei and [your name] (Equipment Supplier T)
+> **Attendees:** Dana (Customer A), Ken (CM F), Li Wei and [your name] (Equipment Maker T)
 >
 > **Absent:** None
 >
@@ -75,7 +75,7 @@ A fictional project; the names and numbers are illustrative. For the background,
 > |---|---|---|---|---|
 > | 1 | Send the MES interface document | Ken | Mon, Aug 10, 17:00 | Open |
 > | 2 | Install the booster valve (in stock locally, takes half a day) | Li Wei | Mon, Aug 10, 18:00 | Waiting for P1 |
-> | 3 | Finish debugging the last 3 stations | Li Wei | Mon, Aug 10, 18:00 | Open |
+> | 3 | Finish debugging the last 3 stations | Li Wei | Tue, Aug 11, 12:00 | Waiting for action 2 |
 > | 4 | Confirm that 5,000 real parts will be on site by Aug 11 | Ken | Mon, Aug 10, 12:00 | Open |
 >
 > **4. Discussion notes**

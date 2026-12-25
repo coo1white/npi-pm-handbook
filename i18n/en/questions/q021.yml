@@ -1,0 +1,23 @@
+id: q021
+source_sha: c3ff8d090f3a
+source_answer: [C]
+stem: >-
+  You work in a weak matrix. A test engineer, who reports to the test department manager, keeps pushing back the fixture
+  validation. You asked the engineer one to one: there is no technical problem and it takes 3 working days, but another
+  project assigned by their manager fills all their time. The build is two weeks away, and you have not yet talked to
+  their manager. What do you do?
+options:
+  A: Agree with the engineer to fit it in after work each day. That adds up to 3 days within two weeks and takes no daytime from the other project
+  B: Ask the boss you share with the test department manager to decide that the test department protects your build for these two weeks
+  C: Talk to the engineer's manager. It takes 3 working days, and a delay pushes the build back by several days. Look together at what can move back
+  D: Borrow an engineer from your own project team who knows testing, get the validation done to protect the build date, and send the results to the test department for the record
+explanation: >-
+  You have already found out what the problem is. The work can be done, but it does not fit into the schedule. The
+  manager decides how the engineer's time is used, so C is right. Go in with how many days it takes and what a delay
+  would cost, so that the manager can weigh one job against the other. If you cannot agree, go to your shared boss
+  together. A is wrong because it squeezes the work in without telling the manager. It stops as soon as the other
+  project gets busy, and if the manager finds out, the engineer is caught in the middle. B is wrong because it goes over
+  the manager's head before they have heard from you. Working together gets harder, and the boss will most likely go
+  back and ask the manager first anyway. D is wrong because the test department may not accept the results, nobody is
+  responsible if something goes wrong, and the conflict over priorities is still there.
+followup: Give me a real example of how you got someone who did not report to you to act, in a weak matrix.

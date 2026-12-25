@@ -10,4 +10,4 @@ labels: question-bank
 
 **Details**: <!-- Mistake: what is wrong, and what you base this on (a standard clause, your own experience). New question: the situation, options, answer and explanation -->
 
-> If you work in the industry and have checked a question marked "Not yet verified", you can also use this form to tell us that it is right.
+> If you work in the industry and have checked a question, you can also use this form to tell us that it is right. No one in the industry has reviewed the questions yet, only AI.

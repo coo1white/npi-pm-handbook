@@ -1,0 +1,23 @@
+id: q077
+source_sha: 4733e777d7c9
+source_answer: [C]
+stem: >-
+  In the small team you lead, one senior engineer is very capable but often does not follow the process. Last week they
+  changed a program and did not record it. No defects escaped, but colleagues spent an extra half day troubleshooting a
+  fault. You have not yet talked to the engineer one to one about this. How do you handle it?
+options:
+  A: The project is under time pressure, so have a colleague fill in the records for the engineer, who can then focus on the program. Each of them does what they are good at
+  B: Use it as an example in the regular team meeting. Name the engineer, explain what a missing record leads to, and go over the process again as a warning to the others
+  C: Talk privately and use this case to show what a missing record leads to. Simplify the recording steps together until they are easy, then check regularly
+  D: Take away the engineer's permission to change programs for now and give all program changes to other colleagues. Give it back after a full month of following the process
+explanation: >-
+  The engineer knows how to do it. They find it a bother and have not seen the consequences. Something that has just
+  happened is the example they are most likely to listen to. A process that is too heavy is also part of the cause, so
+  simplify it together and then check; that is what makes it last. A is wrong because nobody else can write down why the
+  change was made. It also tells the team that capable people do not have to follow the rules. B is wrong because naming
+  someone in public makes them lose face and resist, and what the team learns is to keep quiet when something goes
+  wrong. D is wrong because taking away permissions before you have even talked is too heavy. The person who is best at
+  changing programs sits idle, and the site reacts more slowly. Consider that step only if nothing changes after the
+  talk.
+followup: >-
+  The engineer says: "The line is down and waiting for me. When am I supposed to write records?" What do you say?

@@ -5,15 +5,17 @@ difficulty: 基础
 lang: en
 stem: 'The customer asks: "Can you give me an ETA on the fixture?" What does ETA mean here?'
 options:
-  A: Estimated time of arrival or completion
-  B: Engineering test approval
-  C: Extra testing allowance
-  D: Estimated total amount
+  A: How long it takes to build one from scratch
+  B: Roughly how much it will cost to make
+  C: Whether it has been tested and approved
+  D: When it will arrive or be ready to use
 answer:
-- A
-explanation: ETA = estimated time of arrival，在工厂里也常指预计完成时间。回答要给具体日期，不要只说 soon。
+- D
+explanation: ETA = estimated time of arrival，原意是预计到达时间，工厂里也常用来问「什么时候能好」。回答要给具体日期，不要只说 soon。A 问的是制作周期，英文是 lead time：周期三周，不等于三周后到，可能还没开始做；B 问的是费用，会说 cost estimate 或 quote；C 问的是有没有验收通过，会说 Has it been approved?
 followup: Give the ETA in one sentence, with a backup plan.
 pages:
+- core/reference/glossary.md
+
 - core/reference/english-phrases.md
 source: notion
 status: 已校验

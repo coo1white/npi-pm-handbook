@@ -3,16 +3,16 @@ dim: english
 type: single
 difficulty: 基础
 lang: en
-stem: 'The customer says: "We need the buy-off report before we can release the PO for the next phase." What do they need?'
+stem: 'The customer says: "We need the buyoff report before we can release the PO for the next phase." What do they need?'
 options:
-  A: A report on what to buy
-  B: The acceptance report signed off, before they issue the purchase order for the next phase
-  C: A price quotation
-  D: A list of open issues only
+  A: A signed acceptance report, before they can place the next purchase order
+  B: An approved price quotation, before they can place the next purchase order
+  C: A signed purchase order from you, before they can accept the equipment
+  D: A list of all the open issues, before they can close the current phase
 answer:
-- B
-explanation: buy-off = 验收签核；release the PO = 下采购订单。验收报告是下一阶段付款和订单的前提。
-followup: What do you put in a buy-off report?
+- A
+explanation: buyoff（也写作 buy-off）= 验收签核，buyoff report 就是签了字的验收报告；release the PO = 下采购订单。客户要先看到验收过了，才会给下一阶段下单。B 是把 buy 当成了「买」，报价单是 quotation；C 方向反了，PO 是客户发给你的，不是你签给客户的；D 遗留问题清单只是验收报告里的一部分，光有它不能证明验收通过。
+followup: What do you put in a buyoff report?
 pages:
 - core/reference/english-phrases.md
 - hardware/reference/checklists/buyoff.md

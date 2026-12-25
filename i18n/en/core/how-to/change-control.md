@@ -1,6 +1,6 @@
 ---
 source: core/how-to/change-control.md
-source_sha: 28428638931b
+source_sha: d38997761376
 ---
 
 # Manage a change
@@ -21,7 +21,7 @@ A baseline is the version that both sides have confirmed and frozen: the specifi
 | Requirements | UPH (units per hour) goes from 600 to 700 | From desktop only to mobile as well |
 | Design | A signed-off concept switches to a different vision solution | A data format already agreed needs a new field |
 | Dates | FAT (factory acceptance test) moves one week earlier | GA (general availability) moves one week later |
-| Acceptance criteria | Yield no longer counts incoming-material defects | Cold start relaxed from ≤ 2 s to ≤ 3 s |
+| Acceptance criteria | Yield no longer counts incoming-material defects | Cold start (the time to open the app when it is not running) relaxed from ≤ 2 s to ≤ 3 s |
 
 The last two are the easiest to miss. No drawing or code has to change, and often one sentence is enough to change them. Above all, do not change acceptance criteria just before a gate to fit the data you have. See [How to set up stage gates](../explanation/stage-gates.md).
 
@@ -50,7 +50,7 @@ If every little thing goes through the full process, people will work around it.
 
 Examples: fine-tuning a parameter within the range already validated during debug; fixing a typo on a screen. If you are not sure, treat it as a normal change.
 
-Two exceptions always need the process, however small they are: a change that the contract or the customer's rules say you must notify; and a change made after the mass-production parameters are locked, or during a line transfer.
+Two exceptions always need the process, however small they are: a change that you must report to the customer under the contract or the customer's rules; and a change made after the mass-production parameters are locked, or during a line transfer.
 
 ## Five steps
 
@@ -64,7 +64,7 @@ The PM (project manager) leads. The people who will really do the work make the 
 
 | Area | Questions to answer |
 |---|---|
-| Schedule | How many more days? Is it on the critical path? How much buffer is left? (See [Build a project schedule](build-schedule.md)) |
+| Schedule | How many more days? Is it on the critical path (the chain of tasks that sets the end date)? How much buffer is left? (See [Build a project schedule](build-schedule.md)) |
 | Cost | How much more? Does finished work have to be scrapped or reworked? |
 | Quality | Which validations that already passed must be repeated? Do the acceptance criteria still hold? |
 | Risk | What new risks does it bring? If it goes wrong, can you go back? |
@@ -72,7 +72,7 @@ The PM (project manager) leads. The people who will really do the work make the 
 
 Add two more things, so that the approver has a real choice: **what happens if you do not change**, and **at least two options**, with the one you recommend. If an area has no impact, write "none". Do not leave it blank, or nobody can tell "no impact" from "nobody thought about it".
 
-### 3. Approval: by the person with the authority, in writing
+### 3. Approval: who approves which change, in writing { #3-approval-by-the-person-with-the-authority-in-writing }
 
 Decide who can approve what when the project starts. An example is below. Set the limits for your own project:
 
@@ -83,6 +83,7 @@ Decide who can approve what when the project starts. An example is below. Set th
 | Contract scope, external dates or price | The person authorized to sign for the customer + the person authorized to sign for us |
 | Acceptance criteria | The party responsible for acceptance. The people doing the work cannot approve this themselves |
 
+- If one change falls in several rows, the people in every one of those rows must approve it.
 - There are only three possible decisions: **approved / rejected / postponed (write the date you will look at it again)**. If you reject it, still give the requester a reason.
 - On a large project, a CCB (Change Control Board) reviews changes together on a regular schedule. On a small project, one decision maker is enough.
 - "In writing" means an email, an approval in a system, a signature, or a confirmation in the minutes that names the person. If all you have is an "OK" in a chat, follow it up with a confirmation email.
@@ -119,16 +120,18 @@ To use the emergency route, meet all of these:
 - You change only what you must to stop the damage, and nothing else goes in with it
 - You know how to go back if it goes wrong
 
-Afterwards, complete the request, the impact assessment and the written confirmation within the agreed time (for example 24 hours, a rule of thumb). If the assessment shows that the impact is bigger than you thought, decide again: keep it, modify it or go back.
+Afterward, complete the request, the impact assessment and the written confirmation within the agreed time (for example 24 hours, a rule of thumb). If the assessment shows that the impact is bigger than you thought, decide again: keep it, modify it or go back.
 
 "The customer is pushing" or "we have to make the date" is not an emergency change. It is a normal change with faster approval.
+
+**Rolling software back to the previous version**: if the conditions were approved before the release, act as soon as they are met, with no second approval. This does not cover restoring data from a backup, which still needs a person to say so. See [Release a version and be able to roll back](../../software/how-to/release-and-rollback.md). For a case the plan does not cover, the incident lead decides on the spot and writes down the reason.
 
 ## When the customer asks for a change verbally { #verbal }
 
 Do not agree on the spot, and do not refuse on the spot.
 
 1. **Repeat it back**: "You'd like us to change A to B. Is that correct?" For more wording, see [Clarifying and pushing back](../reference/english-phrases.md#clarifying-and-pushing-back) in the English phrases for customer communication. For the whole conversation and the email that asks for approval, see [The customer casually says "add one small feature"](../../english/customer-change-request.md).
-2. **Give a time for your answer**: "We'll assess the time and cost and get back to you by noon on Thursday."
+2. **Give a time for your answer**: "We'll assess the time and cost and get back to you by noon on Thursday." If the customer is in another time zone, say whose time you mean.
 3. **Send a confirmation email the same day**, with the owners on both sides copied:
 
     > In today's meeting you mentioned that you would like to change "A" to "B". We are assessing the impact on dates, cost and validation, and will reply by noon on Thursday. **Until we have written confirmation, we will continue with the current version, Rev.A.** If we have misunderstood, please let us know by 18:00 today.
@@ -143,7 +146,7 @@ No reply to your email does not mean yes. Follow up. Until there is a decision, 
 
 ## The baseline and the change log
 
-- **There is only one baseline**, with a version number and a date. When a change closes, raise the version. Keep the old version; do not overwrite it.
+- **There is only one baseline**, with a version number and a date. When an approved change reaches its effective point, raise the version. Keep the old version; do not overwrite it.
 - The schedule works the same way. A delay changes only the **forecast date**. The baseline date changes only after a change is approved. Otherwise you are "on plan" every week, and nobody can see how late you are.
 - **The change log** has one row per change, and **rejected and postponed changes are recorded too**. When someone brings the idea up again two months later, you can find out why it was not done. For the columns, see the [change request template](../reference/templates/change-request.md#change-log).
 - Go through the open changes in the weekly meeting, and put the total impact in days and money into the weekly report. Each change looks small on its own. You see the size only when you add them up.
@@ -168,13 +171,12 @@ Changes that nobody charges for eat the margin (see [The cost structure of an eq
 
 The [change request template page](../reference/templates/change-request.md#example) has two completed requests, written through all five steps to the close:
 
-- **Hardware, CR-004**: on the Falcon line, the customer asks verbally to move a screw hole on the mid-frame 1.5 mm inward. FAT stays the same, the buffer drops from 3 days to 1, and it costs an extra 31,000 yuan.
-- **Software, CR-006**: on Kestrel, a beta user wants one more column in the exported CSV. It takes only 2 days, but it changes an external interface, so it goes through change control.
+- **Hardware, CR-004**: on the Falcon line (a fictional automation line), the customer asks verbally to move a screw hole on the mid-frame 1.5 mm inward. FAT stays the same, the buffer drops from 3 days to 1, and it costs an extra RMB 31,000.
+- **Software, CR-006**: for Kestrel (a fictional small desktop app that shows what AI coding agents cost), a beta user wants one more column in the exported CSV. It takes only 2 days, but it changes an external interface, so it goes through change control.
 
 ## Common traps
 
-- **Assessing only your own part**: Mechanical says "one hole, half a day", and forgets the program, the AOI template and the revalidation.
-- **Approved, but nobody was told**: the supplier is still machining to the old drawing.
+- **Assessing only your own part**: The mechanical engineer says "one hole, half a day", and forgets the program, the AOI (automated optical inspection) template and the revalidation.
 - **Five changes in one request**: one is rejected and all of them get stuck. If they can be approved separately, write them separately.
 
 ## Check yourself

@@ -16,7 +16,7 @@
 | Destructive 是否破坏性 | 决定先后顺序 | Y |
 | Station Hours 机时 | 样机数 × 时长 ×（1 + 重测率） | 22 |
 | Plan / Actual 计划与实际 | 开始和完成日期 | 03-04 / 03-05 |
-| Result 结果 | Pass / Fail / Pending / Waived | Fail 1/20 |
+| Result 结果 | Pass / Fail / Pending / Waived（客户书面同意不测） | Fail 1/20 |
 | Bug ID 关联问题 | fail 必填 | BUG-031 |
 
 ## 2. 缺陷台账
@@ -35,7 +35,7 @@
 | Why Not Detected 为什么没早发现 | | 上一阶段样机没有覆盖公差下限 |
 | Fix Version 对策版本 | | HW 2.2 |
 | Regression 回归结果 | 样本量和结果 | 20/20 pass |
-| Status 状态 | Open / Analyzing / Verifying / Closed / Waived | Closed |
+| Status 状态 | Open / Analyzing / Verifying / Closed / Won't Fix（不修，客户书面接受） | Closed |
 | Evidence 关闭证据 | 报告或数据链接 | 回归报告 |
 
 ## 3. 分级标准

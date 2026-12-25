@@ -1,0 +1,17 @@
+id: q081
+source_sha: 4f9391e3d231
+source_answer: [B]
+stem: In a meeting, the customer says your station layout "is not feasible" without explaining why. Which reply is best?
+options:
+  A: '"Understood. We''ll drop this layout and send you a new proposal with fewer stations by Friday."'
+  B: '"What''s your main concern with it? Once we know, we can come back with an alternative."'
+  C: '"We''ve run this layout on two other lines at 600 units an hour, so I''m confident it will work here too."'
+  D: '"Let me walk you through the layout again, station by station, so you can see how the parts move."'
+explanation: >-
+  The customer gave only a conclusion, not a reason. First ask what the main concern is (cycle time, cost or floor
+  space), then come back with an alternative. That way you change the right thing. A throws out the whole layout without
+  knowing what is wrong with it. The new proposal may well have the same problem, and the Friday date is a promise with
+  nothing behind it. C argues back by pointing to other lines. The floor space and cycle time on this line may be
+  different, and the customer will feel that you are not listening. D assumes that the customer did not understand.
+  Explaining it again will not bring out the real concern.
+followup: 'They answer: "Floor space." What do you ask next?'

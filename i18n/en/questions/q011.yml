@@ -1,0 +1,20 @@
+id: q011
+source_sha: 4a1e12223865
+source_answer: [C]
+stem: >-
+  Rank by the AP (action priority) table in the AIAG-VDA FMEA handbook (2019). A PFMEA has two failure modes. Mode 1 has
+  S = 9, O = 2, D = 2 (RPN 36). Mode 2 has S = 4, O = 6, D = 6 (RPN 144). You only have the resources for one at a time.
+  Which one do you handle first?
+options:
+  A: Mode 1. S = 9 means safety or regulations, so it comes first no matter how low O and D are
+  B: Mode 1. Both have a medium AP, and at the same level the higher severity comes first
+  C: Mode 2. In the AP table, mode 2 is medium and mode 1 is low, so handle mode 2 first
+  D: Put both on the watch list. Improvement is scheduled only when the AP reaches "high", and neither of the two does
+explanation: >-
+  In the 2019 AP table, mode 1 (S9/O2/D2) is low and mode 2 (S4/O6/D6) is medium, so handle mode 2 first. A is the older
+  practice, "S of 9–10 always comes first". The question tells you to rank by the AP table, so it does not apply here. B
+  is wrong because mode 1 is low in the table, not medium, so the two are not at the same level. D is wrong because a
+  medium AP should also get an improvement action, and if you take none, you must write down why the current controls
+  are good enough. You cannot ignore mode 1 either. Confirm that the low O and D scores rest on evidence and that the
+  current controls really work.
+followup: What do you do if the customer asks you to rank by the older RPN plus severity rule?

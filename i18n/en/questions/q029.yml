@@ -1,0 +1,20 @@
+id: q029
+source_sha: ffd49df0b205
+source_answer: [A]
+stem: >-
+  The customer questions your quote: your labor cost per unit is 20% higher than a competitor's. They want an answer
+  next week. How do you respond?
+options:
+  A: Break the cost down into UPH, headcount, yield assumption and test time, find out where the gap comes from, then offer a cost-down roadmap
+  B: Quote again with the 20% cut to keep the order, and at the same time start a project to raise UPH and reduce headcount, to win back the profit you gave up
+  C: Ask the customer for the competitor's detailed quote, compare it line by line, and bring every item that is higher down to the competitor's level
+  D: Explain that your quality and delivery are more stable, so the labor price stays the same, and that the cost breakdown is internal information
+explanation: >-
+  Labor cost is a calculation: UPH, headcount, yield assumption and test time. If any of them differs, a gap opens. Only
+  the breakdown tells you whether your assumptions are conservative or your efficiency is really lower. Then you can
+  offer a roadmap, for example more automation and a higher UPH target in mass production. B is the most common trap.
+  You give up margin with nothing to base it on, and whether you ever win the profit back is pure luck. C is wrong
+  because the customer usually cannot share a competitor's details, and copying the competitor's price does not mean
+  that you can deliver at it. D is wrong because the customer asked where the gap comes from and you did not answer. It
+  only makes the quote look padded.
+followup: How did you arrive at the UPH and yield assumptions in your quote?

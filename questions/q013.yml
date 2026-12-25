@@ -3,19 +3,20 @@ dim: quality
 type: single
 difficulty: 基础
 lang: zh
-stem: 客户要求提交 PPAP Level 3。下面哪个说法正确？
+stem: 客户要求按 PPAP Level 3 提交。下面哪种交法正确？
 options:
-  A: 只交 PSW
-  B: 交 PSW 加产品样件，并把完整的支持资料提交给客户
-  C: 所有资料留在供应商处，客户要的时候再提供
-  D: 和 Level 5 一样，客户要来现场审核
+  A: 只交 PSW（零件提交保证书），其余资料留在供应商处备查
+  B: 交 PSW 和产品样件，再挑一部分支持资料提交给客户
+  C: PSW、样件和完整资料都备在供应商现场，请客户来审
+  D: 交 PSW 和产品样件，完整的支持资料也一起提交给客户
 answer:
-- B
-explanation: Level 3：PSW 加产品样件，完整支持资料提交给客户。Level 1 只交 PSW；Level 5 是资料和样件在供应商现场供审核。
-followup: PPAP 18 个要素里，最常被客户打回来的是哪一项？
+- D
+explanation: Level 3 是 PSW 加产品样件，再加完整的支持资料，全部提交给客户。A 是 Level 1，只交 PSW。B 是 Level 2，样件要交，但支持资料只交一部分；按它准备，客户会以资料不全退回。C 是 Level 5，资料同样要完整，区别是放在供应商的制造现场，由客户来审。容易混的是 3 和 5：资料一样全，差在交过去还是人过来。
+followup: Level 3 这一整套资料里，你最担心哪一项被打回来？为什么？
 standards:
 - AIAG PPAP
 pages:
 - hardware/reference/quality-tools.md
+- core/reference/glossary.md
 source: notion
 status: 已校验

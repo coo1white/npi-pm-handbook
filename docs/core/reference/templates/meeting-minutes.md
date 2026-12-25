@@ -3,10 +3,10 @@
 会后 2 小时内发出。上半页是空白模板，下半页是[填好的英文客户版](#example)。会怎么开，见[主持英文客户会议](../../how-to/english-customer-meeting.md)。
 
 ```markdown
-Subject: [Falcon] Weekly Review Minutes — YYYY-MM-DD
+Subject: [项目名] Weekly Review Minutes — YYYY-MM-DD
 
-Attendees: 
-Absent: 
+- Attendees: 
+- Absent: 
 
 ## 1. Decisions 决定事项（会上已定，写明谁同意）
 1.
@@ -45,7 +45,7 @@ This does not apply to section 2. Those items need your written reply.
 
 > **Subject: [Falcon] Weekly Review Minutes, Aug 7, 2026: 2 items need your approval**
 >
-> **Attendees:** Dana (Customer A), Ken (Factory F), Li Wei and [your name] (Equipment Supplier T)
+> **Attendees:** Dana (Customer A), Ken (CM F), Li Wei and [your name] (Equipment Maker T)
 >
 > **Absent:** None
 >
@@ -69,7 +69,7 @@ This does not apply to section 2. Those items need your written reply.
 > |---|---|---|---|---|
 > | 1 | Send the MES interface document | Ken | Mon, Aug 10, 17:00 | Open |
 > | 2 | Install the booster valve (in stock locally, takes half a day) | Li Wei | Mon, Aug 10, 18:00 | Waiting for P1 |
-> | 3 | Finish debugging the last 3 stations | Li Wei | Mon, Aug 10, 18:00 | Open |
+> | 3 | Finish debugging the last 3 stations | Li Wei | Tue, Aug 11, 12:00 | Waiting for action 2 |
 > | 4 | Confirm that 5,000 real parts will be on site by Aug 11 | Ken | Mon, Aug 10, 12:00 | Open |
 >
 > **4. Discussion notes**

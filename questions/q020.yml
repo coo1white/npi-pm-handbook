@@ -3,17 +3,18 @@ dim: comms
 type: single
 difficulty: 基础
 lang: en
-stem: A supplier has missed the delivery date 3 times. You write to their account manager. Which opening is best?
+stem: A supplier has missed the delivery date 3 times in 4 weeks. Each time they promised a new date and missed it again. Your PVT build is on Dec 15. You write to their account manager. Which opening is best?
 options:
-  A: '"This is unacceptable. If you miss again, we will stop all business with you."'
-  B: '"We have seen 3 missed commitments in the last 4 weeks (dates attached). This puts our PVT build on Dec 15 at risk. I need a recovery plan with daily quantities by Wednesday, and I would like a call with your operations lead this week."'
-  C: '"Hi, just checking if there is any update on the delivery? Thanks!"'
-  D: '"We understand you are busy, but please try to deliver as soon as possible."'
+  A: '"You have missed three dates in four weeks (list attached), and our Dec 15 PVT build is now at risk. Please send a recovery plan with daily quantities by Wednesday."'
+  B: '"This is the third miss in four weeks, and it is unacceptable. If the parts are late again, we will move this business to another supplier and review all open orders."'
+  C: '"Just following up on the delivery below. We know your team is very busy, but could you please ship as soon as possible and let us know when you have an update?"'
+  D: '"We need these parts for our PVT build on Dec 15. Please reply today to confirm that you can meet the new delivery date, so that we can keep our build on schedule."'
 answer:
-- B
-explanation: 升级邮件的结构：事实、影响、要求、截止时间。
+- A
+explanation: 升级邮件要有四样：事实（几次、哪几天）、对你的影响、具体要求、截止时间。对方拿到就知道要交什么。B 错在只有威胁没有要求，对方会先防守，你还是拿不到计划；停止合作这种话也不是一封邮件该先抛的。C 错在语气太软，没写影响和期限，和前三次催货没有区别。D 错在又要一个口头日期：前三次承诺都没兑现，第四次同样不可信，要的应该是能按天核对的恢复计划。
 followup: 如果对方还是不回，下一步升级给谁？
 pages:
+- english/supplier-delay.md
 - core/reference/english-phrases.md
 source: notion
 status: 已校验

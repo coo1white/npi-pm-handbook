@@ -5,13 +5,13 @@ difficulty: 基础
 lang: zh
 stem: 你需要把进度压缩 1 周。下面哪种做法的质量风险最大？
 options:
-  A: 赶工（crashing）：加资源，比如加班、多开一条线
-  B: 快速跟进（fast tracking）：DVT 的可靠性测试还没做完，就先开始 PVT
-  C: 提前下物料订单
-  D: FA 多派人手，并行分析
+  A: 赶工（crashing）：多租两台试验箱，把 DVT 可靠性样品分批同时测
+  B: 提前下单：设计冻结前先订长交期料，改版的话这批料就报废
+  C: 快速跟进（fast tracking）：DVT 可靠性测试没做完，就先开始 PVT
+  D: 加派 FA 人手：两个失效问题分给两组人同时分析，每天对一次结论
 answer:
-- B
-explanation: 快速跟进（阶段重叠）质量风险最大；提前下料是成本风险。读题要读到限定词「质量风险」。
+- C
+explanation: 选 C。可靠性结果还没出来就开始 PVT，万一测试不过，PVT 是在有问题的设计上做的，做出来的产品和验证数据都可能作废，缺陷也更容易流到量产。A 该测的一项没少，多花的是设备钱。B 的风险是改版后料报废，赔的是钱，属于成本风险。D 只是多用人，分析步骤没有省。这四种都能省时间，题目问的是「质量风险」，读题要读到这个限定词。
 followup: 你做过阶段重叠吗？怎么控制风险的？
 standards:
 - PMBOK
@@ -19,5 +19,6 @@ standards:
 pages:
 - core/how-to/build-schedule.md
 - hardware/explanation/npi-phases.md
+- core/explanation/stage-gates.md
 source: notion
 status: 已校验

@@ -22,6 +22,6 @@ hide:
 
 - 想直接看题和答案：[全部题目](all.md)
 - 习惯用 Anki：[下载卡组](../practice/index.md)（可选，网页复习已经包含同样的内容）
-- 还没核对过的题会标着「待校验」；没有标记的都核对过：答案唯一、和手册页面一致、引用的标准存在。发现题目有错，点解析最后一行的「题目有错？」告诉我们
+- 题目由 AI 出题或改写，再由另一个 AI 独立核对过：答案唯一、和手册页面一致、引用的标准存在。**还没有从业者看过**。标着「AI 已核对」的是新题，维护者也还没看过；以后新加的题，核对之前会标着「待校验」。发现题目有错，点解析最后一行的「题目有错？」告诉我们
 - 想出题：每道题是 `questions/` 下的一个 YAML 文件，格式见 [贡献指南](https://github.com/coo1white/npi-pm-handbook/blob/main/CONTRIBUTING.md)
 - 复习排程用的是开源项目 [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)（MIT 许可）

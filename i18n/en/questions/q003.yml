@@ -1,0 +1,19 @@
+id: q003
+source_sha: 8e61951406a5
+source_answer: [B]
+stem: >-
+  A line has 3 stations with FPY of 98%, 97% and 99%. Defective units can be reworked and tested again. Which statement
+  about the RTY of the whole line is right?
+options:
+  A: About 98%. Take the average FPY of the three stations, which best represents the whole line
+  B: About 94.1%. Multiply the FPY of the three stations, and do not count units saved by rework
+  C: About 97%. The worst station decides the result for the whole line, just as the bottleneck decides the cycle time
+  D: It can be above 99.5%. Defective units can pass the test after rework, so they should be counted
+explanation: >-
+  B is right. RTY (rolled throughput yield, also called multi-station FPY) is the share of units that pass every station
+  the first time. It equals the FPY of all the stations multiplied together, 0.98 × 0.97 × 0.99 ≈ 94.1%. A is wrong to
+  use the average. A unit has to pass three stations in a row, and each station rejects some more, so the result is
+  always lower than the worst station. C borrows the method used for cycle time. The bottleneck station decides
+  capacity, not first pass yield. D describes final yield. Rework may bring that above 99.5%, but RTY is still about
+  94.1%. The gap between the two is the labor and capacity that rework uses up.
+followup: 'A unit that passes only after rework: does it count as a good unit in the quality rate of OEE? Why?'

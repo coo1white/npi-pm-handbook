@@ -1,0 +1,20 @@
+id: q158
+dim: comms
+type: single
+difficulty: 基础
+lang: en
+stem: 'On a call, the customer''s quality lead says how many pallets to hold from today''s shipment. The line is bad: you think you heard "fifteen", but it could be "fifty". The truck leaves in one hour, and the lead is already moving on to the next topic. What do you do?'
+options:
+  A: 'Hold fifty pallets, and once the truck has left, write to the lead: "We held fifty to be safe. Any extra can go tomorrow."'
+  B: Write "hold fifteen pallets" in the minutes, send them within two hours, and ask for corrections by end of day.
+  C: 'Cut in politely: "Sorry, just to make sure I got that right: hold fifteen pallets, one-five?"'
+  D: Let the lead finish, then ask your own team which number they heard, and go with the majority.
+answer:
+- C
+explanation: 数字没听清就当场复述确认，把 fifteen 拆成 one-five 再说一遍，几秒钟就能分清。打断一下不失礼，扣错货才麻烦。A 看着保险，其实是替客户做了决定，真要是 15 板，就有 35 板该发的货没发。B 的做法平时没错，但车一小时后就走，纪要两小时才到；而且没人更正，大家就会照着写错的数字做。D 问的是同样没听清的人，多数人听成什么，不等于客户说了什么。
+followup: The customer says "Yes, that's right" but still sounds unsure. What do you say next?
+pages:
+- core/how-to/english-customer-meeting.md
+- core/reference/english-phrases.md
+source: handbook
+status: AI 已核对

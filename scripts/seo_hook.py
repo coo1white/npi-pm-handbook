@@ -4,6 +4,9 @@
 - 译文互指（hreflang）和语言切换菜单：extra.alternate 里每种语言写了 `docs_dir`，那边有同路径的 .md 就算有译文。
   构建时生成的页（全部题目）没有 .md，但题库钩子两站都跑、同名页两站都有，所以也算。没有译文的页不输出 hreflang，菜单回到那个语言的首页。x-default 指向 extra.alternate 的第一种语言（中文，内容源头）。
 - 页面标题：同一个站里重名的（如几个「案例」），带上所属栏目，直到不重名。只改 <title> 和 og:title，不改正文和导航。
+- front matter 写错、MkDocs 读不了时让构建失败：MkDocs 自己不报错，会把整段当正文印在页面上，title、hide 一起失效。
+- 模板和检查表的导航名省了「模板」「检查表」（栏目名里有），搜索结果里就和操作指南分不开，所以这些页的 <title> 用正文大标题。
+- 站内搜索：主题把 & 存成 &amp;，查询却是原样的 &，英文站搜「GR&R」一条都没有。构建完把索引里夹在字母中间的 &amp; 改回 &。
 - 收录：文件名以下划线开头的页（案例模板、情境模板）只给投稿的人复制，写 noindex，也不进 sitemap。
 - sitemap 的日期（lastmod）：正文最后一次进 main 的日期，从 git 历史取；MkDocs 自带的是构建日期，等于每次发布都说全站改过。
   取不到历史（没有 git，或 CI 默认的浅克隆）就不写日期。所以发布工作流的 checkout 要写 fetch-depth: 0。
@@ -15,6 +18,7 @@ from __future__ import annotations
 
 import collections
 import datetime
+import html
 import os
 import pathlib
 import re
@@ -23,6 +27,7 @@ import unicodedata
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 
+import yaml
 from markupsafe import Markup
 from mkdocs.exceptions import PluginError
 
@@ -40,6 +45,16 @@ CHECKBOX = re.compile(r"\s*- \[[ xX]\].*", re.S)   # 检查表里紧跟在小标
 CODE_HEADING = re.compile(r"^## (?:\d+\. )?(.+)$", re.M)
 SENTENCE_END = re.compile(r"[。！？]|(?<!e\.g)(?<!i\.e)(?<!vs)[.!?](?=\s)")
 CJK = r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]"
+
+FRONT_START = re.compile(r"\s*-{3,}[ \t]*\n")
+FRONT_END = re.compile(r"^(?:-{3}|\.{3})[ \t]*$", re.M)
+FRONT_KEY = re.compile(r"[a-z][a-z0-9_-]*[ \t]*(?::(?!//)|：)")
+FRONT_KEY_LOOSE = re.compile(r"[ \t]*(?:[A-Za-z][\w-]*[ \t]*(?::(?!//)|：)|[\w-]{1,12}[ \t]*:[ \t])")   # 紧跟在 --- 下一行时，大写、中文、前面有空格的也认
+KNOWN_KEY = re.compile(r"[ \t]*(?:title|description|hide|source|source_sha|template|search|tags|icon|status|date)[ \t]*[:：]", re.I)
+
+FORMS = re.compile(r"/(?:templates|checklists)/(?!index\.md$)")
+H1 = re.compile(r"<h1[^>]*>(.*?)(?:<a class=\"headerlink\".*?)?</h1>", re.S)
+AMP = re.compile(r"(?<=\w)&amp;(\w+)")
 
 _titles: dict[str, str] = {}   # src_uri → 不重名的标题，on_env 里算
 
@@ -136,10 +151,10 @@ def drop_lead_in(text: str) -> str:
     return text[:ends[-1]] if ends else text[:-1] + ("。" if text.endswith("：") or re.search(CJK, text) else ".")
 
 
-def describe(html: str, title: str) -> str:
+def describe(content: str, title: str) -> str:
     """从正文取描述。段落不够就用「标题：各节标题」（模板、检查表这类几乎没有正文的页，模板的各节在代码块里）。"""
     parser = _Prose()
-    parser.feed(html or "")
+    parser.feed(content or "")
     parser.close()
     out = ""
     for para in parser.paragraphs:
@@ -158,7 +173,10 @@ def describe(html: str, title: str) -> str:
 
 
 def plain_title(page) -> str:
-    return squash(Markup(str(page.meta.get("title") or page.title or "")).striptags())
+    title = page.meta.get("title") or page.title or ""
+    if FORMS.search(page.file.src_uri) and not page.meta.get("title") and (h1 := H1.search(page.content or "")):
+        title = h1[1]
+    return squash(Markup(str(title)).striptags())
 
 
 def unique_titles(pages) -> dict[str, str]:
@@ -176,6 +194,38 @@ def unique_titles(pages) -> dict[str, str]:
             return joined
         for uri in again:
             names[uri].append(parents[uri].pop(0))
+
+
+def front_matter_problem(text: str) -> str | None:
+    """MkDocs 没读出 front matter 的页，说出哪里写错了；开头只是画了条分隔线的返回 None。
+
+    看第一行（空行、注释不算）像不像「description: …」，分得清写坏的 front matter 和正文。
+    没有结尾的 ---，只认本站用得到的键：「step: 先断电」这样的正文上面也可以画一条线。
+    """
+    if not (start := FRONT_START.match(text)):
+        return None
+    end = FRONT_END.search(text, start.end())
+    block = text[start.end():end.start()] if end else text[start.end():].partition("\n\n")[0]
+    first = next((x for x in block.splitlines() if x.strip() and not x.startswith("#")), "")
+    key = KNOWN_KEY if not end else FRONT_KEY_LOOSE if block.partition("\n")[0].strip() else FRONT_KEY
+    if not key.match(first):
+        return None
+    if start[0].rstrip() != "---":
+        return "要从文件第一行开始，前面不能有空行或空格，横线正好三个"
+    if not end:
+        return "没有结尾，在最后一项下面加单独一行 ---"
+    line = ""
+    try:
+        data = yaml.safe_load(block)
+    except yaml.MarkedYAMLError as e:
+        mark = e.context_mark if "simple key" in (e.context or "") else e.problem_mark
+        line = f"第 {text.count(chr(10), 0, start.end()) + mark.line + 1} 行" if mark else ""
+    except Exception:  # noqa: BLE001  2026-02-30 这样的日期抛的是 ValueError，MkDocs 也一样咽下去
+        pass
+    else:
+        if not isinstance(data, dict):
+            return "每一项要写成「description: 内容」，用半角冒号，冒号后面空一格"
+    return f"{line}读不了。内容里有半角冒号加空格，或以 @ [ * & % 引号等符号开头，就整句加英文引号，如 description: \"问题关不掉: 五个原因\"；结尾是单独一行 ---"
 
 
 def for_contributors(uri: str) -> bool:
@@ -231,7 +281,14 @@ def on_template_context(context, template_name, config):
     return context
 
 
+def on_page_markdown(markdown, page, config, files):
+    if not page.meta and markdown.lstrip().startswith("---") and (why := front_matter_problem(page.file.content_string)):
+        raise PluginError(f"{page.file.src_uri}：front matter {why}。不改的话整段会印在页面上")
+
+
 def on_env(env, config, files):
+    # overrides/ 的模板只用过滤器，不调 Python 方法：Zensical 的模板引擎不认。它自带 split，MkDocs 的 Jinja 没有，这里补上
+    env.filters["split"] = str.split
     # 这时全站页面都渲染过了，标题齐了
     _titles.clear()
     _titles.update(unique_titles([f.page for f in files.documentation_pages() if f.page]))
@@ -280,3 +337,14 @@ def on_page_context(context, page, config, nav):
         "versions": versions if len(versions) > 1 else [],
     }
     return context
+
+
+def plain_amp(text: str) -> str:
+    """「GR&amp;R」→「GR&R」。改完会被浏览器当成别的字符的（&amp;copy → ©）不动。"""
+    return AMP.sub(lambda m: m[0] if html.unescape(f"&{m[1]}") != f"&{m[1]}" else f"&{m[1]}", text)
+
+
+def on_post_build(config):
+    path = pathlib.Path(config["site_dir"], "search", "search_index.json")
+    if path.exists():
+        path.write_text(plain_amp(path.read_text(encoding="utf-8")), encoding="utf-8")

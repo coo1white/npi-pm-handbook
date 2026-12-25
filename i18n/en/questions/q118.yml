@@ -1,0 +1,23 @@
+id: q118
+source_sha: 1497466e216b
+source_answer: [A]
+stem: >-
+  You are writing the product definition for a new desktop tool that tracks what AI agents cost. Who it is for, how cost
+  is calculated and what this version will not do are all written down. Only the acceptance criteria are left. A
+  developer hands you three: "cost calculation is accurate, startup is fast, no private data is leaked". They want to
+  start work with three AI agents today. What should you do first, before work starts?
+options:
+  A: 'Give each criterion a number, a test method and a data source: for example, which computer to test on, and how many seconds count as fast'
+  B: Start work on these three criteria first. When alpha gives real results, set the number for each criterion from what you measured
+  C: Have an agent look at similar tools and set the number and the test method for each criterion. Put them in the task cards and start right away
+  D: Add the features you want in the next version to the definition too. Each of the three agents takes one part, and all of them can start today
+explanation: >-
+  "Accurate" and "fast" cannot be used for acceptance. When another person tests, the conclusion changes. A is right.
+  With a number, a test method and a data source for each one, the agents know when they are done, and the reviewer can
+  check against them. B sets the numbers after the results are in, so the criteria will drift toward the results without
+  anyone noticing. C: how strict the criteria are is the PM's judgment, and the agent does not know how much error your
+  users can accept. You can have it look for gaps in read-only mode, but it cannot decide for you. D: the three criteria
+  still cannot be used for acceptance, and the reviewer gets even more to read.
+followup: >-
+  How would you rewrite "cost calculation is accurate" as an acceptance criterion? What would you write for the test
+  method and the data source?

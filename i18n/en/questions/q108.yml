@@ -1,0 +1,22 @@
+id: q108
+source_sha: 7c09b54967cb
+source_answer: [A]
+stem: >-
+  The first batch of the GA staged rollout went to 5% of users. Over 24 hours, the crash rate was 0.2% and there were no
+  data corruption reports, so no rollback condition was reached. But 3 users reported that one type of agent changed its
+  record format yesterday, and the cost of those sessions shows as 0. The previous version also shows 0 when it meets
+  the new format. The plan says to widen to 25% today. What do you do?
+options:
+  A: Pause the widening and release a patch. Go to 25% once the first batch has verified it, and write the reason in the rollout log
+  B: Widen to 25% as planned and fix it in parallel. The conditions were set before the release, so do not change the plan at the last minute when no rollback was triggered
+  C: Roll the first batch back to the previous version. Once reading the new format is fixed, start the rollout again from 5%
+  D: Stay at 5% and watch for another 48 hours. Fix it if 10 people report it; if not, widen as planned
+explanation: >-
+  No rollback condition was reached. That only means you do not have to go back. It does not mean you should widen. The
+  cause is clear and you can fix it, so pause first, verify the patch on the first batch, then widen, and write down why
+  you stopped. B: the conditions set before the release are the minimum. Even when they are met, a person still has to
+  say "go". Stopping here does not add a new condition at the last minute. You know that the amounts are wrong, and B
+  would show them to more people. C: the previous version cannot read the new format either, so after the rollback users
+  still see 0. D: you already know the cause. Another 48 hours will teach you nothing new, and the affected users keep
+  seeing wrong numbers.
+followup: The patch has gone out to the first batch. What data do you need to see before you dare to go to 25%?

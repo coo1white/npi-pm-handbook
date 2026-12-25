@@ -47,7 +47,7 @@ DIMS = {
 TYPES = {"single": "单选", "multi": "多选", "open": "开放题"}
 LEVELS = ["基础", "进阶", "压力"]
 LANGS = {"zh", "en"}
-STATUS = {"待校验", "已校验"}
+STATUS = {"待校验", "AI 已核对", "已校验"}
 SOURCES = {"notion", "handbook", "community"}
 STANDARDS = [
     "IPC-A-610", "J-STD-001", "IPC-7711/7721", "IPC-7095", "IPC-7525", "IPC-6012", "IPC/WHMA-A-620",
@@ -65,11 +65,13 @@ REPO = "https://github.com/coo1white/npi-pm-handbook"
 CHOICE_ONLY, OPEN_ONLY = ["options", "answer", "explanation"], ["reference"]
 REQUIRED = ["id", "dim", "type", "difficulty", "lang", "stem", "followup", "pages", "source", "status"]
 LISTS = {"answer", "pages", "standards"}
+LETTERS = "ABCDEF"
+OPTION_COUNT = {"single": (3, 4), "multi": (4, 6)}  # 每种题型最少、最多几个选项
 # 只认括号里的「（选 2 个）」：题干里的「挑选 3 个样品」不是在说答案数
-PICK_N = re.compile(r"[（(]\s*选\s*(\d+|[一二两三四])\s*[个项]")
-CN_NUM = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4}
+PICK_N = re.compile(r"[（(]\s*选\s*(\d+|[一二两三四五六])\s*[个项]")
+CN_NUM = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6}
 WORD_N = {"two": 2, "three": 3, "four": 4, "five": 5}
-SAYS = re.compile(r"\s*选 ?([A-D](?:[、和 ]*[A-D])*)(?=\s*(?:[，。、；：,.:;（(]|$))")  # 解析开头的「选 D，……」；「选 A 客户……」不算
+SAYS = re.compile(r"\s*选 ?([A-F](?:[、和与 ]*[A-F])*)(?=\s*(?:[，。、；：,.:;（(]|$))")  # 解析开头的「选 D，……」；「选 A 客户……」不算
 PICK_N_EN = re.compile(r"\b(?:choose|pick|select)\s+(\d+|" + "|".join(WORD_N) + r")\b", re.I)
 CJK = re.compile(r"[\u3000-\u9fff\uff00-\uffef]")  # 汉字和全角标点，英文译文里不该有
 TEXT_KEYS = ("stem", "options", "explanation", "reference", "followup")  # 要翻译的字段，其余都是元数据
@@ -81,11 +83,13 @@ ZH = SimpleNamespace(
     title="全部题目",
     intro="共 {n} 题，按维度排列，答案默认折叠。想计分、记错题，去 [在线做题](index.md)。",
     partial="",
-    warn_title="待校验",
-    warn="标着「待校验」的题由 AI 出题、还没有经过行业从业者逐题核对。",
+    warn_title="还没有从业者看过",
+    warn="题目由 AI 出题或改写，再由另一个 AI 独立核对过，还没有行业从业者逐题看过。",
+    warn_ai="标着「AI 已核对」的是新题，维护者也还没看过。",
+    warn_pending="标着「待校验」的连这一步也还没做。",
     report_hint="发现题目有错，展开那道题的答案，点最后一行的链接告诉我们。",
     toc_width=20, jump="跳到：", jump_item="[{label}](#{dim})（{n}）",
-    wrong="题目有错", wrong_links="[提 issue，题号已填好]({issue})，或 [看这道题的源文件]({file})", issue="question.md", source="questions",
+    wrong="题目有错", wrong_links="[给 {id} 提 issue]({issue})（题号已填好），或 [看 {id} 的源文件]({file})", issue="question.md", source="questions",
     fold="答案与要点", reference="参考答案要点", answer="答案", followup="面试官追问", followup_short="追问",
     standards="相关标准", see="（见 [行业标准速查](../hardware/reference/standards.md)）", pages="相关章节",
 )
@@ -105,7 +109,7 @@ EN_TEXT = SimpleNamespace(
            "english": "English, interviews", "ai": "AI servers", "software": "Software, AI"},
     types={"single": "Single answer", "multi": "Multiple answers", "open": "Open question"},
     levels={"基础": "Basic", "进阶": "Advanced", "压力": "High pressure"},
-    status={"待校验": "Not yet verified", "已校验": "Verified"},
+    status={"待校验": "Not yet verified", "AI 已核对": "Checked by AI", "已校验": "Verified"},
     decks={
         "npi": "NPI process and acceptance",
         "pm": "Schedule, cost, risk, SOPs and team",
@@ -118,12 +122,14 @@ EN_TEXT = SimpleNamespace(
     intro="{n} questions, grouped by topic. Click to show each answer. To keep score and track your mistakes, "
           "use the [online quiz](index.md).",
     partial="Questions not translated yet: {missing}. You can read them on the [Chinese site]({site}quiz/all/).",
-    warn_title="Not yet verified",
-    warn="Questions marked \"Not yet verified\" were written by AI and have not been checked one by one by people who "
-         "work in the industry.",
+    warn_title="Not yet reviewed by people in the industry",
+    warn="These questions were written or rewritten by AI, and a second AI then checked them. No one who works in the "
+         "industry has reviewed them one by one yet.",
+    warn_ai=" Questions marked \"Checked by AI\" are new, and the maintainer has not reviewed them either.",
+    warn_pending=" Questions marked \"Not yet verified\" have not had this second check either.",
     report_hint="Found a mistake? Open the answer to that question and use the links in the last line to tell us.",
     toc_width=28, jump="Jump to: ", jump_item="[{label}](#{dim}) ({n})",
-    wrong="Report a mistake", wrong_links="[open an issue with the question number filled in]({issue}), or [see the source file of this question]({file})",
+    wrong="Report a mistake", wrong_links="[open an issue for {id}]({issue}) (the number is already filled in), or [see the source file of {id}]({file})",
     issue="question-en.md", source="i18n/en/questions",
     fold="Answer and key points", reference="Model answer (key points)", answer="Answer", followup="Interviewer follow-up",
     followup_short="Follow-up",
@@ -236,8 +242,11 @@ def load() -> tuple[list[dict], list[str]]:
                 e(f"开放题不要写 {' / '.join(extra)}")
         elif q["type"] in TYPES:
             opts, ans = q.get("options") or {}, q.get("answer") or []
-            if list(opts) != ["A", "B", "C", "D"][: len(opts)] or len(opts) < 3:
-                e("options 要从 A 开始按顺序编号，3 到 4 个")
+            lo, hi = OPTION_COUNT[q["type"]]
+            if not lo <= len(opts) <= hi:
+                e(f"{TYPES[q['type']]}题要 {lo}–{hi} 个选项，现在有 {len(opts)} 个")
+            elif list(opts) != list(LETTERS[: len(opts)]):
+                e(f"options 要从 A 开始按顺序编号，中间不跳，现在是 {'、'.join(opts)}")
             if len({v.strip() for v in opts.values()}) < len(opts):
                 e("有两个选项一样")
             if "reference" in q:
@@ -246,13 +255,17 @@ def load() -> tuple[list[dict], list[str]]:
                 e("缺 explanation（要点）")
             if not ans or any(a not in opts for a in ans):
                 e(f"answer {ans} 不在选项里")
+            elif ans != sorted(ans):
+                e(f"answer 要按字母顺序写，现在是 {'、'.join(ans)}")
             if q["type"] == "single" and len(ans) != 1:
                 e("单选题 answer 只能有 1 个")
             if q["type"] == "multi" and len(ans) < 2:
                 e("多选题 answer 至少 2 个")
+            if q["type"] == "multi" and opts and set(ans) == set(opts):
+                e("多选题至少留 1 个错误选项")
             # 换了答案或选项顺序却忘了改解析，读者会看到两个答案
             m = SAYS.match(q.get("explanation") or "")
-            if m and sorted(re.findall("[A-D]", m.group(1))) != sorted(ans):
+            if m and sorted(re.findall(f"[{LETTERS}]", m.group(1))) != sorted(ans):
                 e(f"解析开头写「选 {m.group(1)}」，answer 是 {'、'.join(ans)}")
             m = PICK_N.search(q["stem"])
             if m and (CN_NUM.get(m.group(1)) or int(m.group(1))) != len(ans):
@@ -466,8 +479,8 @@ def indent(s: str) -> str:
 def toc_label(q: dict, width: int = ZH.toc_width) -> str:
     """目录里显示的名字：题号加题干开头。只写题号的话，一百多行目录看不出哪题是哪题。汉字算两格，侧栏一行放得下。"""
     text = re.sub(r"^(（[^）]{1,6}）|开放题：|Open question: |\(Choose [^)]*\) )", "", q["stem"].strip())
-    text = re.sub(r"[\"{}<>\\*_`\[\]]|(?<![A-Z])&|&(?![A-Z])", "", text)  # 这些字符会弄坏标题属性；GR&R 的 & 留着
-    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"\s+", " ", re.sub(r"[\"{}\\*_`\[\]]", "", text))  # 这些字符会弄坏标题属性
+    text = text.replace("<", "＜").replace(">", "＞")  # 删掉的话「良率 <90%」会变成「良率 90%」
     text = text[:1].upper() + text[1:]
     cut, used = "", 0
     for ch in text:
@@ -482,18 +495,18 @@ def toc_label(q: dict, width: int = ZH.toc_width) -> str:
 
 
 def to_markdown(qs: list[dict], t: SimpleNamespace = ZH, missing: int = 0) -> str:
-    pending = t.status["待校验"]
+    pending, checked = t.status["待校验"], t.status["AI 已核对"]
     groups = [(dim, label, group) for dim, label in t.dims.items() if (group := [q for q in qs if q["dim"] == dim])]
     out = [f"# {t.title}", "", t.intro.format(n=len(qs)), ""]
     if missing and t.partial:
         out += [t.partial.format(missing=missing, site=site_url()), ""]
     out += [t.report_hint, "", t.jump + " · ".join(t.jump_item.format(label=label, dim=dim, n=len(group)) for dim, label, group in groups), ""]
-    if any(q["status"] == pending for q in qs):
-        out += [f'!!! warning "{t.warn_title}"', f"    {t.warn}", ""]
+    warn = t.warn + (t.warn_ai if any(q["status"] == checked for q in qs) else "") + (t.warn_pending if any(q["status"] == pending for q in qs) else "")
+    out += [f'!!! warning "{t.warn_title}"', f"    {warn}", ""]
     for dim, label, group in groups:
         out += [f"## {label} {{ #{dim} }}", ""]
         for q in group:
-            tag = f"{t.types[q['type']]} · {q['difficulty']}" + (f" · {pending}" if q["status"] == pending else "")
+            tag = f"{t.types[q['type']]} · {q['difficulty']}" + (f" · {q['status']}" if q["status"] in (pending, checked) else "")
             out += [f"### {q['id']} {{ #{q['id']} data-toc-label=\"{toc_label(q, t.toc_width)}\" }}", "", f"<small>{tag}</small>", "", str(q["stem"]).strip(), ""]
             for k, v in (q.get("options") or {}).items():
                 out.append(f"- **{k}.** {v}")
@@ -511,7 +524,7 @@ def to_markdown(qs: list[dict], t: SimpleNamespace = ZH, missing: int = 0) -> st
             if q["pages"]:
                 out += ["", f"    **{t.pages}**{t.colon}{t.semi.join(link(p, t) for p in q['pages'])}"]
             out += ["", f"    **{t.wrong}**{t.colon}" + t.wrong_links.format(
-                issue=issue_url(t) + q['id'], file=f"{REPO}/blob/main/{t.source}/{q['id']}.yml"), ""]
+                id=q['id'], issue=issue_url(t) + q['id'], file=f"{REPO}/blob/main/{t.source}/{q['id']}.yml"), ""]
     return "\n".join(out)
 
 

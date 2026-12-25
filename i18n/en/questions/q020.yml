@@ -1,0 +1,20 @@
+id: q020
+source_sha: e3418a37d386
+source_answer: [A]
+stem: >-
+  A supplier has missed the delivery date 3 times in 4 weeks. Each time they promised a new date and missed it
+  again. Your PVT build is on Dec 15. You write to their account manager. Which opening is best?
+options:
+  A: '"You have missed three dates in four weeks (list attached), and our Dec 15 PVT build is now at risk. Please send a recovery plan with daily quantities by Wednesday."'
+  B: '"This is the third miss in four weeks, and it is unacceptable. If the parts are late again, we will move this business to another supplier and review all open orders."'
+  C: '"Just following up on the delivery below. We know your team is very busy, but could you please ship as soon as possible and let us know when you have an update?"'
+  D: '"We need these parts for our PVT build on Dec 15. Please reply today to confirm that you can meet the new delivery date, so that we can keep our build on schedule."'
+explanation: >-
+  An escalation email needs four things: the facts (how many times, which dates), the impact on you, a specific
+  request and a deadline. The supplier knows at once what you are asking for. B is wrong because it has a threat but no
+  request. The supplier will get defensive, and you still have no plan. Ending the business is also not something to
+  bring up first in an email like this. C is wrong because the tone is too soft, with no impact and no deadline. It
+  is no different from the last three reminders. D is wrong because it asks for one more promised date. The first
+  three promises were not kept, and a fourth is no more reliable. What you need is a recovery plan that you can
+  check day by day.
+followup: If they still do not reply, who do you escalate to next?

@@ -171,6 +171,8 @@ class Markdown(Case):
             "<p>## 行首多一个空格</p>": "标题",
             "<p># 行首多一个空格</p>": "标题",
             "<p># 5. 试产验证</p>": "标题",
+            "<p># 8D 报告</p>": "标题",
+            "<p># 5 个常见错误</p>": "标题",
             "<ol><li>一\n<p>说明。\n4. 四</p></li></ol>": "编号列表",
             "<p>表：\n| a | b |\n|---|---|\n| 1 | 2 |</p>": "表格",
             "<p>表：\na | b\n--- | ---\n1 | 2</p>": "表格",
@@ -193,6 +195,8 @@ class Markdown(Case):
             "<div>见 [模板](mil.md)</div>": "链接",
             "<p>见注[^1]</p>": "脚注",
             "<p>见注[^fmea-ap]</p>": "脚注",
+            "<p>见注[^gb-2010-9001]</p>": "脚注",             # 里面碰巧有 0-9、a-z，不是正则
+            "<p>见注[^data-zone]</p>": "脚注",
             "<nav><a>**粗** 的导航名</a></nav>": "加粗",
             "<title>写 `x` 的标题</title>": "行内代码",
             "<h2>用 <code>**</code> 加粗</h2><nav><a>说明 ** 加粗</a></nav>": "加粗",   # 只放过和标题一字不差的
@@ -204,9 +208,6 @@ class Markdown(Case):
             "<div><b>{{ count.cards }}</b><span>张</span></div>": "占位符",
             "<p>{{ count.cards }</p>": "占位符",
             "<p>{ count.cards }</p>": "占位符",
-            "<p>见注[^gb-2010-9001]</p>": "脚注",
-            "<p># 8D 报告怎么写</p>": "标题",
-            "<p># 5 个常见错误</p>": "标题",
             "<pre>x</pre><p>- [ ] 代码块后面</p>": "勾选列表",
         }.items():
             self.bad(html, f"没渲染（{kind}")
@@ -228,7 +229,7 @@ class Markdown(Case):
                      '<p><span class="twemoji"><svg><path/></svg></span> - 已完成</p>', "<p><svg></svg> - 图例</p>",
                      "<p>|偏差| ≤ 0.05 mm 才放行，|x| 是绝对值。</p>", "<p>|Δx| ≤ |Δy|</p>",
                      "<p>5**2 = 25，电话 138****5678</p>", "<p>匹配 docs/**/*.md 或 **/*.png 或 src/**</p>",
-                     "<p>The yield target is\n98. We hit it in March.</p>", "<p>正则 [^a-z] 和 [^\\d]</p>"):
+                     "<p>The yield target is\n98. We hit it in March.</p>", "<p>正则 [^a-z] 和 [^\\d]</p>", "<p>正则 [^0-9]、[^a-zA-Z0-9_] 和 [^0-9a-z.]</p>"):
             self.ok(html)
 
     def test_code_in_heading(self):
@@ -242,6 +243,30 @@ class Markdown(Case):
 
     def test_unclosed_code_is_reported(self):
         self.bad("<p><code>a</p><p>- [ ] 看不到了</p>", "没有闭合")
+
+
+class TableHeads(Case):
+    def row(self, *cells, tag="th"):
+        return "<table><thead><tr>" + "".join(f"<{tag}>{c}</{tag}>" for c in cells) + "</tr></thead><tbody><tr><td></td><td>1</td></tr></tbody></table>"
+
+    def test_empty(self):
+        for first in ("", " ", "&nbsp;", "\u200b", "<br>", "<strong></strong>", '<img src="/assets/x.png" alt="">',
+                      '<span class="twemoji"><svg><title>图</title><path/></svg></span>'):
+            self.bad(self.row(first, "网页", "Anki"), "表头有空格子：|  | 网页 | Anki |")
+        self.bad(self.row("项目", ""), "表头有空格子：| 项目 |  |")
+        self.bad(self.row("", ""), "表头有空格子：|  |  |")
+        self.bad("<table><tr><th></th><td>1</td></tr></table>", "表头有空格子")            # 竖着的表头
+        self.bad(self.row("甲", "乙") + self.row("", "丙"), "表头有空格子：|  | 丙 |")      # 只报有问题的那张
+
+    def test_good(self):
+        """正文里的空格子（留给人填的）、只有代码或带说明的图的表头，都不算。"""
+        for first in ("对比项", "#", "%", "<code>Cpk</code>", "<strong>项</strong>", '<img src="/assets/x.png" alt="图">',
+                      '<span aria-label="勾选"></span>'):
+            self.ok(self.row(first, "网页"))
+        self.ok(self.row("", "", tag="td"))
+        self.ok("<table><tr><th>甲<table><tr>乙<td></td></tr></table></th></tr></table>")   # 表里套表，不能崩
+        self.ok('<table><tr><th aria-label="勾选"></th></tr></table>')
+        self.ok("<table><tr><th>甲</th></tr></table><p></p><table><tr><td></td></tr></table>")
 
 
 class Main(Case):

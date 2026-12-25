@@ -1,0 +1,17 @@
+id: q030
+source_sha: 3b7fcd36e18d
+source_answer: [C]
+stem: >-
+  You need to shorten the schedule by 1 week. Which of these approaches carries the biggest quality risk?
+options:
+  A: Crashing. Rent two more test chambers and test the DVT reliability samples in parallel groups
+  B: Ordering early. Order long-lead parts before the design freeze, and scrap them if the design changes
+  C: Fast tracking. Start PVT first, and let the unfinished DVT reliability tests run alongside it
+  D: Adding FA people. Let two groups analyze two failures in parallel, and compare conclusions once a day
+explanation: >-
+  C is right. PVT starts before the reliability results are known. If the tests fail, PVT was run on a design with a
+  problem, so the units and the validation data may all be worthless, and defects are more likely to reach mass
+  production. A does every test it should; the extra cost is the equipment. The risk in B is scrapped parts after a
+  design change. You lose money, so it is a cost risk. D only uses more people and skips no analysis steps. All four
+  save time, but the question asks about "quality risk", so read it carefully enough to notice that word.
+followup: Have you ever overlapped two phases? How did you control the risk?

@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true   # 投稿用的模板，不进站内搜索
+---
+
 # 案例模板
 
 ```markdown

@@ -20,6 +20,7 @@
   python scripts/i18n_check.py -v                    # 同时列出还没翻译的中文页、题目、卡组
   python scripts/i18n_check.py --stamp i18n/en/x.md  # 翻译或同步完一页后，把原文当前版本写进 source_sha
                                                      # .yml 题目和 .tsv 卡组也一样
+                                                     # 会打印上次盖章以来中文改过的行：盖章只说明版本，译文跟没跟上要人逐行对
 
 报告三样：已翻译多少、还没翻译多少、哪些译文过期了（原文在翻译之后改过）。
 退出码非 0 只在三种情况：译文没写清译自哪里（缺 front matter、source 或 source_sha），对应的原文不存在，
@@ -28,9 +29,12 @@
 """
 from __future__ import annotations
 
+import difflib
 import hashlib
+import os
 import pathlib
 import re
+import subprocess
 import sys
 
 import yaml
@@ -50,8 +54,12 @@ SHA = re.compile(r"(?m)^#?source_sha:[ \t]*['\"]?([^'\"\s#]+)")
 
 
 def sha12(path: pathlib.Path) -> str:
+    return sha12_bytes(path.read_bytes())
+
+
+def sha12_bytes(data: bytes) -> str:
     # Windows 上签出的文件可能是 CRLF，内容没变就不该算过期
-    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12]
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()[:12]
 
 
 def recorded_sha(text: str) -> str | None:
@@ -85,6 +93,53 @@ def front_matter(text: str) -> dict | None:
     return meta
 
 
+def git(*args: str, data: bytes = b"") -> bytes:
+    """git 的输出；没装 git、不在仓库里或命令失败，返回空。"""
+    try:
+        run = subprocess.run(["git", "-C", str(ROOT), *args], input=data, capture_output=True)
+    except OSError:
+        return b""
+    return run.stdout if run.returncode == 0 else b""
+
+
+def committed(src: pathlib.Path, sha: str) -> str | None:
+    """git 历史里指纹是 sha 的那一版原文。合并提交里才出现的版本也找（-m）；文件挪过位置，之前的找不到。"""
+    raw = git("log", "--full-history", "-m", "--raw", "--no-abbrev", "--format=", "--", src.relative_to(ROOT).as_posix())
+    for blob in dict.fromkeys(b for line in raw.decode().splitlines() for b in line.split()[2:4] if b.strip("0")):
+        data = git("cat-file", "blob", blob)
+        if sha12_bytes(data) == sha:
+            return data.decode("utf-8", "replace")
+    return None
+
+
+def show_changes(src: pathlib.Path, old: str | None) -> None:
+    """盖章前后各是哪一版中文，差在哪几行。只提醒，不影响盖章和退出码。"""
+    if not old or old.lower() == sha12(src):
+        return  # 新译的页，或中文没变
+    before = committed(src, old.lower())
+    if before is None:
+        print(f"  找不到上次盖章时的中文（{old}）：没提交过、文件挪过位置，或仓库没拉全历史。列不出改了哪几行，请通读一遍对照")
+        return
+    a, b = before.splitlines(), src.read_text(encoding="utf-8").splitlines()
+    print("  上次盖章以来中文改过这些行（- 旧，+ 新，数字是行号，… 是没变的部分）。逐行看英文改了没有：")
+    for kind, i, i2, j, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if kind == "equal":
+            continue
+        old_lines, new_lines = a[i:i2], b[j:j2]
+        if len(old_lines) == len(new_lines):
+            old_lines, new_lines = zip(*map(around_change, old_lines, new_lines))
+        print("".join(f"  - {n}: {x}\n" for n, x in enumerate(old_lines, i + 1) if x.strip())
+              + "".join(f"  + {n}: {x}\n" for n, x in enumerate(new_lines, j + 1) if x.strip()), end="")
+
+
+def around_change(old: str, new: str, keep: int = 20) -> tuple[str, str]:
+    """中文一段就是一行，很长：只留从第一处到最后一处改动，前后各带 keep 个字。"""
+    head = len(os.path.commonprefix([old, new]))
+    tail = len(os.path.commonprefix([old[head:][::-1], new[head:][::-1]]))
+    start, end = (head - keep if head > keep else 0), (tail - keep if tail > keep else 0)
+    return tuple(("…" if start else "") + x[start:len(x) - end] + ("…" if end else "") for x in (old, new))
+
+
 def stamp_paired(path: pathlib.Path, where, src: pathlib.Path) -> int:
     if not src.is_file():
         print(f"{where}: 原文 {src.relative_to(ROOT)} 不存在，译文的文件名要和原文一样", file=sys.stderr)
@@ -107,6 +162,7 @@ def stamp_paired(path: pathlib.Path, where, src: pathlib.Path) -> int:
         text = re.sub(r"(?m)^(id:.*)$", lambda m: m.group(1) + "\n" + mark, body, count=1)
     path.write_text(text, encoding="utf-8")
     print(f"{where}: source_sha {old or '（无）'} → {new}（原文 {src.relative_to(ROOT)}）")
+    show_changes(src, old)
     return 0
 
 
@@ -138,6 +194,7 @@ def stamp(arg: str) -> int:
     path.write_text("---\n" + block + "---" + m.group(2) + text[m.end():], encoding="utf-8")
     old = meta.get("source_sha")
     print(f"{where}: source_sha {old or '（无）'} → {new}（原文 docs/{meta['source']}）")
+    show_changes(src, old)
     return 0
 
 

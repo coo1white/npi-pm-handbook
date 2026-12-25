@@ -3,16 +3,16 @@ dim: english
 type: single
 difficulty: 进阶
 lang: en
-stem: 'The customer asks: "Can you pull in the build by 1 week?" It is not possible as asked. Which reply is most professional?'
+stem: 'The customer asks: "Can you pull in the build by one week?" The only way to do that is to skip fixture validation. However, the pilot line could ship 50 units 4 days early. Which reply is most professional?'
 options:
-  A: '"No, it''s impossible."'
-  B: '"I understand the urgency. Pulling in by one week would mean skipping fixture validation, which puts yield at risk. What we can do is ship 50 units 4 days earlier from the pilot line. Would that work for you?"'
-  C: '"OK, we will try our best."'
-  D: '"It''s not my decision. Please ask my boss."'
+  A: '"A full week isn''t possible without skipping fixture validation, so we have to keep the original date. Sorry about that."'
+  B: '"We''ll do our best to pull it in by a week. I''ll push the team hard and let you know how it goes."'
+  C: '"A full week would mean skipping fixture validation. We can ship 50 units 4 days early instead. Would that work for you?"'
+  D: '"OK, we can pull it in by a week if we skip fixture validation. We''ll catch any yield issues during the build."'
 answer:
-- B
-explanation: 结构：理解需求 → 做不到的原因 → 能做到什么 → 问对方行不行。
-followup: Say it without notes.
+- C
+explanation: 顺序是：为什么做不到、能做到什么、问对方行不行，客户手里就有了一个能用的选择。A 理由讲清了，但明明能先出 50 台却没说，等于把门关上；B 听着积极，其实明知做不到还给了希望，到时候交不出来更伤信任；D 答应了日期，却把治具没验证的风险留给了生产，良率出问题时整批都要返工。
+followup: 'The customer replies: "50 units isn''t enough. We need at least 200." What do you say?'
 pages:
 - core/how-to/english-customer-meeting.md
 - core/reference/english-phrases.md

@@ -1,0 +1,19 @@
+id: q074
+source_sha: 919f3b883f16
+source_answer: [C]
+stem: >-
+  The project weekly report goes to the customer's management, who spend only one minute a week reading it. Which way of
+  writing it is best?
+options:
+  A: List this week's completed work and next week's plan by department, with an owner and the percent complete for every item, so that they can see the full picture
+  B: Open with the completed milestones and the highlights. Track risks internally, and put them in the report only once the action is decided, to keep the report short
+  C: Start with a one-sentence conclusion and a red, yellow or green status. Then list at most 3 key risks and the decisions you need from them. Put the details in an attachment
+  D: Paste in the full MIL, sorted by severity with the overdue items marked. The information is as complete as it can be, and they can pick out the issues they care about
+explanation: >-
+  Management reads for only one minute. They first want to know whether the project is healthy, and then where they need
+  to step in. So the status and the conclusion come first, the key issues are limited to 3, and the decisions you need
+  from them are listed separately. A is wrong because it is a list of activities. However detailed it is, they cannot
+  see whether the project is in danger. B is wrong because it hides risks until there is an action. By then it is often
+  too late, and the customer will feel that you kept something from them. D is wrong because it leaves the sorting to
+  the reader. The MIL is a tool for the working team, and the key points get lost in dozens of rows.
+followup: How do you define the criteria for yellow and red?

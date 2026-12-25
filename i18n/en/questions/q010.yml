@@ -1,0 +1,20 @@
+id: q010
+source_sha: 8d10dee87e6a
+source_answer: [B]
+stem: >-
+  Day 5 of the 8D. Root cause is still not confirmed: you have two hypotheses, and the DOE results are due Thursday.
+  1,200 pcs have been screened with 0 failures. The customer emails: "Any update?" Which reply is best?
+options:
+  A: '"We are still working on the root cause with the full team. Two hypotheses are open, and the tests need more time. We will update you as soon as we have a clear result."'
+  B: '"We don''t have the root cause yet. We''ve screened 1,200 pcs with no failures, and we''re testing two hypotheses. I''ll send you the results by 5 PM on Thursday, your time."'
+  C: '"Sorry for the delay. The root cause is most likely solder paste volume, so we are already adjusting the stencil. The full 8D report will follow early next week."'
+  D: '"We''ve screened 1,200 pcs with no failures, so your shipments are safe. The root cause isn''t confirmed yet. We''ll send you the complete 8D report once it is."'
+explanation: >-
+  Even without a conclusion, you can give the current status, the containment data, the hypotheses you are testing and
+  the time of the next update. The customer can take that straight to their own management. A is wrong because it has no
+  containment data and no date, so the customer has to ask again tomorrow. C is wrong because it calls an unverified
+  hypothesis "most likely" and already changes the stencil. If the DOE results point the other way, you have to take it
+  back, and your credibility suffers. D is wrong because it claims too much. The root cause is not confirmed, and 1,200
+  pcs screened with no failures does not mean that the shipments are safe. It also does not say when the next update
+  will come.
+followup: On Thursday, the DOE results rule out both hypotheses. What do you tell the customer?

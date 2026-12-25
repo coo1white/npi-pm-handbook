@@ -4,7 +4,7 @@ type: open
 difficulty: 进阶
 lang: en
 stem: 'Open question: In English, give a 1-minute weekly status update to the customer on a line that is behind schedule.'
-reference: 'Reference structure: overall status first ("We are one week behind on the SAT"); the reason in one sentence; what we are doing about it (actions, owners, dates); what we need from the customer (e.g. sample parts by Friday); the next milestone and when you will update them. Keep sentences short, give dates, avoid "maybe" and "try".'
+reference: 得分点（每点 1 分，满分 5 分）：① 第一句就说结论和新日期，如 “SAT will slip by one week, to the 18th.” ② 一句话讲原因，不甩锅，如 “The cause is a late delivery of the servo motors.” ③ 正在怎么追：动作、负责人、日期，如 “To recover, we've added a second shift. Our site lead will finish debugging by Friday.” ④ 需要客户做什么、什么时候要，如 “We need 200 sample parts from you by noon on Wednesday, factory time.” ⑤ 下次更新的时间，如 “I'll send you the next update on Thursday afternoon.” 全程短句，有数字、有日期。常见失分：先讲一大段过程，最后才说晚了一周；或者用 “we'll try our best” 代替动作和日期。
 followup: 'Now handle the customer''s follow-up: "Why didn''t you tell us earlier?"'
 pages:
 - core/how-to/english-customer-meeting.md

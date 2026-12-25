@@ -10,7 +10,7 @@
 数据先说：良率 98.6%，目标 99%	Yield is 98.6% against a target of 99%. The gap is mainly due to glue overflow after pressure holding.	english 进度汇报
 描述不良：2000 片里 12 片螺丝浮高	We found a screw that wasn't fully seated on 12 out of 2,000 units. That's 0.6%, all from station 2.	english 客户沟通
 围堵：已隔离可疑批次并全检	We've quarantined the suspect lot and are doing 100% inspection.	english 客户沟通
-根因（发生+流出）	The screwdriver bit was worn, so it slipped and didn't drive the screw all the way down. The machine didn't catch it because it only checked the final torque, not the torque curve.	english 客户沟通
+根因（发生+流出）	The screwdriver bit was worn, so it slipped and didn't drive the screw all the way down. The machine had no bit-life counter, so nobody knew the bit was due for a change.<br>The machine didn't catch it because it only checked the final torque, not the torque curve.	english 客户沟通
 对策：到 2 万次停机换批头，加判扭力曲线	We made two changes. The machine now stops at 20,000 cycles until the bit is changed. It also checks the torque curve on every screw.	english 客户沟通
 验证：对策后三天 5000 片零复发	After the fix, we ran 5,000 units over three days and didn't see the problem again.	english 客户沟通
 要客户决定，否则 FAT 延误	We need your decision, A or B, by noon on Friday, factory time. That's when we order the parts. If we don't have your decision by then, FAT will slip.	english 项目会议
@@ -24,7 +24,7 @@
 供应商延期：请书面确认新交期	Can you confirm the new delivery date in writing?	english 供应商与物料
 对供应商提两个要求：短期保这批，长期防再发	We need two things from you: a short-term fix to protect this build, and a long-term corrective action so it doesn't happen again.	english 供应商与物料
 周五前给不出确定日期就升级	If we don't have a firm date by noon on Friday, I'll ask your manager for help. I wanted you to hear it from me first.	english 供应商与物料
-良率掉了：一句话开场	Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units, including two pallets that already shipped.	english 客户沟通
+良率掉了：一句话开场	Here's the short version: yield dropped from 98.5% to 97.8% over two days. We found the cause, and the fix is in place. We're now checking all suspect units. Two pallets already shipped, and we'll check them at your site tomorrow.	english 客户沟通
 主动修正昨天的结论	I want to correct what we said yesterday. It wasn't operator error. Here's the evidence.	english 客户沟通
 流出原因：为什么没被挡住	Why it escaped: the machine only checked that the cycle finished. It didn't check that the torque went up.	english 客户沟通
 还没根因：承认，不猜	I don't have the root cause yet, and I don't want to guess.	english 客户沟通
@@ -58,3 +58,9 @@ PVT build 不动，但余量从 5 个工作日减到 2 个	Your PVT build still 
 念出来：1.2 万件	twelve thousand units（12,000；不是 one point two thousand）	english 速查
 良率从 95% 升到 98%，怎么说升了多少？	Yield is up 3 points, from 95% to 98%.	english 速查
 没听清是 15 还是 50	Is that fifteen or fifty? One-five or five-zero?	english 速查
+把 FAT 提前一周，怎么问？	Can we move the FAT date up by a week?<br>客户常说 pull in，意思一样：Can you pull in the build by a week?	english 进度汇报
+这件事先搁置，周四再谈	Let's park this for now and come back to it on Thursday.	english 项目会议
+问客户对这个方案最在意什么	What's your main concern with this option: the cost or the lead time?	english 客户沟通
+供应商要涨价：要一份书面明细，分材料、人工、运费	Please email me a cost breakdown today. How much of the increase is material, how much is labor, and how much is freight?	english 供应商与物料
+供应商逼你当场答应涨价：不答应，给答复时间	I can't agree to a new price on this call. I'll go over it with purchasing, and we'll reply by noon on Thursday.	english 供应商与物料
+把 6 月 14 日那批货和以后的价分开谈	Let's keep two things separate: the June 14 delivery, and the price for future orders.	english 供应商与物料

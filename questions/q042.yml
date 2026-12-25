@@ -3,15 +3,15 @@ dim: english
 type: single
 difficulty: 基础
 lang: en
-stem: 'In a meeting, the customer says: "Let''s take this offline." What do they mean?'
+stem: 'In a weekly call, two engineers start debating a sensor setting. The customer says: "Let''s take this offline." What do they mean?'
 options:
-  A: Disconnect the call
-  B: Discuss it separately after the meeting, with only the people involved
-  C: Post it on the online system
-  D: Cancel the action item
+  A: Drop the topic, because it isn't worth any more time
+  B: Stop using that sensor until the setting is agreed
+  C: Talk about it after the call, with just the people involved
+  D: Write it up in the minutes so everyone on the call can comment
 answer:
-- B
-explanation: take this offline = 会后找相关的人单独谈，不占大会的时间。会后要主动约时间并把结论发邮件。
+- C
+explanation: take this offline = 会后找相关的人单独谈，不占大会的时间。会后要主动约时间，并把结论用邮件发出来。A 不是不谈了，是换个时间谈，当成结束就会漏掉一个问题；B 是按字面理解：设备「下线」也叫 take offline，但这里 this 指的是这场讨论，不是传感器；D 让所有人都来评论，正好和「只找相关的人」相反。
 followup: 会后你第一封邮件怎么写？
 pages:
 - core/reference/english-phrases.md

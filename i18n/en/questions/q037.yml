@@ -1,0 +1,18 @@
+id: q037
+source_sha: 99b98a748e5e
+source_answer: [A]
+stem: >-
+  Your resume shows a gap of a few months, and the interviewer asks what you were doing. The facts: your last factory
+  closed down. While you looked for a job, you studied DFM and FACA, and you wrote two FACA practice reports based on
+  published cases. Which answer is best?
+options:
+  A: '"After the factory closed, I looked for NPI jobs and studied DFM and FACA. I also wrote two practice reports, and you can look at them right now."'
+  B: '"I was applying for jobs the whole time. The market is weak this year. I had a dozen or so interviews and two final rounds, but both positions were frozen."'
+  C: '"I had worked on projects for several years without a break and was tired, so I took some time to rest. I have recovered now and can start at any time."'
+  D: '"I was studying. I went through CAD, Minitab and Excel, and looked at PLCs too. I can tell you how far I got with each one."'
+explanation: >-
+  A gap is not a problem. Being unable to explain it is. A gives the reason in a few words, has a result to show on the
+  spot, and leads back to the job you are applying for. B is also true, but it only talks about waiting for an opening.
+  It does not say what you learned or produced. C: it is fine to mention rest, but you throw away the best evidence you
+  have. D lists a string of tools and goes off topic. The interviewer cannot tell what you could do with them in NPI.
+followup: '"These reports are based on published cases. How do you judge whether the root causes in them hold up?"'

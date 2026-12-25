@@ -1,0 +1,21 @@
+id: q025
+source_sha: d064412e6728
+source_answer: [C]
+stem: >-
+  The customer wants to bring MP (mass production) forward by 2 weeks and asks whether you can do it. You have not yet
+  assessed whether it is possible. How do you respond?
+options:
+  A: Say yes first, so that the customer can plan what comes next. Hold an internal meeting the same day and split the 2 weeks among the departments to cut
+  B: Tell the customer that the plan was confirmed long ago and that materials and people are arranged for the original date. It cannot be moved this time, so please prepare to that plan
+  C: First check how far you can shorten material lead times and validation, and how much capacity you can add. Then give the customer several options with cost and risk, and let them choose
+  D: Call all departments together today to sign a commitment to work overtime, and send the customer a new plan that is 2 weeks earlier, with a list of the owner in each department
+explanation: >-
+  Moving MP forward by 2 weeks may be possible, or only partly possible. That depends on how much you can shorten the
+  material lead times and the validation on the critical path, and how much capacity you can add. On the spot, first
+  say when you will answer. Then work it out, offer options with the cost and the risk in plain view, and let the
+  customer decide whether it is worth it. Change the plan only after the customer confirms in writing. A is wrong
+  because it promises first and looks for a way later. If you cannot do it, you have broken your word twice. B is
+  wrong because it refuses without any analysis. Shipping in batches or paying an expedite fee might solve the
+  customer's problem. D looks the most positive, but signatures and overtime do not shorten long-lead parts or
+  reliability tests. It is still a promise without an analysis.
+followup: The customer picks the most expensive option, but wants you to guarantee the full 2 weeks. How do you answer?

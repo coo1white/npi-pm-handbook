@@ -8,20 +8,20 @@
 
 | 编号 | 能力需求（来自 JD） | 覆盖页面 | 自测卡组 | 状态 |
 |---|---|---|---|---|
-| R1 | 自动化产线 NPI 全流程，独立负责新项目从导入到量产落地：设备架线、调试、验证、试产、量产爬坡 | `hardware/tutorial/01-kickoff.md`…`07-closeout.md`；`hardware/explanation/npi-phases.md`；`core/explanation/stage-gates.md`；`hardware/reference/checklists/buyoff.md`、`mp-readiness.md` | `npi.tsv` | ✅ |
-| R2 | 制定项目进度计划、管控节点、协调内外部资源，跟进落地与复盘 | `core/how-to/build-schedule.md`、`change-control.md`；`core/reference/templates/weekly-report.md`、`change-request.md`；`hardware/tutorial/07-closeout.md` | `pm.tsv` | ✅ |
-| R3 | 英文客户会议、需求对接、方案检讨与汇报；熟悉 A 客户项目体系 | `core/how-to/english-customer-meeting.md`；`core/reference/english-phrases.md`、`glossary.md`；`hardware/explanation/npi-phases.md`；`english/`（按情境的句型和常见错误） | `english.tsv` | ✅ |
+| R1 | 自动化产线 NPI 全流程，独立负责新项目从导入到量产落地：设备架线、调试、验证、试产、量产爬坡 | `hardware/tutorial/01-kickoff.md`…`07-closeout.md`；`hardware/explanation/npi-phases.md`；`core/explanation/stage-gates.md`；`hardware/how-to/run-buyoff-test.md`；`hardware/reference/checklists/buyoff.md`、`mp-readiness.md`；`hardware/reference/machine-safety.md`；`hardware/reference/templates/qa-list.md`、`compliance-matrix.md`、`buyoff-report.md` | `npi.tsv` | ✅ |
+| R2 | 制定项目进度计划、管控节点、协调内外部资源，跟进落地与复盘 | `core/how-to/build-schedule.md`、`change-control.md`、`take-over-project.md`；`core/reference/templates/schedule.md`、`weekly-report.md`、`change-request.md`；`hardware/tutorial/07-closeout.md`；`hardware/cases/ecn-mid-build.md` | `pm.tsv` | ✅ |
+| R3 | 英文客户会议、需求对接、方案检讨与汇报；熟悉 A 客户项目体系 | `core/how-to/english-customer-meeting.md`；`core/reference/english-phrases.md`、`glossary.md`；`core/reference/templates/meeting-minutes.md`、`weekly-report.md`（带英文例子）；`hardware/explanation/npi-phases.md`；`english/`（按情境的句型和常见错误） | `english.tsv` | ✅ |
 | R4 | MIL 问题攻坚：牵头跨部门攻克制程、设备、品质问题，落地改善对策 | `core/how-to/run-mil.md`；`core/reference/templates/mil.md`；`core/explanation/closed-loop.md` | `quality.tsv` | ✅ |
-| R5 | 现场不良、客诉异常做根因分析，独立输出 FACA 失效分析报告，推动闭环 | `core/how-to/write-faca.md`；`core/reference/templates/faca.md`；`core/explanation/root-cause-thinking.md`；`hardware/cases/fa-conclusion-overturned.md` | `quality.tsv` | ✅ |
+| R5 | 现场不良、客诉异常做根因分析，独立输出 FACA 失效分析报告，推动闭环 | `core/how-to/write-faca.md`；`core/reference/templates/faca.md`；`core/explanation/root-cause-thinking.md`；`hardware/cases/fa-conclusion-overturned.md`、`8d-rejected-twice.md` | `quality.tsv` | ✅ |
 | R6 | 技术方案检讨、可行性评估 | `hardware/tutorial/02-design-review.md`；`hardware/reference/checklists/tech-review.md` | `npi.tsv` | ✅ |
-| R7 | 项目成本分析与成本优化 | `hardware/how-to/cost-down.md`；`hardware/explanation/cost-structure.md` | `pm.tsv` | ✅ |
+| R7 | 项目成本分析与成本优化 | `hardware/how-to/cost-down.md`；`core/how-to/supplier-price-hike.md`；`hardware/explanation/cost-structure.md` | `pm.tsv` | ✅ |
 | R8 | DFM/DFA 可制造性分析，优化生产工艺，建立标准化作业流程 | `hardware/how-to/dfm-dfa-review.md`；`hardware/tutorial/02-design-review.md` | `npi.tsv` | ✅ |
 | R9 | 编制 SOP、量产风险报告等工程文档 | `hardware/how-to/write-sop.md`、`core/how-to/mass-production-risk-report.md`；`hardware/reference/templates/sop.md`、`core/reference/templates/risk-report.md` | `pm.tsv` | ✅ |
-| R10 | 现场异常处理、产线管控、优化制程、解决量产异常 | `hardware/how-to/handle-line-abnormality.md`；`hardware/tutorial/06-ramp.md`；`hardware/cases/yield-stuck-at-92.md`、`uph-gap-before-buyoff.md` | `quality.tsv` | ✅ |
-| R11 | 产线操作培训、人员培训、沉淀项目经验 | `core/how-to/team-and-training.md`；`hardware/cases/` | `pm.tsv` | 🟡 |
-| R12 | 小型团队统筹：日常管理、任务分配、进度复盘 | `core/how-to/team-and-training.md`；`core/explanation/humans-and-agents.md` | `pm.tsv` | 🟡 |
-| R13 | 工程报表：进度计划、工程报表、FACA 报告熟练制作 | `core/reference/templates/`（全部）；`hardware/reference/metrics.md` | `npi.tsv` | ✅ |
-| R18 | （来源：海外外派 NPI / 转产 PM 岗位 JD）产线转移（转产）与海外现场交付：基线冻结、拆机运输清关、复机对比验证、客户再认证、驻场与撤场移交 | `hardware/how-to/line-transfer.md`、`hardware/how-to/overseas-site-delivery.md`；`hardware/reference/checklists/line-transfer.md`；`hardware/cases/yield-drop-after-transfer.md`、`handover-after-site-exit.md`；`hardware/tutorial/04-install-sat.md` | `npi.tsv` `pm.tsv` | ✅ |
+| R10 | 现场异常处理、产线管控、优化制程、解决量产异常 | `hardware/how-to/handle-line-abnormality.md`；`hardware/reference/quality-tools.md`、`worked-examples.md`；`hardware/tutorial/06-ramp.md`；`hardware/cases/yield-stuck-at-92.md`、`uph-gap-before-buyoff.md` | `quality.tsv` | ✅ |
+| R11 | 产线操作培训、人员培训、沉淀项目经验 | `core/how-to/team-and-training.md`；`core/reference/templates/skill-matrix.md`；`hardware/tutorial/07-closeout.md`；`hardware/cases/` | `pm.tsv` | ✅ |
+| R12 | 小型团队统筹：日常管理、任务分配、进度复盘 | `core/how-to/team-and-training.md`；`core/reference/templates/skill-matrix.md`、`weekly-report.md`；`core/explanation/humans-and-agents.md` | `pm.tsv` | ✅ |
+| R13 | 工程报表：进度计划、工程报表、FACA 报告熟练制作 | `core/reference/templates/`（全部）；`hardware/reference/templates/build-daily-report.md`；`hardware/reference/metrics.md`、`worked-examples.md` | `npi.tsv` | ✅ |
+| R18 | （来源：海外外派 NPI / 转产 PM 岗位 JD）产线转移（转产）与海外现场交付：基线冻结、拆机运输清关、复机对比验证、客户再认证、驻场与撤场移交 | `hardware/how-to/line-transfer.md`、`overseas-site-delivery.md`、`plan-spare-parts.md`；`hardware/reference/checklists/line-transfer.md`；`hardware/reference/templates/transfer-schedule.md`、`site-daily-report.md`；`hardware/cases/yield-drop-after-transfer.md`、`handover-after-site-exit.md`、`used-machine-import.md`；`hardware/tutorial/04-install-sat.md` | `npi.tsv` `pm.tsv` | ✅ |
 | R19 | （来源：测试项目经理岗位 JD）测试项目统筹：测试排程与产能、测试 NRE、缺陷分级与闭环、产品不良与测试误判的区分、DFT / GR&R / 比对 | `hardware/how-to/manage-test-project.md`；`hardware/reference/templates/test-tracker.md`；`hardware/reference/quality-tools.md` | `npi.tsv` `quality.tsv` | ✅ |
 
 ## 软件线（来源：维护者用 AI 代理做软件产品的实践，脱敏）
@@ -31,13 +31,13 @@
 | 编号 | 能力需求 | 覆盖页面 | 自测卡组 | 状态 |
 |---|---|---|---|---|
 | S1 | 从一个想法定义出可交付的问题：用户、范围、验收标准、第一个阶段门 | `software/tutorial/index.md`、`software/tutorial/01-define.md`；`software/reference/product-definition-template.md`；`core/explanation/stage-gates.md` | `software.tsv` | 🟡 |
-| S2 | 把工作拆成 AI 代理能独立完成、人能快速验收的任务卡 | `software/how-to/write-agent-task-card.md`；`software/reference/task-card-template.md`；`software/tutorial/02-cards-and-lines.md` | `software.tsv` | 🟡 |
-| S3 | 组织多个代理并行开发（swarm）：分工、隔离、合并顺序、停手条件 | `software/how-to/run-a-swarm.md`；`software/tutorial/03-parallel.md`；`software/how-to/agent-permissions.md`；`core/explanation/humans-and-agents.md`；`software/cases/two-agents-one-file.md` | `software.tsv` | 🟡 |
-| S4 | 把 CI 当质量门：哪些检查挡合并、失败了谁处理 | `software/how-to/ci-as-quality-gate.md`；`software/tutorial/04-gate-and-merge.md`；`software/reference/pr-review-checklist.md` | `software.tsv` | 🟡 |
+| S2 | 把工作拆成 AI 代理能独立完成、人能快速验收的任务卡 | `software/how-to/write-agent-task-card.md`；`software/reference/task-card-template.md`、`handoff-template.md`；`software/tutorial/02-cards-and-lines.md` | `software.tsv` | 🟡 |
+| S3 | 组织多个代理并行开发（swarm）：分工、隔离、合并顺序、停手条件 | `software/how-to/prepare-repo.md`、`run-a-swarm.md`、`agent-permissions.md`、`control-agent-cost.md`；`software/tutorial/03-parallel.md`；`software/reference/handoff-template.md`；`core/explanation/humans-and-agents.md`；`software/cases/two-agents-one-file.md`、`injected-text-in-attachment.md` | `software.tsv` | 🟡 |
+| S4 | 把 CI 当质量门：哪些检查挡合并、失败了谁处理 | `software/how-to/ci-as-quality-gate.md`、`prepare-repo.md`；`software/tutorial/04-gate-and-merge.md`、`practice-review.md`；`software/reference/pr-review-checklist.md`、`ci-gate-examples.md` | `software.tsv` | 🟡 |
 | S5 | 判断能不能发布：发布就绪检查、回滚方案、带风险发布的书面通道 | `software/reference/release-readiness.md`；`software/tutorial/05-alpha-beta.md`、`software/tutorial/06-release.md`；`core/explanation/stage-gates.md` | `software.tsv` | 🟡 |
 | S6 | 理解代理时代的瓶颈在评审和判断，并从真实翻车里复盘 | `software/explanation/review-is-the-bottleneck.md`；`software/tutorial/07-retro.md`；`software/cases/stale-progress-report.md`、`two-agents-one-file.md`、`rule-in-five-places.md` | `software.tsv` | 🟡 |
 | S7 | 发布一个版本并能回滚：回滚条件发布前写好、不可逆改动拆开发、灰度放量 | `software/how-to/release-and-rollback.md`；`software/tutorial/06-release.md`；`software/reference/release-readiness.md`、`delivery-metrics.md`；`software/cases/two-agents-one-file.md` | `software.tsv` | 🟡 |
-| S8 | 处理线上故障：先止血（回滚）、30 分钟内通知、找变化点、复盘并写进检查 | `software/how-to/handle-incident.md`；`software/reference/delivery-metrics.md` | `software.tsv` | 🟡 |
+| S8 | 处理线上故障：先止血（回滚）、30 分钟内通知、找变化点、复盘并写进检查 | `software/how-to/handle-incident.md`；`software/reference/delivery-metrics.md`；`software/cases/injected-text-in-attachment.md` | `software.tsv` | 🟡 |
 | S9 | 管单仓多项目：一次改动一个文件夹、分阶段搬迁、公开文件夹单向发布、首次公开前扫完整历史 | `software/how-to/monorepo.md`；`software/reference/agents-md-template.md`、`pr-review-checklist.md`；`software/cases/rule-in-five-places.md` | `software.tsv` | 🟡 |
 | S10 | 进度报告可核对：汇报前取最新数据、数字带来源和时间、矛盾先核实 | `software/how-to/verifiable-progress-report.md`；`software/cases/stale-progress-report.md`；`core/reference/templates/weekly-report.md` | `software.tsv` | 🟡 |
 
@@ -45,13 +45,11 @@
 
 | 编号 | 需求 | 覆盖 | 状态 |
 |---|---|---|---|
-| R14 | 题库开源化：把维护者的 50 题题库搬进仓库，个人信息改写为通用题，继续扩充 | `questions/`（其中 49 道来自原题，其余是新出的；总题数不写在这里，网站首页构建时自动数）；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
+| R14 | 题库开源化：把维护者的 50 题题库搬进仓库，个人信息改写为通用题，继续扩充 | `questions/`（其中 49 道来自原题，其余是新出的；总题数不写在这里，网站首页构建时自动数）；练习「面试怎么答」；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
 | R15 | 用户在线做题，免费、免注册 | 练习「在线做题与复习」：按维度/难度/题型筛选、随机 10 题、错题本、即时解析和面试官追问、回链到手册章节、按维度的掌握度雷达图（加软件线后是七维） | ✅ |
-| R16 | 不装软件也能间隔复习 | 「今日复习」：题库 + 自测卡用 FSRS 排程，每天新卡数可调，连续学习天数，记录导出导入 | ✅ |
-| R17 | 题目质量可追踪 | 每题带「待校验 / 已校验」状态；issue 模板「题目勘误 / 出题」 | ✅ q001–q118 全部已校验；之后新增的题先标「待校验」，核对过再改 |
+| R16 | 不装软件也能间隔复习 | 「今日复习」：题库 + 自测卡用 FSRS 排程，每天新卡数可调，连续学习天数，记录导出导入；练习「入职前 4 周每日练习」 | ✅ |
+| R17 | 题目质量可追踪 | 每题带「待校验 / AI 已核对 / 已校验」状态；issue 模板「题目勘误 / 出题」 | ✅ 新增的题先标「待校验」，没写过它的 AI 独立核对后标「AI 已核对」，从业者或维护者看过才标「已校验」。q001–q118 标「已校验」是维护者 2026-12-22 同意的那一轮，也只有 AI 核对过，**还没有从业者看过**；现在是哪种看每道题的 `status` |
 
 ## 下一批（待排期）
 
-- R11/R12 补充：带教计划模板、技能矩阵（Skill Matrix）模板
-- 更多案例：客诉 8D 往返、设备 ECN 变更（操作指南已有 `core/how-to/change-control.md`，还缺案例）
 - 英文：一场完整 weekly review 的逐字示例

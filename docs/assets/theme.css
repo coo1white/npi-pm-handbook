@@ -10,6 +10,7 @@
   --hb-amber-ui: #b8700e;   /* 白底上的橙：图标、当前页下划线、标题前的竖条。--hb-amber 只用在深底上 */
   --hb-line: #e6e9ef;       /* 装饰细线：卡片、表格、分隔 */
   --hb-control: #808a99;    /* 可操作元素的边框：搜索框、步骤块、题目选项，对底色至少 3:1 */
+  --hb-weekend: #00000012;    /* 甘特图的周末竖条，由 mermaid-loader.js 引用 */
   --hb-ok: #2e7d32;         /* 检查表里已勾的对勾 */
   --hb-surface: #f6f7f9;
   --hb-radius: 12px;
@@ -46,6 +47,7 @@
     --hb-amber-ui: var(--hb-amber);
     --hb-line: #263040;
     --hb-control: #66758a;
+    --hb-weekend: hsla(var(--md-hue), 15%, 90%, .06);   /* 再亮，条上的字就不够 4.5:1 */
     --hb-ok: #66bb6a;
     --hb-surface: #171e27;
   }
@@ -63,6 +65,8 @@
 .md-search-result__link, .md-search-result__more > summary, .md-select__link { outline-offset: -2px; } /* 外层会裁切 */
 .md-search__input:focus-visible { outline: none !important; } /* 改由外框变色表示 */
 .md-search__form:focus-within { border-color: var(--md-accent-fg-color); }
+/* 用 Tab 往回走时，浏览器只把控件滚到窗口最上边，正好压在固定的顶栏下面。留出顶栏的高度 */
+.md-content :where(a, button, input, select, summary, [tabindex]) { scroll-margin-block: 3.6rem 1rem; }
 
 /* 顶栏：浅底、细分隔线，比整块色条安静 */
 .md-header, .md-tabs {

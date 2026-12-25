@@ -1,0 +1,17 @@
+id: q114
+source_sha: f4bc011deccd
+source_answer: [C]
+stem: Which of these progress reports is the most verifiable?
+options:
+  A: There are clearly more commits this week than last week, and the export feature is basically done (developer's weekly report, Thursday 14:10)
+  B: 23 new commits on the main branch this week (agent's local copy, not counting merge commits, counted Thursday 14:10)
+  C: 23 new commits on the main branch this week (remote main branch, not counting merge commits, fetched Thursday 14:10)
+  D: 23 new commits on the main branch this week (told by a developer, not counting merge commits, Thursday 14:10)
+explanation: >-
+  "Verifiable" means that other people can go back to the source and find the same number. For that you need all five
+  parts: what, value, definition, source and time. C has them all, and its source is one that everyone can open. A has a
+  source and a time, but no number that anyone can check, and "clearly" and "basically" mean different things to
+  different people. B seems to have all five parts, but the source is the agent's local copy. Other people cannot open
+  it, and 14:10 is only when the commits were counted, so the copy itself may have been fetched days ago. The source in
+  D is something a person said, so the reader does not know where to check it.
+followup: You follow the report, count on the remote main branch and get 21. Which items do you check first?

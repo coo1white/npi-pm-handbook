@@ -1,0 +1,23 @@
+id: q095
+source_sha: 91cd70740d2e
+source_answer: [B, C, D]
+stem: >-
+  Before you take the original line apart for a line transfer, you freeze its baseline. After the restart, you compare
+  the new line with it. Which of these should go into the baseline? (Choose 3)
+options:
+  A: Records of temperature, humidity, air pressure and voltage in the workshop of the new factory
+  B: Records of temperature, humidity, air pressure and voltage in the original workshop
+  C: Complete backups of the programs and parameters, with version numbers and checksums
+  D: Golden samples and limit samples, numbered and sealed, which travel with the equipment
+  E: The packing list and customs documents for the equipment, with every number checked against the real item
+explanation: >-
+  The baseline answers the question "what is different from before the move?" Once the line is taken apart, you can
+  never measure it again. B, the environment, is the easiest to miss, and it often has the biggest effect when you
+  move to a hot and humid region, where it affects both the glue and the vision lighting. C needs the checksums,
+  because only they can prove that the programs after the restart are exactly the same as before. With D, you measure
+  the same set of samples once in each place, and you know whether the inspection equipment has changed. A should also
+  be measured before the line is taken apart, but those are the conditions of the new factory, and you compare them
+  with the baseline. The baseline records only what the original line was like before it was taken apart. E is needed
+  too, but it is about shipping and customs. It proves that everything has arrived, not that the two lines perform the
+  same.
+followup: How many weeks of recent data would you put into the baseline? Why keep it by shift?

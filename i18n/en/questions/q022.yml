@@ -1,0 +1,21 @@
+id: q022
+source_sha: ac3499520457
+source_answer: [B]
+stem: >-
+  In the weekly meeting, the customer's SQE criticizes your factory's poor yield in front of the customer's own
+  management. You recognize the numbers: they are two weeks old. You remember that yield has improved recently, but you
+  do not have a new, checked report at hand. What do you do?
+options:
+  A: Say on the spot that the data is two weeks old, and give the latest yield you remember, so that the managers in the room see the improvement at once
+  B: Respond to the concern first and offer to check the data with the SQE right after the meeting. The same day, send the corrected data to everyone who attended
+  C: Do not respond in the meeting, to avoid an argument. Afterward, send the latest yield report to the SQE only, and ask them to switch to the new data before the next meeting
+  D: Apologize in the meeting and promise to improve. Afterward, have your boss contact the customer's management and explain that the data this SQE quoted was wrong
+explanation: >-
+  When you respond to the concern first, you show the managers in the room that you take it seriously, and you let the
+  SQE save face. Check the data the same day and send it to everyone who attended; only then is the wrong impression
+  really corrected. A is wrong because it embarrasses the SQE in public. Your own number has not been checked either,
+  and if it is wrong too, the situation is even harder to repair. C is wrong because silence in the meeting looks like
+  agreement, and the correction reaches only one person. Their management still remembers the old data. D is wrong
+  because the apology accepts something that nobody has verified. Then you go around the SQE to their bosses and offend
+  a person you have to work with every day.
+followup: Have you ever contradicted a customer on the spot? How did it turn out?

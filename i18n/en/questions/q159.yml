@@ -1,0 +1,23 @@
+id: q159
+source_sha: aeb4181c321b
+source_answer: [B]
+stem: >-
+  You are writing the weekly report for the customer. The baseline date for SAT is March 20. After this week's
+  replanning, the forecast is March 24, and the catch-up actions are already under way. The report has an agreed rule:
+  red when the forecast is later than the baseline; yellow only when the date can still be kept but the buffer is almost
+  used up. How do you fill in the milestone row?
+options:
+  A: 'Baseline changed to March 24, forecast March 24, green: the plan has been updated, so the weekly report simply follows the new plan'
+  B: Baseline stays at March 20, forecast March 24, red, with one sentence on why it is 4 days late and what you are doing to catch up
+  C: Baseline March 20, forecast also March 20, yellow, with the note "Risk of delay, catch-up actions already started"
+  D: "Baseline March 20, forecast March 24, yellow: the catch-up actions are already under way and the customer's build is not affected, so yellow fits better"
+explanation: >-
+  The baseline is the date that the customer confirmed, and you use it to measure the gap. The forecast is your honest
+  estimate today. Write both dates as they are, and the customer sees at a glance that you are 4 days late and how you
+  are catching up. A changes the baseline on your own authority, so the delay disappears from the table. When the
+  customer compares it with last week's report, the trust is gone. To change a baseline, you need a change request that
+  the customer has approved in writing. C writes March 20 although you know that it is March 24, so the color is too
+  mild as well, and the customer will arrange people for March 20. D has the right dates, but the color breaks the
+  agreed rule. Catching up does not mean that you have caught up, and managers who look only at the color will think
+  that the date can still be kept.
+followup: Next week you win back 2 days. How do you change this row? Does the color change?

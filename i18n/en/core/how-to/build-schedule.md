@@ -1,6 +1,6 @@
 ---
 source: core/how-to/build-schedule.md
-source_sha: e1aa732d4cfe
+source_sha: 1423efaecb6a
 ---
 
 # Build a project schedule
@@ -9,15 +9,15 @@ source_sha: e1aa732d4cfe
 
 ## Steps
 
-1. **Write down the customer's fixed dates first.** Assume that the customer's build dates (planned production runs) and mass-production date cannot move. From there, list the steps in reverse order: mass production ← trial run ← SAT (site acceptance test) ← shipping ← FAT (factory acceptance test) ← debug ← assembly ← all materials in ← purchase orders placed ← DR (design review).
+1. **Write down the customer's fixed dates first.** Assume that the customer's build dates (when a trial batch is made) and mass-production date cannot move. From there, list the steps in reverse order: mass production ← trial run ← SAT (site acceptance test) ← shipping ← FAT (factory acceptance test) ← debug ← assembly ← all materials in ← purchase orders placed ← DR (design review).
 2. **Build the WBS (Work Breakdown Structure).** Break the work down by phase → station → task, until each task is something "one person can finish within one week, and you can tell whether it is done".
 3. **Estimate durations, then plan forward once and backward once to find the critical path.** Mark the tasks that must come before each task. Planning forward from the start date gives the **earliest** day each task can start. Planning backward from the fixed date gives the **latest** day it must start. Latest minus earliest is the float (also called slack). The chain with the least float (usually 0) that runs from start to end is the critical path. **The PM (project manager) puts most of their attention on this chain.** For equipment projects it is often: long-lead parts (parts with a long delivery time) → assembly → debug → FAT. But work it out for every project; see the example below. If the forward plan ends later than the fixed date (negative float), the schedule does not work: shorten it first, or talk to the customer.
 4. **Add buffer.** Estimate each duration as the number of days the task normally takes. Do not spread spare time across every task. To see how much you can add, first plan forward with no buffer: the days left before the fixed date are the most you have. Put them in and calculate again. Buffer goes in two kinds of places only:
     - **At the end of the critical path**, right before a date you have promised to the customer, to protect that date.
     - **Where a side chain joins the critical path** (a feeding buffer), so that a late side chain does not hold up the main chain.
-5. **Set milestones.** Report only milestones to the customer (6–10 of them). Inside the team, track individual tasks.
+5. **Set milestones.** Report only milestones to the customer (6–10 of them, such as DR, long-lead parts ordered, all materials in, FAT, shipment, SAT, trial run start, mass production). Inside the team, track individual tasks.
 6. **Set a baseline.** After the customer confirms the schedule, save a version as the baseline. After that, compare the actuals against the baseline every week.
-7. **Update every week**: what was actually finished, the forecast finish, how many days of buffer are left, the reason for any gap, and the catch-up actions.
+7. **Update every week**: put what was actually finished, the forecast finish and the buffer days left in the schedule. The schedule has no column for the reason for a gap and the catch-up actions, so write those in the [weekly report](../reference/templates/weekly-report.md).
 
 !!! note "Why not spread the buffer, and how much to add"
     Buffer that is spread out gets used up. People feel they still have time and start only at the end (student syndrome). Work grows to fill the days you give it (Parkinson's law).
@@ -50,15 +50,21 @@ The fixed dates come from the [project background in the tutorial](../../hardwar
 
 - **Plan forward to fill in the left side**: earliest start = the latest "earliest finish" of all the tasks before it. E has to wait for both B (35) and D (30), so it is 35.
 - **Plan backward to fill in the right side**: go back from day 50. Latest finish = the earliest "latest start" of all the tasks after it. After A come B (15) and C (20), so take 15.
-- **Turn the numbers into dates**: in Excel, the start date is `=WORKDAY(start date, earliest start)` and the finish date is `=WORKDAY(start date, earliest finish-1)`. The project start date must be a working day. The third argument can be a list of holidays. For the whole sheet and its formulas, see the [project schedule template](../reference/templates/schedule.md).
+- **Turn the numbers into dates**: in Excel, a task's start date is `=WORKDAY(project start, earliest start)` and its finish date is `=WORKDAY(project start, earliest finish-1)`. The project start must be a working day. The third argument can be a list of holidays. For the whole sheet and its formulas, see the [project schedule template](../reference/templates/schedule.md).
 - **Read the result**: the critical path is A → B → E → F → G → H. C and D are the side chain. They **share** 5 days of float; they do not have 5 days each. These 5 days do the job of a feeding buffer. If the side chain is more than 5 days late in total, it becomes the critical path.
+
+This table has the detail of a master schedule, so one row can be longer than a week. In the working schedule, split tasks like A and C into pieces of one week or less. B is waiting time and cannot be split, so track these points instead: order placed, delivery date confirmed by the supplier, shipped, arrived.
+
+**Then go on to the next fixed dates**: start from the FAT finish date and calculate up to SAT in the same way, then from SAT up to mass production. Look at the buffer of each section on its own. In this example, the trial run takes all 10 days between SAT and mass production, so there is no buffer there. Write that in the risk list.
 
 **Then draw it.** The Gantt chart in a spreadsheet tool or in project software is fine. After FAT there is only one chain, so every item is on the critical path (red). Milestones count as the end of Friday, so the diamonds in the chart fall on the following Monday.
 
 ```mermaid
 gantt
+  accTitle: Gantt chart of the first Falcon line
+  accDescr: Work starts on May 11, 2026. Durations are in working days. The critical path (red bars) runs in this order: concept and DR 15 days, long-lead parts 20, final assembly 5, integration debug and pre-acceptance 5, buffer 3, FAT 2, packing and shipment 5, transport, installation and site debug 10, buffer 3, SAT 2, trial run 10. Two side tasks run at the same time as the long-lead parts: machined and standard parts 10 days, then pre-assembly and programming 5 days. Last comes ramp-up to full output, 30 days. Milestones: DR sign-off in week 3, FAT sign-off in week 10, SAT sign-off in week 14, mass production in week 16
   dateFormat  YYYY-MM-DD
-  axisFormat  %m-%d
+  axisFormat  %b %d
   excludes    weekends
   title First Falcon line (illustrative, only weekends excluded, not public holidays)
   section Concept
@@ -89,29 +95,57 @@ gantt
 China and Vietnam both celebrate the Lunar New Year, so suppliers in China and a site in Vietnam stop at almost the same time.
 
 - **Official days off**: in China, 4 days for Spring Festival, usually 8 or more days in a row, because some nearby weekend days become working days in exchange. In Vietnam, 5 days for Tết, and companies can choose how to arrange them[^2]. In 2027, China is off February 5–13, and civil servants in Vietnam are off February 4–10[^3].
-- **The real impact is longer than the official holiday**: many factories start winding down and stop taking new orders one to two weeks before it[^4]. So ask every supplier, freight forwarder and customs broker for four dates: last day to accept orders, last day to ship, first day back at work, and the day they are back to normal capacity.
-- **Do the math**: if the Falcon line started on 2027-01-04, the long-lead parts would fall between January 25 and February 19. Spring Festival in China takes 6 weekdays out of that. Two Sundays are make-up working days (January 31 and February 14), so the net loss is 4 days, and the 3-day buffer before FAT is not enough. If suppliers do not work the make-up days, or stop early, the loss is much bigger. Either pre-order before the DR, or change the date.
+- **The real impact is longer than the official holiday**: many factories start winding down one to two weeks before it, and some suppliers stop taking new orders[^4]. So ask every supplier, freight forwarder and customs broker for four dates: last day to accept orders, last day to ship, first day back at work, and the day they are back to normal capacity.
+- **Do the math**: if the Falcon line started on 2027-01-04, the long-lead parts would fall between January 25 and February 19. Spring Festival in China takes 6 weekdays out of that. Two Sundays are make-up working days (January 31 and February 14), so the net loss is 4 days, and the 3-day buffer before FAT is not enough. If suppliers do not work the make-up days, or stop early, the loss is even bigger. Either pre-order before the DR, or change the date.
 
 ## What to do when you are late
 
 1. First check whether the task is on the critical path. If not, use the float to absorb the delay. If it is later than the float allows, treat it as a critical-path delay.
-2. If it is on the critical path, first check whether the buffer is enough. If not, look at ways to catch up: **add resources** (more people, overtime, paying to expedite), **work in parallel** (overlap assembly and debug, debug some stations first; the price is possible rework), **reduce scope** (add non-critical features later; the customer must agree). After you shorten the schedule, calculate it again: the critical path may have changed.
+2. If it is on the critical path, first check whether the buffer is enough. If not, choose from the three ways to catch up below. After you shorten the schedule, calculate it again: the critical path may have changed.
+
+    | Way | How | Main cost |
+    |---|---|---|
+    | **Add resources**, called crashing | More people, overtime, paying to expedite | Money. People who join late do not know the work yet, so count the time to train them |
+    | **Work in parallel**, called fast tracking | Overlap work that normally comes one after the other, such as assembly and debug, or debug some stations first | Rework, and **usually the biggest quality risk**[^5]. Example: PVT (production validation test) starts before the DVT (design verification test) reliability results are in. If the test fails, everything built since then may have to be scrapped |
+    | **Reduce scope** | Add non-critical features later | You deliver less, and the customer must agree |
+
 3. If you cannot catch up: tell the customer **as early as possible**, together with the new date, the reason and your catch-up actions. The later you give bad news, the more it costs.
 
-**Example from the Falcon line**: the lead time of the servo motors went from 4 weeks to 6 weeks. That is 10 working days late, right on the critical path. The buffer is only 3 days, so without catching up, FAT would be 7 days late. In the [project review](../../hardware/tutorial/07-closeout.md), the actual result was FAT 1 week (5 working days) late and SAT on time. So the team won back 2 days before FAT, and absorbed another 5 days after shipment (the 3-day buffer before SAT + 2 days from debugging in parallel on site). To win back 2 days, the supplier can ship in batches, and the team can install the motors that arrive first. (This split and these methods are illustrative.)
+**Example from the Falcon line**: the lead time of the servo motors went from 4 weeks to 6 weeks. That is 10 working days late, right on the critical path. The buffer is only 3 days, so without catching up, FAT would be 7 working days late: July 28 instead of July 17. In the [project review](../../hardware/tutorial/07-closeout.md), the actual result was FAT 1 week (5 working days) late, on July 24, and SAT on time. So the team won back 2 days before FAT, and absorbed another 5 days after shipment (the 3-day buffer before SAT + 2 days from debugging in parallel on site). To win back 2 days, the supplier can speed up delivery and ship in batches. For the motors still missing, the team debugs with substitutes that have the same interface, then installs the real motors when they arrive and tests again. (This split and these methods are illustrative.)
+
+## When the customer chases progress, or asks to expedite or finish earlier {#when-the-customer-asks-for-an-earlier-date}
+
+If the customer only asks how it is going, answer from the latest schedule: what is done, when it will finish, and whether it will be late. If it will be late, see the section above.
+
+If the customer wants an earlier date, for example: "Can mass production start 2 weeks earlier?" It works like catching up after a delay: calculate first, then answer.
+
+1. **On the spot, only say when you will answer.** Do not say yes, and do not say no: *Let me check what we can move. I'll come back to you with options by noon on Wednesday, your time.*
+2. **Look at which parts of the critical path can get shorter.** Can the long-lead parts be expedited or come in batches? Is there enough capacity, or can you add shifts? Which validations can you not skip? If you shorten only work that is not on the critical path, the date does not move.
+3. **Give two or three options, and recommend one.** For each, write the date, the extra cost and the extra risk, and let the customer choose. Before you send any cost, show it to the person on your side who has the authority to quote:
+
+    | Option (illustrative numbers) | Date | Extra cost | Extra risk |
+    |---|---|---|---|
+    | A Keep the original plan | No change | 0 | Nothing new |
+    | **B Expedite the parts, add one shift for debugging (recommended)** | 1 week earlier | About RMB 40,000 | The buffer is used up; one more day of delay moves the date |
+    | C Split the build, and make the first 500 units early | The first batch starts 2 weeks earlier; the rest does not change | About RMB 20,000 | This is fast tracking: you build before the reliability results are in. **Ship only after the test passes.** If it fails, these 500 units may have to be scrapped; write down in advance who pays |
+
+4. **Change the plan only after a person with the authority on the customer's side has chosen in writing, and a person with the authority on your side has approved it.** Then save a new baseline. See [Manage a change](change-control.md).
+
+Two common mistakes. One is to say yes before you calculate: even if every department signs a promise to work overtime, you still break your word if it cannot be done. The other is to say no before you calculate, when expediting or splitting the build might have solved it.
 
 ## Check yourself
 
 1. What does planning forward give you, and what does planning backward give you? How do you calculate float? What does a negative float mean?
-2. A colleague says: "In equipment projects the critical path is always the long-lead parts. No need to calculate it." What do you answer?
-3. Someone adds 2 extra days to every task "to be safe". Why is that a bad idea? Where should the buffer go?
-4. In the example above, the machined parts are 4 days late, and station pre-assembly is then another 3 days late. How many days late is final assembly? Is FAT late?
-5. The critical path is 8 days late, and the buffer in front is only 3 days. What are the three kinds of catch-up actions? If you cannot catch up, how do you tell the customer?
+2. Someone adds 2 extra days to every task "to be safe". Why is that a bad idea? Where should the buffer go?
+3. In the example above, the machined parts are 4 days late, and station pre-assembly is then another 3 days late. How many days late is final assembly? Is FAT late?
+4. A task on the critical path is 8 days late, and the buffer before the promised date is only 3 days. What are the three kinds of catch-up actions, and what does each one cost? Which kind is "start PVT before the DVT reliability test is finished"? If you cannot catch up, how do you tell the customer?
+5. The customer wants mass production 2 weeks earlier, and you have not calculated anything yet. What do you say on the spot? What do you give them afterward?
 
-??? note "Answer to question 4"
+??? note "Answer to question 3"
     Final assembly is 2 days late: the two delays add up to 7 days, and they share only 5 days of float. FAT is not late: there are 3 days of buffer before it. This uses 2 of them, and 1 is left.
 
 [^1]: Herroelen and Leus, [On the merits and pitfalls of critical chain scheduling](https://www.pmi.org/learning/library/merits-pitfalls-critical-chain-scheduling-1102) (PMI, 2000).
 [^2]: China: [national rules on public holidays, 2024 revision](https://www.news.cn/politics/20241112/53da215f46c546a480f0a01d339dafa2/c.html) (in Chinese), in force since 2025-01-01; for the number of days in a row, see the [official Q&A](https://www.gov.cn/zhengce/202411/content_6986415.htm) (in Chinese). Vietnam: Article 112 of the 2019 Labor Code; for the three ways a company can arrange the days, see this [report on the Ministry of Home Affairs notice](https://cafef.vn/bo-noi-vu-thong-bao-lich-nghi-tet-nguyen-dan-dinh-mui-2027-188261010092338947.chn) (in Vietnamese).
 [^3]: China: [State Council General Office holiday schedule for 2027](https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm) (in Chinese). Vietnam: the same report as in the previous note. Check again every year.
 [^4]: Statement from an industry article, not statistics: [How Lunar New Year Disrupts Electronics Manufacturing](https://resources.altium.com/p/how-lunar-new-year-disrupts-electronics-manufacturing-and-pcb-supply-chains).
+[^5]: Crashing costs more money; fast tracking adds risk and rework: University of Waterloo, IST Project Management Office, [Schedule compression](https://uwaterloo.ca/ist-project-management-office/methodology/project-management/planning/project-schedule/schedule-compression). "Usually the biggest quality risk" and the reliability-test example are this handbook's own reasoning, from [How to set up stage gates](../explanation/stage-gates.md). They are not in the source.

@@ -1,0 +1,24 @@
+id: q163
+source_sha: cd88fc1b7db1
+source_answer: [D]
+stem: >-
+  In a line transfer project, the line is due to be taken apart at 8 p.m. tonight. The crew works in shifts and can
+  start at any hour. Taking the line apart and packing it takes 10 hours, and the truck is loaded at 6 p.m. tomorrow.
+  If you miss this ship, the customer's requalification moves back by two months. Now you find that two things are
+  missing from the baseline: the raw data behind the Cpk of the critical dimensions, and the temperature and humidity
+  of the workshop. The original line can still run, and measuring both takes 8 hours. What do you decide tonight?
+options:
+  A: Take the line apart tonight as planned. The golden samples travel with the equipment, and after the restart in the new factory you use them to measure both missing items
+  B: Book the next ship. Data is the foundation of a line transfer, so complete the last 4 weeks of data shift by shift before you start taking the line apart
+  C: Take the line apart tonight as planned. For now, fill in the baseline with the Cpk from last year's acceptance report and the set values of the air conditioning
+  D: Measure first, then take the line apart. Keep the original line running tonight, measure and save both items, start taking it apart right after that, and load the truck tomorrow as planned
+explanation: >-
+  D is right. Once the original line is taken apart, you can never measure these two items again. Measure for 8 hours
+  until 4 a.m., then take apart and pack for 10 hours until 2 p.m. That leaves 4 hours before loading, so you get the
+  data and still catch the ship. A measures the new line in the new factory. Golden samples only check whether the
+  gauges and the judgment are right; they cannot give you the capability of the original line. B delays the project by
+  two months for something you can complete tonight. C: last year's numbers do not show the state just before the
+  move, and set values are not measured values. If yield drops later, you still cannot explain why.
+followup: >-
+  At 2 a.m., a machine breaks down, and only half of the measurements are done. How do you decide whether to take the
+  line apart?

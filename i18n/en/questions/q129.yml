@@ -1,0 +1,39 @@
+id: q129
+source_sha: 5a11691e558b
+stem: >-
+  Open question: today is Wednesday. A laser welding line has finished its trial run and is planned to start mass
+  production and begin the ramp-up next Monday. The customer wants a one-page mass-production risk report from you.
+  For the last 7 days, all metrics have met the week 1 targets of the ramp-up plan: UPH 440 (target 420), yield 98.7%
+  (target 98.5%), OEE 61% (target 58%). All class A issues are closed, and 2 class B issues are still open. The whole
+  line has only one laser head. There is no spare on site, and buying one takes 6 weeks. Another line can lend you
+  one, which will arrive on Friday. Only one person, Engineer Li, can adjust the welding parameters, and Li is on
+  leave for two weeks next month. Give your conclusion, and write out the two biggest risks in full.
+reference: >-
+  Key points (1 point each, 5 in total): ① Put the conclusion first and choose one of the three, based on the
+  situation today: not recommended to start mass production next Monday. All metrics have met the week 1 targets and
+  all class A issues are closed. But the residual risk counts only actions that are already in place. Today the
+  actions for both high risks are still plans, so the residual risk is still high. You also get the point if you write
+  "ready with conditions if both risks are down to medium before Monday; if not, we do not start". ② Say what has to
+  be done before the conclusion can change to "ready with conditions". Each point must be something you can tick off,
+  with a date and an owner: the spare laser head arrives on Friday, and over the weekend it is swapped in once and
+  welds good parts; Li agrees in writing not to go on leave until a second person has passed the assessment; after
+  scoring again, the highest residual risk is medium, and the decision maker accepts each one in writing; each of the
+  2 class B issues has containment, an owner, a close date and closure criteria, and the decision maker accepts it in
+  writing. ③ Risk 1 in full: the laser head fails and the whole line stops, for up to 6 weeks without a spare.
+  Likelihood 3, impact 5, level high. Prevention: check the laser power every day, and replace the head early based on
+  its life. Contingency: who installs the borrowed spare head and within how long, and an order for your own spare at
+  the same time. Add an owner and a date. ④ Risk 2 in full: only Li can adjust the parameters, so nobody can handle an
+  abnormality during the two weeks of leave. Likelihood 4, impact 4, level high. Prevention: train and assess a second
+  person before the leave, back up the parameters and write them into the SOP. Contingency: agree who gives remote
+  support and how fast they respond. Add an owner and a date. Two people who have the skill is only a must at the
+  full-output gate. It can still be open now, but write down who covers until then and by which day it will be done. ⑤
+  Keep prevention and contingency apart. Prevention makes the risk less likely to happen; contingency is what you do
+  when it happens. Both columns must be filled in. Also show which actions are in place and which are still planned. A
+  score that differs by one or two points is fine if you can give a reason. Common ways to lose points: writing "ready
+  for mass production" because all the metrics are on target; the opposite mistake, using the contract targets, which
+  only apply at the full-output gate, and saying the line cannot start because OEE is only 61%; counting planned
+  actions in the residual risk; writing only "high risk, watch closely" with no owner, date or contingency.
+followup: >-
+  It is now Sunday. The spare laser head has been swapped in once and works, but Li has not agreed to postpone the
+  leave, and the second person has not passed the assessment. Can you change the conclusion to "ready with
+  conditions"? Who decides, and what must be put in writing?

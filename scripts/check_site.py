@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查构建结果：读者实际打开的每个 HTML 有没有断链、断锚点、缺文件、重复 id、没渲染的 Markdown。中英两站都构建完再跑。
+"""检查构建结果：读者实际打开的每个 HTML 有没有断链、断锚点、缺文件、重复 id、空的表头、没渲染的 Markdown。中英两站都构建完再跑。
 
 用法：python scripts/check_site.py [site 目录，默认 site/]     # 退出码非 0 表示有问题，CI 会失败
 
@@ -12,6 +12,7 @@
 - 没渲染的 Markdown：正文里还能看到「- [ ]」、列表、表格、「!!! note」、「**」、「[文字](链接)」这类源码，以及没换成数字的「{{ count.… }}」。
   最常见的原因是列表前面少一个空行。代码块和行内代码里的不算，标题里有行内代码时它在 <title>、导航、目录里的副本也不算。
   没有「忽略这一行」的开关：就是要显示这些符号的话，用反引号写成行内代码
+- 表头没有空格子：读屏软件念每一格时先念表头，空的就不知道这一列是什么。最常漏的是对照表的左上角
 - 脚本和样式只能从本站加载（国内读者打不开外部源）；有流程图的页要带本站的 mermaid 加载脚本，否则主题会去 unpkg 下载
 不查：外部网站的链接、脚本运行时拼出来的其他地址、描述和译文互指（那是 check_seo.py 的事）。
 源文件里的链接由 check_links.py 查，能给出行号；这里查的是它看不到的部分。只用标准库。
@@ -40,6 +41,7 @@ FILES = {("img", "src"), ("script", "src"), ("source", "src"), ("video", "src"),
          ("div", "data-src"), ("div", "data-fsrs")}      # 做题页的题库和算法，quiz.js 按这两个属性去取
 CSS_REF = re.compile(r"""(@import\s+)?url\(\s*(?:"([^"]*)"|'([^']*)'|([^)"'\s]+))\s*\)|(@import\s+)(?:"([^"]*)"|'([^']*)')""", re.I)
 JS_IMPORT = re.compile(r"""\b(?:from|import)\s*\(?\s*["'](\.{1,2}/[^"'\\]+)["']""")   # 流程图：加载脚本 → mermaid 主文件 → 各种图的分块
+BLANK = re.compile(r"[\s\u200b\ufeff]+")                      # &nbsp; 和零宽空格也算空
 CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
 
 # 没渲染的 Markdown，\0 是行内代码和图标的占位符。
@@ -63,7 +65,7 @@ ANYWHERE = [
     ("加粗", re.compile(r"(?<![*/])(?!(?<=\d)\*+\d)\*\*(?!\**/)|"
                       r"(?<!\w)__(?!(?:init|main|name|file|all|version|pycache)__)[^\W_](?:[^_]*[^\s_])?__(?!\w)")),
     ("链接或图片", re.compile(r"\]\([^)\s]+\)")),
-    ("脚注", re.compile(r"\[\^(?![^\]]*(?:a-z|A-Z|(?<!\d)0-9(?!\d)|\\))[^\]]+\]")),   # [^a-z] 是正则；[^gb-2010-9001] 不是
+    ("脚注", re.compile(r"\[\^(?![^\]]*(?:(?<![a-z])a-z(?![a-z])|A-Z|(?<!\d)0-9(?!\d)|\\))[^\]]+\]")),   # [^a-z] 是正则；[^data-zone]、[^gb-2010-9001] 不是
     ("属性", re.compile(r"\{:?\s*[.#][\w-]+[^}]*\}")),
     ("图标", re.compile(r":(?:material|octicons|fontawesome|simple)-[\w-]+:")),
     ("行内代码", re.compile(r"`")),
@@ -81,12 +83,12 @@ def table_row(line: str, lines: list[str]) -> bool:
 
 
 def leftover(text: str, cell: bool = False, escaped: bool = False) -> tuple[str, str] | None:
-    """一段文字里第一处没渲染的 Markdown：（种类，那一行）。escaped：段首的「- 」「# 1」是作者转义出来的。"""
+    """一段文字里第一处没渲染的 Markdown：（种类，那一行）。escaped：段首的「- 」是作者转义出来的。"""
     lines = [line for line in map(str.strip, text.split("\n")) if line]
     numbers = {int(m[1]) for m in map(NUMBERED.match, lines) if m}
     for n, line in enumerate(lines):
         for kind, rule in [] if cell else LINE_START:
-            if rule.match(line) and not (escaped and n == 0 and kind in ("列表", "标题")):
+            if rule.match(line) and not (escaped and n == 0 and kind == "列表"):
                 return kind, line
         if not cell and table_row(line, lines):
             return "表格", line
@@ -113,6 +115,9 @@ class Page(HTMLParser):
         self.code_headings: dict[str, str] = {}         # 带行内代码的标题：纯文字 → 代码换成 \0 之后的文字
         self.copies: list[str] = []                     # <title> 和 <nav> 里有疑点的文字，等全站标题收齐再判断
         self.mermaid = False
+        self.empty_heads: list[str] = []                # 有空格子的表头，整行写出来
+        self._heads: list[str] = []                     # 正在读的这一行的表头
+        self._in_head = False
         self._skip: list[str] = []
         self._buf: list[str] = []
         self._cell = False
@@ -142,6 +147,14 @@ class Page(HTMLParser):
         if "style" in a:
             self.styles.append(a["style"])
         self.mermaid |= "mermaid" in a.get("class", "").split()
+        if tag == "tr":
+            self._heads, self._in_head = [], False
+        elif tag in ("th", "td"):
+            self._in_head = tag == "th"
+            if self._in_head:
+                self._heads.append(a.get("aria-label", ""))
+        elif self._in_head:                             # 只有图的格子，念的是图的说明
+            self._heads[-1] += a.get("alt", "") + a.get("aria-label", "")
         if tag in ("a", "area"):
             if "href" in a:
                 self.links.append(a["href"])
@@ -180,6 +193,13 @@ class Page(HTMLParser):
                 self._heading = []
 
     def handle_endtag(self, tag):
+        if tag == "th":
+            self._in_head = False
+        elif tag == "tr":
+            heads = [BLANK.sub(" ", h).strip() for h in self._heads]
+            if "" in heads:
+                self.empty_heads.append(f"| {' | '.join(heads)} |")
+            self._heads, self._in_head = [], False
         if tag in SKIP:
             if tag in self._skip:
                 while self._skip.pop() != tag:
@@ -195,6 +215,8 @@ class Page(HTMLParser):
                 self._heading = None
 
     def handle_data(self, data):
+        if self._in_head and "svg" not in self._skip:
+            self._heads[-1] += data
         if self._heading is not None and not (self._skip and self._skip[-1] == "svg"):
             self._heading.append((data, "" if self._skip else data))
         if not self._skip:
@@ -292,6 +314,7 @@ class Site:
             found += [f"id 重复 {n} 次：{i}" for i, n in page.ids.items() if n > 1]
             found += [f"Markdown 没渲染（{kind}）：{line[:80]}".replace("\0", "`…`")
                       for kind, line in page.leftovers + list(filter(None, map(self.copied, page.copies)))]
+            found += [f"表头有空格子：{row[:80]}" for row in page.empty_heads]
             if page.unclosed:
                 found.append(f"<{page.unclosed}> 没有闭合，后面的内容没法检查")
             if page.mermaid and not any(kind == "script" and "mermaid" in ref for kind, ref in page.files):
@@ -323,6 +346,8 @@ def main(argv: list[str]) -> int:
             print(f"{files[0]}{f' 等 {len(files)} 页' if len(files) > 1 else ''}：{e}")
         if any("Markdown 没渲染" in e for e in where):
             print("Markdown 没渲染：多半是列表、表格前面少一个空行。就是要显示这些符号的，用反引号写成行内代码（手写的 HTML 里用 <code>）")
+        if any("表头有空格子" in e for e in where):
+            print("表头有空格子：写上这一列是什么，如「对比项」；英文页写 What to compare")
         print(f"\n构建结果检查失败：{len(where)} 种问题，{len(errs)} 处", file=sys.stderr)
         return 1
     links = sum(len(p.links) for p in site.pages.values())

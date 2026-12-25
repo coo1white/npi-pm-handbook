@@ -3,18 +3,19 @@ dim: supply
 type: single
 difficulty: 进阶
 lang: zh
-stem: NPI build 500 台，良率 85%，有 75 台报废。报废的费用由谁承担？
+stem: 你在代工厂，产品由客户设计。NPI build 投产 500 台，良率 85%，有 75 台报废。报价单里写了 build 的报废额度，但没写超出额度怎么算。报废的费用按什么原则定？
 options:
-  A: 看合同和报价：NPI build 通常有约定的 NRE 或 build 报价，含报废额度；超出部分按根因划分责任（设计归客户，制程归工厂）
-  B: 一律由工厂承担
-  C: 一律由客户承担
-  D: 双方五五分
+  A: 良率由工厂控制，75 台都算制程损失，由工厂承担，下次报价再把这部分加进去
+  B: 额度内按报价结算，超出部分按根因划分：设计归客户，制程归工厂
+  C: NPI 是替客户试产，报废都算开发费用，75 台的料和工一起向客户请款
+  D: 双方各担一半，今天就把这一轮的账结清，后面几轮 build 也照这个比例算
 answer:
-- A
-explanation: 看合同和报价：NRE 或 build 报价含报废额度，超出部分按根因划分责任。
-followup: 报废额度一般给多少？超了怎么跟客户谈？
+- B
+explanation: 先看合同和报价：NPI 报废是预料中的事，报废额度就是事先约定、已算进 build 报价或 NRE（一次性开发费）的那部分；超出的部分合同没写，就要逐台拿根因去谈，常见做法是设计问题归客户，制程问题归工厂。所以每台报废品都要留下失效分析。A 错在把设计造成的报废也自己吞了，下次加价客户也不会认。C 错在额度内的已经收过钱，再请款就是重复收费，制程问题也不该客户付。D 错在一人一半和谁造成的没关系，后面几轮也会跟着算错。
+followup: 下一轮 build 重新报价，报废这一块你要先写清哪几件事，才不会再扯一次？
 pages:
 - hardware/how-to/cost-down.md
 - hardware/explanation/cost-structure.md
+- core/how-to/change-control.md
 source: notion
 status: 已校验

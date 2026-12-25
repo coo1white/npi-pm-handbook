@@ -1,0 +1,22 @@
+id: q017
+source_sha: 61f1da6430c3
+source_answer: [A]
+stem: >-
+  A part you are using has been declared end of life (EOL), but the product will stay in mass production for 3 more
+  years. The original manufacturer recommends a "pin-to-pin compatible" substitute and offers a last-time buy (LTB) of
+  up to 4 months of usage. Current stock will last 4 weeks. Validating the substitute and getting the customer's
+  approval should take 10 weeks. What do you do?
+options:
+  A: Start the substitute validation and the customer approval now, and place the LTB order at the same time to cover the shortage during validation
+  B: Start the substitute validation and the customer approval now, and push everyone to speed up, so that you switch before the stock runs out and save the LTB money
+  C: The original manufacturer has already said it is compatible. Compare the datasheets item by item as the validation evidence, notify the customer, then switch by ECN
+  D: Buy the full LTB quantity and keep building with the original part. Start the substitute validation when the stock is nearly used up
+explanation: >-
+  The question to work out is "what do we build with until the process is finished?" Stock lasts 4 weeks and the process
+  takes 10, so you are 6 weeks short. Cover that with the LTB and start validation at the same time. Once the part
+  passes, use an ECN to update the AML, the AVL and the BOM. B is wrong because it squeezes 10 weeks into 4. That gap is
+  too big to close by pushing, and the line will run out of parts. C is wrong because "compatible" is only what the
+  original manufacturer says. Comparing datasheets cannot replace a small-batch validation, and notifying the customer
+  cannot replace their written approval. D is wrong because it only moves the shortage to a later date. The product has
+  3 more years to run, and if you wait until the parts are almost gone, there is still no time for a 10-week process.
+followup: How do you work out the LTB quantity? If you buy too many, who pays for the dead stock?

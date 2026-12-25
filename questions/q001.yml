@@ -3,15 +3,15 @@ dim: npi
 type: single
 difficulty: 进阶
 lang: zh
-stem: DVT exit review 时还剩 2 个 open issue：一个外观 cosmetic，一个功能间歇性 fail，约 0.3%，根因还没找到。客户要求按期进 PVT。你会怎么做？
+stem: DVT exit review 时还剩 2 个 open issue：一个外观 cosmetic；一个功能间歇性 fail，约 0.3%，根因还没找到，但试过加测能拦住不良品，也不影响 PVT 要验证的项目。客户要求按期进 PVT。你会怎么做？
 options:
-  A: 两个都关掉才进 PVT
-  B: 按期进 PVT，两个 issue 列进 open list 继续追
-  C: 有条件放行：cosmetic 带着走；0.3% 那个必须有 containment、owner 和关闭日期，并让客户书面确认风险
-  D: 跟客户争取推迟 PVT 1 到 2 周，先找根因
+  A: 先不进 PVT：功能问题没有根因就不算关闭，等两个 issue 都关掉再开门
+  B: 按期进 PVT：两个 issue 都写进 open list，指定负责人，每周例会追进度
+  C: 争取推迟 1 到 2 周：集中人力先把 0.3% 的根因找到，再按新日期进 PVT
+  D: 有条件进 PVT：两个都定好临时措施、负责人和关闭日期，客户书面接受风险
 answer:
-- C
-explanation: 有条件放行（conditional exit）：cosmetic 带着走；0.3% 的功能问题要有围堵、负责人、关闭日期，客户书面确认风险。前提是这个问题不影响 PVT 要验证的东西，否则就不是「带着走」，而是还没做完。
+- D
+explanation: 选 D，这叫有条件放行（conditional exit）：带着走的每一条都要有临时措施、负责人、关闭日期和客户的书面风险接受，外观那条也一样。前提是它不影响 PVT 要验证的东西，题干已经写明；要是影响，就不是「带着走」，而是还没做完。A 等于把门关死，不良拦得住还停下来等，会丢掉客户的节点。B 少了围堵、关闭日期和书面确认，出了事说不清是谁同意的。C 根因什么时候找到没人能保证，推 1 到 2 周也可能白推。
 followup: 0.3% 的 containment 具体怎么做？加在哪个站、怎么抽样、什么条件下撤掉？
 standards:
 - IPC-A-610

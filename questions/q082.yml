@@ -3,16 +3,16 @@ dim: english
 type: single
 difficulty: 基础
 lang: en
-stem: What does "Let's park this for now" mean in a meeting?
+stem: 'In a project meeting, someone says: "Let''s park this for now." What do they mean?'
 options:
-  A: Move the meeting to the parking lot
-  B: Set this topic aside for now and come back to it later
-  C: Close the topic permanently
-  D: Assign the topic to the parking team
+  A: Approve it as it is for now so we can move on
+  B: Drop it for good and take it off the action list
+  C: Hand it over to another team to follow up
+  D: Set it aside for now and come back to it later
 answer:
-- B
-explanation: park = 先搁置，之后再讨论。意思和手册里「拉回主题」那句 take it offline（放到会后单独谈）相近。会议记录里要把它写进 parking lot（待议清单），别让它丢了。
-followup: How do you make sure parked topics don't get lost?
+- D
+explanation: park = 先搁置，之后再讨论，重点在 for now。会议记录里要把它写进 parking lot（待议清单），写上谁在什么时候再提，别让它丢了。A 搁置不是同意，照着去做就等于没批先动；B 说的是永久取消，那会说 drop it 或 close it；C 说的是转给别人跟，那会说 hand it over，park 并没有换负责人。
+followup: Two weeks later, nobody has picked the parked topic up again. How do you bring it back?
 pages:
 - core/reference/english-phrases.md
 source: handbook

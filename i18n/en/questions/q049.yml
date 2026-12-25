@@ -1,0 +1,20 @@
+id: q049
+source_sha: 561defebc225
+source_answer: [C]
+stem: >-
+  After an 8-hour burn-in of an AI server rack (L11), one GPU is not detected. Your issue tracking sheet is built
+  around single-board serial numbers: one board per row, with the defect, the owner and the closing date. If you use
+  it as it is for rack problems like this one, what is the biggest gap?
+options:
+  A: 'No test curves: burn-in temperature and power are not in the sheet, so you cannot see at which moment the GPU dropped out'
+  B: 'No escalation rule: it does not say who to tell after how many days. Many people are involved, so nobody may push it'
+  C: 'No parent-child serial numbers: you cannot see which rack and board hold this GPU, or trace it back to earlier stations'
+  D: 'No statistics: you cannot calculate the defect rate per rack or draw a Pareto chart, so you do not see what to solve first'
+explanation: >-
+  C is right. A rack failure must be traceable level by level: the serial numbers of the rack, tray, board and GPU,
+  plus the line and the firmware version. Only then can you get back to the L6/L10 stations, the material lots and
+  the suppliers. A sheet with one row per board does not say what is installed in what, so it has to change to a
+  parent-child structure (genealogy). The curves in A are useful, and you can attach a link, but if you do not know
+  which GPU it is, you cannot match a curve to it. B needs only one more column, not a new structure. D is for
+  summaries. Without the serial number links, the statistics cannot be assigned to the right level either.
+followup: Which system does the parent-child serial number data come from?

@@ -1,0 +1,20 @@
+id: q052
+source_sha: ab64bc36e44b
+source_answer: [D]
+stem: >-
+  At the SAT, the customer finds that CT is on target but yield is only 96%, and the contract requires 98%. The customer
+  refuses to sign the acceptance form. What do you do first?
+options:
+  A: Put the engineers on the equipment parameters first. Low yield usually means poor tuning, so finish it tonight and ask the customer to run again tomorrow
+  B: Ask the customer to sign first. List the 96% as an open issue, with an owner and a date within two weeks for reaching 98%
+  C: Loosen the inspection threshold first. Some of the rejects may be overkill, so bring yield back to 98% and then ask the customer to check again
+  D: Break down the data by defect type first. Separate equipment, material and judgment-criteria problems, then set actions and re-check conditions
+explanation: >-
+  D is right. The missing 2% may come from the equipment, from incoming material or from different judgment criteria,
+  and each of these has a different action and a different owner. First use a Pareto chart to separate them, then give
+  each one a closing plan and a date, and agree with the customer on the conditions for the re-check. A decides at once
+  that it is the equipment. If the cause is bad incoming material, a night of tuning will not help and may even spoil
+  good parameters. B promises two weeks without knowing the cause, so the date has no basis, and the customer has
+  already refused to sign. C has no data to show that it is overkill. Loosening the threshold trades overkill for
+  escapes, and defective parts will reach the customer.
+followup: Do defects caused by incoming material count in the acceptance yield? Who decides?

@@ -1,0 +1,22 @@
+id: q139
+source_sha: 1a274b0d6abd
+source_answer: [B]
+stem: >-
+  You are looking at the weekly table for the past 4 weeks. The AI cost per merged PR was 4.0, 4.9, 6.1 and 7.2, rising
+  every week. Each week 12 PRs of about the same size were merged. Lead time stayed at about 1.5 days, the cache hit
+  rate stayed at around 72%, and neither the model nor the price list changed (illustrative numbers). Where do you look
+  first?
+options:
+  A: 'Review queueing: PRs are waiting longer for people. First cut the number of lines of work running in parallel, so that review can catch up'
+  B: 'Rework and retries: pick the most expensive cards. Look at how many times the agents re-ran and whether the completion criteria are clear'
+  C: 'Cache misses: check whether the start of the rule files has changed recently, and whether sessions are often closed and restarted'
+  D: 'Normal variation: the number of merges and the PR size have not changed, and unit cost goes up and down. Watch for the full 8 weeks before you draw a conclusion'
+explanation: >-
+  Total cost rose from 48 to about 86, but what was delivered is still 12 PRs of about the same size. The extra money
+  went into work that never became a result, most often rework, retries, and lines that were opened and then closed.
+  Look at the completion criteria on the task cards first. If they are vague, the agent keeps guessing. A does not fit:
+  review queueing would make the lead time longer, and it has not changed. C does not fit: cache misses would push the
+  hit rate down, and it has not changed either. D is wrong because only a change in a single week can be called normal
+  variation. Four weeks of numbers are enough to see a trend. Each of the last three weeks was higher than the week
+  before, and the total rise is 80%, so waiting another 4 weeks is just wasted money.
+followup: Why do you spread the cost over merged PRs, and not over opened PRs?

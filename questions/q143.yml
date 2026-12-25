@@ -1,0 +1,22 @@
+id: q143
+dim: quality
+type: single
+difficulty: 进阶
+lang: zh
+stem: 一个关键尺寸，规格是 10.00 ± 0.15 mm，客户要求 Cpk ≥ 1.67。SPC 控制图稳定，均值 10.06 mm，组内标准差 0.02 mm。Cpk 是多少？该怎么判断？
+options:
+  A: 2.50，达标：公差带是 6 倍标准差的 2.5 倍，能力有富余，照常生产
+  B: 1.50，不达标：波动已经够小，是均值偏了，先把它往 10.00 mm 调
+  C: 0.75，不达标：波动占掉的公差太多，要先换设备把标准差降下来
+  D: 3.50，达标：均值离下限有 0.21 mm，离得很远，维持现在的设定
+answer:
+- B
+explanation: 选 B：Cpk 取离得近的那一侧。上侧 (10.15 − 10.06) ÷ (3 × 0.02) = 1.50，下侧 (10.06 − 9.85) ÷ 0.06 = 3.50，取小的 1.50。均值调回 10.00，两侧都到 2.50。A 的 2.50 是 0.30 ÷ 0.12，算的是 Cp，没看偏移。C 的 0.75 是 0.09 ÷ 0.12，分母该用 3 倍标准差却用了 6 倍。D 只算了远的一侧，超规的风险在近的一侧。
+followup: 均值调到中心以后，你会抽多少件、看哪些数据，才敢告诉客户 Cpk 达标了？
+standards:
+- AIAG SPC
+pages:
+- hardware/reference/metrics.md
+- hardware/reference/quality-tools.md
+source: handbook
+status: AI 已核对

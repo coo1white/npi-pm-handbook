@@ -1,0 +1,20 @@
+id: q066
+source_sha: bae0bf610a2f
+source_answer: [A]
+stem: >-
+  In an audit, the customer asks, "How do you make sure that this key dimension is within specification every single
+  day?" Which is the best answer?
+options:
+  A: '"The PFMEA looked at the risk of going out of tolerance, the Control Plan says how to measure it, SPC monitors it, and there is a reaction plan if it goes out of control."'
+  B: '"The positioning accuracy of the equipment is ten times finer than the tolerance. We check the first article at start-up every day, and after it passes, the dimension does not drift."'
+  C: '"We did a capability study before mass production. Cpk was 1.67, and you signed the PPAP report yourselves, so the process capability is good enough."'
+  D: '"We measure 5 pieces every two hours. No check in the last three months found a part out of specification, and I can pull up the original records for you right now."'
+explanation: >-
+  The customer wants to hear a complete chain of control. A is right. It covers finding the risk, defining the
+  measurement, daily monitoring and the reaction when something goes out of control. It is even stronger if you add data
+  showing Cpk ≥ 1.67 and an acceptable gauge GR&R. B only controls the moment of start-up. Tool wear and changes in
+  incoming material make the dimension drift slowly. C is a snapshot from before mass production. It proves that the
+  process was good then, not that it is still good today. D has data, but it only says that the sampled pieces passed.
+  It does not say how you watch the trend, who stops the line when a piece is out of limits, or what happens to the
+  suspect parts.
+followup: What exactly does your reaction plan say to do when the process goes out of control?

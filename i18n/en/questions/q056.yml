@@ -1,0 +1,19 @@
+id: q056
+source_sha: da0a539600fd
+source_answer: [C]
+stem: >-
+  A line has 5 stations with 1 machine each. Their CTs are 5, 6, 8, 5 and 6 seconds, in that order. What are the line
+  balance rate, the bottleneck and the theoretical UPH?
+options:
+  A: Balance rate 62.5%, bottleneck at station 3, theoretical UPH 450
+  B: Balance rate 75%, bottleneck at station 3, theoretical UPH 600
+  C: Balance rate 75%, bottleneck at station 3, theoretical UPH 450
+  D: Balance rate 75%, bottleneck at stations 1 and 4, theoretical UPH 720
+explanation: >-
+  Balance rate = sum of all station CTs ÷ (bottleneck CT × number of stations) = 30 ÷ (8 × 5) = 75%. The slowest
+  station, station 3, sets the pace of the whole line, so theoretical UPH = 3,600 ÷ 8 = 450, and C is right. A divides
+  the fastest station by the slowest (5 ÷ 8) and leaves out the other stations. B calculates UPH from the average CT
+  of 6 seconds, but station 3 finishes one unit only every 8 seconds, however fast the others are. D takes the fastest
+  stations as the bottleneck, which is the wrong way around. The line can never reach the 720 calculated from 5
+  seconds.
+followup: If you split station 3 into two stations, what do the balance rate and the UPH become?

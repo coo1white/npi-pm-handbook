@@ -1,0 +1,19 @@
+id: q112
+source_sha: c7a2a044f81f
+source_answer: [A, D]
+stem: >-
+  There is a level 1 incident in production, and you are sending the first notice within 30 minutes. Which of these
+  must the notice make clear? (Choose 2)
+options:
+  A: 'The symptom and the scope: which users, which version, since what time'
+  B: 'The root cause and the permanent action: why it went wrong, and how to prevent it in the future'
+  C: 'A promised time for the fix: by what time the service will definitely be fully restored'
+  D: The actions taken so far, and the time of the next update
+explanation: >-
+  The first notice has to tell people three things right away: am I affected, what has been done so far, and when will
+  I hear more? So write the symptom, the scope, the actions taken and the time of the next update, the same as in a
+  notice about a line abnormality in hardware. B: within 30 minutes you have most likely not found the root cause. You
+  can only write "We currently suspect …, and are verifying". Leave the permanent action for the postmortem. C makes a
+  promise before the cause is known. If the service is not back by then, trust suffers even more. Promise the time of
+  the next update, not the time of the fix.
+followup: When you look for what changed in a software incident, which categories do you check first?

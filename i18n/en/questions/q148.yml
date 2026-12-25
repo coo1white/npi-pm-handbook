@@ -1,0 +1,20 @@
+id: q148
+source_sha: 26fd7e545039
+source_answer: [B]
+stem: >-
+  Ramp-up, week 1: day shift 4,000 units at 98.0% yield, night shift 1,000 units at 90.0%. Week 2: day shift 3,000 units
+  at 98.5%, night shift 2,000 units at 91.0%. The customer asks how the yield of the whole line is doing. Which of these
+  conclusions is right?
+options:
+  A: The whole line rose from 94.0% to about 94.8%. Both shifts are improving, so you can keep adding output to the night shift as planned
+  B: The whole line fell from 96.4% to 95.5%. Both shifts are improving. The night shift now makes a larger share, and that pulled the line down
+  C: The whole line fell from 96.4% to 95.5%. The process has become worse, so first set the parameters changed this week back to last week's values
+  D: Night-shift defects rose from 100 to 180 units. The night-shift process is getting worse, so stop the night shift first and then look for the cause
+explanation: >-
+  B is right. The yield of the whole line is the total number of good units divided by the total number put in. Week 1:
+  4,820 ÷ 5,000 = 96.4%. Week 2: 4,775 ÷ 5,000 = 95.5%. Each shift on its own went up. The line went down because the
+  night shift, which has the lower yield, grew from 20% to 40% of the output. With the same shares as before, week 2
+  would be 97.0%. A takes a simple average of the two shifts without weighting by output, and even gets the trend the
+  wrong way around. C has the right numbers but does not split them by shift, so it would undo improvements that work. D
+  compares the number of defects. Night-shift output doubled, and its defect rate in fact fell from 10% to 9%.
+followup: How would you put these two weeks of data into one chart that the customer understands at a glance?

@@ -1,0 +1,20 @@
+id: q132
+source_sha: b6bc7af9f8e7
+source_answer: [B]
+stem: >-
+  FAT is finished, and the customer agrees to shipment with open issues, on the condition that every item goes on the
+  list and both sides sign it. One of the items is "barcode scanner occasionally fails to read". Which of the four
+  versions below is least likely to cause arguments after it is signed?
+options:
+  A: 'Owner: controls team; Close date: before SAT; Closure criteria: new scanner installed and debugged'
+  B: 'Owner: controls engineer Chen; Close date: March 12; Closure criteria: 5,000 reads in a row, ≤ 1 failure'
+  C: 'Owner: controls engineer Chen; Close date: March 12; Closure criteria: reading is back to normal and does not affect the customer''s production'
+  D: 'Owner: controls engineer Chen; Close date: to be set after the failure is reproduced at the customer''s site; Closure criteria: 5,000 reads in a row, ≤ 1 failure'
+explanation: >-
+  Every open issue needs an owner, a close date and closure criteria, and all three must be specific enough for
+  someone else to check. Only B does this. A names a team, so when something goes wrong, there is no one person to
+  ask. "Before SAT" does not give a specific day. And installing a new scanner is only an action; it does not mean
+  that the read failures are gone. C has a clear person and date, but "back to normal" has no number. If the customer
+  says it is not normal, you have nothing to argue with. D has good criteria, but the date is empty. Once the
+  equipment is on site, the item will drag on, and the customer cannot schedule the re-check.
+followup: How do you get the customer to agree to the number 5,000? Would 500 reads be enough?

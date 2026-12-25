@@ -1,0 +1,20 @@
+id: q071
+source_sha: 7f4a84562985
+source_answer: [A, B, D]
+stem: (Choose 3) For equipment cost-down, which of these approaches usually work and keep the risk under control?
+options:
+  A: 'Standardize: use common modules for similar mechanisms, and reduce the types and number of custom parts'
+  B: 'Reuse: carry over mechanisms and programs proven on the last project, and then check the differences'
+  C: 'Substitute: use a cheaper sensor on the key inspection station, and switch as soon as the data sheets match'
+  D: 'Move earlier: in the DFM phase, push for a product design that is easier to automate, and reduce the number of stations'
+  E: 'Trim the validation: cut the continuous run at FAT from 8 hours to 1 hour, to save labor and incoming material'
+explanation: >-
+  A, B and D all save money in the design phase, with solutions that are mature or can be reviewed in advance. The
+  earlier you do it, the cheaper it is. A reduces custom parts, which saves on design, purchasing and spares. B reuses
+  proven work, so you avoid detours in debugging and only have to check carefully what is different on the new product.
+  D makes the product easier to build. One station fewer means one full set of equipment fewer, though the customer has
+  to decide on any product change. C is wrong because matching data sheets do not mean matching measurements. Cheaper
+  parts are fine, but install them first and compare the old and new sensors on the same set of samples. On a key
+  station, one escape can lead to a customer complaint that costs far more than you saved. E saves only a few hours of labor and material.
+  A problem that does not show up in a 1-hour run appears later at the customer's site, where it costs more to fix.
+followup: You reuse a mechanism from the last project. Which differences would you check most carefully?

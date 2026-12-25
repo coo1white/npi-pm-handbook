@@ -1,0 +1,22 @@
+id: q054
+source_sha: e0e80a294b99
+source_answer: [D]
+stem: >-
+  The customer requires OEE ≥ 85% for equipment acceptance. Each of the four versions below is everything the contract
+  says about OEE. Which one is most likely to lead to an argument at acceptance?
+options:
+  A: State the deductions from planned time, the theoretical CT and who bears incoming-material defects, with a worked example
+  B: Use the downtime and output records in the customer's MES, with the method and downtime categories attached to the contract
+  C: Both sides sign the downtime record every shift, and OEE uses the formula and deductions in the contract appendix
+  D: Write "4 hours of continuous running, OEE ≥ 85%, calculated with the common industry formula", signed by both sides
+explanation: >-
+  D is right. With a duration, a formula and signatures it looks complete, but the most important things are missing.
+  Four hours is also too short. It can prove UPH, but it does not show changeovers or occasional breakdowns. Measure OEE
+  shift by shift over many days in a row, and write the number of days into the contract. Everyone uses the same
+  formula. The argument is about the numbers that go into it. Are lunch breaks and changeovers deducted? Which
+  theoretical CT is used? Do incoming-material defects count against the equipment? Whose records are used? Each of
+  these can move the result by several points. A fixes all these definitions and gives a worked example to check
+  against. B uses the customer's MES data, which is fine, because the data source and the method are agreed in advance.
+  In C, the downtime causes are signed on the spot every shift and the method is in an appendix, so nobody can reopen
+  the question later.
+followup: Does downtime caused by bad incoming material count in availability?

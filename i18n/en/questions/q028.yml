@@ -1,0 +1,24 @@
+id: q028
+source_sha: 4966a6ef53ed
+source_answer: [B]
+stem: >-
+  You work at a CM (contract manufacturer), and the customer designs the product. An NPI build starts 500 units, yield
+  is 85%, and 75 units are scrapped. The quote includes a scrap allowance for the build, but it does not say what
+  happens above the allowance. On what principle do you decide who pays for the scrap?
+options:
+  A: The factory controls yield, so all 75 units count as process loss. The factory pays, and adds this amount to its next quote
+  B: 'Within the allowance, settle as quoted. Split the rest by root cause: design goes to the customer, process to the factory'
+  C: NPI is trial production for the customer, so all scrap is development cost. Bill the customer for the material and labor of all 75 units
+  D: Each side pays half. Settle this round today, and use the same split for the later builds
+explanation: >-
+  Start from the contract and the quote. Scrap in NPI is expected, and the scrap allowance is the part agreed in advance
+  and already included in the build quote or the NRE (non-recurring engineering cost). The contract says nothing about
+  the part above the allowance, so you have to negotiate unit by unit with root causes. The common practice is that
+  design issues go to the customer and process issues to the factory. That is why every scrapped unit needs a failure
+  analysis on record. A is wrong because the factory also swallows the scrap that the design caused, and the customer
+  will not accept a higher price next time either. C is wrong because the allowance has already been paid for, so
+  billing it again is charging twice, and the customer should not pay for process issues. D is wrong because half each
+  has nothing to do with who caused the scrap, and the later builds would be settled wrongly too.
+followup: >-
+  You are quoting again for the next build. What do you have to write down about scrap first, so that you do not have
+  the same argument again?

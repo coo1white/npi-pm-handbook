@@ -1,0 +1,17 @@
+id: q004
+source_sha: f369c0ea7cd9
+source_answer: [C]
+stem: It is week 2 of the mass-production ramp-up, and UPH is only 70% of the target. What do you do first?
+options:
+  A: Add people and overtime first. Cover the missing shipments and reassure the customer, then find out where efficiency is lost
+  B: Do line balancing first. Measure the cycle time of every station, find the slowest one, and speed that one up first
+  C: Break down the losses with OEE first. See which factor, availability, performance or quality, is the lowest
+  D: Have industrial engineering (IE) re-measure the standard times first. The ramp-up target may be too high, so correct the UPH standard before improving
+explanation: >-
+  C is right. Start from the data you already have and find where the loss is. OEE splits the losses into availability,
+  performance and quality. Take the lowest one and break it down to specific causes. Capacity used up by rework and
+  retest is counted under quality. A acts before the cause is known. Overtime ships more units, but the downtime and the
+  defects are still there, and UPH is still at 70%. B only looks at cycle time, so it does not show downtime or yield
+  losses. Do it after you have located the loss and confirmed that performance is the low factor. D also acts before the
+  cause is known. Changing the target only makes the number look better; the line does not make one more unit.
+followup: Your breakdown shows that availability is the lowest. How do you investigate from there?

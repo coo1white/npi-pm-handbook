@@ -1,0 +1,23 @@
+id: q140
+source_sha: 4a96636495a1
+source_answer: [A]
+stem: >-
+  During the beta trial, you have an agent that has never seen the work take over a half-finished auto-update feature,
+  to test the handoff note. In the end it did pick up the work, and the tests passed, but it took half a day. The note
+  only said "done up to step 3". It did not say why this update method was chosen, or what to prepare for step 4. How
+  do you handle this?
+options:
+  A: Add to the note how far the work got, why it was done this way and what the next step needs. Then test the note again with a different new agent
+  B: Count it as a pass. The agent did pick up the work, the tests are green, and half a day is within expectations. Save the time for problems that users report
+  C: Have the original agent keep its session open and write in the note how to reach it, so that whoever takes over can ask it questions
+  D: Attach the original agent's full chat history to the note. The whole story is in there, and whoever takes over can look things up
+explanation: >-
+  The take-over part of the trial tests whether the handoff note is good enough, not whether someone can pick up the
+  work in the end. The whole half day went into working things out again, so the note did not pass. It must say how
+  far the work got, why it was done this way and what comes next. Then test again with an agent that has not seen it.
+  Only that shows whether you added the right things. B is wrong because it takes the result as the standard, and the
+  next one to take over will spend another half day. C is wrong because the knowledge stays in one session. When the
+  session closes, it is gone, just like a person who leaves without a handover. D is wrong because it pushes the work
+  of sorting it out onto whoever takes over. The key decisions are buried in a pile of records, and it will still take
+  half a day to find them.
+followup: If one person hands over to another person, how would you check that the handoff note is really good enough?

@@ -1,0 +1,15 @@
+id: q083
+source_sha: 9531b30c937a
+stem: 'Open question: tell me about a time you drove a cross-functional issue all the way from discovery to closure.'
+reference: >-
+  Scoring points (1 point each, 5 points in total): ① The background has numbers: what the issue was and how big the
+  impact was (defect rate, hours of line stop, days late). ② What you did: how you got one single owner and a close
+  date. Say "I", not "we". ③ How you moved it when you met resistance: when departments pushed the issue back and forth,
+  you first used data to settle who owned it, and arranged a joint analysis if the data was not enough. When the agreed
+  time limit passed without progress (for example hours for class A, one week for class B, two weeks for class C), you
+  escalated, with the methods tried and the resources needed. ④ The result has evidence: the permanent action is in
+  place, there is data from before and after, and you can say for how many days or units in a row the issue has not come
+  back. ⑤ It is standardized: which SOP, routine check sheet or checklist you changed, so that someone new will also do
+  it that way. Common ways to lose points: stopping at "the action is in place" without saying how it was verified or
+  how it is kept from coming back. That issue is not closed yet.
+followup: How does the department you pushed see you now? Would you do it differently next time?

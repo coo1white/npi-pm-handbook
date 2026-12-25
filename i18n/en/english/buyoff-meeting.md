@@ -1,6 +1,7 @@
 ---
 source: english/buyoff-meeting.md
-source_sha: d908e3cc6db8
+source_sha: 0f92615024fc
+description: "English for FAT day: report the results item by item, handle a dispute about the test method, and get a signature with conditions. Phrases and a conversation."
 ---
 
 # FAT day: go through the results with the customer item by item, and get the signature
@@ -15,7 +16,7 @@ The Falcon line (a fictional project) is in its FAT (factory acceptance test). T
 
 | Item | Target | Measured | How it was worked out | Result |
 |---|---|---|---|---|
-| UPH (units per hour) | ≥ 600 | 608 | 2,432 parts in 4 hours, stops included (with our own sample parts) | Pass |
+| UPH (units per hour) | ≥ 600 | 608 | 2,432 good parts in 4 hours, stops included (with our own sample parts) | Pass |
 | FPY (first pass yield) | ≥ 99.0% | 99.2% | 500 real parts from the customer, 3 of them out of tolerance on arrival and listed separately; 493 ÷ 497 | Pass |
 | Screw torque Cpk (process capability index) | ≥ 1.33 | 1.52 | 50 parts | Pass |
 | Glue width Cpk | ≥ 1.33 | 1.21 | 50 parts, all in spec, but the margin is too small | **Fail** |
@@ -45,7 +46,7 @@ You say all of these to the customer.
 
 | What you want to say | English |
 |---|---|
-| Passed, with where the number comes from | *UPH: the target is 600. We measured 608. That's 2,432 parts in four hours, including stops. It passes.* |
+| Passed, with where the number comes from | *UPH: the target is 600. We measured 608. That's 2,432 good parts in four hours, including stops. It passes.* |
 | Which parts you used | *We used our own sample parts for UPH, and your real parts for yield.* |
 | Failed | ⭐ *Glue width Cpk: the target is 1.33. We measured 1.21. It doesn't pass.* |
 | Confirm before you go on | *Are you OK with this one? Great, let's move on.* |
@@ -72,14 +73,14 @@ Do not say *No problem*. It sounds like a yes. For how to answer, see [The custo
 
 ### 5. One item failed: ask for a signature with conditions
 
-Order: how far off it is → the cause and the fix → owner, date and closing condition → what happens until then → ask the customer to accept the risk in writing.
+Order: how far off it is → the cause and the fix → owner, date and closure criteria → what happens until then → ask the customer to accept the risk in writing.
 
 | What you want to say | English |
 |---|---|
 | Bring it up | ⭐ *Could you sign today, with one open item?* |
 | The cause and the fix | *The nozzle is worn. A new one arrives on Monday.* |
 | Owner and date | *Li from our equipment team owns it. It's due on Wednesday, July 29.* |
-| Closing condition | *We'll close it when the Cpk is at least 1.33 on 50 real parts, and you confirm by email.* |
+| Closure criteria | *We'll close it when the Cpk is at least 1.33 on 50 real parts, and you confirm by email.* |
 | What happens until then (temporary action) | *Until then, the dispensing station stays in our factory.* |
 | If it still fails | *If it still doesn't pass, we won't ship that station on July 31. I'll call you the same day.* |
 | Put it in writing | *I'll put it in the report. Please check the wording before you sign.* |
@@ -138,9 +139,9 @@ What you agreed out loud has to be in the report before the signature. Fill it i
 > | Open item | Glue width Cpk is 1.21 (50 parts). The target is 1.33. |
 > | Risk | If the Cpk stays low, the glue width may go out of spec in production |
 > | Action | Replace the nozzle and run 50 more real parts |
-> | Owner | Li, Equipment Supplier T |
+> | Owner | Li, Equipment Maker T |
 > | Due date | Wednesday, July 29 |
-> | Closing condition | Cpk ≥ 1.33 on 50 real parts, and Customer A confirms by email |
+> | Closure criteria | Cpk ≥ 1.33 on 50 real parts, and Customer A confirms by email |
 > | Until closed | The dispensing station does not ship |
 >
 > I accept the FAT result with the open item and the risk above.
@@ -157,7 +158,7 @@ Whether a signature with conditions counts as "acceptance passed", and whether i
 | acceptance criteria | The standard you judge by | Plural; the singular is *criterion* |
 | conditional sign-off, sign with open items | A signature with something still to finish | The second is more common in speech |
 | open item, punch list item | Something still to be closed after acceptance | A *punch list* is the list of these items |
-| closing condition | The data you need to see before it can close | |
+| closure criteria | The data you need to see before it can close | *Criteria* is plural |
 | in spec / out of tolerance | Inside / outside the allowed limits | |
 | margin | How far you are from the limit | |
 | worn nozzle | A nozzle that has been used too long | |

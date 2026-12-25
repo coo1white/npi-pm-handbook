@@ -1,0 +1,22 @@
+id: q157
+dim: ai
+type: single
+difficulty: 进阶
+lang: zh
+stem: 一块走 PCIe Gen6 的主板，PCB 厂说原来的低损耗板材要等 6 周，建议换成另一家的低损耗板材，厚度和层数不变，下周就能出货。工厂用新板材试做了 10 片，ICT 全部通过。你怎么处理？
+options:
+  A: 同意先切换一批救急，ICT 已经全过，说明板子没问题；后面 FCT 也通过，再补 ECN 手续
+  B: 不同意切换，高速板的板材一换就等于重新设计，没有验证的必要，按 6 周交期去改计划
+  C: 请 PCB 厂提供两种板材的规格书，介电常数和损耗的标称值一样，就按等效料走 ECN 切换
+  D: 先不切换；拿试做板测阻抗和插入损耗，再跑高速信号测试，数据合格后走 ECN 请客户批
+answer:
+- D
+explanation: 高速信号能不能走通，要看阻抗和损耗的实测数据，还要过客户批准，所以先验证、再走 ECN。A 的 ICT 主要查短路、开路和元件值，查不出高速信号的损耗，放出去可能到整柜测试才暴露；B 把可以验证的事直接否掉，白白丢了缩短交期的机会；C 标称值一样，压合后的介质厚度、铜箔粗糙度和加工不一样，做出来的板子结果也会不同，要看实测。
+followup: 验证要 2 周，你怎么安排，才能让新旧两种板材都不耽误这一版 build？
+standards:
+- IPC-6012
+pages:
+- hardware/extension/ai-server.md
+- hardware/reference/materials-and-changes.md
+source: handbook
+status: AI 已核对
