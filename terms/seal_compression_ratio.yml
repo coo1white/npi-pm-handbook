@@ -1,0 +1,1 @@
+{id: seal_compression_ratio, label: Compression ratio (seal), en: Compression ratio (seal), zh: 压缩率（密封圈）, category: quality, status: common, def_zh: 密封圈被压掉的厚度 ÷ 原来的线径。压少了会漏，压多了难装、容易坏, def_en: How much of the sealing ring's thickness is pressed away ÷ its original cord diameter. Too little and it leaks; too much and it is hard to assemble and easy to damage, added: '2026-12-25'}

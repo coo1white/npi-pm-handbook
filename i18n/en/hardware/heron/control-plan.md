@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/control-plan.md
-source_sha: 2f77d54614c2
+source_sha: fec19861901d
 ---
 
 # Heron control plan (mass production)

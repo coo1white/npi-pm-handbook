@@ -1,0 +1,13 @@
+id: concession
+label: Concession (Waiver)
+en: Concession
+zh: 让步
+also_en: [Waiver]
+also_zh: [让步接收, 特采]
+category: quality
+status: official
+source: [iso9000]
+source_zh: [iso9000]
+def_zh: '**做完或到货后**才发现不合格，客户书面同意照收这一批；有的公司和偏离许可合成一种单子'
+def_en: The parts are **already made or delivered** when you find that they do not meet the specification, and the customer agrees in writing to accept this batch; some companies use one form for this and for a deviation permit
+added: '2026-12-25'

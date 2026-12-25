@@ -1,6 +1,6 @@
 ---
 source: core/how-to/team-and-training.md
-source_sha: 4cc084e55688
+source_sha: 26c586ed6f5a
 description: "How a project manager trains the customer's operators and technicians so the on-site team can leave, and runs a small team of 3–8 people."
 ---
 
@@ -20,13 +20,13 @@ A PM (project manager) often leads a small team of 3–8 people (mechanical, con
 
 ### Teaching a new person: four steps
 
-The four steps come from TWI Job Instruction ([four-step card](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf); TWI = Training Within Industry). The examples were written for this handbook. If you only "explain → demonstrate → let them do it → correct", you have done only the two steps in the middle. The first and the last step are the easiest to miss:
+The four steps come from [TWI Job Instruction](../reference/glossary.md#twi_job_instruction) ([four-step card](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf); TWI = Training Within Industry). The examples were written for this handbook. If you only "explain → demonstrate → let them do it → correct", you have done only the two steps in the middle. The first and the last step are the easiest to miss:
 
 | Step | What to do | Example: changing a screwdriver bit |
 |---|---|---|
-| 1. Prepare | Lay out the tools, the material and the SOP; ask whether they have done this before | Stop the machine and shut off the air; ask them to stand next to you |
-| 2. Demonstrate | Do it and explain as you go; the second time, explain **the key points and why** | "Push it all the way in. If it isn't, the torque will be too low." |
-| 3. Try out | They do it, and you correct mistakes right away; then they do it again and **say the key points out loud** | They change it three times. On the last two, you say nothing |
+| 1. Prepare the person | Lay out the tools, the material and the SOP; ask whether they have done this before | Stop the machine and shut off the air; ask them to stand next to you |
+| 2. Present the operation | Do it and explain as you go; the second time, explain **the key points and why** | "Push it all the way in. If it isn't, the torque will be too low." |
+| 3. Try out performance | They do it, and you correct mistakes right away; then they do it again and **say the key points out loud** | They change it three times. On the last two, you say nothing |
 | 4. Follow up | Tell them who to go to with a problem; check often at first, then less | Every shift in the first week, spot checks in the second |
 
 **When you do not share a language** (for interpreters and documents in the local language, see [Overseas site delivery and on-site support](../../hardware/how-to/overseas-site-delivery.md)):

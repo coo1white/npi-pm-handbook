@@ -55,6 +55,7 @@ pip install -r requirements.txt        # first time only
 python scripts/audit.py                # anonymization, and leftover merge conflict markers
 python scripts/check_cards.py          # flashcard format
 python scripts/qb/build.py             # question bank and its translations
+python scripts/terms.py                # term index: IDs, sources, both glossary pages up to date, links use the current names
 python scripts/check_glossary.py       # glossary: no term in two rows
 python scripts/check_links.py          # internal links
 python scripts/i18n_check.py           # translation status; an out-of-date page is only a reminder

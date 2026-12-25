@@ -1,0 +1,11 @@
+id: earned_value
+label: EV
+en: Earned value
+abbr: EV
+zh: 挣值
+category: project
+status: official
+source: [pmi]
+def_zh: 做完的活在预算里值多少钱，见[降本](hardware/how-to/cost-down.md)
+def_en: What the finished work is worth in the budget; see [Cost-down](hardware/how-to/cost-down.md)
+added: '2026-12-25'

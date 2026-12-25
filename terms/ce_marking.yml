@@ -1,0 +1,12 @@
+id: ce_marking
+label: CE
+en: CE marking
+abbr: CE
+zh: CE 标志
+also_en: [CE mark]
+category: supply
+status: official
+source: [asq]
+def_zh: 卖进欧洲的产品上的标志，表示制造商声明符合欧盟规定；设备也要
+def_en: The mark on products sold in Europe, by which the maker declares that EU rules are met; machines need it too
+added: '2026-12-25'

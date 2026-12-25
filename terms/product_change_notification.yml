@@ -1,0 +1,14 @@
+id: product_change_notification
+label: PCN
+en: Product change notification
+abbr: PCN
+zh: 产品变更通知
+also_en: [Product/process change notice]
+category: line
+status: official
+source: [jstd046, ti_pcn]
+def_zh: 原厂通知：料还在卖，但设计、工艺、产地、材料或标识变了；停产通知另有名字，常见 PDN
+def_en: 'A notice from the original manufacturer: the part is still sold, but its process, factory, material or marking has changed; the notice for a stop of production has another name, often PDN'
+note_zh: J-STD-046 的书名写 product/process changes：产品改了、工艺改了都算。
+note_en: 'The title of J-STD-046 says product/process changes: both kinds count.'
+added: '2026-12-25'

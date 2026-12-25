@@ -1,0 +1,14 @@
+id: mean_time_to_repair
+label: MTTR
+en: Mean time to repair
+abbr: MTTR
+zh: 平均修复时间
+also_en: [Mean time to restoration]
+category: line
+status: common
+source: [iev_mttr]
+def_zh: 坏一次平均多久修好，越短越好；旧的软件资料用它指「恢复时间」
+def_en: How long a repair takes on average; shorter is better. Older software material uses it for "time to restore"
+note_zh: IEC 的 MTTR 是 mean time to restoration（平均恢复时间）；合同里写清算哪一个。
+note_en: In IEC terms MTTR is mean time to restoration; say in the contract which one you mean.
+added: '2026-12-25'

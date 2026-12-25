@@ -1,0 +1,1 @@
+{id: quad_flat_no_lead, label: QFN, en: Quad flat no-lead, abbr: QFN, zh: 方形扁平无引脚封装, category: line, status: common, def_zh: 主要焊点在芯片底下的封装，外观看不到，要靠 X 光查；侧面没爬锡不等于焊接不良, def_en: 'A package whose main solder joints are underneath, so you cannot see them from outside and check them with X-ray; no solder up the side does not mean a bad joint', added: '2026-12-25'}

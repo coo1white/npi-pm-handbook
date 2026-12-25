@@ -1,0 +1,10 @@
+id: git_commit
+label: Commit
+en: Commit
+zh: 提交
+category: software
+status: official
+source: [github]
+def_zh: 存一次改动，写明改了什么
+def_en: One saved set of changes, with a note that says what changed
+added: '2026-12-25'

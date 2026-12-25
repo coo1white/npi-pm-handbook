@@ -1,6 +1,6 @@
 ---
 source: software/tutorial/06-release.md
-source_sha: 02a22677116e
+source_sha: 696e2d6de348
 ---
 
 # 6. Release the RC and GA
@@ -48,7 +48,7 @@ As the decision maker, the PM accepted these two risks in writing on the checkli
 
 Two rules are written in the plan: **widening to the next batch needs the PM to clearly say "go"**; when a rollback condition is met, the person on call follows the runbook and rolls back directly, without waiting for a meeting. The PM already approved the rollback action when approving this plan.
 
-**Week 11, first batch at 5%.** Crash rate over 24 hours was 0.2% (2 of 1,000 machines), there was no data corruption, and no rollback condition was triggered. But 3 users reported that one type of agent had changed its record format the day before, and the cost for those sessions showed as 0. This was exactly the item written in the risk list in step 1.
+**Week 11, first batch at 5%.** Crash rate over 24 hours was 0.2% (2 of 1,000 machines), there was no data corruption, and no rollback condition was triggered. But 3 users reported that one type of agent had changed its record format the day before, and the cost for those sessions showed as 0. This was exactly the item written in the risk register in step 1.
 
 No rollback condition was triggered, so by the plan the rollout could widen. The PM did not widen it, and did not roll back. The PM took a third path: **pause the widening**, fix the problem and release 1.0.1, let the first batch verify it for 24 hours, and then go to 25%. The rollout log records the reason for the pause.
 

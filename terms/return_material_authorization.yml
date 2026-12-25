@@ -1,0 +1,12 @@
+id: return_material_authorization
+label: RMA
+en: Return material authorization
+abbr: RMA
+zh: 退货授权
+also_zh: [退料审查]
+category: supply
+status: common
+source: [arena]
+def_zh: 退货前先要一个编号，凭它寄回、追踪、分析
+def_en: A number you get before you return goods, used to ship, track and analyze them
+added: '2026-12-25'

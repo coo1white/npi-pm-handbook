@@ -1,0 +1,1 @@
+{id: design_review, label: DR, en: Design review, abbr: DR, zh: 设计评审, category: project, status: common, def_zh: 开工做设备前，内部和客户一起审方案；客户签字后冻结，再改就是变更, def_en: 'Before the equipment is built, your team and the customer review the concept together; it is frozen when the customer signs, and any later edit is a change', added: '2026-12-25'}

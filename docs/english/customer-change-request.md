@@ -6,7 +6,7 @@
 
 周三的周会电话上，A 客户的设备工程师顺口说：「中框左侧那个螺丝孔往里移 1.5 mm，你们顺便改一下。」方案第 3 周已经签核，图纸是 Rev.A。你是项目经理，要用英文接住这句话。[DFM 评审](dfm-review.md)时说不能移的是右侧那个（后面有天线），不是同一个孔。
 
-加一个扫码功能、改一个孔位，接法都一样。例子是[变更申请模板](../core/reference/templates/change-request.md#example)里的 CR-004，数字为示意，日期按 2026 年日历。
+加一个扫码功能、改一个孔位，接法都一样。例子是[变更请求模板](../core/reference/templates/change-request.md#example)里的 CR-004，数字为示意，日期按 2026 年日历。
 
 ## 目标
 
@@ -119,7 +119,7 @@
 
 | 中文 | 英文 | 备注 |
 |---|---|---|
-| 变更申请 | change request (CR) | 硬件客户也常说 ECR；批准后发 ECN |
+| 变更请求 | change request (CR) | 硬件客户也常说 ECR；批准后发 ECN |
 | 影响 | impact | *the impact on time, cost, and risk* |
 | 按某一版做 | work to Rev.A | |
 | 报价 | quote | 由商务发；*estimate* 只是估计 |
@@ -149,5 +149,5 @@
 ## 相关
 
 - [第一次项目启动会](kickoff-meeting.md)：范围和谁能批变更，开头就说定
-- [管好一次变更](../core/how-to/change-control.md)：五步流程、谁能批、收费谈到哪；配[变更申请模板](../core/reference/templates/change-request.md)
+- [管好一次变更](../core/how-to/change-control.md)：五步流程、谁能批、收费谈到哪；配[变更请求模板](../core/reference/templates/change-request.md)
 - [我们这边要晚了，主动告诉客户](report-a-delay.md)：分批、减范围怎么请客户同意

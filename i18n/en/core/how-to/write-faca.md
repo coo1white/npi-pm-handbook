@@ -1,6 +1,6 @@
 ---
 source: core/how-to/write-faca.md
-source_sha: 8069067c6a1f
+source_sha: dca49dd209c0
 ---
 
 # Write a FACA report
@@ -27,9 +27,9 @@ For a production incident in software, a [5-line postmortem](../../software/tuto
 
 D0, D1 and D8 do not get their own sections, but their content must not be lost:
 
-- **D0, preparation and emergency response**: decide whether to start an 8D, and take the emergency actions first. The actions go into section 2, and the date the problem was found goes into "When" in section 1.
+- **D0, preparation and emergency response actions**: decide whether to start an 8D, and take the emergency actions first. The actions go into section 2, and the date the problem was found goes into "When" in section 1.
 - **D1, the team**: the Team field in the report header lists names and functions. The team must be cross-functional, usually with process, equipment and quality.
-- **D8, closing and thanks**: once the documents in section 7 are updated and the customer has confirmed, change Status to Closed. Thank the team internally; do not write it in the report for the customer.
+- **D8, closure and team celebration**: once the documents in section 7 are updated and the customer has confirmed, change Status to Closed. Thank the team internally; do not write it in the report for the customer.
 
 There is no single official version of 8D, and customers' forms do not all split D5 and D6 in the same place. If the customer has their own template, use it.
 
@@ -39,7 +39,7 @@ There is no single official version of 8D, and customers' forms do not all split
 
 1. **Contain first, then analyze.** What the customer cares about most is that no more defective parts get out. Send a first version as soon as sections 1 and 2 are written, with the root cause marked "under investigation, conclusion by date X". Do not wait until everything is finished (a rule of thumb).
 2. **Collect evidence**: defective samples, good samples to compare, machine logs, parameter records, operator records, incoming material batches. Photos must show a scale and an ID number.
-3. **Find the root cause.** Use a fishbone diagram to list possible causes in six categories: people, machine, material, method, environment and measurement. Rule them out one by one with data. For the causes that remain, use 5 Why. See [Root-cause thinking](../explanation/root-cause-thinking.md).
+3. **Find the root cause.** Use a fishbone diagram to list possible causes in six categories: people, machine, material, method, environment and measurement. Rule them out one by one with data. For the causes that remain, use 5 Whys. See [Root-cause thinking](../explanation/root-cause-thinking.md).
 4. **Reproduce.** If you can make the defect happen, and then add the action and it no longer happens, that is the strongest evidence.
 5. **Write the actions.** At least one action for each root cause. The action must change the **system** (mistake-proofing, parameters, routine checks, standards). Do not write only "more training" or "operators will be more careful".
 6. **Verify.** Give data, not adjectives.
@@ -52,7 +52,7 @@ For a completed report, see the [example on the template page](../reference/temp
 
 | Place | What to answer |
 |---|---|
-| WIP (work in progress) | How many units are still on the line and in the rework area? |
+| WIP (work in process) | How many units are still on the line and in the rework area? |
 | Inventory | How many in your own warehouse, and how many in the CM's (contract manufacturer's)? |
 | In transit | Which shipments are on the way? Stop them, or check them on arrival? |
 | At the customer | Are there any in the customer's warehouse or on their line? Who checks them, and by which day? |

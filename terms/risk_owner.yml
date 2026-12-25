@@ -1,0 +1,11 @@
+id: risk_owner
+label: Risk owner
+en: Risk owner
+zh: 风险责任人
+also_zh: [风险负责人]
+category: project
+status: official
+source: [pmi]
+def_zh: 盯住这条风险、到时候动手的那个人；只写一个名字
+def_en: The one person who watches a risk and acts when it comes; write one name only
+added: '2026-12-25'

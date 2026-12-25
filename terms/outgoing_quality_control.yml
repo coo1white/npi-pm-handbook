@@ -1,0 +1,1 @@
+{id: outgoing_quality_control, label: OQC, en: Outgoing quality control, abbr: OQC, zh: 出货检验, category: quality, status: common, def_zh: 成品出货前再检一次，常按 AQL 抽样；抽检合格不等于这批没有不良, def_en: 'Finished products are checked once more before shipping, often by AQL sampling; a lot that passes can still contain defects', added: '2026-12-25'}

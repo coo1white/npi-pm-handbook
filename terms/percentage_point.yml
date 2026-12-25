@@ -1,0 +1,1 @@
+{id: percentage_point, label: Percentage point, en: Percentage point, zh: 百分点, category: quality, status: common, def_zh: 两个百分数直接相减的差；95% 到 98% 是升 3 个百分点，不是升 3%, def_en: 'The difference between two percentages, by simple subtraction; from 95% to 98% is up 3 percentage points, not up 3%', added: '2026-12-25'}

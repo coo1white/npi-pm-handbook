@@ -1,0 +1,12 @@
+id: electronics_manufacturing_services
+label: EMS
+en: Electronics manufacturing services
+abbr: EMS
+zh: 电子制造服务
+also_en: [Electronic manufacturing services]
+category: supply
+status: common
+source: [arena_ems]
+def_zh: 按客户的设计做采购、贴片、组装、测试的厂
+def_en: A factory that buys, mounts, assembles and tests to the customer's design
+added: '2026-12-25'

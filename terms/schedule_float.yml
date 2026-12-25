@@ -1,0 +1,12 @@
+id: schedule_float
+label: Float / Slack
+en: Total float
+zh: 浮动时间
+also_en: [Float, Slack]
+also_zh: [总浮动时间]
+category: project
+status: official
+source: [pmi]
+def_zh: 一个任务最多能晚几天而不影响完工日
+def_en: How many days a task can be late without moving the project's finish date
+added: '2026-12-25'

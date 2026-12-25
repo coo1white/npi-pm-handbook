@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/msa-capability.md
-source_sha: cde9d54c8d51
+source_sha: 4089de3bef9f
 ---
 
 # Heron measurement system analysis and process capability report: groove depth
@@ -36,7 +36,7 @@ The deeper the groove, the more loosely the sealing ring is pressed. At a groove
 
 ## 3. How we analyze the measurement system
 
-Both studies used the same method: gauge repeatability and reproducibility (GR&R).
+Both studies used the same method: gage repeatability and reproducibility (GR&R).
 
 - **Parts:** the same 10 lower housings, 6 from cavity 1 and 4 from cavity 2, covering sizes from inside to outside the specification.
 - **People:** appraisers A, B and C, each measuring every part 3 times, 90 readings in total.

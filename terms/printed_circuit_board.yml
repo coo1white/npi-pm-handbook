@@ -1,0 +1,1 @@
+{id: printed_circuit_board, label: PCB, en: Printed circuit board, abbr: PCB, zh: 印制电路板, category: line, status: common, def_zh: 还没焊元件的空板, def_en: 'The bare board, before any component is soldered on', added: '2026-12-25'}

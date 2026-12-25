@@ -1,0 +1,1 @@
+{id: release_candidate, label: RC, en: Release candidate, abbr: RC, zh: 发布候选, category: software, status: common, def_zh: 准备正式发布的那一版，没有大问题就发它；对应硬件 PVT，连发布流水线一起验证, def_en: 'The version that is ready to become the official release; if there is no major problem, it ships. It matches PVT in hardware, and the release pipeline is validated with it', added: '2026-12-25'}

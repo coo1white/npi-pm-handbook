@@ -4,7 +4,7 @@
 
 ## 情境
 
-Falcon 线（虚构项目）做厂内验收（FAT, Factory Acceptance Test），今天是第二天，7 月 24 日，周五（比原计划晚一周）。测试跑完了，你是设备商的项目经理，要和 A 客户的项目经理坐下来逐项过结果，请对方签字。四个性能指标里有一个没达标。现场验收（SAT）也是这个说法，把 *FAT* 换成 *SAT* 就行。
+Falcon 线（虚构项目）做出厂验收测试（FAT, Factory Acceptance Test），今天是第二天，7 月 24 日，周五（比原计划晚一周）。测试跑完了，你是设备商的项目经理，要和 A 客户的项目经理坐下来逐项过结果，请对方签字。四个性能指标里有一个没达标。现场验收（SAT）也是这个说法，把 *FAT* 换成 *SAT* 就行。
 
 **开会前先把这张表算好**，没过的自己先知道。目标取自[教程的项目背景](../hardware/tutorial/index.md)，实测数字是示意。OEE 要在量产条件下连续跑才算得出，留到爬坡阶段判。
 
@@ -175,6 +175,6 @@ Falcon 线（虚构项目）做厂内验收（FAT, Factory Acceptance Test），
 ## 相关
 
 - [FAT/SAT 验收检查表](../hardware/reference/checklists/buyoff.md)：会前按它自己先跑一遍；测法在[第一次项目启动会](kickoff-meeting.md)就要说定
-- [制造与厂内预验收（FAT）](../hardware/tutorial/03-build-fat.md)、[现场架线与验收（SAT）](../hardware/tutorial/04-install-sat.md)
+- [制造与出厂验收（FAT）](../hardware/tutorial/03-build-fat.md)、[现场架线与验收（SAT）](../hardware/tutorial/04-install-sat.md)
 - [管好一次变更](../core/how-to/change-control.md)：客户改需求、口头要改，怎么办
 - [和客户过问题清单](mil-review-meeting.md)：遗留项签完字，进 MIL 继续跟

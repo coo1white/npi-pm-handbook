@@ -1,0 +1,11 @@
+id: takt_time
+label: Takt time
+en: Takt time
+zh: 节拍时间
+also_zh: [需求节拍]
+category: line
+status: official
+source: [lei, asq]
+def_zh: 可用时间 ÷ 客户需求量：客户多久要一件。CT 要比它短，才来得及
+def_en: 'Available time ÷ customer demand: how often the customer needs one unit. The CT must be shorter to keep up'
+added: '2026-12-25'

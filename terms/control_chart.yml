@@ -1,0 +1,11 @@
+id: control_chart
+label: Control chart
+en: Control chart
+zh: 控制图
+also_zh: [管制图]
+category: quality
+status: official
+source: [asq]
+def_zh: 按时间画数据和控制限，看过程稳不稳；控制限不是规格限
+def_en: Data over time with control limits, to see whether the process is stable; control limits are not specification limits
+added: '2026-12-25'

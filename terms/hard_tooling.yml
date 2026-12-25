@@ -1,0 +1,11 @@
+id: hard_tooling
+label: Hard tooling
+en: Hard tooling
+zh: 硬模
+also_en: [Production tooling]
+also_zh: [量产模]
+category: line
+status: common
+def_zh: 量产用的模具，贵、寿命长、改一次要几周
+def_en: 'The tooling for mass production: expensive, long life, and weeks for each change'
+added: '2026-12-25'

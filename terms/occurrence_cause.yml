@@ -1,0 +1,11 @@
+id: occurrence_cause
+label: Occurrence cause
+en: Occurrence cause
+zh: 发生原因
+also_en: [Why made]
+also_zh: [产生原因]
+category: quality
+status: common
+def_zh: FACA 里回答「不良为什么产生」；和流出原因分开写，对策也分开
+def_en: The part of a FACA that says why the defect was made; it is written apart from the escape cause, with its own action
+added: '2026-12-25'

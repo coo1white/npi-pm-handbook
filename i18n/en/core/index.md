@@ -1,6 +1,6 @@
 ---
 source: core/index.md
-source_sha: 633bcc920784
+source_sha: 950d78fb4db2
 ---
 
 # Shared core

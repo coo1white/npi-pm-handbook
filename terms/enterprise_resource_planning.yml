@@ -1,0 +1,11 @@
+id: enterprise_resource_planning
+label: ERP
+en: Enterprise resource planning
+abbr: ERP
+zh: 企业资源计划
+category: line
+status: common
+source: [arena]
+def_zh: 管订单、采购、库存、成本的系统；线上每件的记录在 MES
+def_en: The system for orders, purchasing, stock and cost; the record of each unit on the line is in the MES
+added: '2026-12-25'

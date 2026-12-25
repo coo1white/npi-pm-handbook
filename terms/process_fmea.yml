@@ -1,0 +1,14 @@
+id: process_fmea
+label: PFMEA
+en: Process FMEA
+abbr: PFMEA
+zh: 过程 FMEA
+also_en: [Process failure mode and effects analysis]
+also_zh: [过程失效模式及影响分析, 制程 FMEA]
+was: [制程失效模式与影响分析]
+category: quality
+status: official
+source: [aiag_fmea]
+def_zh: 看每道工序哪里会做错，由制造方主导；结果接到控制计划
+def_en: Looks at what can go wrong at each process step; the maker leads it, and its results go into the control plan
+added: '2026-12-25'

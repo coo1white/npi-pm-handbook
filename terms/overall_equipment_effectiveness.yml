@@ -1,0 +1,12 @@
+id: overall_equipment_effectiveness
+label: OEE
+en: Overall equipment effectiveness
+abbr: OEE
+zh: 设备综合效率
+also_en: [OEE index]
+category: line
+status: official
+source: [lei, asq, iso22400]
+def_zh: 可用率 × 性能率 × 良品率，看计划生产时间里有多少真正做出了好品；返工后才合格的不算好品
+def_en: 'Availability × performance × quality: how much of the planned production time really makes good parts; a part that is good only after rework does not count'
+added: '2026-12-25'

@@ -1,0 +1,12 @@
+id: incoterms
+label: Incoterms rules
+en: Incoterms rules
+zh: 国际贸易术语解释通则
+also_en: [International Commercial Terms]
+also_zh: [贸易术语]
+category: supply
+status: official
+source: [trade_gov]
+def_zh: 国际商会定的一组缩写，写明运费、风险在哪一点交接；后面要写地点和版本，如 FCA 深圳 Incoterms 2020
+def_en: Short codes from the International Chamber of Commerce that say where cost and risk pass to the buyer; add the place and the edition, such as FCA Shenzhen, Incoterms 2020
+added: '2026-12-25'

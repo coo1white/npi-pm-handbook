@@ -1,0 +1,1 @@
+{id: end_of_day, label: EOD, en: End of day, abbr: EOD, zh: 当天下班前, category: project, status: common, def_zh: 说不清是谁的下班；写给客户时改成哪天、几点、谁的时间, def_en: 'It does not say whose day it is; when you write to a customer, state the day, the time and whose time', added: '2026-12-25'}

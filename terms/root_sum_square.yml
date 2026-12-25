@@ -1,0 +1,11 @@
+id: root_sum_square
+label: RSS
+en: Root sum square
+abbr: RSS
+zh: 方和根法
+was: [平方和开根号]
+category: quality
+status: common
+def_zh: 公差叠加的一种算法，假设误差会互相抵消，前提要成立才能用，见[做 DFM/DFA 检讨](hardware/how-to/dfm-dfa-review.md#tolerance-stack)
+def_en: A way to calculate a tolerance stack that assumes the errors partly cancel out; use it only when its conditions are met; see [DFM/DFA review](hardware/how-to/dfm-dfa-review.md#tolerance-stack)
+added: '2026-12-25'

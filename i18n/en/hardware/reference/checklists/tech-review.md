@@ -10,7 +10,7 @@ Go through it before the DR (design review). For every item, you must be able to
 **Requirements**
 
 - [ ] Every item of the ERS (equipment requirement specification) has a reply (meets / partly meets / does not meet)
-- [ ] Definitions and test methods for the acceptance criteria (UPH (units per hour), yield, Cpk (process capability index), GR&R (gauge repeatability & reproducibility), OEE (overall equipment effectiveness)) are clear
+- [ ] Definitions and test methods for the acceptance criteria (UPH (units per hour), yield, Cpk (process capability index), GR&R (gage repeatability and reproducibility), OEE (overall equipment effectiveness)) are clear
 - [ ] Incoming material specifications and tolerances have a source: a written reply from the customer, or a drawing revision
 
 **Cycle time**

@@ -1,0 +1,11 @@
+id: vendor_managed_inventory
+label: VMI
+en: Vendor-managed inventory
+abbr: VMI
+zh: 供应商管理库存
+category: supply
+status: common
+source: [scmr]
+def_zh: 供应商把料放在你这边，用了才结账；写清什么时候算你的
+def_en: The supplier keeps stock at your site and you pay when you use it; write down when it becomes yours
+added: '2026-12-25'

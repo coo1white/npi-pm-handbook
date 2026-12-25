@@ -1,0 +1,12 @@
+id: ipc
+label: IPC
+en: IPC
+abbr: IPC
+zh: IPC 协会（电子组装标准）
+also_en: [Global Electronics Association]
+category: quality
+status: official
+source: [ansi_ipc]
+def_zh: 看焊点、电路板合不合格的标准，最常见的是 IPC-A-610；协会 2025 年改名 Global Electronics Association
+def_en: Standards that decide whether solder joints and boards are acceptable; the best known is IPC-A-610. The association was renamed Global Electronics Association in 2025
+added: '2026-12-25'

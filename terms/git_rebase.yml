@@ -1,0 +1,10 @@
+id: git_rebase
+label: Rebase
+en: Rebase
+zh: 变基
+category: software
+status: official
+source: [github]
+def_zh: 把分支挪到最新主分支上重放；遇到冲突时代理应停下来报告
+def_en: Moving a branch onto the latest main branch and replaying its commits there; if there is a conflict, an agent should stop and report
+added: '2026-12-25'

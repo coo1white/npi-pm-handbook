@@ -1,0 +1,10 @@
+id: mold_cavity
+label: Cavity
+en: Cavity
+zh: 模穴
+also_zh: [穴]
+category: line
+status: common
+def_zh: 一套模具里做出一件零件的空腔；1 套 2 穴就是一次出两件。每个穴的尺寸可能不一样，要分开量
+def_en: The hollow in a mold that forms one part; a mold with 2 cavities makes two parts at a time. Dimensions can differ from cavity to cavity, so measure each one separately
+added: '2026-12-25'

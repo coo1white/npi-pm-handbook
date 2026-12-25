@@ -1,0 +1,10 @@
+id: work_package
+label: Work package
+en: Work package
+zh: 工作包
+category: project
+status: official
+source: [pmi]
+def_zh: WBS 最底下的一层，能估成本和工期、能派给一个负责人
+def_en: 'The lowest level of the WBS: you can estimate its cost and time and give it to one owner'
+added: '2026-12-25'

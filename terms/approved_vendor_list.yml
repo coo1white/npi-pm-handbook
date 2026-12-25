@@ -1,0 +1,11 @@
+id: approved_vendor_list
+label: AVL
+en: Approved vendor list
+abbr: AVL
+zh: 合格供应商清单
+category: line
+status: common
+source: [arena]
+def_zh: 管**向谁买**：只能从清单里的供应商买；换供应商要先走认可
+def_en: 'About **whom you buy from**: only from suppliers on this list; a new supplier has to be approved first'
+added: '2026-12-25'

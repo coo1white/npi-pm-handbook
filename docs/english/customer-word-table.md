@@ -63,7 +63,7 @@
 | 我们会加强注意 | *We will pay more attention.*（客户会问：具体做什么？） | 说出那个动作 | *We've added a sensor. If a part is missing, the machine stops.* |
 | 已经优化了 | *We optimized the problem.* | *We fixed …* / *We improved …* | *We improved the fixture, and the gap is back in spec.* |
 
-让步接收要客户**书面同意**，口头说「可以」不算。还没做就想偏离规格，走的是偏差许可（*deviation*），两个词的区别见[术语表](../core/reference/glossary.md)。
+让步接收要客户**书面同意**，口头说「可以」不算。还没做就想偏离规格，走的是偏离许可（*deviation*），两个词的区别见[术语表](../core/reference/glossary.md)。
 
 ## 5. 回应客户、要答复
 

@@ -1,0 +1,12 @@
+id: stakeholder
+label: Stakeholder
+en: Stakeholder
+zh: 干系人
+also_zh: [利益相关方, 相关方]
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 会影响项目、或被项目影响的人和部门；开工前先列出来，写清各自要什么
+def_en: Anyone who can affect the project or is affected by it; list them before the start, with what each one wants
+added: '2026-12-25'

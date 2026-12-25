@@ -1,0 +1,11 @@
+id: design_for_assembly
+label: DFA
+en: Design for assembly
+abbr: DFA
+zh: 可装配性设计
+category: line
+status: official
+source: [iatf]
+def_zh: 产品设计好不好装：零件少、不会装反、夹得住
+def_en: 'How easy the product design is to assemble: few parts, no way to put them in wrong, easy to hold'
+added: '2026-12-25'

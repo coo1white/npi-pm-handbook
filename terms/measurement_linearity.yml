@@ -1,0 +1,10 @@
+id: measurement_linearity
+label: Linearity
+en: Linearity
+zh: 线性
+category: quality
+status: official
+source: [aiag_msa]
+def_zh: 量具在量程两头和中间的偏倚是不是一样大
+def_en: Whether a gage has the same bias at both ends and in the middle of its range
+added: '2026-12-25'

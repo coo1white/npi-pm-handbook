@@ -1,0 +1,1 @@
+{id: request_for_comments, label: RFC, en: Request for comments, abbr: RFC, zh: 征求意见稿, category: software, status: common, def_zh: 较大改动先写方案征求意见，对应 ECR, def_en: 'A written proposal for a larger change, shared for comments first; it matches an ECR', added: '2026-12-25'}

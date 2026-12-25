@@ -1,0 +1,14 @@
+id: design_verification_test
+label: DVT
+en: Design Verification Test
+abbr: DVT
+zh: 设计验证测试阶段
+also_en: [Design Validation Test]
+category: project
+status: common
+source: [formlabs, instrumental]
+def_zh: 证明设计满足全部规格和可靠性；对应软件 beta
+def_en: Proves that the design meets the full specification, including reliability; it matches beta in software
+note_zh: 没有国际标准定义；也有公司写 Design Validation Test。
+note_en: No international standard defines it; some companies write Design Validation Test.
+added: '2026-12-25'

@@ -1,7 +1,7 @@
 ---
 source: core/explanation/root-cause-thinking.md
-source_sha: eb2b1612fd25
-description: "Symptom, direct cause and root cause: how to tell them apart, why a defect has an occurrence cause and an escape cause, with Is / Is Not and 5 Why examples."
+source_sha: 60a2c49b7c22
+description: "Symptom, direct cause and root cause: how to tell them apart, why a defect has an occurrence cause and an escape cause, with Is / Is Not and 5 Whys examples."
 ---
 
 # Root-cause thinking
@@ -39,7 +39,7 @@ The customer often cares more about the **escape cause**. A defect may happen on
 
 - **Fishbone diagram (Ishikawa)**: look for possible causes in six categories: people, machine, material, method, environment, measurement. Its job: **miss less**.
 - **Good-vs-bad comparison (Is / Is Not)**: where does the defect appear, where does it not appear, and what is the difference? Its job: **narrow down the search**.
-- **5 Why**: keep asking "why" about one cause until you reach a level that an action on the system can control. Its job: **dig to the bottom**.
+- **5 Whys**: keep asking "why" about one cause until you reach a level that an action on the system can control. Its job: **dig to the bottom**.
 - **Reproduction**: if you can make the defect happen, and then make it go away with the action, that is the strongest evidence.
 
 ## Is / Is Not example
@@ -84,7 +84,7 @@ Actions: judge the torque curve in real time, and reject NG (no good) units auto
 
 ## The limits of 5 Whys {#the-limits-of-5-why}
 
-5 Why is simple and useful, but it is easy to go wrong if you use nothing else. These are common criticisms in published sources, and how to make up for each:
+5 Whys is simple and useful, but it is easy to go wrong if you use nothing else. These are common criticisms in published sources, and how to make up for each:
 
 | Limit | How to make up for it |
 |---|---|

@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/ramp-handover.md
-source_sha: bb256f8d99fa
+source_sha: 52a1ac28d413
 ---
 
 # Heron ramp-up and handover report

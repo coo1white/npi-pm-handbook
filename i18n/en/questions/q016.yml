@@ -4,16 +4,16 @@ source_answer: [D]
 stem: >-
   During PVT, the customer issues an ECN that replaces a capacitor with a new part number, but the ECN does not say when
   the change takes effect. The customer has said that the old part has no safety or functional problem. There are 2
-  weeks of old-revision work in progress on the line, and 5,000 of the old capacitors are still in the warehouse. What
+  weeks of old-revision work in process on the line, and 5,000 of the old capacitors are still in the warehouse. What
   do you do first?
 options:
-  A: Switch to the new part today. Scrap the old capacitors and the old-revision work in progress, list the cost and bill the customer
-  B: The old part has no safety issue, so use up the old capacitors and the work in progress first, then switch, and tell the customer the first serial number of the new revision
-  C: First move the BOM, drawings and SOPs to the new revision and release them to the line. List the old stock and the work in progress, and deal with them next week
+  A: Switch to the new part today. Scrap the old capacitors and the old-revision work in process, list the cost and bill the customer
+  B: The old part has no safety issue, so use up the old capacitors and the work in process first, then switch, and tell the customer the first serial number of the new revision
+  C: First move the BOM, drawings and SOPs to the new revision and release them to the line. List the old stock and the work in process, and deal with them next week
   D: First decide from which serial number to switch and what to do with the old stock, ask the customer to confirm, and only then touch the parts and the documents
 explanation: >-
   When an ECN gives no effective point, first work out the whole picture: from which serial number the change starts,
-  whether the old capacitors and the work in progress are used up, reworked or scrapped, who pays, and whether anything
+  whether the old capacitors and the work in process are used up, reworked or scrapped, who pays, and whether anything
   must be validated again. Touch the parts and the documents only after the customer confirms. A is wrong because it
   scraps parts without an assessment. You may throw away parts that could still be used, and it is hard to get the money
   back when the customer never agreed. B is wrong because it sets the effective point for the customer. It only informs

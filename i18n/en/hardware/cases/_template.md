@@ -22,7 +22,7 @@ What were the possible options? Why did you choose this one? (This is the most v
 
 ## What we did
 In time order: what exactly was done.
-If there were defective parts, write the containment first: what was done with WIP (work in progress), stock and shipped goods.
+If there were defective parts, write the containment first: what was done with WIP (work in process), stock and shipped goods.
 
 ## Result
 Data. The parts of a breakdown must add up to the total. If they don't, say how big the difference is.

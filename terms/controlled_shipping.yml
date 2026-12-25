@@ -1,0 +1,12 @@
+id: controlled_shipping
+label: CS1 / CS2
+en: Controlled shipping
+abbr: CS1 / CS2
+zh: 受控发运
+also_en: [Controlled shipping level 1 / level 2]
+category: quality
+status: common
+source: [nexteer]
+def_zh: 客户要求你出货前多做一道全检：CS1 自己做，CS2 由第三方做、你付钱
+def_en: 'The customer makes you add a full inspection before shipping: at CS1 you do it, at CS2 a third party does it and you pay'
+added: '2026-12-25'

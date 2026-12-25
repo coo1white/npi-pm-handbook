@@ -1,0 +1,12 @@
+id: functional_circuit_test
+label: FCT
+en: Functional circuit test
+abbr: FCT
+zh: 功能测试
+also_en: [Functional test]
+category: line
+status: common
+source: [venture_fct]
+def_zh: 整板或整机通电跑功能；能知道坏了，不一定知道坏在哪
+def_en: Power up the whole board or product and run its functions; it tells you that something is broken, but not always where
+added: '2026-12-25'

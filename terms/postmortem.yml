@@ -1,0 +1,10 @@
+id: postmortem
+label: Postmortem
+en: Postmortem
+zh: 事故复盘
+category: software
+status: official
+source: [sre_pm]
+def_zh: 故障恢复后写清经过、为什么出错、为什么没拦住、怎么防再发，只改流程、不追责；一般写 5 行，见[复盘](software/tutorial/07-retro.md#five-lines)；对应 FACA / 8D
+def_en: 'Written after an incident is over: what happened, why it went wrong, why no check stopped it, and how to stop it from coming back. It changes the process and blames nobody; 5 lines are usually enough, see [Review](software/tutorial/07-retro.md#five-lines); it matches FACA / 8D'
+added: '2026-12-25'

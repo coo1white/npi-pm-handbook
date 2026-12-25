@@ -1,0 +1,11 @@
+id: moisture_sensitivity_level
+label: MSL
+en: Moisture sensitivity level
+abbr: MSL
+zh: 湿敏等级
+category: line
+status: official
+source: [jstd020]
+def_zh: 元件拆封后多久内要焊完；MSL 1 不限时，MSL 3 是 168 小时
+def_en: How soon a component must be soldered after its bag is opened; MSL 1 has no limit, MSL 3 is 168 hours
+added: '2026-12-25'

@@ -1,0 +1,15 @@
+id: poka_yoke
+label: Poka-yoke
+en: Poka-yoke
+zh: 防呆
+also_en: [Error proofing, Mistake proofing]
+also_zh: [防错]
+category: quality
+status: official
+source: [asq, lei, iatf]
+source_zh: [iatf_zh]
+def_zh: 从设计上让人装不错、错了立刻被拦，不靠提醒。英文也说 mistake-proofing
+def_en: A design that makes it impossible to assemble wrongly, or stops a mistake at once, without relying on reminders. In English also called mistake-proofing
+note_zh: IATF 16949 用 error proofing（防错）。
+note_en: IATF 16949 uses error proofing.
+added: '2026-12-25'

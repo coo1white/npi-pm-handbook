@@ -1,0 +1,11 @@
+id: rolled_throughput_yield
+label: RTY
+en: Rolled throughput yield
+abbr: RTY
+zh: 滚动直通率
+category: quality
+status: common
+source: [minitab_rty]
+def_zh: 各工站 FPY 相乘，即一件从头到尾每站都一次通过的比例；98% × 97% × 99% ≈ 94.1%。有的六西格玛资料按缺陷数算每站良率，不按件数，比数之前先问口径
+def_en: 'The FPY of all stations multiplied together: the share of units that pass every station the first time; 98% × 97% × 99% ≈ 94.1%. Some Six Sigma material calculates each station from the number of defects, not the number of units, so ask which one before you compare'
+added: '2026-12-25'

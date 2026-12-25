@@ -1,0 +1,1 @@
+{id: mold_insert, label: Mold insert, en: Mold insert, zh: 镶件, category: line, status: common, def_zh: 模具里可以单独拆换的一块；尺寸错了可以只换它，不用重开整套模, def_en: 'A piece of a mold that can be taken out and replaced on its own; if a dimension is wrong, you replace only this piece and not the whole mold', added: '2026-12-25'}

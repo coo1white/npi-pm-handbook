@@ -1,0 +1,10 @@
+id: runbook
+label: Runbook
+en: Runbook
+zh: 运行手册
+also_en: [Playbook]
+category: software
+status: common
+def_zh: 常见故障怎么判断、怎么处理、找谁
+def_en: 'For common failures: how to tell what is wrong, how to handle it and who to contact'
+added: '2026-12-25'

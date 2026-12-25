@@ -1,0 +1,11 @@
+id: planned_value
+label: PV
+en: Planned value
+abbr: PV
+zh: 计划价值
+category: project
+status: official
+source: [pmi]
+def_zh: 按计划，到今天该做完的活在预算里值多少钱
+def_en: What the work planned to be finished by today is worth in the budget
+added: '2026-12-25'

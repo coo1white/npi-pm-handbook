@@ -1,0 +1,13 @@
+id: is_is_not_analysis
+label: Is / Is not
+en: IS / IS NOT
+zh: 对比分析
+also_en: [Is / Is not]
+category: quality
+status: official
+source: [kt]
+def_zh: 问题出现在哪、不出现在哪，差别往往就是线索
+def_en: Where the problem appears and where it does not; the difference is often the clue
+note_zh: Kepner-Tregoe 的方法，写作 IS/IS NOT。
+note_en: A Kepner-Tregoe method, written IS/IS NOT.
+added: '2026-12-25'

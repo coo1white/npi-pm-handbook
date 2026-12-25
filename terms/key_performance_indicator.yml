@@ -1,0 +1,11 @@
+id: key_performance_indicator
+label: KPI
+en: Key performance indicator
+abbr: KPI
+zh: 关键绩效指标
+category: project
+status: official
+source: [asq]
+def_zh: 用来看目标达到没有的少数几个数；写清公式、数据从哪来、谁报
+def_en: The few numbers that show whether a goal is met; write down the formula, the data source and who reports it
+added: '2026-12-25'

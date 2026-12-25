@@ -1,0 +1,11 @@
+id: escape_point
+label: Escape point
+en: Escape point
+zh: 流出点
+also_zh: [漏出点]
+category: quality
+status: common
+source: [q1_8d]
+def_zh: 最早那道本来该抓到、却没抓到不良的检查
+def_en: The earliest check that should have caught the defect and did not
+added: '2026-12-25'

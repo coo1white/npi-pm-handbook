@@ -1,0 +1,14 @@
+id: detection_rating
+label: Detection rating
+en: Detection rating
+abbr: D
+zh: 探测度
+also_en: [Detection]
+also_zh: [检出度]
+category: quality
+status: official
+source: [aiag_fmea]
+source_zh: [fmea_zh]
+def_zh: FMEA 里「出货前抓不抓得到」的 1–10 分；分越高越难抓到
+def_en: The score from 1 to 10 in an FMEA for how likely you are to catch the failure before shipping; a high score means hard to catch
+added: '2026-12-25'

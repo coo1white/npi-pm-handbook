@@ -1,0 +1,11 @@
+id: earned_value_management
+label: EVM
+en: Earned value management
+abbr: EVM
+zh: 挣值管理
+category: project
+status: official
+source: [pmi]
+def_zh: 把范围、进度、花费放在一起看的方法，用 PV、EV、AC 三个数
+def_en: 'A way to look at scope, schedule and cost together, using three numbers: PV, EV and AC'
+added: '2026-12-25'

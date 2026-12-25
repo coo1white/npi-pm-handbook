@@ -1,0 +1,10 @@
+id: preventive_maintenance
+label: Preventive maintenance
+en: Preventive maintenance
+zh: 预防性维护
+also_zh: [预防保养]
+category: line
+status: common
+def_zh: 按时间或次数先保养，不等坏；缩写也是 PM，别和项目经理弄混
+def_en: Service by time or count, before anything breaks; the short form is also PM, so do not mix it up with project manager
+added: '2026-12-25'

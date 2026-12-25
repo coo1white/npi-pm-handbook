@@ -1,0 +1,12 @@
+id: pull_request
+label: PR
+en: Pull request
+abbr: PR
+zh: 合并请求
+also_zh: [拉取请求]
+category: software
+status: official
+source: [github]
+def_zh: 把一个分支的改动交上去评审，通过后合进主分支；一条线一次交一个
+def_en: Changes on a branch, submitted for review and merged into the main branch when they pass; one line of work submits one at a time
+added: '2026-12-25'

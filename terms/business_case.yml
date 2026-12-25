@@ -1,0 +1,10 @@
+id: business_case
+label: Business case
+en: Business case
+zh: 商业论证
+category: project
+status: official
+source: [pmi]
+def_zh: 说明这笔钱为什么值得花：成本、收益、风险；立项前写，过门时再看一次还成不成立
+def_en: 'Why the money is worth spending: cost, benefit and risk; written before the charter and checked again at each gate'
+added: '2026-12-25'

@@ -1,0 +1,535 @@
+# 出处。read：full 读过全文或整张词表；part 只读到一部分；title 只看到标题或目录，没读正文。
+# 收费标准只引词条名，不抄定义；没有公开网址的不写 url。
+pmi:
+  name: PMI Lexicon 4.0
+  title: PMI Lexicon of Project Management Terms, version 4.0 (2024)
+  url: https://www.pmi.org/standards/lexicon
+  read: full
+  date: 2026-12-25
+pmbok_zh:
+  name: PMBOK 7 中文术语
+  title: 《PMBOK 指南》第 7 版中文术语表（网友抄录，不是 PMI 官网）
+  read: part
+  date: 2026-12-25
+pmi_zh_old:
+  name: PMBOK 旧版中文术语
+  title: PMBOK 旧版中英术语对照（网友抄录）
+  read: part
+  date: 2026-12-25
+asq:
+  name: ASQ
+  title: ASQ Quality Glossary
+  url: https://asq.org/quality-resources/quality-glossary
+  read: part
+  date: 2026-12-25
+asq_8d:
+  name: ASQ 8D
+  title: ASQ, What are the Eight Disciplines (8D)?
+  url: https://asq.org/quality-resources/eight-disciplines-8d
+  read: full
+  date: 2026-12-25
+q1_8d:
+  name: Quality-One 8D
+  title: Quality-One, Eight Disciplines of Problem Solving
+  url: https://quality-one.com/8d/
+  read: full
+  date: 2026-12-25
+lei:
+  name: LEI Lexicon
+  title: Lean Enterprise Institute, Lean Lexicon
+  url: https://www.lean.org/explore-lean/lexicon-terms/
+  read: full
+  date: 2026-12-25
+lei_twi:
+  name: LEI TWI card
+  title: Lean Enterprise Institute, TWI Job Instruction pocket card
+  url: https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf
+  read: full
+  date: 2026-12-25
+iso9000:
+  name: ISO 9000
+  title: ISO 9000:2015 / GB/T 19000-2016, clause 3 terms (Chinese and English online copy)
+  url: https://www.iso.org/standard/45481.html
+  read: part
+  date: 2026-12-25
+iatf:
+  name: IATF 16949 §3.1
+  title: IATF 16949:2016, clause 3.1 terms and definitions (paid standard; term names only)
+  read: part
+  date: 2026-12-25
+iatf_dnv:
+  name: IATF 16949
+  title: DNV, ISO/TS 16949:2009 to IATF 16949:2016 comparison matrix (clause titles)
+  url: https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf
+  read: part
+  date: 2026-12-25
+iatf_zh:
+  name: IATF 中文术语
+  title: IATF 16949 中文术语文章（不是官方译本）
+  read: part
+  date: 2026-12-25
+aiag:
+  name: AIAG
+  title: AIAG, Quality Core Tools
+  url: https://www.aiag.org/expertise-areas/quality/quality-core-tools
+  read: full
+  date: 2026-12-25
+aiag_fmea:
+  name: AIAG & VDA FMEA
+  title: AIAG, FMEA page (the handbook itself is paid)
+  url: https://aiag.org/FMEA
+  read: part
+  date: 2026-12-25
+aiag_apqp:
+  name: AIAG APQP
+  title: AIAG, APQP page (the manual itself is paid)
+  url: https://aiag.org/quality/quality-core-tools/apqp
+  read: part
+  date: 2026-12-25
+aiag_cp:
+  name: AIAG Control Plan
+  title: Quality Magazine, The AIAG Control Plan Manual
+  url: https://qualitymag.com/articles/98156-the-aiag-control-plan-manual
+  read: full
+  date: 2026-12-25
+aiag_msa:
+  name: AIAG MSA
+  title: AIAG, Measurement Systems Analysis, 4th edition (paid manual; term names only)
+  read: part
+  date: 2026-12-25
+spc_vda:
+  name: AIAG & VDA SPC
+  title: AIAG & VDA SPC, yellow volume (draft)
+  url: https://vda-qmc.de/wp-content/uploads/2026/01/AIAG-VDA-SPC-Yellow-Volume.pdf
+  read: title
+  date: 2026-12-25
+fmea_zh:
+  name: FMEA 中文术语
+  title: AIAG-VDA FMEA 中文解读（不是官方译本）
+  read: part
+  date: 2026-12-25
+ppap_wiki:
+  name: PPAP
+  title: Wikipedia, Production part approval process (the AIAG manual is paid)
+  url: https://en.wikipedia.org/wiki/Production_part_approval_process
+  read: full
+  date: 2026-12-25
+cqi8:
+  name: AIAG CQI-8
+  title: AIAG CQI-8, Layered Process Audits Guideline
+  url: https://webstore.ansi.org/standards/aiag/aiagcqi2014
+  read: title
+  date: 2026-12-25
+vda63:
+  name: VDA 6.3
+  title: VDA QMC, VDA 6.3 Process Audit
+  url: https://vda-qmc.de/en/?p=7654
+  read: title
+  date: 2026-12-25
+dvpr:
+  name: Intertek DVP&R
+  title: Intertek, Design Verification Plan and Report
+  url: https://intertek.com/automotive/design-verification
+  read: title
+  date: 2026-12-25
+as9102:
+  name: AS9102
+  title: SAE AS9102C, Aerospace First Article Inspection Requirement
+  url: https://www.sae.org/standards/content/as9102c/
+  read: title
+  date: 2026-12-25
+iec62381:
+  name: IEC 62381
+  title: IEC 62381, FAT, FIT, SAT and SIT for automation systems
+  url: https://webstore.iec.ch/en/publication/67572
+  read: title
+  date: 2026-12-25
+gbt25928:
+  name: GB/T 25928-2010
+  title: GB/T 25928-2010 过程工业自动化系统出厂验收测试（FAT）、现场验收测试（SAT）、现场综合测试（SIT）规范
+  url: https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7D955D3A7E05397BE0A0AB82A
+  read: title
+  date: 2026-12-25
+iec62506:
+  name: IEC 62506
+  title: IEC 62506:2023, Methods for product accelerated testing (preview pages)
+  url: https://webstore.ansi.org/preview-pages/IEC/preview_iec62506%7Bed2.0%7Db.pdf
+  read: part
+  date: 2026-12-25
+iec60529:
+  name: IEC 60529
+  title: IEC 60529, Degrees of protection provided by enclosures (IP Code)
+  url: https://standards.iteh.ai/catalog/standards/iec/a8ba3678-063c-47f3-9234-86991fa0a4bc/iec-60529-1989
+  read: title
+  date: 2026-12-25
+iev_mtbf:
+  name: IEV 192-05-13
+  title: IEC Electropedia, 192-05-13
+  url: https://electropedia.org/iev/iev.nsf/17127c61f2426ed8c1257cb5003c9bec/740959858e232590c1257d9700618055
+  read: full
+  date: 2026-12-25
+iev_mttr:
+  name: IEV 192-07-23
+  title: IEC Electropedia, 192-07-23
+  url: https://electropedia.org/iev/iev.nsf/17127c61f2426ed8c1257cb5003c9bec/a49e5fb265093635c1257d97006183bf
+  read: full
+  date: 2026-12-25
+iso22400:
+  name: ISO 22400-2
+  title: ISO 22400-2:2014, Key performance indicators for manufacturing operations management
+  url: https://standards.iteh.ai/catalog/standards/iso/8a9efc01-6c74-42a2-ad8f-ec19e84b48f0/iso-22400-2-2014
+  read: part
+  date: 2026-12-25
+iso13849:
+  name: ISO 13849-1
+  title: ISO 13849-1:2023, Safety-related parts of control systems
+  url: https://www.iso.org/standard/73481.html
+  read: title
+  date: 2026-12-25
+iso13855:
+  name: ISO 13855
+  title: ISO 13855:2024, Positioning of safeguards
+  url: https://www.iso.org/standard/80590.html
+  read: title
+  date: 2026-12-25
+ipc7095:
+  name: IPC-7095E
+  title: IPC-7095E, Design and Assembly Process Guidance for BGAs (table of contents)
+  url: https://www.electronics.org/TOC/IPC-7095E_toc.pdf
+  read: part
+  date: 2026-12-25
+jstd020:
+  name: J-STD-020
+  title: IPC/JEDEC J-STD-020F
+  url: https://webstore.ansi.org/standards/ipc/IPCJEDECSTD020F2022
+  read: title
+  date: 2026-12-25
+jstd046:
+  name: J-STD-046A
+  title: IPC/JEDEC J-STD-046A (2026), customer notification for product/process changes
+  url: https://webstore.ansi.org/standards/ipc/ipcstd046a2026
+  read: title
+  date: 2026-12-25
+jstd048:
+  name: J-STD-048A
+  title: IPC/JEDEC J-STD-048A (2026), notification for product discontinuance
+  url: https://webstore.ansi.org/standards/ipc/ipcstd048a2026
+  read: title
+  date: 2026-12-25
+ti_pcn:
+  name: TI PCN
+  title: 德州仪器：产品变更通知
+  url: https://www.ti.com.cn/quality-reliability/quality/product-change-notification.html
+  read: title
+  date: 2026-12-25
+altera_pcn:
+  name: Altera PDN
+  title: Altera, product change and discontinuance notifications
+  url: https://www.altera.com/quality/pcn-pdn-adv
+  read: title
+  date: 2026-12-25
+ansi_ipc:
+  name: ANSI on IPC
+  title: ANSI, IPC becomes the Global Electronics Association
+  url: https://www.ansi.org/standards-news/member-updates/6-26-25-ipc-becomes-the-global-electronics-association
+  read: title
+  date: 2026-12-25
+esda:
+  name: ANSI/ESD S20.20
+  title: ANSI/ESD S20.20-2021
+  url: https://www.esda.org/store/standards/product/314/ansiesd-s20-20-2021
+  read: title
+  date: 2026-12-25
+osha:
+  name: OSHA 1910.147
+  title: OSHA 29 CFR 1910.147, The control of hazardous energy (lockout/tagout)
+  url: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147
+  read: full
+  date: 2026-12-25
+ippc:
+  name: ISPM 15
+  title: IPPC, ISPM 15
+  url: https://www.fao.org/3/cc5059en/cc5059en.pdf
+  read: title
+  date: 2026-12-25
+stagegate:
+  name: Stage-Gate
+  title: 'Stage-Gate International, The Stage-Gate Model: an overview'
+  url: https://www.stage-gate.com/blog/the-stage-gate-model-an-overview/
+  read: full
+  date: 2026-12-25
+kt:
+  name: Kepner-Tregoe
+  title: 'Kepner-Tregoe, 8D: IS or IS NOT'
+  url: https://kepner-tregoe.com/blogs/8d-is-or-is-not-that-is-the-question/
+  read: full
+  date: 2026-12-25
+arena:
+  name: Arena
+  title: Arena, Manufacturing glossary
+  url: https://www.arenasolutions.com/resources/articles/manufacturing-glossary/
+  read: full
+  date: 2026-12-25
+arena_odm:
+  name: Arena ODM
+  title: Arena, Original design manufacturer
+  url: https://www.arenasolutions.com/resources/glossary/original-design-manufacturer/
+  read: title
+  date: 2026-12-25
+arena_ems:
+  name: Arena EMS
+  title: Arena, Electronic manufacturing services
+  url: https://www.arenasolutions.com/resources/glossary/electronic-manufacturing-services/
+  read: title
+  date: 2026-12-25
+embedded_mil:
+  name: Embedded Artistry
+  title: Embedded Artistry, Master issue list template
+  url: https://embeddedartistry.com/blog/2017/9/22/master-issue-list-template
+  read: full
+  date: 2026-12-25
+formlabs:
+  name: Formlabs
+  title: Formlabs, From POC to EVT, DVT, PVT and mass production
+  url: https://formlabs.com/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/
+  read: title
+  date: 2026-12-25
+instrumental:
+  name: Instrumental
+  title: Instrumental, EVT, DVT, PVT decoded
+  url: https://instrumental.com/?p=505
+  read: full
+  date: 2026-12-25
+venture_fct:
+  name: Venture
+  title: Venture, Functional circuit testing
+  url: https://www.venture-mfg.com/fct-testing-in-pcb/
+  read: title
+  date: 2026-12-25
+adient:
+  name: Adient
+  title: Adient, Global Supplier Standards Manual, quality chapter
+  url: https://www.adient.com/wp-content/uploads/2022/10/Adient-Global-Supplier-Standards-Manual-–-Quality-Chapter.pdf
+  read: part
+  date: 2026-12-25
+nexteer:
+  name: Nexteer
+  title: Nexteer, Supplier containment
+  url: https://www.nexteer.com/wp-content/uploads/Supplier_Containment-1.pdf
+  read: title
+  date: 2026-12-25
+nasa_mrb:
+  name: NASA MSFC
+  title: NASA Marshall, Material Review System
+  url: https://dml.msfc.nasa.gov/documents/20124/34213/MSFC+Material+Review+System-With+Change+1+%286-29-22%29_REV_I-1_20220629154912.pdf
+  read: full
+  date: 2026-12-25
+urs:
+  name: ISPE URS
+  title: ISPE, User requirements specifications
+  url: https://ispe.org/pharmaceutical-engineering/ispeak/qa-user-requirements-specifications-related-commissioning
+  read: title
+  date: 2026-12-25
+ort_wiki:
+  name: Wikipedia ORT
+  title: Wikipedia, Ongoing reliability test
+  url: https://en.wikipedia.org/wiki/Ongoing_reliability_test
+  read: full
+  date: 2026-12-25
+minitab_attr:
+  name: Minitab
+  title: Minitab, Attribute agreement analysis, kappa and Kendall statistics
+  url: https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/supporting-topics/attribute-agreement-analysis/kappa-statistics-and-kendall-s-coefficients/
+  read: title
+  date: 2026-12-25
+minitab_rty:
+  name: Minitab
+  title: Minitab, Throughput yield and rolled throughput yield
+  url: https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/six-sigma/supporting-topics/what-are-throughput-yield-ytp-and-rolled-throughput-yield-yrt/
+  read: title
+  date: 2026-12-25
+minitab_dpmo:
+  name: Minitab
+  title: Minitab, What are DPU, DPO and DPMO?
+  url: https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/capability-analysis/supporting-topics/capability-metrics/what-are-dpu-dpo-and-dpmo/
+  read: title
+  date: 2026-12-25
+rule3:
+  name: Quality Digest
+  title: Quality Digest, Rules of three and five
+  url: https://www.qualitydigest.com/inside/statistics-column/rules-three-and-five-082317.html
+  read: title
+  date: 2026-12-25
+pcbsync:
+  name: PCBSync
+  title: PCBSync, Golden sample
+  url: https://pcbsync.com/golden-sample-electronics/
+  read: title
+  date: 2026-12-25
+ccs_pmi:
+  name: PMI paper
+  title: PMI, On the merits and pitfalls of critical chain scheduling
+  url: https://www.pmi.org/learning/library/merits-pitfalls-critical-chain-scheduling-1102
+  read: title
+  date: 2026-12-25
+dora:
+  name: DORA
+  title: DORA, Software delivery performance metrics
+  url: https://dora.dev/guides/dora-metrics/
+  read: full
+  date: 2026-12-25
+github:
+  name: GitHub glossary
+  title: GitHub glossary
+  url: https://docs.github.com/articles/github-glossary
+  read: full
+  date: 2026-12-25
+gh_mergequeue:
+  name: GitHub Docs
+  title: GitHub Docs, Managing a merge queue
+  url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue
+  read: full
+  date: 2026-12-25
+gh_automerge:
+  name: GitHub Docs
+  title: GitHub Docs, Automatically merging a pull request
+  url: https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request
+  read: full
+  date: 2026-12-25
+gh_secret:
+  name: GitHub Docs
+  title: GitHub Docs, Secret scanning
+  url: https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning
+  read: title
+  date: 2026-12-25
+fowler_ff:
+  name: Fowler
+  title: Martin Fowler, Feature flag
+  url: https://martinfowler.com/bliki/FeatureFlag.html
+  read: full
+  date: 2026-12-25
+fowler_ci:
+  name: Fowler
+  title: Martin Fowler, Continuous integration
+  url: https://martinfowler.com/articles/continuousIntegration.html
+  read: full
+  date: 2026-12-25
+fowler_canary:
+  name: Fowler
+  title: Martin Fowler, Canary release
+  url: https://martinfowler.com/bliki/CanaryRelease.html
+  read: full
+  date: 2026-12-25
+sre_pm:
+  name: Google SRE
+  title: Google SRE Book, Postmortem culture
+  url: https://sre.google/sre-book/postmortem-culture/
+  read: full
+  date: 2026-12-25
+sre_oncall:
+  name: Google SRE
+  title: Google SRE Workbook, Being on-call
+  url: https://sre.google/workbook/on-call/
+  read: full
+  date: 2026-12-25
+sre_incident:
+  name: Google SRE
+  title: Google SRE Book, Managing incidents
+  url: https://sre.google/sre-book/managing-incidents/
+  read: full
+  date: 2026-12-25
+istqb:
+  name: ISTQB
+  title: ISTQB Glossary 3.3 release notes
+  url: https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf
+  read: part
+  date: 2026-12-25
+owasp:
+  name: OWASP LLM
+  title: OWASP Top 10 for LLM applications 2025 (LLM06 page, which names prompt injection)
+  url: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+  read: part
+  date: 2026-12-25
+nist_lp:
+  name: NIST
+  title: NIST CSRC glossary, least privilege
+  url: https://csrc.nist.gov/glossary/term/least_privilege
+  read: full
+  date: 2026-12-25
+agentsmd:
+  name: AGENTS.md
+  title: AGENTS.md
+  url: https://agents.md/
+  read: full
+  date: 2026-12-25
+willison:
+  name: Willison
+  title: Simon Willison, The lethal trifecta
+  url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+  read: full
+  date: 2026-12-25
+slop:
+  name: Socket
+  title: Socket, Slopsquatting
+  url: https://socket.dev/glossary/slopsquatting
+  read: full
+  date: 2026-12-25
+trade_gov:
+  name: Incoterms 2020
+  title: U.S. ITA, Know your Incoterms
+  url: https://trade.gov/know-your-Incoterms
+  read: full
+  date: 2026-12-25
+wco:
+  name: WCO
+  title: World Customs Organization, What is the Harmonized System?
+  url: https://www.wcoomd.org/en/topics/nomenclature/overview/what-is-the-harmonized-system.aspx
+  read: full
+  date: 2026-12-25
+eu_rohs:
+  name: EU RoHS
+  title: European Commission, RoHS Directive
+  url: https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en
+  read: full
+  date: 2026-12-25
+cips_tco:
+  name: CIPS
+  title: CIPS, Total cost of ownership
+  url: https://1prd-dxp.cips.org/intelligence-hub/finance/total-cost-of-ownership
+  read: title
+  date: 2026-12-25
+cscmp:
+  name: CSCMP
+  title: CSCMP, Supply chain management terms and glossary
+  url: https://www.cisco-eagle.com/uploads/cscmp/cscmp-glossary.pdf
+  read: part
+  date: 2026-12-25
+scmr:
+  name: SCMR
+  title: Supply Chain Management Review, Supply chain glossary
+  url: https://scmr.com/glossary
+  read: full
+  date: 2026-12-25
+iise:
+  name: IISE Z94
+  title: IISE, Z94 Operations and inventory planning and control
+  url: https://www.iise.org/Details.aspx?id=2438
+  read: full
+  date: 2026-12-25
+ncsu_target:
+  name: NC State
+  title: NC State SCRC, Target costing
+  url: https://scm.ncsu.edu/scm-articles/article/target-costing
+  read: title
+  date: 2026-12-25
+simfoni_moq:
+  name: Simfoni
+  title: Simfoni, Minimum order quantity
+  url: https://simfoni.com/glossary/minimum-order-quantity-moq/?llm_view=1
+  read: title
+  date: 2026-12-25
+safe_zh:
+  name: 控制计划中文术语
+  title: 控制计划新版中文解读（不是官方译本）
+  read: part
+  date: 2026-12-25

@@ -1,0 +1,11 @@
+id: schedule_variance
+label: SV
+en: Schedule variance
+abbr: SV
+zh: 进度偏差
+category: project
+status: official
+source: [pmi]
+def_zh: EV − PV；负数就是比计划慢
+def_en: EV − PV; a negative number means behind plan
+added: '2026-12-25'

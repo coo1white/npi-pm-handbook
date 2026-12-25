@@ -1,0 +1,10 @@
+id: clean_point
+label: Clean point
+en: Clean point
+zh: 干净点
+category: quality
+status: common
+source: [adient]
+def_zh: 从哪个批次、序列号或日期开始，出去的货保证是好的，见[写 FACA](core/how-to/write-faca.md)
+def_en: The batch, serial number or date from which every unit shipped is guaranteed good; see [Write a FACA report](core/how-to/write-faca.md)
+added: '2026-12-25'

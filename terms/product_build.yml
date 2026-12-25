@@ -1,0 +1,10 @@
+id: product_build
+label: Build
+en: Build
+zh: 试产批次
+category: project
+status: common
+source: [instrumental]
+def_zh: 客户在 EVT、DVT、PVT 各阶段集中做一批产品的那几天；日期通常不等人
+def_en: The days in EVT, DVT or PVT when the customer makes a batch of products all at once; the date usually does not wait for anyone
+added: '2026-12-25'

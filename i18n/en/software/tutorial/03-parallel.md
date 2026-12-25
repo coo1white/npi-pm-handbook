@@ -1,6 +1,6 @@
 ---
 source: software/tutorial/03-parallel.md
-source_sha: 5d45769dcd95
+source_sha: 7c344751df08
 ---
 
 # 3. Parallel development

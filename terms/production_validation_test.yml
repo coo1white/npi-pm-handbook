@@ -1,0 +1,11 @@
+id: production_validation_test
+label: PVT
+en: Production Validation Test
+abbr: PVT
+zh: 生产验证测试阶段
+category: project
+status: common
+source: [formlabs, instrumental]
+def_zh: 用量产的设备、人和工艺小批做，证明能稳定生产；对应软件的发布候选
+def_en: A small batch made with the equipment, people and process of mass production, to prove that production is stable; it matches the release candidate in software
+added: '2026-12-25'

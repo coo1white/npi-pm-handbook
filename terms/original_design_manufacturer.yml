@@ -1,0 +1,11 @@
+id: original_design_manufacturer
+label: ODM
+en: Original design manufacturer
+abbr: ODM
+zh: 原始设计制造商
+category: supply
+status: common
+source: [arena_odm]
+def_zh: 连设计带生产一起做的厂，客户贴自己的牌
+def_en: A maker that does the design as well as the production, and the customer puts its brand on it
+added: '2026-12-25'

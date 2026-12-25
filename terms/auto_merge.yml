@@ -1,0 +1,10 @@
+id: auto_merge
+label: Auto-merge
+en: Auto-merge
+zh: 自动合并
+category: software
+status: official
+source: [gh_automerge]
+def_zh: PR 的 CI 全绿就自动合进主分支，不用每次等人点；开不开由人先定好并写下来
+def_en: A PR merges into the main branch as soon as all CI checks are green, without anyone clicking; a person decides first whether to turn it on, and writes it down
+added: '2026-12-25'

@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/cost-down.md
-source_sha: d32d80a024f0
+source_sha: c5d54872f925
 ---
 
 # Do cost analysis and cost-down
@@ -10,7 +10,7 @@ source_sha: d32d80a024f0
 ## Steps
 
 1. **Set the budget baseline**: the cost breakdown from the quote is the baseline. Break it down into at least five blocks: materials (standard parts, machined parts, bought-in modules), design labor, assembly and debug labor, site (travel, hotels, on-site person-days, visas) and other (shipping, packaging, certification, spare parts, warranty reserve). For the usual share of each block, see [cost structure](../explanation/cost-structure.md). List the risk reserve (rework, exchange rates, unknown issues) separately, and record what it was used for each time. For changes the customer pays for, move the budget too. For changes nobody pays for, leave the budget alone, so the overspend stays visible.
-2. **Recalculate the EAC (Estimate at Completion) every two weeks**: actual cost so far + cost still to come. Compare it with the budget. For the method, see [below](#eac).
+2. **Recalculate the [EAC](../../core/reference/glossary.md#estimate_at_completion) (Estimate at Completion) every two weeks**: actual cost so far + cost still to come. Compare it with the budget. For the method, see [below](#eac).
 3. **Find the three biggest gaps** and analyze the cause: a design change? Rework? On-site work running longer than planned?
 4. **Find cost-down opportunities** (see [ways to cut cost](#ways)). For each, estimate the amount and the impact on delivery and quality.
 5. **Decide and put it in place**: anything that affects the customer (such as changing the concept) needs the customer's agreement. Internal items are decided by the PM (project manager) and the department heads.
@@ -86,7 +86,7 @@ When an interview or PMP (Project Management Professional) exam question says "a
 - [ ] **Does the contract allow it**: if the customer named the brand, get written agreement first
 - [ ] **Specifications compared item by item**: accuracy, load, speed, service life, operating environment. Do not rely only on a cross-reference table of models
 - [ ] **It fits and connects**: mounting dimensions, electrical interface, communication protocol, whether the program must change
-- [ ] **Tested on the machine**: run it continuously at a real station. For parts that affect accuracy, measure Cpk (process capability index) and GR&R (gauge repeatability & reproducibility) again. If the part does the measuring, such as a camera or a sensor, also check the bias with reference parts. The report states the sample size and the running time
+- [ ] **Tested on the machine**: run it continuously at a real station. For parts that affect accuracy, measure Cpk (process capability index) and GR&R (gage repeatability and reproducibility) again. If the part does the measuring, such as a camera or a sensor, also check the bias with reference parts. The report states the sample size and the running time
 - [ ] **Supply and spare parts**: lead time, whether you can buy it in the country of the site, how fast a broken one can be replaced
 - [ ] **Safety parts are reviewed separately**: for light curtains, safety relays and door locks, check the certification and safety level first, and have the person responsible for safety sign
 

@@ -1,0 +1,11 @@
+id: alpha_release
+label: Alpha
+en: Alpha
+zh: 内部试用版
+also_en: [Alpha testing]
+category: software
+status: official
+source: [istqb]
+def_zh: 先给自己人用，看功能做对没有；对应硬件 EVT
+def_en: The version your own people use first, to see whether the functions are right; it matches EVT in hardware
+added: '2026-12-25'

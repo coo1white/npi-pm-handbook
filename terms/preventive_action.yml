@@ -1,0 +1,12 @@
+id: preventive_action
+label: PA
+en: Preventive action
+abbr: PA
+zh: 预防措施
+category: quality
+status: official
+source: [iso9000, asq, pmi]
+source_zh: [iso9000]
+def_zh: 问题还没发生就先消除原因；已经发生过的，叫纠正措施
+def_en: Removes the cause of a problem that has not happened yet; if it has already happened, the word is corrective action
+added: '2026-12-25'

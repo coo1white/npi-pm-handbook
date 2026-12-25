@@ -1,0 +1,10 @@
+id: critical_path
+label: Critical path
+en: Critical path
+zh: 关键路径
+category: project
+status: official
+source: [pmi]
+def_zh: 最长的那条任务链，决定项目最早哪天完工；上面的任务晚一天，完工就晚一天
+def_en: The longest chain of tasks; it sets the earliest finish date, and a day lost on it is a day lost at the end
+added: '2026-12-25'

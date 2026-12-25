@@ -1,0 +1,10 @@
+id: screw_fastening
+label: Screw fastening
+en: Screw fastening
+zh: 锁付
+also_zh: [锁螺丝]
+category: line
+status: common
+def_zh: 自动打螺丝，看扭力和曲线；常见不良是浮高、滑牙、漏锁
+def_en: Driving screws automatically while watching the torque and its curve; common defects are raised screws, stripped threads and missing screws
+added: '2026-12-25'

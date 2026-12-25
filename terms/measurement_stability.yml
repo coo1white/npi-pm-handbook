@@ -1,0 +1,10 @@
+id: measurement_stability
+label: Stability
+en: Stability
+zh: 稳定性
+category: quality
+status: official
+source: [aiag_msa]
+def_zh: 同一个件隔几周再量，偏倚变没变
+def_en: Whether the bias changes when the same part is measured again weeks later
+added: '2026-12-25'

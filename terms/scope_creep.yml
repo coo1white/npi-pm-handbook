@@ -1,0 +1,11 @@
+id: scope_creep
+label: Scope creep
+en: Scope creep
+zh: 范围蔓延
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 活一点点变多，日期和费用没跟着改，也没有记录
+def_en: The work grows little by little, while the dates and the cost stay the same and nothing is recorded
+added: '2026-12-25'

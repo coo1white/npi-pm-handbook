@@ -1,0 +1,12 @@
+id: traceability
+label: Traceability
+en: Traceability
+zh: 可追溯性
+also_zh: [追溯]
+category: quality
+status: official
+source: [iso9000]
+source_zh: [iso9000]
+def_zh: 能从一件产品查到它的批次、物料、参数和时间；围堵多少件全靠它
+def_en: From one product you can find its batch, materials, parameters and time; it decides how many units you have to contain
+added: '2026-12-25'

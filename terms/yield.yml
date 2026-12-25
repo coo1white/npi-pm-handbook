@@ -1,0 +1,1 @@
+{id: yield, label: Yield, en: Yield, zh: 良率, category: quality, status: common, def_zh: 良品数 ÷ 投入数；先说清算不算返工和来料不良, def_en: Good units ÷ units started; say first whether rework and incoming-material defects are counted, added: '2026-12-25'}

@@ -1,0 +1,11 @@
+id: international_plant_protection_convention
+label: IPPC
+en: International Plant Protection Convention
+abbr: IPPC
+zh: 国际植物保护公约
+category: project
+status: official
+source: [ippc]
+def_zh: 实木箱、实木托盘上的 IPPC 标识，说明木材按国际标准 ISPM 15 做过除害处理；没有它，设备跨国运输可能被海关扣下
+def_en: The IPPC mark on solid wood crates and pallets shows that the wood was treated against pests under the international standard ISPM 15; without it, customs may hold equipment shipped to another country
+added: '2026-12-25'

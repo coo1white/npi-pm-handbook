@@ -5,7 +5,7 @@
 | 我要… | 看这页 | 配套模板 |
 |---|---|---|
 | 排一份项目进度计划 | [排项目进度计划](build-schedule.md) | [项目计划表](../reference/templates/schedule.md)、[项目周报](../reference/templates/weekly-report.md) |
-| 处理一次变更 | [管好一次变更](change-control.md)；客户刚口头提的，[先看这节](change-control.md#verbal) | [变更申请](../reference/templates/change-request.md)，附软硬件例子 |
+| 处理一次变更 | [管好一次变更](change-control.md)；客户刚口头提的，[先看这节](change-control.md#verbal) | [变更请求](../reference/templates/change-request.md)，附软硬件例子 |
 | 推动一堆问题关闭 | [开 MIL 会并推动闭环](run-mil.md) | [MIL 问题清单](../reference/templates/mil.md) |
 | 给客户交一份失效分析 | [写一份 FACA 报告](write-faca.md) | [FACA 报告](../reference/templates/faca.md) |
 | 数据不好看，又要交给客户 | [数据怎么交才算如实](write-faca.md#honest-data) | 页内有报告写法和拒绝改数的话 |
