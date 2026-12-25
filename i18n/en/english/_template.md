@@ -1,6 +1,6 @@
 ---
 source: english/_template.md
-source_sha: e381c28a3a6f
+source_sha: 3a48a5d265e1
 search:
   exclude: true
 ---
@@ -18,7 +18,7 @@ Copy the block below into a new file, `docs/english/<short-english-name>.md`. Th
 ```markdown
 # <The situation: one sentence that says what happened>
 
-> Category: <suppliers and materials / project meetings / progress reports / email / problems on the line / customer communication / quick reference> · Added: <YYYY-MM-DD>
+> Category: <speaking practice / suppliers and materials / project meetings / progress reports / email / problems on the line / customer communication / quick reference> · Added: <YYYY-MM-DD>
 
 ## Situation
 

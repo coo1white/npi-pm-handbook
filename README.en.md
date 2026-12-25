@@ -30,7 +30,7 @@ Organized with [Diátaxis](https://diataxis.fr/), plus cases, workplace English 
 | **Reference** | Templates (schedule, kickoff Q&A list, ERS (equipment requirement specification) compliance matrix, buyoff report, trial-run daily report, handoff note…), checklists, a machine safety quick reference, worked quality examples, CI (continuous integration) gate examples, metric formulas, a Chinese–English glossary, English phrases, a hardware–software crosswalk |
 | **Explanation** | Why it works this way: stage gates, closing issues, root-cause thinking, cost structure, why review is the bottleneck when agents write the code |
 | **Cases** | Anonymized or fictional situations: situation → decision → what we did → result → lessons learned |
-| **Workplace English** | Phrases by situation, with common mistakes and exercises, for people whose first language is not English |
+| **Workplace English** | Phrases by situation, with common mistakes and exercises, plus 10-minute speaking practice and a word table for talking to customers, for people whose first language is not English |
 | **Practice** | Online question bank and flashcards with spaced repetition (FSRS, an algorithm that decides when you see each card again), a mistake log and a mastery radar chart; no account needed. Also a four-week daily practice plan and a guide to job interviews |
 
 ## Principles

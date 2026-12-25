@@ -2,6 +2,8 @@
 
 各情境页的「易错点」，按类型归在一起。每条都链回它的情境页。新情境的易错点也登记到这里，看哪类错误最多，就先练哪类。
 
+想查「这个中文意思，对客户该怎么说」，用[和客户说话的纠错词表](customer-word-table.md)，按场合排；那张表里的词不在这里重复。
+
 ## 用词
 
 | ❌ 常见说法 | ✅ 改成 | 要点 | 出处 |
@@ -26,6 +28,7 @@
 | *Please give me your feedback.*（其实要他决定） | *Please reply "A" or "B".* | *feedback* 是意见，不是决定。 | [写邮件催](follow-up-email.md) |
 | *They want to rise the price.* | *They want to raise the price.* | *raise* 后面接东西；*rise* 是自己涨：*Prices are rising.* | [供应商要涨价](supplier-price-increase.md) |
 | *The price will go up to 12%.* | *The price will go up by 12%, to RMB 28.* | 涨了多少用 *by*，涨到多少用 *to*。 | [供应商要涨价](supplier-price-increase.md) |
+| *Ms. Lee is on site. He will send the photos.* | *Ms. Lee is on site. She'll send the photos.* | 「他」「她」读音一样，容易说混；拿不准就再说一次名字。 | [讲自己的工作](tell-your-work.md) |
 | *Tom has left.*（其实只是调走） | *Tom is moving to another project.* | 前一句像是离职了。 | [中途接手项目](take-over-a-project.md) |
 
 ## 数字
@@ -61,6 +64,7 @@
 | *We stopped to run the line.* | *We stopped running the line.* | *stop doing* 是停下这件事；*stop to do* 是停下来去做这件事。 | [停线通知](line-stop-notice.md) |
 | *The Cpk is not pass.* / *UPH is reach the target.* | *The Cpk doesn't pass.* / *UPH meets the target.* | *pass*、*reach* 是动词，前面不加 *is*；否定用 *doesn't / didn't*。 | [FAT 当天拿签字](buyoff-meeting.md) |
 | *The line is stop.* | *The line stopped at 14:20.* / *The line is down.* | *stop* 是动词，已经发生用过去式；现在停着用 *is down*。 | [停线通知](line-stop-notice.md) |
+| *We are check the data now.* | *We're checking the data now.* | 正在做：*be* + *-ing*；每天都做：*We check*，不加 *are*。 | [讲自己的工作](tell-your-work.md) |
 | *The FAT will delay three days.* | *The FAT will be three days late.* / *The FAT will be delayed by three days.* | *delay* 是「使……延误」；说 FAT 自己晚了，用被动或 *late*。 | [主动报延期](report-a-delay.md) |
 
 ## 时态
@@ -68,6 +72,7 @@
 | ❌ 常见说法 | ✅ 改成 | 要点 | 出处 |
 |---|---|---|---|
 | *We find 18 units …* / *The yield is drop.* | *We found 18 units …* / *The yield dropped.* | 已经发生的事用过去时；*drop* 作名词时说 *a yield drop*。 | [良率掉了讲 FACA](yield-drop-faca-call.md) |
+| *I work on this line since March.* | *I've worked on this line since March.* | 从过去做到现在，用 *have* + 过去分词。 | [讲自己的工作](tell-your-work.md) |
 | *This is the third time it happens.* | *This is the third time it has happened.* | *the first / third time* 后面用现在完成时。 | [客户的上级打来](customer-escalates-to-you.md) |
 
 ## 语序和断句
@@ -76,6 +81,10 @@
 |---|---|---|---|
 | *by tomorrow noon* / *by Thursday 5 pm* | *by noon tomorrow* / *by 5 pm on Thursday* | 先说几点，再说哪天。 | [供应商延期](supplier-delay.md) |
 | *It will take more two days.* | *It will take two more days.* | 数字放在 *more* 前面。 | [客户随口要加功能](customer-change-request.md) |
+| *In this lot have 12 bad units.* | *There are 12 bad units in this lot.* | 中文先说地方，再说「有」；英文用 *there is / there are* 开头。 | [讲自己的工作](tell-your-work.md) |
+| *This problem we already solve it.* | *We've already solved this problem.* | 先说谁，再说做了什么，不把话题单独放在前面。 | [讲自己的工作](tell-your-work.md) |
+| *Already sent to you yesterday.* | *I sent it to you yesterday.* | 英文不能省「我」和「它」；有 *yesterday* 用过去式。 | [讲自己的工作](tell-your-work.md) |
+| *Because the part is late, so we changed the plan.* | *The part is late, so we changed the plan.* | *because* 和 *so* 留一个；*although* 和 *but* 也一样。 | [讲自己的工作](tell-your-work.md) |
 | *How to call you?* | *What should I call you?* | *How to …* 不能单独当问句；问称呼用 *what*。 | [项目启动会](kickoff-meeting.md) |
 | *We found 18 bad units, the root cause is a blocked feed tube.* | *We found 18 bad units. The root cause is a blocked feed tube.* | 两个完整的句子不能只用逗号连：用句号，或加 *and / so / because*。 | [良率掉了讲 FACA](yield-drop-faca-call.md) |
 
