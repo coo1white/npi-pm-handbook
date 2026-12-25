@@ -1,0 +1,11 @@
+id: first_article_inspection
+label: FAI
+en: First article inspection
+abbr: FAI
+zh: 首件检验
+category: quality
+status: official
+source: [as9102]
+def_zh: 新产品、新版本的第一件按图纸逐项量；换线、换料后的首件多半只查关键项，合格才批量做。航空客户说的 FAI 要求不同，见[首件和样品](hardware/reference/quality-tools.md#first-article-samples)
+def_en: The first unit of a new product or a new version, measured item by item against the drawing; after a changeover or a material change, usually only the key items are checked. Batch production starts only when it passes. Aerospace customers mean something different by FAI; see [first articles and samples](hardware/reference/quality-tools.md#first-article-samples)
+added: '2026-12-25'

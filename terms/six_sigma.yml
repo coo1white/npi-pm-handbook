@@ -1,0 +1,11 @@
+id: six_sigma
+label: Six Sigma
+en: Six Sigma
+zh: 六西格玛
+also_zh: [六标准差]
+category: quality
+status: official
+source: [asq, lei]
+def_zh: 用数据减少波动和不良的一套改善方法，按 DMAIC 五步走
+def_en: A method for reducing variation and defects with data, in the five DMAIC steps
+added: '2026-12-25'

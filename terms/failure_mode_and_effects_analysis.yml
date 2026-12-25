@@ -1,0 +1,12 @@
+id: failure_mode_and_effects_analysis
+label: FMEA
+en: Failure mode and effects analysis
+abbr: FMEA
+zh: 失效模式与影响分析
+also_zh: [失效模式及影响分析, 潜在失效模式及后果分析]
+category: quality
+status: official
+source: [aiag, asq]
+def_zh: 事先列出哪里可能出错、多严重、怎么防；看设计叫 DFMEA，看制程叫 PFMEA
+def_en: List in advance what could go wrong, how serious it would be and how to prevent it; for a design it is called DFMEA, for a process PFMEA
+added: '2026-12-25'

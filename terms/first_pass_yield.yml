@@ -1,0 +1,12 @@
+id: first_pass_yield
+label: FPY
+en: First pass yield
+abbr: FPY
+zh: 直通率
+also_zh: [一次通过率]
+category: quality
+status: official
+source: [asq]
+def_zh: 一次就合格、没返工过的件数 ÷ 投入数。单站叫 FPY，各站相乘严格说叫 RTY；报数时说清是单站还是整线
+def_en: Units that pass the first time, without rework ÷ units started. For one station it is FPY; strictly speaking, all stations multiplied together are RTY. When you report it, say whether it is one station or the whole line
+added: '2026-12-25'

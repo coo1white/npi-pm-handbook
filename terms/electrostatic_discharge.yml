@@ -1,0 +1,11 @@
+id: electrostatic_discharge
+label: ESD
+en: Electrostatic discharge
+abbr: ESD
+zh: 静电放电
+category: line
+status: official
+source: [esda]
+def_zh: 人或物带的静电打坏芯片，当时常测不出；手环、地垫、接地要天天点检
+def_en: Static from a person or an object damages a chip, often with no sign at the test; check wrist straps, mats and grounding every day
+added: '2026-12-25'

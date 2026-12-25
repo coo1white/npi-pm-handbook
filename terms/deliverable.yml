@@ -1,0 +1,11 @@
+id: deliverable
+label: Deliverable
+en: Deliverable
+zh: 可交付成果
+also_zh: [交付物]
+category: project
+status: official
+source: [pmi]
+def_zh: 一个阶段或任务交出来、能验收的东西：样机、报告、治具
+def_en: 'What a phase or task hands over and somebody can accept: a prototype, a report, a fixture'
+added: '2026-12-25'

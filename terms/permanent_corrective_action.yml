@@ -1,0 +1,12 @@
+id: permanent_corrective_action
+label: PCA
+en: Permanent corrective action
+abbr: PCA
+zh: 永久纠正措施
+also_zh: [长期对策, 永久对策]
+category: quality
+status: official
+source: [asq_8d, q1_8d]
+def_zh: 针对根因、换人换班也有效的对策；验证有效后才撤掉临时措施
+def_en: An action on the root cause that still works when the people change; lift the interim action only after it is proved
+added: '2026-12-25'

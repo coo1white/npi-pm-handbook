@@ -1,0 +1,11 @@
+id: change_control_board
+label: CCB
+en: Change control board
+abbr: CCB
+zh: 变更控制委员会
+category: project
+status: official
+source: [pmi]
+def_zh: 定期一起审批变更的固定几个人；小项目一个决策人就够
+def_en: The fixed group of people who meet regularly to approve changes; a small project needs only one decision maker
+added: '2026-12-25'

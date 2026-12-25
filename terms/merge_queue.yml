@@ -1,0 +1,10 @@
+id: merge_queue
+label: Merge queue
+en: Merge queue
+zh: 合并队列
+category: software
+status: official
+source: [gh_mergequeue]
+def_zh: 过了关的 PR 排成一队，每个都和最新主分支、排在它前面的 PR 拼在一起重跑检查，绿了自动合；加进队列就等于说「合」，见[合并顺序](software/how-to/run-a-swarm.md#merge-order)
+def_en: PRs that have passed the gates wait in a line. Each one is combined with the latest main branch and the PRs ahead of it, the checks run again, and it merges by itself when they are green. Adding a PR to the queue counts as saying "merge"; see [Merge order](software/how-to/run-a-swarm.md#merge-order)
+added: '2026-12-25'

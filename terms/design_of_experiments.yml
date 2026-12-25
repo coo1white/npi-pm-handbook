@@ -1,0 +1,12 @@
+id: design_of_experiments
+label: DOE
+en: Design of experiments
+abbr: DOE
+zh: 实验设计
+also_zh: [试验设计]
+category: quality
+status: official
+source: [asq]
+def_zh: 有计划地同时改几个参数，用较少的实验找出哪个影响大、怎么配最好
+def_en: Changing several parameters together in a planned way, to find with few tests which one matters most and which combination is best
+added: '2026-12-25'

@@ -1,0 +1,11 @@
+id: manufacturing_feasibility
+label: Manufacturing feasibility
+en: Manufacturing feasibility
+zh: 制造可行性
+also_en: [Feasibility study]
+category: quality
+status: official
+source: [iatf_dnv]
+def_zh: 接单前几个部门一起判断：这个设计按这个量、这个价做不做得出来
+def_en: Before you accept the order, several departments judge together whether this design can be made at this volume and price
+added: '2026-12-25'

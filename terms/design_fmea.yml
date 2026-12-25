@@ -1,0 +1,13 @@
+id: design_fmea
+label: DFMEA
+en: Design FMEA
+abbr: DFMEA
+zh: 设计 FMEA
+also_en: [Design failure mode and effects analysis]
+also_zh: [设计失效模式及影响分析]
+category: quality
+status: official
+source: [aiag_fmea]
+def_zh: 看设计哪里会失效，由设计方主导
+def_en: Looks at how the design can fail; the design side leads it
+added: '2026-12-25'

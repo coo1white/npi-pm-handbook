@@ -1,0 +1,10 @@
+id: line_transfer
+label: Line transfer
+en: Line transfer
+zh: 转产
+also_en: [Production transfer]
+category: project
+status: common
+def_zh: 把产线搬到另一个工厂；要先记下原线基线，到新厂再比，见[把产线转移到海外工厂](hardware/how-to/line-transfer.md)
+def_en: Moving a line to another factory; record the baseline of the original line first, then compare in the new factory; see [Move a production line to an overseas factory](hardware/how-to/line-transfer.md)
+added: '2026-12-25'

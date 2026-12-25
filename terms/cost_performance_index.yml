@@ -1,0 +1,11 @@
+id: cost_performance_index
+label: CPI
+en: Cost performance index
+abbr: CPI
+zh: 成本绩效指数
+category: project
+status: official
+source: [pmi]
+def_zh: EV ÷ AC，小于 1 就是花得比预算多
+def_en: EV ÷ AC; below 1 means that you spend more than the budget for the work you have done
+added: '2026-12-25'

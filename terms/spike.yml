@@ -1,0 +1,10 @@
+id: spike
+label: Spike
+en: Spike
+zh: 技术验证
+category: software
+status: official
+source: [pmi]
+def_zh: 短期试做以验证技术路线，对应 Proto
+def_en: A short trial to check whether a technical approach works; it matches Proto in hardware
+added: '2026-12-25'

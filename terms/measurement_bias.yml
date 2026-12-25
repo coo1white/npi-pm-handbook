@@ -1,0 +1,10 @@
+id: measurement_bias
+label: Bias
+en: Bias
+zh: 偏倚
+category: quality
+status: official
+source: [aiag_msa]
+def_zh: 量很多次的平均值离真值差多少，用已知真值的标准件查；GR&R 查不出它，见[质量工具速查](hardware/reference/quality-tools.md#bias)
+def_en: How far the average of many readings is from the true value, checked with a reference part of known value; a GR&R study cannot find it, see [Quality tools quick reference](hardware/reference/quality-tools.md#bias)
+added: '2026-12-25'

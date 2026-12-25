@@ -1,0 +1,11 @@
+id: delivered_at_place
+label: DAP
+en: Delivered at Place
+abbr: DAP
+zh: 目的地交货
+category: supply
+status: official
+source: [trade_gov]
+def_zh: 卖方送到指定地点，进口手续和关税归买方
+def_en: The seller brings the goods to the named place; import clearance and duty are the buyer's
+added: '2026-12-25'

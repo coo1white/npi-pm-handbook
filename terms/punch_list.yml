@@ -1,0 +1,1 @@
+{id: punch_list, label: Punch list, en: Punch list, zh: 遗留项清单, category: project, status: common, def_zh: 验收后还没关的问题；每项要有负责人、关闭日期、关闭标准, def_en: 'The issues still open after acceptance; each one needs an owner, a close date and closure criteria', added: '2026-12-25'}

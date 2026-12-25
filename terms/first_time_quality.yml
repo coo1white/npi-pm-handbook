@@ -1,0 +1,11 @@
+id: first_time_quality
+label: FTQ
+en: First time quality
+abbr: FTQ
+zh: 首次质量
+category: quality
+status: official
+source: [asq]
+def_zh: 不返工、一次就合格的比例；和 FPY 常混用，写明公式
+def_en: The share that is good the first time, with no rework; often mixed up with FPY, so write the formula
+added: '2026-12-25'

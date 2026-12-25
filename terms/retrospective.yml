@@ -1,0 +1,12 @@
+id: retrospective
+label: Retrospective
+en: Retrospective
+zh: 回顾会
+also_en: [Retro]
+also_zh: [复盘]
+category: project
+status: official
+source: [pmi]
+def_zh: 一段工作做完后开的会：哪些留、哪些改、谁去改
+def_en: 'A meeting after a stretch of work: what to keep, what to change and who changes it'
+added: '2026-12-25'

@@ -1,0 +1,1 @@
+{id: exit_criteria, label: Exit criteria, en: Exit criteria, zh: 退出标准, category: project, status: common, def_zh: 一个阶段结束、过阶段门必须满足的条件，阶段开始时就写, def_en: The conditions that must be met before a phase ends and passes its gate; written when the phase starts, added: '2026-12-25'}

@@ -1,0 +1,12 @@
+id: corrective_action
+label: CA
+en: Corrective action
+abbr: CA
+zh: 纠正措施
+category: quality
+status: official
+source: [iso9000, pmi, asq]
+source_zh: [iso9000]
+def_zh: 针对已发生问题的根因，让它不再发生；防止还没发生的问题，叫预防措施（PA, Preventive Action）
+def_en: An action on the root cause of a problem that has happened, so that it does not happen again; preventing a problem that has not happened yet is a preventive action (PA)
+added: '2026-12-25'

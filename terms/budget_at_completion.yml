@@ -1,0 +1,12 @@
+id: budget_at_completion
+label: BAC
+en: Budget at completion
+abbr: BAC
+zh: 完工预算
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 原来打算总共花多少；和 EAC 比，就知道会不会超
+def_en: What you first planned to spend in total; compare it with the EAC to see whether you will go over
+added: '2026-12-25'

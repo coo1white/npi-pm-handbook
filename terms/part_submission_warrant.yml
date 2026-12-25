@@ -1,0 +1,11 @@
+id: part_submission_warrant
+label: PSW
+en: Part submission warrant
+abbr: PSW
+zh: 零件提交保证书
+category: quality
+status: official
+source: [ppap_wiki]
+def_zh: 供应商签字声明零件符合客户要求的那一页；各级别还要交什么，见 PPAP
+def_en: The page on which the supplier signs that the parts meet the customer's requirements; for what else each level needs, see PPAP
+added: '2026-12-25'

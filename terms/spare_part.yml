@@ -1,0 +1,1 @@
+{id: spare_part, label: Spare part, en: Spare part, zh: 备件, category: line, status: common, def_zh: 现场存着、坏了马上换的零件, def_en: A part kept on site so that a broken one can be replaced at once, added: '2026-12-25'}

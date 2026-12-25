@@ -1,0 +1,14 @@
+id: gage_repeatability_and_reproducibility
+label: GR&R
+en: Gage repeatability and reproducibility
+abbr: GR&R
+zh: 量具重复性与再现性
+also_en: [Gauge repeatability & reproducibility, GRR]
+category: quality
+status: official
+source: [asq, aiag_msa]
+def_zh: 同一批件，不同的人反复量，看量具和人带来多少误差；量具不可信，后面的数都不能用。也写 GRR
+def_en: Different people measure the same parts several times, to see how much error comes from the gauge and from the people; if the gauge cannot be trusted, no number after it can be used. Also written GRR
+note_zh: AIAG 和 ASQ 都拼作 gage；gauge 是同一个词的另一种拼法。
+note_en: AIAG and ASQ both spell it gage; gauge is the same word.
+added: '2026-12-25'

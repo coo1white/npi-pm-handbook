@@ -1,0 +1,12 @@
+id: head_on_pillow
+label: HoP (HiP)
+en: Head-on-pillow
+abbr: HoP
+zh: 枕头效应
+also_en: [Head-in-pillow (HiP)]
+category: quality
+status: official
+source: [ipc7095]
+def_zh: BGA 焊球和锡膏碰上了，但没融在一起；有时还能导通，用一段时间才断
+def_en: The BGA ball and the solder paste touched but did not melt together; sometimes the joint still conducts, and breaks after some time in use
+added: '2026-12-25'

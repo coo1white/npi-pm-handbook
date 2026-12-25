@@ -1,0 +1,11 @@
+id: first_in_first_out
+label: FIFO
+en: First in, first out
+abbr: FIFO
+zh: 先进先出
+category: line
+status: official
+source: [lei, asq]
+def_zh: 先到的料先用；锡膏、胶、电池这类有保质期的最要紧
+def_en: Use the oldest material first; it matters most for solder paste, adhesive and batteries, which have a shelf life
+added: '2026-12-25'

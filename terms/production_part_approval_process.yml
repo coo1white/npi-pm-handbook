@@ -1,0 +1,11 @@
+id: production_part_approval_process
+label: PPAP
+en: Production part approval process
+abbr: PPAP
+zh: 生产件批准程序
+category: quality
+status: official
+source: [aiag, asq]
+def_zh: 向客户交一套证据，证明量产过程准备好了。Level 1 只交保证书（PSW）；2 加样品和部分资料；3 加样品和全套资料，最常用；4 交什么由客户定；5 样品和全套资料留在工厂，客户到现场审
+def_en: 'A set of evidence for the customer that the production process is ready. Level 1: only the warrant (PSW). Level 2: plus samples and some of the documents. Level 3: plus samples and all the documents, the most common. Level 4: whatever the customer asks for. Level 5: samples and all the documents stay at the factory, and the customer reviews them there'
+added: '2026-12-25'

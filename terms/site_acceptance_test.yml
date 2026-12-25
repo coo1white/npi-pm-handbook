@@ -1,0 +1,13 @@
+id: site_acceptance_test
+label: SAT
+en: Site acceptance test
+abbr: SAT
+zh: 现场验收测试
+also_zh: [现场验收]
+category: project
+status: official
+source: [iec62381, gbt25928]
+source_zh: [gbt25928]
+def_zh: 设备装到客户工厂后，用当地的人、料、环境再验一遍
+def_en: After the equipment is installed at the customer's factory, it is tested again with the local people, material and environment
+added: '2026-12-25'

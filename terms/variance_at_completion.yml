@@ -1,0 +1,12 @@
+id: variance_at_completion
+label: VAC
+en: Variance at completion
+abbr: VAC
+zh: 完工偏差
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: BAC − EAC；预计完工时会省多少或超多少
+def_en: BAC − EAC; how far under or over budget you expect to finish
+added: '2026-12-25'

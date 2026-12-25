@@ -1,0 +1,11 @@
+id: ex_works
+label: EXW
+en: Ex Works
+abbr: EXW
+zh: 工厂交货
+category: supply
+status: official
+source: [trade_gov]
+def_zh: 卖方在自己厂里把货备好就算交货，提货、出口、运输都归买方
+def_en: The seller only makes the goods ready at its own site; pickup, export and transport are the buyer's
+added: '2026-12-25'

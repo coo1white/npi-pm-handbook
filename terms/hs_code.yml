@@ -1,0 +1,13 @@
+id: hs_code
+label: HS code
+en: Harmonized System code
+abbr: HS code
+zh: 海关编码
+also_en: [Harmonized Commodity Description and Coding System]
+also_zh: [协调制度编码, 商品编码]
+category: supply
+status: official
+source: [wco]
+def_zh: 各国海关通用的商品编号，前 6 位一致；定关税和要不要许可证
+def_en: The customs number for a product, with the same first 6 digits in every member country; it sets the duty and any permit
+added: '2026-12-25'

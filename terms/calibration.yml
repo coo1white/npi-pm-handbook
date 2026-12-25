@@ -1,0 +1,10 @@
+id: calibration
+label: Calibration
+en: Calibration
+zh: 校准
+category: quality
+status: official
+source: [asq]
+def_zh: 拿更准的标准器比对量具，记下差多少；校准过不等于 GR&R 合格
+def_en: Compares a gage with a more accurate standard and records the difference; a calibrated gage can still fail GR&R
+added: '2026-12-25'

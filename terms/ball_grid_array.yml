@@ -1,0 +1,11 @@
+id: ball_grid_array
+label: BGA
+en: Ball grid array
+abbr: BGA
+zh: 球栅阵列封装
+category: line
+status: official
+source: [ipc7095]
+def_zh: 焊点藏在芯片底下的封装，外观看不到，要靠 X 光查
+def_en: A package whose solder joints are hidden under the chip; you cannot see them from outside, so they are checked with X-ray
+added: '2026-12-25'

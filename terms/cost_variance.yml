@@ -1,0 +1,11 @@
+id: cost_variance
+label: CV
+en: Cost variance
+abbr: CV
+zh: 成本偏差
+category: project
+status: official
+source: [pmi]
+def_zh: EV − AC；负数就是超支
+def_en: EV − AC; a negative number means over budget
+added: '2026-12-25'

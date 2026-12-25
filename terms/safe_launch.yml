@@ -1,0 +1,13 @@
+id: safe_launch
+label: Safe Launch
+en: Safe Launch
+zh: 安全投产
+also_zh: [安全启动]
+was: [量产初期加严控制]
+category: quality
+status: official
+source: [aiag_cp, aiag_apqp]
+source_zh: [safe_zh]
+def_zh: 量产头一段时间多测、多检；开始前就写明看什么数据、达到什么条件可以退出
+def_en: More measurements and more inspection for the first period of mass production; write down before it starts which data you will look at and when it can end
+added: '2026-12-25'

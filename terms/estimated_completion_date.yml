@@ -1,0 +1,1 @@
+{id: estimated_completion_date, label: ECD, en: Estimated completion date, abbr: ECD, zh: 预计完成日期, category: project, status: common, def_zh: 对应 MIL 的「当前计划日」, def_en: The same as "current due date" in the MIL, added: '2026-12-25'}

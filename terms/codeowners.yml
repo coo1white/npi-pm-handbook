@@ -1,0 +1,11 @@
+id: codeowners
+label: CODEOWNERS
+en: CODEOWNERS
+zh: 代码负责人清单
+also_en: [Code owner]
+category: software
+status: official
+source: [github]
+def_zh: 写着哪个文件归谁管；仓库规则打开后，改到这些文件要负责人批准才能合
+def_en: A list of who owns which file; when the repository rule is on, a change to these files merges only after the owner approves it
+added: '2026-12-25'

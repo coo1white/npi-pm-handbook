@@ -1,0 +1,11 @@
+id: user_acceptance_testing
+label: UAT
+en: User acceptance testing
+abbr: UAT
+zh: 用户验收测试
+category: software
+status: official
+source: [istqb]
+def_zh: 让真正的用户按实际用法试，确认能用才接收；对应硬件 SAT
+def_en: Real users try it the way they will use it, and accept it only when it works for them; it matches SAT in hardware
+added: '2026-12-25'

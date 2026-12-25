@@ -1,0 +1,11 @@
+id: correction
+label: Correction
+en: Correction
+zh: 纠正
+category: quality
+status: official
+source: [iso9000]
+source_zh: [iso9000]
+def_zh: 把眼前不合格的这批处理掉；它不防再发，防再发的叫纠正措施
+def_en: Fixes the nonconforming parts in front of you; it does not stop the problem from coming back, which is what a corrective action does
+added: '2026-12-25'

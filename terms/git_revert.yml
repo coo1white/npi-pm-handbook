@@ -1,0 +1,10 @@
+id: git_revert
+label: Revert
+en: Revert
+zh: 撤销（提交）
+category: software
+status: official
+source: [github]
+def_zh: 用一个新提交抵消某次改动，常用来退掉一次合并
+def_en: A new commit that cancels an earlier change; often used to undo a merge
+added: '2026-12-25'

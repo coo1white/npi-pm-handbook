@@ -1,0 +1,11 @@
+id: rohs
+label: RoHS
+en: Restriction of Hazardous Substances
+abbr: RoHS
+zh: 有害物质限制指令
+category: supply
+status: official
+source: [eu_rohs]
+def_zh: 欧盟限制电子产品里铅、镉、汞等物质的规定；换料、换锡膏都要重新确认
+def_en: The EU rule that limits lead, cadmium, mercury and other substances in electronics; check again whenever a material or solder paste changes
+added: '2026-12-25'

@@ -1,0 +1,13 @@
+id: baseline
+label: Baseline
+en: Baseline
+zh: 基线
+also_zh: [基准]
+category: project
+status: official
+source: [pmi]
+def_zh: 双方确认并冻结的那一版规格、方案、计划或标准；改基线就是变更
+def_en: The version of a specification, concept, plan or standard that both sides have confirmed and frozen; changing the baseline is a change
+note_zh: PMI 的中文译作「基准」。
+note_en: PMI's Chinese edition uses 基准.
+added: '2026-12-25'

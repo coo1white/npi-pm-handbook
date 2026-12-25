@@ -1,0 +1,10 @@
+id: containment
+label: Containment
+en: Containment
+zh: 围堵
+category: quality
+status: official
+source: [adient, q1_8d]
+def_zh: 先隔离、全检，不让不良继续流出；只是止血，不算解决
+def_en: First quarantine and check everything, so that no more defects get out; it only stops the damage and does not solve the problem
+added: '2026-12-25'

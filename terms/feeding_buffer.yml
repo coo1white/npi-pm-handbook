@@ -1,0 +1,10 @@
+id: feeding_buffer
+label: Feeding buffer
+en: Feeding buffer
+zh: 接驳缓冲
+category: project
+status: common
+source: [ccs_pmi]
+def_zh: 放在支线汇入关键路径处的余量
+def_en: Spare time placed where a side chain joins the critical path
+added: '2026-12-25'

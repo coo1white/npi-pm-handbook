@@ -1,0 +1,11 @@
+id: original_equipment_manufacturer
+label: OEM
+en: Original equipment manufacturer
+abbr: OEM
+zh: 原始设备制造商
+category: supply
+status: common
+source: [arena]
+def_zh: 电子行业常指有品牌、有设计的一方，也有人用来指代工厂；写合同时写明指谁
+def_en: In electronics it often means the side with the brand and the design, but some people use it for the factory; say in the contract who it is
+added: '2026-12-25'

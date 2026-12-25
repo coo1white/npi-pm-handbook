@@ -1,0 +1,10 @@
+id: git_merge
+label: Merge
+en: Merge
+zh: 合并
+category: software
+status: official
+source: [github]
+def_zh: 把一个分支的改动正式并进主分支
+def_en: Putting the changes of a branch into the main branch
+added: '2026-12-25'

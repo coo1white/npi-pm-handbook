@@ -1,0 +1,11 @@
+id: availability
+label: Availability
+en: Availability
+zh: 可用率
+also_zh: [稼动率]
+category: line
+status: official
+source: [iso22400, asq]
+def_zh: 实际运行时间 ÷ 计划生产时间，OEE 三个因子之一；午休、计划保养要不要从分母里扣，合同要写清
+def_en: Actual running time ÷ planned production time; one of the three factors of OEE. The contract must say whether breaks and planned maintenance are taken out of the planned time
+added: '2026-12-25'

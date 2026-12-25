@@ -1,0 +1,11 @@
+id: delivered_duty_paid
+label: DDP
+en: Delivered Duty Paid
+abbr: DDP
+zh: 完税后交货
+category: supply
+status: official
+source: [trade_gov]
+def_zh: 卖方全包，连进口手续和关税；先确认自己能不能在当地清关
+def_en: The seller does everything, import clearance and duty included; check first that you can clear customs in that country
+added: '2026-12-25'

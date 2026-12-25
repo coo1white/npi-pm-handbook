@@ -1,0 +1,11 @@
+id: number_of_distinct_categories
+label: ndc
+en: Number of distinct categories
+abbr: ndc
+zh: 可区分类别数
+category: quality
+status: official
+source: [aiag_msa]
+def_zh: 量具能把产品分成几档；≥ 5 才算可接受（经验值），见[质量工具速查](hardware/reference/quality-tools.md#msa)
+def_en: How many groups the gauge can sort the product into; 5 or more is acceptable (rule of thumb); see the [quality tools quick reference](hardware/reference/quality-tools.md#msa)
+added: '2026-12-25'

@@ -1,0 +1,12 @@
+id: lethal_trifecta
+label: Lethal trifecta
+en: Lethal trifecta
+zh: 致命三件套
+category: software
+status: official
+source: [willison]
+def_zh: 一个 AI 代理同时读得到私密数据、读外人写的内容、能往外发；凑齐了，一句藏着的话就能泄密，见[给 AI 代理划权限](software/how-to/agent-permissions.md)
+def_en: One AI agent can read private data, reads content written by outsiders, and can send things out, all at the same time; then one hidden sentence is enough to leak data; see [Set permissions for AI agents](software/how-to/agent-permissions.md)
+note_zh: 出自 Simon Willison，2025-06。
+note_en: Coined by Simon Willison, June 2025.
+added: '2026-12-25'

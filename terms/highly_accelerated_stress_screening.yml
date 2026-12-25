@@ -1,0 +1,11 @@
+id: highly_accelerated_stress_screening
+label: HASS
+en: Highly accelerated stress screening
+abbr: HASS
+zh: 高加速应力筛选
+category: quality
+status: official
+source: [iec62506, asq]
+def_zh: 量产时用快速温变加振动筛出制造缺陷，应力常超过规格；上限要先靠 HALT 找出来
+def_en: In mass production, screening out manufacturing defects with fast temperature changes and vibration, often beyond the specification; the limits must first be found with HALT
+added: '2026-12-25'

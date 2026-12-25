@@ -1,0 +1,11 @@
+id: process_capability_index_cp
+label: Cp
+en: Cp index
+abbr: Cp
+zh: 过程能力指数 Cp
+category: quality
+status: official
+source: [asq, spc_vda]
+def_zh: 只比规格宽度和波动，不管中心偏没偏；Cp 高而 Cpk 低，说明调中心就行
+def_en: Compares only the width of the specification with the variation; a high Cp with a low Cpk means you only need to move the center
+added: '2026-12-25'

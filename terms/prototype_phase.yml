@@ -1,0 +1,11 @@
+id: prototype_phase
+label: Proto
+en: Prototype
+abbr: Proto
+zh: 原型
+category: project
+status: common
+source: [arena]
+def_zh: EVT 之前，先做几件看想法行不行；对应软件 spike
+def_en: 'Before EVT: make a few to see whether the idea works; it matches a spike in software'
+added: '2026-12-25'

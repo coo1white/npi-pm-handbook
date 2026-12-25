@@ -1,0 +1,11 @@
+id: change_fail_rate
+label: Change fail rate
+en: Change fail rate
+zh: 变更失败率
+also_en: [Change failure rate]
+category: software
+status: official
+source: [dora]
+def_zh: DORA 五项之一（不稳定）：发布后要马上回滚或紧急修复的比例；dora.dev 现在写 change fail rate
+def_en: 'One of the five DORA metrics (instability): the share of releases that need an immediate rollback or an urgent fix; dora.dev now writes "change fail rate"'
+added: '2026-12-25'

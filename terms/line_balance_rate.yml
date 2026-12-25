@@ -1,0 +1,11 @@
+id: line_balance_rate
+label: Line balance
+en: Line balance rate
+zh: 平衡率
+also_en: [Line balance]
+also_zh: [线平衡]
+category: line
+status: common
+def_zh: 各工站 CT 之和 ÷（瓶颈 CT × 工站数），越高说明等待越少
+def_en: The sum of all station CTs ÷ (bottleneck CT × number of stations); the higher it is, the less waiting there is
+added: '2026-12-25'

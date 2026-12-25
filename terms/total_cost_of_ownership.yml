@@ -1,0 +1,11 @@
+id: total_cost_of_ownership
+label: TCO
+en: Total cost of ownership
+abbr: TCO
+zh: 总拥有成本
+category: supply
+status: official
+source: [cips_tco]
+def_zh: 买价加运费、关税、安装、能耗、保养、报废；便宜的设备不一定省
+def_en: Price plus freight, duty, installation, energy, service and disposal; a cheap machine is not always the cheaper one
+added: '2026-12-25'

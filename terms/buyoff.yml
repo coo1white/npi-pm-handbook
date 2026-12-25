@@ -1,0 +1,1 @@
+{id: buyoff, label: Buyoff, en: Buyoff, zh: 验收, category: project, status: common, def_zh: 客户按事先定好的标准逐项测，通过后签字；在设备商工厂做叫 FAT，在客户工厂做叫 SAT, def_en: 'The customer tests item by item against criteria set in advance, and signs when they pass; at the equipment maker''s factory it is called FAT, at the customer''s factory SAT', added: '2026-12-25'}

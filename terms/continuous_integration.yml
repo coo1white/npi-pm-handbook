@@ -1,0 +1,11 @@
+id: continuous_integration
+label: CI
+en: Continuous integration
+abbr: CI
+zh: 持续集成
+category: software
+status: official
+source: [github, fowler_ci]
+def_zh: 每次提交自动跑的检查，当作质量门
+def_en: Checks that run automatically on every commit; used as a quality gate
+added: '2026-12-25'

@@ -1,0 +1,1 @@
+{id: crash_rate, label: Crash rate, en: Crash rate, zh: 崩溃率, category: software, status: common, def_zh: 先说清分母：beta 常用崩溃次数 ÷ 启动次数，灰度常用崩过的机器 ÷ 这一批的机器，两个数不能直接比, def_en: 'Say first what you divide by: a beta often uses crashes ÷ launches, a staged rollout often uses machines that crashed ÷ machines in the batch; you cannot compare the two directly', added: '2026-12-25'}

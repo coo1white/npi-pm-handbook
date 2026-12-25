@@ -1,0 +1,10 @@
+id: product_safety
+label: Product safety
+en: Product safety
+zh: 产品安全
+category: quality
+status: official
+source: [iatf_dnv]
+def_zh: 会伤到人的特性，要单独标出、有人签字、能追溯
+def_en: Characteristics that can hurt people; they are marked, signed for by a named person and traceable
+added: '2026-12-25'

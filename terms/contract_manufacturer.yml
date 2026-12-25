@@ -1,0 +1,12 @@
+id: contract_manufacturer
+label: CM
+en: Contract manufacturer
+abbr: CM
+zh: 代工厂
+also_zh: [合同制造商]
+category: supply
+status: common
+source: [arena]
+def_zh: 替别的品牌生产的厂；EMS 是电子行业的一种
+def_en: A factory that produces for other brands; an EMS is one kind, in electronics
+added: '2026-12-25'

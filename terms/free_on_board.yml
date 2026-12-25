@@ -1,0 +1,12 @@
+id: free_on_board
+label: FOB
+en: Free on Board
+abbr: FOB
+zh: 船上交货
+also_zh: [离岸价]
+category: supply
+status: official
+source: [trade_gov]
+def_zh: 货装上船才算交货，只用于海运和内河
+def_en: Delivery happens when the goods are on the ship; for sea and inland waterway only
+added: '2026-12-25'

@@ -1,0 +1,1 @@
+{id: self_discharge, label: Self-discharge, en: Self-discharge, zh: 自放电, category: line, status: common, def_zh: 电池放着不用，电也会慢慢减少；算几年寿命时要扣掉, def_en: A battery slowly loses charge even when nobody uses it; subtract this when you calculate a battery life of several years, added: '2026-12-25'}

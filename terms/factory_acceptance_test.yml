@@ -1,0 +1,13 @@
+id: factory_acceptance_test
+label: FAT
+en: Factory acceptance test
+abbr: FAT
+zh: 出厂验收测试
+also_zh: [厂内验收]
+category: project
+status: official
+source: [iec62381, gbt25928]
+source_zh: [gbt25928]
+def_zh: 出货前在设备商工厂做；没过的项先整改，或谈有条件放行
+def_en: Done at the equipment maker's factory before shipping; items that fail are fixed first, or a conditional exit is agreed
+added: '2026-12-25'

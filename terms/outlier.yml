@@ -1,0 +1,10 @@
+id: outlier
+label: Outlier
+en: Outlier
+zh: 离群值
+also_zh: [异常值]
+category: quality
+status: common
+def_zh: 和其他数差很远的读数；有证据是量错、记错才能剔除，剔前剔后都要报；零件真不良不能剔，见[写 FACA](core/how-to/write-faca.md#honest-data)
+def_en: A reading far away from the others; remove it only with evidence that it was measured or recorded wrongly, and report the result before and after; never remove the reading of a part that is really bad; see [Write a FACA report](core/how-to/write-faca.md#honest-data)
+added: '2026-12-25'

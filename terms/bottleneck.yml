@@ -1,0 +1,1 @@
+{id: bottleneck, label: Bottleneck, en: Bottleneck, zh: 瓶颈, category: line, status: common, def_zh: 最慢的那个工站，决定整线产能；改别的站没用, def_en: 'The slowest station, which sets the capacity of the whole line; improving any other station does not help', added: '2026-12-25'}

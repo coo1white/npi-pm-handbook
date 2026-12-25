@@ -1,0 +1,11 @@
+id: changeover_time
+label: Changeover time
+en: Changeover time
+zh: 换型时间
+also_zh: [换线时间]
+category: line
+status: official
+source: [asq]
+def_zh: 从上一型号最后一个良品到下一型号第一个良品；起止点要先和客户约好
+def_en: From the last good part of one model to the first good part of the next; agree on the start and end points with the customer first
+added: '2026-12-25'

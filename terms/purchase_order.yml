@@ -1,0 +1,1 @@
+{id: purchase_order, label: PO, en: Purchase order, abbr: PO, zh: 采购订单, category: project, status: common, def_zh: 买方发给供应商的正式订单，写明买什么、多少、什么价、哪天交；英文里 *release the PO* 就是下单, def_en: 'The formal order a buyer sends to a supplier: what, how many, at what price, by which day. *Release the PO* means place the order', added: '2026-12-25'}

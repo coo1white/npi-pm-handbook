@@ -1,0 +1,12 @@
+id: no_trouble_found
+label: NTF
+en: No trouble found
+abbr: NTF
+zh: 未发现故障
+also_en: [No fault found (NFF)]
+category: quality
+status: official
+source: [iatf]
+def_zh: 客户退回来，厂里测不出问题；先查测试条件和客户用法是不是一样，别直接关掉
+def_en: The customer returns a unit and the factory cannot find the fault; compare the test conditions with real use before you close it
+added: '2026-12-25'

@@ -1,0 +1,11 @@
+id: gantt_chart
+label: Gantt chart
+en: Gantt chart
+zh: 甘特图
+also_zh: [横道图]
+category: project
+status: official
+source: [pmi]
+def_zh: 横轴是日期、一条横杠一个任务的进度图
+def_en: A schedule chart with dates across the top and one bar for each task
+added: '2026-12-25'

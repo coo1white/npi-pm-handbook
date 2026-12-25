@@ -1,0 +1,10 @@
+id: risk_acceptance
+label: Risk acceptance
+en: Risk acceptance
+zh: 风险接受
+category: project
+status: official
+source: [pmi]
+def_zh: 有权的人书面写明知道这个风险、同意带着走；口头不算
+def_en: Someone with the authority writes that they know the risk and agree to move on with it; a verbal yes does not count
+added: '2026-12-25'

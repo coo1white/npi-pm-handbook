@@ -1,0 +1,11 @@
+id: bill_of_materials
+label: BOM
+en: Bill of materials
+abbr: BOM
+zh: 物料清单
+category: line
+status: common
+source: [arena]
+def_zh: 做一件产品或一台设备要用的全部零件、数量和版本
+def_en: All the parts, quantities and versions needed to build one product or one machine
+added: '2026-12-25'

@@ -1,0 +1,13 @@
+id: actual_cost
+label: AC
+en: Actual cost
+abbr: AC
+zh: 实际成本
+was: [已发生成本]
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 到今天真花了多少钱，见[降本](hardware/how-to/cost-down.md)
+def_en: What you have really spent up to today; see [Cost-down](hardware/how-to/cost-down.md)
+added: '2026-12-25'

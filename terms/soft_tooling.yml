@@ -1,0 +1,10 @@
+id: soft_tooling
+label: Soft tooling
+en: Soft tooling
+zh: 软模
+also_zh: [试制模]
+category: line
+status: common
+def_zh: 便宜、寿命短的模具，试制用。看 EVT、DVT 的数据前，先问零件是软模还是硬模做的
+def_en: Cheap, short-life tooling for trial parts. Before you read EVT or DVT data, ask whether soft or hard tooling made the parts
+added: '2026-12-25'

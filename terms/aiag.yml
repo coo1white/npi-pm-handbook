@@ -1,0 +1,11 @@
+id: aiag
+label: AIAG
+en: Automotive Industry Action Group
+abbr: AIAG
+zh: 汽车工业行动集团
+category: quality
+status: official
+source: [asq]
+def_zh: 出 FMEA、PPAP、SPC、MSA 等质量手册的行业组织，3C 客户也常引用
+def_en: The industry group that publishes quality manuals such as FMEA, PPAP, SPC and MSA; consumer-electronics customers often refer to them too
+added: '2026-12-25'

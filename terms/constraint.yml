@@ -1,0 +1,11 @@
+id: constraint
+label: Constraint
+en: Constraint
+zh: 制约因素
+also_zh: [约束]
+category: project
+status: official
+source: [pmi]
+def_zh: 限制你怎么做的条件：预算、交期、场地、法规
+def_en: 'A limit on how you can do the work: budget, date, space, regulations'
+added: '2026-12-25'

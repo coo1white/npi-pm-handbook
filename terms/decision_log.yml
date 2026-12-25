@@ -1,0 +1,1 @@
+{id: decision_log, label: Decision log, en: Decision log, zh: 决策记录, category: project, status: common, def_zh: 一行一条：日期、定了什么、为什么；被推翻的划掉并指向新的一条, def_en: 'One line per decision: date, what was decided, and why; a decision that is overturned is crossed out and points to the new one', added: '2026-12-25'}

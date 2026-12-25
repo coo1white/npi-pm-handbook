@@ -1,0 +1,1 @@
+{id: monorepo, label: Monorepo, en: Monorepo, zh: 单仓库, category: software, status: common, def_zh: 多个项目放在一个仓库；一次改动只动一个文件夹, def_en: One repository that holds several projects; each change touches only one folder, added: '2026-12-25'}

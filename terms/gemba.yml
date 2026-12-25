@@ -1,0 +1,12 @@
+id: gemba
+label: Gemba
+en: Gemba
+zh: 现场
+also_en: [Genba]
+also_zh: [现地]
+category: line
+status: official
+source: [lei]
+def_zh: 真正做事的地方；先去看，再开会
+def_en: The place where the work is really done; go and look before you hold the meeting
+added: '2026-12-25'

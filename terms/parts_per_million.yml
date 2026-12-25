@@ -1,0 +1,11 @@
+id: parts_per_million
+label: ppm
+en: Parts per million
+abbr: ppm
+zh: 百万分之几
+category: quality
+status: official
+source: [asq]
+def_zh: 很小的比例用的单位；1% = 10,000 ppm
+def_en: A unit for very small ratios; 1% = 10,000 ppm
+added: '2026-12-25'

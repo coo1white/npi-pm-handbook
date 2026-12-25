@@ -1,0 +1,14 @@
+id: false_reject
+label: False reject / Overkill
+en: False reject
+zh: 过杀
+also_en: [Overkill, False alarm]
+also_zh: [误判]
+category: quality
+status: official
+source: [aiag_msa]
+def_zh: 好品被判 NG，浪费产能和成本；和漏杀要一起看
+def_en: A good part is judged NG, which wastes capacity and money; look at it together with escapes
+note_zh: AIAG 的 MSA 手册把误判率叫 false alarm rate；overkill 是电子厂的说法。
+note_en: The AIAG MSA manual calls the rate the false alarm rate; overkill is shop-floor language in electronics.
+added: '2026-12-25'

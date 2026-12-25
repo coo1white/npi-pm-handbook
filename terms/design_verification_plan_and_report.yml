@@ -1,0 +1,11 @@
+id: design_verification_plan_and_report
+label: DVP&R
+en: Design verification plan and report
+abbr: DVP&R
+zh: 设计验证计划和报告
+category: quality
+status: common
+source: [dvpr]
+def_zh: 一张表：每条要求怎么测、测几件、判定线、结果
+def_en: 'One table: how each requirement is tested, how many samples, the pass limit and the result'
+added: '2026-12-25'

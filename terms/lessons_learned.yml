@@ -1,0 +1,11 @@
+id: lessons_learned
+label: Lessons learned
+en: Lessons learned
+zh: 经验教训
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 结案时记下哪里做对、哪里做错，改进流程或标准，不只是写文档，见[项目复盘报告模板](core/reference/templates/retrospective.md)
+def_en: What went right and what went wrong, written down at close-out to improve the process or the standards, not only to write a document; see the [project review report template](core/reference/templates/retrospective.md)
+added: '2026-12-25'

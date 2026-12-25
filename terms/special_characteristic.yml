@@ -1,0 +1,13 @@
+id: special_characteristic
+label: SC
+en: Special characteristic
+abbr: SC
+zh: 特殊特性
+was: [关键特性]
+category: quality
+status: official
+source: [iatf]
+source_zh: [iatf_zh]
+def_zh: 做偏了会影响安全、功能或客户要求的尺寸或性能，要单独标出来、单独控制
+def_en: A dimension or property that affects safety, function or a customer requirement when it is off; it is marked and controlled separately
+added: '2026-12-25'

@@ -1,0 +1,13 @@
+id: change_request
+label: Change request (CR)
+en: Change request
+abbr: CR
+zh: 变更请求
+was: [变更申请]
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 写清改什么、为什么、影响多大的一张纸；硬件的工程变更里叫 ECR
+def_en: One page that states what changes, why, and how big the impact is; for engineering changes in hardware it is called an ECR
+added: '2026-12-25'
