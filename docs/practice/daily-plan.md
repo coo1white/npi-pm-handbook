@@ -106,3 +106,4 @@
 - [练习：每天练什么](index.md)：网页和 Anki 怎么选，记录怎么备份
 - [职场英语](../english/index.md)：全部情境和怎么用
 - [常见错误](../english/common-mistakes.md)：自检前看一遍
+- [用英文讲自己的工作](../english/tell-your-work.md)：4 周练完以后，每天 10 分钟接着练开口

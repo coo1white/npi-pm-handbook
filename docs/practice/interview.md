@@ -146,4 +146,5 @@
 
 - 讲经历：[推动跨部门问题](../quiz/all.md#q083)、[讲一次失败](../quiz/all.md#q038)、[1 分钟自我介绍](../quiz/all.md#q091)
 - 难回答的，挑和你有关的练。讲过去：[离职原因](../quiz/all.md#q036)、[时间空档](../quiz/all.md#q037)；讲匹配：[跨行业](../quiz/all.md#q050)、[同行换产品](../quiz/all.md#q039)、[出差要求](../quiz/all.md#q040)；讲作品：[演示版能不能用](../quiz/all.md#q046)
+- 英文讲不顺，一边说一边在脑子里翻译：先用[讲自己的工作](../english/tell-your-work.md)练一周
 - 英文开口：[中途接手项目，第一次和客户通话](../english/take-over-a-project.md)，那里的 30 秒自我介绍是对客户说的，不谈求职理由
