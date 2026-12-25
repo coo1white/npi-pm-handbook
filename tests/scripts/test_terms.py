@@ -32,7 +32,7 @@ class Terms(Sandbox):
     def test_build(self):
         zh, en = self.built()
         self.assertIn('| <span id="special_characteristic"></span>SC | Special characteristic | 特殊特性 |', zh)
-        self.assertIn("`special_characteristic`<br>出处：[ASQ](https://asq.org/x)<br>旧称：关键特性 |", zh)
+        self.assertIn("解释<br><small>`special_characteristic` · 出处：[ASQ](https://asq.org/x)；旧称：关键特性</small> | 质量 |", zh)
         self.assertIn("[工具](../../hardware/x.md#a)", zh)          # 链接换成从这一页算起
         self.assertIn("— (also Process control plan)", en)
         self.assertNotIn("000000000000", en)                        # 英文页的版本号跟着中文页走

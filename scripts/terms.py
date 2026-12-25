@@ -129,8 +129,8 @@ def inner(text: str) -> str:
 
 def table(terms: dict[str, dict], sources: dict[str, dict], lang: str) -> str:
     n = lang == "en"
-    head = ("| Term | Full name | Chinese | Meaning | Category | ID and source |" if n else "| 英文缩写 | 英文全称 | 中文 | 一句话解释 | 分类 | 编号和出处 |")
-    out = [head, "|---|---|---|---|---|---|"]
+    head = ("| Term | Full name | Chinese | Meaning, ID and source | Category |" if n else "| 英文缩写 | 英文全称 | 中文 | 一句话解释、编号和出处 | 分类 |")
+    out = [head, "|---|---|---|---|---|"]
     old: dict[str, list[str]] = {}
     for i, t in terms.items():
         if t.get("replaced_by"):
@@ -152,8 +152,8 @@ def table(terms: dict[str, dict], sources: dict[str, dict], lang: str) -> str:
         if srcs:
             where = (where if t["status"] == "official" else where + (", see " if n else "，见 ")) + (", " if n else "、").join(srcs)
         if t.get("was"):
-            where += "<br>" + ("Before: " if n else "旧称：") + (", " if n else "、").join(t["was"])
-        cells = [spans + t["label"], full, zh, text, CATEGORY[t["category"]][n], f"`{t['id']}`<br>{where}"]
+            where += (". Before: " if n else "；旧称：") + (", " if n else "、").join(t["was"])
+        cells = [spans + t["label"], full, zh, f"{text}<br><small>`{t['id']}` · {where}</small>", CATEGORY[t["category"]][n]]  # 只用 5 列：第 6 列在电脑上会被裁掉
         out.append("| " + " | ".join(re.sub(r"(?<!\\)\|", r"\\|", c) for c in cells) + " |")
     return "\n".join(out)
 
