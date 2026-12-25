@@ -1,0 +1,1 @@
+{id: entry_criteria, label: Entry criteria, en: Entry criteria, zh: 进入标准, category: project, status: common, def_zh: 一个阶段或一项测试开始前必须满足的条件，提前写好, def_en: The conditions that must be met before a phase or a test starts; written in advance, added: '2026-12-25'}

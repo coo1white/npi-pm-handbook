@@ -1,0 +1,10 @@
+id: control_limits
+label: Control limits
+en: Control limits
+zh: 控制限
+category: quality
+status: official
+source: [asq]
+def_zh: 用过程自己的数据算出来的上下界，出界说明过程变了；和图纸给的规格限是两回事
+def_en: Upper and lower limits calculated from the process's own data; a point outside them means that the process has changed. They are not the specification limits on the drawing
+added: '2026-12-25'

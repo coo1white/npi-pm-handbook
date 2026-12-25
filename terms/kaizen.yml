@@ -1,0 +1,11 @@
+id: kaizen
+label: Kaizen
+en: Kaizen
+zh: 改善
+also_en: [Continuous improvement]
+category: line
+status: official
+source: [lei, asq]
+def_zh: 天天做的小改进，由做这件事的人自己改
+def_en: Small improvements every day, made by the people who do the work
+added: '2026-12-25'

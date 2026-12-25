@@ -1,0 +1,1 @@
+{id: wont_fix, label: Won't Fix, en: Won't Fix, zh: 不修, category: project, status: common, def_zh: 问题属实但决定不修，须决策人书面接受风险；不算关闭, def_en: 'The issue is real, but the decision is not to fix it; the decision maker must accept the risk in writing. It does not count as closed', added: '2026-12-25'}

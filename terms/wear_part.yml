@@ -1,0 +1,1 @@
+{id: wear_part, label: Wear part, en: Wear part, zh: 易损件, category: line, status: common, def_zh: 用着用着就会磨损的零件；写明寿命，到数就换, def_en: A part that wears out in use; write down its life and change it when the count is reached, added: '2026-12-25'}

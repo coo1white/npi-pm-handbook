@@ -1,0 +1,11 @@
+id: dora
+label: DORA
+en: DevOps Research and Assessment
+abbr: DORA
+zh: DORA 五项指标
+category: software
+status: official
+source: [dora]
+def_zh: 研究软件交付表现的长期项目。五项：变更前置时间、部署频率、失败部署恢复时间、变更失败率、部署返工率，见[交付指标](software/reference/delivery-metrics.md)；旧资料讲的是四项
+def_en: 'A long-running research program on software delivery. Its five metrics: lead time for changes, deployment frequency, failed deployment recovery time, change failure rate, deployment rework rate; see [Delivery metrics](software/reference/delivery-metrics.md). Older material lists four'
+added: '2026-12-25'

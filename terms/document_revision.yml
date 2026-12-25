@@ -1,0 +1,11 @@
+id: document_revision
+label: Rev.
+en: Revision
+abbr: Rev.
+zh: 版本
+category: project
+status: common
+source: [arena]
+def_zh: 图纸、规格、报告的版次，如 Rev.B；谈验收和变更前先对版本
+def_en: The version of a drawing, specification or report, such as Rev.B; before you discuss acceptance or a change, check that you both have the same version
+added: '2026-12-25'

@@ -1,0 +1,1 @@
+{id: defective_parts_per_million, label: DPPM, en: Defective parts per million, abbr: DPPM, zh: 每百万件不良数, category: quality, status: common, def_zh: 按「件」算的不良率；和按「缺陷数」算的 DPMO 不是一回事，报数前先说清, def_en: 'A defect rate that counts bad units; DPMO counts defects, so say which one you report', added: '2026-12-25'}

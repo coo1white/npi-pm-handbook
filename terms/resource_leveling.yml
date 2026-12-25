@@ -1,0 +1,10 @@
+id: resource_leveling
+label: Resource leveling
+en: Resource leveling
+zh: 资源平衡
+category: project
+status: official
+source: [pmi]
+def_zh: 人或设备排重了，就挪任务的日期；完工日可能往后
+def_en: Move task dates when people or machines are double-booked; the finish date may move too
+added: '2026-12-25'

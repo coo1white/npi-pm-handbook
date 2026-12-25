@@ -1,0 +1,11 @@
+id: golden_sample
+label: Golden sample
+en: Golden sample
+zh: 金样
+also_zh: [标准样]
+category: quality
+status: common
+source: [pcbsync]
+def_zh: 双方确认过、结果已知的样品，用来确认检测设备判得对、比新旧线，不能代替标准件校准；一般指好品，转产时连典型不良品一起封存。边界上的叫限度样本
+def_en: A sample with a known result that both sides have confirmed, used to confirm that inspection equipment judges correctly and to compare the new line with the original, but not in place of a calibration standard; it is usually a good part, and for a line transfer typical defective parts are sealed with it. A sample right at the limit is called a limit sample
+added: '2026-12-25'

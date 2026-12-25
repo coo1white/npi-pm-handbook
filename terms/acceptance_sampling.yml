@@ -1,0 +1,11 @@
+id: acceptance_sampling
+label: Acceptance sampling
+en: Acceptance sampling
+zh: 验收抽样
+also_zh: [抽样检验]
+category: quality
+status: official
+source: [asq]
+def_zh: 抽几件来决定收不收整批；只能判批，不能提高质量
+def_en: Checks a sample to decide whether to accept the whole lot; it judges the lot and does not improve it
+added: '2026-12-25'

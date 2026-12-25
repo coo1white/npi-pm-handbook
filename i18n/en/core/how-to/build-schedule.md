@@ -1,6 +1,6 @@
 ---
 source: core/how-to/build-schedule.md
-source_sha: 1423efaecb6a
+source_sha: c21c4bc18e15
 ---
 
 # Build a project schedule
@@ -22,7 +22,7 @@ source_sha: 1423efaecb6a
 !!! note "Why not spread the buffer, and how much to add"
     Buffer that is spread out gets used up. People feel they still have time and start only at the end (student syndrome). Work grows to fill the days you give it (Parkinson's law).
 
-    The standard method in CCPM (critical chain project management) puts one project buffer at the end of the project and feeding buffers where side chains join. In equipment projects, FAT and SAT are both dates promised to the customer, so the project buffer is often split between the two (a rule of thumb). For the size, start with half the length of the chain; researchers think this may be far too much[^1]. If the fixed dates leave no room for that, add as much as fits, and write "thin buffer" in the risk list.
+    The standard method in CCPM (critical chain project management) puts one project buffer at the end of the project and feeding buffers where side chains join. In equipment projects, FAT and SAT are both dates promised to the customer, so the project buffer is often split between the two (a rule of thumb). For the size, start with half the length of the chain; researchers think this may be far too much[^1]. If the fixed dates leave no room for that, add as much as fits, and write "thin buffer" in the risk register.
 
 ## Two levels of schedule
 
@@ -55,7 +55,7 @@ The fixed dates come from the [project background in the tutorial](../../hardwar
 
 This table has the detail of a master schedule, so one row can be longer than a week. In the working schedule, split tasks like A and C into pieces of one week or less. B is waiting time and cannot be split, so track these points instead: order placed, delivery date confirmed by the supplier, shipped, arrived.
 
-**Then go on to the next fixed dates**: start from the FAT finish date and calculate up to SAT in the same way, then from SAT up to mass production. Look at the buffer of each section on its own. In this example, the trial run takes all 10 days between SAT and mass production, so there is no buffer there. Write that in the risk list.
+**Then go on to the next fixed dates**: start from the FAT finish date and calculate up to SAT in the same way, then from SAT up to mass production. Look at the buffer of each section on its own. In this example, the trial run takes all 10 days between SAT and mass production, so there is no buffer there. Write that in the risk register.
 
 **Then draw it.** The Gantt chart in a spreadsheet tool or in project software is fine. After FAT there is only one chain, so every item is on the critical path (red). Milestones count as the end of Friday, so the diamonds in the chart fall on the following Monday.
 

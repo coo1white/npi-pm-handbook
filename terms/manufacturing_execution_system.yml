@@ -1,0 +1,11 @@
+id: manufacturing_execution_system
+label: MES
+en: Manufacturing execution system
+abbr: MES
+zh: 制造执行系统
+category: line
+status: common
+source: [arena]
+def_zh: 工厂记录每件产品过了哪站、结果如何的系统；设备要和它对接，接口要早谈
+def_en: The system in which a factory records which stations each product passed and with what result; equipment has to connect to it, so talk about the interface early
+added: '2026-12-25'

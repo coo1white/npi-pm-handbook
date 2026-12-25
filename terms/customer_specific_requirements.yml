@@ -1,0 +1,13 @@
+id: customer_specific_requirements
+label: CSR
+en: Customer-specific requirements
+abbr: CSR
+zh: 顾客特定要求
+also_zh: [客户特殊要求]
+category: quality
+status: official
+source: [iatf_dnv]
+source_zh: [iatf_zh]
+def_zh: 客户在标准之外多提的要求；报价前先要到最新版
+def_en: What a customer asks for beyond the standard; get the latest version before you quote
+added: '2026-12-25'

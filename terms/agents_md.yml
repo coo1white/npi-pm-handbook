@@ -1,0 +1,10 @@
+id: agents_md
+label: AGENTS.md
+en: AGENTS.md
+zh: 代理规则文件
+category: software
+status: official
+source: [agentsmd]
+def_zh: 放在仓库根目录和各文件夹，写给 AI 代理的 SOP
+def_en: 'A rules file in the repository root and in each folder: an SOP written for AI agents'
+added: '2026-12-25'

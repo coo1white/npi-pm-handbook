@@ -1,0 +1,1 @@
+{id: flaky_test, label: Flaky test, en: Flaky test, zh: 不稳定测试, category: software, status: common, def_zh: 时过时不过的测试，会让人学会无视红灯, def_en: A test that sometimes passes and sometimes fails; it teaches people to ignore red (failed) checks, added: '2026-12-25'}

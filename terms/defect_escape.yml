@@ -1,0 +1,13 @@
+id: defect_escape
+label: Escape
+en: Escape
+zh: 流出 / 漏杀
+also_en: [Miss, Underkill]
+category: quality
+status: official
+source: [aiag_msa]
+def_zh: 不良没被拦住、流到下一站或客户；FACA 里要单写流出原因，检测上叫漏杀（漏判）
+def_en: A defect was not stopped and reached the next station or the customer; a FACA has a separate escape cause. In inspection it also means a missed defect
+note_zh: AIAG 的 MSA 手册把漏判率叫 miss rate。
+note_en: The AIAG MSA manual calls the rate of missed defects the miss rate.
+added: '2026-12-25'

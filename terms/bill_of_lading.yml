@@ -1,0 +1,12 @@
+id: bill_of_lading
+label: B/L
+en: Bill of lading
+abbr: B/L
+zh: 提单
+also_en: [BOL]
+category: supply
+status: common
+source: [cscmp]
+def_zh: 船公司收货后开的单据，凭它提货；空运的叫空运单（AWB）
+def_en: The document a shipping line issues for the goods, used to collect them; for air freight it is an air waybill (AWB)
+added: '2026-12-25'

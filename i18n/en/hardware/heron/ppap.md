@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/ppap.md
-source_sha: b7115eb36e18
+source_sha: 7c5516fc0921
 ---
 
 # Heron PPAP submission package

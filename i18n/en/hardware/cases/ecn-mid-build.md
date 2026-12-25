@@ -10,7 +10,7 @@ description: "Case: 800 of 2,000 DVT units are started when the customer changes
 
 ## Situation
 
-A line that dispenses glue and bonds the top and bottom shells of an earbud charging case is running Customer A's DVT (design validation test) build: 2,000 units planned, Monday to Friday, 400 a day. At 18:00 on Tuesday, with 800 units started, the customer sends an ECN (Engineering Change Notice): the glue cracked in the drop test, and the bottom shell changes from Rev A to Rev B.
+A line that dispenses glue and bonds the top and bottom shells of an earbud charging case is running Customer A's DVT (design verification test) build: 2,000 units planned, Monday to Friday, 400 a day. At 18:00 on Tuesday, with 800 units started, the customer sends an ECN (Engineering Change Notice): the glue cracked in the drop test, and the bottom shell changes from Rev A to Rev B.
 
 - The locating holes move outward by 0.6 mm, and the glue groove gets wider, from 1.0 mm to 1.4 mm
 - The first batch of Rev B bottom shells, 600 pieces, arrives on Friday morning; the second batch takes two more weeks
@@ -54,7 +54,7 @@ The team expedites 10. Expediting all 20 costs RMB 6,000 more and saves only 1 d
     | Where | Pieces | What to do |
     |---|---|---|
     | Finished units | 680 | Label "Rev A"; use only for the four purposes above |
-    | Work in progress (bonded, not yet through AOI) | 120 | Finish them early on Wednesday with the old program, before touching the program |
+    | Work in process (bonded, not yet through AOI) | 120 | Finish them early on Wednesday with the old program, before touching the program |
     | Not started, still needed | 200 | Start them all on Wednesday morning |
     | Not started, no longer needed | 1,000 | Put on hold in stock; wait for the customer's written instruction |
     | **Total** | **2,000** | |

@@ -1,0 +1,1 @@
+{id: work_instruction, label: WI, en: Work instruction, abbr: WI, zh: 作业指导书, category: line, status: common, def_zh: 贴在工位上，一步一图，教一个工位怎么操作。产线上也常直接叫 SOP, def_en: 'Posted at the station, one picture per step; it teaches how to work at that station. On the line it is often simply called an SOP', added: '2026-12-25'}

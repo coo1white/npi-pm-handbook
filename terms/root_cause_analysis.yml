@@ -1,0 +1,12 @@
+id: root_cause_analysis
+label: RCA
+en: Root cause analysis
+abbr: RCA
+zh: 根本原因分析
+also_zh: [根因分析]
+category: quality
+status: official
+source: [asq, pmi]
+def_zh: 从现象一步步追到能管住的原因，并用证据证明
+def_en: Working from the symptom to a cause you can control, and proving it with evidence
+added: '2026-12-25'

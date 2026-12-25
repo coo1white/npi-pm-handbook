@@ -1,0 +1,11 @@
+id: statement_of_work
+label: SOW
+en: Statement of work
+abbr: SOW
+zh: 工作说明书
+category: project
+status: official
+source: [pmi]
+def_zh: 写给供应商或客户的「做什么、不做什么、交什么、什么时候交」；报价和扯皮都看它
+def_en: Tells a supplier or customer what will be done, what will not, what is delivered and when; quotes and disputes both go back to it
+added: '2026-12-25'

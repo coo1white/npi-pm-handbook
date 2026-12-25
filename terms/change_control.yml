@@ -1,0 +1,10 @@
+id: change_control
+label: Change control
+en: Change control
+zh: 变更控制
+category: project
+status: official
+source: [pmi]
+def_zh: 已确认的东西要改：先评估影响，由有权的人书面同意，再动手，见[管好一次变更](core/how-to/change-control.md)
+def_en: 'Before something already confirmed is changed: assess the impact, get written approval from someone with the authority, and only then do the work; see [Manage a change](core/how-to/change-control.md)'
+added: '2026-12-25'

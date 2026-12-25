@@ -1,0 +1,10 @@
+id: make_or_buy_analysis
+label: Make-or-buy analysis
+en: Make-or-buy analysis
+zh: 自制或外购分析
+category: supply
+status: official
+source: [pmi]
+def_zh: 自己做还是外面买：比总成本、产能、交期和保密
+def_en: 'Make it or buy it: compare total cost, capacity, lead time and secrecy'
+added: '2026-12-25'

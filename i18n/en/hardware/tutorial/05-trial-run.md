@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/05-trial-run.md
-source_sha: 72dceb7101c0
+source_sha: 1102e529b6cb
 ---
 
 # 5. Trial run validation

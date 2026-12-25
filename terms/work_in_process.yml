@@ -1,0 +1,12 @@
+id: work_in_process
+label: WIP
+en: Work in process
+abbr: WIP
+zh: 在制品
+also_en: [Work in progress]
+category: line
+status: official
+source: [pmi, lei]
+def_zh: 已经开始、还没做完的：线上的半成品，或打开着的 PR
+def_en: 'Started but not finished: half-built units on the line, or open PRs'
+added: '2026-12-25'

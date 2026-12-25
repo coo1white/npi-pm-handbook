@@ -1,0 +1,14 @@
+id: mean_time_between_failures
+label: MTBF
+en: Mean time between failures
+abbr: MTBF
+zh: 平均故障间隔
+also_en: [Mean operating time between failures]
+category: line
+status: official
+source: [asq, iev_mtbf]
+def_zh: 平均跑多久坏一次，越长越好；用于能修的设备
+def_en: How long equipment runs on average between failures; longer is better. Used for equipment that can be repaired
+note_zh: IEC 的正式全称是 mean operating time between failures，只算运行时间。
+note_en: 'The IEC term is mean operating time between failures: running time only.'
+added: '2026-12-25'

@@ -1,0 +1,10 @@
+id: scrap
+label: Scrap
+en: Scrap
+zh: 报废
+category: quality
+status: official
+source: [iso9000]
+def_zh: 不合格品不再按原用途使用；算进成本和良率
+def_en: A nonconforming part will not be used for its purpose; count it in the cost and the yield
+added: '2026-12-25'

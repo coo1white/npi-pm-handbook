@@ -1,0 +1,13 @@
+id: issue_log
+label: Issue log
+en: Issue log
+zh: 问题日志
+also_en: [Open issue list]
+also_zh: [问题清单]
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 已经发生、要有人解决的问题；还没发生的写进风险登记册。电子制造常叫 MIL
+def_en: Problems that have already happened and need someone to solve them; what has not happened yet goes into the risk register. Electronics makers often call it an MIL
+added: '2026-12-25'

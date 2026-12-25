@@ -11,7 +11,7 @@ options:
   D: First hold the WIP, inventory, goods in transit and goods at the customer, and notify the customer. Then narrow the scope with the production history
 explanation: >-
   Stop the damage first, then look for the cause. Goods are still shipping, and with every hour you wait, more possibly
-  defective units go out to the customer. First hold the goods in all four places: work in progress, inventory, in
+  defective units go out to the customer. First hold the goods in all four places: work in process, inventory, in
   transit and at the customer. Within 30 minutes, tell the customer which goods not to use for now. Give a first reply
   the same day, and then plan the sorting. A is wrong because finding the root cause often takes several days, and
   defective units keep going out while you wait. B: you do need a team, but one person can order the hold right away,

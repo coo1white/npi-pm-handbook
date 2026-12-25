@@ -1,0 +1,10 @@
+id: on_call
+label: On-call
+en: On-call
+zh: 值班
+category: software
+status: official
+source: [sre_oncall]
+def_zh: 排好谁随时待命，线上出故障马上处理；对应硬件的驻场
+def_en: Deciding in advance who is ready at any time to handle a production incident right away; it matches on-site support in hardware
+added: '2026-12-25'

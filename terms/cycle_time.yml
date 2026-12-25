@@ -1,0 +1,13 @@
+id: cycle_time
+label: CT
+en: Cycle time
+abbr: CT
+zh: 周期时间
+also_zh: [节拍]
+was: [节拍（周期时间）]
+category: line
+status: official
+source: [lei, asq, pmi]
+def_zh: 做一件要多少秒；整线看最慢的那个工站。按客户需求倒算出来的是节拍时间（takt time），是另一个数
+def_en: How many seconds pass between one finished unit and the next; for a whole line, look at the slowest station. The pace worked out backward from customer demand is takt time, which is a different number
+added: '2026-12-25'

@@ -1,0 +1,11 @@
+id: performance_level
+label: PL
+en: Performance level
+abbr: PL
+zh: 性能等级
+category: line
+status: official
+source: [iso13849]
+def_zh: 一个安全功能（如光栅一挡就停）有多可靠，从 a 到 e，e 最高；要求的等级叫 PLr，算出来的不能低于它，见[设备安全验收速查](hardware/reference/machine-safety.md)
+def_en: How reliable one safety function is (such as stopping when a light curtain is blocked), from a to e, with e the highest; the required level is called PLr, and the achieved PL must not be lower; see [Machine safety acceptance quick reference](hardware/reference/machine-safety.md)
+added: '2026-12-25'

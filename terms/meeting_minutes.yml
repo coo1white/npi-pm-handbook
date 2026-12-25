@@ -1,0 +1,1 @@
+{id: meeting_minutes, label: Meeting minutes, en: Meeting minutes, zh: 会议纪要, category: project, status: common, def_zh: 会后 2 小时内发：决定、行动项、负责人、日期；对方没回复不等于同意, def_en: 'Sent within 2 hours after the meeting: decisions, action items, owners, dates; no reply from the other side does not mean agreement', added: '2026-12-25'}

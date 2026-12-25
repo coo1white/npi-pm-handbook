@@ -1,0 +1,12 @@
+id: staged_rollout
+label: Staged rollout
+en: Staged rollout
+zh: 灰度发布
+also_en: [Canary release]
+also_zh: [灰度放量]
+category: software
+status: common
+source: [fowler_canary]
+def_zh: 新版本先放给一部分用户，观察后再放大；开发者也说金丝雀发布（canary）。对应硬件的爬坡，不是试产
+def_en: Releasing to some of the users first, watching, then releasing to more; developers also call it a canary release. It matches ramp-up in hardware, not the trial run
+added: '2026-12-25'

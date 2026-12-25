@@ -1,0 +1,1 @@
+{id: model_token, label: Token (AI model), en: Token (AI model), zh: 词元, category: software, status: common, def_zh: 模型计量文字的单位，算花费用；和登录用的令牌是两回事, def_en: 'The unit in which a model counts text, used to work out the cost; not the same thing as an access token', added: '2026-12-25'}

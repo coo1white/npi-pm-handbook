@@ -1,0 +1,12 @@
+id: material_review_board
+label: MRB
+en: Material review board
+abbr: MRB
+zh: 物料评审委员会
+was: [物料评审]
+category: quality
+status: common
+source: [nasa_mrb]
+def_zh: 决定不合格的料怎么办的那组人：退货、挑选、返工，还是让步接收；书面决定，见[物料与变更](hardware/reference/materials-and-changes.md)
+def_en: 'The people with the authority to decide what to do with material that fails: return, sort, rework, or accept by concession; they decide in writing; see [Materials and change management quick reference](hardware/reference/materials-and-changes.md)'
+added: '2026-12-25'

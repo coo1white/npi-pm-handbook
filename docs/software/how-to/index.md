@@ -17,7 +17,7 @@
 | 让进度报告经得起核对 | [进度报告怎么做到可核对](verifiable-progress-report.md) | 定时汇报模板在同一页；每周给相关方的用[项目周报模板](../../core/reference/templates/weekly-report.md)（通用） |
 | 一条线没做完，换代理或换人接 | [交接说明怎么验收](../reference/handoff-template.md#accept) | [交接说明模板](../reference/handoff-template.md#template) |
 | 推动一堆问题关闭 | [开 MIL 会并推动闭环](../../core/how-to/run-mil.md)（通用） | [MIL 模板](../../core/reference/templates/mil.md) |
-| 中途有人要加功能、改验收标准或对外接口 | [管好一次变更](../../core/how-to/change-control.md)（通用） | [变更申请](../../core/reference/templates/change-request.md#example)，有 Kestrel 的例子 |
+| 中途有人要加功能、改验收标准或对外接口 | [管好一次变更](../../core/how-to/change-control.md)（通用） | [变更请求](../../core/reference/templates/change-request.md#example)，有 Kestrel 的例子 |
 | 准备正式发布，出了问题能退回 | [发布一个版本并能回滚](release-and-rollback.md) | [发布准备度检查表](../reference/release-readiness.md) |
 | 线上出了故障 | [处理线上故障](handle-incident.md) | [空白 5 行复盘](../tutorial/07-retro.md#five-lines) |
 | 几个项目放在一个仓库里（有几个项目才看） | [单仓多项目怎么管](monorepo.md) | [AGENTS.md 模板](../reference/agents-md-template.md) |

@@ -1,0 +1,11 @@
+id: feature_flag
+label: Feature flag
+en: Feature flag
+zh: 功能开关
+also_en: [Feature toggle]
+category: software
+status: official
+source: [fowler_ff]
+def_zh: 不发新版本就能开关某个功能，对应 ECN 的生效点
+def_en: Turns a feature on or off without releasing a new version; it matches the effective point of an ECN
+added: '2026-12-25'

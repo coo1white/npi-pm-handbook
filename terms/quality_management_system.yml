@@ -1,0 +1,11 @@
+id: quality_management_system
+label: QMS
+en: Quality management system
+abbr: QMS
+zh: 质量管理体系
+category: quality
+status: official
+source: [iso9000]
+def_zh: 公司管质量的一整套规定、文件和人；ISO 9001、IATF 16949 审的就是它
+def_en: A company's full set of rules, documents and roles for quality; ISO 9001 and IATF 16949 audits look at it
+added: '2026-12-25'

@@ -1,0 +1,12 @@
+id: standardized_work
+label: Standardized work
+en: Standardized work
+zh: 标准作业
+also_en: [Standard work]
+also_zh: [标准化作业]
+category: line
+status: official
+source: [lei, asq]
+def_zh: 按节拍、顺序、在制数写定目前最好的做法；改善从它开始
+def_en: The best way known today, fixed by takt time, sequence and stock in the station; improvement starts from it
+added: '2026-12-25'

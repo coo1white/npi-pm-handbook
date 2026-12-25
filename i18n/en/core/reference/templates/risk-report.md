@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/risk-report.md
-source_sha: eaf855ed2a80
+source_sha: b5d21e6481bf
 description: "Mass-production risk report template in English: conclusion, current performance, risk register, open issues, spare parts and wear parts, risk acceptance."
 ---
 

@@ -1,0 +1,11 @@
+id: main_branch
+label: Main branch
+en: Main branch
+zh: 主分支
+also_en: [Default branch]
+category: software
+status: official
+source: [github]
+def_zh: 大家公认的那一份代码，相当于当前受控版
+def_en: The one version of the code that everybody goes by; it matches the current controlled version of a document
+added: '2026-12-25'

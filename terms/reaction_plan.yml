@@ -1,0 +1,10 @@
+id: reaction_plan
+label: Reaction plan
+en: Reaction plan
+zh: 反应计划
+category: quality
+status: official
+source: [iatf]
+def_zh: 控制计划里写的「超出时怎么办」：谁停线、隔离哪些件、通知谁
+def_en: 'What the control plan says to do when a check fails: who stops the line, which parts are held and who is told'
+added: '2026-12-25'

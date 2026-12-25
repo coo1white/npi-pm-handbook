@@ -1,0 +1,1 @@
+{id: schedule_buffer, label: Buffer, en: Buffer, zh: 缓冲, category: project, status: common, def_zh: '计划里留的余量天数，放在明处并每周报还剩几天，见[排项目进度计划](core/how-to/build-schedule.md)', def_en: 'Spare days in the schedule, kept visible, with the days left reported every week; see [Build a project schedule](core/how-to/build-schedule.md)', added: '2026-12-25'}

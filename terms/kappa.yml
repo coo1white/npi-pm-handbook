@@ -1,0 +1,10 @@
+id: kappa
+label: Kappa
+en: Kappa
+zh: Kappa 系数
+category: quality
+status: official
+source: [aiag_msa]
+def_zh: 检测和标准判定有多一致，已扣掉碰巧一致的部分，1 是完全一致；它把过杀和漏杀看成一样重，所以先看漏杀率，见[算例](hardware/reference/worked-examples.md#aoi-agreement)
+def_en: How well an inspection agrees with the reference judgment, after you take out what happens by chance; 1 means full agreement. It gives overkill and escapes the same weight, so look at the escape rate first; see the [worked example](hardware/reference/worked-examples.md#aoi-agreement)
+added: '2026-12-25'

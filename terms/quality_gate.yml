@@ -1,0 +1,1 @@
+{id: quality_gate, label: Quality gate, en: Quality gate, zh: 质量门, category: quality, status: common, def_zh: 不合格就不让往下走的检查点；产线是检测站，软件是 CI, def_en: 'A checkpoint that lets nothing through unless it passes; on a production line it is an inspection station, in software it is CI', added: '2026-12-25'}

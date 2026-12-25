@@ -1,0 +1,10 @@
+id: incident
+label: Incident
+en: Incident
+zh: 线上故障
+category: software
+status: official
+source: [sre_incident]
+def_zh: 影响用户的生产问题；先止血（常是回滚）再查因，对应硬件的现场异常
+def_en: A production problem that affects users; stop the damage first (often with a rollback), then find the cause; it matches a line abnormality in hardware
+added: '2026-12-25'

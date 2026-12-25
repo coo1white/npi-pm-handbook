@@ -1,6 +1,6 @@
 ---
 source: software/tutorial/01-define.md
-source_sha: 73cb58fa72ad
+source_sha: d49f7457d6c0
 ---
 
 # 1. Define the product and acceptance criteria
@@ -39,7 +39,7 @@ If these three words are not defined, three agents will each make the decision f
 7. **Ask the developers to get the repository, CI (continuous integration), and the agents' accounts and permissions ready**{ #before-agents }. Send them the whole page [Get the repository ready before work starts](../how-to/prepare-repo.md) and ask them to follow it. You do not need to know how to configure anything. You do three things: **fill in** one [permission sheet](../how-to/agent-permissions.md#5) for each type of line; watch four demonstrations (the four steps marked ★); and, when they finish, collect the permission sheets with the test records filled in, plus one [line status table](../how-to/run-a-swarm.md#line-table). If anything is missing, do not send out the first agent that writes code.
     - Read-only review agents do not have to wait for everything: once their permission sheet is filled in and tested, you can send them out.
     - The first time work is handed to an agent, a developer does it: gives the card to the agent and watches it run, while you sit next to them and see it once.
-8. **Write the first version of the risk list**, with at least three kinds of risk: technical (different agents write session records in different formats, and the formats change), external dependency (there is a queue for both the signing certificate and app store review: apply for the certificate in week 1, and decide which week you will submit for review), and data (session records may hold sensitive information).
+8. **Write the first version of the risk register**, with at least three kinds of risk: technical (different agents write session records in different formats, and the formats change), external dependency (there is a queue for both the signing certificate and app store review: apply for the certificate in week 1, and decide which week you will submit for review), and data (session records may hold sensitive information).
 
 ## Deliverables
 
@@ -48,7 +48,7 @@ If these three words are not defined, three agents will each make the decision f
 - [ ] Acceptance criteria for each feature (with test method and data source)
 - [ ] Criteria for two gates, into alpha and out of beta, and the list of what must be ready before beta starts
 - [ ] Issue board, decision log, first `AGENTS.md`, `CHANGELOG`; the four demonstrations watched, and a test record on the permission sheet of each type of line
-- [ ] Risk list v0.1
+- [ ] Risk register v0.1
 
 ## Check yourself
 

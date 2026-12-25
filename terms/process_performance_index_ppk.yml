@@ -1,0 +1,11 @@
+id: process_performance_index_ppk
+label: Ppk
+en: Process performance index
+abbr: Ppk
+zh: 过程性能指数
+category: quality
+status: official
+source: [spc_vda]
+def_zh: 公式像 Cpk，但 σ 用全部数据的总变差（长期），Cpk 常用组内变差（短期）；比 Cpk 低很多，说明批次、班次之间在漂
+def_en: The formula is like Cpk, but σ is the total variation of all the data (long term), while Cpk usually takes the variation within subgroups (short term); if it is much lower than Cpk, the process drifts between batches or shifts
+added: '2026-12-25'

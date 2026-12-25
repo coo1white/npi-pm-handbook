@@ -17,7 +17,7 @@
 | 块 | 回答什么 | 从这里看 |
 |---|---|---|
 | 阶段门 | 什么证据够了才能往下走，谁拍板，有哪五种结论，怎么带风险放行；日期怎么排 | [阶段门怎么设](explanation/stage-gates.md)、[排项目进度计划](how-to/build-schedule.md)、[项目计划表](reference/templates/schedule.md) |
-| 变更控制 | 改范围、需求、设计、日期、验收标准，谁批、怎么留痕 | [管好一次变更](how-to/change-control.md)、[变更申请模板](reference/templates/change-request.md)；硬件的 ECR/ECN 细节在[物料与变更管理速查](../hardware/reference/materials-and-changes.md) |
+| 变更控制 | 改范围、需求、设计、日期、验收标准，谁批、怎么留痕 | [管好一次变更](how-to/change-control.md)、[变更请求模板](reference/templates/change-request.md)；硬件的 ECR/ECN 细节在[物料与变更管理速查](../hardware/reference/materials-and-changes.md) |
 | 风险 | 提前看见风险、说清楚、让对的人决定接不接受 | [写量产风险报告](how-to/mass-production-risk-report.md)、[量产风险报告模板](reference/templates/risk-report.md)、[供应商要涨价，不签就停发](how-to/supplier-price-hike.md) |
 | 问题清单与闭环 | 一个问题从发现到验证关闭，不靠人记 | [开 MIL 会并推动闭环](how-to/run-mil.md)、[MIL 模板](reference/templates/mil.md)、[写一份 FACA 报告](how-to/write-faca.md)、[为什么问题总关不掉](explanation/closed-loop.md)、[根因思维](explanation/root-cause-thinking.md) |
 | 汇报与沟通 | 周报、会议纪要、英文客户会议 | [项目周报](reference/templates/weekly-report.md)和[会议纪要](reference/templates/meeting-minutes.md)（都有填好的英文例子）、[主持英文客户会议](how-to/english-customer-meeting.md)、[英文客户沟通句式](reference/english-phrases.md) |

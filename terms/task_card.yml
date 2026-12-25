@@ -1,0 +1,1 @@
+{id: task_card, label: Task card, en: Task card, zh: 任务卡, category: software, status: handbook, def_zh: 交给 AI 代理的一页说明：目标、完成标准、不能碰什么, def_en: 'A one-page brief for an AI agent: the goal, the completion criteria and what it must not touch', added: '2026-12-25'}

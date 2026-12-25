@@ -1,0 +1,1 @@
+{id: access_token, label: Access token, en: Access token, zh: 令牌, category: software, status: common, def_zh: 程序登录用的凭证，和密码一样保密, def_en: A credential that a program uses to sign in; keep it as secret as a password, added: '2026-12-25'}

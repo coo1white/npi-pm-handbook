@@ -1,0 +1,10 @@
+id: git_repository
+label: Repository
+en: Repository
+zh: 仓库
+category: software
+status: official
+source: [github]
+def_zh: 放全部代码和改动历史的地方
+def_en: The place that holds all the code and the history of its changes
+added: '2026-12-25'

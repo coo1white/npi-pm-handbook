@@ -1,0 +1,12 @@
+id: sales_and_operations_planning
+label: S&OP
+en: Sales and operations planning
+abbr: S&OP
+zh: 销售与运营计划
+also_zh: [产销协同]
+category: supply
+status: common
+source: [scmr]
+def_zh: 每月把预测、产能、物料对在一起，定下一个大家都认的数
+def_en: A monthly meeting that puts forecast, capacity and material together and agrees on one number
+added: '2026-12-25'

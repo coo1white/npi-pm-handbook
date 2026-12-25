@@ -1,0 +1,11 @@
+id: steering_committee
+label: SteerCo
+en: Steering committee
+abbr: SteerCo
+zh: 指导委员会
+also_zh: [项目指导小组]
+category: project
+status: common
+def_zh: 能给钱、给人、改目标的一组高层；PM 解决不了的事升级到这里
+def_en: The senior group that can give money and people and change the goal; what the PM cannot solve is escalated to it
+added: '2026-12-25'

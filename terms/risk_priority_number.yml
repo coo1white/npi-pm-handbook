@@ -1,0 +1,12 @@
+id: risk_priority_number
+label: RPN
+en: Risk priority number
+abbr: RPN
+zh: 风险优先数
+also_zh: [风险顺序数]
+category: quality
+status: official
+source: [aiag_fmea]
+def_zh: FMEA 的旧排序法：严重度 × 发生度 × 探测度；新版改用 AP
+def_en: 'The old way to rank items in an FMEA: severity × occurrence × detection; the new edition uses AP instead'
+added: '2026-12-25'

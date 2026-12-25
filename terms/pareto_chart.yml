@@ -1,0 +1,13 @@
+id: pareto_chart
+label: Pareto
+en: Pareto chart
+zh: 帕累托图
+also_en: [Pareto]
+also_zh: [柏拉图, 排列图]
+category: quality
+status: official
+source: [asq, lei]
+source_zh: [pmi_zh_old]
+def_zh: 按数量从多到少排不良，先打占大头的前几项
+def_en: Defects sorted from most to least; work first on the few that make up most of the total
+added: '2026-12-25'

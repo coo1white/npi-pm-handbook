@@ -1,0 +1,12 @@
+id: jidoka
+label: Jidoka
+en: Jidoka
+zh: 自働化
+also_en: [Autonomation]
+also_zh: [自动化（带人字旁）]
+category: line
+status: official
+source: [lei, asq]
+def_zh: 设备或人发现异常就自己停下，不把不良往后传
+def_en: A machine or a person stops when something is wrong, so that no defect moves on
+added: '2026-12-25'

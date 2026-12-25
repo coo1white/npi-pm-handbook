@@ -1,0 +1,12 @@
+id: advanced_product_quality_planning
+label: APQP
+en: Advanced Product Quality Planning
+abbr: APQP
+zh: 先期产品质量策划
+also_zh: [产品质量先期策划]
+category: quality
+status: official
+source: [aiag, asq]
+def_zh: 从立项到量产，质量工作按什么顺序做的整套框架，见[质量工具速查](hardware/reference/quality-tools.md)
+def_en: A complete framework for the order in which quality work is done, from project start to mass production; see [Quality tools quick reference](hardware/reference/quality-tools.md)
+added: '2026-12-25'

@@ -1,0 +1,10 @@
+id: andon
+label: Andon
+en: Andon
+zh: 安灯
+category: line
+status: official
+source: [lei, asq]
+def_zh: 工位出问题时亮灯叫人的信号；灯亮了要有人按时到
+def_en: A signal that calls for help when a station has a problem; it works only if someone comes in time
+added: '2026-12-25'

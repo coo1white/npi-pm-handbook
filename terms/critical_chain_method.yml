@@ -1,0 +1,11 @@
+id: critical_chain_method
+label: CCM
+en: Critical chain method
+abbr: CCM
+zh: 关键链法
+category: project
+status: official
+source: [pmi]
+def_zh: 排计划时把人和设备够不够也算进去，把各任务的余量收到链尾一起管
+def_en: A scheduling method that also counts limited people and equipment, and keeps the spare time together at the end of the chain
+added: '2026-12-25'

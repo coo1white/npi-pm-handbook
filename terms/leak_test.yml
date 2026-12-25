@@ -1,0 +1,1 @@
+{id: leak_test, label: Leak test, en: Leak test, zh: 气密测试, category: quality, status: common, def_zh: 往产品里充气，看规定时间内压力掉多少，判断漏不漏, def_en: 'Fill the product with air and see how much the pressure drops in a set time, to judge whether it leaks', added: '2026-12-25'}

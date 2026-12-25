@@ -1,0 +1,14 @@
+id: nonconformity
+label: NC
+en: Nonconformity
+abbr: NC
+zh: 不合格
+also_en: [Nonconformance]
+also_zh: [不符合]
+category: quality
+status: official
+source: [iso9000, asq]
+source_zh: [iso9000]
+def_zh: 没有满足要求；产品、过程、文件都可能不合格
+def_en: A requirement is not met; it can be a product, a process or a document
+added: '2026-12-25'

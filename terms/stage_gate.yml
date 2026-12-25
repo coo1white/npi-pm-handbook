@@ -1,0 +1,14 @@
+id: stage_gate
+label: Stage gate
+en: Stage gate
+zh: 阶段门
+also_en: [Phase gate]
+also_zh: [阶段关口]
+category: project
+status: official
+source: [stagegate, pmi]
+def_zh: 进下一阶段前的正式判断：证据够不够
+def_en: 'The formal decision before the next phase starts: is there enough evidence?'
+note_zh: PMI 的正式名称是 phase gate（阶段关口）；Stage-Gate 是 Cooper 的方法名。
+note_en: The PMI name is phase gate; Stage-Gate is the name of Cooper's method.
+added: '2026-12-25'

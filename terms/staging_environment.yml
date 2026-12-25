@@ -1,0 +1,1 @@
+{id: staging_environment, label: Staging, en: Staging, zh: 预发布环境, category: software, status: common, def_zh: 尽量和正式环境一样的测试环境，上线前先在这里验；对应硬件的 FAT / SAT, def_en: 'A test environment as close as possible to the real one, where a version is checked before release; it matches FAT / SAT in hardware', added: '2026-12-25'}

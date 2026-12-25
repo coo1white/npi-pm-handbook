@@ -1,0 +1,11 @@
+id: printed_circuit_board_assembly
+label: PCBA
+en: Printed circuit board assembly
+abbr: PCBA
+zh: 印制电路板组件
+also_zh: [贴好件的电路板]
+category: line
+status: common
+def_zh: 焊好元件的板
+def_en: The board with its components soldered on
+added: '2026-12-25'

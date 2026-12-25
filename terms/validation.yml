@@ -1,0 +1,10 @@
+id: validation
+label: Validation
+en: Validation
+zh: 确认
+category: quality
+status: official
+source: [iso9000, asq, pmi]
+def_zh: 拿证据证明**实际用起来满足需要**：做的是不是对的东西
+def_en: 'Evidence that it meets the need **in real use**: was the right thing made?'
+added: '2026-12-25'

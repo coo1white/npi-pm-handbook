@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/charter.md
-source_sha: 5db703ba51d5
+source_sha: db1c941048da
 ---
 
 # Heron project charter
@@ -154,7 +154,7 @@ Each gate has only one decision maker. Everyone else provides evidence and opini
 | G5 Mass production start | Project sponsor | Customer B has approved the PPAP; work instructions and the control plan are released; all material has arrived; operators are trained and qualified |
 | G6 Handover to mass production | Production supervisor | FPY ≥ 98.0% for 3 weeks in a row; good-unit UPH ≥ 70 for 2 weeks in a row; all class A issues are closed, and every other open issue has an owner and a date; control plan, work instructions and spare parts are handed over; the first delivery went out on time; the production supervisor signs |
 
-- GR&R (gauge repeatability & reproducibility) is how much of the tolerance band is taken up by error from the gauge and the people measuring. Above 10% and up to 30%, it can be accepted only with conditions, with the use and the reason written down. Above 30% is not accepted.
+- GR&R (gage repeatability and reproducibility) is how much of the tolerance band is taken up by error from the gauge and the people measuring. Above 10% and up to 30%, it can be accepted only with conditions, with the use and the reason written down. Above 30% is not accepted.
 - Ppk is the initial process capability, also called the process performance index. It shows how much room the data has before the upper and lower specification limits. Larger is better.
 - Issues are divided into classes A, B and C. Class A is the most serious. They are recorded in the [issue list](mil.md).
 - **Conditional exit:** if only class B and C issues are open, the project can pass with them. Each one needs a temporary action, an owner, a close date and the decision maker's written agreement. An issue that would affect what the next stage has to verify cannot be carried over.

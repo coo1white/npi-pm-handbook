@@ -1,0 +1,1 @@
+{id: final_assembly_test_and_pack, label: FATP, en: 'Final assembly, test and pack', abbr: FATP, zh: 组装、测试、包装, category: line, status: common, def_zh: 整机厂最后一段：装起来、测、包好；和前段 SMT 分开排线, def_en: 'The last part of a device factory: assemble, test and pack; planned apart from SMT', added: '2026-12-25'}

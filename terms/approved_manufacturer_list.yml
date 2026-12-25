@@ -1,0 +1,11 @@
+id: approved_manufacturer_list
+label: AML
+en: Approved manufacturer list
+abbr: AML
+zh: 合格制造商清单
+category: line
+status: common
+source: [arena]
+def_zh: 管用**谁造的**、哪个料号；不少工厂和 AVL 混着叫，先问清是哪张
+def_en: About **who makes the part**, and which part number; many factories mix it up with the AVL, so ask which list they mean
+added: '2026-12-25'

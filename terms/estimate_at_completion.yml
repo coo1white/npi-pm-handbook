@@ -1,0 +1,14 @@
+id: estimate_at_completion
+label: EAC
+en: Estimate at completion
+abbr: EAC
+zh: 完工估算
+also_zh: [预计总成本]
+was: [完工预估成本]
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 已经花的 + 预计还要花的，拿来和预算比
+def_en: What you have already spent + what you still expect to spend; compare it with the budget
+added: '2026-12-25'

@@ -2,264 +2,393 @@
 
 全书术语以这一页为准，按字母排序。只记得中文时，用浏览器的页内搜索（Ctrl+F 或 ⌘F）找。
 
-- **分类**：项目（项目与会议）、质量、产线（产线与设备）、软件。
-- **中文一栏**：括号里是别的叫法，正文统一用括号外的；用斜杠隔开的是两个不同的意思或两个词。
+- **分类**：项目（项目与会议）、质量、产线（产线与设备）、供应（采购与物流）、软件。
+- **中文一栏**：括号里是别的叫法，正文统一用括号外的。
 - **英文全称**写「—」：这个词本身就是全称，或者通常不展开。
-- 新术语按字母序加一行，五列都填；一句话解释要让没做过的人看懂。
+- **编号**：每个词一个，像代码里的变量名，定了就不变；名字以后改了，编号还在，网址后面加 `#编号` 就能直接跳到那个词。
+- **出处**：写「出处」的，名字在那份标准或协会词表里查到过；「通行叫法」是行业里都这么说、没找到官方定义的；「本手册的叫法」出了这本手册别人不一定懂。
 
-| 英文缩写 | 英文全称 | 中文 | 一句话解释 | 分类 |
-|---|---|---|---|---|
-| 5 Why | — | 五个为什么 | 连续问为什么，直到能用系统对策管住的那一层；不一定正好五次 | 质量 |
-| 5W2H | What / When / Where / Who / Why / How / How many | 5W2H 描述法 | 把问题说清楚的七问：什么、何时、哪里、谁、为什么算问题、怎么发现、多少 | 质量 |
-| 8D | Eight Disciplines | 8D 问题解决法 | 按 D1–D8 八步解决问题：组队、描述、围堵、根因、选对策、落地、防再发、收尾；客户要的 FACA 常按它写 | 质量 |
-| AC / EV | Actual Cost / Earned Value | 已发生成本 / 挣值 | AC 是到今天真花了多少；EV 是做完的活在预算里值多少，见[降本](../../hardware/how-to/cost-down.md) | 项目 |
-| Acceptance criteria | — | 验收标准 | 指标、测法、样本量、判定线，测试前双方确认；改它就是变更 | 项目 |
-| Action item | — | 行动项 | 会上定下来要做的事；没有负责人和日期就不算 | 项目 |
-| Agent teams / Swarm | — | 蜂群（并行代理） | 一个人同时调度多个 AI 代理各沿一条线干活 | 软件 |
-| AGENTS.md | — | 代理规则文件 | 放在仓库根目录和各文件夹，写给 AI 代理的 SOP | 软件 |
-| AI coding agent | — | AI 编码代理 | 能读写代码、跑命令的 AI 程序；本手册不指定具体工具 | 软件 |
-| AIAG | Automotive Industry Action Group | 汽车工业行动集团 | 出 FMEA、PPAP、SPC、MSA 等质量手册的行业组织，3C 客户也常引用 | 质量 |
-| Alpha | — | 内部试用版 | 先给自己人用，看功能做对没有；对应硬件 EVT | 软件 |
-| AML | Approved Manufacturer List | 合格制造商清单 | 管用**谁造的**、哪个料号；不少工厂和 AVL 混着叫，先问清是哪张 | 产线 |
-| AOI | Automated Optical Inspection | 自动光学检测 | 相机加算法自动查外观；看不到 BGA 这类藏在底下的焊点，见[SMT 与测试站速查](../../hardware/reference/smt-inspection.md) | 质量 |
-| AP | Action Priority | 措施优先级 | AIAG-VDA FMEA（2019）用它代替 RPN：先看严重度 S，再看发生度 O 和探测度 D，分高、中、低 | 质量 |
-| APQP | Advanced Product Quality Planning | 先期产品质量策划 | 从立项到量产，质量工作按什么顺序做的整套框架，见[质量工具速查](../../hardware/reference/quality-tools.md) | 质量 |
-| AQL | Acceptance Quality Limit | 接收质量限 | 抽样检验查表用的质量水平；抽检合格不等于整批不良率低于它 | 质量 |
-| Attribute agreement analysis | — | 属性一致性分析 | 检测只给 OK / NG、没有读数时，拿一组已知好坏的样件给它判，看判对多少；这种检测做不了 GR&R，见[算例](../../hardware/reference/worked-examples.md#aoi-agreement) | 质量 |
-| Auto-merge | — | 自动合并 | PR 的 CI 全绿就自动合进主分支，不用每次等人点；开不开由人先定好并写下来 | 软件 |
-| Availability | — | 可用率（稼动率） | 实际运行时间 ÷ 计划生产时间，OEE 三个因子之一；午休、计划保养要不要从分母里扣，合同要写清 | 产线 |
-| AVL | Approved Vendor List | 合格供应商清单 | 管**向谁买**：只能从清单里的供应商买；换供应商要先走认可 | 产线 |
-| AXI | Automated X-ray Inspection | 自动 X 光检测 | 看藏在芯片底下的焊点；抽检、只从正上方看都容易漏，见[SMT 与测试站速查](../../hardware/reference/smt-inspection.md) | 质量 |
-| BAC | Budget at Completion | 完工预算 | 原来打算总共花多少；和 EAC 比，就知道会不会超 | 项目 |
-| Baseline | — | 基线 | 双方确认并冻结的那一版规格、方案、计划或标准；改基线就是变更 | 项目 |
-| Beta | — | 外部试用版 | 给一批外部用户试用，看换了机器和用法还稳不稳；对应硬件 DVT | 软件 |
-| BGA | Ball Grid Array | 球栅阵列封装 | 焊点藏在芯片底下的封装，外观看不到，要靠 X 光查 | 产线 |
-| Bias | — | 偏倚 | 量很多次的平均值离真值差多少，用已知真值的标准件查；GR&R 查不出它，见[质量工具速查](../../hardware/reference/quality-tools.md#bias) | 质量 |
-| BOM | Bill of Materials | 物料清单 | 做一件产品或一台设备要用的全部零件、数量和版本 | 产线 |
-| Bottleneck | — | 瓶颈 | 最慢的那个工站，决定整线产能；改别的站没用 | 产线 |
-| Branch | — | 分支 | 从主分支拉出来单独改的一份，不影响主分支 | 软件 |
-| Buffer | — | 缓冲 | 计划里留的余量天数，放在明处并每周报还剩几天，见[排项目进度计划](../how-to/build-schedule.md) | 项目 |
-| Build | — | build（试产批次） | 客户在 EVT、DVT、PVT 各阶段集中做一批产品的那几天；日期通常不等人 | 项目 |
-| Burn-in | — | 老化 | 出货前通电、加温跑一段时间，让用不久就会坏的件先坏；应力在规格以内，见[SMT 与测试站速查](../../hardware/reference/smt-inspection.md) | 质量 |
-| Buyoff | — | 验收 | 客户按事先定好的标准逐项测，通过后签字；在设备商工厂做叫 FAT，在客户工厂做叫 SAT | 项目 |
-| CA | Corrective Action | 纠正措施 | 针对已发生问题的根因，让它不再发生；防止还没发生的问题，叫预防措施（PA, Preventive Action） | 质量 |
-| Cache hit rate | — | 缓存命中率 | 代理调用模型时输入里直接取自缓存的比例，见[交付指标](../../software/reference/delivery-metrics.md) | 软件 |
-| CAPA | Corrective and Preventive Action | 纠正与预防措施 | CA 和 PA 合起来的叫法，常指公司里管这两件事的整套流程；写给客户的单份报告，本手册叫 FACA | 质量 |
-| Cavity | — | 模穴（穴） | 一套模具里做出一件零件的空腔；1 套 2 穴就是一次出两件。每个穴的尺寸可能不一样，要分开量 | 产线 |
-| CCB | Change Control Board | 变更控制委员会 | 定期一起审批变更的固定几个人；小项目一个决策人就够 | 项目 |
-| Change control | — | 变更控制 | 已确认的东西要改：先评估影响，由有权的人书面同意，再动手，见[管好一次变更](../how-to/change-control.md) | 项目 |
-| Change failure rate | — | 变更失败率 | DORA 五项之一（不稳定）：发布后要马上回滚或紧急修复的比例；dora.dev 现在写 change fail rate | 软件 |
-| Change log | — | 变更日志 | 全项目的变更总表，不同意和暂缓的也记 | 项目 |
-| Change request (CR) | — | 变更申请 | 写清改什么、为什么、影响多大的一张纸；硬件的工程变更里叫 ECR | 项目 |
-| Changeover time | — | 换型时间（换线时间） | 从上一型号最后一个良品到下一型号第一个良品；起止点要先和客户约好 | 产线 |
-| CI | Continuous Integration | 持续集成 | 每次提交自动跑的检查，当作质量门 | 软件 |
-| Clean point | — | 干净点 | 从哪个批次、序列号或日期开始，出去的货保证是好的，见[写 FACA](../how-to/write-faca.md) | 质量 |
-| CMM | Coordinate Measuring Machine | 三坐标测量机 | 用探头逐点量零件尺寸的精密设备，常用来核对别的量具 | 质量 |
-| CODEOWNERS | — | 代码负责人清单 | 写着哪个文件归谁管；仓库规则打开后，改到这些文件要负责人批准才能合 | 软件 |
-| Commit | — | 提交 | 存一次改动，写明改了什么 | 软件 |
-| Compression ratio (seal) | — | 压缩率（密封圈） | 密封圈被压掉的厚度 ÷ 原来的线径。压少了会漏，压多了难装、容易坏 | 质量 |
-| Conditional exit | — | 有条件放行 | 带着遗留问题过阶段门；每项要有临时措施、负责人、关闭日期、关闭标准和书面风险接受 | 项目 |
-| Containment | — | 围堵 | 先隔离、全检，不让不良继续流出；只是止血，不算解决 | 质量 |
-| Contingency reserve | — | 预备金 | 预算里专门留给意外的钱，动用要批准，每次记明原因 | 项目 |
-| Control limits | — | 控制限 | 用过程自己的数据算出来的上下界，出界说明过程变了；和图纸给的规格限是两回事 | 质量 |
-| Control Plan | — | 控制计划 | 每个关键特性怎么控、怎么测、多久测一次、失控怎么办 | 质量 |
-| Correlation | — | 比对 | 同一批样品在新旧设备或两地各测一次，看结果是否一致 | 质量 |
-| CPI | Cost Performance Index | 成本绩效指数 | EV ÷ AC，小于 1 就是花得比预算多 | 项目 |
-| Cpk | Process Capability Index | 过程能力指数 | 过程稳定时，尺寸落在规格内的余量有多大，越大越好；常见要求 ≥ 1.33（经验值）。σ 怎么算，按客户用的那版 SPC 手册。全书只写 Cpk、Ppk，不写全大写，见[指标速查](../../hardware/reference/metrics.md) | 质量 |
-| CPM | Critical Path Method | 关键路径法 | 正推、倒推算浮动时间，浮动最小（通常为 0）的那条链就是关键路径，见[排项目进度计划](../how-to/build-schedule.md) | 项目 |
-| Crash rate | — | 崩溃率 | 先说清分母：beta 常用崩溃次数 ÷ 启动次数，灰度常用崩过的机器 ÷ 这一批的机器，两个数不能直接比 | 软件 |
-| Crashing | — | 赶工 | 给关键路径上的任务加人、加班、加急来缩短工期，主要代价是钱，见[排项目进度计划](../how-to/build-schedule.md) | 项目 |
-| CT | Cycle Time | 节拍（周期时间） | 每隔多少秒出一件；整线看最慢的那个工站。按客户需求倒算出来的节拍叫 takt time，是另一个数 | 产线 |
-| Decision log | — | 决策记录 | 一行一条：日期、定了什么、为什么；被推翻的划掉并指向新的一条 | 项目 |
-| Definition of done / Completion criteria | — | 完成标准 | 做到什么才算完，写成能回答「是 / 否」的条目；任务卡里要写 | 项目 |
-| Deployment frequency | — | 部署频率 | DORA 五项之一（吞吐）：多久把一个新版本交到用户手里一次 | 软件 |
-| Deployment rework rate | — | 部署返工率 | DORA 五项之一（不稳定），2024 年新加：为处理线上问题临时加的发布占总发布的比例 | 软件 |
-| Deviation | — | 偏差许可 | **做之前**申请：客户书面同意，在限定数量或期限内不按规格做；做完或到货后才发现的，走 waiver | 质量 |
-| DFA | Design for Assembly | 可装配性设计 | 产品设计好不好装：零件少、不会装反、夹得住 | 产线 |
-| DFM | Design for Manufacturing | 可制造性设计 | 产品设计好不好做、好不好量产；做不好的地方要在开模或做设备前提给客户 | 产线 |
-| DFT | Design for Testability | 可测性设计 | 设计时就留好测试点、调试接口和测试模式，后面才测得到、查得出 | 质量 |
-| Dispensing | — | 点胶 | 把胶按路径涂到产品上；常见不良是断胶、溢胶、胶宽超差 | 产线 |
-| DOE | Design of Experiments | 实验设计 | 有计划地同时改几个参数，用较少的实验找出哪个影响大、怎么配最好 | 质量 |
-| DORA | DevOps Research and Assessment | DORA 五项指标 | 研究软件交付表现的长期项目。五项：变更前置时间、部署频率、失败部署恢复时间、变更失败率、部署返工率，见[交付指标](../../software/reference/delivery-metrics.md)；旧资料讲的是四项 | 软件 |
-| DR | Design Review | 设计评审 | 开工做设备前，内部和客户一起审方案；客户签字后冻结，再改就是变更 | 项目 |
-| DRI | Directly Responsible Individual | 唯一负责人（直接负责人） | 一件事只有一个；部分客户的叫法，本书多写 Owner | 项目 |
-| DVT | Design Verification Test | 设计验证测试阶段 | 证明设计满足全部规格和可靠性；对应软件 beta | 项目 |
-| EAC | Estimate at Completion | 完工预估成本（预计总成本） | 已经花的 + 预计还要花的，拿来和预算比 | 项目 |
-| ECD | Estimated Completion Date | 预计完成日期 | 对应 MIL 的「当前计划日」 | 项目 |
-| ECN | Engineering Change Notice | 工程变更通知 | 通知所有人：改什么、从哪一件开始用新版、旧料怎么办；ECR 批准后才发 | 产线 |
-| ECO | Engineering Change Order | 工程变更指令 | ECR 批准后写明改什么、谁来改；和 ECN 谁先谁后各公司不同，也有合成一张的，本手册统称 ECN，见[物料与变更](../../hardware/reference/materials-and-changes.md) | 产线 |
-| ECR | Engineering Change Request | 工程变更申请 | 申请改设计或工艺，写明理由和影响；批准后才发 ECN | 产线 |
-| Effectivity | — | 生效点 | 新版从哪一天、哪个批次或序列号开始用；变更批准时就要写明 | 项目 |
-| EHS | Environment, Health and Safety | 环境、健康与安全 | 客户工厂里管安全、职业健康和环保的部门；设备要满足哪些当地要求，立项时就书面问他们 | 项目 |
-| Emergency change | — | 紧急变更 | 先口头批准、先做，再补书面手续；补的是手续，不是批准 | 项目 |
-| Entry / Exit criteria | — | 进入标准 / 退出标准 | 阶段门前后必须满足的条件，阶段开始时写 | 项目 |
-| EOD | End of Day | 当天下班前 | 说不清是谁的下班；写给客户时改成哪天、几点、谁的时间 | 项目 |
-| EOL | End of Life | 停产 | 供应商不再生产这颗料，要找替代或最后囤一次；产线上也可能指 End of Line（线尾） | 产线 |
-| ERS | Equipment Requirement Specification | 设备需求规格书 | 客户写给设备商的要求：产能、良率、尺寸、安全；报价以它为准，验收以它加双方确认的逐条回复为准。也常叫 URS（用户需求规格） | 项目 |
-| Escalation | — | 升级 | 到了时限还推不动，带着试过的办法和要的决定，找更高一层 | 项目 |
-| Escape | — | 流出 / 漏杀 | 不良没被拦住、流到下一站或客户；FACA 里要单写流出原因，检测上叫漏杀（漏判） | 质量 |
-| ETA | Estimated Time of Arrival | 预计到达时间 | 货什么时候到；口头也用来问一件事什么时候能好 | 项目 |
-| ETC | Estimate to Complete | 完工尚需估算 | 从今天到做完还要花多少；AC + ETC = EAC | 项目 |
-| EVT | Engineering Verification Test | 工程验证测试阶段 | 证明设计能实现功能，外观和良率还不是重点；对应软件 alpha | 项目 |
-| FA | Failure Analysis | 失效分析 | 拆开不良品查证据，弄清为什么坏 | 质量 |
-| FACA | Failure Analysis & Corrective Action | 失效分析与纠正措施 | 给客户的问题报告：现象、围堵、根因、对策、验证、预防，见[写 FACA](../how-to/write-faca.md) | 质量 |
-| FAI | First Article Inspection | 首件检验 | 新产品、新版本的第一件按图纸逐项量；换线、换料后的首件多半只查关键项，合格才批量做。航空客户说的 FAI 要求不同，见[首件和样品](../../hardware/reference/quality-tools.md#first-article-samples) | 质量 |
-| Failed deployment recovery time | — | 失败部署恢复时间 | DORA 五项之一（吞吐）：发布引起的故障，从发现到恢复要多久；旧名「恢复时间」（time to restore） | 软件 |
-| False reject / Overkill | — | 过杀（误判） | 好品被判 NG，浪费产能和成本；和漏杀要一起看 | 质量 |
-| Fast tracking | — | 快速跟进 | 把本来先后做的任务交叠起来做，主要代价是返工和质量风险，见[排项目进度计划](../how-to/build-schedule.md) | 项目 |
-| FAT | Factory Acceptance Test | 厂内验收 | 出货前在设备商工厂做；没过的项先整改，或谈有条件放行 | 项目 |
-| FCT | Functional Test | 功能测试 | 整板或整机通电跑功能；能知道坏了，不一定知道坏在哪 | 产线 |
-| Feature flag | — | 功能开关 | 不发新版本就能开关某个功能，对应 ECN 的生效点 | 软件 |
-| Feeding buffer | — | 接驳缓冲 | 放在支线汇入关键路径处的余量 | 项目 |
-| Fetch | — | 拉取 | 从远端仓库取最新提交；代理汇报进度前先做，不然数的是旧数据 | 软件 |
-| Fishbone / Ishikawa | — | 鱼骨图（石川图） | 按人、机、料、法、测、环（5M1E）列出可能原因，再逐个排除 | 质量 |
-| Fixture | — | 治具（夹具） | 按产品形状做的定位、夹紧工装；产品改了尺寸它多半要跟着改 | 产线 |
-| Flaky test | — | 不稳定测试 | 时过时不过的测试，会让人学会无视红灯 | 软件 |
-| Float / Slack | — | 浮动时间 | 一个任务最多能晚几天而不影响完工日 | 项目 |
-| FMEA | Failure Mode and Effects Analysis | 失效模式与影响分析 | 事先列出哪里可能出错、多严重、怎么防；看设计叫 DFMEA，看制程叫 PFMEA | 质量 |
-| FPY | First Pass Yield | 直通率 | 一次就合格、没返工过的件数 ÷ 投入数。单站叫 FPY，各站相乘严格说叫 RTY；报数时说清是单站还是整线 | 质量 |
-| GA | General Availability | 正式发布 | 对全部用户开放的正式版本；对应硬件 MP | 软件 |
-| Golden sample | — | 金样（标准样） | 双方确认过、结果已知的样品，用来确认检测设备判得对、比新旧线，不能代替标准件校准；一般指好品，转产时连典型不良品一起封存。边界上的叫限度样本 | 质量 |
-| GR&R | Gauge Repeatability & Reproducibility | 量具重复性与再现性 | 同一批件，不同的人反复量，看量具和人带来多少误差；量具不可信，后面的数都不能用。也写 GRR | 质量 |
-| HALT | Highly Accelerated Limit Test | 高加速极限试验 | 设计阶段把样机加应力加到坏，找最弱的地方；不判通过不通过，也证明不了寿命 | 质量 |
-| Handoff note | — | 交接说明 | 一条线没做完，换代理或换人时留下的说明：还剩什么、代码在哪、试过不行的路、下一步，见[模板](../../software/reference/handoff-template.md) | 软件 |
-| Handover | — | 移交 | 把线、文件、备件、培训交给客户并逐项签收，之后由客户自己管，见[移交清单模板](templates/handover-list.md) | 项目 |
-| Handover sheet | — | 交接单 | 换项目经理时双方签认的一张表：每条写内容，也写核实了没有，见[中途接手一个项目](../how-to/take-over-project.md) | 项目 |
-| HASS | Highly Accelerated Stress Screening | 高加速应力筛选 | 量产时用快速温变加振动筛出制造缺陷，应力常超过规格；上限要先靠 HALT 找出来 | 质量 |
-| HiP | Head-in-Pillow | 枕头效应 | BGA 焊球和锡膏碰上了，但没融在一起；有时还能导通，用一段时间才断 | 质量 |
-| Horizontal deployment | — | 横向展开 | 一条线的对策，检查并用到其他相同的线和项目上；也叫 read-across，口语说 roll out | 质量 |
-| ICT | In-Circuit Test | 在线测试 | 用探针查电路板的开路、短路、元件值；邮件里时间后面的 ICT 是印度支那时间（UTC+7） | 产线 |
-| Incident | — | 线上故障 | 影响用户的生产问题；先止血（常是回滚）再查因，对应硬件的现场异常 | 软件 |
-| IPC | — | 电子组装标准（IPC 协会） | 看焊点、电路板合不合格的标准，最常见的是 IPC-A-610；协会 2025 年改名 Global Electronics Association | 质量 |
-| IPPC | International Plant Protection Convention | 国际植物保护公约 | 实木箱、实木托盘上的 IPPC 标识，说明木材按国际标准 ISPM 15 做过除害处理；没有它，设备跨国运输可能被海关扣下 | 项目 |
-| IQC | Incoming Quality Control | 来料检验 | 物料进厂先检再上线；生产过程中的检验叫 IPQC（制程检验），出货前的叫 OQC | 质量 |
-| Is / Is not | — | 对比分析 | 问题出现在哪、不出现在哪，差别往往就是线索 | 质量 |
-| Kappa | — | Kappa 系数 | 检测和标准判定有多一致，已扣掉碰巧一致的部分，1 是完全一致；它把过杀和漏杀看成一样重，所以先看漏杀率，见[算例](../../hardware/reference/worked-examples.md#aoi-agreement) | 质量 |
-| Kickoff | — | 项目启动会 | 和客户第一次正式开会，说定范围、验收、日期、联系人和规则 | 项目 |
-| Lead agent | — | 主代理 | 对照任务卡逐条核对、写摘要的那个代理；不改代码，不合并，不是放行的人 | 软件 |
-| Lead time for changes | — | 变更前置时间 | DORA 五项之一（吞吐）：一个改动从提交到用户能用上要多久；dora.dev 现在写 change lead time | 软件 |
-| Leak test | — | 气密测试 | 往产品里充气，看规定时间内压力掉多少，判断漏不漏 | 质量 |
-| Least privilege | — | 最小权限 | 只给完成这件事用得上的权限，用完收回；对 AI 代理，落到纸上就是权限单 | 软件 |
-| Lessons learned | — | 经验教训 | 结案时记下哪里做对、哪里做错，改进流程或标准，不只是写文档，见[项目复盘报告模板](templates/retrospective.md) | 项目 |
-| Lethal trifecta | — | 致命三件套 | 一个 AI 代理同时读得到私密数据、读外人写的内容、能往外发；凑齐了，一句藏着的话就能泄密，见[给 AI 代理划权限](../../software/how-to/agent-permissions.md) | 软件 |
-| Limit sample | — | 限度样本（极限样品） | 标着合格边界的样品。常见是刚好还能接受的那一件；有的厂另封一件刚好不能接受的，标签上写明是哪一种，见[几种样品](../../hardware/reference/quality-tools.md#first-article-samples) | 质量 |
-| Line balance | — | 平衡率（线平衡） | 各工站 CT 之和 ÷（瓶颈 CT × 工站数），越高说明等待越少 | 产线 |
-| Line stop | — | 停线 | 到了约定的不良标准就停。本手册用「连续 3 件不良，或 1 小时内累计 5 件不良，只算同一道工序、同一种不良」，实际按和客户的约定；恢复生产叫复线 | 产线 |
-| Line transfer | — | 转产 | 把产线搬到另一个工厂；要先记下原线基线，到新厂再比，见[把产线转移到海外工厂](../../hardware/how-to/line-transfer.md) | 项目 |
-| Long lead time item | — | 长交期料 | 交期比计划余量还长的料，设计一冻结就下单；这样还来不及的，先拿到书面同意，冻结前预下单或锁产能 | 产线 |
-| LTB | Last Time Buy | 最后一次购买 | 收到停产（EOL）通知后，在最后下单日之前把以后要用的量一次买够；同时要启动替代料验证，不然存货用完还是断料 | 产线 |
-| Main branch | — | 主分支（`main`） | 大家公认的那一份代码，相当于当前受控版 | 软件 |
-| Meeting minutes | — | 会议纪要 | 会后 2 小时内发：决定、行动项、负责人、日期；对方没回复不等于同意 | 项目 |
-| Merge | — | 合并 | 把一个分支的改动正式并进主分支 | 软件 |
-| Merge queue | — | 合并队列 | 过了关的 PR 排成一队，每个都和最新主分支、排在它前面的 PR 拼在一起重跑检查，绿了自动合；加进队列就等于说「合」，见[合并顺序](../../software/how-to/run-a-swarm.md#merge-order) | 软件 |
-| MES | Manufacturing Execution System | 制造执行系统 | 工厂记录每件产品过了哪站、结果如何的系统；设备要和它对接，接口要早谈 | 产线 |
-| MIL | Master Issue List | 问题清单（问题总清单） | 项目里所有问题的一张总表，一条一个负责人、一个日期，跟到关闭。也叫 Open Issue List；和美军标 MIL-STD 无关 | 项目 |
-| Milestone | — | 里程碑 | 对客户承诺的关键日期，如 DR、FAT、SAT | 项目 |
-| Mold insert | — | 镶件 | 模具里可以单独拆换的一块；尺寸错了可以只换它，不用重开整套模 | 产线 |
-| Monorepo | — | 单仓库 | 多个项目放在一个仓库；一次改动只动一个文件夹 | 软件 |
-| MP | Mass Production | 量产 | 正式大批量生产；宣布前先过量产准备度检查 | 项目 |
-| MRB | Material Review Board | 物料评审 | 不合格的料怎么办：退货、挑选、返工，还是让步接收；有权的人书面决定，见[物料与变更](../../hardware/reference/materials-and-changes.md) | 质量 |
-| MSA | Measurement System Analysis | 测量系统分析 | 先确认量具测的数能不能信；最常用的方法是 GR&R | 质量 |
-| MSL | Moisture Sensitivity Level | 湿敏等级 | 元件拆封后多久内要焊完；MSL 1 不限时，MSL 3 是 168 小时 | 产线 |
-| MTBF | Mean Time Between Failures | 平均故障间隔 | 平均跑多久坏一次，越长越好；用于能修的设备 | 产线 |
-| MTTR | Mean Time To Repair | 平均修复时间 | 坏一次平均多久修好，越短越好；旧的软件资料用它指「恢复时间」 | 产线 |
-| ndc | Number of Distinct Categories | 可区分类别数 | 量具能把产品分成几档；≥ 5 才算可接受（经验值），见[质量工具速查](../../hardware/reference/quality-tools.md#msa) | 质量 |
-| NG | No Good | 不良品 | 判定不合格的件；合格的叫 OK。亚洲工厂的说法，对英语母语的客户说 reject 或 bad part | 质量 |
-| NPI | New Product Introduction | 新产品导入 | 把新产品从设计带到能稳定量产的全过程，按 EVT、DVT、PVT、MP 分阶段 | 项目 |
-| NRE | Non-Recurring Engineering | 一次性开发费 | 开发、治具、测试程序这类只花一次的费用，通常和单价分开报；试产报废算不算在里面，报价时写清 | 项目 |
-| Occurrence | — | 发生原因 / 发生度 | FACA 里指不良为什么产生；FMEA 里是「多常发生」的 1–10 分 | 质量 |
-| OEE | Overall Equipment Effectiveness | 设备综合效率 | 可用率 × 性能率 × 良品率，看计划生产时间里有多少真正做出了好品；返工后才合格的不算好品 | 产线 |
-| On-call | — | 值班 | 排好谁随时待命，线上出故障马上处理；对应硬件的驻场 | 软件 |
-| On-site support | — | 驻场 | 设备到客户工厂后派人留在现场支持；撤场前要确认客户自己能处理 | 项目 |
-| OQC | Outgoing Quality Control | 出货检验 | 成品出货前再检一次，常按 AQL 抽样；抽检合格不等于这批没有不良 | 质量 |
-| ORT | Ongoing Reliability Test | 持续可靠性测试 | 量产期间定期从产线抽几件做可靠性测试，看现在做的有没有变差 | 质量 |
-| Outlier | — | 离群值（异常值） | 和其他数差很远的读数；有证据是量错、记错才能剔除，剔前剔后都要报；零件真不良不能剔，见[写 FACA](../how-to/write-faca.md#honest-data) | 质量 |
-| Owner | — | 负责人 | 对结果负责的那一个人，写名字，不写部门 | 项目 |
-| Pareto | — | 柏拉图 | 按数量从多到少排不良，先打占大头的前几项 | 质量 |
-| PCB / PCBA | Printed Circuit Board (Assembly) | 印制电路板 / 贴好件的电路板 | PCB 是空板，PCBA 是焊好元件的板 | 产线 |
-| PCN | Product Change Notification | 产品变更通知 | 原厂通知：料还在卖，但工艺、产地、材料或标识变了；停产通知另有名字，常见 PDN | 产线 |
-| Percentage point | — | 百分点 | 两个百分数直接相减的差；95% 到 98% 是升 3 个百分点，不是升 3% | 质量 |
-| Permission sheet | — | 权限单 | 本手册的叫法：同一类线共用一张，写明能读、能写、能连什么，花费上限，谁批、哪天到期、出事谁吊销；权限改了要重填、重测，见[给 AI 代理划权限](../../software/how-to/agent-permissions.md#5) | 软件 |
-| PL | Performance Level | 性能等级 | 一个安全功能（如光栅一挡就停）有多可靠，从 a 到 e，e 最高；要求的等级叫 PLr，算出来的不能低于它，见[设备安全验收速查](../../hardware/reference/machine-safety.md) | 产线 |
-| PLC | Programmable Logic Controller | 可编程逻辑控制器 | 控制设备动作的工业电脑；转产、改机前要备份程序 | 产线 |
-| PM | Project Manager | 项目经理 | 对范围、日期、成本和问题关闭负责；设备部门说的 PM 可能是预防性保养（Preventive Maintenance） | 项目 |
-| PO | Purchase Order | 采购订单 | 买方发给供应商的正式订单，写明买什么、多少、什么价、哪天交；英文里 *release the PO* 就是下单 | 项目 |
-| Poka-yoke | — | 防呆（防错） | 从设计上让人装不错、错了立刻被拦，不靠提醒。英文也说 mistake-proofing | 质量 |
-| Postmortem | — | 事故复盘 | 故障恢复后写清经过、为什么出错、为什么没拦住、怎么防再发，只改流程、不追责；一般写 5 行，见[复盘](../../software/tutorial/07-retro.md#five-lines)；对应 FACA / 8D | 软件 |
-| PPAP | Production Part Approval Process | 生产件批准程序 | 向客户交一套证据，证明量产过程准备好了。Level 1 只交保证书（PSW）；2 加样品和部分资料；3 加样品和全套资料，最常用；4 交什么由客户定；5 样品和全套资料留在工厂，客户到现场审 | 质量 |
-| Ppk | Process Performance Index | 过程性能指数 | 公式像 Cpk，但 σ 用全部数据的总变差（长期），Cpk 常用组内变差（短期）；比 Cpk 低很多，说明批次、班次之间在漂 | 质量 |
-| ppm / DPPM | (Defective) Parts Per Million | 百万分之几 / 每百万件不良数 | 不良率很低时用的单位；1% = 10,000 ppm | 质量 |
-| PR | Pull Request | 合并请求 | 把一个分支的改动交上去评审，通过后合进主分支；一条线一次交一个 | 软件 |
-| Project charter | — | 立项书 | 写明为什么做、做到什么算成、多少钱、什么时候交、谁负责；批准后项目才算开始 | 项目 |
-| Prompt injection | — | 提示注入 | 外来的网页、邮件、文件里夹着指令，AI 代理可能当成命令照做；没有办法完全防住，要靠权限兜底，见[给 AI 代理划权限](../../software/how-to/agent-permissions.md) | 软件 |
-| Proto | Prototype | 原型 | EVT 之前，先做几件看想法行不行；对应软件 spike | 项目 |
-| PSW | Part Submission Warrant | 零件提交保证书 | 供应商签字声明零件符合客户要求的那一页；各级别还要交什么，见 PPAP | 质量 |
-| Punch list | — | 遗留项清单 | 验收后还没关的问题；每项要有负责人、关闭日期、关闭标准 | 项目 |
-| PVT | Production Validation Test | 生产验证测试阶段 | 用量产的设备、人和工艺小批做，证明能稳定生产；对应软件的发布候选 | 项目 |
-| QFN | Quad Flat No-lead | 方形扁平无引脚封装 | 主要焊点在芯片底下的封装，外观看不到，要靠 X 光查；侧面没爬锡不等于焊接不良 | 产线 |
-| Quality gate | — | 质量门 | 不合格就不让往下走的检查点；产线是检测站，软件是 CI | 质量 |
-| RACI | Responsible / Accountable / Consulted / Informed | 责任分配矩阵 | 每件事写清谁做（R）、谁拍板担责（A，只能一个）、先问谁（C）、事后告诉谁（I） | 项目 |
-| Ramp-up | — | 爬坡 | 从开始量产到达到计划产能的那段时间，每周盯 UPH、良率、OEE | 项目 |
-| RC | Release Candidate | 发布候选 | 准备正式发布的那一版，没有大问题就发它；对应硬件 PVT，连发布流水线一起验证 | 软件 |
-| Rebase | — | 变基 | 把分支挪到最新主分支上重放；遇到冲突时代理应停下来报告 | 软件 |
-| Regression test | — | 回归测试 | 改动后重测，确认没有带出新问题 | 质量 |
-| Repository | — | 仓库 | 放全部代码和改动历史的地方 | 软件 |
-| Residual risk | — | 剩余风险 | 措施落地后还剩的风险；带着走要由决策人书面接受 | 项目 |
-| Rev. | Revision | 版本 | 图纸、规格、报告的版次，如 Rev.B；谈验收和变更前先对版本 | 项目 |
-| Revert | — | 撤销（提交） | 用一个新提交抵消某次改动，常用来退掉一次合并 | 软件 |
-| Review agent | — | 审查代理 | 开工前只读地看现状、交回带证据建议的代理；交回以后看 PR 叫评审，是另一件事 | 软件 |
-| RFC | Request for Comments | 征求意见稿 | 较大改动先写方案征求意见，对应 ECR | 软件 |
-| RFQ | Request for Quotation | 询价 | 客户发需求请几家报价；报价前先把不清楚的地方问完 | 项目 |
-| Risk acceptance | — | 风险接受 | 有权的人书面写明知道这个风险、同意带着走；口头不算 | 项目 |
-| Rollback | — | 回滚 | 新版本出问题，退回上一版；软件能退，硬件出了货收不回，这是软硬件最大的差别 | 软件 |
-| Root cause | — | 根因 | 去掉它，问题就不再发生的那个原因；要有证据，能复现、能消除 | 质量 |
-| RPN | Risk Priority Number | 风险优先数 | FMEA 的旧排序法：严重度 × 发生度 × 探测度；新版改用 AP | 质量 |
-| RSS | Root Sum Square | 平方和开根号 | 公差叠加的一种算法，假设误差会互相抵消，前提要成立才能用，见[做 DFM/DFA 检讨](../../hardware/how-to/dfm-dfa-review.md#tolerance-stack) | 质量 |
-| RTY | Rolled Throughput Yield | 滚动直通率 | 各工站 FPY 相乘，即一件从头到尾每站都一次通过的比例；98% × 97% × 99% ≈ 94.1%。有的六西格玛资料按缺陷数算每站良率，不按件数，比数之前先问口径 | 质量 |
-| Rule of three | — | 三倍法则 | N 片 0 不良时，95% 置信度下不良率不高于约 3 ÷ N | 质量 |
-| Runbook | — | 运行手册 | 常见故障怎么判断、怎么处理、找谁 | 软件 |
-| Safe Launch | — | 量产初期加严控制 | 量产头一段时间多测、多检；开始前就写明看什么数据、达到什么条件可以退出 | 质量 |
-| Safety distance | — | 安全距离 | 安全光栅到危险点的最短距离：手走到危险点的时间，要比设备停下来的时间长。验收时用实测停机时间重算；ISO 13855 叫 separation distance，见[怎么算](../../hardware/reference/machine-safety.md#distance) | 产线 |
-| SAT | Site Acceptance Test | 现场验收 | 设备装到客户工厂后，用当地的人、料、环境再验一遍 | 项目 |
-| SC | Special Characteristic | 关键特性 | 做偏了会影响安全、功能或客户要求的尺寸或性能，要单独标出来、单独控制 | 质量 |
-| SCAR | Supplier Corrective Action Request | 供应商纠正措施要求 | 发给供应商的正式要求：说明根因、怎么改、怎么防再发，常要求按 8D 回复 | 质量 |
-| Scope creep | — | 范围蔓延 | 活一点点变多，日期和费用没跟着改，也没有记录 | 项目 |
-| Screw fastening | — | 锁付（锁螺丝） | 自动打螺丝，看扭力和曲线；常见不良是浮高、滑牙、漏锁 | 产线 |
-| Secret scan | — | 密钥扫描 | 扫文件和全部提交历史，找误提交的密码、密钥；仓库首次公开前必做 | 软件 |
-| Self-discharge | — | 自放电 | 电池放着不用，电也会慢慢减少；算几年寿命时要扣掉 | 产线 |
-| Separation distance | — | 安全距离（也叫 safety distance） | 光栅或双手启动按钮到危险点的最短距离，要保证设备停稳之前手到不了；用实测停机时间算，见[设备安全验收速查](../../hardware/reference/machine-safety.md#distance) | 产线 |
-| Sign-off | — | 签字认可 | 有权的人书面同意；FAT、SAT 没签字就不算过 | 项目 |
-| Sink mark | — | 缩水 | 注塑件厚的地方冷得慢，表面往里凹一块 | 质量 |
-| Skill Matrix | — | 技能矩阵 | 人 × 技能的表，标 0–4 级，看谁能独立、哪个班缺人，见[模板](templates/skill-matrix.md) | 项目 |
-| Slopsquatting | — | 抢注假包名 | AI 代理会编出不存在的软件包名，有人抢先注册同名的恶意包等你装；装新包前先查它是不是真的 | 软件 |
-| SMED | Single-Minute Exchange of Die | 快速换型 | 把换型压到 10 分钟以内的方法：先分清停机才能做的（内部作业）和不停机就能做的（外部作业），能挪到停机外的都挪出去，再缩短剩下的 | 产线 |
-| SMT | Surface Mount Technology | 表面贴装技术 | 把元件贴到电路板上再过炉焊接的工艺 | 产线 |
-| Soft tooling / Hard tooling | — | 软模 / 硬模 | 软模便宜、寿命短，试制用；硬模是量产用的模具。看 EVT、DVT 的数据前，先问零件是哪种模做的 | 产线 |
-| SOP | Standard Operating Procedure | 标准作业程序 | 一件事的标准做法。严格说 SOP 管流程（谁、何时、按什么顺序），WI 管一个工位的每个动作；产线上常混着叫 | 产线 |
-| Spare part / Wear part | — | 备件 / 易损件 | 备件是现场存着换的；易损件会磨损，要写寿命、到数就换 | 产线 |
-| SPC | Statistical Process Control | 统计过程控制 | 用控制图看过程稳不稳；先稳，再谈 Cpk | 质量 |
-| SPI | Solder Paste Inspection | 锡膏检测 | 锡膏印完、贴件之前，量每个焊盘上锡膏的体积、面积、高度和偏移，见[SMT 与测试站速查](../../hardware/reference/smt-inspection.md) | 质量 |
-| Spike | — | 技术验证 | 短期试做以验证技术路线，对应 Proto | 软件 |
-| Sponsor | Project Sponsor | 项目发起人 | 批项目、批钱的管理者；项目经理定不了的事找这个人 | 项目 |
-| SQE | Supplier Quality Engineer | 供应商质量工程师 | 管供应商来料质量的人；料有问题先找他们 | 质量 |
-| Stage gate | — | 阶段门 | 进下一阶段前的正式判断：证据够不够 | 项目 |
-| Staged rollout | — | 灰度发布（灰度放量） | 新版本先放给一部分用户，观察后再放大；开发者也说金丝雀发布（canary）。对应硬件的爬坡，不是试产 | 软件 |
-| Staging | — | 预发布环境 | 尽量和正式环境一样的测试环境，上线前先在这里验；对应硬件的 FAT / SAT | 软件 |
-| Stripped thread | — | 滑牙 | 螺纹被拧坏，螺丝锁不紧，一直空转 | 质量 |
-| T1 | — | 模具首样 | 新模具第一次试模打出来的零件；每个穴都要量 | 产线 |
-| Task card | — | 任务卡 | 交给 AI 代理的一页说明：目标、完成标准、不能碰什么 | 软件 |
-| Time to restore | — | 恢复时间 | 「失败部署恢复时间」的旧名，旧资料的 DORA 四项之一，也写成 MTTR | 软件 |
-| Token | — | 令牌 / 词元 | 两个意思：程序登录用的凭证（令牌），或模型计量文字的单位（词元，算花费用） | 软件 |
-| Tolerance | — | 公差 | 尺寸允许的上下偏差，如 ±0.1 mm；越严越贵、越难做 | 质量 |
-| Traceability | — | 追溯 | 能从一件产品查到它的批次、物料、参数和时间；围堵多少件全靠它 | 质量 |
-| Trial run | — | 试产 | 用真实物料、人和节拍小批跑，找问题；多在 PVT 阶段 | 项目 |
-| TWI JI | Training Within Industry, Job Instruction | TWI 工作指导 | 带人的四步：准备、示范、试做、跟进，见[产线培训](../how-to/team-and-training.md) | 项目 |
-| UAT | User Acceptance Testing | 用户验收测试 | 让真正的用户按实际用法试，确认能用才接收；对应硬件 SAT | 软件 |
-| UPH | Units Per Hour | 每小时产出 | 一小时出几件；理论值 = 3600 ÷ CT；实测值 = 实际产出 ÷ 实际时长，停机已经算在里面，不用再扣。只数良品还是全数，合同写清 | 产线 |
-| Waiver | — | 让步接收 | **做完或到货后**才发现不合格，客户书面同意照收这一批；有的公司和 Deviation 合成一种单子 | 质量 |
-| WBS | Work Breakdown Structure | 工作分解结构 | 把项目一层层拆成能派给一个人、能估时间的小任务 | 项目 |
-| WI | Work Instruction | 作业指导书 | 贴在工位上，一步一图，教一个工位怎么操作。产线上也常直接叫 SOP | 产线 |
-| WIP | Work In Progress | 在制品 | 已经开始、还没做完的：线上的半成品，或打开着的 PR | 产线 |
-| Won't Fix | — | 不修 | 问题属实但决定不修，须决策人书面接受风险；不算关闭 | 项目 |
-| Working copy | git clone / git worktree | 工作副本 | 代码在硬盘上单独的一份，只给一条线用。两种做法：各自克隆（clone），完全分开；工作树（worktree），几份共用一个 git 库。都只隔开代码，隔不开电脑上别的文件和网络，见[隔离](../../software/how-to/run-a-swarm.md#isolation) | 软件 |
-| Yield | — | 良率 | 良品数 ÷ 投入数；先说清算不算返工和来料不良 | 质量 |
+| 英文缩写 | 英文全称 | 中文 | 一句话解释 | 分类 | 编号和出处 |
+|---|---|---|---|---|---|
+| <span id="five_whys"></span>5 Whys | —（也叫 Five whys） | 五个为什么 | 连续问为什么，直到能用系统对策管住的那一层；不一定正好五次 | 质量 | `five_whys`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="five_s"></span>5S | —（也叫 Five S's） | 5S（整理、整顿、清扫、清洁、素养） | 整理、整顿、清扫、清洁、素养：让少了什么、放错什么一眼看得出 | 产线 | `five_s`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="five_w_two_h"></span>5W2H | What / When / Where / Who / Why / How / How many | 5W2H 描述法 | 把问题说清楚的七问：什么、何时、哪里、谁、为什么算问题、怎么发现、多少 | 质量 | `five_w_two_h`<br>通行叫法 |
+| <span id="seven_basic_quality_tools"></span>7 QC | Seven basic quality tools（也叫 Seven tools of quality） | 质量七大工具（QC 七大手法） | 鱼骨图、检查表、控制图、直方图、帕累托图、散点图、分层（有的版本用流程图） | 质量 | `seven_basic_quality_tools`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="eight_disciplines"></span>8D | Eight Disciplines（也叫 G8D） | 8D 问题解决法 | 按 D1–D8 八步解决问题：组队、描述、临时围堵、根因和流出点、永久对策、实施并确认、防再发、收尾；很多版本前面加 D0 先应急。客户要的 FACA 常按它写。没有各行业通用的唯一版本，步骤名各家不同；手册按 8D 那一页的写法 | 质量 | `eight_disciplines`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[Quality-One 8D](https://quality-one.com/8d/) |
+| <span id="actual_cost"></span>AC | Actual cost | 实际成本 | 到今天真花了多少钱，见[降本](../../hardware/how-to/cost-down.md) | 项目 | `actual_cost`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)<br>旧称：已发生成本 |
+| <span id="acceptance_criteria"></span>Acceptance criteria | — | 验收标准 | 指标、测法、样本量、判定线，测试前双方确认；改它就是变更 | 项目 | `acceptance_criteria`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="acceptance_sampling"></span>Acceptance sampling | — | 验收抽样（抽样检验） | 抽几件来决定收不收整批；只能判批，不能提高质量 | 质量 | `acceptance_sampling`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="access_token"></span>Access token | — | 令牌 | 程序登录用的凭证，和密码一样保密 | 软件 | `access_token`<br>通行叫法 |
+| <span id="action_item"></span>Action item | — | 行动项 | 会上定下来要做的事；没有负责人和日期就不算 | 项目 | `action_item`<br>通行叫法 |
+| <span id="agent_swarm"></span>Agent teams / Swarm | — | 蜂群（并行代理） | 一个人同时调度多个 AI 代理各沿一条线干活 | 软件 | `agent_swarm`<br>通行叫法 |
+| <span id="agents_md"></span>AGENTS.md | — | 代理规则文件 | 放在仓库根目录和各文件夹，写给 AI 代理的 SOP | 软件 | `agents_md`<br>出处：[AGENTS.md](https://agents.md/) |
+| <span id="ai_coding_agent"></span>AI coding agent | — | AI 编码代理 | 能读写代码、跑命令的 AI 程序；本手册不指定具体工具 | 软件 | `ai_coding_agent`<br>通行叫法 |
+| <span id="aiag"></span>AIAG | Automotive Industry Action Group | 汽车工业行动集团 | 出 FMEA、PPAP、SPC、MSA 等质量手册的行业组织，3C 客户也常引用 | 质量 | `aiag`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="alpha_release"></span>Alpha | —（也叫 Alpha testing） | 内部试用版 | 先给自己人用，看功能做对没有；对应硬件 EVT | 软件 | `alpha_release`<br>出处：[ISTQB](https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf) |
+| <span id="approved_manufacturer_list"></span>AML | Approved manufacturer list | 合格制造商清单 | 管用**谁造的**、哪个料号；不少工厂和 AVL 混着叫，先问清是哪张 | 产线 | `approved_manufacturer_list`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="andon"></span>Andon | — | 安灯 | 工位出问题时亮灯叫人的信号；灯亮了要有人按时到 | 产线 | `andon`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="automated_optical_inspection"></span>AOI | Automated optical inspection | 自动光学检测 | 相机加算法自动查外观；看不到 BGA 这类藏在底下的焊点，见[SMT 与测试站速查](../../hardware/reference/smt-inspection.md) | 质量 | `automated_optical_inspection`<br>通行叫法 |
+| <span id="action_priority"></span>AP | Action Priority | 措施优先级（行动优先级） | AIAG-VDA FMEA（2019）用它代替 RPN：先看严重度 S，再看发生度 O 和探测度 D，分高、中、低。中文版叫法不一，也写「行动优先级」 | 质量 | `action_priority`<br>出处：[AIAG & VDA FMEA](https://aiag.org/FMEA) |
+| <span id="advanced_product_quality_planning"></span>APQP | Advanced Product Quality Planning | 先期产品质量策划（产品质量先期策划） | 从立项到量产，质量工作按什么顺序做的整套框架，见[质量工具速查](../../hardware/reference/quality-tools.md) | 质量 | `advanced_product_quality_planning`<br>出处：[AIAG](https://www.aiag.org/expertise-areas/quality/quality-core-tools)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="acceptance_quality_limit"></span>AQL | Acceptance quality limit | 接收质量限 | 抽样检验查表用的质量水平；抽检合格不等于整批不良率低于它 | 质量 | `acceptance_quality_limit`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="assumption"></span>Assumption | — | 假设（假设条件） | 排计划时先当真、还没证实的事；写下来，标明哪天去证实 | 项目 | `assumption`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="attribute_agreement_analysis"></span>Attribute agreement analysis | — | 属性一致性分析 | 检测只给 OK / NG、没有读数时，拿一组已知好坏的样件给它判，看判对多少；这种检测做不了 GR&R，见[算例](../../hardware/reference/worked-examples.md#aoi-agreement)。AIAG 的 MSA 手册把这类方法叫 attribute measurement systems study | 质量 | `attribute_agreement_analysis`<br>通行叫法，见 [Minitab](https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/supporting-topics/attribute-agreement-analysis/kappa-statistics-and-kendall-s-coefficients/) |
+| <span id="auto_merge"></span>Auto-merge | — | 自动合并 | PR 的 CI 全绿就自动合进主分支，不用每次等人点；开不开由人先定好并写下来 | 软件 | `auto_merge`<br>出处：[GitHub Docs](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) |
+| <span id="availability"></span>Availability | — | 可用率（稼动率） | 实际运行时间 ÷ 计划生产时间，OEE 三个因子之一；午休、计划保养要不要从分母里扣，合同要写清 | 产线 | `availability`<br>出处：[ISO 22400-2](https://standards.iteh.ai/catalog/standards/iso/8a9efc01-6c74-42a2-ad8f-ec19e84b48f0/iso-22400-2-2014)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="approved_vendor_list"></span>AVL | Approved vendor list | 合格供应商清单 | 管**向谁买**：只能从清单里的供应商买；换供应商要先走认可 | 产线 | `approved_vendor_list`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="automated_x_ray_inspection"></span>AXI | Automated X-ray inspection | 自动 X 光检测 | 看藏在芯片底下的焊点；抽检、只从正上方看都容易漏，见[SMT 与测试站速查](../../hardware/reference/smt-inspection.md) | 质量 | `automated_x_ray_inspection`<br>出处：[IPC-7095E](https://www.electronics.org/TOC/IPC-7095E_toc.pdf) |
+| <span id="bill_of_lading"></span>B/L | Bill of lading（也叫 BOL） | 提单 | 船公司收货后开的单据，凭它提货；空运的叫空运单（AWB） | 供应 | `bill_of_lading`<br>通行叫法，见 [CSCMP](https://www.cisco-eagle.com/uploads/cscmp/cscmp-glossary.pdf) |
+| <span id="budget_at_completion"></span>BAC | Budget at completion | 完工预算 | 原来打算总共花多少；和 EAC 比，就知道会不会超 | 项目 | `budget_at_completion`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="baseline"></span>Baseline | — | 基线（基准） | 双方确认并冻结的那一版规格、方案、计划或标准；改基线就是变更。PMI 的中文译作「基准」 | 项目 | `baseline`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="beta_release"></span>Beta | —（也叫 Beta testing） | 外部试用版 | 给一批外部用户试用，看换了机器和用法还稳不稳；对应硬件 DVT | 软件 | `beta_release`<br>出处：[ISTQB](https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf) |
+| <span id="ball_grid_array"></span>BGA | Ball grid array | 球栅阵列封装 | 焊点藏在芯片底下的封装，外观看不到，要靠 X 光查 | 产线 | `ball_grid_array`<br>出处：[IPC-7095E](https://www.electronics.org/TOC/IPC-7095E_toc.pdf) |
+| <span id="measurement_bias"></span>Bias | — | 偏倚 | 量很多次的平均值离真值差多少，用已知真值的标准件查；GR&R 查不出它，见[质量工具速查](../../hardware/reference/quality-tools.md#bias) | 质量 | `measurement_bias`<br>出处：AIAG MSA |
+| <span id="bill_of_materials"></span>BOM | Bill of materials | 物料清单 | 做一件产品或一台设备要用的全部零件、数量和版本 | 产线 | `bill_of_materials`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="bottleneck"></span>Bottleneck | — | 瓶颈 | 最慢的那个工站，决定整线产能；改别的站没用 | 产线 | `bottleneck`<br>通行叫法 |
+| <span id="git_branch"></span>Branch | — | 分支 | 从主分支拉出来单独改的一份，不影响主分支 | 软件 | `git_branch`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary) |
+| <span id="schedule_buffer"></span>Buffer | — | 缓冲 | 计划里留的余量天数，放在明处并每周报还剩几天，见[排项目进度计划](../how-to/build-schedule.md) | 项目 | `schedule_buffer`<br>通行叫法 |
+| <span id="product_build"></span>Build | — | 试产批次 | 客户在 EVT、DVT、PVT 各阶段集中做一批产品的那几天；日期通常不等人 | 项目 | `product_build`<br>通行叫法，见 [Instrumental](https://instrumental.com/?p=505) |
+| <span id="burn_in"></span>Burn-in | — | 老化 | 出货前通电、加温跑一段时间，让用不久就会坏的件先坏；应力在规格以内，见[SMT 与测试站速查](../../hardware/reference/smt-inspection.md) | 质量 | `burn_in`<br>通行叫法 |
+| <span id="business_case"></span>Business case | — | 商业论证 | 说明这笔钱为什么值得花：成本、收益、风险；立项前写，过门时再看一次还成不成立 | 项目 | `business_case`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="buyoff"></span>Buyoff | — | 验收 | 客户按事先定好的标准逐项测，通过后签字；在设备商工厂做叫 FAT，在客户工厂做叫 SAT | 项目 | `buyoff`<br>通行叫法 |
+| <span id="corrective_action"></span>CA | Corrective action | 纠正措施 | 针对已发生问题的根因，让它不再发生；防止还没发生的问题，叫预防措施（PA, Preventive Action） | 质量 | `corrective_action`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html)、[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="cache_hit_rate"></span>Cache hit rate | — | 缓存命中率 | 代理调用模型时输入里直接取自缓存的比例，见[交付指标](../../software/reference/delivery-metrics.md) | 软件 | `cache_hit_rate`<br>通行叫法 |
+| <span id="calibration"></span>Calibration | — | 校准 | 拿更准的标准器比对量具，记下差多少；校准过不等于 GR&R 合格 | 质量 | `calibration`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="corrective_and_preventive_action"></span>CAPA | Corrective and preventive action | 纠正与预防措施 | CA 和 PA 合起来的叫法，常指公司里管这两件事的整套流程；写给客户的单份报告，本手册叫 FACA | 质量 | `corrective_and_preventive_action`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="mold_cavity"></span>Cavity | — | 模穴（穴） | 一套模具里做出一件零件的空腔；1 套 2 穴就是一次出两件。每个穴的尺寸可能不一样，要分开量 | 产线 | `mold_cavity`<br>通行叫法 |
+| <span id="change_control_board"></span>CCB | Change control board | 变更控制委员会 | 定期一起审批变更的固定几个人；小项目一个决策人就够 | 项目 | `change_control_board`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="critical_chain_method"></span>CCM | Critical chain method | 关键链法 | 排计划时把人和设备够不够也算进去，把各任务的余量收到链尾一起管 | 项目 | `critical_chain_method`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="ce_marking"></span>CE | CE marking（也叫 CE mark） | CE 标志 | 卖进欧洲的产品上的标志，表示制造商声明符合欧盟规定；设备也要 | 供应 | `ce_marking`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="change_control"></span>Change control | — | 变更控制 | 已确认的东西要改：先评估影响，由有权的人书面同意，再动手，见[管好一次变更](../how-to/change-control.md) | 项目 | `change_control`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="change_fail_rate"></span>Change fail rate | —（也叫 Change failure rate） | 变更失败率 | DORA 五项之一（不稳定）：发布后要马上回滚或紧急修复的比例；dora.dev 现在写 change fail rate | 软件 | `change_fail_rate`<br>出处：[DORA](https://dora.dev/guides/dora-metrics/) |
+| <span id="change_log"></span>Change log | — | 变更日志 | 全项目的变更总表，不同意和暂缓的也记 | 项目 | `change_log`<br>通行叫法 |
+| <span id="change_request"></span>Change request (CR) | Change request | 变更请求 | 写清改什么、为什么、影响多大的一张纸；硬件的工程变更里叫 ECR | 项目 | `change_request`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)<br>旧称：变更申请 |
+| <span id="changeover_time"></span>Changeover time | — | 换型时间（换线时间） | 从上一型号最后一个良品到下一型号第一个良品；起止点要先和客户约好 | 产线 | `changeover_time`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="continuous_integration"></span>CI | Continuous integration | 持续集成 | 每次提交自动跑的检查，当作质量门 | 软件 | `continuous_integration`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary)、[Fowler](https://martinfowler.com/articles/continuousIntegration.html) |
+| <span id="clean_point"></span>Clean point | — | 干净点 | 从哪个批次、序列号或日期开始，出去的货保证是好的，见[写 FACA](../how-to/write-faca.md) | 质量 | `clean_point`<br>通行叫法，见 [Adient](https://www.adient.com/wp-content/uploads/2022/10/Adient-Global-Supplier-Standards-Manual-–-Quality-Chapter.pdf) |
+| <span id="contract_manufacturer"></span>CM | Contract manufacturer | 代工厂（合同制造商） | 替别的品牌生产的厂；EMS 是电子行业的一种 | 供应 | `contract_manufacturer`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="coordinate_measuring_machine"></span>CMM | Coordinate measuring machine | 三坐标测量机 | 用探头逐点量零件尺寸的精密设备，常用来核对别的量具 | 质量 | `coordinate_measuring_machine`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="certificate_of_conformity"></span>CoC | Certificate of conformity（也叫 Certificate of compliance；Certificate of conformance） | 符合性证明（合格证明） | 供应商书面声明这批货符合要求；它是声明，不是测试数据 | 供应 | `certificate_of_conformity`<br>通行叫法，见 [CSCMP](https://www.cisco-eagle.com/uploads/cscmp/cscmp-glossary.pdf) |
+| <span id="codeowners"></span>CODEOWNERS | —（也叫 Code owner） | 代码负责人清单 | 写着哪个文件归谁管；仓库规则打开后，改到这些文件要负责人批准才能合 | 软件 | `codeowners`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary) |
+| <span id="git_commit"></span>Commit | — | 提交 | 存一次改动，写明改了什么 | 软件 | `git_commit`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary) |
+| <span id="common_cause"></span>Common cause | —（也叫 Random cause） | 普通原因（一般原因） | 过程本来就有的小波动；要减小它得改过程，光盯操作员没用 | 质量 | `common_cause`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="seal_compression_ratio"></span>Compression ratio (seal) | — | 压缩率（密封圈） | 密封圈被压掉的厚度 ÷ 原来的线径。压少了会漏，压多了难装、容易坏 | 质量 | `seal_compression_ratio`<br>通行叫法 |
+| <span id="concession"></span>Concession (Waiver) | Concession | 让步（让步接收、特采） | **做完或到货后**才发现不合格，客户书面同意照收这一批；有的公司和偏离许可合成一种单子 | 质量 | `concession`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html) |
+| <span id="conditional_exit"></span>Conditional exit | — | 有条件放行 | 带着遗留问题过阶段门；每项要有临时措施、负责人、关闭日期、关闭标准和书面风险接受。本手册的叫法；Stage-Gate 的四种结论 Go、Kill、Hold、Recycle 里没有它 | 项目 | `conditional_exit`<br>本手册的叫法 |
+| <span id="constraint"></span>Constraint | — | 制约因素（约束） | 限制你怎么做的条件：预算、交期、场地、法规 | 项目 | `constraint`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="containment"></span>Containment | — | 围堵 | 先隔离、全检，不让不良继续流出；只是止血，不算解决 | 质量 | `containment`<br>出处：[Adient](https://www.adient.com/wp-content/uploads/2022/10/Adient-Global-Supplier-Standards-Manual-–-Quality-Chapter.pdf)、[Quality-One 8D](https://quality-one.com/8d/) |
+| <span id="contingency_reserve"></span>Contingency reserve | — | 应急储备 | 预算里专门留给意外的钱，动用要批准，每次记明原因 | 项目 | `contingency_reserve`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)<br>旧称：预备金 |
+| <span id="control_chart"></span>Control chart | — | 控制图（管制图） | 按时间画数据和控制限，看过程稳不稳；控制限不是规格限 | 质量 | `control_chart`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="control_limits"></span>Control limits | — | 控制限 | 用过程自己的数据算出来的上下界，出界说明过程变了；和图纸给的规格限是两回事 | 质量 | `control_limits`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="control_plan"></span>Control plan | — | 控制计划 | 每个要控的产品特性和过程特性怎么控、怎么测、多久测一次、失控怎么办 | 质量 | `control_plan`<br>出处：IATF 16949 §3.1、[AIAG](https://www.aiag.org/expertise-areas/quality/quality-core-tools)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="cost_of_poor_quality"></span>COPQ | Cost of poor quality | 不良质量成本（劣质成本） | 因为没一次做对多花的钱：报废、返工、挑选、退货、加急运费 | 质量 | `cost_of_poor_quality`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="correction"></span>Correction | — | 纠正 | 把眼前不合格的这批处理掉；它不防再发，防再发的叫纠正措施 | 质量 | `correction`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html) |
+| <span id="measurement_correlation"></span>Correlation | — | 比对 | 同一批样品在新旧设备或两地各测一次，看结果是否一致 | 质量 | `measurement_correlation`<br>通行叫法 |
+| <span id="process_capability_index_cp"></span>Cp | Cp index | 过程能力指数 Cp | 只比规格宽度和波动，不管中心偏没偏；Cp 高而 Cpk 低，说明调中心就行 | 质量 | `process_capability_index_cp`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[AIAG & VDA SPC](https://vda-qmc.de/wp-content/uploads/2026/01/AIAG-VDA-SPC-Yellow-Volume.pdf) |
+| <span id="cost_performance_index"></span>CPI | Cost performance index | 成本绩效指数 | EV ÷ AC，小于 1 就是花得比预算多 | 项目 | `cost_performance_index`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="process_capability_index_cpk"></span>Cpk | Process capability index | 过程能力指数 | 过程稳定时，尺寸落在规格内的余量有多大，越大越好；常见要求 ≥ 1.33（经验值）。σ 怎么算，按客户用的那版 SPC 手册。全书只写 Cpk、Ppk，不写全大写，见[指标速查](../../hardware/reference/metrics.md) | 质量 | `process_capability_index_cpk`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="critical_path_method"></span>CPM | Critical path method | 关键路径法 | 正推、倒推算浮动时间，浮动最小（通常为 0）的那条链就是关键路径，见[排项目进度计划](../how-to/build-schedule.md) | 项目 | `critical_path_method`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="crash_rate"></span>Crash rate | — | 崩溃率 | 先说清分母：beta 常用崩溃次数 ÷ 启动次数，灰度常用崩过的机器 ÷ 这一批的机器，两个数不能直接比 | 软件 | `crash_rate`<br>通行叫法 |
+| <span id="crashing"></span>Crashing | — | 赶工 | 给关键路径上的任务加人、加班、加急来缩短工期，主要代价是钱，见[排项目进度计划](../how-to/build-schedule.md) | 项目 | `crashing`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="critical_path"></span>Critical path | — | 关键路径 | 最长的那条任务链，决定项目最早哪天完工；上面的任务晚一天，完工就晚一天 | 项目 | `critical_path`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="controlled_shipping"></span>CS1 / CS2 | Controlled shipping（也叫 Controlled shipping level 1 / level 2） | 受控发运 | 客户要求你出货前多做一道全检：CS1 自己做，CS2 由第三方做、你付钱 | 质量 | `controlled_shipping`<br>通行叫法，见 [Nexteer](https://www.nexteer.com/wp-content/uploads/Supplier_Containment-1.pdf) |
+| <span id="customer_specific_requirements"></span>CSR | Customer-specific requirements | 顾客特定要求（客户特殊要求） | 客户在标准之外多提的要求；报价前先要到最新版 | 质量 | `customer_specific_requirements`<br>出处：[IATF 16949](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf) |
+| <span id="cycle_time"></span>CT | Cycle time | 周期时间（节拍） | 做一件要多少秒；整线看最慢的那个工站。按客户需求倒算出来的是节拍时间（takt time），是另一个数 | 产线 | `cycle_time`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary)、[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)<br>旧称：节拍（周期时间） |
+| <span id="cost_variance"></span>CV | Cost variance | 成本偏差 | EV − AC；负数就是超支 | 项目 | `cost_variance`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="delivered_at_place"></span>DAP | Delivered at Place | 目的地交货 | 卖方送到指定地点，进口手续和关税归买方 | 供应 | `delivered_at_place`<br>出处：[Incoterms 2020](https://trade.gov/know-your-Incoterms) |
+| <span id="delivered_duty_paid"></span>DDP | Delivered Duty Paid | 完税后交货 | 卖方全包，连进口手续和关税；先确认自己能不能在当地清关 | 供应 | `delivered_duty_paid`<br>出处：[Incoterms 2020](https://trade.gov/know-your-Incoterms) |
+| <span id="decision_log"></span>Decision log | — | 决策记录 | 一行一条：日期、定了什么、为什么；被推翻的划掉并指向新的一条 | 项目 | `decision_log`<br>通行叫法 |
+| <span id="definition_of_done"></span>Definition of done | —（也叫 Completion criteria） | 完成标准 | 做到什么才算完，写成能回答「是 / 否」的条目；任务卡里要写 | 项目 | `definition_of_done`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="deliverable"></span>Deliverable | — | 可交付成果（交付物） | 一个阶段或任务交出来、能验收的东西：样机、报告、治具 | 项目 | `deliverable`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="deployment_frequency"></span>Deployment frequency | — | 部署频率 | DORA 五项之一（吞吐）：多久把一个新版本交到用户手里一次 | 软件 | `deployment_frequency`<br>出处：[DORA](https://dora.dev/guides/dora-metrics/) |
+| <span id="deployment_rework_rate"></span>Deployment rework rate | — | 部署返工率 | DORA 五项之一（不稳定），2024 年新加：为处理线上问题临时加的发布占总发布的比例 | 软件 | `deployment_rework_rate`<br>出处：[DORA](https://dora.dev/guides/dora-metrics/) |
+| <span id="detection_rating"></span>Detection rating | —（也叫 Detection） | 探测度（检出度） | FMEA 里「出货前抓不抓得到」的 1–10 分；分越高越难抓到 | 质量 | `detection_rating`<br>出处：[AIAG & VDA FMEA](https://aiag.org/FMEA) |
+| <span id="deviation_permit"></span>Deviation permit (Deviation) | Deviation permit | 偏离许可 | **做之前**申请：客户书面同意，在限定数量或期限内不按规格做；做完或到货后才发现的，走让步（waiver） | 质量 | `deviation_permit`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html)<br>旧称：偏差许可 |
+| <span id="design_for_assembly"></span>DFA | Design for assembly | 可装配性设计 | 产品设计好不好装：零件少、不会装反、夹得住 | 产线 | `design_for_assembly`<br>出处：IATF 16949 §3.1 |
+| <span id="design_for_manufacturing"></span>DFM | Design for manufacturing | 可制造性设计 | 产品设计好不好做、好不好量产；做不好的地方要在开模或做设备前提给客户 | 产线 | `design_for_manufacturing`<br>出处：IATF 16949 §3.1 |
+| <span id="design_fmea"></span>DFMEA | Design FMEA（也叫 Design failure mode and effects analysis） | 设计 FMEA（设计失效模式及影响分析） | 看设计哪里会失效，由设计方主导 | 质量 | `design_fmea`<br>出处：[AIAG & VDA FMEA](https://aiag.org/FMEA) |
+| <span id="design_for_testability"></span>DFT | Design for testability | 可测性设计 | 设计时就留好测试点、调试接口和测试模式，后面才测得到、查得出 | 质量 | `design_for_testability`<br>通行叫法 |
+| <span id="adhesive_dispensing"></span>Dispensing | — | 点胶 | 把胶按路径涂到产品上；常见不良是断胶、溢胶、胶宽超差 | 产线 | `adhesive_dispensing`<br>通行叫法 |
+| <span id="dmaic"></span>DMAIC | Define, measure, analyze, improve, control | 定义、测量、分析、改进、控制 | 六西格玛改善项目的五步；客诉这种要先止血的，用 8D | 质量 | `dmaic`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="design_of_experiments"></span>DOE | Design of experiments | 实验设计（试验设计） | 有计划地同时改几个参数，用较少的实验找出哪个影响大、怎么配最好 | 质量 | `design_of_experiments`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="dora"></span>DORA | DevOps Research and Assessment | DORA 五项指标 | 研究软件交付表现的长期项目。五项：变更前置时间、部署频率、失败部署恢复时间、变更失败率、部署返工率，见[交付指标](../../software/reference/delivery-metrics.md)；旧资料讲的是四项 | 软件 | `dora`<br>出处：[DORA](https://dora.dev/guides/dora-metrics/) |
+| <span id="downtime"></span>Downtime | — | 停机时间 | 计划要跑却没跑的时间；多短算一次停机，合同写清 | 产线 | `downtime`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="defects_per_million_opportunities"></span>DPMO | Defects per million opportunities | 每百万机会缺陷数 | 按「缺陷数 ÷（件数 × 每件的机会数）」算；一件上可以有几个缺陷 | 质量 | `defects_per_million_opportunities`<br>通行叫法，见 [Minitab](https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/capability-analysis/supporting-topics/capability-metrics/what-are-dpu-dpo-and-dpmo/) |
+| <span id="defective_parts_per_million"></span>DPPM | Defective parts per million | 每百万件不良数 | 按「件」算的不良率；和按「缺陷数」算的 DPMO 不是一回事，报数前先说清 | 质量 | `defective_parts_per_million`<br>通行叫法 |
+| <span id="design_review"></span>DR | Design review | 设计评审 | 开工做设备前，内部和客户一起审方案；客户签字后冻结，再改就是变更 | 项目 | `design_review`<br>通行叫法 |
+| <span id="directly_responsible_individual"></span>DRI | Directly responsible individual | 唯一负责人（直接负责人） | 一件事只有一个；部分客户的叫法，本书多写 Owner | 项目 | `directly_responsible_individual`<br>通行叫法 |
+| <span id="design_verification_plan_and_report"></span>DVP&R | Design verification plan and report | 设计验证计划和报告 | 一张表：每条要求怎么测、测几件、判定线、结果 | 质量 | `design_verification_plan_and_report`<br>通行叫法，见 [Intertek DVP&R](https://intertek.com/automotive/design-verification) |
+| <span id="design_verification_test"></span>DVT | Design Verification Test（也叫 Design Validation Test） | 设计验证测试阶段 | 证明设计满足全部规格和可靠性；对应软件 beta。没有国际标准定义；也有公司写 Design Validation Test | 项目 | `design_verification_test`<br>通行叫法，见 [Formlabs](https://formlabs.com/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/)、[Instrumental](https://instrumental.com/?p=505) |
+| <span id="estimate_at_completion"></span>EAC | Estimate at completion | 完工估算（预计总成本） | 已经花的 + 预计还要花的，拿来和预算比 | 项目 | `estimate_at_completion`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)<br>旧称：完工预估成本 |
+| <span id="estimated_completion_date"></span>ECD | Estimated completion date | 预计完成日期 | 对应 MIL 的「当前计划日」 | 项目 | `estimated_completion_date`<br>通行叫法 |
+| <span id="engineering_change_notice"></span>ECN | Engineering change notice | 工程变更通知 | 通知所有人：改什么、从哪一件开始用新版、旧料怎么办；ECR 批准后才发 | 产线 | `engineering_change_notice`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="engineering_change_order"></span>ECO | Engineering change order | 工程变更指令 | ECR 批准后写明改什么、谁来改；和 ECN 谁先谁后各公司不同，也有合成一张的，本手册统称 ECN，见[物料与变更](../../hardware/reference/materials-and-changes.md) | 产线 | `engineering_change_order`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="engineering_change_request"></span>ECR | Engineering change request | 工程变更申请（工程变更请求） | 申请改设计或工艺，写明理由和影响；批准后才发 ECN | 产线 | `engineering_change_request`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="effectivity"></span>Effectivity | — | 生效点 | 新版从哪一天、哪个批次或序列号开始用；变更批准时就要写明 | 项目 | `effectivity`<br>通行叫法 |
+| <span id="environment_health_and_safety"></span>EHS | Environment, health and safety | 环境、健康与安全 | 客户工厂里管安全、职业健康和环保的部门；设备要满足哪些当地要求，立项时就书面问他们 | 项目 | `environment_health_and_safety`<br>通行叫法 |
+| <span id="emergency_change"></span>Emergency change | — | 紧急变更 | 先口头批准、先做，再补书面手续；补的是手续，不是批准 | 项目 | `emergency_change`<br>通行叫法 |
+| <span id="electronics_manufacturing_services"></span>EMS | Electronics manufacturing services（也叫 Electronic manufacturing services） | 电子制造服务 | 按客户的设计做采购、贴片、组装、测试的厂 | 供应 | `electronics_manufacturing_services`<br>通行叫法，见 [Arena EMS](https://www.arenasolutions.com/resources/glossary/electronic-manufacturing-services/) |
+| <span id="entry_criteria"></span>Entry criteria | — | 进入标准 | 一个阶段或一项测试开始前必须满足的条件，提前写好 | 项目 | `entry_criteria`<br>通行叫法 |
+| <span id="end_of_day"></span>EOD | End of day | 当天下班前 | 说不清是谁的下班；写给客户时改成哪天、几点、谁的时间 | 项目 | `end_of_day`<br>通行叫法 |
+| <span id="end_of_life"></span>EOL | End of life（也叫 Product discontinuance） | 停产 | 供应商不再生产这颗料，要找替代或最后囤一次；产线上也可能指 End of Line（线尾）。J-STD-048 的正式说法是 product discontinuance | 产线 | `end_of_life`<br>出处：[J-STD-048A](https://webstore.ansi.org/standards/ipc/ipcstd048a2026) |
+| <span id="enterprise_resource_planning"></span>ERP | Enterprise resource planning | 企业资源计划 | 管订单、采购、库存、成本的系统；线上每件的记录在 MES | 产线 | `enterprise_resource_planning`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="equipment_requirement_specification"></span>ERS | Equipment requirement specification（也叫 User requirements specification (URS)） | 设备需求规格书 | 客户写给设备商的要求：产能、良率、尺寸、安全；报价以它为准，验收以它加双方确认的逐条回复为准。也常叫 URS（用户需求规格） | 项目 | `equipment_requirement_specification`<br>通行叫法，见 [ISPE URS](https://ispe.org/pharmaceutical-engineering/ispeak/qa-user-requirements-specifications-related-commissioning) |
+| <span id="escalation"></span>Escalation | —（也叫 Escalation process） | 升级 | 到了时限还推不动，带着试过的办法和要的决定，找更高一层 | 项目 | `escalation`<br>出处：IATF 16949 §3.1 |
+| <span id="defect_escape"></span>Escape | —（也叫 Miss；Underkill） | 流出 / 漏杀 | 不良没被拦住、流到下一站或客户；FACA 里要单写流出原因，检测上叫漏杀（漏判）。AIAG 的 MSA 手册把漏判率叫 miss rate | 质量 | `defect_escape`<br>出处：AIAG MSA |
+| <span id="escape_point"></span>Escape point | — | 流出点（漏出点） | 最早那道本来该抓到、却没抓到不良的检查 | 质量 | `escape_point`<br>通行叫法，见 [Quality-One 8D](https://quality-one.com/8d/) |
+| <span id="electrostatic_discharge"></span>ESD | Electrostatic discharge | 静电放电 | 人或物带的静电打坏芯片，当时常测不出；手环、地垫、接地要天天点检 | 产线 | `electrostatic_discharge`<br>出处：[ANSI/ESD S20.20](https://www.esda.org/store/standards/product/314/ansiesd-s20-20-2021) |
+| <span id="estimated_time_of_arrival"></span>ETA | Estimated time of arrival | 预计到达时间 | 货什么时候到；口头也用来问一件事什么时候能好 | 项目 | `estimated_time_of_arrival`<br>通行叫法 |
+| <span id="estimate_to_complete"></span>ETC | Estimate to complete | 完工尚需估算 | 从今天到做完还要花多少；AC + ETC = EAC | 项目 | `estimate_to_complete`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="earned_value"></span>EV | Earned value | 挣值 | 做完的活在预算里值多少钱，见[降本](../../hardware/how-to/cost-down.md) | 项目 | `earned_value`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="earned_value_management"></span>EVM | Earned value management | 挣值管理 | 把范围、进度、花费放在一起看的方法，用 PV、EV、AC 三个数 | 项目 | `earned_value_management`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="engineering_verification_test"></span>EVT | Engineering Verification Test（也叫 Engineering Validation Test） | 工程验证测试阶段 | 证明设计能实现功能，外观和良率还不是重点；对应软件 alpha。没有国际标准定义；也有公司写 Engineering Validation Test | 项目 | `engineering_verification_test`<br>通行叫法，见 [Formlabs](https://formlabs.com/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/)、[Instrumental](https://instrumental.com/?p=505) |
+| <span id="exit_criteria"></span>Exit criteria | — | 退出标准 | 一个阶段结束、过阶段门必须满足的条件，阶段开始时就写 | 项目 | `exit_criteria`<br>通行叫法 |
+| <span id="ex_works"></span>EXW | Ex Works | 工厂交货 | 卖方在自己厂里把货备好就算交货，提货、出口、运输都归买方 | 供应 | `ex_works`<br>出处：[Incoterms 2020](https://trade.gov/know-your-Incoterms) |
+| <span id="failure_analysis"></span>FA | Failure analysis | 失效分析 | 拆开不良品查证据，弄清为什么坏 | 质量 | `failure_analysis`<br>通行叫法 |
+| <span id="failure_analysis_and_corrective_action"></span>FACA | Failure analysis and corrective action | 失效分析与纠正措施 | 给客户的问题报告：现象、围堵、根因、对策、验证、预防，见[写 FACA](../how-to/write-faca.md) | 质量 | `failure_analysis_and_corrective_action`<br>通行叫法 |
+| <span id="first_article_inspection"></span>FAI | First article inspection | 首件检验 | 新产品、新版本的第一件按图纸逐项量；换线、换料后的首件多半只查关键项，合格才批量做。航空客户说的 FAI 要求不同，见[首件和样品](../../hardware/reference/quality-tools.md#first-article-samples) | 质量 | `first_article_inspection`<br>出处：[AS9102](https://www.sae.org/standards/content/as9102c/) |
+| <span id="failed_deployment_recovery_time"></span>Failed deployment recovery time | —（也叫 Time to restore） | 失败部署恢复时间（恢复时间） | DORA 五项之一（吞吐）：发布引起的故障，从发现到恢复要多久；旧名 time to restore，旧资料也写成 MTTR | 软件 | `failed_deployment_recovery_time`<br>出处：[DORA](https://dora.dev/guides/dora-metrics/) |
+| <span id="false_reject"></span>False reject / Overkill | False reject（也叫 False alarm） | 过杀（误判） | 好品被判 NG，浪费产能和成本；和漏杀要一起看。AIAG 的 MSA 手册把误判率叫 false alarm rate；overkill 是电子厂的说法 | 质量 | `false_reject`<br>出处：AIAG MSA |
+| <span id="fast_tracking"></span>Fast tracking | — | 快速跟进 | 把本来先后做的任务交叠起来做，主要代价是返工和质量风险，见[排项目进度计划](../how-to/build-schedule.md) | 项目 | `fast_tracking`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="factory_acceptance_test"></span>FAT | Factory acceptance test | 出厂验收测试（厂内验收） | 出货前在设备商工厂做；没过的项先整改，或谈有条件放行 | 项目 | `factory_acceptance_test`<br>出处：[IEC 62381](https://webstore.iec.ch/en/publication/67572)、[GB/T 25928-2010](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7D955D3A7E05397BE0A0AB82A) |
+| <span id="final_assembly_test_and_pack"></span>FATP | Final assembly, test and pack | 组装、测试、包装 | 整机厂最后一段：装起来、测、包好；和前段 SMT 分开排线 | 产线 | `final_assembly_test_and_pack`<br>通行叫法 |
+| <span id="free_carrier"></span>FCA | Free Carrier | 货交承运人 | 卖方办好出口，把货交给买方指定的承运人就算交货；集装箱货比 FOB 合适 | 供应 | `free_carrier`<br>出处：[Incoterms 2020](https://trade.gov/know-your-Incoterms) |
+| <span id="functional_circuit_test"></span>FCT | Functional circuit test（也叫 Functional test） | 功能测试 | 整板或整机通电跑功能；能知道坏了，不一定知道坏在哪 | 产线 | `functional_circuit_test`<br>通行叫法，见 [Venture](https://www.venture-mfg.com/fct-testing-in-pcb/) |
+| <span id="feature_flag"></span>Feature flag | —（也叫 Feature toggle） | 功能开关 | 不发新版本就能开关某个功能，对应 ECN 的生效点 | 软件 | `feature_flag`<br>出处：[Fowler](https://martinfowler.com/bliki/FeatureFlag.html) |
+| <span id="feeding_buffer"></span>Feeding buffer | — | 接驳缓冲 | 放在支线汇入关键路径处的余量 | 项目 | `feeding_buffer`<br>通行叫法，见 [PMI paper](https://www.pmi.org/learning/library/merits-pitfalls-critical-chain-scheduling-1102) |
+| <span id="git_fetch"></span>Fetch | — | 拉取 | 从远端仓库取最新提交；代理汇报进度前先做，不然数的是旧数据 | 软件 | `git_fetch`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary) |
+| <span id="first_in_first_out"></span>FIFO | First in, first out | 先进先出 | 先到的料先用；锡膏、胶、电池这类有保质期的最要紧 | 产线 | `first_in_first_out`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="fishbone_diagram"></span>Fishbone / Ishikawa | Fishbone diagram（也叫 Ishikawa diagram；Cause-and-effect diagram） | 鱼骨图（石川图、因果图） | 按人、机、料、法、测、环（5M1E）列出可能原因，再逐个排除 | 质量 | `fishbone_diagram`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="fixture"></span>Fixture | — | 治具（夹具） | 按产品形状做的定位、夹紧工装；产品改了尺寸它多半要跟着改 | 产线 | `fixture`<br>通行叫法 |
+| <span id="flaky_test"></span>Flaky test | — | 不稳定测试 | 时过时不过的测试，会让人学会无视红灯 | 软件 | `flaky_test`<br>通行叫法 |
+| <span id="schedule_float"></span>Float / Slack | Total float | 浮动时间（总浮动时间） | 一个任务最多能晚几天而不影响完工日 | 项目 | `schedule_float`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="failure_mode_and_effects_analysis"></span>FMEA | Failure mode and effects analysis | 失效模式与影响分析（失效模式及影响分析、潜在失效模式及后果分析） | 事先列出哪里可能出错、多严重、怎么防；看设计叫 DFMEA，看制程叫 PFMEA | 质量 | `failure_mode_and_effects_analysis`<br>出处：[AIAG](https://www.aiag.org/expertise-areas/quality/quality-core-tools)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="free_on_board"></span>FOB | Free on Board | 船上交货（离岸价） | 货装上船才算交货，只用于海运和内河 | 供应 | `free_on_board`<br>出处：[Incoterms 2020](https://trade.gov/know-your-Incoterms) |
+| <span id="first_pass_yield"></span>FPY | First pass yield | 直通率（一次通过率） | 一次就合格、没返工过的件数 ÷ 投入数。单站叫 FPY，各站相乘严格说叫 RTY；报数时说清是单站还是整线 | 质量 | `first_pass_yield`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="first_time_quality"></span>FTQ | First time quality | 首次质量 | 不返工、一次就合格的比例；和 FPY 常混用，写明公式 | 质量 | `first_time_quality`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="general_availability"></span>GA | General availability | 正式发布 | 对全部用户开放的正式版本；对应硬件 MP | 软件 | `general_availability`<br>通行叫法 |
+| <span id="gantt_chart"></span>Gantt chart | — | 甘特图（横道图） | 横轴是日期、一条横杠一个任务的进度图 | 项目 | `gantt_chart`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="gate_decision"></span>Gate decision | Go / Kill / Hold / Recycle（也叫 Go/no-go decision） | 过门决定（通过 / 终止 / 暂缓 / 重做） | 阶段门会上只有四种结论：通过、终止、暂缓、退回重做；会上当场定、写进纪要 | 项目 | `gate_decision`<br>出处：[Stage-Gate](https://www.stage-gate.com/blog/the-stage-gate-model-an-overview/) |
+| <span id="gemba"></span>Gemba | —（也叫 Genba） | 现场（现地） | 真正做事的地方；先去看，再开会 | 产线 | `gemba`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="golden_sample"></span>Golden sample | — | 金样（标准样） | 双方确认过、结果已知的样品，用来确认检测设备判得对、比新旧线，不能代替标准件校准；一般指好品，转产时连典型不良品一起封存。边界上的叫限度样本 | 质量 | `golden_sample`<br>通行叫法，见 [PCBSync](https://pcbsync.com/golden-sample-electronics/) |
+| <span id="gage_repeatability_and_reproducibility"></span>GR&R | Gage repeatability and reproducibility（也叫 Gauge repeatability & reproducibility；GRR） | 量具重复性与再现性 | 同一批件，不同的人反复量，看量具和人带来多少误差；量具不可信，后面的数都不能用。也写 GRR。AIAG 和 ASQ 都拼作 gage；gauge 是同一个词的另一种拼法 | 质量 | `gage_repeatability_and_reproducibility`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、AIAG MSA |
+| <span id="highly_accelerated_limit_test"></span>HALT | Highly accelerated limit test（也叫 Highly accelerated life test） | 高加速极限试验（高加速寿命试验） | 设计阶段把样机加应力加到坏，找最弱的地方；不判通过不通过，也证明不了寿命。IEC 62506 写 limit test，ASQ 写 life test，两种都通行 | 质量 | `highly_accelerated_limit_test`<br>出处：[IEC 62506](https://webstore.ansi.org/preview-pages/IEC/preview_iec62506%7Bed2.0%7Db.pdf)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="handoff_note"></span>Handoff note | — | 交接说明 | 一条线没做完，换代理或换人时留下的说明：还剩什么、代码在哪、试过不行的路、下一步，见[模板](../../software/reference/handoff-template.md) | 软件 | `handoff_note`<br>本手册的叫法 |
+| <span id="handover"></span>Handover | — | 移交 | 把线、文件、备件、培训交给客户并逐项签收，之后由客户自己管，见[移交清单模板](templates/handover-list.md) | 项目 | `handover`<br>通行叫法 |
+| <span id="handover_sheet"></span>Handover sheet | — | 交接单 | 换项目经理时双方签认的一张表：每条写内容，也写核实了没有，见[中途接手一个项目](../how-to/take-over-project.md) | 项目 | `handover_sheet`<br>本手册的叫法 |
+| <span id="hard_tooling"></span>Hard tooling | —（也叫 Production tooling） | 硬模（量产模） | 量产用的模具，贵、寿命长、改一次要几周 | 产线 | `hard_tooling`<br>通行叫法 |
+| <span id="highly_accelerated_stress_screening"></span>HASS | Highly accelerated stress screening | 高加速应力筛选 | 量产时用快速温变加振动筛出制造缺陷，应力常超过规格；上限要先靠 HALT 找出来 | 质量 | `highly_accelerated_stress_screening`<br>出处：[IEC 62506](https://webstore.ansi.org/preview-pages/IEC/preview_iec62506%7Bed2.0%7Db.pdf)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="head_on_pillow"></span>HoP (HiP) | Head-on-pillow（也叫 Head-in-pillow (HiP)） | 枕头效应 | BGA 焊球和锡膏碰上了，但没融在一起；有时还能导通，用一段时间才断 | 质量 | `head_on_pillow`<br>出处：[IPC-7095E](https://www.electronics.org/TOC/IPC-7095E_toc.pdf) |
+| <span id="hs_code"></span>HS code | Harmonized System code（也叫 Harmonized Commodity Description and Coding System） | 海关编码（协调制度编码、商品编码） | 各国海关通用的商品编号，前 6 位一致；定关税和要不要许可证 | 供应 | `hs_code`<br>出处：[WCO](https://www.wcoomd.org/en/topics/nomenclature/overview/what-is-the-harmonized-system.aspx) |
+| <span id="interim_containment_action"></span>ICA | Interim containment action（也叫 Containment action） | 临时围堵措施（临时遏制措施） | 找到根因前先保住客户：隔离、挑选、加检；要证明真的挡得住 | 质量 | `interim_containment_action`<br>出处：[ASQ 8D](https://asq.org/quality-resources/eight-disciplines-8d)、[Quality-One 8D](https://quality-one.com/8d/) |
+| <span id="in_circuit_test"></span>ICT | In-circuit test | 在线测试 | 用探针查电路板的开路、短路、元件值；邮件里时间后面的 ICT 是印度支那时间（UTC+7） | 产线 | `in_circuit_test`<br>通行叫法，见 [Venture](https://www.venture-mfg.com/fct-testing-in-pcb/) |
+| <span id="incident"></span>Incident | — | 线上故障 | 影响用户的生产问题；先止血（常是回滚）再查因，对应硬件的现场异常 | 软件 | `incident`<br>出处：[Google SRE](https://sre.google/sre-book/managing-incidents/) |
+| <span id="incoterms"></span>Incoterms rules | —（也叫 International Commercial Terms） | 国际贸易术语解释通则（贸易术语） | 国际商会定的一组缩写，写明运费、风险在哪一点交接；后面要写地点和版本，如 FCA 深圳 Incoterms 2020 | 供应 | `incoterms`<br>出处：[Incoterms 2020](https://trade.gov/know-your-Incoterms) |
+| <span id="ingress_protection_code"></span>IP | IP Code（也叫 Ingress protection；Degrees of protection） | 外壳防护等级（防护等级） | IP 后两位数字：第一位防尘，第二位防水，如 IP67 | 质量 | `ingress_protection_code`<br>出处：[IEC 60529](https://standards.iteh.ai/catalog/standards/iec/a8ba3678-063c-47f3-9234-86991fa0a4bc/iec-60529-1989) |
+| <span id="ipc"></span>IPC | —（也叫 Global Electronics Association） | IPC 协会（电子组装标准） | 看焊点、电路板合不合格的标准，最常见的是 IPC-A-610；协会 2025 年改名 Global Electronics Association | 质量 | `ipc`<br>出处：[ANSI on IPC](https://www.ansi.org/standards-news/member-updates/6-26-25-ipc-becomes-the-global-electronics-association) |
+| <span id="international_plant_protection_convention"></span>IPPC | International Plant Protection Convention | 国际植物保护公约 | 实木箱、实木托盘上的 IPPC 标识，说明木材按国际标准 ISPM 15 做过除害处理；没有它，设备跨国运输可能被海关扣下 | 项目 | `international_plant_protection_convention`<br>出处：[ISPM 15](https://www.fao.org/3/cc5059en/cc5059en.pdf) |
+| <span id="incoming_quality_control"></span>IQC | Incoming quality control | 来料检验 | 物料进厂先检再上线；生产过程中的检验叫 IPQC（制程检验），出货前的叫 OQC | 质量 | `incoming_quality_control`<br>通行叫法 |
+| <span id="is_is_not_analysis"></span>Is / Is not | —（也叫 Is / Is not） | 对比分析 | 问题出现在哪、不出现在哪，差别往往就是线索。Kepner-Tregoe 的方法，写作 IS/IS NOT | 质量 | `is_is_not_analysis`<br>出处：[Kepner-Tregoe](https://kepner-tregoe.com/blogs/8d-is-or-is-not-that-is-the-question/) |
+| <span id="issue_log"></span>Issue log | —（也叫 Open issue list） | 问题日志（问题清单） | 已经发生、要有人解决的问题；还没发生的写进风险登记册。电子制造常叫 MIL | 项目 | `issue_log`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="jidoka"></span>Jidoka | —（也叫 Autonomation） | 自働化（自动化（带人字旁）） | 设备或人发现异常就自己停下，不把不良往后传 | 产线 | `jidoka`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="just_in_time"></span>JIT | Just-in-time | 准时化生产（准时制） | 要什么、什么时候要、要多少，就只做多少、送多少 | 产线 | `just_in_time`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="kaizen"></span>Kaizen | —（也叫 Continuous improvement） | 改善 | 天天做的小改进，由做这件事的人自己改 | 产线 | `kaizen`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="kanban"></span>Kanban | — | 看板 | 后工序用掉多少，前工序才补多少的信号；和「看板管理屏」不是一回事 | 产线 | `kanban`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="kappa"></span>Kappa | — | Kappa 系数 | 检测和标准判定有多一致，已扣掉碰巧一致的部分，1 是完全一致；它把过杀和漏杀看成一样重，所以先看漏杀率，见[算例](../../hardware/reference/worked-examples.md#aoi-agreement) | 质量 | `kappa`<br>出处：AIAG MSA |
+| <span id="kickoff_meeting"></span>Kickoff | Kickoff meeting | 项目启动会 | 和客户第一次正式开会，说定范围、验收、日期、联系人和规则 | 项目 | `kickoff_meeting`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="key_performance_indicator"></span>KPI | Key performance indicator | 关键绩效指标 | 用来看目标达到没有的少数几个数；写清公式、数据从哪来、谁报 | 项目 | `key_performance_indicator`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="lead_agent"></span>Lead agent | — | 主代理 | 对照任务卡逐条核对、写摘要的那个代理；不改代码，不合并，不是放行的人 | 软件 | `lead_agent`<br>本手册的叫法 |
+| <span id="change_lead_time"></span>Lead time for changes | Change lead time | 变更前置时间 | DORA 五项之一（吞吐）：一个改动从提交到用户能用上要多久；dora.dev 现在写 change lead time | 软件 | `change_lead_time`<br>出处：[DORA](https://dora.dev/guides/dora-metrics/) |
+| <span id="leak_test"></span>Leak test | — | 气密测试 | 往产品里充气，看规定时间内压力掉多少，判断漏不漏 | 质量 | `leak_test`<br>通行叫法 |
+| <span id="least_privilege"></span>Least privilege | — | 最小权限 | 只给完成这件事用得上的权限，用完收回；对 AI 代理，落到纸上就是权限单 | 软件 | `least_privilege`<br>出处：[NIST](https://csrc.nist.gov/glossary/term/least_privilege) |
+| <span id="lessons_learned"></span>Lessons learned | — | 经验教训 | 结案时记下哪里做对、哪里做错，改进流程或标准，不只是写文档，见[项目复盘报告模板](templates/retrospective.md) | 项目 | `lessons_learned`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="lethal_trifecta"></span>Lethal trifecta | — | 致命三件套 | 一个 AI 代理同时读得到私密数据、读外人写的内容、能往外发；凑齐了，一句藏着的话就能泄密，见[给 AI 代理划权限](../../software/how-to/agent-permissions.md)。出自 Simon Willison，2025-06 | 软件 | `lethal_trifecta`<br>出处：[Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) |
+| <span id="limit_sample"></span>Limit sample | —（也叫 Boundary sample） | 限度样本（极限样品） | 标着合格边界的样品。常见是刚好还能接受的那一件；有的厂另封一件刚好不能接受的，标签上写明是哪一种，见[几种样品](../../hardware/reference/quality-tools.md#first-article-samples) | 质量 | `limit_sample`<br>通行叫法 |
+| <span id="line_balance_rate"></span>Line balance | Line balance rate | 平衡率（线平衡） | 各工站 CT 之和 ÷（瓶颈 CT × 工站数），越高说明等待越少 | 产线 | `line_balance_rate`<br>通行叫法 |
+| <span id="line_stop"></span>Line stop | — | 停线 | 到了约定的不良标准就停。本手册用「连续 3 件不良，或 1 小时内累计 5 件不良，只算同一道工序、同一种不良」，实际按和客户的约定；恢复生产叫复线 | 产线 | `line_stop`<br>通行叫法 |
+| <span id="line_transfer"></span>Line transfer | —（也叫 Production transfer） | 转产 | 把产线搬到另一个工厂；要先记下原线基线，到新厂再比，见[把产线转移到海外工厂](../../hardware/how-to/line-transfer.md) | 项目 | `line_transfer`<br>通行叫法 |
+| <span id="measurement_linearity"></span>Linearity | — | 线性 | 量具在量程两头和中间的偏倚是不是一样大 | 质量 | `measurement_linearity`<br>出处：AIAG MSA |
+| <span id="long_lead_time_item"></span>Long lead time item | — | 长交期料 | 交期比计划余量还长的料，设计一冻结就下单；这样还来不及的，先拿到书面同意，冻结前预下单或锁产能 | 产线 | `long_lead_time_item`<br>通行叫法 |
+| <span id="lockout_tagout"></span>LOTO | Lockout/tagout（也叫 Control of hazardous energy） | 上锁挂牌 | 进设备前断开能源、上锁、挂名牌；谁上的锁谁自己开 | 产线 | `lockout_tagout`<br>出处：[OSHA 1910.147](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147) |
+| <span id="layered_process_audit"></span>LPA | Layered process audit | 分层过程审核（分层审核） | 班组长到厂长，每一层都按各自的频率到线上看同几件事做没做 | 质量 | `layered_process_audit`<br>出处：[AIAG CQI-8](https://webstore.ansi.org/standards/aiag/aiagcqi2014) |
+| <span id="lead_time"></span>LT | Lead time | 前置期（交期、提前期） | 从下单到收到货的时间；问清从哪天算起、含不含运输 | 供应 | `lead_time`<br>通行叫法，见 [SCMR](https://scmr.com/glossary) |
+| <span id="last_time_buy"></span>LTB | Last time buy | 最后一次购买 | 收到停产（EOL）通知后，在最后下单日之前把以后要用的量一次买够；同时要启动替代料验证，不然存货用完还是断料 | 产线 | `last_time_buy`<br>通行叫法，见 [Altera PDN](https://www.altera.com/quality/pcn-pdn-adv) |
+| <span id="main_branch"></span>Main branch | —（也叫 Default branch） | 主分支 | 大家公认的那一份代码，相当于当前受控版 | 软件 | `main_branch`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary) |
+| <span id="make_or_buy_analysis"></span>Make-or-buy analysis | — | 自制或外购分析 | 自己做还是外面买：比总成本、产能、交期和保密 | 供应 | `make_or_buy_analysis`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="management_reserve"></span>Management reserve | — | 管理储备 | 留给完全没想到的事的钱，管理层批了才能动；想得到的风险用应急储备 | 项目 | `management_reserve`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="manufacturing_feasibility"></span>Manufacturing feasibility | —（也叫 Feasibility study） | 制造可行性 | 接单前几个部门一起判断：这个设计按这个量、这个价做不做得出来 | 质量 | `manufacturing_feasibility`<br>出处：[IATF 16949](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf) |
+| <span id="meeting_minutes"></span>Meeting minutes | — | 会议纪要 | 会后 2 小时内发：决定、行动项、负责人、日期；对方没回复不等于同意 | 项目 | `meeting_minutes`<br>通行叫法 |
+| <span id="git_merge"></span>Merge | — | 合并 | 把一个分支的改动正式并进主分支 | 软件 | `git_merge`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary) |
+| <span id="merge_queue"></span>Merge queue | — | 合并队列 | 过了关的 PR 排成一队，每个都和最新主分支、排在它前面的 PR 拼在一起重跑检查，绿了自动合；加进队列就等于说「合」，见[合并顺序](../../software/how-to/run-a-swarm.md#merge-order) | 软件 | `merge_queue`<br>出处：[GitHub Docs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) |
+| <span id="manufacturing_execution_system"></span>MES | Manufacturing execution system | 制造执行系统 | 工厂记录每件产品过了哪站、结果如何的系统；设备要和它对接，接口要早谈 | 产线 | `manufacturing_execution_system`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="master_issue_list"></span>MIL | Master issue list（也叫 Open issue list） | 问题清单（问题总清单） | 项目里所有问题的一张总表，一条一个负责人、一个日期，跟到关闭。也叫 Open Issue List；和美军标 MIL-STD 无关。电子制造的通行叫法；PMI 的正式名称是 issue log（问题日志） | 项目 | `master_issue_list`<br>通行叫法，见 [Embedded Artistry](https://embeddedartistry.com/blog/2017/9/22/master-issue-list-template) |
+| <span id="milestone"></span>Milestone | — | 里程碑 | 对客户承诺的关键日期，如 DR、FAT、SAT | 项目 | `milestone`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="mold_insert"></span>Mold insert | — | 镶件 | 模具里可以单独拆换的一块；尺寸错了可以只换它，不用重开整套模 | 产线 | `mold_insert`<br>通行叫法 |
+| <span id="monorepo"></span>Monorepo | — | 单仓库 | 多个项目放在一个仓库；一次改动只动一个文件夹 | 软件 | `monorepo`<br>通行叫法 |
+| <span id="minimum_order_quantity"></span>MOQ | Minimum order quantity | 最小起订量（最低订购量） | 供应商一次最少卖多少；试产用不完的，先算呆料钱 | 供应 | `minimum_order_quantity`<br>通行叫法，见 [Simfoni](https://simfoni.com/glossary/minimum-order-quantity-moq/?llm_view=1) |
+| <span id="mass_production"></span>MP | Mass production | 量产 | 正式大批量生产；宣布前先过量产准备度检查 | 项目 | `mass_production`<br>通行叫法，见 [Formlabs](https://formlabs.com/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/) |
+| <span id="material_review_board"></span>MRB | Material review board | 物料评审委员会 | 决定不合格的料怎么办的那组人：退货、挑选、返工，还是让步接收；书面决定，见[物料与变更](../../hardware/reference/materials-and-changes.md) | 质量 | `material_review_board`<br>通行叫法，见 [NASA MSFC](https://dml.msfc.nasa.gov/documents/20124/34213/MSFC+Material+Review+System-With+Change+1+%286-29-22%29_REV_I-1_20220629154912.pdf)<br>旧称：物料评审 |
+| <span id="measurement_system_analysis"></span>MSA | Measurement system analysis（也叫 Measurement systems analysis） | 测量系统分析 | 先确认量具测的数能不能信；最常用的方法是 GR&R。AIAG 手册的书名写 Measurement Systems Analysis，网站上两种都有 | 质量 | `measurement_system_analysis`<br>出处：[AIAG](https://www.aiag.org/expertise-areas/quality/quality-core-tools) |
+| <span id="moisture_sensitivity_level"></span>MSL | Moisture sensitivity level | 湿敏等级 | 元件拆封后多久内要焊完；MSL 1 不限时，MSL 3 是 168 小时 | 产线 | `moisture_sensitivity_level`<br>出处：[J-STD-020](https://webstore.ansi.org/standards/ipc/IPCJEDECSTD020F2022) |
+| <span id="mean_time_between_failures"></span>MTBF | Mean time between failures（也叫 Mean operating time between failures） | 平均故障间隔 | 平均跑多久坏一次，越长越好；用于能修的设备。IEC 的正式全称是 mean operating time between failures，只算运行时间 | 产线 | `mean_time_between_failures`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[IEV 192-05-13](https://electropedia.org/iev/iev.nsf/17127c61f2426ed8c1257cb5003c9bec/740959858e232590c1257d9700618055) |
+| <span id="mean_time_to_repair"></span>MTTR | Mean time to repair（也叫 Mean time to restoration） | 平均修复时间 | 坏一次平均多久修好，越短越好；旧的软件资料用它指「恢复时间」。IEC 的 MTTR 是 mean time to restoration（平均恢复时间）；合同里写清算哪一个 | 产线 | `mean_time_to_repair`<br>通行叫法，见 [IEV 192-07-23](https://electropedia.org/iev/iev.nsf/17127c61f2426ed8c1257cb5003c9bec/a49e5fb265093635c1257d97006183bf) |
+| <span id="nonconformity"></span>NC | Nonconformity（也叫 Nonconformance） | 不合格（不符合） | 没有满足要求；产品、过程、文件都可能不合格 | 质量 | `nonconformity`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="nonconformance_report"></span>NCR | Nonconformance report（也叫 Nonconforming record） | 不合格报告（不符合项报告） | 记一次不合格的单子：哪批、多少件、哪里不合格、怎么处置 | 质量 | `nonconformance_report`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="non_disclosure_agreement"></span>NDA | Non-disclosure agreement | 保密协议 | 给图纸、样品前先签；写清哪些算机密、保密多久 | 供应 | `non_disclosure_agreement`<br>通行叫法 |
+| <span id="number_of_distinct_categories"></span>ndc | Number of distinct categories | 可区分类别数 | 量具能把产品分成几档；≥ 5 才算可接受（经验值），见[质量工具速查](../../hardware/reference/quality-tools.md#msa) | 质量 | `number_of_distinct_categories`<br>出处：AIAG MSA |
+| <span id="no_good"></span>NG | No good | 不良品 | 判定不合格的件；合格的叫 OK。亚洲工厂的说法，对英语母语的客户说 reject 或 bad part | 质量 | `no_good`<br>通行叫法 |
+| <span id="new_product_introduction"></span>NPI | New product introduction | 新产品导入 | 把新产品从设计带到能稳定量产的全过程，按 EVT、DVT、PVT、MP 分阶段 | 项目 | `new_product_introduction`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="non_recurring_engineering"></span>NRE | Non-recurring engineering | 一次性开发费 | 开发、治具、测试程序这类只花一次的费用，通常和单价分开报；试产报废算不算在里面，报价时写清 | 项目 | `non_recurring_engineering`<br>通行叫法 |
+| <span id="no_trouble_found"></span>NTF | No trouble found（也叫 No fault found (NFF)） | 未发现故障 | 客户退回来，厂里测不出问题；先查测试条件和客户用法是不是一样，别直接关掉 | 质量 | `no_trouble_found`<br>出处：IATF 16949 §3.1 |
+| <span id="occurrence_cause"></span>Occurrence cause | —（也叫 Why made） | 发生原因（产生原因） | FACA 里回答「不良为什么产生」；和流出原因分开写，对策也分开 | 质量 | `occurrence_cause`<br>通行叫法 |
+| <span id="occurrence_rating"></span>Occurrence rating | — | 发生度（频度） | FMEA 里「多常发生」的 1–10 分 | 质量 | `occurrence_rating`<br>出处：[AIAG & VDA FMEA](https://aiag.org/FMEA) |
+| <span id="original_design_manufacturer"></span>ODM | Original design manufacturer | 原始设计制造商 | 连设计带生产一起做的厂，客户贴自己的牌 | 供应 | `original_design_manufacturer`<br>通行叫法，见 [Arena ODM](https://www.arenasolutions.com/resources/glossary/original-design-manufacturer/) |
+| <span id="overall_equipment_effectiveness"></span>OEE | Overall equipment effectiveness（也叫 OEE index） | 设备综合效率 | 可用率 × 性能率 × 良品率，看计划生产时间里有多少真正做出了好品；返工后才合格的不算好品 | 产线 | `overall_equipment_effectiveness`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary)、[ISO 22400-2](https://standards.iteh.ai/catalog/standards/iso/8a9efc01-6c74-42a2-ad8f-ec19e84b48f0/iso-22400-2-2014) |
+| <span id="original_equipment_manufacturer"></span>OEM | Original equipment manufacturer | 原始设备制造商 | 电子行业常指有品牌、有设计的一方，也有人用来指代工厂；写合同时写明指谁 | 供应 | `original_equipment_manufacturer`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="on_call"></span>On-call | — | 值班 | 排好谁随时待命，线上出故障马上处理；对应硬件的驻场 | 软件 | `on_call`<br>出处：[Google SRE](https://sre.google/workbook/on-call/) |
+| <span id="on_site_support"></span>On-site support | — | 驻场 | 设备到客户工厂后派人留在现场支持；撤场前要确认客户自己能处理 | 项目 | `on_site_support`<br>通行叫法 |
+| <span id="outgoing_quality_control"></span>OQC | Outgoing quality control | 出货检验 | 成品出货前再检一次，常按 AQL 抽样；抽检合格不等于这批没有不良 | 质量 | `outgoing_quality_control`<br>通行叫法 |
+| <span id="ongoing_reliability_test"></span>ORT | Ongoing reliability test | 持续可靠性测试 | 量产期间定期从产线抽几件做可靠性测试，看现在做的有没有变差 | 质量 | `ongoing_reliability_test`<br>通行叫法，见 [Wikipedia ORT](https://en.wikipedia.org/wiki/Ongoing_reliability_test) |
+| <span id="outlier"></span>Outlier | — | 离群值（异常值） | 和其他数差很远的读数；有证据是量错、记错才能剔除，剔前剔后都要报；零件真不良不能剔，见[写 FACA](../how-to/write-faca.md#honest-data) | 质量 | `outlier`<br>通行叫法 |
+| <span id="issue_owner"></span>Owner | — | 负责人 | 对结果负责的那一个人，写名字，不写部门 | 项目 | `issue_owner`<br>通行叫法 |
+| <span id="preventive_action"></span>PA | Preventive action | 预防措施 | 问题还没发生就先消除原因；已经发生过的，叫纠正措施 | 质量 | `preventive_action`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html)、[ASQ](https://asq.org/quality-resources/quality-glossary)、[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="pareto_chart"></span>Pareto | Pareto chart | 帕累托图（柏拉图、排列图） | 按数量从多到少排不良，先打占大头的前几项 | 质量 | `pareto_chart`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="permanent_corrective_action"></span>PCA | Permanent corrective action | 永久纠正措施（长期对策、永久对策） | 针对根因、换人换班也有效的对策；验证有效后才撤掉临时措施 | 质量 | `permanent_corrective_action`<br>出处：[ASQ 8D](https://asq.org/quality-resources/eight-disciplines-8d)、[Quality-One 8D](https://quality-one.com/8d/) |
+| <span id="printed_circuit_board"></span>PCB | Printed circuit board | 印制电路板 | 还没焊元件的空板 | 产线 | `printed_circuit_board`<br>通行叫法 |
+| <span id="printed_circuit_board_assembly"></span>PCBA | Printed circuit board assembly | 印制电路板组件（贴好件的电路板） | 焊好元件的板 | 产线 | `printed_circuit_board_assembly`<br>通行叫法 |
+| <span id="product_change_notification"></span>PCN | Product change notification（也叫 Product/process change notice） | 产品变更通知 | 原厂通知：料还在卖，但设计、工艺、产地、材料或标识变了；停产通知另有名字，常见 PDN。J-STD-046 的书名写 product/process changes：产品改了、工艺改了都算 | 产线 | `product_change_notification`<br>出处：[J-STD-046A](https://webstore.ansi.org/standards/ipc/ipcstd046a2026)、[TI PCN](https://www.ti.com.cn/quality-reliability/quality/product-change-notification.html) |
+| <span id="plan_do_check_act"></span>PDCA | Plan–do–check–act（也叫 Plan-do-study-act (PDSA)；Shewhart cycle） | 计划、执行、检查、处理（戴明环） | 小步改、看结果、有效就变成标准，再来一轮 | 质量 | `plan_do_check_act`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="percentage_point"></span>Percentage point | — | 百分点 | 两个百分数直接相减的差；95% 到 98% 是升 3 个百分点，不是升 3% | 质量 | `percentage_point`<br>通行叫法 |
+| <span id="permission_sheet"></span>Permission sheet | — | 权限单 | 本手册的叫法：同一类线共用一张，写明能读、能写、能连什么，花费上限，谁批、哪天到期、出事谁吊销；权限改了要重填、重测，见[给 AI 代理划权限](../../software/how-to/agent-permissions.md#5) | 软件 | `permission_sheet`<br>本手册的叫法 |
+| <span id="process_flow_diagram"></span>PFD | Process flow diagram（也叫 Process flow chart） | 过程流程图（工艺流程图、制程流程图） | 从来料到出货每一步画出来；PFMEA 和控制计划的工序号要和它一致 | 质量 | `process_flow_diagram`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[PPAP](https://en.wikipedia.org/wiki/Production_part_approval_process) |
+| <span id="process_fmea"></span>PFMEA | Process FMEA（也叫 Process failure mode and effects analysis） | 过程 FMEA（过程失效模式及影响分析、制程 FMEA） | 看每道工序哪里会做错，由制造方主导；结果接到控制计划 | 质量 | `process_fmea`<br>出处：[AIAG & VDA FMEA](https://aiag.org/FMEA)<br>旧称：制程失效模式与影响分析 |
+| <span id="performance_level"></span>PL | Performance level | 性能等级 | 一个安全功能（如光栅一挡就停）有多可靠，从 a 到 e，e 最高；要求的等级叫 PLr，算出来的不能低于它，见[设备安全验收速查](../../hardware/reference/machine-safety.md) | 产线 | `performance_level`<br>出处：[ISO 13849-1](https://www.iso.org/standard/73481.html) |
+| <span id="programmable_logic_controller"></span>PLC | Programmable logic controller | 可编程逻辑控制器 | 控制设备动作的工业电脑；转产、改机前要备份程序 | 产线 | `programmable_logic_controller`<br>通行叫法 |
+| <span id="project_manager"></span>PM | Project manager | 项目经理 | 对范围、日期、成本和问题关闭负责；设备部门说的 PM 可能是预防性保养（Preventive Maintenance） | 项目 | `project_manager`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="purchase_order"></span>PO | Purchase order | 采购订单 | 买方发给供应商的正式订单，写明买什么、多少、什么价、哪天交；英文里 *release the PO* 就是下单 | 项目 | `purchase_order`<br>通行叫法 |
+| <span id="poka_yoke"></span>Poka-yoke | —（也叫 Error proofing；Mistake proofing） | 防呆（防错） | 从设计上让人装不错、错了立刻被拦，不靠提醒。英文也说 mistake-proofing。IATF 16949 用 error proofing（防错） | 质量 | `poka_yoke`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、IATF 16949 §3.1 |
+| <span id="postmortem"></span>Postmortem | — | 事故复盘 | 故障恢复后写清经过、为什么出错、为什么没拦住、怎么防再发，只改流程、不追责；一般写 5 行，见[复盘](../../software/tutorial/07-retro.md#five-lines)；对应 FACA / 8D | 软件 | `postmortem`<br>出处：[Google SRE](https://sre.google/sre-book/postmortem-culture/) |
+| <span id="production_part_approval_process"></span>PPAP | Production part approval process | 生产件批准程序 | 向客户交一套证据，证明量产过程准备好了。Level 1 只交保证书（PSW）；2 加样品和部分资料；3 加样品和全套资料，最常用；4 交什么由客户定；5 样品和全套资料留在工厂，客户到现场审 | 质量 | `production_part_approval_process`<br>出处：[AIAG](https://www.aiag.org/expertise-areas/quality/quality-core-tools)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="process_performance_index_ppk"></span>Ppk | Process performance index | 过程性能指数 | 公式像 Cpk，但 σ 用全部数据的总变差（长期），Cpk 常用组内变差（短期）；比 Cpk 低很多，说明批次、班次之间在漂 | 质量 | `process_performance_index_ppk`<br>出处：[AIAG & VDA SPC](https://vda-qmc.de/wp-content/uploads/2026/01/AIAG-VDA-SPC-Yellow-Volume.pdf) |
+| <span id="parts_per_million"></span>ppm | Parts per million | 百万分之几 | 很小的比例用的单位；1% = 10,000 ppm | 质量 | `parts_per_million`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="pull_request"></span>PR | Pull request | 合并请求（拉取请求） | 把一个分支的改动交上去评审，通过后合进主分支；一条线一次交一个 | 软件 | `pull_request`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary) |
+| <span id="premium_freight"></span>Premium freight | —（也叫 Expedited freight） | 超额运费（加急运费） | 为了赶交期多付的运费，如海运改空运；每次记原因，它是交付出问题的信号 | 供应 | `premium_freight`<br>出处：IATF 16949 §3.1 |
+| <span id="preventive_maintenance"></span>Preventive maintenance | — | 预防性维护（预防保养） | 按时间或次数先保养，不等坏；缩写也是 PM，别和项目经理弄混 | 产线 | `preventive_maintenance`<br>通行叫法 |
+| <span id="process_audit"></span>Process audit | — | 过程审核（制程审核） | 查一条线、一道工序是不是照规定做；德系客户常用 VDA 6.3 打分 | 质量 | `process_audit`<br>出处：[VDA 6.3](https://vda-qmc.de/en/?p=7654) |
+| <span id="product_safety"></span>Product safety | — | 产品安全 | 会伤到人的特性，要单独标出、有人签字、能追溯 | 质量 | `product_safety`<br>出处：[IATF 16949](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf) |
+| <span id="hour_by_hour_board"></span>Production analysis board | —（也叫 Hour-by-hour board） | 小时生产看板 | 每小时写一次计划几件、实际几件、差在哪 | 产线 | `hour_by_hour_board`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="project_charter"></span>Project charter | — | 项目章程（立项书） | 写明为什么做、做到什么算成、多少钱、什么时候交、谁负责；批准后项目才算开始 | 项目 | `project_charter`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="prompt_injection"></span>Prompt injection | — | 提示注入 | 外来的网页、邮件、文件里夹着指令，AI 代理可能当成命令照做；没有办法完全防住，要靠权限兜底，见[给 AI 代理划权限](../../software/how-to/agent-permissions.md) | 软件 | `prompt_injection`<br>出处：[OWASP LLM](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) |
+| <span id="prototype_phase"></span>Proto | Prototype | 原型 | EVT 之前，先做几件看想法行不行；对应软件 spike | 项目 | `prototype_phase`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="part_submission_warrant"></span>PSW | Part submission warrant | 零件提交保证书 | 供应商签字声明零件符合客户要求的那一页；各级别还要交什么，见 PPAP | 质量 | `part_submission_warrant`<br>出处：[PPAP](https://en.wikipedia.org/wiki/Production_part_approval_process) |
+| <span id="punch_list"></span>Punch list | — | 遗留项清单 | 验收后还没关的问题；每项要有负责人、关闭日期、关闭标准 | 项目 | `punch_list`<br>通行叫法 |
+| <span id="planned_value"></span>PV | Planned value | 计划价值 | 按计划，到今天该做完的活在预算里值多少钱 | 项目 | `planned_value`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="production_validation_test"></span>PVT | Production Validation Test | 生产验证测试阶段 | 用量产的设备、人和工艺小批做，证明能稳定生产；对应软件的发布候选 | 项目 | `production_validation_test`<br>通行叫法，见 [Formlabs](https://formlabs.com/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/)、[Instrumental](https://instrumental.com/?p=505) |
+| <span id="quad_flat_no_lead"></span>QFN | Quad flat no-lead | 方形扁平无引脚封装 | 主要焊点在芯片底下的封装，外观看不到，要靠 X 光查；侧面没爬锡不等于焊接不良 | 产线 | `quad_flat_no_lead`<br>通行叫法 |
+| <span id="quality_management_system"></span>QMS | Quality management system | 质量管理体系 | 公司管质量的一整套规定、文件和人；ISO 9001、IATF 16949 审的就是它 | 质量 | `quality_management_system`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html) |
+| <span id="quality_gate"></span>Quality gate | — | 质量门 | 不合格就不让往下走的检查点；产线是检测站，软件是 CI | 质量 | `quality_gate`<br>通行叫法 |
+| <span id="run_at_rate"></span>R@R | Run at rate（也叫 Run@Rate） | 节拍生产（按节拍试生产） | 量产前按报价的速度实跑一段时间，看产能和良率够不够 | 质量 | `run_at_rate`<br>通行叫法，见 [Adient](https://www.adient.com/wp-content/uploads/2022/10/Adient-Global-Supplier-Standards-Manual-–-Quality-Chapter.pdf) |
+| <span id="raci_matrix"></span>RACI | Responsible, accountable, consulted, informed（也叫 RACI matrix；Responsibility assignment matrix (RAM)） | 责任分配矩阵（RACI 矩阵） | 每件事写清谁做（R）、谁拍板担责（A，只能一个）、先问谁（C）、事后告诉谁（I） | 项目 | `raci_matrix`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="ramp_up"></span>Ramp-up | — | 爬坡 | 从开始量产到达到计划产能的那段时间，每周盯 UPH、良率、OEE | 项目 | `ramp_up`<br>通行叫法 |
+| <span id="release_candidate"></span>RC | Release candidate | 发布候选 | 准备正式发布的那一版，没有大问题就发它；对应硬件 PVT，连发布流水线一起验证 | 软件 | `release_candidate`<br>通行叫法 |
+| <span id="root_cause_analysis"></span>RCA | Root cause analysis | 根本原因分析（根因分析） | 从现象一步步追到能管住的原因，并用证据证明 | 质量 | `root_cause_analysis`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="reaction_plan"></span>Reaction plan | — | 反应计划 | 控制计划里写的「超出时怎么办」：谁停线、隔离哪些件、通知谁 | 质量 | `reaction_plan`<br>出处：IATF 16949 §3.1 |
+| <span id="git_rebase"></span>Rebase | — | 变基 | 把分支挪到最新主分支上重放；遇到冲突时代理应停下来报告 | 软件 | `git_rebase`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary) |
+| <span id="regression_test"></span>Regression test | — | 回归测试 | 改动后重测，确认没有带出新问题 | 质量 | `regression_test`<br>通行叫法 |
+| <span id="repair"></span>Repair | — | 返修 | 弄到**能用**，但不一定完全符合原规格；通常要客户先同意 | 质量 | `repair`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html) |
+| <span id="git_repository"></span>Repository | — | 仓库 | 放全部代码和改动历史的地方 | 软件 | `git_repository`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary) |
+| <span id="residual_risk"></span>Residual risk | — | 剩余风险（残余风险） | 措施落地后还剩的风险；带着走要由决策人书面接受 | 项目 | `residual_risk`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="resource_leveling"></span>Resource leveling | — | 资源平衡 | 人或设备排重了，就挪任务的日期；完工日可能往后 | 项目 | `resource_leveling`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="retrospective"></span>Retrospective | —（也叫 Retro） | 回顾会（复盘） | 一段工作做完后开的会：哪些留、哪些改、谁去改 | 项目 | `retrospective`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="document_revision"></span>Rev. | Revision | 版本 | 图纸、规格、报告的版次，如 Rev.B；谈验收和变更前先对版本 | 项目 | `document_revision`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="git_revert"></span>Revert | — | 撤销（提交） | 用一个新提交抵消某次改动，常用来退掉一次合并 | 软件 | `git_revert`<br>出处：[GitHub glossary](https://docs.github.com/articles/github-glossary) |
+| <span id="review_agent"></span>Review agent | — | 审查代理 | 开工前只读地看现状、交回带证据建议的代理；交回以后看 PR 叫评审，是另一件事 | 软件 | `review_agent`<br>本手册的叫法 |
+| <span id="rework"></span>Rework | — | 返工 | 把不合格品再加工到**完全符合**规格；重测，并单独记数 | 质量 | `rework`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html)、[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="request_for_comments"></span>RFC | Request for comments | 征求意见稿 | 较大改动先写方案征求意见，对应 ECR | 软件 | `request_for_comments`<br>通行叫法 |
+| <span id="request_for_quotation"></span>RFQ | Request for quotation | 询价（报价请求） | 客户发需求请几家报价；报价前先把不清楚的地方问完 | 项目 | `request_for_quotation`<br>通行叫法 |
+| <span id="risk_acceptance"></span>Risk acceptance | — | 风险接受 | 有权的人书面写明知道这个风险、同意带着走；口头不算 | 项目 | `risk_acceptance`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="risk_owner"></span>Risk owner | — | 风险责任人（风险负责人） | 盯住这条风险、到时候动手的那个人；只写一个名字 | 项目 | `risk_owner`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="risk_register"></span>Risk register | —（也叫 Risk log） | 风险登记册（风险登记表） | 记所有风险的一张表：原因、影响、概率、对策、谁盯、何时看 | 项目 | `risk_register`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)<br>旧称：风险清单 |
+| <span id="return_material_authorization"></span>RMA | Return material authorization | 退货授权（退料审查） | 退货前先要一个编号，凭它寄回、追踪、分析 | 供应 | `return_material_authorization`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="rohs"></span>RoHS | Restriction of Hazardous Substances | 有害物质限制指令 | 欧盟限制电子产品里铅、镉、汞等物质的规定；换料、换锡膏都要重新确认 | 供应 | `rohs`<br>出处：[EU RoHS](https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en) |
+| <span id="rollback"></span>Rollback | — | 回滚 | 新版本出问题，退回上一版；软件能退，硬件出了货收不回，这是软硬件最大的差别 | 软件 | `rollback`<br>通行叫法 |
+| <span id="rolling_wave_planning"></span>Rolling wave planning | — | 滚动式规划 | 近的排细、远的先排粗，走近了再细化 | 项目 | `rolling_wave_planning`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="root_cause"></span>Root cause | — | 根因（根本原因） | 去掉它，问题就不再发生的那个原因；要有证据，能复现、能消除 | 质量 | `root_cause`<br>出处：[Quality-One 8D](https://quality-one.com/8d/) |
+| <span id="risk_priority_number"></span>RPN | Risk priority number | 风险优先数（风险顺序数） | FMEA 的旧排序法：严重度 × 发生度 × 探测度；新版改用 AP | 质量 | `risk_priority_number`<br>出处：[AIAG & VDA FMEA](https://aiag.org/FMEA) |
+| <span id="root_sum_square"></span>RSS | Root sum square | 方和根法 | 公差叠加的一种算法，假设误差会互相抵消，前提要成立才能用，见[做 DFM/DFA 检讨](../../hardware/how-to/dfm-dfa-review.md#tolerance-stack) | 质量 | `root_sum_square`<br>通行叫法<br>旧称：平方和开根号 |
+| <span id="rolled_throughput_yield"></span>RTY | Rolled throughput yield | 滚动直通率 | 各工站 FPY 相乘，即一件从头到尾每站都一次通过的比例；98% × 97% × 99% ≈ 94.1%。有的六西格玛资料按缺陷数算每站良率，不按件数，比数之前先问口径 | 质量 | `rolled_throughput_yield`<br>通行叫法，见 [Minitab](https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/six-sigma/supporting-topics/what-are-throughput-yield-ytp-and-rolled-throughput-yield-yrt/) |
+| <span id="rule_of_three"></span>Rule of three | — | 三倍法则 | N 片 0 不良时，95% 置信度下不良率不高于约 3 ÷ N | 质量 | `rule_of_three`<br>通行叫法，见 [Quality Digest](https://www.qualitydigest.com/inside/statistics-column/rules-three-and-five-082317.html) |
+| <span id="runbook"></span>Runbook | —（也叫 Playbook） | 运行手册 | 常见故障怎么判断、怎么处理、找谁 | 软件 | `runbook`<br>通行叫法 |
+| <span id="sales_and_operations_planning"></span>S&OP | Sales and operations planning | 销售与运营计划（产销协同） | 每月把预测、产能、物料对在一起，定下一个大家都认的数 | 供应 | `sales_and_operations_planning`<br>通行叫法，见 [SCMR](https://scmr.com/glossary) |
+| <span id="safe_launch"></span>Safe Launch | — | 安全投产（安全启动） | 量产头一段时间多测、多检；开始前就写明看什么数据、达到什么条件可以退出 | 质量 | `safe_launch`<br>出处：[AIAG Control Plan](https://qualitymag.com/articles/98156-the-aiag-control-plan-manual)、[AIAG APQP](https://aiag.org/quality/quality-core-tools/apqp)<br>旧称：量产初期加严控制 |
+| <span id="safety_stock"></span>Safety stock | —（也叫 Buffer stock） | 安全库存 | 多备的一点料，防需求突增或供应晚到 | 供应 | `safety_stock`<br>出处：[IISE Z94](https://www.iise.org/Details.aspx?id=2438)、[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="site_acceptance_test"></span>SAT | Site acceptance test | 现场验收测试（现场验收） | 设备装到客户工厂后，用当地的人、料、环境再验一遍 | 项目 | `site_acceptance_test`<br>出处：[IEC 62381](https://webstore.iec.ch/en/publication/67572)、[GB/T 25928-2010](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7D955D3A7E05397BE0A0AB82A) |
+| <span id="special_characteristic"></span>SC | Special characteristic | 特殊特性 | 做偏了会影响安全、功能或客户要求的尺寸或性能，要单独标出来、单独控制 | 质量 | `special_characteristic`<br>出处：IATF 16949 §3.1<br>旧称：关键特性 |
+| <span id="supplier_corrective_action_request"></span>SCAR | Supplier corrective action request | 供应商纠正措施要求 | 发给供应商的正式要求：说明根因、怎么改、怎么防再发，常要求按 8D 回复 | 质量 | `supplier_corrective_action_request`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="schedule_performance_index"></span>Schedule performance index | — | 进度绩效指数 | EV ÷ PV；小于 1 是比计划慢。快完工时会自己走向 1，这时看关键路径。也缩写成 SPI，和锡膏检测同一个缩写，写的时候说清是哪个 | 项目 | `schedule_performance_index`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="scope_creep"></span>Scope creep | — | 范围蔓延 | 活一点点变多，日期和费用没跟着改，也没有记录 | 项目 | `scope_creep`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="scrap"></span>Scrap | — | 报废 | 不合格品不再按原用途使用；算进成本和良率 | 质量 | `scrap`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html) |
+| <span id="screw_fastening"></span>Screw fastening | — | 锁付（锁螺丝） | 自动打螺丝，看扭力和曲线；常见不良是浮高、滑牙、漏锁 | 产线 | `screw_fastening`<br>通行叫法 |
+| <span id="secret_scanning"></span>Secret scan | Secret scanning | 密钥扫描 | 扫文件和全部提交历史，找误提交的密码、密钥；仓库首次公开前必做 | 软件 | `secret_scanning`<br>出处：[GitHub Docs](https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning) |
+| <span id="self_discharge"></span>Self-discharge | — | 自放电 | 电池放着不用，电也会慢慢减少；算几年寿命时要扣掉 | 产线 | `self_discharge`<br>通行叫法 |
+| <span id="separation_distance"></span>Separation distance | —（也叫 Safety distance） | 安全距离 | 光栅或双手启动按钮到危险点的最短距离，要保证手到之前设备已经停稳。验收时用实测停机时间重算，见[怎么算](../../hardware/reference/machine-safety.md#distance) | 产线 | `separation_distance`<br>出处：[ISO 13855](https://www.iso.org/standard/80590.html) |
+| <span id="seven_wastes"></span>Seven wastes | —（也叫 Muda） | 七大浪费 | 过量生产、等待、搬运、加工过头、库存、动作、不良 | 产线 | `seven_wastes`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="severity_rating"></span>Severity rating | —（也叫 Severity） | 严重度 | FMEA 里「后果多严重」的 1–10 分；10 分牵涉安全，只能改设计来降 | 质量 | `severity_rating`<br>出处：[AIAG & VDA FMEA](https://aiag.org/FMEA) |
+| <span id="sign_off"></span>Sign-off | — | 签字认可 | 有权的人书面同意；FAT、SAT 没签字就不算过 | 项目 | `sign_off`<br>通行叫法 |
+| <span id="sink_mark"></span>Sink mark | — | 缩水 | 注塑件厚的地方冷得慢，表面往里凹一块 | 质量 | `sink_mark`<br>通行叫法 |
+| <span id="six_sigma"></span>Six Sigma | — | 六西格玛（六标准差） | 用数据减少波动和不良的一套改善方法，按 DMAIC 五步走 | 质量 | `six_sigma`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="skill_matrix"></span>Skill Matrix | — | 技能矩阵 | 人 × 技能的表，标 0–4 级，看谁能独立、哪个班缺人，见[模板](templates/skill-matrix.md) | 项目 | `skill_matrix`<br>通行叫法 |
+| <span id="stock_keeping_unit"></span>SKU | Stock keeping unit | 库存单位（最小存货单位） | 能单独下单、单独存的一款；颜色、插头不同就是不同 SKU | 产线 | `stock_keeping_unit`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="service_level_agreement"></span>SLA | Service level agreement | 服务水平协议 | 写明多久响应、多久修好、没做到怎么办，如设备商的售后 | 供应 | `service_level_agreement`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="slopsquatting"></span>Slopsquatting | — | 抢注假包名 | AI 代理会编出不存在的软件包名，有人抢先注册同名的恶意包等你装；装新包前先查它是不是真的 | 软件 | `slopsquatting`<br>通行叫法，见 [Socket](https://socket.dev/glossary/slopsquatting) |
+| <span id="single_minute_exchange_of_die"></span>SMED | Single Minute Exchange of Die | 快速换型 | 把换型压到 10 分钟以内的方法：先分清停机才能做的（内部作业）和不停机就能做的（外部作业），能挪到停机外的都挪出去，再缩短剩下的 | 产线 | `single_minute_exchange_of_die`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="surface_mount_technology"></span>SMT | Surface mount technology | 表面贴装技术 | 把元件贴到电路板上再过炉焊接的工艺 | 产线 | `surface_mount_technology`<br>通行叫法 |
+| <span id="soft_tooling"></span>Soft tooling | — | 软模（试制模） | 便宜、寿命短的模具，试制用。看 EVT、DVT 的数据前，先问零件是软模还是硬模做的 | 产线 | `soft_tooling`<br>通行叫法 |
+| <span id="standard_operating_procedure"></span>SOP | Standard operating procedure | 标准作业程序 | 一件事的标准做法。严格说 SOP 管流程（谁、何时、按什么顺序），WI 管一个工位的每个动作；产线上常混着叫 | 产线 | `standard_operating_procedure`<br>通行叫法，见 [Arena](https://www.arenasolutions.com/resources/articles/manufacturing-glossary/) |
+| <span id="statement_of_work"></span>SOW | Statement of work | 工作说明书 | 写给供应商或客户的「做什么、不做什么、交什么、什么时候交」；报价和扯皮都看它 | 项目 | `statement_of_work`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="spare_part"></span>Spare part | — | 备件 | 现场存着、坏了马上换的零件 | 产线 | `spare_part`<br>通行叫法 |
+| <span id="statistical_process_control"></span>SPC | Statistical process control | 统计过程控制 | 用控制图看过程稳不稳；先稳，再谈 Cpk | 质量 | `statistical_process_control`<br>出处：[AIAG](https://www.aiag.org/expertise-areas/quality/quality-core-tools) |
+| <span id="special_cause"></span>Special cause | —（也叫 Assignable cause） | 特殊原因（可查明原因） | 突然冒出来的变化，如换料、换人、刀具断了；控制图上出界，马上查 | 质量 | `special_cause`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="solder_paste_inspection"></span>SPI | Solder paste inspection | 锡膏检测 | 锡膏印完、贴件之前，量每个焊盘上锡膏的体积、面积、高度和偏移，见[SMT 与测试站速查](../../hardware/reference/smt-inspection.md) | 质量 | `solder_paste_inspection`<br>通行叫法 |
+| <span id="spike"></span>Spike | — | 技术验证 | 短期试做以验证技术路线，对应 Proto | 软件 | `spike`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="project_sponsor"></span>Sponsor | —（也叫 Project sponsor） | 项目发起人 | 批项目、批钱的管理者；项目经理定不了的事找这个人 | 项目 | `project_sponsor`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="supplier_quality_engineer"></span>SQE | Supplier quality engineer | 供应商质量工程师 | 管供应商来料质量的人；料有问题先找他们 | 质量 | `supplier_quality_engineer`<br>通行叫法 |
+| <span id="measurement_stability"></span>Stability | — | 稳定性 | 同一个件隔几周再量，偏倚变没变 | 质量 | `measurement_stability`<br>出处：AIAG MSA |
+| <span id="stage_gate"></span>Stage gate | —（也叫 Phase gate） | 阶段门（阶段关口） | 进下一阶段前的正式判断：证据够不够。PMI 的正式名称是 phase gate（阶段关口）；Stage-Gate 是 Cooper 的方法名 | 项目 | `stage_gate`<br>出处：[Stage-Gate](https://www.stage-gate.com/blog/the-stage-gate-model-an-overview/)、[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="staged_rollout"></span>Staged rollout | —（也叫 Canary release） | 灰度发布（灰度放量） | 新版本先放给一部分用户，观察后再放大；开发者也说金丝雀发布（canary）。对应硬件的爬坡，不是试产 | 软件 | `staged_rollout`<br>通行叫法，见 [Fowler](https://martinfowler.com/bliki/CanaryRelease.html) |
+| <span id="staging_environment"></span>Staging | — | 预发布环境 | 尽量和正式环境一样的测试环境，上线前先在这里验；对应硬件的 FAT / SAT | 软件 | `staging_environment`<br>通行叫法 |
+| <span id="stakeholder"></span>Stakeholder | — | 干系人（利益相关方、相关方） | 会影响项目、或被项目影响的人和部门；开工前先列出来，写清各自要什么 | 项目 | `stakeholder`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="standardized_work"></span>Standardized work | —（也叫 Standard work） | 标准作业（标准化作业） | 按节拍、顺序、在制数写定目前最好的做法；改善从它开始 | 产线 | `standardized_work`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="steering_committee"></span>SteerCo | Steering committee | 指导委员会（项目指导小组） | 能给钱、给人、改目标的一组高层；PM 解决不了的事升级到这里 | 项目 | `steering_committee`<br>通行叫法 |
+| <span id="stripped_thread"></span>Stripped thread | — | 滑牙 | 螺纹被拧坏，螺丝锁不紧，一直空转 | 质量 | `stripped_thread`<br>通行叫法 |
+| <span id="schedule_variance"></span>SV | Schedule variance | 进度偏差 | EV − PV；负数就是比计划慢 | 项目 | `schedule_variance`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="t1_sample"></span>T1 | — | 模具首样 | 新模具第一次试模打出来的零件；每个穴都要量 | 产线 | `t1_sample`<br>通行叫法 |
+| <span id="takt_time"></span>Takt time | — | 节拍时间（需求节拍） | 可用时间 ÷ 客户需求量：客户多久要一件。CT 要比它短，才来得及 | 产线 | `takt_time`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="target_cost"></span>Target cost | — | 目标成本 | 先看市场能卖多少，减掉要赚的，剩下的就是设计不能超过的成本 | 供应 | `target_cost`<br>通行叫法，见 [NC State](https://scm.ncsu.edu/scm-articles/article/target-costing) |
+| <span id="task_card"></span>Task card | — | 任务卡 | 交给 AI 代理的一页说明：目标、完成标准、不能碰什么 | 软件 | `task_card`<br>本手册的叫法 |
+| <span id="total_cost_of_ownership"></span>TCO | Total cost of ownership | 总拥有成本 | 买价加运费、关税、安装、能耗、保养、报废；便宜的设备不一定省 | 供应 | `total_cost_of_ownership`<br>出处：[CIPS](https://1prd-dxp.cips.org/intelligence-hub/finance/total-cost-of-ownership) |
+| <span id="model_token"></span>Token (AI model) | — | 词元 | 模型计量文字的单位，算花费用；和登录用的令牌是两回事 | 软件 | `model_token`<br>通行叫法 |
+| <span id="tolerance"></span>Tolerance | — | 公差 | 尺寸允许的上下偏差，如 ±0.1 mm；越严越贵、越难做 | 质量 | `tolerance`<br>通行叫法 |
+| <span id="total_productive_maintenance"></span>TPM | Total productive maintenance | 全面生产维护（全员生产保全） | 操作员做日常点检、维修做计划保养，一起把停机压下去 | 产线 | `total_productive_maintenance`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary)、[IATF 16949](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf) |
+| <span id="traceability"></span>Traceability | — | 可追溯性（追溯） | 能从一件产品查到它的批次、物料、参数和时间；围堵多少件全靠它 | 质量 | `traceability`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html) |
+| <span id="trial_run"></span>Trial run | —（也叫 Trial build；Pilot run） | 试产 | 用真实物料、人和节拍小批跑，找问题；多在 PVT 阶段 | 项目 | `trial_run`<br>通行叫法 |
+| <span id="twi_job_instruction"></span>TWI JI | Training Within Industry (TWI) Job Instruction（也叫 TWI Job Instruction） | TWI 工作指导 | 带人的四步：让学员准备好、示范操作、让学员试做、跟进，见[产线培训](../how-to/team-and-training.md) | 项目 | `twi_job_instruction`<br>出处：[LEI TWI card](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf)、[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="user_acceptance_testing"></span>UAT | User acceptance testing | 用户验收测试 | 让真正的用户按实际用法试，确认能用才接收；对应硬件 SAT | 软件 | `user_acceptance_testing`<br>出处：[ISTQB](https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf) |
+| <span id="units_per_hour"></span>UPH | Units per hour | 每小时产出 | 一小时出几件；理论值 = 3600 ÷ CT；实测值 = 实际产出 ÷ 实际时长，停机已经算在里面，不用再扣。只数良品还是全数，合同写清 | 产线 | `units_per_hour`<br>通行叫法 |
+| <span id="variance_at_completion"></span>VAC | Variance at completion | 完工偏差 | BAC − EAC；预计完工时会省多少或超多少 | 项目 | `variance_at_completion`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="validation"></span>Validation | — | 确认 | 拿证据证明**实际用起来满足需要**：做的是不是对的东西 | 质量 | `validation`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html)、[ASQ](https://asq.org/quality-resources/quality-glossary)、[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="verification"></span>Verification | — | 验证 | 拿证据证明**符合规格**：做得对不对 | 质量 | `verification`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html)、[ASQ](https://asq.org/quality-resources/quality-glossary)、[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="vendor_managed_inventory"></span>VMI | Vendor-managed inventory | 供应商管理库存 | 供应商把料放在你这边，用了才结账；写清什么时候算你的 | 供应 | `vendor_managed_inventory`<br>通行叫法，见 [SCMR](https://scmr.com/glossary) |
+| <span id="value_stream_map"></span>VSM | Value stream mapping | 价值流图 | 把物料和信息从头到尾画一张图，看时间等在哪里 | 产线 | `value_stream_map`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="work_breakdown_structure"></span>WBS | Work breakdown structure | 工作分解结构 | 把项目一层层拆成能派给一个人、能估时间的小任务 | 项目 | `work_breakdown_structure`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="wear_part"></span>Wear part | — | 易损件 | 用着用着就会磨损的零件；写明寿命，到数就换 | 产线 | `wear_part`<br>通行叫法 |
+| <span id="work_instruction"></span>WI | Work instruction | 作业指导书 | 贴在工位上，一步一图，教一个工位怎么操作。产线上也常直接叫 SOP | 产线 | `work_instruction`<br>通行叫法 |
+| <span id="work_in_process"></span>WIP | Work in process（也叫 Work in progress） | 在制品 | 已经开始、还没做完的：线上的半成品，或打开着的 PR | 产线 | `work_in_process`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)、[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="wont_fix"></span>Won't Fix | — | 不修 | 问题属实但决定不修，须决策人书面接受风险；不算关闭 | 项目 | `wont_fix`<br>通行叫法 |
+| <span id="work_package"></span>Work package | — | 工作包 | WBS 最底下的一层，能估成本和工期、能派给一个负责人 | 项目 | `work_package`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="workaround"></span>Workaround | — | 权变措施（临时绕行办法） | 事先没准备、出事后临时想的应付办法；它不是对策，要另外记真正的对策 | 项目 | `workaround`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |
+| <span id="working_copy"></span>Working copy | git clone / git worktree | 工作副本 | 代码在硬盘上单独的一份，只给一条线用。两种做法：各自克隆（clone），完全分开；工作树（worktree），几份共用一个 git 库。都只隔开代码，隔不开电脑上别的文件和网络，见[隔离](../../software/how-to/run-a-swarm.md#isolation) | 软件 | `working_copy`<br>通行叫法 |
+| <span id="yield"></span>Yield | — | 良率 | 良品数 ÷ 投入数；先说清算不算返工和来料不良 | 质量 | `yield`<br>通行叫法 |
+| <span id="horizontal_deployment"></span>Yokoten (Horizontal deployment) | Yokoten（也叫 Read-across） | 横向展开 | 一条线的对策，检查并用到其他相同的线和项目上；也叫 read-across，口语说 roll out | 质量 | `horizontal_deployment`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+
+这一页由 `terms/` 里的文件生成，别直接改；怎么加词、改名字，见仓库里的 `CONTRIBUTING.md`。

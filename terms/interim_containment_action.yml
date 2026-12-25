@@ -1,0 +1,13 @@
+id: interim_containment_action
+label: ICA
+en: Interim containment action
+abbr: ICA
+zh: 临时围堵措施
+also_en: [Containment action]
+also_zh: [临时遏制措施]
+category: quality
+status: official
+source: [asq_8d, q1_8d]
+def_zh: 找到根因前先保住客户：隔离、挑选、加检；要证明真的挡得住
+def_en: 'Protects the customer until the root cause is found: hold, sort, add checks; prove that it really stops the defect'
+added: '2026-12-25'

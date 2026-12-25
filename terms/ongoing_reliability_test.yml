@@ -1,0 +1,11 @@
+id: ongoing_reliability_test
+label: ORT
+en: Ongoing reliability test
+abbr: ORT
+zh: 持续可靠性测试
+category: quality
+status: common
+source: [ort_wiki]
+def_zh: 量产期间定期从产线抽几件做可靠性测试，看现在做的有没有变差
+def_en: During mass production, taking a few units from the line at regular times for reliability tests, to see whether what you make now has become worse
+added: '2026-12-25'

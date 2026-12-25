@@ -1,0 +1,9 @@
+id: measurement_correlation
+label: Correlation
+en: Correlation
+zh: 比对
+category: quality
+status: common
+def_zh: 同一批样品在新旧设备或两地各测一次，看结果是否一致
+def_en: Testing the same samples on the old and the new equipment, or at two sites, to see whether the results agree
+added: '2026-12-26'

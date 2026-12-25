@@ -1,0 +1,9 @@
+id: regression_test
+label: Regression test
+en: Regression test
+zh: 回归测试
+category: quality
+status: common
+def_zh: 改动后重测，确认没有带出新问题
+def_en: Testing again after a change to confirm that it has not caused new problems
+added: '2026-12-26'

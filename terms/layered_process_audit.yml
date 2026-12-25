@@ -1,0 +1,12 @@
+id: layered_process_audit
+label: LPA
+en: Layered process audit
+abbr: LPA
+zh: 分层过程审核
+also_zh: [分层审核]
+category: quality
+status: official
+source: [cqi8]
+def_zh: 班组长到厂长，每一层都按各自的频率到线上看同几件事做没做
+def_en: Every level from team leader to plant manager checks the same few points on the line, each at its own frequency
+added: '2026-12-25'

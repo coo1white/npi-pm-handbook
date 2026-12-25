@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/bom.md
-source_sha: 234d6be0a693
+source_sha: 9573fdc13cc2
 ---
 
 # Heron BOM and cost sheet

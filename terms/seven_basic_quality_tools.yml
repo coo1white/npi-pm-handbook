@@ -1,0 +1,13 @@
+id: seven_basic_quality_tools
+label: 7 QC
+en: Seven basic quality tools
+abbr: 7 QC
+zh: 质量七大工具
+also_en: [Seven tools of quality]
+also_zh: [QC 七大手法]
+category: quality
+status: official
+source: [asq]
+def_zh: 鱼骨图、检查表、控制图、直方图、帕累托图、散点图、分层（有的版本用流程图）
+def_en: Fishbone, check sheet, control chart, histogram, Pareto chart, scatter diagram and stratification (some versions use a flowchart)
+added: '2026-12-25'

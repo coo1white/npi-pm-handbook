@@ -1,0 +1,10 @@
+id: deployment_frequency
+label: Deployment frequency
+en: Deployment frequency
+zh: 部署频率
+category: software
+status: official
+source: [dora]
+def_zh: DORA 五项之一（吞吐）：多久把一个新版本交到用户手里一次
+def_en: 'One of the five DORA metrics (throughput): how often a new version reaches users'
+added: '2026-12-25'

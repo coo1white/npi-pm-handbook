@@ -1,0 +1,12 @@
+id: definition_of_done
+label: Definition of done
+en: Definition of done
+abbr: DoD
+zh: 完成标准
+also_en: [Completion criteria]
+category: project
+status: official
+source: [pmi]
+def_zh: 做到什么才算完，写成能回答「是 / 否」的条目；任务卡里要写
+def_en: What must be true before the work counts as finished, written as items that can be answered "yes" or "no"; a task card must have them
+added: '2026-12-25'

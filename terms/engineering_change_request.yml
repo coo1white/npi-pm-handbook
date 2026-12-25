@@ -1,0 +1,12 @@
+id: engineering_change_request
+label: ECR
+en: Engineering change request
+abbr: ECR
+zh: 工程变更申请
+also_zh: [工程变更请求]
+category: line
+status: common
+source: [arena]
+def_zh: 申请改设计或工艺，写明理由和影响；批准后才发 ECN
+def_en: A request to change a design or a process, with the reason and the impact; the ECN is issued only after it is approved
+added: '2026-12-25'

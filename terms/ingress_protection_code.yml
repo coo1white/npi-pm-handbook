@@ -1,0 +1,13 @@
+id: ingress_protection_code
+label: IP
+en: IP Code
+abbr: IP
+zh: 外壳防护等级
+also_en: [Ingress protection, Degrees of protection]
+also_zh: [防护等级]
+category: quality
+status: official
+source: [iec60529]
+def_zh: IP 后两位数字：第一位防尘，第二位防水，如 IP67
+def_en: 'Two digits after IP: the first for dust, the second for water, such as IP67'
+added: '2026-12-25'

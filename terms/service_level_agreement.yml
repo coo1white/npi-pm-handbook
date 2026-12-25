@@ -1,0 +1,11 @@
+id: service_level_agreement
+label: SLA
+en: Service level agreement
+abbr: SLA
+zh: 服务水平协议
+category: supply
+status: official
+source: [asq]
+def_zh: 写明多久响应、多久修好、没做到怎么办，如设备商的售后
+def_en: Says how fast to respond, how fast to repair and what happens if it is missed, such as an equipment maker's support
+added: '2026-12-25'

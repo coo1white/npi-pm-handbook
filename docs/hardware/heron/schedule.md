@@ -22,7 +22,7 @@
 
 ## 2. 里程碑
 
-全部节点的日期见[立项书](charter.md)第 7 节，过门条件见第 8 节。
+全部节点的日期见[项目章程](charter.md)第 7 节，过门条件见第 8 节。
 
 - EVT、DVT、PVT（Engineering / Design Verification Test，Production Validation Test）：工程验证、设计验证、生产验证。
 - PVT1 是第一次试产；没达标，在补跑窗口再做，叫 PVT2。

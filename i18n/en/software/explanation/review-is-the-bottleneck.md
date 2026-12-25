@@ -45,7 +45,7 @@ The cost of a backlog is not only "slow":
 
 - **PRs go stale.** The main branch keeps changing. The longer a PR waits, the more likely it is to conflict, and to need changes and another round of testing.
 - **Review quality drops.** When the backlog grows, people start to skim and click merge. At that point there is no check left besides CI (continuous integration).
-- **WIP (work in progress) hides problems.** 50 open PRs look busy, but not one of them has been delivered to a user.
+- **WIP (work in process) hides problems.** 50 open PRs look busy, but not one of them has been delivered to a user.
 
 ## What public data says
 

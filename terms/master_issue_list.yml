@@ -1,0 +1,15 @@
+id: master_issue_list
+label: MIL
+en: Master issue list
+abbr: MIL
+zh: 问题清单
+also_en: [Open issue list]
+also_zh: [问题总清单]
+category: project
+status: common
+source: [embedded_mil]
+def_zh: 项目里所有问题的一张总表，一条一个负责人、一个日期，跟到关闭。也叫 Open Issue List；和美军标 MIL-STD 无关
+def_en: The one table of all issues on the project, with one owner and one date each, tracked until they close. Also called an Open Issue List; it has nothing to do with the US military standards (MIL-STD)
+note_zh: 电子制造的通行叫法；PMI 的正式名称是 issue log（问题日志）。
+note_en: Common in electronics manufacturing; the PMI name is issue log.
+added: '2026-12-25'

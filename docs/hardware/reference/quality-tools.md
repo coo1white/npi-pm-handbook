@@ -9,15 +9,15 @@
 | 工具 | 回答的问题 | 一句话 |
 |---|---|---|
 | APQP（先期产品质量策划） | 从立项到量产后的改进，质量工作按什么顺序做？ | 整套框架，把下面几样串起来 |
-| FMEA（失效模式与影响分析） | 哪里可能出错？多严重？怎么预防和探测？ | DFMEA 看设计，PFMEA 看制程 |
-| Control Plan（控制计划） | 要控的产品特性和过程特性怎么控、怎么测、多久测一次、失控怎么办？ | PFMEA 的落地。关键特性单独标出来，重点控 |
+| FMEA（失效模式与影响分析） | 哪里可能出错？多严重？怎么预防和探测？ | DFMEA 看设计，PFMEA 看过程（制程） |
+| Control Plan（[控制计划](../../core/reference/glossary.md#control_plan)） | 要控的产品特性和过程特性怎么控、怎么测、多久测一次、失控怎么办？ | PFMEA 的落地。[特殊特性](../../core/reference/glossary.md#special_characteristic)单独标出来，重点控 |
 | MSA（测量系统分析） | 量具测出来的数能不能信？ | 常用 GR&R |
 | SPC（统计过程控制） | 过程稳不稳、能力够不够？ | 控制图 + 过程能力指数（Cpk / Ppk） |
 | PPAP（生产件批准程序） | 怎么向客户证明量产过程准备好了？ | 按客户要的等级（Level 1–5）提交证据，每级交什么见[下面的表](#ppap-levels) |
 
 三者联动：**PFMEA 识别风险 → Control Plan 规定控制方法 → SOP 写给作业员执行**。改了一个，另外两个都要查一遍，该改的一起改。
 
-控制计划不是写一次就完。常见做法是跟着阶段更新：**样件 → 试生产 → 量产**，每一版的检查项和频率不同。量产初期，客户常要求加一段加严控制（Safe Launch）：多测、多检。开始之前就写明看哪些数据、跑多少天或多少件没问题可以退出，不然容易一直加严下去。[^cp]
+控制计划不是写一次就完。常见做法是跟着阶段更新：**样件 → 试生产 → 量产**（prototype → pre-launch → production），每一版的检查项和频率不同。量产初期，客户常要求加一段加严控制，叫[安全投产](../../core/reference/glossary.md#safe_launch)（Safe Launch）：多测、多检。开始之前就写明看哪些数据、跑多少天或多少件没问题可以退出，不然容易一直加严下去。[^cp]
 
 ### PPAP 各等级交什么 {#ppap-levels}
 
@@ -63,7 +63,7 @@
 - 控制限通常是中心线 ± 3σ。这里的 σ 是图上那个统计量的，不是单件的：每组 5 件时，均值的 σ 约等于单件 σ ÷ √5。[^limits] 不要为了早点报警手工收窄，只能按新的稳定数据重算。
 - **判异规则先定好，再看图**。各家点数不同：连续在中心线同一侧，有的 7 点报警，有的 8 点、9 点。规则加得越多，误报越多。和客户选定用哪几条，写进控制计划。[^rules]
 - **离群点不能因为难看就删**。先查原因：实物还在就重量，再查量测记录、机台和物料。查实是量错或记错，才能更正，并写明改了哪个数、依据是什么；查不出原因，就当它是过程真实的波动，留在数据里。补量几件换掉它、重测几遍挑最好看的一份，都等于删数据。完整条件见[数据怎么交才算如实](../../core/how-to/write-faca.md#honest-data)。
-- 常见要求（经验值）：Cpk ≥ 1.33，关键特性 ≥ 1.67。1.67 用在哪里各家不同[^cap]，以客户写明的为准。见[指标速查](metrics.md)。
+- 常见要求（经验值）：Cpk ≥ 1.33，特殊特性 ≥ 1.67。1.67 用在哪里各家不同[^cap]，以客户写明的为准。见[指标速查](metrics.md)。
 
 **同样叫 Cpk，新旧手册算法不同。** 组内变差只看同一组里几件之间的差别；总变差把所有件放在一起算，换批、换班带来的差别也在里面。
 
@@ -98,7 +98,7 @@
 
 注意，光看控制图不会报警：平均值的控制限是 0.602 ± 0.577 × 0.031，即 0.584–0.620，五组都在里面。
 
-25 件只够演示算法。新版对初期过程研究的要求是至少 25 组、共 125 件。[^spc-qd]
+25 件只够演示算法。新版对初始过程研究的要求是至少 25 组、共 125 件。[^spc-qd]
 
 ## MSA
 
@@ -210,17 +210,17 @@ GR&R 只看**重复测、换人测时数字散不散**。整体偏了一截，�
 
 | 工具 | 什么时候用 |
 |---|---|
-| 柏拉图（Pareto） | 不良类型很多，先找占大头的前几项 |
+| 帕累托图（Pareto，也叫柏拉图） | 不良类型很多，先找占大头的前几项 |
 | 鱼骨图（石川图） | 按 5M1E（人、机、料、法、测、环）列可能原因；不单列测量时叫 4M1E |
-| 5 Why | 从现象一层层追到系统原因 |
+| 5 Whys | 从现象一层层追到系统原因 |
 | 对比分析（is / is not） | 好的和坏的有什么不同：班次、批次、机台、时间 |
 | DOE（实验设计） | 多个因素可能有交互，用较少的实验找出关键因素，见 [2×2 算例](worked-examples.md#doe-2x2) |
 | 8D | 客诉或重大问题的完整处理流程，见 [写一份 FACA 报告](../../core/how-to/write-faca.md) |
 
 ### 什么时候不该用 { #when-not }
 
-- **5 Why：几个原因同时起作用时，别只用它。** 它一次只追一条线，换一组人问，答案可能就不同。[^why] 先用鱼骨图把可能原因列全，再对每条有证据的线各问一遍。每个「为什么」都要有数据或实物，追到「员工粗心」就停，等于没追完。
-- **is / is not：找不到「好的」来比时，别用。** 新线从第一天起每台、每班都是 92%，就没有差别可比，改用柏拉图分类。「不是」那一栏没去现场查、只凭印象填，得出的差别也不可信。
+- **5 Whys：几个原因同时起作用时，别只用它。** 它一次只追一条线，换一组人问，答案可能就不同。[^why] 先用鱼骨图把可能原因列全，再对每条有证据的线各问一遍。每个「为什么」都要有数据或实物，追到「员工粗心」就停，等于没追完。
+- **is / is not：找不到「好的」来比时，别用。** 新线从第一天起每台、每班都是 92%，就没有差别可比，改用帕累托图分类。「不是」那一栏没去现场查、只凭印象填，得出的差别也不可信。
 - **DOE：三种情况先别做。** 量具没过 GR&R；过程还在漂；原因已经清楚，改一处就能验证。前两种会把噪声当成因素的效果[^doe]，第三种是浪费料和机时。上面扭力的例子，先换一盒螺丝对比就够了。
 
 ## 自测
@@ -241,7 +241,7 @@ GR&R 只看**重复测、换人测时数字散不散**。整体偏了一截，�
 [^rules]: 8 点见 [NIST 手册 6.3.2](https://itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm)：过程没变时，只看 3σ 平均约 371 点误报一次，再加另外三条规则就变成约 92 点一次；9 点见 [Minitab 帮助页](https://support.minitab.com/minitab/help-and-how-to/quality-and-process-improvement/control-charts/supporting-topics/basics/using-tests-for-special-causes/)；7 点见下面征求意见稿第 7.5 节。2026-12-22 查看。
 [^cap]: 两份公开的供应商手册就不同。[一份](https://vault.enerpac.com/m/1292da057532182f/original/Enerpac_Supplier_PPAP_Manual.pdf)：安全特性 1.67，其余 1.33，Cpk、Ppk 都行。[另一份](https://www.prestolite.com/wp-content/uploads/2024/01/Prestolite-Supplier-PPAP-Handbook-Rev-D.pdf)：量产前的首次研究 1.67，量产后看 Ppk ≥ 1.33。
 [^spc]: [AIAG-VDA SPC 征求意见稿](https://vda-qmc.de/wp-content/uploads/2026/01/AIAG-VDA-SPC-Yellow-Volume.pdf)：7.2 节（Cpk 和 Ppk 用同一公式，区别是过程稳不稳）、7.8.2.5 节（Cwk，以及 AIAG 第 2 版把它叫 Cpk）。手册 2026 年 7 月发布，见 [VDA 新闻稿](https://www.vda.de/en/press/press-releases/2026/230701_PM_International_cooperation_for_enhanced_quality_VDA_and_AIAG_publish_joint_standard)。
-[^spc-qd]: [Quality Digest：A Capability Index Has to Be Earned](https://www.qualitydigest.com/inside/improvement-tools-article/capability-index-has-be-earned-121026.html)，评介已发布的 AIAG-VDA 手册：现在的 Cpk 相当于第 2 版的 Ppk 再加上「过程稳定」；第 2 版的 Cpk 现在叫 Cwk，只做诊断；初期过程研究（Pp / Ppk）至少 25 组、125 件。
+[^spc-qd]: [Quality Digest：A Capability Index Has to Be Earned](https://www.qualitydigest.com/inside/improvement-tools-article/capability-index-has-be-earned-121026.html)，评介已发布的 AIAG-VDA 手册：现在的 Cpk 相当于第 2 版的 Ppk 再加上「过程稳定」；第 2 版的 Cpk 现在叫 Cwk，只做诊断；初始过程研究（Pp / Ppk）至少 25 组、125 件。
 [^five]: NIST/SEMATECH 手册列的是重复性、再现性、稳定性、偏倚四样，见 [2.4.1](https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc41.htm)；线性算偏倚的一种来源，见 [2.4.5](https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc45.htm)，这里单列一行。标准件的个数和测法见 [2.4.5.2 线性](https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc452.htm)、[2.4.5.3 漂移](https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc453.htm)。
 [^grr]: 10% / 30%、方差贡献的 1% / 9% 和 ndc ≥ 5 见 [Minitab：Is my measurement system acceptable?](https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/supporting-topics/gage-r-r-and-wheeler-s-emp-studies/is-my-measurement-system-acceptable/)；判定线不能单独用，见 [SPC for Excel 引用的 AIAG 说明](https://www.spcforexcel.com/knowledge/measurement-systems-analysis/acceptance-criteria-for-MSA)。
 [^fai]: 没读到 AS9102 原文（付费），按[洛克希德·马丁给供应商的 FAI 说明（2022-07）](https://www.lockheedmartin.com/content/dam/lockheed-martin/eo/documents/suppliers/rms/rms-quality-fai-July-2022.pdf)转述，它引的是 AS9102 第 4.6 节。

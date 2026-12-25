@@ -1,0 +1,11 @@
+id: automated_x_ray_inspection
+label: AXI
+en: Automated X-ray inspection
+abbr: AXI
+zh: 自动 X 光检测
+category: quality
+status: official
+source: [ipc7095]
+def_zh: 看藏在芯片底下的焊点；抽检、只从正上方看都容易漏，见[SMT 与测试站速查](hardware/reference/smt-inspection.md)
+def_en: Checks solder joints hidden under the chip; checking only samples, or only from straight above, misses defects easily; see [SMT and test stations quick reference](hardware/reference/smt-inspection.md)
+added: '2026-12-25'

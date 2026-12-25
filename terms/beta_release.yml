@@ -1,0 +1,11 @@
+id: beta_release
+label: Beta
+en: Beta
+zh: 外部试用版
+also_en: [Beta testing]
+category: software
+status: official
+source: [istqb]
+def_zh: 给一批外部用户试用，看换了机器和用法还稳不稳；对应硬件 DVT
+def_en: A version for a group of external users, to see whether it stays stable on other machines and with other ways of working; it matches DVT in hardware
+added: '2026-12-25'

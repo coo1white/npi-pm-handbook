@@ -1,0 +1,11 @@
+id: process_audit
+label: Process audit
+en: Process audit
+zh: 过程审核
+also_zh: [制程审核]
+category: quality
+status: official
+source: [vda63]
+def_zh: 查一条线、一道工序是不是照规定做；德系客户常用 VDA 6.3 打分
+def_en: Checks whether a line or a process is run the way it was defined; German customers often score it with VDA 6.3
+added: '2026-12-25'
