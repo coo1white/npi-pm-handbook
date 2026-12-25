@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/01-kickoff.md
-source_sha: bd8699b85c22
+source_sha: b2548d0401fb
 ---
 
 # 1. Kickoff and requirements
@@ -17,16 +17,16 @@ Customer A's equipment engineer sent an ERS (equipment requirement specification
 2. **Set the acceptance criteria**: Is UPH calculated from the theoretical CT (cycle time), or measured in a continuous 4-hour run? Does yield count defects from incoming material? How many samples for Cpk (process capability index)? **If these are not written down at kickoff, there will be an argument at acceptance.** Put the answers in the "How to verify" column of the line-by-line reply.
 3. **Internal kickoff meeting**: get mechanical, controls, vision, process, purchasing and quality aligned. Make clear each person's deliverables and their first milestone. The [kickoff meeting with the customer](../../english/kickoff-meeting.md) is a separate one, also in week 1.
 4. **Set up the basic project files**: the project master schedule (milestone level), the [MIL](../../core/reference/templates/mil.md) (master issue list), the contact list, the RACI (for each task: who does it, who has the final say, who to ask first, who to tell afterward), and the [weekly report template](../../core/reference/templates/weekly-report.md).
-5. **Register risks**: make the first version of the risk list. It must include at least technical risks (new processes, accuracy at its limit), delivery risks (long-lead parts), and commercial risks (payment milestones). To write and score them, borrow the steps and the scoring table from the [mass-production risk report](../../core/how-to/mass-production-risk-report.md).
+5. **Register risks**: make the first version of the risk register. It must include at least technical risks (new processes, accuracy at its limit), delivery risks (long-lead parts), and commercial risks (payment milestones). To write and score them, borrow the steps and the scoring table from the [mass-production risk report](../../core/how-to/mass-production-risk-report.md).
 
 ## Deliverables
 
 - [ ] Line-by-line reply to the ERS (Compliance Matrix: for each line, write "comply / partially comply / do not comply + explanation + how to verify"); see the [template and filled-in example](../reference/templates/compliance-matrix.md)
 - [ ] Q&A list and the customer's replies; see the [template and filled-in example](../reference/templates/qa-list.md)
-- [ ] Draft acceptance criteria (definitions and test methods for UPH, yield, Cpk, GR&R (gauge repeatability & reproducibility) and OEE (overall equipment effectiveness))
+- [ ] Draft acceptance criteria (definitions and test methods for UPH, yield, Cpk, GR&R (gage repeatability and reproducibility) and OEE (overall equipment effectiveness))
 - [ ] Project master schedule v0.1 (see [Build a project schedule](../../core/how-to/build-schedule.md))
 - [ ] Project organization and RACI
-- [ ] Risk list v0.1
+- [ ] Risk register v0.1
 
 ## Where it most often goes wrong
 
@@ -40,4 +40,4 @@ Customer A's equipment engineer sent an ERS (equipment requirement specification
 
 1. What goes into each row of the ERS Compliance Matrix?
 2. Why must the UPH test method be set at kickoff? Give one example of what goes wrong if it is not.
-3. What three kinds of risk must the first version of the risk list cover, at a minimum?
+3. What three kinds of risk must the first version of the risk register cover, at a minimum?

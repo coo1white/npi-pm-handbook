@@ -5,7 +5,7 @@
 ## 步骤
 
 1. **建预算基线**：报价时的成本拆解表就是基线，至少拆成五块：材料（标准件、加工件、外购模组）、设计人工、装配调试人工、现场（差旅、住宿、驻场人天、签证）、其他（运输、包装、认证、备件、质保预留）。每块大概占多少，见[成本结构](../explanation/cost-structure.md)。风险预留（返工、汇率、未知问题）单独列，动用时记下用在哪。客户付钱的变更，预算跟着调；没收到钱的变更不调，让超支露出来。
-2. **每两周重算完工预估成本（EAC, Estimate at Completion）**：实际发生 + 预计还要花，和预算对比。算法见[下文](#eac)。
+2. **每两周重算[完工估算](../../core/reference/glossary.md#estimate_at_completion)（EAC, Estimate at Completion）**：实际发生 + 预计还要花，和预算对比。算法见[下文](#eac)。
 3. **找偏差最大的三项**：分析原因：设计变更？返工？驻场超期？
 4. **找降本机会**（见[降本手段](#ways)），每条估算金额和对交付 / 质量的影响。
 5. **决策和落地**：影响客户的（如改方案）要客户同意；内部的由 PM 和部门负责人定。
@@ -18,7 +18,7 @@
 | BAC（Budget at Completion） | 完工预算 | 原来打算总共花多少 |
 | AC（Actual Cost） | 实际成本 | 到今天已经花了多少 |
 | ETC（Estimate to Complete） | 完工尚需估算 | 从今天到做完**还要**花多少 |
-| EAC（Estimate at Completion） | 完工预估成本 | 做完**总共**要花多少 = AC + ETC |
+| EAC（Estimate at Completion） | 完工估算 | 做完**总共**要花多少 = AC + ETC |
 | VAC（Variance at Completion） | 完工偏差 | BAC − EAC，**负数是超支** |
 
 ### 算例：Falcon 线爬坡第 3 周

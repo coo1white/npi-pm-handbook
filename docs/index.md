@@ -75,7 +75,7 @@ hide:
 <ol class="hb-stages" role="list">
   <li><a class="hb-stage" style="--i:0" href="hardware/tutorial/01-kickoff/"><em>STEP 1</em><b>立项与需求</b><span>RFQ、可行性、报价</span></a></li>
   <li><a class="hb-stage" style="--i:1" href="hardware/tutorial/02-design-review/"><em>STEP 2</em><b>方案与 DFM</b><span>设计评审、可制造性</span></a></li>
-  <li><a class="hb-stage" style="--i:2" href="hardware/tutorial/03-build-fat/"><em>STEP 3</em><b>制造与 FAT</b><span>调试、厂内预验收</span></a></li>
+  <li><a class="hb-stage" style="--i:2" href="hardware/tutorial/03-build-fat/"><em>STEP 3</em><b>制造与 FAT</b><span>调试、出厂验收</span></a></li>
   <li><a class="hb-stage" style="--i:3" href="hardware/tutorial/04-install-sat/"><em>STEP 4</em><b>架线与 SAT</b><span>出货、现场验收</span></a></li>
   <li><a class="hb-stage" style="--i:4" href="hardware/tutorial/05-trial-run/"><em>STEP 5</em><b>试产验证</b><span>跟客户 build 节奏</span></a></li>
   <li><a class="hb-stage" style="--i:4" href="hardware/tutorial/06-ramp/"><em>STEP 6</em><b>量产爬坡</b><span>良率、OEE 攻坚</span></a></li>

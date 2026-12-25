@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/schedule.md
-source_sha: 19bddcf27670
+source_sha: 68f3d0dec2ad
 ---
 
 # Heron project schedule

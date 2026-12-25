@@ -33,7 +33,7 @@
 | 首样、首件 | 新模具打出的第一批件；开线前或换模后先量的几件 |
 | ST1 到 ST7 | 7 个工站：装密封圈、装电路板和电池、合壳锁螺丝、气密、功能、贴标签和外观、包装 |
 | GR&R、Ppk | 量具误差占公差多少，越小越好；尺寸离规格线多远，越大越好 |
-| 编号 | MIL- 问题，ECN- 变更，DFM- 开模前的意见，SC 关键特性，DF- 设计失效，PF- 制程失效 |
+| 编号 | MIL- 问题，ECN- 变更，DFM- 开模前的意见，SC 特殊特性，DF- 设计失效，PF- 过程失效 |
 
 ## 文件目录
 
@@ -41,7 +41,7 @@
 
 | 文件 | 写于哪天 | 回答什么问题 | 谁签 |
 |---|---|---|---|
-| [立项书](charter.md) | 01-05 | 为什么做，做到什么算成，花多少钱，什么时候交 | 项目发起人；B 客户代表确认 |
+| [项目章程](charter.md) | 01-05 | 为什么做，做到什么算成，花多少钱，什么时候交 | 项目发起人；B 客户代表确认 |
 | [项目计划](schedule.md) | 01-09，05-22 重排，09-04 补记 | 每个任务哪天做，晚了影响什么 | 项目发起人；B 客户代表确认里程碑 |
 | [DFM 检讨报告](dfm.md) | 01-23，09-04 补记 | 开模前哪里要改，不改的风险谁担 | B 客户代表 |
 | [项目周报](weekly-reports.md) | 05-08 到 08-21，选 5 期 | 现在是绿、黄还是红，要谁帮忙 | 不用签 |
@@ -54,7 +54,7 @@
 | [物料清单（BOM）和成本表](bom.md) | 08-28，D 版 | 用哪些料，一件多少钱，多少件回本 | 项目发起人 |
 | [变更记录（ECN）](ecn.md) | 08-28，交接版 | 改过什么，花了多少，从哪一件起是新的 | 项目发起人 |
 | [问题清单（MIL）](mil.md) | 08-28，交接版 | 出过哪些问题，凭什么算关了 | 品质工程师核证据，生产主管接收 |
-| [制程 FMEA（PFMEA）](pfmea.md) | 08-28，D 版 | 每个工站可能怎么出错，靠什么防 | 品质工程师、项目经理 |
+| [过程 FMEA（PFMEA）](pfmea.md) | 08-28，D 版 | 每个工站可能怎么出错，靠什么防 | 品质工程师、项目经理 |
 | [控制计划](control-plan.md) | 08-28，1.3 版 | 每站控什么，超了怎么办 | 项目经理 |
 | [量产爬坡和交接报告](ramp-handover.md) | 08-28 | 能不能交给生产，还剩什么没做完 | 生产主管 |
 | [复盘](retro.md) | 09-04 | 答应的做到多少，下次改哪几份文件 | 项目发起人 |
@@ -63,7 +63,7 @@ BOM、变更记录、问题清单、PFMEA、控制计划放的是交接那天的
 
 ## 按你想学的来读
 
-- **看项目怎么走：** [立项书](charter.md) → [项目计划](schedule.md) → [DFM](dfm.md) → [DVT](dvt-report.md) → [试产](trial-report.md) → [PPAP](ppap.md) → [交接](ramp-handover.md) → [复盘](retro.md)。
+- **看项目怎么走：** [项目章程](charter.md) → [项目计划](schedule.md) → [DFM](dfm.md) → [DVT](dvt-report.md) → [试产](trial-report.md) → [PPAP](ppap.md) → [交接](ramp-handover.md) → [复盘](retro.md)。
 - **看一个问题怎么处理，** 跟着第一次试产漏气 27 件走：[周报](weekly-reports.md) W23 → [问题清单](mil.md) MIL-013 → [漏气 FACA](faca-leak.md) → [量具和能力](msa-capability.md) → [变更](ecn.md) ECN-003 → [试产](trial-report.md)。
 - **看质量文件怎么咬合，** 盯住密封槽深度 SC1：[DFMEA](dfmea.md) → [PFMEA](pfmea.md) → [控制计划](control-plan.md) → [量具和能力](msa-capability.md) → [PPAP](ppap.md)。
 
@@ -74,8 +74,8 @@ BOM、变更记录、问题清单、PFMEA、控制计划放的是交接那天的
 ```mermaid
 flowchart TD
   accTitle: Heron 各份文件谁引用谁
-  accDescr: 箭头从被引用的文件指向用到它的文件。立项书到项目计划和交接报告，计划和问题清单到周报。DFM 到 DFMEA 和 DVT，DVT 到 DFMEA、试产和 PPAP。试产、问题清单、测量报告到漏气 FACA，FACA 到变更和 PFMEA。变更到 BOM 和 PPAP。DFMEA 到 PFMEA，PFMEA 和测量报告到控制计划，控制计划和试产到 PPAP。PPAP 到交接报告，最后到复盘
-  charter["立项书"] --> schedule["项目计划"]
+  accDescr: 箭头从被引用的文件指向用到它的文件。项目章程到项目计划和交接报告，计划和问题清单到周报。DFM 到 DFMEA 和 DVT，DVT 到 DFMEA、试产和 PPAP。试产、问题清单、测量报告到漏气 FACA，FACA 到变更和 PFMEA。变更到 BOM 和 PPAP。DFMEA 到 PFMEA，PFMEA 和测量报告到控制计划，控制计划和试产到 PPAP。PPAP 到交接报告，最后到复盘
+  charter["项目章程"] --> schedule["项目计划"]
   schedule --> weekly["周报"]
   dfm["DFM 报告"] --> dvt["DVT 报告"]
   dfm --> dfmea["DFMEA"]

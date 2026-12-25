@@ -1,6 +1,6 @@
 ---
 source: core/how-to/mass-production-risk-report.md
-source_sha: c1cb9acaf877
+source_sha: d4820c31a639
 ---
 
 # Write a mass-production risk report

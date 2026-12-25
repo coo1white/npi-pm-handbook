@@ -92,7 +92,7 @@ n = ln(1 − confidence level) ÷ ln(1 − upper limit of the escape rate), roun
 |---|---|---|
 | Cpk (Process Capability Index) | How well the process stays within specification, taking into account how far it is off center. Cpk = min(USL − μ, μ − LSL) ÷ 3σ | ≥ 1.33; key dimensions ≥ 1.67 |
 | Cpk sample size | The smaller the sample, the less accurate the calculated Cpk | Commonly ≥ 30 parts; the customer may ask for 50 or 125; the NIST handbook suggests ≥ 100 in general for capability studies[^cpk] |
-| GR&R (Gauge Repeatability & Reproducibility) | Variation of the measurement system itself, as a share of the **tolerance** or of the **total variation**; the report must state which one | < 10% acceptable; 10–30% depends on the case; > 30% not acceptable |
+| GR&R (Gage Repeatability and Reproducibility) | Variation of the measurement system itself, as a share of the **tolerance** or of the **total variation**; the report must state which one | < 10% acceptable; 10–30% depends on the case; > 30% not acceptable |
 | MTBF (Mean Time Between Failures) | Total running time ÷ number of failures, for equipment that is repaired and used again[^mtbf] | Agreed in the contract; state which stops count as failures, and whether repair time is included |
 | MTTR (Mean Time To Repair) | Total downtime from failures ÷ number of failures, counted from the stop until production restarts | Agreed in the contract |
 

@@ -6,6 +6,6 @@ category: quality
 status: official
 source: [iatf, aiag, asq]
 source_zh: [iatf_zh]
-def_zh: 每个关键特性怎么控、怎么测、多久测一次、失控怎么办
-def_en: 'For each key characteristic: how it is controlled, how it is measured, how often, and what to do when it goes out of control'
+def_zh: 每个要控的产品特性和过程特性怎么控、怎么测、多久测一次、失控怎么办
+def_en: 'For each product and process characteristic to be controlled: how it is controlled, how it is measured, how often, and what to do when it goes out of control'
 added: '2026-12-25'

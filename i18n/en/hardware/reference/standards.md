@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/standards.md
-source_sha: c99b3d0902c2
+source_sha: 2cc6d43d7f49
 ---
 
 # Industry standards quick reference
@@ -23,7 +23,7 @@ In June 2025 the association IPC changed its name to Global Electronics Associat
 | IPC-A-610 | Acceptability of electronic assemblies: whether solder joints and component mounting are acceptable, in Class 1/2/3 | Revision J (2024) | Judging SMT / through-hole defects; aligning judgment criteria with the customer |
 | J-STD-001 | Requirements for soldered electrical and electronic assemblies (materials, process, acceptance criteria) | Revision J (2024) | Soldering process specifications; customer complaints about soldering |
 | IPC-7711/7721 | How to rework, modify and repair electronic assemblies | Revision D (2024) | How to write the repair process |
-| IPC-7095 | Design and assembly process guidance for BGAs | Revision E (2024) | BGA voids, head-in-pillow (HiP) and similar problems |
+| IPC-7095 | Design and assembly process guidance for BGAs | Revision E (2024) | BGA voids, head-on-pillow (HoP, also called HiP) and similar problems |
 | IPC-7525 | Stencil design guidelines | Revision C (2021) | Insufficient solder, bridging, stencil aperture design |
 | IPC-6012 | Qualification and performance specification for rigid PCBs | Revision F (2023)[^6012] | Incoming PCBs, quality of high-speed boards |
 | IPC/WHMA-A-620 | Requirements and acceptance for cable and wire harness assemblies | Revision F (2025) | Cables, wire harnesses, wiring of the complete machine |
@@ -66,7 +66,7 @@ Both apply to parts that withstand at least 100 V HBM (Human Body Model) and 200
 | AIAG PPAP | Production Part Approval Process | 4th edition (2nd printing, 2009) | Submitting evidence to the customer that mass production is ready |
 | AIAG-VDA FMEA | Failure Mode and Effects Analysis (the 2019 edition ranks by AP, Action Priority, instead of RPN, Risk Priority Number) | 1st edition (2019), 2nd printing 2022 | DFMEA / PFMEA (design / process FMEA) |
 | AIAG SPC | Statistical Process Control | 1st edition by AIAG and VDA together (2026-07) | Control charts, Cpk (process capability index) |
-| AIAG MSA | Measurement System Analysis | 4th edition (2010) | GR&R (gauge repeatability & reproducibility), gauge capability |
+| AIAG MSA | Measurement System Analysis | 4th edition (2010) | GR&R (gage repeatability and reproducibility), gauge capability |
 | ANSI/ASQ Z1.4 | Sampling procedures for inspection by attributes (AQL sampling tables), US standard | 2003 edition, reaffirmed in 2018 (still valid)[^z14] | IQC and OQC sampling (incoming and outgoing quality control) |
 | ISO 2859-1 | Sampling procedures for inspection by attributes (AQL sampling tables), international standard | 3rd edition (2026-01) | When the customer's drawing or inspection agreement names ISO sampling |
 | 8D | Eight Disciplines problem solving (it started in the automotive industry; there is no single official standard number) | None | Customer complaints, major quality problems |

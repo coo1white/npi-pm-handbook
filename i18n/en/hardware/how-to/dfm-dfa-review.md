@@ -109,7 +109,7 @@ Work on the largest item first. The Falcon line has two options:
 When you write the conclusion into the DFM report, state which method you used and why it may be used.
 
 !!! note "Not every tolerance needs a stack-up"
-    A glue bead width of 0.3 ± 0.05 mm is the tolerance of one dimension by itself. No parts add up here. What matters is Cpk (whether the glue width has enough process capability) and GR&R (gauge repeatability & reproducibility: how much the readings scatter when the camera measures again, or when someone else measures). See the [metrics quick reference](../reference/metrics.md).
+    A glue bead width of 0.3 ± 0.05 mm is the tolerance of one dimension by itself. No parts add up here. What matters is Cpk (whether the glue width has enough process capability) and GR&R (gage repeatability and reproducibility: how much the readings scatter when the camera measures again, or when someone else measures). See the [metrics quick reference](../reference/metrics.md).
 
 ## Check yourself
 

@@ -46,7 +46,8 @@ def read(path: pathlib.Path) -> str:
 
 
 def norm(name: str) -> str:
-    return " ".join(re.sub(r"[*`_-]", " ", name).casefold().split())
+    name = " ".join(re.sub(r"[*`_-]", " ", name).casefold().split())
+    return re.sub(r"(?<=\w{3})(?<![sui])s$", "", name)  # 复数，和 check_glossary.py 一样
 
 
 def load() -> tuple[dict[str, dict], dict[str, dict], list[str]]:
@@ -204,8 +205,11 @@ def old_names(terms: dict[str, dict]) -> int:
     for path in content() + questions:
         for n, line in enumerate(read(path).splitlines(), 1):
             for t in terms.values():
+                line_now = line
+                for name in names(t):  # 「物料评审委员会」里有「物料评审」，不算旧名字
+                    line_now = line_now.replace(name, "\0")
                 for w in t.get("was", []):
-                    if (w in line) if re.search("[\u4e00-\u9fff]", w) else re.search(rf"(?<![\w-]){re.escape(w)}(?![\w-])", line):
+                    if (w in line_now) if re.search("[\u4e00-\u9fff]", w) else re.search(rf"(?<![\w-]){re.escape(w)}(?![\w-])", line_now):
                         print(f"{path.relative_to(ROOT).as_posix()}:{n}: 「{w}」现在叫「{t['zh'] if re.search('[\u4e00-\u9fff]', w) else t['en']}」（{t['id']}）")
                         count += 1
     print(f"正文里旧名字 {count} 处。")

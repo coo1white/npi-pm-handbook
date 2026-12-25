@@ -1,6 +1,6 @@
 ---
 source: english/customer-change-request.md
-source_sha: c3f0edf33b47
+source_sha: 54ea1635cdd2
 description: "English for when the customer asks for \"one small feature\": respond on the spot, report the impact with two options, and use change control."
 ---
 

@@ -11,7 +11,7 @@
 | 模板 | 用于 | 对应指南 |
 |---|---|---|
 | [MIL 问题清单](mil.md) | 所有问题的主账本；有现成 Excel 可下载，附填好的例子 | [开 MIL 会](../../how-to/run-mil.md) |
-| [变更申请](change-request.md) | 改范围、需求、设计、日期、验收标准，附变更日志和软硬件各一张填好的例子 | [管好一次变更](../../how-to/change-control.md) |
+| [变更请求](change-request.md) | 改范围、需求、设计、日期、验收标准，附变更日志和软硬件各一张填好的例子 | [管好一次变更](../../how-to/change-control.md) |
 | [FACA 报告](faca.md) | 给客户的失效分析，附整份填好的例子 | [写 FACA](../../how-to/write-faca.md) |
 | [项目计划表](schedule.md) | 算最早 / 最晚日期、浮动和偏差；有现成 Excel 可下载，附填好的例子 | [排进度计划](../../how-to/build-schedule.md) |
 | [项目周报](weekly-report.md) | 每周向客户和管理层汇报；红黄绿怎么判，附英文客户版例子 | [排进度计划](../../how-to/build-schedule.md) |

@@ -10,7 +10,7 @@
 
 | 英文缩写 | 英文全称 | 中文 | 一句话解释 | 分类 | 编号和出处 |
 |---|---|---|---|---|---|
-| <span id="five_whys"></span>5 Whys | —（也叫 Five whys；5 Why） | 五个为什么 | 连续问为什么，直到能用系统对策管住的那一层；不一定正好五次 | 质量 | `five_whys`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="five_whys"></span>5 Whys | —（也叫 Five whys） | 五个为什么 | 连续问为什么，直到能用系统对策管住的那一层；不一定正好五次 | 质量 | `five_whys`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
 | <span id="five_s"></span>5S | —（也叫 Five S's） | 5S（整理、整顿、清扫、清洁、素养） | 整理、整顿、清扫、清洁、素养：让少了什么、放错什么一眼看得出 | 产线 | `five_s`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
 | <span id="five_w_two_h"></span>5W2H | What / When / Where / Who / Why / How / How many | 5W2H 描述法 | 把问题说清楚的七问：什么、何时、哪里、谁、为什么算问题、怎么发现、多少 | 质量 | `five_w_two_h`<br>通行叫法 |
 | <span id="seven_basic_quality_tools"></span>7 QC | Seven basic quality tools（也叫 Seven tools of quality） | 质量七大工具（QC 七大手法） | 鱼骨图、检查表、控制图、直方图、帕累托图、散点图、分层（有的版本用流程图） | 质量 | `seven_basic_quality_tools`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
@@ -80,7 +80,7 @@
 | <span id="contingency_reserve"></span>Contingency reserve | — | 应急储备 | 预算里专门留给意外的钱，动用要批准，每次记明原因 | 项目 | `contingency_reserve`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)<br>旧称：预备金 |
 | <span id="control_chart"></span>Control chart | — | 控制图（管制图） | 按时间画数据和控制限，看过程稳不稳；控制限不是规格限 | 质量 | `control_chart`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
 | <span id="control_limits"></span>Control limits | — | 控制限 | 用过程自己的数据算出来的上下界，出界说明过程变了；和图纸给的规格限是两回事 | 质量 | `control_limits`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
-| <span id="control_plan"></span>Control plan | — | 控制计划 | 每个关键特性怎么控、怎么测、多久测一次、失控怎么办 | 质量 | `control_plan`<br>出处：IATF 16949 §3.1、[AIAG](https://www.aiag.org/expertise-areas/quality/quality-core-tools)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
+| <span id="control_plan"></span>Control plan | — | 控制计划 | 每个要控的产品特性和过程特性怎么控、怎么测、多久测一次、失控怎么办 | 质量 | `control_plan`<br>出处：IATF 16949 §3.1、[AIAG](https://www.aiag.org/expertise-areas/quality/quality-core-tools)、[ASQ](https://asq.org/quality-resources/quality-glossary) |
 | <span id="cost_of_poor_quality"></span>COPQ | Cost of poor quality | 不良质量成本（劣质成本） | 因为没一次做对多花的钱：报废、返工、挑选、退货、加急运费 | 质量 | `cost_of_poor_quality`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary) |
 | <span id="correction"></span>Correction | — | 纠正 | 把眼前不合格的这批处理掉；它不防再发，防再发的叫纠正措施 | 质量 | `correction`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html) |
 | <span id="process_capability_index_cp"></span>Cp | Cp index | 过程能力指数 Cp | 只比规格宽度和波动，不管中心偏没偏；Cp 高而 Cpk 低，说明调中心就行 | 质量 | `process_capability_index_cp`<br>出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[AIAG & VDA SPC](https://vda-qmc.de/wp-content/uploads/2026/01/AIAG-VDA-SPC-Yellow-Volume.pdf) |
@@ -369,7 +369,7 @@
 | <span id="total_productive_maintenance"></span>TPM | Total productive maintenance | 全面生产维护（全员生产保全） | 操作员做日常点检、维修做计划保养，一起把停机压下去 | 产线 | `total_productive_maintenance`<br>出处：[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/)、[ASQ](https://asq.org/quality-resources/quality-glossary)、[IATF 16949](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf) |
 | <span id="traceability"></span>Traceability | — | 可追溯性（追溯） | 能从一件产品查到它的批次、物料、参数和时间；围堵多少件全靠它 | 质量 | `traceability`<br>出处：[ISO 9000](https://www.iso.org/standard/45481.html) |
 | <span id="trial_run"></span>Trial run | —（也叫 Trial build；Pilot run） | 试产 | 用真实物料、人和节拍小批跑，找问题；多在 PVT 阶段 | 项目 | `trial_run`<br>通行叫法 |
-| <span id="twi_job_instruction"></span>TWI JI | Training Within Industry (TWI) Job Instruction | TWI 工作指导 | 带人的四步：让学员准备好、示范操作、让学员试做、跟进，见[产线培训](../how-to/team-and-training.md) | 项目 | `twi_job_instruction`<br>出处：[LEI TWI card](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf)、[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
+| <span id="twi_job_instruction"></span>TWI JI | Training Within Industry (TWI) Job Instruction（也叫 TWI Job Instruction） | TWI 工作指导 | 带人的四步：让学员准备好、示范操作、让学员试做、跟进，见[产线培训](../how-to/team-and-training.md) | 项目 | `twi_job_instruction`<br>出处：[LEI TWI card](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf)、[LEI Lexicon](https://www.lean.org/explore-lean/lexicon-terms/) |
 | <span id="user_acceptance_testing"></span>UAT | User acceptance testing | 用户验收测试 | 让真正的用户按实际用法试，确认能用才接收；对应硬件 SAT | 软件 | `user_acceptance_testing`<br>出处：[ISTQB](https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf) |
 | <span id="units_per_hour"></span>UPH | Units per hour | 每小时产出 | 一小时出几件；理论值 = 3600 ÷ CT；实测值 = 实际产出 ÷ 实际时长，停机已经算在里面，不用再扣。只数良品还是全数，合同写清 | 产线 | `units_per_hour`<br>通行叫法 |
 | <span id="variance_at_completion"></span>VAC | Variance at completion | 完工偏差 | BAC − EAC；预计完工时会省多少或超多少 | 项目 | `variance_at_completion`<br>出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon) |

@@ -27,7 +27,7 @@ The numbers in the acceptance checklist come from the schedule and the calculato
 | UPH (units per hour) | "Good-part UPH" on sheet 3 of the [calculator](/assets/downloads/line-metrics-calculator-en.xlsx). For the planned production time, enter the minutes of this run | First take out the stops on the customer's side, under the [rules signed before the run](../../how-to/run-buyoff-test.md). Sheet 1 is an estimate, not a measurement |
 | Yield | Whole line: parts good the first time ÷ (parts put in − incoming parts that both sides judged bad) | Do not use the RTY (rolled throughput yield, all stations multiplied) from sheet 2. For the same run, the two are normally almost equal. If RTY is much lower, the same part has probably failed at several stations. Find out why before you report |
 | Cpk (process capability index) | Cpk on sheet 4 of the calculator | Not Ppk. If a subgroup is outside the control limits, find the cause first, then measure again |
-| GR&R (gauge repeatability & reproducibility) | "Share of tolerance" or "Share of total variation" on sheet 6 of the [calculator](/assets/downloads/line-metrics-calculator-en.xlsx). For the method, see the [quality tools quick reference](../quality-tools.md#grr-example) | Agree before the test which of the two you use. The same data can pass one and fail the other |
+| GR&R (gage repeatability and reproducibility) | "Share of tolerance" or "Share of total variation" on sheet 6 of the [calculator](/assets/downloads/line-metrics-calculator-en.xlsx). For the method, see the [quality tools quick reference](../quality-tools.md#grr-example) | Agree before the test which of the two you use. The same data can pass one and fail the other |
 | OEE (overall equipment effectiveness; at SAT or in ramp-up) | Sheet 3 of the calculator. Add up the numbers of all the shifts and fill it in once | Do not average the OEE of the shifts |
 
 For SAT, the next step date is the mass-production date, not the trial-run date: the trial run is there to finish the missing tests and close the open items. If an open item would cause defects or mixed batches on the first day of the trial run, give it a separate close date before the trial run.
@@ -56,7 +56,7 @@ For a failed item, first check whether the [MIL](../../../core/reference/templat
 - [ ] Internal pre-acceptance passed; data on target
 - [ ] Acceptance procedure (test method, running time, sample size, judgment criteria) signed by the customer
 - [ ] Acceptance material has arrived, enough for yield, Cpk (process capability index) and escapes; good parts and known defective parts numbered separately
-- [ ] Measuring tools within their calibration period; bias of the inspection stations checked with a reference part; GR&R (gauge repeatability & reproducibility) done
+- [ ] Measuring tools within their calibration period; bias of the inspection stations checked with a reference part; GR&R (gage repeatability and reproducibility) done
 - [ ] **Software versions frozen**: the version numbers and parameters of the PLC (programmable logic controller), touch screen, robots, vision and host computer listed in one table, signed by both sides. If any of them changes during acceptance, record why, and test the affected items again
 
 **Appearance**

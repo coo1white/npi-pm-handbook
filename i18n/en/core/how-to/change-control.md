@@ -1,6 +1,6 @@
 ---
 source: core/how-to/change-control.md
-source_sha: d38997761376
+source_sha: 97d970a82f9b
 ---
 
 # Manage a change
