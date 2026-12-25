@@ -1,6 +1,6 @@
 ---
 source: about.md
-source_sha: 62969c024e22
+source_sha: 7b0aabe256a9
 description: "Where this handbook comes from: 13 requirements from a typical 3C equipment PM job description and the pages that cover them, plus anonymization rules."
 ---
 
@@ -28,9 +28,23 @@ The table of contents of this handbook is not guesswork. It starts from a typica
 
 The handbook never shows real names of customers or contract manufacturers (CMs), project code names, or screenshots of internal systems. Customers are written as "Customer A" or "Customer N", contract manufacturers as "CM F", and equipment makers as "Equipment maker T". All numbers in the cases are rewritten or fictional. CI (continuous integration) runs an anonymization audit script. A change that contains a word on its public list cannot be merged. The script cannot find words that are not on its lists or text inside images, so a person has to check those.
 
-## Maintainer
+## Creator and maintainer
 
-Started and maintained by [@coo1white](https://github.com/coo1white), a project manager who runs NPI and line-transfer projects on 3C automation lines. For an overview of the English site, see the [home page](index.md).
+I'm Nick, the creator and maintainer of this handbook, and a manufacturing-side project manager in consumer electronics. I have worked on PCBA/SMT and FATP, spent a year on site at a factory in Vietnam, and can push a project to mass production even when the documentation is incomplete.
+
+The methods in this handbook come from the different parts of a project I have worked on:
+
+- **Test:** at a contract manufacturer (CM), ran test projects: assigning test configurations, scheduling prototype units and reporting yield
+- **DFM and NPI:** at a CM, worked as a DFM engineer and chaired review meetings, getting engineering and quality to settle on a plan; rebuilt the process flow when the customer's documentation was incomplete; compiled the in-plant PPAP documents
+- **Customer projects:** at a CM, handled PCBA customer projects and took part in a cross-functional team, coordinating engineering, production, quality and the warehouse
+- **The factory floor:** at a CM, owned the SMT/PCBA stage, compiled defect data and followed process improvements on the line until they were closed
+- **Equipment delivery:** as the equipment supplier's project manager stationed in the customer's factory, took over with no handover, worked out the state of the equipment and the site, pushed delivery forward, and represented the supplier in the customer's English meetings
+
+So the handbook does not speak for one department: for the same task, it tries to show how test, engineering, quality, the customer and the equipment maker each see it.
+
+Why I made it: I want to share the real problems I ran into and how they were solved, so that more newcomers choose traditional manufacturing and take fewer wrong turns.
+
+The problems and solutions come from real work. To protect every company and customer, the cases, people and numbers in the handbook are fictional or rewritten. The handbook was put together with help from AI. Questions or ideas are welcome as an issue on [GitHub](https://github.com/coo1white). For an overview of the English site, see the [home page](index.md).
 
 ## Contributing
 
