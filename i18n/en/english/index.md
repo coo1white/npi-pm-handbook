@@ -1,6 +1,6 @@
 ---
 source: english/index.md
-source_sha: 5ceb0622a7f3
+source_sha: bac8648328a5
 ---
 
 # Workplace English
@@ -10,6 +10,8 @@ The English that PMs (project managers) in manufacturing and NPI (New Product In
 These pages are written for people whose first language is not English. The explanations use plain English, and the sentences are short enough to say on a call. The mistakes were chosen with Chinese speakers in mind, but speakers of other languages often make them too.
 
 How this differs from [English phrases for customer communication](../core/reference/english-phrases.md): that page is a quick reference with one line per phrase. Here, each situation is covered in detail: **who you are talking to, what you want to achieve, and where people often go wrong**. Each situation also has exercises.
+
+**If you know the work but translate in your head when you speak**, start with [Talk about your own work](tell-your-work.md), 10 minutes a day. Keep the [word table for talking to customers](customer-word-table.md) at hand, and look through it before a meeting.
 
 ## How to use these pages
 
@@ -22,6 +24,8 @@ How this differs from [English phrases for customer communication](../core/refer
 
 | Category | Situation | Date added |
 |---|---|---|
+| Speaking practice | [Talk about your own work in English, without translating in your head](tell-your-work.md) | 2026-12-25 |
+| Speaking practice | [Word table for talking to customers: say what they will understand](customer-word-table.md) | 2026-12-25 |
 | Suppliers and materials | [The supplier says the parts will be one week late](supplier-delay.md) | 2026-12-16 |
 | Suppliers and materials | [The supplier wants a higher price, or will not ship](supplier-price-increase.md) | 2026-12-22 |
 | Project meetings | [The first kickoff meeting: agree on scope, acceptance, dates and rules on the spot](kickoff-meeting.md) | 2026-12-22 |

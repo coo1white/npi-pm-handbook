@@ -1,6 +1,6 @@
 ---
 source: practice/interview.md
-source_sha: edf686a94043
+source_sha: 74387df09547
 ---
 
 # How to answer in an interview
@@ -151,4 +151,5 @@ Answer out loud first, and then read the key points.
 
 - Your experience: [a cross-functional issue](../quiz/all.md#q083), [a failure](../quiz/all.md#q038), [a 1-minute introduction](../quiz/all.md#q091)
 - The hard ones; choose those that apply to you. Your past: [why you left a job](../quiz/all.md#q036), [a gap in your timeline](../quiz/all.md#q037). Your fit: [a new industry](../quiz/all.md#q050), [the same field, another product](../quiz/all.md#q039), [travel requirements](../quiz/all.md#q040). Your work: [does the demo really work](../quiz/all.md#q046)
+- If you translate in your head while you speak: first practice [talking about your own work](../english/tell-your-work.md) for a week
 - Speaking: [Taking over a project midway: the first call with the customer](../english/take-over-a-project.md). The 30-second introduction there is for a customer, so it does not say why you want the job

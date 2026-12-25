@@ -219,6 +219,9 @@ nav:
           - A hidden message in an attachment: software/cases/injected-text-in-attachment.md
   - Workplace English:
       - english/index.md
+      - Speaking practice:
+          - Talk about your own work without translating: english/tell-your-work.md
+          - "Word table: what to say to a customer": english/customer-word-table.md
       - Suppliers and materials:
           - The supplier says the parts will be one week late: english/supplier-delay.md
           - "The supplier wants a higher price, or will not ship": english/supplier-price-increase.md

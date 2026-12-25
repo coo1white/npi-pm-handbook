@@ -1,5 +1,5 @@
-#source_sha:72147013d86d
-#source_ids:8732ff7e 28cf3cfb db1fdba6 58ce0a58 40cb6eb0 02b7cf32 a53bc61f b9dda128 c776a050 d363994e 8650c702 c1b846ff cd599395 1ccf6534 ae187617 bc334a82 d728dffc 6b57dda2 725471f4 3c5dedb7 0341d980 e1fb0f8c de57aa1e 05c98348 a027d62d 8281161c 7c6922e4 dd8c7d4a 97eff2ea 8fb01959 46754f54 3314b864 38f62eb3 45754b73 34c421bf f4b51d37 7bb345ef ba3b0283 d49c3fdb 85924d67 142e9e63 b47e3657 8955420a 294cafa4 2caec8d7 59ebea80 f5e99382 fa4e9bd1 c0274d7c 81c77d2e 7abd08e7 287d2c46 f397b236 1772997f 5fe6b293 5343f523 412b3915 75c79f54 b98626aa 39471cc3 f69986f2 08e3bc75 fe5cad20
+#source_sha:6af2bdee12de
+#source_ids:8732ff7e 28cf3cfb db1fdba6 58ce0a58 40cb6eb0 02b7cf32 a53bc61f b9dda128 c776a050 d363994e 8650c702 c1b846ff cd599395 1ccf6534 ae187617 bc334a82 d728dffc 6b57dda2 725471f4 3c5dedb7 0341d980 e1fb0f8c de57aa1e 05c98348 a027d62d 8281161c 7c6922e4 dd8c7d4a 97eff2ea 8fb01959 46754f54 3314b864 38f62eb3 45754b73 34c421bf f4b51d37 7bb345ef ba3b0283 d49c3fdb 85924d67 142e9e63 b47e3657 8955420a 294cafa4 2caec8d7 59ebea80 f5e99382 fa4e9bd1 c0274d7c 81c77d2e 7abd08e7 287d2c46 f397b236 1772997f 5fe6b293 5343f523 412b3915 75c79f54 b98626aa 39471cc3 f69986f2 08e3bc75 fe5cad20 11551820 da507077 02413030 3dfebe34 3c13afd9 54730bfc
 #separator:tab
 #html:true
 #tags column:3
@@ -66,3 +66,9 @@ Ask the customer what matters most to them about this option	What's your main co
 The supplier raises the price: ask for a written breakdown of material, labor and freight	Please email me a cost breakdown today. How much of the increase is material, how much is labor, and how much is freight?	english suppliers
 The supplier wants a yes to the new price right now: don't agree, and say when you will answer	I can't agree to a new price on this call. I'll go over it with purchasing, and we'll reply by noon on Thursday.	english suppliers
 Keep the June 14 delivery apart from future prices	Let's keep two things separate: the June 14 delivery, and the price for future orders.	english suppliers
+You started on this line in March and you still work on it	I've worked on this line since March.<br>Not: I work … since.	english speaking
+Say how many bad units are in this lot: 12	There are 12 bad units in this lot.<br>Not: In this lot have …	english speaking
+Your sentence came out wrong: start again	Let me say that again, more simply.	english speaking
+You are chasing the fixture: promise an answer by noon tomorrow, customer time	I'm following up on the fixture. I'll have an answer by noon tomorrow, your time.<br>I'm following this means "I understand" or "I'm watching it".	english speaking
+The final test failed to catch two bad units	Two bad units got through the final test.<br>A leak test checks whether something leaks.	english speaking
+You can't ship 500 by Friday: don't say "a little difficult", say what you can do	We can't ship all 500 by Friday. What we can do is ship 300 on Friday and 200 on Tuesday.	english speaking

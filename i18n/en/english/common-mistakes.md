@@ -1,11 +1,13 @@
 ---
 source: english/common-mistakes.md
-source_sha: 67eccbd7e5b5
+source_sha: 362a4b2a590b
 ---
 
 # Common mistakes
 
 The "Common mistakes" from every situation page, grouped by type. Each one links back to its situation page. Mistakes from new situations are added here too. See which type has the most entries, and practice that type first.
+
+To look up "how do I say this to a customer?", use the [word table for talking to customers](customer-word-table.md), which is sorted by situation. The words in that table are not repeated here.
 
 ## Word choice
 
@@ -31,6 +33,7 @@ The "Common mistakes" from every situation page, grouped by type. Each one links
 | *Please give me your feedback.* (when you need a decision) | *Please reply "A" or "B".* | *Feedback* is an opinion, not a decision. | [Chase by email](follow-up-email.md) |
 | *They want to rise the price.* | *They want to raise the price.* | You *raise* something. *Rise* is what a price does by itself: *Prices are rising.* | [Supplier price increase](supplier-price-increase.md) |
 | *The price will go up to 12%.* | *The price will go up by 12%, to RMB 28.* | Use *by* for how much it goes up, and *to* for the new price. | [Supplier price increase](supplier-price-increase.md) |
+| *Ms. Lee is on site. He will send the photos.* | *Ms. Lee is on site. She'll send the photos.* | In Chinese, "he" and "she" sound the same, so they are easy to mix up. If you are not sure, say the name again. | [Talk about your own work](tell-your-work.md) |
 | *Tom has left.* (when Tom only moved to another project) | *Tom is moving to another project.* | The first one sounds as if Tom has left the company. | [Take over a project](take-over-a-project.md) |
 
 ## Numbers
@@ -66,6 +69,7 @@ The "Common mistakes" from every situation page, grouped by type. Each one links
 | *We stopped to run the line.* | *We stopped running the line.* | *Stop doing* means you end the action. *Stop to do* means you pause in order to do it. | [Line stop notice](line-stop-notice.md) |
 | *The Cpk is not pass.* / *UPH is reach the target.* | *The Cpk doesn't pass.* / *UPH meets the target.* | *Pass* and *reach* are verbs, so there is no *is* in front. The negative takes *doesn't / didn't*. | [FAT day: get the signature](buyoff-meeting.md) |
 | *The line is stop.* | *The line stopped at 14:20.* / *The line is down.* | *Stop* is a verb. For something that has happened, use the past tense. For the state right now, use *is down*. | [Line stop notice](line-stop-notice.md) |
+| *We are check the data now.* | *We're checking the data now.* | Happening now: *be* + *-ing*. Every day: *We check*, with no *are*. | [Talk about your own work](tell-your-work.md) |
 | *The FAT will delay three days.* | *The FAT will be three days late.* / *The FAT will be delayed by three days.* | *Delay* means "make something late". For the FAT itself, use the passive or *late*. | [Report a delay yourself](report-a-delay.md) |
 
 ## Tense
@@ -73,6 +77,7 @@ The "Common mistakes" from every situation page, grouped by type. Each one links
 | ❌ Often said | ✅ Better | Key point | From |
 |---|---|---|---|
 | *We find 18 units …* / *The yield is drop.* | *We found 18 units …* / *The yield dropped.* | Use the past tense for something that has already happened. When *drop* is a noun, say *a yield drop*. (Chinese verbs don't change with tense.) | [Yield drop: explain the FACA](yield-drop-faca-call.md) |
+| *I work on this line since March.* | *I've worked on this line since March.* | It started in the past and is still true: *have* + past participle. | [Talk about your own work](tell-your-work.md) |
 | *This is the third time it happens.* | *This is the third time it has happened.* | After *the first / third time*, use the present perfect. | [The customer's boss calls](customer-escalates-to-you.md) |
 
 ## Word order and sentence breaks
@@ -81,6 +86,10 @@ The "Common mistakes" from every situation page, grouped by type. Each one links
 |---|---|---|---|
 | *by tomorrow noon* / *by Thursday 5 pm* | *by noon tomorrow* / *by 5 pm on Thursday* | The time first, then the day. | [Supplier delay](supplier-delay.md) |
 | *It will take more two days.* | *It will take two more days.* | The number goes before *more*. | [The customer wants a small feature](customer-change-request.md) |
+| *In this lot have 12 bad units.* | *There are 12 bad units in this lot.* | To say that something exists, use *there is / there are*. | [Talk about your own work](tell-your-work.md) |
+| *This problem we already solve it.* | *We've already solved this problem.* | Say who first, then what they did. Don't put the topic in front on its own. | [Talk about your own work](tell-your-work.md) |
+| *Already sent to you yesterday.* | *I sent it to you yesterday.* | English can't leave out "I" and "it". With *yesterday*, use the past tense. | [Talk about your own work](tell-your-work.md) |
+| *Because the part is late, so we changed the plan.* | *The part is late, so we changed the plan.* | Keep *because* or *so*, not both. The same goes for *although* and *but*. | [Talk about your own work](tell-your-work.md) |
 | *How to call you?* | *What should I call you?* | *How to …* cannot stand alone as a question. To ask for a name, use *what*. | [Kickoff meeting](kickoff-meeting.md) |
 | *We found 18 bad units, the root cause is a blocked feed tube.* | *We found 18 bad units. The root cause is a blocked feed tube.* | Two complete sentences cannot be joined with only a comma. Use a period, or add *and / so / because*. | [Yield drop: explain the FACA](yield-drop-faca-call.md) |
 
