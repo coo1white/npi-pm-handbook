@@ -13,6 +13,7 @@
 | 定备件备什么、备几件 | [定备件和易损件的数量](plan-spare-parts.md) | [量产准备度](../reference/checklists/mp-readiness.md) |
 | 写作业指导书 | [写 SOP 作业指导书](write-sop.md) | [SOP](../reference/templates/sop.md) |
 | 把一条线搬到海外工厂 | [把产线转移到海外工厂](line-transfer.md) | [转产检查表](../reference/checklists/line-transfer.md)、[倒推排程](../reference/templates/transfer-schedule.md) |
+| 汇总交客户的 PPAP 资料 | [汇总 PPAP 资料](compile-ppap.md) | [Heron 的 PPAP 提交包](../heron/ppap.md) |
 | 派人去海外现场、安排撤场 | [海外现场交付与驻场](overseas-site-delivery.md) | [现场日报和差异确认单](../reference/templates/site-daily-report.md)、[量产准备度](../reference/checklists/mp-readiness.md) |
 
 ## 硬件项目也常用（在共享内核）
