@@ -11,6 +11,7 @@
 | 产线突然出问题 | [处理现场异常](handle-line-abnormality.md) | — |
 | 跑 FAT/SAT 的 4 小时实测 | [跑 4 小时验收实测](run-buyoff-test.md) | [FAT/SAT 验收](../reference/checklists/buyoff.md)、[验收报告](../reference/templates/buyoff-report.md) |
 | 定备件备什么、备几件 | [定备件和易损件的数量](plan-spare-parts.md) | [量产准备度](../reference/checklists/mp-readiness.md) |
+| 管一个 build 的测试排程、NRE 和缺陷 | [统筹一个测试项目](manage-test-project.md) | [测试计划与缺陷台账](../reference/templates/test-tracker.md) |
 | 写作业指导书 | [写 SOP 作业指导书](write-sop.md) | [SOP](../reference/templates/sop.md) |
 | 把一条线搬到海外工厂 | [把产线转移到海外工厂](line-transfer.md) | [转产检查表](../reference/checklists/line-transfer.md)、[倒推排程](../reference/templates/transfer-schedule.md) |
 | 汇总交客户的 PPAP 资料 | [汇总 PPAP 资料](compile-ppap.md) | [Heron 的 PPAP 提交包](../heron/ppap.md) |

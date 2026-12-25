@@ -1,0 +1,10 @@
+id: design_for_testability
+label: DFT
+en: Design for testability
+abbr: DFT
+zh: 可测性设计
+category: quality
+status: common
+def_zh: 设计时就留好测试点、调试接口和测试模式，后面才测得到、查得出
+def_en: Building test points, debug ports and test modes into the design, so that problems can be tested for and found later
+added: '2026-12-26'

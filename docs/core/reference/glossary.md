@@ -83,6 +83,7 @@
 | <span id="control_plan"></span>Control plan | — | 控制计划 | 每个要控的产品特性和过程特性怎么控、怎么测、多久测一次、失控怎么办<br><small>`control_plan` · 出处：IATF 16949 §3.1、[AIAG](https://www.aiag.org/expertise-areas/quality/quality-core-tools)、[ASQ](https://asq.org/quality-resources/quality-glossary)</small> | 质量 |
 | <span id="cost_of_poor_quality"></span>COPQ | Cost of poor quality | 不良质量成本（劣质成本） | 因为没一次做对多花的钱：报废、返工、挑选、退货、加急运费<br><small>`cost_of_poor_quality` · 出处：[ASQ](https://asq.org/quality-resources/quality-glossary)</small> | 质量 |
 | <span id="correction"></span>Correction | — | 纠正 | 把眼前不合格的这批处理掉；它不防再发，防再发的叫纠正措施<br><small>`correction` · 出处：[ISO 9000](https://www.iso.org/standard/45481.html)</small> | 质量 |
+| <span id="measurement_correlation"></span>Correlation | — | 比对 | 同一批样品在新旧设备或两地各测一次，看结果是否一致<br><small>`measurement_correlation` · 通行叫法</small> | 质量 |
 | <span id="process_capability_index_cp"></span>Cp | Cp index | 过程能力指数 Cp | 只比规格宽度和波动，不管中心偏没偏；Cp 高而 Cpk 低，说明调中心就行<br><small>`process_capability_index_cp` · 出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[AIAG & VDA SPC](https://vda-qmc.de/wp-content/uploads/2026/01/AIAG-VDA-SPC-Yellow-Volume.pdf)</small> | 质量 |
 | <span id="cost_performance_index"></span>CPI | Cost performance index | 成本绩效指数 | EV ÷ AC，小于 1 就是花得比预算多<br><small>`cost_performance_index` · 出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)</small> | 项目 |
 | <span id="process_capability_index_cpk"></span>Cpk | Process capability index | 过程能力指数 | 过程稳定时，尺寸落在规格内的余量有多大，越大越好；常见要求 ≥ 1.33（经验值）。σ 怎么算，按客户用的那版 SPC 手册。全书只写 Cpk、Ppk，不写全大写，见[指标速查](../../hardware/reference/metrics.md)<br><small>`process_capability_index_cpk` · 出处：[ASQ](https://asq.org/quality-resources/quality-glossary)</small> | 质量 |
@@ -106,6 +107,7 @@
 | <span id="design_for_assembly"></span>DFA | Design for assembly | 可装配性设计 | 产品设计好不好装：零件少、不会装反、夹得住<br><small>`design_for_assembly` · 出处：IATF 16949 §3.1</small> | 产线 |
 | <span id="design_for_manufacturing"></span>DFM | Design for manufacturing | 可制造性设计 | 产品设计好不好做、好不好量产；做不好的地方要在开模或做设备前提给客户<br><small>`design_for_manufacturing` · 出处：IATF 16949 §3.1</small> | 产线 |
 | <span id="design_fmea"></span>DFMEA | Design FMEA（也叫 Design failure mode and effects analysis） | 设计 FMEA（设计失效模式及影响分析） | 看设计哪里会失效，由设计方主导<br><small>`design_fmea` · 出处：[AIAG & VDA FMEA](https://aiag.org/FMEA)</small> | 质量 |
+| <span id="design_for_testability"></span>DFT | Design for testability | 可测性设计 | 设计时就留好测试点、调试接口和测试模式，后面才测得到、查得出<br><small>`design_for_testability` · 通行叫法</small> | 质量 |
 | <span id="adhesive_dispensing"></span>Dispensing | — | 点胶 | 把胶按路径涂到产品上；常见不良是断胶、溢胶、胶宽超差<br><small>`adhesive_dispensing` · 通行叫法</small> | 产线 |
 | <span id="dmaic"></span>DMAIC | Define, measure, analyze, improve, control | 定义、测量、分析、改进、控制 | 六西格玛改善项目的五步；客诉这种要先止血的，用 8D<br><small>`dmaic` · 出处：[ASQ](https://asq.org/quality-resources/quality-glossary)</small> | 质量 |
 | <span id="design_of_experiments"></span>DOE | Design of experiments | 实验设计（试验设计） | 有计划地同时改几个参数，用较少的实验找出哪个影响大、怎么配最好<br><small>`design_of_experiments` · 出处：[ASQ](https://asq.org/quality-resources/quality-glossary)</small> | 质量 |
@@ -292,6 +294,7 @@
 | <span id="root_cause_analysis"></span>RCA | Root cause analysis | 根本原因分析（根因分析） | 从现象一步步追到能管住的原因，并用证据证明<br><small>`root_cause_analysis` · 出处：[ASQ](https://asq.org/quality-resources/quality-glossary)、[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)</small> | 质量 |
 | <span id="reaction_plan"></span>Reaction plan | — | 反应计划 | 控制计划里写的「超出时怎么办」：谁停线、隔离哪些件、通知谁<br><small>`reaction_plan` · 出处：IATF 16949 §3.1</small> | 质量 |
 | <span id="git_rebase"></span>Rebase | — | 变基 | 把分支挪到最新主分支上重放；遇到冲突时代理应停下来报告<br><small>`git_rebase` · 出处：[GitHub glossary](https://docs.github.com/articles/github-glossary)</small> | 软件 |
+| <span id="regression_test"></span>Regression test | — | 回归测试 | 改动后重测，确认没有带出新问题<br><small>`regression_test` · 通行叫法</small> | 质量 |
 | <span id="repair"></span>Repair | — | 返修 | 弄到**能用**，但不一定完全符合原规格；通常要客户先同意<br><small>`repair` · 出处：[ISO 9000](https://www.iso.org/standard/45481.html)</small> | 质量 |
 | <span id="git_repository"></span>Repository | — | 仓库 | 放全部代码和改动历史的地方<br><small>`git_repository` · 出处：[GitHub glossary](https://docs.github.com/articles/github-glossary)</small> | 软件 |
 | <span id="residual_risk"></span>Residual risk | — | 剩余风险（残余风险） | 措施落地后还剩的风险；带着走要由决策人书面接受<br><small>`residual_risk` · 出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)</small> | 项目 |

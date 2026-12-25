@@ -18,6 +18,7 @@
 - [现场日报与条件差异确认单模板](templates/site-daily-report.md)：中英对照，附 Falcon 线气压不够那天填好的样例
 - [试产 NG 日报模板](templates/build-daily-report.md)：带 Falcon 线 PVT 第一天填好的样例和英文邮件
 - [转产倒推排程模板](templates/transfer-schedule.md)：带填好的样例，从停线日倒推备货开始日
+- [测试计划与缺陷台账模板](templates/test-tracker.md)：测试排程、问题分级、中英日报
 - [检查表](checklists/index.md)：技术方案检讨、FAT/SAT 验收、量产准备度、转产
 
 ## 共享内核里常用的

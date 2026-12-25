@@ -236,6 +236,34 @@
 .md-content__inner:has(.hb-hero) > .md-content__button { display: none; }
 .md-content__inner:has(.hb-hero) .hb-hero { margin-left: 0; margin-right: 0; }
 
+/* ---------- 阅读体验 ---------- */
+/* 标题换行均匀，不在最后留一两个字 */
+.md-typeset h1 { text-wrap: balance; }
+.hb-stats span { display: block; line-height: 1.5; margin-top: .25rem; }
+/* 公式、话术这类引用块：和正文分开 */
+[dir] .md-typeset blockquote {
+  border-left: 3px solid var(--hb-amber); border-radius: 0 var(--hb-radius) var(--hb-radius) 0;
+  background: var(--hb-surface); color: var(--md-default-fg-color); padding: .5rem 1rem;
+}
+
+/* 流程条：页面开头一眼看完步骤。纯 HTML，不依赖 mermaid */
+.hb-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin: 1.4rem 0; }
+.hb-flow > div {
+  border: 1px solid var(--hb-line); border-top: 3px solid var(--hb-amber); border-radius: var(--hb-radius);
+  padding: .7rem .75rem; background: var(--hb-surface);
+}
+.hb-flow em { font-style: normal; font-size: .66rem; font-weight: 700; color: var(--md-default-fg-color--light); }
+.hb-flow b { display: block; font-size: .84rem; }
+.hb-flow span { display: block; font-size: .68rem; line-height: 1.5; color: var(--md-default-fg-color--light); }
+
+@media screen and (max-width: 60em) {
+  .hb-flow { grid-template-columns: 1fr; gap: .4rem; }
+  .hb-flow > div {
+    display: grid; grid-template-columns: 1.2rem 4rem 1fr; align-items: baseline;
+    border-top-width: 1px; border-top-color: var(--hb-line); border-left: 3px solid var(--hb-amber); padding: .5rem .75rem;
+  }
+}
+
 /* ---------- 打印 ----------
    检查表、模板、SOP 会打印带到现场。去掉导航、页脚、编辑按钮，展开折叠块和标签页，深色模式印成白底黑字，
    Material 自己都做了；这里只补它没做的，和被上面的屏幕样式盖掉的。 */

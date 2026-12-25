@@ -22,6 +22,7 @@
 | R12 | 小型团队统筹：日常管理、任务分配、进度复盘 | `core/how-to/team-and-training.md`；`core/reference/templates/skill-matrix.md`、`weekly-report.md`；`core/explanation/humans-and-agents.md` | `pm.tsv` | ✅ |
 | R13 | 工程报表：进度计划、工程报表、FACA 报告熟练制作 | `core/reference/templates/`（全部）；`hardware/reference/templates/build-daily-report.md`；`hardware/reference/metrics.md`、`worked-examples.md` | `npi.tsv` | ✅ |
 | R18 | （来源：海外外派 NPI / 转产 PM 岗位 JD）产线转移（转产）与海外现场交付：基线冻结、拆机运输清关、复机对比验证、客户再认证、驻场与撤场移交 | `hardware/how-to/line-transfer.md`、`overseas-site-delivery.md`、`plan-spare-parts.md`；`hardware/reference/checklists/line-transfer.md`；`hardware/reference/templates/transfer-schedule.md`、`site-daily-report.md`；`hardware/cases/yield-drop-after-transfer.md`、`handover-after-site-exit.md`、`used-machine-import.md`；`hardware/tutorial/04-install-sat.md` | `npi.tsv` `pm.tsv` | ✅ |
+| R19 | （来源：测试项目经理岗位 JD）测试项目统筹：测试排程与产能、测试 NRE、缺陷分级与闭环、产品不良与测试误判的区分、DFT / GR&R / 比对 | `hardware/how-to/manage-test-project.md`；`hardware/reference/templates/test-tracker.md`；`hardware/reference/quality-tools.md` | `npi.tsv` `quality.tsv` | ✅ |
 
 ## 软件线（来源：维护者用 AI 代理做软件产品的实践，脱敏）
 
