@@ -1,0 +1,19 @@
+id: q183
+dim: quality
+type: single
+difficulty: 进阶
+lang: zh
+stem: 你负责汇总 PPAP 资料。离提交还有 3 天，品质工程师交来的报告里，一个关键尺寸 Cpk 只有 1.1，客户要求 1.33。你怎么做？
+options:
+  A: 从同批数据里去掉几个偏离较大的读数重新计算，让 Cpk 达到 1.33 后按时提交
+  B: 当天报工程经理和品质经理，请他们定重做、申请临时批准还是推迟，记进 MIL
+  C: 按时提交，在报告备注里写一句「该尺寸能力偏低，后续改善」，审核时再解释
+  D: 请品质工程师补测 30 件新样本，只用补测这批算 Cpk，把原来那批数据换掉
+answer: [B]
+explanation: 选 B。Cpk 不够是过程的问题，PM 汇总资料但不判技术、不改数据，要马上交给有权定的人并留下记录。A 删读数、D 换掉不好看的样本都是挑数据，客户追问来源时说不清。C 看似诚实，但没人决定怎么办，客户多半直接退回，还会怀疑其他数据。
+followup: 如果工程经理和品质经理意见不一致，一个要推迟、一个要申请临时批准，你怎么推动？
+pages:
+  - hardware/how-to/compile-ppap.md
+  - hardware/reference/quality-tools.md
+source: handbook
+status: 待校验

@@ -221,6 +221,7 @@ nav:
           - 统筹一个测试项目: hardware/how-to/manage-test-project.md
           - 把产线转移到海外工厂: hardware/how-to/line-transfer.md
           - 海外现场交付与驻场: hardware/how-to/overseas-site-delivery.md
+          - 汇总 PPAP 资料: hardware/how-to/compile-ppap.md
       - 参考:
           - hardware/reference/index.md
           - 指标速查: hardware/reference/metrics.md
