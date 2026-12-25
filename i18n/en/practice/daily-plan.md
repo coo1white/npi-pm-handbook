@@ -1,6 +1,6 @@
 ---
 source: practice/daily-plan.md
-source_sha: 1441205869c8
+source_sha: c1f3c73f18ef
 ---
 
 # Daily practice for the 4 weeks before you start
@@ -115,3 +115,4 @@ On day 1 of the next week, record the six steps again instead of that day's Engl
 - [Practice: what to do each day](index.md): how to choose between the web page and Anki, and how to back up your records
 - [Workplace English](../english/index.md): all the situations and how to use them
 - [Common mistakes](../english/common-mistakes.md): read it once before each weekend check
+- [Talk about your own work](../english/tell-your-work.md): after the 4 weeks, keep speaking for 10 minutes a day
