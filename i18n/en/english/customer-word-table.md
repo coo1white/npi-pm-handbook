@@ -1,6 +1,6 @@
 ---
 source: english/customer-word-table.md
-source_sha: f8e3459513d3
+source_sha: 225a039632f7
 ---
 
 # Word table for talking to customers: say what they will understand

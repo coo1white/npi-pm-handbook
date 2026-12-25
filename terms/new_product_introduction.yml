@@ -1,0 +1,11 @@
+id: new_product_introduction
+label: NPI
+en: New product introduction
+abbr: NPI
+zh: 新产品导入
+category: project
+status: common
+source: [arena]
+def_zh: 把新产品从设计带到能稳定量产的全过程，按 EVT、DVT、PVT、MP 分阶段
+def_en: The whole path of a new product from design to stable mass production, in the phases EVT, DVT, PVT and MP
+added: '2026-12-25'

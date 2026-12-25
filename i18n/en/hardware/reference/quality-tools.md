@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/quality-tools.md
-source_sha: 0b4cc8cf0f88
+source_sha: 40ee584f1846
 description: "Quick reference for APQP, FMEA, MSA, SPC and PPAP, process capability, acceptance sampling and problem-analysis tools, with worked examples."
 ---
 
@@ -16,14 +16,14 @@ The "five core tools" are APQP, FMEA, MSA, SPC and PPAP. The control plan used t
 |---|---|---|
 | APQP (Advanced Product Quality Planning) | From kickoff to improvement after mass production starts, in what order is the quality work done? | The whole framework that ties the tools below together |
 | FMEA (Failure Mode and Effects Analysis) | What could go wrong? How serious is it? How do we prevent and detect it? | DFMEA (design FMEA) looks at the design, PFMEA (process FMEA) at the process |
-| Control Plan | For each product and process characteristic we must control: how is it controlled, how is it measured, how often, and what do we do when it goes out of control? | Puts the PFMEA into practice. Key characteristics are marked and get more control |
-| MSA (Measurement System Analysis) | Can we trust the numbers the gauge gives? | Usually GR&R (gauge repeatability & reproducibility) |
+| [Control Plan](../../core/reference/glossary.md#control_plan) | For each product and process characteristic we must control: how is it controlled, how is it measured, how often, and what do we do when it goes out of control? | Puts the PFMEA into practice. [Special characteristics](../../core/reference/glossary.md#special_characteristic) are marked and get more control |
+| MSA (Measurement System Analysis) | Can we trust the numbers the gauge gives? | Usually GR&R (gage repeatability and reproducibility) |
 | SPC (Statistical Process Control) | Is the process stable? Is its capability good enough? | Control charts + process capability indices (Cpk / Ppk: how well the process stays inside the specification limits; higher is better) |
 | PPAP (Production Part Approval Process) | How do we prove to the customer that the mass-production process is ready? | Submit evidence for the level the customer asks for (Level 1–5). For what each level includes, see the [table below](#ppap-levels) |
 
 Three of these documents work together: **PFMEA finds the risks → the Control Plan sets the control methods → the SOP (standard operating procedure) tells the operator what to do**. If you change one, check the other two, and change them together where needed.
 
-You do not write a Control Plan only once. Common practice is to update it with each phase: **prototype → pre-production → mass production**. Each version has its own checks and frequency. Early in mass production, customers often ask for a period of tighter control (Safe Launch): more measurements and more inspection. Before it starts, write down which data you will look at, and after how many days or parts without a problem you can stop. Otherwise the tighter control tends to go on forever.[^cp]
+You do not write a Control Plan only once. Common practice is to update it with each phase: **prototype → pre-launch → production**. Each version has its own checks and frequency. Early in mass production, customers often ask for a period of tighter control ([Safe Launch](../../core/reference/glossary.md#safe_launch)): more measurements and more inspection. Before it starts, write down which data you will look at, and after how many days or parts without a problem you can stop. Otherwise the tighter control tends to go on forever.[^cp]
 
 ### What to submit at each PPAP level {#ppap-levels}
 
@@ -69,7 +69,7 @@ Common practice is to report it as it is, not to make the numbers fit[^ppap-sup]
 - Control limits are usually center line ± 3σ (σ, sigma, is the standard deviation: how widely the values spread). This σ belongs to the statistic on the chart, not to single parts: with 5 parts per subgroup, the σ of the mean is about the single-part σ ÷ √5.[^limits] Do not narrow the limits by hand to get an earlier alarm. Recalculate them only from new, stable data.
 - **Agree on the out-of-control rules before you look at the chart.** Sources differ: for points in a row on one side of the center line, some use 7, some 8, some 9. The more rules you add, the more false alarms you get. Choose the rules with the customer and write them into the Control Plan.[^rules]
 - **Do not delete an outlier because it looks bad.** Look for the cause first: if you still have the part, measure it again, then check the measurement record, the machine and the material. Only when you have proved a measuring or recording mistake may you correct it, and you must state which number you changed and why. If you cannot find a cause, treat it as real variation and keep it in the data. Measuring a few more parts to replace it, or measuring several times and choosing the best-looking set, is the same as deleting data. For the full conditions, see [How to hand over data honestly](../../core/how-to/write-faca.md#honest-data).
-- Common requirement (rule of thumb): Cpk ≥ 1.33, key characteristics ≥ 1.67. Where 1.67 applies differs by customer[^cap], so follow what the customer has written. See the [metrics quick reference](metrics.md).
+- Common requirement (rule of thumb): Cpk ≥ 1.33, special characteristics ≥ 1.67. Where 1.67 applies differs by customer[^cap], so follow what the customer has written. See the [metrics quick reference](metrics.md).
 
 **The name Cpk is the same, but the old and new manuals calculate it differently.** Within-subgroup variation looks only at the differences between the few parts in one subgroup. Total variation puts all parts together, so it includes the differences between batches and shifts.
 
@@ -218,14 +218,14 @@ A lot of 2,000 parts, general inspection level II, AQL 0.65%, normal inspection.
 |---|---|
 | Pareto chart | Many types of defects; find the few that make up most of them first |
 | Fishbone diagram (Ishikawa) | List possible causes by 5M1E (people, machine, material, method, measurement, environment); when measurement is not listed separately, it is called 4M1E |
-| 5 Why | Follow the symptom down, level by level, to the system cause |
+| 5 Whys | Follow the symptom down, level by level, to the system cause |
 | Comparison (is / is not) | What is different between good and bad: shift, batch, machine, time |
 | DOE (Design of Experiments) | Several factors may interact; find the key factors with fewer experiments; see the [2×2 example](worked-examples.md#doe-2x2) |
 | 8D (Eight Disciplines) | The full process for a customer complaint or a major problem; see [Write a FACA report](../../core/how-to/write-faca.md) |
 
 ### When not to use them { #when-not }
 
-- **5 Why: when several causes act together, do not use it alone.** It follows one line at a time, and a different group of people may reach a different answer.[^why] First list all possible causes with a fishbone diagram, then ask the questions for each line that has evidence. Every "why" needs data or a real part. If you stop at "the operator was careless", you have not finished.
+- **5 Whys: when several causes act together, do not use it alone.** It follows one line at a time, and a different group of people may reach a different answer.[^why] First list all possible causes with a fishbone diagram, then ask the questions for each line that has evidence. Every "why" needs data or a real part. If you stop at "the operator was careless", you have not finished.
 - **Is / is not: when there is nothing "good" to compare with, do not use it.** If the yield of a new line has been 92% on every machine and every shift since day one, there is no difference to compare. Sort the defects with a Pareto chart instead. And if nobody checked the "is not" column on the line, and it was filled in from memory, you cannot trust the differences either.
 - **DOE: three cases where you should wait.** The gauge has not passed GR&R; the process is still drifting; or the cause is already clear and one change can prove it. In the first two, you take noise for the effect of a factor[^doe]. In the third, you waste material and machine time. In the torque example above, comparing with another box of screws is enough.
 
@@ -240,7 +240,7 @@ A lot of 2,000 parts, general inspection level II, AQL 0.65%, normal inspection.
 [^core]: [AIAG: Quality Core Tools](https://www.aiag.org/expertise-areas/quality/quality-core-tools) lists APQP, CP, PPAP, FMEA, MSA and SPC.
 [^ppap]: For what each level includes, see [Plex: guide to PPAP](https://plex.rockwellautomation.com/en-us/knowledge-articles/mes/guide-production-part-approval-process-ppap.html). This is a software company's explanation. The AIAG PPAP manual is a paid document, and we have not checked its text. For the appearance approval report, and for keeping the items you do not submit, see the [Prestolite supplier PPAP handbook](https://www.prestolite.com/wp-content/uploads/2024/01/Prestolite-Supplier-PPAP-Handbook-Rev-D.pdf); this is one customer's own rule.
 [^ppap-sup]: For example, the [Littelfuse supplier PPAP manual](https://www.littelfuse.com/~/media/15259A6205AC414A9C1EDBC0A72624E4.pdf) (2021): when capability is below target, submit a corrective action plan and a revised Control Plan, usually with 100% inspection until the target is met; interim approval is limited by time or quantity. The Prestolite handbook above says it does not give interim approval. For other customers, follow their own manual.
-[^cp]: For the three versions (prototype, pre-production, production), and Safe Launch as part of the pre-production and production plans, see [Quality Magazine: the AIAG Control Plan manual](https://qualitymag.com/articles/98156-the-aiag-control-plan-manual). Write the exit criteria first; 90 days with no problems at the customer is typical, see the [AIAG presentation](https://www.aiag.org/docs/default-source/quality-/new-aiag-apqp-cp-what-you-need-to-know-to-be-ready.pdf). Neither is the text of the manual itself.
+[^cp]: For the three versions (prototype, pre-launch, production), and Safe Launch as part of the pre-launch and production plans, see [Quality Magazine: the AIAG Control Plan manual](https://qualitymag.com/articles/98156-the-aiag-control-plan-manual). Write the exit criteria first; 90 days with no problems at the customer is typical, see the [AIAG presentation](https://www.aiag.org/docs/default-source/quality-/new-aiag-apqp-cp-what-you-need-to-know-to-be-ready.pdf). Neither is the text of the manual itself.
 [^ap]: For what the three levels ask for, and which level the scores on this page get, see [Relyence: FMEA Action Priority](https://relyence.com/help/user-guide/fmea-ap.html). This is a software company's explanation. The AIAG-VDA manual is a paid document, and we have not checked its text. This page uses four cells: S 9–10, O 2–3, D 2–4 is low; S 7–8, O 6–7, D 2–4 is high; S 4–6, O 6–7, D 5–6 is medium; S 4–6, O 4–5, D 5–6 is low.
 [^dqs]: See [DQS: release of the AIAG-VDA SPC manual, 1st edition](https://www.dqsglobal.com/en/explore/blog/release-of-aiag-vda-spc-manual-1st-edition): Cp and Cpk are only for statistically stable processes; when the chart shows special causes, use Pp and Ppk. This is an article by a certification body, not the manual itself.
 [^limits]: For not confusing the two kinds of limits, see section 7.5 of the review draft below. For σ being the standard deviation of the statistic on the chart, see the [NIST handbook, 6.3.2](https://itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm).

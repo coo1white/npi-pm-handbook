@@ -1,0 +1,10 @@
+id: rolling_wave_planning
+label: Rolling wave planning
+en: Rolling wave planning
+zh: 滚动式规划
+category: project
+status: official
+source: [pmi]
+def_zh: 近的排细、远的先排粗，走近了再细化
+def_en: Plan the near work in detail and the far work roughly, and add detail as it comes closer
+added: '2026-12-25'

@@ -1,0 +1,10 @@
+id: fixture
+label: Fixture
+en: Fixture
+zh: 治具
+also_zh: [夹具]
+category: line
+status: common
+def_zh: 按产品形状做的定位、夹紧工装；产品改了尺寸它多半要跟着改
+def_en: A tool shaped to the product that locates and holds it; when a product dimension changes, the fixture most likely has to change too
+added: '2026-12-25'

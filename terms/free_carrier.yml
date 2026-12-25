@@ -1,0 +1,11 @@
+id: free_carrier
+label: FCA
+en: Free Carrier
+abbr: FCA
+zh: 货交承运人
+category: supply
+status: official
+source: [trade_gov]
+def_zh: 卖方办好出口，把货交给买方指定的承运人就算交货；集装箱货比 FOB 合适
+def_en: The seller clears export and hands the goods to the buyer's carrier; it fits container freight better than FOB
+added: '2026-12-25'

@@ -1,0 +1,1 @@
+{id: ramp_up, label: Ramp-up, en: Ramp-up, zh: 爬坡, category: project, status: common, def_zh: 从开始量产到达到计划产能的那段时间，每周盯 UPH、良率、OEE, def_en: 'The time from the start of mass production until the planned capacity is reached; watch UPH, yield and OEE every week', added: '2026-12-25'}

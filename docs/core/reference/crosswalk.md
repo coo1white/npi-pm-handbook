@@ -53,7 +53,7 @@
 |---|---|---|---|
 | UPH / 良率 / OEE（[指标速查](../../hardware/reference/metrics.md)） | 交付系统快不快、稳不稳 | DORA 五项（[交付指标](../../software/reference/delivery-metrics.md)）：变更前置时间、部署频率、失败部署恢复时间、变更失败率、部署返工率 | 问的是同一类问题，单项不是一一对应，公式也不能照搬：部署频率不是 UPH，变更失败率不是 1 − 直通率 |
 | 瓶颈工站 / 线体平衡（[指标速查](../../hardware/reference/metrics.md)） | 整体速度由最慢的一站决定 | 人工评审是 AI 代理并行的瓶颈（[为什么瓶颈在验收](../../software/explanation/review-is-the-bottleneck.md)） | 加代理不加评审能力，只会堆积 PR |
-| EAC 完工预估（[做成本分析与降本](../../hardware/how-to/cost-down.md)） | 照现在的花法，做完总共要多少 | 已花 + 在跑的还要花（[控制代理的花费](../../software/how-to/control-agent-cost.md)） | 代理一轮以天计，每天看一次 |
+| EAC 完工估算（[做成本分析与降本](../../hardware/how-to/cost-down.md)） | 照现在的花法，做完总共要多少 | 已花 + 在跑的还要花（[控制代理的花费](../../software/how-to/control-agent-cost.md)） | 代理一轮以天计，每天看一次 |
 | 驻场支持（[海外现场交付与驻场](../../hardware/how-to/overseas-site-delivery.md)） | 交付后有人随叫随到 | 值班（on-call，[发布准备度检查表](../../software/reference/release-readiness.md)的「支持」） | — |
 | 撤场标准和移交（[海外现场交付与驻场](../../hardware/how-to/overseas-site-delivery.md)） | 接手的人不靠口头补充，也接得住 | 交接说明（[模板和验收](../../software/reference/handoff-template.md)） | 代理换会话就忘，每做完一步都要更新 |
 | 项目周报（[模板](templates/weekly-report.md)） | 定期告诉相关方现状 | 同一份周报，里程碑和指标换成软件的（同一页） | — |

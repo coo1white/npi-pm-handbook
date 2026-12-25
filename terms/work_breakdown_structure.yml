@@ -1,0 +1,11 @@
+id: work_breakdown_structure
+label: WBS
+en: Work breakdown structure
+abbr: WBS
+zh: 工作分解结构
+category: project
+status: official
+source: [pmi]
+def_zh: 把项目一层层拆成能派给一个人、能估时间的小任务
+def_en: The project broken down level by level into small tasks that one person can take and whose time you can estimate
+added: '2026-12-25'

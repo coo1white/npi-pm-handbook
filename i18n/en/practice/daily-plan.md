@@ -1,6 +1,6 @@
 ---
 source: practice/daily-plan.md
-source_sha: c1f3c73f18ef
+source_sha: 666e2e47a280
 ---
 
 # Daily practice for the 4 weeks before you start
@@ -59,7 +59,7 @@ The cards come in this order: NPI → schedule → MIL/FACA → English → soft
 | 2 | [Why issues never seem to close](../core/explanation/closed-loop.md) | Conversation day: [Run a MIL meeting in English](../english/mil-review-meeting.md), only the Monday part |
 | 3 | [Handle an abnormality on the line](../hardware/how-to/handle-line-abnormality.md) | Phrase day: [The line has just stopped](../english/line-stop-notice.md), only the phone version in section 1 |
 | 4 | [Write a FACA report](../core/how-to/write-faca.md): "Structure", "Steps", "Writing tips" | Phrase day: [Yield dropped: explain the FACA](../english/yield-drop-faca-call.md), choose 1 sentence from each section |
-| 5 | [Root-cause thinking](../core/explanation/root-cause-thinking.md): "Symptom, cause, root cause", "Two kinds of root cause", "5 Why example" | Conversation day: [Yield dropped: explain the FACA](../english/yield-drop-faca-call.md) |
+| 5 | [Root-cause thinking](../core/explanation/root-cause-thinking.md): "Symptom, cause, root cause", "Two kinds of root cause", "5 Whys example" | Conversation day: [Yield dropped: explain the FACA](../english/yield-drop-faca-call.md) |
 | 6 | [Weekend check](#check) | |
 | 7 | Rest. Only the review cards | |
 

@@ -1,0 +1,12 @@
+id: total_productive_maintenance
+label: TPM
+en: Total productive maintenance
+abbr: TPM
+zh: 全面生产维护
+also_zh: [全员生产保全]
+category: line
+status: official
+source: [lei, asq, iatf_dnv]
+def_zh: 操作员做日常点检、维修做计划保养，一起把停机压下去
+def_en: Operators do daily checks and maintenance does planned service; together they reduce downtime
+added: '2026-12-25'

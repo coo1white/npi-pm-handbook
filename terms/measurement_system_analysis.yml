@@ -1,0 +1,15 @@
+id: measurement_system_analysis
+label: MSA
+en: Measurement system analysis
+abbr: MSA
+zh: 测量系统分析
+also_en: [Measurement systems analysis]
+category: quality
+status: official
+source: [aiag]
+source_zh: [iatf_zh]
+def_zh: 先确认量具测的数能不能信；最常用的方法是 GR&R
+def_en: First confirm that the numbers from the gauge can be trusted; the most common method is GR&R
+note_zh: AIAG 手册的书名写 Measurement Systems Analysis，网站上两种都有。
+note_en: The AIAG manual is titled Measurement Systems Analysis; its website uses both forms.
+added: '2026-12-25'

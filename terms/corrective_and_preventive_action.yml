@@ -1,0 +1,11 @@
+id: corrective_and_preventive_action
+label: CAPA
+en: Corrective and preventive action
+abbr: CAPA
+zh: 纠正与预防措施
+category: quality
+status: common
+source: [arena]
+def_zh: CA 和 PA 合起来的叫法，常指公司里管这两件事的整套流程；写给客户的单份报告，本手册叫 FACA
+def_en: CA and PA together; it often means the whole company process that manages both. The single report you write for a customer is called a FACA in this handbook
+added: '2026-12-25'

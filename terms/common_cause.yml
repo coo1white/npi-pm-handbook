@@ -1,0 +1,12 @@
+id: common_cause
+label: Common cause
+en: Common cause
+zh: 普通原因
+also_en: [Random cause]
+also_zh: [一般原因]
+category: quality
+status: official
+source: [asq]
+def_zh: 过程本来就有的小波动；要减小它得改过程，光盯操作员没用
+def_en: The small variation that a process always has; you reduce it by changing the process, not by watching the operator
+added: '2026-12-25'

@@ -1,0 +1,13 @@
+id: process_flow_diagram
+label: PFD
+en: Process flow diagram
+abbr: PFD
+zh: 过程流程图
+also_en: [Process flow chart]
+also_zh: [工艺流程图, 制程流程图]
+category: quality
+status: official
+source: [asq, ppap_wiki]
+def_zh: 从来料到出货每一步画出来；PFMEA 和控制计划的工序号要和它一致
+def_en: Every step from incoming material to shipping; the step numbers in the PFMEA and control plan must match it
+added: '2026-12-25'

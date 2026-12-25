@@ -12,7 +12,7 @@ A 客户的设备工程师发来一份 ERS（Equipment Requirement Specification
 2. **定验收口径**：UPH 是按理论 CT 算，还是连续跑 4 小时实测？良率算不算来料不良？Cpk 抽多少样？**这些不在立项时写清楚，验收时一定吵。** 答案写进逐条回复表的「怎么验」一列。
 3. **内部立项会**：拉齐机构、电控、视觉、工艺、采购、品质。明确每个人的交付物和第一个节点。和客户的[启动会](../../english/kickoff-meeting.md)是另一场，也在第 1 周开。
 4. **建项目基础文件**：项目主计划（里程碑级）、[MIL](../../core/reference/templates/mil.md)（问题总清单）、联系人清单、RACI（每件事谁做、谁拍板、先问谁、事后告诉谁）、[周报模板](../../core/reference/templates/weekly-report.md)。
-5. **风险登记**：第一版风险清单，至少包括技术风险（新工艺、精度极限）、交期风险（长交期物料）、商务风险（付款节点）。怎么写、怎么打分，借用[量产风险报告](../../core/how-to/mass-production-risk-report.md)里的步骤和评分表。
+5. **风险登记**：第一版风险登记册，至少包括技术风险（新工艺、精度极限）、交期风险（长交期物料）、商务风险（付款节点）。怎么写、怎么打分，借用[量产风险报告](../../core/how-to/mass-production-risk-report.md)里的步骤和评分表。
 
 ## 交付物
 
@@ -21,7 +21,7 @@ A 客户的设备工程师发来一份 ERS（Equipment Requirement Specification
 - [ ] 验收标准草案（UPH、良率、Cpk、GR&R、OEE 的定义和测试方法）
 - [ ] 项目主计划 v0.1（见[排项目进度计划](../../core/how-to/build-schedule.md)）
 - [ ] 项目组织与 RACI
-- [ ] 风险清单 v0.1
+- [ ] 风险登记册 v0.1
 
 ## 最容易翻车的地方
 
@@ -35,4 +35,4 @@ A 客户的设备工程师发来一份 ERS（Equipment Requirement Specification
 
 1. ERS Compliance Matrix 每一行要写什么？
 2. 为什么立项时就要定 UPH 的测试方法？举一个不定会出什么问题。
-3. 风险清单第一版至少包括哪三类风险？
+3. 风险登记册第一版至少包括哪三类风险？

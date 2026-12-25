@@ -1,0 +1,12 @@
+id: special_cause
+label: Special cause
+en: Special cause
+zh: 特殊原因
+also_en: [Assignable cause]
+also_zh: [可查明原因]
+category: quality
+status: official
+source: [asq]
+def_zh: 突然冒出来的变化，如换料、换人、刀具断了；控制图上出界，马上查
+def_en: A change that appears suddenly, such as a new lot, a new operator or a broken tool; it shows as a point out of control, so look for it at once
+added: '2026-12-25'

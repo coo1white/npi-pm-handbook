@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/change-request.md
-source_sha: 484a9227f38b
+source_sha: c7e08ce4caeb
 ---
 
 # Change request template

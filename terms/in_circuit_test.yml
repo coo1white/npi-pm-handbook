@@ -1,0 +1,11 @@
+id: in_circuit_test
+label: ICT
+en: In-circuit test
+abbr: ICT
+zh: 在线测试
+category: line
+status: common
+source: [venture_fct]
+def_zh: 用探针查电路板的开路、短路、元件值；邮件里时间后面的 ICT 是印度支那时间（UTC+7）
+def_en: Probes check the board for opens, shorts and component values; in an email, ICT after a time means Indochina Time (UTC+7)
+added: '2026-12-25'

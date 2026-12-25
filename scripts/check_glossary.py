@@ -24,7 +24,7 @@ PAGES = [ROOT / "docs" / PAGE, ROOT / "i18n" / "en" / PAGE]
 CELL = re.compile(r"(?<!\\)\|")   # 「\|」是格子里的竖线
 RULE = re.compile(r"\|[\s:|-]+")  # 表头下面那一行 |---|---|
 SPLIT = re.compile(r"\s+/\s+|\s*[（(]|[）)]")
-LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)|\{\s*#[^}]*\}")  # [词](页面.md) 只留「词」，{#锚点} 去掉
+LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)|\{\s*#[^}]*\}|<[^<>]*>")  # [词](页面.md) 只留「词」，{#锚点} 和 <span id="…"> 去掉
 NOTE = re.compile(r"[（(][^）)]*[）)]")                   # 全称里括号的补充说明
 
 

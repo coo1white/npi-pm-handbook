@@ -1,0 +1,12 @@
+id: failed_deployment_recovery_time
+label: Failed deployment recovery time
+en: Failed deployment recovery time
+zh: 失败部署恢复时间
+also_en: [Time to restore]
+also_zh: [恢复时间]
+category: software
+status: official
+source: [dora]
+def_zh: DORA 五项之一（吞吐）：发布引起的故障，从发现到恢复要多久；旧名 time to restore，旧资料也写成 MTTR
+def_en: 'One of the five DORA metrics (throughput): when a release causes a failure, the time from finding it until service is restored; the old name is "time to restore", also written as MTTR'
+added: '2026-12-25'

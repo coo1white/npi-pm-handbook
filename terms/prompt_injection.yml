@@ -1,0 +1,10 @@
+id: prompt_injection
+label: Prompt injection
+en: Prompt injection
+zh: 提示注入
+category: software
+status: official
+source: [owasp]
+def_zh: 外来的网页、邮件、文件里夹着指令，AI 代理可能当成命令照做；没有办法完全防住，要靠权限兜底，见[给 AI 代理划权限](software/how-to/agent-permissions.md)
+def_en: Web pages, emails or files from outside contain instructions, and an AI agent may follow them as if they were orders. Nothing stops it completely, so permissions are the safety net; see [Set permissions for AI agents](software/how-to/agent-permissions.md)
+added: '2026-12-25'

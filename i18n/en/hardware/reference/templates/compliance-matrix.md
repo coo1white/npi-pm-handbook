@@ -54,7 +54,7 @@ The Falcon line is the fictional project in this handbook's [tutorial](../../tut
 | 9 | Equipment safety to international standards | Partially comply | Risk assessment by ISO 12100, safety functions calculated by ISO 13849-1. Condition: the customer tells us the mandatory requirements in the country of installation | Risk assessment report and calculation handed over at FAT; emergency stops, light curtains and door locks tested one by one | Standards agreed; local requirements to be checked (week 3) | Open: Customer A, on the day of DR, list of local mandatory requirements |
 | 10 | Changeover is not in the ERS | Partially comply | The price covers only this one mid-frame. Fixtures and programs for later models are quoted as changes | Nothing to verify | Agreed; this project runs one model only (week 2) | Closed |
 
-UPH = units per hour. CT = cycle time. OEE = overall equipment effectiveness. FPY = first pass yield. Cpk = process capability index. GR&R = gauge repeatability & reproducibility. AOI = automated optical inspection. Escape = a defective part judged OK. MES = manufacturing execution system. CM = contract manufacturer.
+UPH = units per hour. CT = cycle time. OEE = overall equipment effectiveness. FPY = first pass yield. Cpk = process capability index. GR&R = gage repeatability and reproducibility. AOI = automated optical inspection. Escape = a defective part judged OK. MES = manufacturing execution system. CM = contract manufacturer.
 
 ### What is good about each row
 

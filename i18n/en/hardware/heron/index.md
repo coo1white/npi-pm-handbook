@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/index.md
-source_sha: 61ba60bff248
+source_sha: 21b631cad62e
 ---
 
 # A complete set of project documents: Heron (fictional)
@@ -37,7 +37,7 @@ These are the 17 documents of one hardware project, from kickoff to the lessons 
 | Cavity, insert | The lower housing mold makes 2 parts per shot, and each position is called a cavity. An insert is a small piece of the mold that can be replaced on its own |
 | First shots, first articles | First shots are the first parts from a new mold. First articles are the first few parts you measure before the line starts or after the machine is changed over to this mold |
 | ST1 to ST7 | The 7 stations: fit the sealing ring, fit the circuit board and battery, close the housing and drive the screws, leak test, functional test, labels and visual inspection, packing |
-| GR&R, Ppk | GR&R (gauge repeatability and reproducibility) is how much of the tolerance is taken up by gauge error; smaller is better. Ppk (initial process capability) is how far the dimensions stay from the specification limits; larger is better |
+| GR&R, Ppk | GR&R (gage repeatability and reproducibility) is how much of the tolerance is taken up by gauge error; smaller is better. Ppk (initial process capability) is how far the dimensions stay from the specification limits; larger is better |
 | ID numbers | MIL- is an issue, ECN- is a change, DFM- is a comment made before tooling, SC is a special characteristic, DF- is a design failure, PF- is a process failure |
 
 ## Document list

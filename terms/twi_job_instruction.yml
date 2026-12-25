@@ -1,0 +1,12 @@
+id: twi_job_instruction
+label: TWI JI
+en: Training Within Industry (TWI) Job Instruction
+abbr: TWI JI
+zh: TWI 工作指导
+also_en: [TWI Job Instruction]
+category: project
+status: official
+source: [lei_twi, lei]
+def_zh: 带人的四步：让学员准备好、示范操作、让学员试做、跟进，见[产线培训](core/how-to/team-and-training.md)
+def_en: 'Four steps for teaching someone: prepare the person, present the operation, try out performance, follow up; see [Line training and running a small team](core/how-to/team-and-training.md)'
+added: '2026-12-25'

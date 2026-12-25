@@ -1,0 +1,11 @@
+id: mass_production
+label: MP
+en: Mass production
+abbr: MP
+zh: 量产
+category: project
+status: common
+source: [formlabs]
+def_zh: 正式大批量生产；宣布前先过量产准备度检查
+def_en: Full-scale production; before you announce it, pass the mass-production readiness check
+added: '2026-12-25'

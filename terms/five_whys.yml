@@ -1,0 +1,11 @@
+id: five_whys
+label: 5 Whys
+en: 5 Whys
+zh: 五个为什么
+also_en: [Five whys, 5 Why]
+category: quality
+status: official
+source: [lei, asq]
+def_zh: 连续问为什么，直到能用系统对策管住的那一层；不一定正好五次
+def_en: Keep asking why until you reach a level that an action on the system can control; it does not have to be exactly five times
+added: '2026-12-25'

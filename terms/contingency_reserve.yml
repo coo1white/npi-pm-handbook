@@ -1,0 +1,12 @@
+id: contingency_reserve
+label: Contingency reserve
+en: Contingency reserve
+zh: 应急储备
+was: [预备金]
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 预算里专门留给意外的钱，动用要批准，每次记明原因
+def_en: Money in the budget kept only for surprises; using it needs approval, and the reason is written down each time
+added: '2026-12-25'

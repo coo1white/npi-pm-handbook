@@ -1,0 +1,11 @@
+id: project_manager
+label: PM
+en: Project manager
+abbr: PM
+zh: 项目经理
+category: project
+status: official
+source: [pmi]
+def_zh: 对范围、日期、成本和问题关闭负责；设备部门说的 PM 可能是预防性保养（Preventive Maintenance）
+def_en: Responsible for scope, dates, cost and closing issues; when an equipment department says PM, it may mean preventive maintenance
+added: '2026-12-25'

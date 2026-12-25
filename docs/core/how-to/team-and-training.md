@@ -14,14 +14,14 @@ PM 往往带一个 3–8 人的小团队（机构、电控、视觉、现场工�
 
 ### 新人怎么教：四步
 
-四步出自 TWI 工作指导（TWI Job Instruction，[四步卡](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf)），例子是本手册写的。只做「讲 → 示范 → 让对方做 → 纠正」，等于只做了中间两步，前后两步最容易漏：
+四步出自 [TWI 工作指导](../reference/glossary.md#twi_job_instruction)（TWI Job Instruction，[四步卡](https://www.lean.org/wp-content/uploads/2021/01/TWI-Job-Instruction-Card.pdf)），例子是本手册写的。只做「讲 → 示范 → 让对方做 → 纠正」，等于只做了中间两步，前后两步最容易漏：
 
-| 步骤 | 做什么 | 例：教换批头 |
+| 步骤（卡上的英文名） | 做什么 | 例：教换批头 |
 |---|---|---|
-| 1. 准备 | 工具、料、SOP 摆好；问他做过没有 | 停机断气，请他站你旁边 |
-| 2. 示范 | 边做边讲；第二遍讲**关键点和为什么** | 「推到底，没到底扭力会偏低」 |
-| 3. 试做 | 他做，错了当场改；再做时**说出关键点** | 换三次，后两次你不开口 |
-| 4. 跟进 | 说清有问题找谁；先多看，再减少 | 第一周每班看，第二周抽查 |
+| 1. 让学员准备好（Prepare the person） | 工具、料、SOP 摆好；问他做过没有 | 停机断气，请他站你旁边 |
+| 2. 示范操作（Present the operation） | 边做边讲；第二遍讲**关键点和为什么** | 「推到底，没到底扭力会偏低」 |
+| 3. 让学员试做（Try out performance） | 他做，错了当场改；再做时**说出关键点** | 换三次，后两次你不开口 |
+| 4. 跟进（Follow up） | 说清有问题找谁；先多看，再减少 | 第一周每班看，第二周抽查 |
 
 **语言不通时**（翻译和当地语言文件见[海外现场交付](../../hardware/how-to/overseas-site-delivery.md)）：
 

@@ -1,0 +1,12 @@
+id: just_in_time
+label: JIT
+en: Just-in-time
+abbr: JIT
+zh: 准时化生产
+also_zh: [准时制]
+category: line
+status: official
+source: [lei, asq]
+def_zh: 要什么、什么时候要、要多少，就只做多少、送多少
+def_en: Make and deliver only what is needed, when it is needed, in the amount needed
+added: '2026-12-25'

@@ -1,5 +1,5 @@
 id: q160
-source_sha: 548fc1a85cec
+source_sha: 978f4783b877
 source_answer: [D]
 stem: >-
   You lead a small team of 5 people, and only the vision engineer can change the AOI program. The build starts in 4
@@ -9,7 +9,7 @@ options:
   A: Ask the vision engineer to write the steps for changing the program in a detailed document on the shared drive, so that the night shift can follow it during the build
   B: Agree with the vision engineer that they stay reachable by phone at night during the build and solve any problem remotely, with time off in return afterward
   C: Ask your manager right away to hire another vision engineer. Request the headcount for two shifts, and ask HR to treat it as urgent
-  D: Put it on the risk list and make the controls engineer the backup. Before the build, they make several changes alone while the vision engineer watches, and work nights only once they pass
+  D: Put it on the risk register and make the controls engineer the backup. Before the build, they make several changes alone while the vision engineer watches, and work nights only once they pass
 explanation: >-
   A skill that only one person has is a project risk. Set up the backup before the build, and prove it with "has done it
   alone", not "has been taught". 4 weeks is enough for someone with the basics to learn the common changes. The document

@@ -1,0 +1,10 @@
+id: rule_of_three
+label: Rule of three
+en: Rule of three
+zh: 三倍法则
+category: quality
+status: common
+source: [rule3]
+def_zh: N 片 0 不良时，95% 置信度下不良率不高于约 3 ÷ N
+def_en: If N units in a row have 0 defects, the defect rate is no higher than about 3 ÷ N, at 95% confidence
+added: '2026-12-25'

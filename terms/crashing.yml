@@ -1,0 +1,11 @@
+id: crashing
+label: Crashing
+en: Crashing
+zh: 赶工
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 给关键路径上的任务加人、加班、加急来缩短工期，主要代价是钱，见[排项目进度计划](core/how-to/build-schedule.md)
+def_en: Adding people, overtime or expediting to tasks on the critical path to make them shorter; the main cost is money; see [Build a project schedule](core/how-to/build-schedule.md)
+added: '2026-12-25'

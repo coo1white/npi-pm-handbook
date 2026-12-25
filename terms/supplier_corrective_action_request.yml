@@ -1,0 +1,11 @@
+id: supplier_corrective_action_request
+label: SCAR
+en: Supplier corrective action request
+abbr: SCAR
+zh: 供应商纠正措施要求
+category: quality
+status: common
+source: [arena]
+def_zh: 发给供应商的正式要求：说明根因、怎么改、怎么防再发，常要求按 8D 回复
+def_en: 'A formal request to a supplier: explain the root cause, the fix, and how you will stop it from happening again; often answered in 8D form'
+added: '2026-12-25'

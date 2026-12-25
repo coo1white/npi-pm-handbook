@@ -1,0 +1,11 @@
+id: assumption
+label: Assumption
+en: Assumption
+zh: 假设
+also_zh: [假设条件]
+category: project
+status: official
+source: [pmi]
+def_zh: 排计划时先当真、还没证实的事；写下来，标明哪天去证实
+def_en: Something the plan treats as true but nobody has proved; write it down with the date it will be checked
+added: '2026-12-25'

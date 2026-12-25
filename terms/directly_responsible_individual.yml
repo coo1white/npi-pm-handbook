@@ -1,0 +1,11 @@
+id: directly_responsible_individual
+label: DRI
+en: Directly responsible individual
+abbr: DRI
+zh: 唯一负责人
+also_zh: [直接负责人]
+category: project
+status: common
+def_zh: 一件事只有一个；部分客户的叫法，本书多写 Owner
+def_en: Only one per task; the name some customers use. This handbook mostly writes "owner"
+added: '2026-12-25'

@@ -1,0 +1,10 @@
+id: kanban
+label: Kanban
+en: Kanban
+zh: 看板
+category: line
+status: official
+source: [lei, asq]
+def_zh: 后工序用掉多少，前工序才补多少的信号；和「看板管理屏」不是一回事
+def_en: A signal that tells the earlier step to make only what the later step has used; it is not a display board
+added: '2026-12-25'

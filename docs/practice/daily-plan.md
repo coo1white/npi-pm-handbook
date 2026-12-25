@@ -26,7 +26,7 @@
 |---|---|---|
 | 1 | [立项与需求](../hardware/tutorial/01-kickoff.md) | 1 分钟自我介绍：看[这道题](../quiz/all.md#q091)的要点，写 5 句短句，念熟 |
 | 2 | [方案检讨与 DFM](../hardware/tutorial/02-design-review.md) | 句型日：[DFM 评审会](../english/dfm-review.md)，只练第 1 节「五句话」 |
-| 3 | [制造与厂内预验收](../hardware/tutorial/03-build-fat.md) | 对话日：[DFM 评审会](../english/dfm-review.md)，只练第 3 条（螺丝孔）那一段 |
+| 3 | [制造与出厂验收](../hardware/tutorial/03-build-fat.md) | 对话日：[DFM 评审会](../english/dfm-review.md)，只练第 3 条（螺丝孔）那一段 |
 | 4 | [现场架线与验收](../hardware/tutorial/04-install-sat.md) | [听不懂、抢话、冷场](../core/how-to/english-customer-meeting.md)：六句全部念熟 |
 | 5 | [试产验证](../hardware/tutorial/05-trial-run.md) | [英文客户沟通句式](../core/reference/english-phrases.md)：「开会与控场」挑 3 句，「澄清和推回」挑 2 句 |
 | 6 | [周末自检](#check) | |
@@ -52,7 +52,7 @@
 | 2 | [为什么问题总关不掉](../core/explanation/closed-loop.md) | 对话日：[用英文主持 MIL 会](../english/mil-review-meeting.md)，只做周一那段 |
 | 3 | [处理现场异常](../hardware/how-to/handle-line-abnormality.md) | 句型日：[产线刚停，通知客户](../english/line-stop-notice.md)，只练第 1 节的电话版 |
 | 4 | [写一份 FACA 报告](../core/how-to/write-faca.md)：「结构」「步骤」「写作要点」 | 句型日：[良率掉了，讲 FACA](../english/yield-drop-faca-call.md)，每节挑 1 句 |
-| 5 | [根因思维](../core/explanation/root-cause-thinking.md)：「现象、原因、根因」「两类根因」「5 Why 示例」 | 对话日：[良率掉了，讲 FACA](../english/yield-drop-faca-call.md) |
+| 5 | [根因思维](../core/explanation/root-cause-thinking.md)：「现象、原因、根因」「两类根因」「5 Whys 示例」 | 对话日：[良率掉了，讲 FACA](../english/yield-drop-faca-call.md) |
 | 6 | [周末自检](#check) | |
 | 7 | 休息，只刷复习卡 | |
 

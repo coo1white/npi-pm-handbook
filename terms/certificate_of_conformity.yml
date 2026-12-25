@@ -1,0 +1,13 @@
+id: certificate_of_conformity
+label: CoC
+en: Certificate of conformity
+abbr: CoC
+zh: 符合性证明
+also_en: [Certificate of compliance, Certificate of conformance]
+also_zh: [合格证明]
+category: supply
+status: common
+source: [cscmp]
+def_zh: 供应商书面声明这批货符合要求；它是声明，不是测试数据
+def_en: The supplier's written statement that the lot meets the requirements; it is a statement, not test data
+added: '2026-12-25'

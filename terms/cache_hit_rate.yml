@@ -1,0 +1,1 @@
+{id: cache_hit_rate, label: Cache hit rate, en: Cache hit rate, zh: 缓存命中率, category: software, status: common, def_zh: '代理调用模型时输入里直接取自缓存的比例，见[交付指标](software/reference/delivery-metrics.md)', def_en: 'When an agent calls a model, the share of the input that comes straight from the cache; see [Delivery metrics](software/reference/delivery-metrics.md)', added: '2026-12-25'}

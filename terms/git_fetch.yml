@@ -1,0 +1,10 @@
+id: git_fetch
+label: Fetch
+en: Fetch
+zh: 拉取
+category: software
+status: official
+source: [github]
+def_zh: 从远端仓库取最新提交；代理汇报进度前先做，不然数的是旧数据
+def_en: Getting the latest commits from the remote repository; an agent does this before it reports progress, or the numbers are old
+added: '2026-12-25'

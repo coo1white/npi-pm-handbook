@@ -1,0 +1,11 @@
+id: last_time_buy
+label: LTB
+en: Last time buy
+abbr: LTB
+zh: 最后一次购买
+category: line
+status: common
+source: [altera_pcn]
+def_zh: 收到停产（EOL）通知后，在最后下单日之前把以后要用的量一次买够；同时要启动替代料验证，不然存货用完还是断料
+def_en: After a supplier announces EOL, buy everything you will still need in one order, before the last order date; start validating a substitute part at the same time, or you run out when the stock is used up
+added: '2026-12-25'

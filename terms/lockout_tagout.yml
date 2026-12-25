@@ -1,0 +1,12 @@
+id: lockout_tagout
+label: LOTO
+en: Lockout/tagout
+abbr: LOTO
+zh: 上锁挂牌
+also_en: [Control of hazardous energy]
+category: line
+status: official
+source: [osha]
+def_zh: 进设备前断开能源、上锁、挂名牌；谁上的锁谁自己开
+def_en: Before you go into a machine, cut the energy, lock it and hang a name tag; only the person who put the lock on takes it off
+added: '2026-12-25'

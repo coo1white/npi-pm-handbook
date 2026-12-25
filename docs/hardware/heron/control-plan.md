@@ -26,7 +26,7 @@
 
 ## 2. 符号
 
-- **SC** 是关键特性（Special Characteristic），超规格一件都不放行。
+- **SC** 是特殊特性（Special Characteristic），超规格一件都不放行。
 - **PF** 是 PFMEA 的编号。标 ▲ 的 4 条（PF-03、07、09、17）措施后仍是「高」。
 - **GR&R** 是量具误差占公差的比例。
 

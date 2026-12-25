@@ -46,7 +46,7 @@
 ## 4. Root Cause 根本原因
 - Occurrence 发生原因：
 - Escape 流出原因：
-- 5 Why：
+- 5 Whys：
 
 ## 5. Corrective Actions 纠正措施
 | 根因 | 对策 | 类型（防呆/参数/点检/标准） | 上线前怎么试过 | 负责人 | 完成日期 | 状态 |
@@ -64,7 +64,7 @@
 
 ## 填好的例子：Falcon 线螺丝浮高 { #example }
 
-虚构项目，数字都是示意。和[周报](weekly-report.md#example)、[MIL 模板](mil.md)是同一个项目：那两份写首条线 L1，这份写同期试产的 L2。[教程第 5 步](../../../hardware/tutorial/05-trial-run.md)里试产第二周的那次螺丝浮高，就是这份报告写的问题。根因推导见[根因思维](../../explanation/root-cause-thinking.md)的 5 Why 示例，英文说法见[英文客户沟通句式](../english-phrases.md)。
+虚构项目，数字都是示意。和[周报](weekly-report.md#example)、[MIL 模板](mil.md)是同一个项目：那两份写首条线 L1，这份写同期试产的 L2。[教程第 5 步](../../../hardware/tutorial/05-trial-run.md)里试产第二周的那次螺丝浮高，就是这份报告写的问题。根因推导见[根因思维](../../explanation/root-cause-thinking.md)的 5 Whys 示例，英文说法见[英文客户沟通句式](../english-phrases.md)。
 
 | Report No. | FACA-2026-003 | Rev. | A |
 |---|---|---|---|

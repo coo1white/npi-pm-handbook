@@ -1,0 +1,12 @@
+id: cost_of_poor_quality
+label: COPQ
+en: Cost of poor quality
+abbr: COPQ
+zh: 不良质量成本
+also_zh: [劣质成本]
+category: quality
+status: official
+source: [asq]
+def_zh: 因为没一次做对多花的钱：报废、返工、挑选、退货、加急运费
+def_en: 'Money spent because it was not right the first time: scrap, rework, sorting, returns, premium freight'
+added: '2026-12-25'

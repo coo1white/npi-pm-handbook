@@ -9,7 +9,7 @@ Two examples that go from raw data to a conclusion. Put in your own numbers and 
 
 ## 1. Does the AOI judge correctly? { #aoi-agreement }
 
-**Question**: in the end, an AOI (automated optical inspection) station only says OK or NG (no good). There is no reading, so you cannot run GR&R (gauge repeatability & reproducibility) on it. (For values it measures, such as the glue bead width, do GR&R separately.) Use **attribute agreement analysis** instead: give it a set of parts known to be good or defective, and see how many it judges correctly.
+**Question**: in the end, an AOI (automated optical inspection) station only says OK or NG (no good). There is no reading, so you cannot run GR&R (gage repeatability and reproducibility) on it. (For values it measures, such as the glue bead width, do GR&R separately.) Use **attribute agreement analysis** instead: give it a set of parts known to be good or defective, and see how many it judges correctly.
 
 ### Prepare the samples
 

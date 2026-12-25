@@ -1,0 +1,14 @@
+id: eight_disciplines
+label: 8D
+en: Eight Disciplines
+abbr: 8D
+zh: 8D 问题解决法
+also_en: [G8D]
+category: quality
+status: official
+source: [asq, q1_8d]
+def_zh: 按 D1–D8 八步解决问题：组队、描述、临时围堵、根因和流出点、永久对策、实施并确认、防再发、收尾；很多版本前面加 D0 先应急。客户要的 FACA 常按它写
+def_en: 'Solving a problem in eight steps, D1–D8: team, problem description, interim containment, root cause and escape point, permanent corrective action, implement and validate, prevent recurrence, closure; many versions add D0 for emergency response. The FACA a customer asks for often follows it'
+note_zh: 没有各行业通用的唯一版本，步骤名各家不同；手册按 8D 那一页的写法。
+note_en: There is no single edition for all industries, and step names differ; the handbook follows its 8D page.
+added: '2026-12-25'

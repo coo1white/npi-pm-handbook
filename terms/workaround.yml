@@ -1,0 +1,11 @@
+id: workaround
+label: Workaround
+en: Workaround
+zh: 权变措施
+also_zh: [临时绕行办法]
+category: project
+status: official
+source: [pmi]
+def_zh: 事先没准备、出事后临时想的应付办法；它不是对策，要另外记真正的对策
+def_en: An unplanned way to cope after something goes wrong; it is not the corrective action, so record that one separately
+added: '2026-12-25'

@@ -1,0 +1,11 @@
+id: escalation
+label: Escalation
+en: Escalation
+zh: 升级
+also_en: [Escalation process]
+category: project
+status: official
+source: [iatf]
+def_zh: 到了时限还推不动，带着试过的办法和要的决定，找更高一层
+def_en: When an issue is still stuck at the time limit, you go one level up, with what you have tried and the decision you need
+added: '2026-12-25'

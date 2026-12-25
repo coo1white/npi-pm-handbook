@@ -1,0 +1,11 @@
+id: engineering_change_notice
+label: ECN
+en: Engineering change notice
+abbr: ECN
+zh: 工程变更通知
+category: line
+status: common
+source: [arena]
+def_zh: 通知所有人：改什么、从哪一件开始用新版、旧料怎么办；ECR 批准后才发
+def_en: Tells everyone what changes, from which unit the new version is used, and what happens to old stock; issued only after the ECR is approved
+added: '2026-12-25'

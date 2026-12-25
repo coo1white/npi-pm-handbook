@@ -1,0 +1,11 @@
+id: statistical_process_control
+label: SPC
+en: Statistical process control
+abbr: SPC
+zh: 统计过程控制
+category: quality
+status: official
+source: [aiag]
+def_zh: 用控制图看过程稳不稳；先稳，再谈 Cpk
+def_en: Control charts show whether a process is stable; make it stable first, then talk about Cpk
+added: '2026-12-25'

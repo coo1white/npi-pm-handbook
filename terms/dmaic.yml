@@ -1,0 +1,11 @@
+id: dmaic
+label: DMAIC
+en: Define, measure, analyze, improve, control
+abbr: DMAIC
+zh: 定义、测量、分析、改进、控制
+category: quality
+status: official
+source: [asq]
+def_zh: 六西格玛改善项目的五步；客诉这种要先止血的，用 8D
+def_en: The five steps of a Six Sigma project; when a complaint must be contained first, use 8D
+added: '2026-12-25'

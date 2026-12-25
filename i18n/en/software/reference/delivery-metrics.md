@@ -18,10 +18,10 @@ They fall into two groups. The first three look at **throughput** (how fast chan
 
 | Metric | Group | Definition | How to calculate | Where the data comes from |
 |---|---|---|---|---|
-| Lead time for changes (DORA now writes "change lead time") | Throughput | How long a change takes from commit until users can use it | For each change, "time it reached users − commit time"; take the median | Commit records + release records |
+| Change lead time (older name: lead time for changes) | Throughput | How long a change takes from commit until users can use it | For each change, "time it reached users − commit time"; take the median | Commit records + release records |
 | Deployment frequency | Throughput | How often a new version reaches users | Number of releases to users per week | Release records, `CHANGELOG` |
 | Failed deployment recovery time | Throughput | When a release causes a problem that must be handled at once, how long until recovery | For each case, "time restored − time detected"; take the median. Count only problems caused by a release. Record outside causes (such as a cloud provider outage) separately | Incident records (see [Handle a production incident](../how-to/handle-incident.md)) |
-| Change failure rate (DORA now writes "change fail rate") | Instability | Of the versions shipped, how many needed an immediate rollback or an urgent fix | Releases that needed a rollback or urgent fix ÷ total releases | Release records + incident records |
+| Change fail rate (older name: change failure rate) | Instability | Of the versions shipped, how many needed an immediate rollback or an urgent fix | Releases that needed a rollback or urgent fix ÷ total releases | Release records + incident records |
 | Deployment rework rate | Instability | How many releases were unplanned and shipped only to handle a production problem | Extra releases made to handle a production problem ÷ total releases | Release records + incident records |
 
 ??? note "Older material: the four metrics, and the high-to-low bands (you can skip this)"
@@ -62,10 +62,10 @@ As soon as you settle a definition for the first time, write it in the decision 
 
     | Software metric | Closest hardware term | Where they differ |
     |---|---|---|
-    | Lead time for changes | Production lead time (from input to output) | It starts when code is committed. The time spent defining requirements before that is not included |
+    | Change lead time | Production lead time (from input to output) | It starts when code is committed. The time spent defining requirements before that is not included |
     | Deployment frequency | Shipping frequency | **Not UPH (units per hour).** UPH counts units. This counts batches: one release can hold 1 change or 20 |
     | Failed deployment recovery time | MTTR (on a production line, mean time to repair) | It counts only failures caused by a release. Most of the time, recovery means a rollback that stops the damage, not a fix of the root cause |
-    | Change failure rate | Defects found only after shipping, counted by batch | **Not 1 − FPY (first pass yield).** FPY is measured inside the factory, before defects get out. This measures what has already reached users. The closest thing to FPY in software is "the share of PRs that pass CI (continuous integration) and review the first time" |
+    | Change fail rate | Defects found only after shipping, counted by batch | **Not 1 − FPY (first pass yield).** FPY is measured inside the factory, before defects get out. This measures what has already reached users. The closest thing to FPY in software is "the share of PRs that pass CI (continuous integration) and review the first time" |
     | Deployment rework rate | Extra replacement batches shipped to handle customer complaints | It counts how many extra times you shipped, not how many units were reworked |
     | All five together | How you read OEE: watching only one factor sacrifices the others | The three OEE factors can be multiplied. These five cannot be multiplied into one total score |
     | AI cost per merged PR | Cost per unit | "Units" on a line are all the same size. PRs are not |
@@ -89,7 +89,7 @@ As soon as you settle a definition for the first time, write it in the decision 
 
 (The numbers are illustrative. They show how to read the table and do not come from any real measurement. The weeks follow the 1.1 release; the earlier internal alpha does not count as a release under this page's definition. Only three weeks are shown, to explain how to read them. To see a real trend, you need at least 4 weeks.)
 
-| Week | Lead time (median) | Deployment frequency | Failed deployment recovery time (median) | Change failure rate | Deployment rework rate | AI cost per merged PR (illustrative units) | Cache hit rate |
+| Week | Lead time (median) | Deployment frequency | Failed deployment recovery time (median) | Change fail rate | Deployment rework rate | AI cost per merged PR (illustrative units) | Cache hit rate |
 |---|---|---|---|---|---|---|---|
 | Week 20 | 1.5 days | 2 | — | 0% | 0% | 4.1 | 71% |
 | Week 21 | 2.5 days | 3 | 40 minutes | 33% | 33% | 6.8 | 52% |

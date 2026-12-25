@@ -1,0 +1,15 @@
+id: action_priority
+label: AP
+en: Action Priority
+abbr: AP
+zh: 措施优先级
+also_zh: [行动优先级]
+category: quality
+status: official
+source: [aiag_fmea]
+source_zh: [fmea_zh]
+def_zh: AIAG-VDA FMEA（2019）用它代替 RPN：先看严重度 S，再看发生度 O 和探测度 D，分高、中、低
+def_en: 'Replaces RPN in the AIAG-VDA FMEA (2019): look at S (severity) first, then O (occurrence) and D (detection), and sort into high, medium or low'
+note_zh: 中文版叫法不一，也写「行动优先级」。
+note_en: Chinese texts translate it in two ways.
+added: '2026-12-25'

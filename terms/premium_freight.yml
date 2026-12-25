@@ -1,0 +1,12 @@
+id: premium_freight
+label: Premium freight
+en: Premium freight
+zh: 超额运费
+also_en: [Expedited freight]
+also_zh: [加急运费]
+category: supply
+status: official
+source: [iatf]
+def_zh: 为了赶交期多付的运费，如海运改空运；每次记原因，它是交付出问题的信号
+def_en: Extra freight paid to meet a date, such as air instead of sea; record the reason each time, because it signals a delivery problem
+added: '2026-12-25'

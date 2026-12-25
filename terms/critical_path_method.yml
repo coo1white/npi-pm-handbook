@@ -1,0 +1,11 @@
+id: critical_path_method
+label: CPM
+en: Critical path method
+abbr: CPM
+zh: 关键路径法
+category: project
+status: official
+source: [pmi]
+def_zh: 正推、倒推算浮动时间，浮动最小（通常为 0）的那条链就是关键路径，见[排项目进度计划](core/how-to/build-schedule.md)
+def_en: Plan forward and backward to work out the float; the chain with the least float (usually 0) is the critical path; see [Build a project schedule](core/how-to/build-schedule.md)
+added: '2026-12-25'

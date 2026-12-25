@@ -1,0 +1,10 @@
+id: verification
+label: Verification
+en: Verification
+zh: 验证
+category: quality
+status: official
+source: [iso9000, asq, pmi]
+def_zh: 拿证据证明**符合规格**：做得对不对
+def_en: 'Evidence that the **specification** is met: was it made right?'
+added: '2026-12-25'

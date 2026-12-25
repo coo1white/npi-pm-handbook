@@ -1,0 +1,13 @@
+id: plan_do_check_act
+label: PDCA
+en: Plan–do–check–act
+abbr: PDCA
+zh: 计划、执行、检查、处理
+also_en: [Plan-do-study-act (PDSA), Shewhart cycle]
+also_zh: [戴明环]
+category: quality
+status: official
+source: [asq, lei]
+def_zh: 小步改、看结果、有效就变成标准，再来一轮
+def_en: Change something small, check the result, make it the standard if it works, then go round again
+added: '2026-12-25'

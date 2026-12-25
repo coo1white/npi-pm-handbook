@@ -1,0 +1,12 @@
+id: equipment_requirement_specification
+label: ERS
+en: Equipment requirement specification
+abbr: ERS
+zh: 设备需求规格书
+also_en: [User requirements specification (URS)]
+category: project
+status: common
+source: [urs]
+def_zh: 客户写给设备商的要求：产能、良率、尺寸、安全；报价以它为准，验收以它加双方确认的逐条回复为准。也常叫 URS（用户需求规格）
+def_en: 'What the customer requires of the equipment maker: capacity, yield, dimensions, safety; the quote is based on it, and the acceptance is based on it plus the item-by-item reply that both sides confirmed. Also often called URS (user requirement specification)'
+added: '2026-12-25'

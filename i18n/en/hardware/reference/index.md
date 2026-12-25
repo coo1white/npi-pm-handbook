@@ -25,7 +25,7 @@ Look things up and copy them while you work. This section does not explain why (
 - [Line transfer schedule template](templates/transfer-schedule.md): with a filled-in example that works back from the line-stop day to the day you start building stock
 - [Checklists](checklists/index.md): technical design review, FAT/SAT acceptance, mass-production readiness, line transfer
 
-ERS = equipment requirement specification. UPH = units per hour. CT = cycle time. OEE = overall equipment effectiveness. FPY = first pass yield. Cpk = process capability index. GR&R = gauge repeatability & reproducibility. SMT = surface-mount technology. SOP = standard operating procedure. AOI = automated optical inspection. DOE = design of experiments. PL = performance level. NG = no good. PVT = production validation test. FAT / SAT = factory / site acceptance test.
+ERS = equipment requirement specification. UPH = units per hour. CT = cycle time. OEE = overall equipment effectiveness. FPY = first pass yield. Cpk = process capability index. GR&R = gage repeatability and reproducibility. SMT = surface-mount technology. SOP = standard operating procedure. AOI = automated optical inspection. DOE = design of experiments. PL = performance level. NG = no good. PVT = production validation test. FAT / SAT = factory / site acceptance test.
 
 ## Often used from the shared core
 

@@ -1,0 +1,13 @@
+id: nonconformance_report
+label: NCR
+en: Nonconformance report
+abbr: NCR
+zh: 不合格报告
+also_en: [Nonconforming record]
+also_zh: [不符合项报告]
+category: quality
+status: official
+source: [asq]
+def_zh: 记一次不合格的单子：哪批、多少件、哪里不合格、怎么处置
+def_en: 'The record of one nonconformity: which lot, how many, what failed and what was decided'
+added: '2026-12-25'

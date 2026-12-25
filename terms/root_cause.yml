@@ -1,0 +1,11 @@
+id: root_cause
+label: Root cause
+en: Root cause
+zh: 根因
+also_zh: [根本原因]
+category: quality
+status: official
+source: [q1_8d]
+def_zh: 去掉它，问题就不再发生的那个原因；要有证据，能复现、能消除
+def_en: 'The cause that, once removed, keeps the problem from happening again; it needs evidence: you can reproduce the problem and make it go away'
+added: '2026-12-25'

@@ -1,0 +1,10 @@
+id: trial_run
+label: Trial run
+en: Trial run
+zh: 试产
+also_en: [Trial build, Pilot run]
+category: project
+status: common
+def_zh: 用真实物料、人和节拍小批跑，找问题；多在 PVT 阶段
+def_en: A small batch with real material, people and cycle time, to find problems; mostly in PVT
+added: '2026-12-25'

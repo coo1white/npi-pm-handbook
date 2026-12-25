@@ -1,0 +1,11 @@
+id: coordinate_measuring_machine
+label: CMM
+en: Coordinate measuring machine
+abbr: CMM
+zh: 三坐标测量机
+category: quality
+status: official
+source: [asq]
+def_zh: 用探头逐点量零件尺寸的精密设备，常用来核对别的量具
+def_en: A precision machine that measures a part point by point with a probe; often used to check other gauges
+added: '2026-12-25'

@@ -1,0 +1,11 @@
+id: request_for_quotation
+label: RFQ
+en: Request for quotation
+abbr: RFQ
+zh: 询价
+also_zh: [报价请求]
+category: project
+status: common
+def_zh: 客户发需求请几家报价；报价前先把不清楚的地方问完
+def_en: The customer sends the requirements and asks several companies to quote; clear up what is not clear before you quote
+added: '2026-12-25'

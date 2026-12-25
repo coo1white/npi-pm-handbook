@@ -1,0 +1,1 @@
+{id: lead_agent, label: Lead agent, en: Lead agent, zh: 主代理, category: software, status: handbook, def_zh: 对照任务卡逐条核对、写摘要的那个代理；不改代码，不合并，不是放行的人, def_en: 'The agent that checks the work against the task card item by item and writes the summary; it does not change code, does not merge, and is not the one who gives the go-ahead', added: '2026-12-25'}

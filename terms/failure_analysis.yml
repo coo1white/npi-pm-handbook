@@ -1,0 +1,1 @@
+{id: failure_analysis, label: FA, en: Failure analysis, abbr: FA, zh: 失效分析, category: quality, status: common, def_zh: 拆开不良品查证据，弄清为什么坏, def_en: Taking a defective unit apart and looking for evidence of why it failed, added: '2026-12-25'}

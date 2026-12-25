@@ -1,0 +1,11 @@
+id: process_capability_index_cpk
+label: Cpk
+en: Process capability index
+abbr: Cpk
+zh: 过程能力指数
+category: quality
+status: official
+source: [asq]
+def_zh: 过程稳定时，尺寸落在规格内的余量有多大，越大越好；常见要求 ≥ 1.33（经验值）。σ 怎么算，按客户用的那版 SPC 手册。全书只写 Cpk、Ppk，不写全大写，见[指标速查](hardware/reference/metrics.md)
+def_en: How much room there is inside the specification when the process is stable; higher is better, and ≥ 1.33 is a common requirement (a rule of thumb). For how to calculate σ, follow the SPC manual edition your customer uses. This handbook always writes Cpk and Ppk, never all capitals; see [Metrics quick reference](hardware/reference/metrics.md)
+added: '2026-12-25'

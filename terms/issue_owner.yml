@@ -1,0 +1,1 @@
+{id: issue_owner, label: Owner, en: Owner, zh: 负责人, category: project, status: common, def_zh: 对结果负责的那一个人，写名字，不写部门, def_en: 'The one person who answers for the result; write a name, not a department', added: '2026-12-25'}

@@ -1,0 +1,13 @@
+id: raci_matrix
+label: RACI
+en: Responsible, accountable, consulted, informed
+abbr: RACI
+zh: 责任分配矩阵
+also_en: [RACI matrix, Responsibility assignment matrix (RAM)]
+also_zh: [RACI 矩阵]
+category: project
+status: official
+source: [pmi]
+def_zh: 每件事写清谁做（R）、谁拍板担责（A，只能一个）、先问谁（C）、事后告诉谁（I）
+def_en: 'For each task: who does it (R), who makes the call and answers for it (A, only one), who is asked first (C), who is told afterward (I)'
+added: '2026-12-25'

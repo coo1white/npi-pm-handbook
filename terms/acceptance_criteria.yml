@@ -1,0 +1,11 @@
+id: acceptance_criteria
+label: Acceptance criteria
+en: Acceptance criteria
+zh: 验收标准
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 指标、测法、样本量、判定线，测试前双方确认；改它就是变更
+def_en: The metrics, test method, sample size and pass limits, confirmed by both sides before the test; changing them is a change
+added: '2026-12-25'

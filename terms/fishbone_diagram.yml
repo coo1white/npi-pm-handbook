@@ -1,0 +1,12 @@
+id: fishbone_diagram
+label: Fishbone / Ishikawa
+en: Fishbone diagram
+zh: 鱼骨图
+also_en: [Ishikawa diagram, Cause-and-effect diagram]
+also_zh: [石川图, 因果图]
+category: quality
+status: official
+source: [asq, lei]
+def_zh: 按人、机、料、法、测、环（5M1E）列出可能原因，再逐个排除
+def_en: List possible causes under people, machine, material, method, measurement and environment (5M1E), then rule them out one by one
+added: '2026-12-25'

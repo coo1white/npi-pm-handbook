@@ -1,0 +1,1 @@
+{id: programmable_logic_controller, label: PLC, en: Programmable logic controller, abbr: PLC, zh: 可编程逻辑控制器, category: line, status: common, def_zh: 控制设备动作的工业电脑；转产、改机前要备份程序, def_en: The industrial computer that controls the machine's motions; back up its program before a line transfer or a modification, added: '2026-12-25'}

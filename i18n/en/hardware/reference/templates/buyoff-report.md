@@ -84,7 +84,7 @@ This continues from [tutorial step 4](../../tutorial/04-install-sat.md) and the 
 | FPY (first pass yield) | ≥ 99.0% | **99.1%** | 2,442 parts in, 22 NG (no good) | Pass |
 | Cpk: screw torque | ≥ 1.33 | Bit 1: 1.56<br>Bit 2: 1.50 | 125 parts in a row per bit, calculated separately | Pass |
 | Cpk: glue bead width 0.30 ± 0.05 mm | ≥ 1.33 | 1.52 | 125 parts in a row, mean 0.302, σ 0.0105 | Pass |
-| GR&R (gauge repeatability & reproducibility): AOI measuring bead width | < 10% (of the tolerance) | 9.6% | 10 parts × 3 people × 3 times | Pass |
+| GR&R (gage repeatability and reproducibility): AOI measuring bead width | < 10% (of the tolerance) | 9.6% | 10 parts × 3 people × 3 times | Pass |
 | AOI (automated optical inspection) overkill rate (good parts judged NG) | Record only | 0.33% | 2,428 good parts, 8 judged NG | — |
 | AOI escape rate (defective parts judged OK) | ≤ 5% at 95% confidence | 0 missed | 59 known defective parts each for broken beads, glue overflow and raised screws. The contract asks for ≤ 1% for broken beads and overflow; that was proved at FAT with 299 parts each, and this is only a re-check after the move | Pass |
 | Safety | All pass | All pass | Emergency stops, light curtains and door locks tested one by one; records attached | Pass |

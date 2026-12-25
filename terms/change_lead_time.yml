@@ -1,0 +1,11 @@
+id: change_lead_time
+label: Lead time for changes
+en: Change lead time
+zh: 变更前置时间
+also_en: [Lead time for changes]
+category: software
+status: official
+source: [dora]
+def_zh: DORA 五项之一（吞吐）：一个改动从提交到用户能用上要多久；dora.dev 现在写 change lead time
+def_en: 'One of the five DORA metrics (throughput): the time from commit until users can use the change; dora.dev now writes "change lead time"'
+added: '2026-12-25'

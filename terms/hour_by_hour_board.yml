@@ -1,0 +1,11 @@
+id: hour_by_hour_board
+label: Production analysis board
+en: Production analysis board
+zh: 小时生产看板
+also_en: [Hour-by-hour board]
+category: line
+status: official
+source: [lei]
+def_zh: 每小时写一次计划几件、实际几件、差在哪
+def_en: Planned and actual output written every hour, with the reason for the gap
+added: '2026-12-25'

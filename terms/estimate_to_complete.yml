@@ -1,0 +1,11 @@
+id: estimate_to_complete
+label: ETC
+en: Estimate to complete
+abbr: ETC
+zh: 完工尚需估算
+category: project
+status: official
+source: [pmi]
+def_zh: 从今天到做完还要花多少；AC + ETC = EAC
+def_en: What you still have to spend from today until the work is done; AC + ETC = EAC
+added: '2026-12-25'

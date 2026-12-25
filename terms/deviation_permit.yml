@@ -1,0 +1,13 @@
+id: deviation_permit
+label: Deviation permit (Deviation)
+en: Deviation permit
+zh: 偏离许可
+also_en: [Deviation]
+was: [偏差许可]
+category: quality
+status: official
+source: [iso9000]
+source_zh: [iso9000]
+def_zh: '**做之前**申请：客户书面同意，在限定数量或期限内不按规格做；做完或到货后才发现的，走让步（waiver）'
+def_en: 'You ask **before** you do it: the customer agrees in writing that you may depart from the specification, for a limited quantity or time. If you find it only after the parts are made or delivered, it is a concession (waiver)'
+added: '2026-12-25'

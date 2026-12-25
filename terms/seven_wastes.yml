@@ -1,0 +1,11 @@
+id: seven_wastes
+label: Seven wastes
+en: Seven wastes
+zh: 七大浪费
+also_en: [Muda]
+category: line
+status: official
+source: [lei, asq]
+def_zh: 过量生产、等待、搬运、加工过头、库存、动作、不良
+def_en: Overproduction, waiting, transport, overprocessing, inventory, motion, defects
+added: '2026-12-25'

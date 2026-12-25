@@ -1,0 +1,10 @@
+id: slopsquatting
+label: Slopsquatting
+en: Slopsquatting
+zh: 抢注假包名
+category: software
+status: common
+source: [slop]
+def_zh: AI 代理会编出不存在的软件包名，有人抢先注册同名的恶意包等你装；装新包前先查它是不是真的
+def_en: AI agents make up names of software packages that do not exist; someone registers such a name with a harmful package and waits for you to install it; check that a new package is real before you install it
+added: '2026-12-25'

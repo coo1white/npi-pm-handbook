@@ -1,0 +1,12 @@
+id: project_charter
+label: Project charter
+en: Project charter
+zh: 项目章程
+also_zh: [立项书]
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 写明为什么做、做到什么算成、多少钱、什么时候交、谁负责；批准后项目才算开始
+def_en: States why we do the project, what counts as success, how much it costs, when it is due and who is responsible; the project starts only after it is approved
+added: '2026-12-25'

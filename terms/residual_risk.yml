@@ -1,0 +1,11 @@
+id: residual_risk
+label: Residual risk
+en: Residual risk
+zh: 剩余风险
+also_zh: [残余风险]
+category: project
+status: official
+source: [pmi]
+def_zh: 措施落地后还剩的风险；带着走要由决策人书面接受
+def_en: The risk that is left after the actions are in place; to move on with it, the decision maker must accept it in writing
+added: '2026-12-25'

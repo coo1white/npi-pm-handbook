@@ -1,6 +1,6 @@
 ---
 source: core/explanation/humans-and-agents.md
-source_sha: 16d98721e416
+source_sha: 26b2cfe203a7
 description: "AI agents make doing cheaper, not judging. What to hand over to an agent, what a person must keep, and how to authorize work in writing in advance."
 ---
 

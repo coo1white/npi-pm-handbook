@@ -47,7 +47,7 @@ When moving a production line to another factory, tick the items stage by stage.
 - [ ] Programs and parameters restored from backup; version numbers and checksums checked
 - [ ] Every change made on site recorded and put through change control
 - [ ] Golden samples measured again on the new line; results compared with the original line
-- [ ] Bias of the gauges checked with a reference part, and GR&R (gauge repeatability & reproducibility) passed
+- [ ] Bias of the gauges checked with a reference part, and GR&R (gage repeatability and reproducibility) passed
 - [ ] Small-batch UPH, FPY and Cpk compared with the baseline item by item; every gap has a cause and an action
 - [ ] Switch to local materials verified on its own, not at the same time as the restart
 - [ ] Consumables in the new factory meet the specification: batch, storage conditions, warm-up time and time since opening

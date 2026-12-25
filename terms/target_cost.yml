@@ -1,0 +1,10 @@
+id: target_cost
+label: Target cost
+en: Target cost
+zh: 目标成本
+category: supply
+status: common
+source: [ncsu_target]
+def_zh: 先看市场能卖多少，减掉要赚的，剩下的就是设计不能超过的成本
+def_en: Start from the market price, take off the profit you need, and what is left is the cost the design must not pass
+added: '2026-12-25'

@@ -1,0 +1,13 @@
+id: severity_rating
+label: Severity rating
+en: Severity rating
+abbr: S
+zh: 严重度
+also_en: [Severity]
+category: quality
+status: official
+source: [aiag_fmea]
+source_zh: [fmea_zh]
+def_zh: FMEA 里「后果多严重」的 1–10 分；10 分牵涉安全，只能改设计来降
+def_en: The score from 1 to 10 in an FMEA for how bad the effect is; 10 means safety, and only a design change lowers it
+added: '2026-12-25'

@@ -1,0 +1,11 @@
+id: repair
+label: Repair
+en: Repair
+zh: 返修
+category: quality
+status: official
+source: [iso9000]
+source_zh: [iso9000]
+def_zh: 弄到**能用**，但不一定完全符合原规格；通常要客户先同意
+def_en: Make a part **usable**, though it may not fully meet the original specification; the customer usually has to agree first
+added: '2026-12-25'

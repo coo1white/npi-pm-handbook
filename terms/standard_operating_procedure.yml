@@ -1,0 +1,11 @@
+id: standard_operating_procedure
+label: SOP
+en: Standard operating procedure
+abbr: SOP
+zh: 标准作业程序
+category: line
+status: common
+source: [arena]
+def_zh: 一件事的标准做法。严格说 SOP 管流程（谁、何时、按什么顺序），WI 管一个工位的每个动作；产线上常混着叫
+def_en: The standard way to do a job. Strictly speaking, an SOP covers the process (who, when, in what order) and a WI covers each motion at one station; on the line the two names are often mixed
+added: '2026-12-25'

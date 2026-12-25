@@ -1,0 +1,10 @@
+id: agent_swarm
+label: Agent teams / Swarm
+en: Agent teams / Swarm
+zh: 蜂群
+also_zh: [并行代理]
+category: software
+status: common
+def_zh: 一个人同时调度多个 AI 代理各沿一条线干活
+def_en: One person directs several AI agents at the same time, each working along its own line of work
+added: '2026-12-25'

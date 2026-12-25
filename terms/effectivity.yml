@@ -1,0 +1,1 @@
+{id: effectivity, label: Effectivity, en: Effectivity, zh: 生效点, category: project, status: common, def_zh: 新版从哪一天、哪个批次或序列号开始用；变更批准时就要写明, def_en: 'The day, batch or serial number from which the new version is used; write it down when the change is approved', added: '2026-12-25'}

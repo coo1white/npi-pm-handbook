@@ -1,0 +1,10 @@
+id: downtime
+label: Downtime
+en: Downtime
+zh: 停机时间
+category: line
+status: official
+source: [lei]
+def_zh: 计划要跑却没跑的时间；多短算一次停机，合同写清
+def_en: Time when the line should run and does not; the contract must say how short a stop counts
+added: '2026-12-25'

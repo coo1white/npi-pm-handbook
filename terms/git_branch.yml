@@ -1,0 +1,10 @@
+id: git_branch
+label: Branch
+en: Branch
+zh: 分支
+category: software
+status: official
+source: [github]
+def_zh: 从主分支拉出来单独改的一份，不影响主分支
+def_en: A separate copy taken from the main branch to make changes on; it does not affect the main branch
+added: '2026-12-25'

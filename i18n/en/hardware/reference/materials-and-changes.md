@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/materials-and-changes.md
-source_sha: 4debf49efe0a
+source_sha: 4499c714afdc
 description: "Quick reference for materials and changes in NPI: BOM, AVL and ECN terms, substitute parts, EOL, late deliveries, price increases and failed incoming material."
 ---
 
@@ -43,7 +43,7 @@ This section covers what to do after approval. For what comes before (how to rai
 When the customer issues an ECN, the PM (project manager) must answer at once:
 
 1. **Effective point**: from which build, which serial number, which day does the new revision start?
-2. **What happens to old stock**: work in progress, inventory, goods in transit: use them up, rework them or scrap them? Who pays?
+2. **What happens to old stock**: work in process, inventory, goods in transit: use them up, rework them or scrap them? Who pays?
 3. **Document sync**: were the BOM, drawings, programs, SOPs (standard operating procedures) and inspection standards all updated together?
 4. **Traceability**: can you find out which serial numbers are the old revision and which are the new one?
 
@@ -62,7 +62,7 @@ The figures below are for one line only, L2, from a stock count before work star
 
 | Where Rev B is | Parts | What to do with them | Who pays |
 |---|---|---|---|
-| Work in progress (on the line, not finished) | 400 | Finish as normal; AOI checks 100% for raised screws | No extra cost |
+| Work in process (on the line, not finished) | 400 | Finish as normal; AOI checks 100% for raised screws | No extra cost |
 | Stock (at the line + in the warehouse) | 9,600 | Use up | No extra cost |
 | In transit, can be used before the switch | 14,400 | Use up | No extra cost |
 | In transit, cannot be used in time | 8,000 | Put on hold first. After Rev C has run stably for one full day, return them to the mid-frame supplier to add the chamfer, then inspect and receive them again as Rev C | Customer A: 8,000 × RMB 2 = RMB 16,000 |
@@ -140,7 +140,7 @@ Do not release it quietly. A signature from the factory manager cannot replace t
 
 ## Check yourself
 
-1. When an ECN takes effect, there are 2 weeks of work in progress on the line. Which four questions must you answer?
+1. When an ECN takes effect, there are 2 weeks of work in process on the line. Which four questions must you answer?
 2. The original manufacturer says the part is pin-to-pin compatible. Why must you still verify it?
 3. Incoming material fails AQL (acceptance quality limit) inspection, and the line will run out of material soon. What can you do? What must you not do?
 4. The supplier says: "Next week's batch will be 0.02 mm out of tolerance. Can you use it?" Do you ask for a deviation or a waiver? What if the error is only measured after the goods arrive?

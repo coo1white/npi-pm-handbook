@@ -1,0 +1,12 @@
+id: attribute_agreement_analysis
+label: Attribute agreement analysis
+en: Attribute agreement analysis
+zh: 属性一致性分析
+category: quality
+status: common
+source: [minitab_attr]
+def_zh: 检测只给 OK / NG、没有读数时，拿一组已知好坏的样件给它判，看判对多少；这种检测做不了 GR&R，见[算例](hardware/reference/worked-examples.md#aoi-agreement)
+def_en: 'For an inspection that gives only OK / NG and no reading: have it judge a set of parts whose true condition is known, and count how many it gets right. GR&R does not work for this kind of inspection; see the [worked example](hardware/reference/worked-examples.md#aoi-agreement)'
+note_zh: AIAG 的 MSA 手册把这类方法叫 attribute measurement systems study。
+note_en: The AIAG MSA manual calls these methods attribute measurement systems studies.
+added: '2026-12-25'

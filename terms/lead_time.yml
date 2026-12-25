@@ -1,0 +1,12 @@
+id: lead_time
+label: LT
+en: Lead time
+abbr: LT
+zh: 前置期
+also_zh: [交期, 提前期]
+category: supply
+status: common
+source: [scmr]
+def_zh: 从下单到收到货的时间；问清从哪天算起、含不含运输
+def_en: From the order to the goods in your hands; ask which day it starts from and whether transport is included
+added: '2026-12-25'

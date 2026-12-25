@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/faca.md
-source_sha: 76574bccb938
+source_sha: 0b32c2b451e7
 description: "FACA report template in English, from problem description (5W2H) and containment to root cause, corrective actions and verification, with a completed example."
 ---
 
@@ -8,7 +8,7 @@ description: "FACA report template in English, from problem description (5W2H) a
 
 The first half of this page is the blank template. The second half is a [completed example](#example). For how to write each section, see [Write a FACA report](../../how-to/write-faca.md).
 
-FACA = failure analysis and corrective action. CM = contract manufacturer. 5W2H = what, why, where, when, who, how, how many. WIP = work in progress. SOP = standard operating procedure. FMEA / PFMEA = failure mode and effects analysis / process FMEA. NG = no good. MIL = master issue list. L2 / ST2 = line 2 / station 2.
+FACA = failure analysis and corrective action. CM = contract manufacturer. 5W2H = what, why, where, when, who, how, how many. WIP = work in process. SOP = standard operating procedure. FMEA / PFMEA = failure mode and effects analysis / process FMEA. NG = no good. MIL = master issue list. L2 / ST2 = line 2 / station 2.
 
 ```markdown
 # FACA Report: [issue title]
@@ -54,7 +54,7 @@ Suspect range: from [last time confirmed good] to [line stop], __ units in total
 ## 4. Root Cause
 - Occurrence cause:
 - Escape cause:
-- 5 Why:
+- 5 Whys:
 
 ## 5. Corrective Actions
 | Root cause | Action | Type (mistake-proofing / parameter / routine check / standard) | How it was tried before going onto the line | Owner | Completion date | Status |
@@ -72,7 +72,7 @@ Suspect range: from [last time confirmed good] to [line stop], __ units in total
 
 ## Completed example: raised screws on the Falcon line { #example }
 
-A fictional project; all numbers are illustrative. It is the same project as the [weekly report](weekly-report.md#example) and the [MIL (master issue list) template](mil.md). Those two are about the first line, L1. This one is about L2, whose trial run is at the same time. The raised screws in the second week of the trial run in [step 5 of the tutorial](../../../hardware/tutorial/05-trial-run.md) are the problem in this report. For how the root cause was found, see the 5 Why example in [Root-cause thinking](../../explanation/root-cause-thinking.md#5-why-example). For the wording in English, see [English phrases for customer communication](../english-phrases.md).
+A fictional project; all numbers are illustrative. It is the same project as the [weekly report](weekly-report.md#example) and the [MIL (master issue list) template](mil.md). Those two are about the first line, L1. This one is about L2, whose trial run is at the same time. The raised screws in the second week of the trial run in [step 5 of the tutorial](../../../hardware/tutorial/05-trial-run.md) are the problem in this report. For how the root cause was found, see the 5 Whys example in [Root-cause thinking](../../explanation/root-cause-thinking.md#5-why-example). For the wording in English, see [English phrases for customer communication](../english-phrases.md).
 
 | Report No. | FACA-2026-003 | Rev. | A |
 |---|---|---|---|

@@ -1,0 +1,13 @@
+id: run_at_rate
+label: R@R
+en: Run at rate
+abbr: R@R
+zh: 节拍生产
+also_en: [Run@Rate]
+also_zh: [按节拍试生产]
+category: quality
+status: common
+source: [adient]
+def_zh: 量产前按报价的速度实跑一段时间，看产能和良率够不够
+def_en: A real run at the quoted speed before mass production, to see whether capacity and yield are enough
+added: '2026-12-25'

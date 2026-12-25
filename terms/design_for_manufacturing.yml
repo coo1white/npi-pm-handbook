@@ -1,0 +1,11 @@
+id: design_for_manufacturing
+label: DFM
+en: Design for manufacturing
+abbr: DFM
+zh: 可制造性设计
+category: line
+status: official
+source: [iatf]
+def_zh: 产品设计好不好做、好不好量产；做不好的地方要在开模或做设备前提给客户
+def_en: How easy the product design is to make, and to make in volume; tell the customer about the weak points before the mold or the equipment is built
+added: '2026-12-25'

@@ -1,0 +1,11 @@
+id: rework
+label: Rework
+en: Rework
+zh: 返工
+category: quality
+status: official
+source: [iso9000, pmi]
+source_zh: [iso9000]
+def_zh: 把不合格品再加工到**完全符合**规格；重测，并单独记数
+def_en: Work on a nonconforming part until it **fully meets** the specification; test it again and count it separately
+added: '2026-12-25'

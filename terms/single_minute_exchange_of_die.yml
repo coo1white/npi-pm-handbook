@@ -1,0 +1,11 @@
+id: single_minute_exchange_of_die
+label: SMED
+en: Single Minute Exchange of Die
+abbr: SMED
+zh: 快速换型
+category: line
+status: official
+source: [lei]
+def_zh: 把换型压到 10 分钟以内的方法：先分清停机才能做的（内部作业）和不停机就能做的（外部作业），能挪到停机外的都挪出去，再缩短剩下的
+def_en: 'A method for getting changeover under 10 minutes: separate the work that needs the machine stopped (internal) from the work that does not (external), move everything you can to external, then shorten what is left'
+added: '2026-12-25'

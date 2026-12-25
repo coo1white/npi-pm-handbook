@@ -1,0 +1,11 @@
+id: separation_distance
+label: Separation distance
+en: Separation distance
+zh: 安全距离
+also_en: [Safety distance]
+category: line
+status: official
+source: [iso13855]
+def_zh: 光栅或双手启动按钮到危险点的最短距离，要保证手到之前设备已经停稳。验收时用实测停机时间重算，见[怎么算](hardware/reference/machine-safety.md#distance)
+def_en: The shortest allowed distance from a light curtain or a two-hand control to the hazard, long enough that the machine stops before a hand gets there. Recalculate it at acceptance with the measured stopping time; see [how to calculate it](hardware/reference/machine-safety.md#distance)
+added: '2026-12-25'

@@ -1,0 +1,12 @@
+id: project_sponsor
+label: Sponsor
+en: Sponsor
+zh: 项目发起人
+also_en: [Project sponsor]
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: 批项目、批钱的管理者；项目经理定不了的事找这个人
+def_en: The manager who approves the project and the money; decisions that the project manager cannot make go to this person
+added: '2026-12-25'

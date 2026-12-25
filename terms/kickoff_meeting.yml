@@ -1,0 +1,11 @@
+id: kickoff_meeting
+label: Kickoff
+en: Kickoff meeting
+zh: 项目启动会
+also_en: [Kickoff]
+category: project
+status: official
+source: [pmi]
+def_zh: 和客户第一次正式开会，说定范围、验收、日期、联系人和规则
+def_en: The first formal meeting with the customer, to agree on scope, acceptance, dates, contacts and rules
+added: '2026-12-25'

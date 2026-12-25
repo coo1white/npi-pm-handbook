@@ -1,0 +1,1 @@
+{id: rollback, label: Rollback, en: Rollback, zh: 回滚, category: software, status: common, def_zh: 新版本出问题，退回上一版；软件能退，硬件出了货收不回，这是软硬件最大的差别, def_en: 'Going back to the previous version when the new one has a problem; software can go back, hardware that has shipped cannot, and this is the biggest difference between the two', added: '2026-12-25'}

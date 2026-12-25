@@ -1,0 +1,11 @@
+id: acceptance_quality_limit
+label: AQL
+en: Acceptance quality limit
+abbr: AQL
+zh: 接收质量限
+category: quality
+status: official
+source: [asq]
+def_zh: 抽样检验查表用的质量水平；抽检合格不等于整批不良率低于它
+def_en: The quality level used to look up a sampling plan; a lot that passes can still have a defect rate above it
+added: '2026-12-25'

@@ -1,0 +1,13 @@
+id: schedule_performance_index
+label: Schedule performance index
+en: Schedule performance index
+zh: 进度绩效指数
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_zh]
+def_zh: EV ÷ PV；小于 1 是比计划慢。快完工时会自己走向 1，这时看关键路径
+def_en: EV ÷ PV; below 1 means behind plan. It drifts to 1 near the end, so look at the critical path then
+note_zh: 也缩写成 SPI，和锡膏检测同一个缩写，写的时候说清是哪个
+note_en: Its short form is also SPI, the same as solder paste inspection, so say which one you mean
+added: '2026-12-25'

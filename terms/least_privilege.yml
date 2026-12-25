@@ -1,0 +1,10 @@
+id: least_privilege
+label: Least privilege
+en: Least privilege
+zh: 最小权限
+category: software
+status: official
+source: [nist_lp]
+def_zh: 只给完成这件事用得上的权限，用完收回；对 AI 代理，落到纸上就是权限单
+def_en: Give only the permissions this task needs, and take them back afterward; for an AI agent, the written form is the permission sheet
+added: '2026-12-25'

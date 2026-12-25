@@ -1,0 +1,11 @@
+id: horizontal_deployment
+label: Yokoten (Horizontal deployment)
+en: Yokoten
+zh: 横向展开
+also_en: [Horizontal deployment, Read-across]
+category: quality
+status: official
+source: [lei]
+def_zh: 一条线的对策，检查并用到其他相同的线和项目上；也叫 read-across，口语说 roll out
+def_en: Take an action from one line, check the other lines and projects of the same kind, and apply it there; also called read-across, or in speech "roll out"
+added: '2026-12-25'

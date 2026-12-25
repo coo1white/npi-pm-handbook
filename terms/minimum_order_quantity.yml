@@ -1,0 +1,12 @@
+id: minimum_order_quantity
+label: MOQ
+en: Minimum order quantity
+abbr: MOQ
+zh: 最小起订量
+also_zh: [最低订购量]
+category: supply
+status: common
+source: [simfoni_moq]
+def_zh: 供应商一次最少卖多少；试产用不完的，先算呆料钱
+def_en: The least a supplier will sell at one time; for a trial run, count the cost of what is left over
+added: '2026-12-25'

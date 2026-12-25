@@ -1,0 +1,14 @@
+id: end_of_life
+label: EOL
+en: End of life
+abbr: EOL
+zh: 停产
+also_en: [Product discontinuance]
+category: line
+status: official
+source: [jstd048]
+def_zh: 供应商不再生产这颗料，要找替代或最后囤一次；产线上也可能指 End of Line（线尾）
+def_en: The supplier no longer makes this part, so find a substitute or buy a last batch; on a production line it can also mean "end of line"
+note_zh: J-STD-048 的正式说法是 product discontinuance。
+note_en: The formal wording in J-STD-048 is product discontinuance.
+added: '2026-12-25'

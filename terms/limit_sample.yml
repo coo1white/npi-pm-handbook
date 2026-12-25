@@ -1,0 +1,11 @@
+id: limit_sample
+label: Limit sample
+en: Limit sample
+zh: 限度样本
+also_en: [Boundary sample]
+also_zh: [极限样品]
+category: quality
+status: common
+def_zh: 标着合格边界的样品。常见是刚好还能接受的那一件；有的厂另封一件刚好不能接受的，标签上写明是哪一种，见[几种样品](hardware/reference/quality-tools.md#first-article-samples)
+def_en: A sample marked as the boundary of what is acceptable. Usually it is the part that is only just acceptable; some factories also seal one that is only just not acceptable. The label says which one it is; see [kinds of samples](hardware/reference/quality-tools.md#first-article-samples)
+added: '2026-12-25'

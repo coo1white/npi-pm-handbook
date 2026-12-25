@@ -1,0 +1,10 @@
+id: deployment_rework_rate
+label: Deployment rework rate
+en: Deployment rework rate
+zh: 部署返工率
+category: software
+status: official
+source: [dora]
+def_zh: DORA 五项之一（不稳定），2024 年新加：为处理线上问题临时加的发布占总发布的比例
+def_en: 'One of the five DORA metrics (instability), added in 2024: the share of all releases that were unplanned and made only to handle a production problem'
+added: '2026-12-25'

@@ -1,0 +1,11 @@
+id: defects_per_million_opportunities
+label: DPMO
+en: Defects per million opportunities
+abbr: DPMO
+zh: 每百万机会缺陷数
+category: quality
+status: common
+source: [minitab_dpmo]
+def_zh: 按「缺陷数 ÷（件数 × 每件的机会数）」算；一件上可以有几个缺陷
+def_en: Defects ÷ (units × opportunities on each unit); one unit can carry several defects
+added: '2026-12-25'

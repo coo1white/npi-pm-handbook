@@ -1,6 +1,6 @@
 ---
 source: english/buyoff-meeting.md
-source_sha: 0f92615024fc
+source_sha: 000cf5eaacbd
 description: "English for FAT day: report the results item by item, handle a dispute about the test method, and get a signature with conditions. Phrases and a conversation."
 ---
 
@@ -98,7 +98,7 @@ In this example the date is set before shipping (July 31), because the SAT will 
 
 ## Example conversation
 
-Your lines are in **bold**. Safety, GR&R (gauge repeatability and reproducibility), AOI (automated optical inspection) and the documents are done. UPH and torque have passed. In the opening you already said that one item failed. This starts with yield.
+Your lines are in **bold**. Safety, GR&R (gage repeatability and reproducibility), AOI (automated optical inspection) and the documents are done. UPH and torque have passed. In the opening you already said that one item failed. This starts with yield.
 
 > **PM:** **Next is yield. The target is 99%. We measured 99.2%. It passes.**
 >

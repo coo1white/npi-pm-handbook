@@ -1,0 +1,15 @@
+id: highly_accelerated_limit_test
+label: HALT
+en: Highly accelerated limit test
+abbr: HALT
+zh: 高加速极限试验
+also_en: [Highly accelerated life test]
+also_zh: [高加速寿命试验]
+category: quality
+status: official
+source: [iec62506, asq]
+def_zh: 设计阶段把样机加应力加到坏，找最弱的地方；不判通过不通过，也证明不了寿命
+def_en: In the design phase, stressing prototypes until they fail, to find the weakest points; it has no pass or fail and does not prove lifetime
+note_zh: IEC 62506 写 limit test，ASQ 写 life test，两种都通行。
+note_en: IEC 62506 says limit test and ASQ says life test; both are in use.
+added: '2026-12-25'

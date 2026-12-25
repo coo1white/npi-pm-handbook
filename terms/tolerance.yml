@@ -1,0 +1,1 @@
+{id: tolerance, label: Tolerance, en: Tolerance, zh: 公差, category: quality, status: common, def_zh: 尺寸允许的上下偏差，如 ±0.1 mm；越严越贵、越难做, def_en: 'How far a dimension may be off in each direction, such as ±0.1 mm; the tighter it is, the more expensive and the harder to make', added: '2026-12-25'}

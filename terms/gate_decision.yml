@@ -1,0 +1,12 @@
+id: gate_decision
+label: Gate decision
+en: Go / Kill / Hold / Recycle
+zh: 过门决定
+also_en: [Go/no-go decision, Gate decision]
+also_zh: [通过 / 终止 / 暂缓 / 重做]
+category: project
+status: official
+source: [stagegate]
+def_zh: 阶段门会上只有四种结论：通过、终止、暂缓、退回重做；会上当场定、写进纪要
+def_en: A gate meeting ends with one of four decisions; make it in the meeting and write it in the minutes
+added: '2026-12-25'

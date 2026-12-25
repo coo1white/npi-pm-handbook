@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/index.md
-source_sha: ffbe37f72b65
+source_sha: 60506cf7e64e
 ---
 
 # Templates

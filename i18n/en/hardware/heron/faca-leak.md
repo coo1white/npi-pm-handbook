@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/faca-leak.md
-source_sha: d166071e23eb
+source_sha: 6aa6c90619fb
 ---
 
 # Heron FACA report: PVT1 leaks, 27/500
@@ -22,7 +22,7 @@ This report answers: why 27 units leaked in PVT1, how it was fixed, and on what 
 - **Problem**: 500 units were put into the PVT1 trial build, and ST4 found 27 leaking units. None was shipped.
 - **Two causes**: on 22 units, the lower housing came from cavity 2 and its seal groove was too deep, see sections 1 to 7; on 5 units, a fiber was trapped under the sealing ring, see section 8.
 - **Root cause of occurrence**: the groove-depth insert of cavity 2 in the lower housing mold (an insert is a small piece of the mold that can be replaced on its own) was machined too deep. The groove depth was 2.07 mm on average; the upper limit is 2.05.
-- **There are three root causes of escape**: the first-article inspection of the first shots from the new mold (T1) measured only cavity 1; the digital caliper had a GR&R (gauge repeatability and reproducibility) of 41.2%, which is not acceptable; and the lower housings of the 100 units for design verification (DVT) were all from cavity 1.
+- **There are three root causes of escape**: the first-article inspection of the first shots from the new mold (T1) measured only cavity 1; the digital caliper had a GR&R (gage repeatability and reproducibility) of 41.2%, which is not acceptable; and the lower housings of the 100 units for design verification (DVT) were all from cavity 1.
 - **Actions**: replace the cavity 2 insert (ECN-003); measure every cavity at first article; change the gauge to the dedicated dial-gauge fixture; require every cavity in sample deliveries and builds. All are done.
 - **Result**: PVT2 ran 300 units, and 0 leaked because of the groove depth. The Ppk (initial process capability; also called the process performance index) of the groove depth is 2.03 and 1.98 for the two cavities; ≥ 1.67 is required.
 - **Still to follow**: trapped fibers fell from 5 units to 1. The numbers are too small to call it solved. Mass production keeps watching it.

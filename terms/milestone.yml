@@ -1,0 +1,10 @@
+id: milestone
+label: Milestone
+en: Milestone
+zh: 里程碑
+category: project
+status: official
+source: [pmi]
+def_zh: 对客户承诺的关键日期，如 DR、FAT、SAT
+def_en: A key date promised to the customer, such as DR, FAT or SAT
+added: '2026-12-25'

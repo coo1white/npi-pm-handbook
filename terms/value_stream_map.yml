@@ -1,0 +1,11 @@
+id: value_stream_map
+label: VSM
+en: Value stream mapping
+abbr: VSM
+zh: 价值流图
+category: line
+status: official
+source: [lei, asq]
+def_zh: 把物料和信息从头到尾画一张图，看时间等在哪里
+def_en: One picture of material and information from start to end, to see where time is spent waiting
+added: '2026-12-25'

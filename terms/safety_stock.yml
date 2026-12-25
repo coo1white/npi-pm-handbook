@@ -1,0 +1,11 @@
+id: safety_stock
+label: Safety stock
+en: Safety stock
+zh: 安全库存
+also_en: [Buffer stock]
+category: supply
+status: official
+source: [iise, lei]
+def_zh: 多备的一点料，防需求突增或供应晚到
+def_en: A little extra stock, in case demand jumps or supply is late
+added: '2026-12-25'

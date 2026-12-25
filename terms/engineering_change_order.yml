@@ -1,0 +1,11 @@
+id: engineering_change_order
+label: ECO
+en: Engineering change order
+abbr: ECO
+zh: 工程变更指令
+category: line
+status: common
+source: [arena]
+def_zh: ECR 批准后写明改什么、谁来改；和 ECN 谁先谁后各公司不同，也有合成一张的，本手册统称 ECN，见[物料与变更](hardware/reference/materials-and-changes.md)
+def_en: After the ECR is approved, it says what to change and who does it. Companies differ on whether it comes before or after the ECN, and some use one form for both; this handbook calls both ECN; see [Materials and change management quick reference](hardware/reference/materials-and-changes.md)
+added: '2026-12-25'
