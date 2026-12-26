@@ -1,12 +1,12 @@
 ---
 source: core/reference/templates/faca.md
-source_sha: 6e7f3d735dc2
+source_sha: 07165f0f94af
 description: "FACA report template in English, from problem description (5W2H) and containment to root cause, corrective actions and verification, with a completed example."
 ---
 
 # FACA report template
 
-The first half of this page is the blank template. The second half is a [completed example](#example). For how to write each section, see [Write a FACA report](../../how-to/write-faca.md). Send a first version as soon as sections 1 and 2 are done. In the others, write "under investigation, conclusion by date X".
+The first half of this page is the blank template. The second half is a [completed example](#example). For how to write each section, see [Write a FACA report](../../how-to/write-faca.md). Send a first version (Rev. A) as soon as sections 1 and 2 are done. In the others, write "under investigation, conclusion by date X". When you have the answers, fill them in and send the next revision.
 
 FACA = failure analysis and corrective action. CM = contract manufacturer. 5W2H = what, why, where, when, who, how, how many. WIP = work in process. SOP = standard operating procedure. FMEA / PFMEA = failure mode and effects analysis / process FMEA. NG = no good. MIL = master issue list. L2 / ST2 = line 2 / station 2.
 
@@ -43,6 +43,7 @@ Suspect range: from [last time confirmed good] to [line stop], __ units in total
 | In transit | | | | |
 | At the customer | | | | |
 
+- What happens to the defective units (scrap / rework and re-inspect; approved by, date):
 - Clean point (batch / serial number / date, carton marking):
 - When the temporary actions end:
 
@@ -76,7 +77,7 @@ A fictional project; all numbers are illustrative. It is the same project as the
 
 | Field | Content |
 |---|---|
-| Report No. / Rev. | FACA-2026-003 / A |
+| Report No. / Rev. | FACA-2026-003 / B. Rev. A went out on Aug 25 with only sections 1 and 2; for the 600 units in transit it said "stopped, on the way back", and for the clean point "to be set" |
 | Customer | Customer A / CM F |
 | Line / Station | Falcon L2 / ST2 |
 | Issue Date | 2026-08-31 |
@@ -113,6 +114,7 @@ A sample check measures only a few units, so a pass may be just luck. After the 
 | In transit | Freight forwarder told to stop the shipment; returned, 100% inspection | 600 | 0 | Aug 26 |
 | At the customer | Shipping records checked; nothing in the suspect range was delivered | 0 | — | Aug 24 |
 
+- **Defective units**: all 12 are tagged and locked in a red bin. They are scrapped after the analysis, not reworked and not returned to stock; approved by the quality manager on Aug 28
 - **Clean point**: from the first unit of the day shift on 2026-08-27, batch 0827A, green label on the outer carton
 - **When it ends**: the 100% height-gauge inspection stops after the verification in section 6 meets the target and the customer confirms
 
@@ -156,4 +158,4 @@ A sample check measures only a few units, so a pass may be just luck. After the 
 
 ## Next step
 
-When sections 1 and 2 are done, show them to the quality manager and send them to the customer. Give the issue one row in the [MIL](mil.md), with one owner and a date. If the fix must also go to other lines, open a separate row for that.
+When sections 1 and 2 are done, ask the quality manager to check the quantities and the clean point. Once they agree, send the report to the customer. Give the issue one row in the [MIL](mil.md), with one owner and a date. If the fix must also go to other lines, open a separate row for that.
