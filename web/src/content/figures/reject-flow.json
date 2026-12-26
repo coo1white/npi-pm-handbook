@@ -1,0 +1,12 @@
+{
+ "id": "reject-flow", "kind": "flowchart", "mark": "general",
+ "columns": [{"nodes": [
+  {"id": "held", "shape": "end", "text": {"zh": "来料不合格，已隔离", "en": "Failed lot, on hold"}},
+  {"id": "sort", "shape": "decision", "text": {"zh": "挑得出来吗？", "en": "Can we sort it?"}, "yes": {"out": {"zh": ["挑选", "好的复检后上线"], "en": ["Sort", "inspect the good parts again"]}, "outPhone": {"zh": ["挑选", "好的复检后", "上线"], "en": ["Sort,", "inspect", "again"]}}},
+  {"id": "rework", "shape": "decision", "text": {"zh": ["能返工到", "符合规格吗？"], "en": ["Can rework", "meet the spec?"]}, "yes": {"out": {"zh": ["返工", "按原规格复检"], "en": ["Rework", "inspect to the original spec"]}, "outPhone": {"zh": ["返工", "按原规格", "复检"], "en": ["Rework,", "inspect", "again"]}}},
+  {"id": "risk", "shape": "decision", "text": {"zh": "风险能接受吗？", "en": ["Is the risk", "acceptable?"]}, "no": {"out": {"zh": ["退货", "要补货日期"], "en": ["Return", "ask for a replacement date"]}, "outPhone": {"zh": ["退货", "要补货日期"], "en": ["Return,", "ask for", "new parts"]}}},
+  {"id": "concession", "shape": "end", "text": {"zh": ["让步接收", "先要客户书面同意"], "en": ["Use as is, only after", "the customer agrees", "in writing"]}}]}],
+ "alt": {
+  "zh": "来料不合格的判断流程图。整批先隔离，再从上往下问三句。第一问，挑得出来吗？能：挑选，好的复检后上线。不能，第二问：能返工到符合规格吗？能：返工，按原规格复检。不能，第三问：风险能接受吗？不能：退货，要补货日期。能：让步接收，先要客户书面同意。",
+  "en": "Flowchart for incoming material that fails inspection. First put the whole lot on hold, then ask three questions from the top down. One: can we sort it? Yes: sort, and inspect the good parts again. No, question two: can rework meet the specification? Yes: rework, and inspect to the original specification. No, question three: is the risk acceptable? No: return it, and ask for a replacement date. Yes: use as is, only after the customer agrees in writing."}
+}
