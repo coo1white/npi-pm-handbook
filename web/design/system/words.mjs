@@ -44,7 +44,7 @@ export const components = {
   Quote: ['引用', '左边一条 2px 的线，字还是正文颜色', 'TextMarks'],
   'One page report': ['一页报告', '一步一行，行和行之间一条细线，一行至少高 52px。圈 32px，里面是号，圈和圈用一条细线连着；名字 600；同时做的事是右边一块浅蓝，宽 92px', 'OnePage'],
   Number: ['号', '`pen` 的细圈，里面的数是 ink，600，不用等宽。字里 20px，列表前 24px，案例的一步 28px，一页报告里 32px', 'Signs'],
-  'Step in a case': ['案例的一步', '标题前面一个圈，里面是号', 'CaseStep'],
+  'Step in a case': ['案例的一步', '标题前面一个圈，里面是号。最后的「下一步」不是案例里的一步，没有号', 'CaseStep'],
   'Code in a line': ['行内代码', '等宽 13px，浅蓝底，细边，圆角 8', 'TextMarks'],
   'Code block': ['代码块', '一张卡片，等宽 13px。中文页上里面多半是表格或要发出去的话，用 15px 的普通字体；要发的英文是 17px', 'TextMarks'],
   'Choice in a track': ['轨道里的选项', '轨道圆角 12；选中的是白底加小影子', 'Track'],

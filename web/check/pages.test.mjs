@@ -31,6 +31,10 @@ test('给写内容的人用的模板（名字用 _ 开头）能打开，全文�
   const folder = path.join(DIST, 'pagefind/fragment'), found = new Set(fs.readdirSync(folder).map((f) => (gunzipSync(fs.readFileSync(path.join(folder, f))).toString().match(/"url":"([^"]+)"/) || [])[1])); assert.ok(found.has('/core/how-to/run-mil/') && found.has('/en/core/how-to/run-mil/'));
   const own = ALL.map(([u]) => u).filter((u) => /\/_[^/]*\/$/.test(u)); assert.equal(own.length, 4); none(own.filter((u) => found.has(u) || /data-pagefind-body/.test(read(u)) || !/noindex/.test(read(u)))); none([...found].filter((u) => /\/_/.test(u)));
 });
+test('案例都是五步，最后的「下一步」不编号，中英文一样', () => {
+  let n = 0; for (const [u, h] of ALL) { if (!/<article[^>]*class="doc case"/.test(h)) continue; n++; const d = new JSDOM(h).window.document, own = [...d.querySelectorAll('.case .step > h2')].map((e) => e.textContent.trim()); assert.equal(own.length, 5, u); none(own.filter((t) => /^(下一步|Next step)/i.test(t))); assert.equal(own.length + [...d.querySelectorAll('.case > h2')].filter((e) => /^(下一步|Next step)/i.test(e.textContent.trim())).length, d.querySelectorAll('.case h2').length, u); }
+  assert.ok(n >= 20, String(n));
+});
 test('旧网址都跳到真的页，保留 #锚点', () => {
   const map = Object.entries(data('redirects')); assert.ok(map.length >= 54, '旧网址只增不删，现在只有 ' + map.length);
   for (const [from, to] of map) { const h = read(from); assert.ok(URLS.has(to), `${from} 跳到不存在的 ${to}`); for (const x of [`href="${LIVE}${to}"`, `url=${to}"`, `location.href="${to}"+(anchor?`, `<a href="${to}">`]) assert.ok(h.includes(x), from + ' 少了 ' + x); assert.ok(!/noindex/.test(h), from); }

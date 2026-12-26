@@ -118,11 +118,11 @@ export function enhance(html: string, lang: Lang, isCase: boolean, agreed: strin
       t.wrap(`<div class="tb form-t${head.length ? fits : ' kv'}"></div>`); return; }
     t.wrap(`<div class="tb c${n}${level ? ' lv' : ''}${mark || order ? ' num' : code ? ' code' : ''}${n === 2 && rows.length > 2 ? ' two' : ''}${lists ? ' lists' : rows.length === 1 ? ' one' : ''} ${mode}${n >= 4 || len / Math.max(1, rows.length) > 90 ? ' out' : ''}"></div>`);
   });
-  // 案例：每一节包起来，做成一步一步
+  // 案例：五步，每一步包起来，前面一个号。最后的「下一步」是写给读者的，不是案例里的第六步，不编号
   const steps: Out['steps'] = [];
   let judge: Out['judge'] = null;
   if (isCase) {
-    const hs = $('h2').toArray();
+    const hs = $('h2').toArray().filter((h) => !/^\s*(下一步|Next step)/i.test($(h).text()));
     hs.forEach((h) => {
       const id = $(h).attr('id') || '', text = $(h).text();
       const sec = $('<section class="step"></section>');

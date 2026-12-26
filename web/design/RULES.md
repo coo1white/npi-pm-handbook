@@ -173,7 +173,7 @@ Each kind of thing has one look on every page, so the reader learns it once.
 | Quote | A 2px line on the left, normal text colour |
 | One page report | One row for each step, a thin line between rows, at least 52px high. A 32px circle with the code, circles joined by a thin line; the name 600; what runs beside is a block on the tint at the right, 92px wide |
 | Number | A thin `pen` circle, the number in ink, 600, sans. 20px in the text, 24px in a list, 28px at a step of a case, 32px in a one page report |
-| Step in a case | The number in a circle in front of the heading |
+| Step in a case | The number in a circle in front of the heading. "Next step" at the end is not a step of the case: no number |
 | Code in a line | 13px mono on the tint, thin border, corner 8 |
 | Code block | A card, 13px mono. On Chinese pages 15px sans, because the block holds a form or a message; an English message to send is 17px |
 | Choice in a track | A track with corner 12; the chosen one is white with a small shadow |
