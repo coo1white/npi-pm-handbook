@@ -1,5 +1,5 @@
 id: q101
-source_sha: 479723a4e9be
+source_sha: 0b347caff7d4
 source_answer: [B, D]
 stem: >-
   You are writing a task card for an AI coding agent. Which of these should go into "Do not touch" by default? (Choose

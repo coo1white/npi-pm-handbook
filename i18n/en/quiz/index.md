@@ -1,6 +1,6 @@
 ---
 source: quiz/index.md
-source_sha: 146ec8d237cb
+source_sha: e4148250d3e0
 description: "Practice project-management interview questions and flashcards in the browser, with spaced repetition and a list of your mistakes. No account, no install."
 hide:
   - toc

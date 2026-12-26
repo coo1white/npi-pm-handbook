@@ -1,5 +1,5 @@
 id: q113
-source_sha: 56fb132ac59f
+source_sha: b13bff202062
 source_answer: [A]
 stem: >-
   Your team plans to open-source one folder, docs-public/, from its private monorepo. Which of these approaches is the

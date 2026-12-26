@@ -1,5 +1,5 @@
 id: q045
-source_sha: 147ddfee55d5
+source_sha: c756e2d00071
 source_answer: [C]
 stem: >-
   The customer asks: "Can you pull in the build by one week?" The only way to do that is to skip fixture validation.

@@ -1,5 +1,5 @@
 id: q110
-source_sha: e8b5704a08a7
+source_sha: 8e433e54ca5f
 source_answer: [C]
 stem: >-
   Kestrel is about to release 1.1.0. This version adds a column to the local database and starts writing data to it.

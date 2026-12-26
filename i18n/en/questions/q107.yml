@@ -1,5 +1,5 @@
 id: q107
-source_sha: 441be89bfd3f
+source_sha: 8b99b030d8bf
 source_answer: [D]
 stem: >-
   During the beta trial, the AI agent that sees only the docs reports a problem: the README says kestrel export --month,
