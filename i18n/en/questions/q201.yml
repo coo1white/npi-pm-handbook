@@ -1,0 +1,11 @@
+id: q201
+source_sha: a9a8dbe635cd
+source_answer: [C]
+stem: 'A screwdriving machine from your company is about to go into mass production, and the customer wants a written promise for line stops. Sales brings four versions. The chosen one goes out only after management approves it. Which one is least likely to cause an argument when something happens? (The times are made up.)'
+options:
+  A: '"Support 24 hours a day, 7 days a week. If the line stops, service responds immediately, sends its most experienced engineers and gets production running as soon as possible"'
+  B: '"Response within 4 hours after a line stop, also at night, on weekends and on holidays. The service engineer on duty stays responsible for the case until it is closed"'
+  C: '"24 hours a day, counted from your call: an engineer calls back in 30 minutes, containment in 2 hours, on site in 4 hours, repair in 8 hours as a target"'
+  D: '"The machine will be repaired and running within 4 hours after a line stop. If we are late, we pay for all of your losses for every hour that the line is down"'
+explanation: 'C is right. It gives a separate time for the answer, containment, arrival and repair, and says when the clock starts and which hours are covered. Nobody can guarantee the repair, so it is written as a target. A has no time limit for anything, and everyone understands "immediately" in their own way. B has a time but does not say what counts as a "response". You think of a call back, and the customer thinks the line runs again in 4 hours. D promises something nobody can guarantee, and it adds compensation, which is for sales, legal and management to decide.'
+followup: 'The customer says: "8 hours is only a target? I want a guarantee." Who do you ask in your company, and what do you ask them?'

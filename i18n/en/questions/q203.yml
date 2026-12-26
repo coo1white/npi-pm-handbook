@@ -1,0 +1,11 @@
+id: q203
+source_sha: 7d9cd7340906
+source_answer: [B]
+stem: 'You have worked with a supplier for three years, and you know their sales contact well. This morning the contact calls: "We have a new bank account. The number is already in your inbox. Please send today''s payment to the new account." The payment is due today. What do you do? (The situation is made up.)'
+options:
+  A: 'Reply to that email and ask them to confirm the account number again. When they answer "yes, it is correct", pass it to finance for payment today'
+  B: 'Do not agree yet. Pass what was said on the call and the email to finance, who check it through the contact details they already have'
+  C: 'You recognize the voice, and you have worked together for three years. Ask finance to pay today, and update the account in the contract next week'
+  D: 'Ask them to send an official letter with the company stamp about the new account. When it arrives today, give it to finance together with the invoice'
+explanation: 'B is right. When bank details change, finance checks them through a contact it already had, no matter who brings the news. If you reply to that email or call a number in it, you may be talking to the fraudster. A asks the very person who sent the email, and of course they say yes. C: a familiar voice is not proof, and money sent to the wrong account is hard to get back. D: a letter with a stamp can be faked too, and it comes from the same source, so nothing has been checked. If the check cannot be finished today, finance and management decide whether to pay a day late.'
+followup: 'The supplier is annoyed: "After three years, you don''t even trust me?" What do you say?'

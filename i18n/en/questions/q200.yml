@@ -1,0 +1,12 @@
+id: q200
+source_sha: 176f269ae457
+source_answer: [B, D]
+stem: '(Choose 2) An invoice is 10 days overdue. Finance has checked it: the invoice is correct, and it went to the right person. They have asked twice, and the customer only says "still being processed". Finance asks you for help. Which two things does only the project have, and can they help to move this invoice?'
+options:
+  A: 'A newly printed copy of the invoice, for finance to mail to the customer again this afternoon'
+  B: 'The proof of delivery signed by the customer''s warehouse, with the quantity and the date'
+  C: 'A notice that the next truck will not leave until this money has arrived'
+  D: 'How far the quality issue on this delivery has been checked, and on which day it will be decided'
+  E: 'A table of the company''s cash flow that shows why the money is needed by the end of the month'
+explanation: 'B and D are right. B proves that the goods arrived and how many, and the customer''s warehouse can use it to add a missing goods receipt. D says which inspection result is still open. Some customers release the invoice only after that decision. Finance has neither of the two. A: finance has the invoice itself, and it already went to the right person, so sending it again adds nothing. C: management decides whether to stop shipments. A PM cannot send a notice like this. E is your own company''s problem. It does not tell the customer which paper does not match.'
+followup: 'The customer''s finance team says: "The quality issue is not closed, so we cannot pay." What do you ask next?'

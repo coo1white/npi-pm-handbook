@@ -1,0 +1,11 @@
+id: q193
+source_sha: c7d3b72c5173
+source_answer: [A]
+stem: 'Tomorrow management decides on the quotation for a handheld fan. The unit price is RMB 15.00 for now. The team sees a 40% chance that thread-locking glue is needed, which adds RMB 0.50 per unit, so the contingency reserve holds RMB 0.20 for it. Today sales added an assumption to the quotation: "Thread-locking glue is not included. If it is added, the price goes up by RMB 0.50 per unit, paid by the customer." What goes on the page for management? (The numbers are made up.)'
+options:
+  A: 'Take the RMB 0.20 out of the reserve, change the unit price to RMB 14.80, and keep the assumption in the quotation'
+  B: 'Keep both, and leave the unit price at RMB 15.00. If the customer does add the glue, the extra RMB 0.20 counts as profit'
+  C: 'Delete the assumption and keep only the RMB 0.20 in the reserve. If glue is added, the reserve pays, which is easier for the customer'
+  D: 'Keep the assumption, raise the reserve to RMB 0.50 and the unit price to RMB 15.30. If glue is added, the money is exactly enough'
+explanation: 'A is right. The assumption already says that the customer pays for the glue, so this risk no longer belongs in the reserve. Do not charge twice for the same risk. B charges twice: RMB 0.20 is in the unit price, and RMB 0.50 is added when the glue comes. Once the customer takes the price apart, they stop trusting your quotation. C: the reserve is an average. If glue is really added, it costs RMB 0.50 per unit, and the missing RMB 0.30 comes out of the margin. D charges even more: RMB 0.30 extra on every unit first, and then RMB 0.50 again for the glue.'
+followup: 'The customer does not accept the assumption and wants everything included. How do the unit price and the reserve change, and who decides?'

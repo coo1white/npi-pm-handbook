@@ -1,0 +1,11 @@
+id: q198
+source_sha: 44e2750a07f2
+source_answer: [B]
+stem: 'Today is Wednesday. The order says 1,000 units on Friday. At the current pace, only 700 can be released by Friday, and the other 300 will arrive next Tuesday. The customer''s buyer says: "The contract says 1,000. Not one less." The customer''s planner says that 600 units on Friday are enough to start their line. Overnight air freight for the 300 would get them there on Friday. It costs USD 4,000 more, and nobody has approved it. A second truck costs USD 300 more, and management has already agreed to that. Which way do you recommend? (The numbers are made up.)'
+options:
+  A: 'Air freight. Book the plane today to keep the promise of 1,000 units, and ask management to sign for the USD 4,000 tomorrow'
+  B: 'Two deliveries, 700 on Friday and 300 on Tuesday. Get the customer''s yes in writing today, and have logistics book both unloading slots'
+  C: 'Say yes to 1,000 for now. Ask production to work overtime from tonight, see on Thursday evening how many are done, and then decide what to tell the customer'
+  D: 'A new date. Ask the customer to take all 1,000 on Tuesday in one delivery, so they receive goods only once and nobody has to split the order'
+explanation: 'B is right. First find out how many they need on that day. 600 are enough to start the line, so 700 will do, and the USD 300 is approved. But the order says 1,000, so the customer has to accept the split in writing. A spends the money first and asks afterward. The cost needs a yes before the booking, and the customer does not need these 300 on Friday anyway. C keeps the bad news until Thursday evening. By then the customer has no time to adjust, and the promise will probably be broken. D is easy for you, but with no units at all on Friday the customer cannot start the line.'
+followup: 'The buyer will not accept a split in writing and still wants 1,000 on Friday. Which numbers do you take to management today?'
