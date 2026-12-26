@@ -212,9 +212,9 @@ test.describe('手机菜单', () => {
     await openMenu(page); await menu.locator('[data-close]').click(); await expect(menu).toBeHidden(); await openMenu(page); await menu.getByRole('link', { name: 'Templates', exact: true }).click(); await arrive(page, '/en/toolbox/');
   });
   test('手指按的东西都不小于 40 像素高', async ({ page }) => {
-    const bad = []; for (const u of ['/en/', '/zh/', '/en/core/how-to/run-mil/', '/en/quiz/', '/en/ask/', '/en/toolbox/', '/en/chapters/4-delivery/', SCENES[1]]) {
+    const bad = []; for (const u of ['/en/', '/zh/', '/en/core/how-to/run-mil/', '/en/quiz/', '/en/ask/', '/en/toolbox/', '/en/terms/', '/terms/', '/en/chapters/4-delivery/', SCENES[1]]) {
       await page.goto(u); if (u.includes('quiz')) await expect(page.locator('.qz-doors')).toBeVisible();
-      bad.push(...await page.locator('button, select, summary, main nav a, footer a').evaluateAll((l, at) => l.filter((e) => e.checkVisibility() && !e.closest('dialog') && e.getBoundingClientRect().height < 39.5).map((e) => `${at} ${e.textContent.trim().slice(0, 30)} ${Math.round(e.getBoundingClientRect().height)}`), u));
+      bad.push(...await page.locator('button, select, summary, .logo, main nav a, main .meta a, footer a').evaluateAll((l, at) => l.filter((e) => e.checkVisibility() && !e.closest('dialog') && e.getBoundingClientRect().height < 39.5).map((e) => `${at} ${e.textContent.trim().slice(0, 30)} ${Math.round(e.getBoundingClientRect().height)}`), u));
     } expect(bad).toEqual([]);
   });
 });

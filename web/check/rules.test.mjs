@@ -26,6 +26,10 @@ test('主按钮和次按钮，全站一个样：练习页的也是 44 高、15 �
   const still = '.new-blue { background: var(--accent); }', one = '<button class="new-blue">一</button>', hit = (x) => found(() => checkScreen(new JSDOM(`<main>${one}</main>`).window.document, '试', still + x));
   assert.deepEqual(hit(''), ['the main button changes under the mouse']); assert.deepEqual(hit('.new-blue:not(:disabled):hover { background: var(--accent-hover); }'), []);
 });
+test('手机上单独站着的链接都有 40 高：名字、页脚、术语索引的「纯文字版」', () => {
+  const block = [...css.matchAll(/@media screen and \(max-width:\s*767px\)\s*\{((?:[^{}]*\{[^{}]*\})*)/g)].map((m) => m[1]).join(''), high = [...block.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , b]) => /min-height:\s*40px/.test(b) && /inline-flex/.test(b)).flatMap(([, s]) => s.split(',').map((x) => x.trim()));
+  for (const [url, sel] of [['/terms/', 'main .meta a'], ['/en/terms/', 'main .meta a'], ['/en/terms/', '.logo'], ['/en/terms/', 'footer .links a']]) { const l = [...new JSDOM(read(url)).window.document.querySelectorAll(sel)]; assert.ok(l.length, `${url} ${sel}`); for (const e of l) assert.ok(high.some((s) => e.matches(s)), `${url} ${sel}`); }
+});
 test('浏览器自带样子的勾选框、单选、下拉', () => {
   for (const x of ['<label><input type="checkbox"> 甲</label>', '<label><input type="radio"> 甲</label>', '<select><option>甲</option></select>']) assert.deepEqual(screen(x), ['no bare browser controls'], x);
   assert.deepEqual(screen('<label class="qz-pick"><input type="checkbox"><span>甲</span></label><div class="marks"><label><input type="checkbox">乙</label></div>'), []);

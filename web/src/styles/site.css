@@ -244,7 +244,7 @@ dialog.search { width: 720px; max-width: calc(100vw - 32px); max-height: 78vh; m
 }
 @media screen and (max-width: 767px) {
   .on-wide { display: none; } .on-phone { display: block; } .fig svg { width: 100%; max-width: 400px; } .pair { grid-template-columns: minmax(0, 1fr); gap: 20px 0; } .excerpt { padding-left: 16px; }
-  .hd .up, .logo, .foot .links a, .language, .count a { display: inline-flex; align-items: center; min-height: 40px; } .hd .up { margin-bottom: 4px; }
+  .hd .up, .logo, .foot .links a, .language, .count a, .meta .link { display: inline-flex; align-items: center; min-height: 40px; } .hd .up { margin-bottom: 4px; }
   /* 一页报告：一步一块，号在左边一条线上；同时做的事写在开始的那一步里 */
   .path { line-height: 1.6; } .path-head { display: none; } .path.path .row { display: block; padding: 0; } .doc .path li { padding: 12px 0 12px 48px; } .path .code { position: absolute; left: 0; top: 0; bottom: 0; width: 32px; align-items: flex-start; padding-top: 8px; } .path li:first-child .code::before { top: 12px; } .path li:last-child .code::before { bottom: auto; height: 12px; }
   .path .phase { position: absolute; right: 0; top: 12px; line-height: 1.85; } .path .name, .path .does, .path .gives { display: block; } .path .gives { color: var(--muted); } .path .label-of { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
