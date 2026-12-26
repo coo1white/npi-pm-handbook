@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/templates/sop.md
-source_sha: 42b64d591e7b
+source_sha: b542fb6eccc1
 description: "One-page SOP (work instruction) template to post at the station."
 ---
 
@@ -50,7 +50,7 @@ If the machine has both, write two separate points. For two-hand start, also ask
 
 ## Next step
 
-Ask someone who has never worked at this station to follow the sheet. Fix every place where they get stuck. Then get process, quality and production to sign, and only then post it.
+Ask someone who has never worked at this station to follow the sheet. Fix every place where they get stuck. Then get process, quality and production to sign. Before the effective date, train the operators on every shift on the new version and record who was trained. On that date, collect the old version and post the new one.
 
 - How to write each step: [write an SOP](../../how-to/write-sop.md)
 
