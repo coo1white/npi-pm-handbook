@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/used-machine-import.md
-source_sha: 00bb6493a72a
+source_sha: d854b144155a
 ---
 
 # Two old ovens almost keep the whole line at the port
@@ -68,14 +68,15 @@ B costs RMB 23,000 more than C. C is cheaper, but another model means one more c
 
 ## What we did
 
-1. **October 9: take this table to the customer for approval.** Three sentences in English:
+1. **September 30: book the inspection the day the broker's reply arrives.** It takes 54 days from booking to certificate, so it cannot wait. Book all 10 machines first, and take off any that will not move once that is decided.
+2. **October 9: take this table to the customer for approval.** Three sentences in English:
 
     > *Two curing ovens were built in 2016. If they arrive after December 31, they'll be over the 10-year limit and may not be allowed in. We recommend building two new ones of the same model. It costs about RMB 467,000 more than moving the old ones, and it takes the import risk off the schedule.*
 
-2. **October 12: place the order.** The new ovens do not wait for the line. They ship when they are ready, and are installed in the new factory, with the temperature profile checked, before December 24.
-3. **Inspect the other 8 machines**: in mid-November, while the line is still running, each one is inspected with the power on. Model, serial number and year on the nameplate, the list and the certificate are compared one by one. The certificates arrive on November 23. For a single machine, no more than 6 months may pass between the certificate and arrival at the port, so there is enough time.
-4. **The old ovens stay on the original line until it stops**, and are sold afterward. Building stock is not affected.
-5. **Put it on the change list**: the ovens are the same model, but not the same machines. Compare the temperature profiles of the old and new ones with the same profiling board, and show the customer at requalification without being asked.
+3. **October 12: place the order.** The new ovens do not wait for the line. They ship when they are ready, and are installed in the new factory, with the temperature profile checked, before December 24.
+4. **Inspect the other 8 machines**: the inspection is booked for mid-November. At that time, while the line is still running, each one is inspected with the power on. Model, serial number and year on the nameplate, the list and the certificate are compared one by one. The certificates arrive on November 23. For a single machine, no more than 6 months may pass between the certificate and arrival at the port, so there is enough time.
+5. **The old ovens stay on the original line until it stops**, and are sold afterward. Building stock is not affected.
+6. **Put it on the change list**: the ovens are the same model, but not the same machines. Compare the temperature profiles of the old and new ones with the same profiling board, and show the customer at requalification without being asked.
 
 ## Result
 
