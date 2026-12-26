@@ -1,6 +1,6 @@
 ---
 source: core/how-to/run-8d.md
-source_sha: 5abf0edd8d48
+source_sha: b16783e2f1fe
 ---
 
 # Run an 8D: from complaint to closure
@@ -142,6 +142,8 @@ Then write three more things:
 - **Where the bad parts are now**: how many, where they are locked away, and what happens to them. If you don't say it, the customer has to ask.
 - **Clean point**: from lot L0908 on, the direction of every magnet is checked before shipment, and the outer carton has a green label. Customer manuals use this term[^adient].
 - **When the containment ends**: write it down, and don't decide it yourself. The rules differ, see D6.
+
+**Before you start again**: restart the line only when you have proved that the 100% check finds the defect, and quality and production both agree. Before you ship, tell the customer the clean point, then get a yes from the person who can release. For who that is, see [Who decides](../../hardware/reference/quality-decisions.md).
 
 ??? note "What published sources say"
     Keep the defect away from the customer at once. Check that the containment itself works, and tell the customer as agreed before you ship again[^as]. Count every product that could be affected, and keep a record of the actions[^bsh].
@@ -481,7 +483,7 @@ This list is handbook advice.
 
 ## Next step
 
-Write D2 today: only facts you can count, and no cause. Send it to the customer to check. Use the [FACA report template](../reference/templates/faca.md).
+If the complaint has just come in, do D0 first: answer the customer and stop shipments. Then write D2 today: only facts you can count, and no cause. Send it to the customer to check. Use the [FACA report template](../reference/templates/faca.md).
 
 [^asq]: [ASQ: Eight Disciplines (8D)](https://asq.org/quality-resources/eight-disciplines-8d), a public explanation by the American Society for Quality. It says that some organizations add a D0.
 [^as]: [SAE AS13000A, Problem Solving Requirements for Suppliers](https://webstore.ansi.org/preview-pages/sae/preview_as13000a.pdf), an aerospace standard, published in 2014 and stabilized in September 2024. Section 3 has the definitions, section 8 the requirements for D0 to D8. The deadlines are in 8.1 and 8.6 and count from the day the problem is identified. The rule for removing the containment is in 8.7. We read the public preview pages, not the paid full text.
