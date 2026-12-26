@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/price-review.md
-source_sha: 0211583aa407
+source_sha: a95125162243
 ---
 
 # Price review: connect the supplier's price and the customer's
@@ -22,7 +22,7 @@ The four dates when a material price goes up. Follow 1 to 4. The blue frame is t
 | Exchange rate | The rate used in the quotation, who publishes it, how big a change counts | Which parts are paid in a foreign currency, the rate on the quotation day and today | Finance checks it, the customer approves |
 | Quantity | How many units a month the price assumes, and below which number you talk again | The quantity in the quotation, the quantity really ordered | Sales agrees it with the customer |
 
-**If 4 is no later than 2, there is nothing to carry.** If it is later, work out the amount and say so early. Sales and purchasing negotiate the prices. The PM puts the dates, the numbers and the evidence on the table.
+**If 4 is no later than 2, there is nothing to carry.** If it is later, work out the amount and say so early. Sales and purchasing negotiate the prices. The PM puts the dates, the numbers and the evidence on the table. Management approves any new price before it goes to the customer.
 
 ## 1 The supplier's new price: which day does it start?
 
@@ -50,7 +50,7 @@ In a [price review](../../core/reference/glossary.md#price_review), both sides m
 
 ## 4 The customer's new price: which day does it start?
 
-After the review, agree on what the start day applies to. In one contract, it is orders placed on or after the agreed day.[^faro] In another, the clause about lower prices says the first shipments of the next quarter.[^isilon] A few weeks later means a few more weeks to carry.
+After the review, agree on what the start day applies to. In one contract, it is orders placed on or after the agreed day, plus older orders that the change affects.[^faro] In another, the clause about lower prices says the first shipments of the next quarter.[^isilon] If only new orders count, you reach 4 only when all orders at the old price have shipped. A few weeks later means a few more weeks to carry.
 
 Then have sales ask the customer to update the purchase order. If the order still shows the old price, the invoice won't match. See [from receipt to payment](receipt-to-payment.md).
 
@@ -73,7 +73,7 @@ If the customer accepts only part of the increase, the rest is no longer "for no
 
 | You decide | You recommend | Someone else decides |
 |---|---|---|
-| When to check the four dates, and who to ask for which evidence | When to go to the customer, and which way to make the stretch shorter | Sales and purchasing: how to negotiate. Management: carry the money or not, and how much at most. Customer: the new price, and how often prices are reviewed |
+| When to check the four dates, and who to ask for which evidence | When to go to the customer, and which way to make the stretch shorter | Sales and purchasing: how to negotiate. Management: what price to offer the customer, whether to carry the money, and how much at most. Customer: the new price, and how often prices are reviewed |
 
 ??? note "Example"
     The companies, dates and numbers are made up. 2,000 units ship every week, in the week they are built. Each unit uses one housing, and its price goes from $4.00 to $4.60. The difference is $0.60 per unit.
@@ -90,10 +90,10 @@ If the customer accepts only part of the increase, the rest is no longer "for no
     | Option | Weeks to carry | Money to carry | What to watch |
     |---|---|---|---|
     | A Wait for the quarterly review | 9 | $10,800 | Needs nobody's yes, and costs the most |
-    | B Before July 5, order 6,000 more at the old price | 6 | $7,200 | Another $24,000 sits in parts, and some are left over if demand drops |
+    | B Before July 5, order 6,000 more at the old price | 6 | $7,200 | Management must approve it first. Another $24,000 sits in parts, and some are left over if demand drops |
     | C Ask the customer for a separate review, new price from August 23 | 4 | $4,800 | The customer must agree in writing |
 
-    **The PM recommends C** and gives sales the supplier's quotation and the stock count the same day. Management approves a limit: carry at most $10,800, which is the amount if C fails and we are back to A. If the customer accepts only $0.50, the other $0.10 means $200 less every week. Management decides on that separately.
+    **The PM recommends C** and gives sales the supplier's quotation and the stock count the same day. Management approves the new price to offer, and a limit: carry at most $10,800, which is the amount if C fails and we are back to A. If the customer accepts only $0.50, the other $0.10 means $200 less every week. Management decides on that separately.
 
 ??? note "What can go wrong"
     | What you see | What to do |

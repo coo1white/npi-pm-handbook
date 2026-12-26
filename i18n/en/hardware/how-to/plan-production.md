@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/plan-production.md
-source_sha: a4da2bf2bf56
+source_sha: fc2cca91c870
 ---
 
 # Plan production: can we make it in time?
@@ -32,7 +32,7 @@ The hours a week needs are called the [load](../../core/reference/glossary.md#lo
 
 **Hours needed = this week's quantity ÷ good units per hour + changeover + hours for other products on the same line**
 
-- **Good units per hour (good UPH)**: ask production for the measured number. If you only have the design speed, multiply it by OEE first, as in [this example](../reference/metrics.md#uph-oee-example). Stops and rejects are already taken out, so don't take them out again.
+- **Good units per hour (good UPH)**: ask production for the measured number. If you only have the design speed, multiply it by OEE first, as in [this example](../reference/metrics.md#uph-oee-example). Stops and rejects are already taken out, so don't take them out again. The OEE in this handbook also takes out changeover, so if you used it, don't add changeover again.
 - **Which week**: the week the units must be finished, not the week they must arrive. See how to count back in [the delivery plan](delivery-plan.md).
 - **Shared lines**: always add the other products. One capacity guide gives this warning: the load of one piece of equipment, for all products and all customers together, must not go above 100%.[^odette]
 
@@ -66,7 +66,7 @@ Want a faster line? See [ramp-up](../tutorial/06-ramp.md). Until it is measured,
 
 Overtime or a shift that isn't approved yet is not a "yes, we can". Once you know the smallest quantity, talk about [a split, faster freight or a new date](delivery-plan.md). If the customer keeps pushing, see [how to answer](../../core/how-to/build-schedule.md#when-the-customer-asks-for-an-earlier-date).
 
-One customer's capacity guide says that when total demand is above total capacity for 12 weeks in a row, supplier and customer must look at it and agree on measures together.[^schaeffler]
+One customer's capacity guide says that when cumulative demand is above cumulative capacity for 12 weeks in a row, supplier and customer must look at it and agree on measures together.[^schaeffler]
 
 **When the demand changes, draw the chart again.** The same guide recommends updating the capacity numbers every quarter, and after anything unusual.[^schaeffler]
 
@@ -102,7 +102,7 @@ Every company is different. See [what a PM can decide](../../core/reference/deci
 
     A second line takes 12 weeks, which is too late. A night shift takes 4 weeks to hire and train. It is needed in week 6, so the latest day to decide is Friday of week 1.
 
-    The PM answers the customer that day: "Weeks 1 to 5 work with your quantities. Weeks 6 and 7 are above our normal capacity. You will have a firm answer by Friday. How many do you need in week 7, at the least?" The customer has a promotion and needs all 8,400. The PM recommends B. On Thursday, management approves the RMB 50,000, HR confirms that the night shift is legal, and material control confirms that the parts can come a week early. On Friday, the PM confirms it to the customer in writing.
+    The PM answers the customer that day: "Weeks 1 to 4 work with your quantities. Weeks 5, 6 and 7 are above our normal capacity, by 400, 1,600 and 5,200 lamps. You will have a firm answer by Friday. How many do you need in week 7, at the least?" Week 5 is only a little over, but nobody has checked yet if the parts can come early, so the PM doesn't promise it either. The customer has a promotion and needs all 8,400. The PM recommends B. On Thursday, management approves the RMB 50,000, HR confirms that the night shift is legal, and material control confirms that the parts can come a week early. On Friday, the PM confirms it to the customer in writing.
 
     If 6,800 lamps in week 7 had been enough, option A would have saved RMB 20,000.
 
@@ -128,7 +128,7 @@ Every company is different. See [what a PM can decide](../../core/reference/deci
 ??? note "Sources, and what is this handbook's advice"
     - From sources: what a master production schedule and a time fence are, adding up the load on a shared line, a normal and a maximum capacity, what to take out of people's hours, the overtime limits, and agreeing on measures together. Each guide shows the rules of one company or organization. Ask for your customer's.
     - This handbook's advice: the order of the four options, how early to decide, the three things to say the same day, and the example.
-    - This is not legal advice. The sources were opened while writing. The page has not been checked again since, and no working PM has reviewed it yet.
+    - This is not legal advice. AI has checked it. No working PM has reviewed it yet.
 
 ## Next step
 

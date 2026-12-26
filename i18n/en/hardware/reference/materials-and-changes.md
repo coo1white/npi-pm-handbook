@@ -219,7 +219,7 @@ For other words, see the [glossary](../../core/reference/glossary.md).
 
 ## Next step
 
-Today, replace the column "Who approves" in the main table with names: who to call for each of the five, and who on the night shift. Send it to quality and purchasing to confirm. For the quality names, see [Who decides: stop, release, or use as is](quality-decisions.md).
+Today, replace the column "Who approves" in the main table with names: who to call for each of the five, and who on the night shift. Send it to quality and purchasing to confirm. If they agree, put it up next to the issue list. For the quality names, see [Who decides: stop, release, or use as is](quality-decisions.md).
 
 [^aml]: For the definitions, see [PTC Windchill Help: AML and AVL](https://support.ptc.com/help/wnc/r12.0.2.0/en/Windchill_Help_Center/SUMA_AmlAvlAbout.html): for one OEM part number, the two lists give the approved manufacturer parts and the approved vendor parts.
 [^ppap-sup]: For example, the [Littelfuse supplier PPAP manual](https://www.littelfuse.com/~/media/15259A6205AC414A9C1EDBC0A72624E4.pdf) (2021): moving tooling or changing the process, factory or material is not allowed without written permission; without an approved PSW (Part Submission Warrant) you cannot ship, except under interim approval. This is one customer's own rule.
