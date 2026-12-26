@@ -105,6 +105,8 @@ export function checkPage(h, where, url = where, marks = new Set()) {
   const main1 = body.search(/<figure class="fig[ "]|<div class="path[ "]/); if (main1 >= 0 && (body.slice(0, main1).match(/<h2[\s>]/g) || []).length > 1) fail('one main structure', where, 'the first figure comes after the second heading');
   // 彩色小图：正文里的也要换成自己画的记号（enhance.ts）。代码块是给人整段复制的，不算
   const emo = body.replace(/<(pre|textarea)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '').match(/\p{Extended_Pictographic}/gu)?.filter((e) => !/[©®™✓✗✔✖↔↕▶◀☑ℹ↩↪➡⬅⬆⬇]/u.test(e)); if (emo?.length) fail('no colour emoji', where, emo.join(''));
+  // 红黄绿的灯：颜色的名字一定写出来，而且看得到，不只给读屏念。写了图形、没写 data-ring 的也抓
+  { const N = { ok: /^(绿|green)/i, ink: /^(黄|yellow)/i, bad: /^(红|red)/i }; for (const [, svg, rest] of body.matchAll(/<span class="mk"[^>]*>(<svg[\s\S]*?<\/svg>)([\s\S]{0,200})/g)) { const c = (svg.match(/class="s-(ok|ink|bad)" d="M12 3\.500a/) || [])[1]; if (c && !N[c].test(rest.replace(/<span class="unseen"[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim())) { fail('a ring has its colour word', where, rest.replace(/<[^>]*>?/g, '').trim().slice(0, 40)); break; } } }
   // 表格不能被压成一条：表格和它外面那层的类名，不能和小记号的类名撞上
   for (const m of body.matchAll(/<(?:table|div)[^>]*class="([^"]*)"/g)) if (m[0].startsWith('<table') || /\btb\b/.test(m[1])) for (const c of m[1].split(/\s+/)) if (marks.has(c)) fail('a table is never squeezed', where, `.${c} is also a small mark`);
   const land = /<body class="land"/.test(h); if (land !== LAND.test(url)) fail('two kinds of page', where, land ? 'only the landing pages in RULES.md may drop the menu, the review mark and "copy page"' : 'a landing page with the frame of a page to read');

@@ -70,6 +70,11 @@ test('红色只给真的危险；核对标记的点和字说同一件事', () =>
   const red = (x) => found(() => checkCss(`${x} { border: 1px solid var(--bad); }`, '试')); assert.deepEqual(red('.admonition.warning'), ['only a real danger is red']); assert.deepEqual(red('.admonition.danger'), []);
   for (const x of ['<p class="rv">还没核对</p>', '<p class="rv" data-rv="0">AI 对照公开资料核对过</p>', '<p class="rv" data-rv="2">Not checked yet</p>']) assert.deepEqual(screen(x), ['review mark'], x); assert.deepEqual(screen('<p class="rv" data-rv="2">AI 对照公开资料核对过，2026-12-26</p><p class="rv" data-rv="0">还没核对</p>'), []);
 });
+test('红黄绿的灯：旁边一定看得到颜色的名字；原文写了就不重复，没写就补上', () => {
+  const say = (x, l, tag = 'p') => new JSDOM(enhance(`<h1>一</h1><${tag}>${x}</${tag}>`, l, false).html.replace(/<span class="unseen"[^]*?<\/span>/g, '')).window.document.querySelector(tag).textContent;
+  for (const [x, l, want] of [['🟡 有风险。5 站', 'zh', '黄，有风险。5 站'], ['状态：🟢 On Track / 🔴 Delayed', 'zh', '状态：绿 On Track / 红 Delayed'], ['🟡 At risk', 'en', 'Yellow, At risk'], ['状态：🟢 绿', 'zh', '状态：绿'], ['Status: 🔴 red', 'en', 'Status: red'], ['🔴。先说', 'zh', '红。先说'], ['🟢', 'en', 'Green'], ['🟡 / 🔴', 'en', 'Yellow / Red'], ['🟡 <strong>有风险</strong>', 'zh', '黄，有风险']]) assert.equal(say(x, l), want, x);
+  const url = 'core/reference/templates/weekly-report/'; assert.deepEqual(page(url), []); assert.deepEqual(page(url, (h) => h.replace(/(data-ring[^]*?<\/svg>)绿/, '$1<span class="unseen">绿 </span>')), ['a ring has its colour word']);
+});
 const grid = (heads, rows) => `<table><thead><tr>${heads.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`, table = (t, agreed) => enhance('<h1>一</h1>' + t, 'zh', false, agreed);
 test('表格：短词多的缩紧，中英文听更窄的那一种，只有一行的写出第一格的表头，太多列的收起来', () => {
   const skill = grid(['Person', 'Role', 'Shift', 'Change material', 'Reset alarm', 'Changeover', 'Robot alarm', 'Routine check and maintenance'], [['A', 'Operator', 'Day', '3', '3', '0', '0', '3'], ['B', 'Technician', 'Night', '3', '4', '3', '3', '4']]);

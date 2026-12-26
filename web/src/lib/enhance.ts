@@ -10,6 +10,8 @@ const DRAW: Record<string, string> = {
 };
 const SAY: Record<string, [string, string]> = { '⭐': ['星标', 'Starred'], '✅': ['推荐', 'Good'], '❌': ['不推荐', 'Avoid'], '⚠': ['注意', 'Caution'], '🟢': ['绿', 'Green'], '🟡': ['黄', 'Yellow'], '🔴': ['红', 'Red'] };
 const word = (m: string, lang: Lang, cell = false) => (m === '✅' && cell ? ['完成', 'Done'] : SAY[m])[lang === 'zh' ? 0 : 1];
+/** 灯旁边一定看得到颜色的名字（RULES.md 第 6 节「记号」）：原文已经写了就不重复；没写就补上，和后面的字隔开。next 是灯后面的字 */
+const lamp = (m: string, next: string, lang: Lang) => { const w = word(m, lang), n = next.trimStart(); return n.toLowerCase().startsWith(w.toLowerCase()) ? '' : w + (!/^[\p{L}\p{N}]/u.test(n) ? '' : lang === 'en' ? ', ' : /^[\u2e80-\u9fff]/.test(n) ? '，' : ' '); };
 /** 只能放文字的地方（目录、搜索、问手册）：灯换成字，后面已经写了意思的和别的记号去掉 */
 export const plain = (s: string, lang: Lang) => s.replace(new RegExp(`\\s*(${MARKS.join('|')})\\ufe0f?\\s*(?=(.?))`, 'gu'), (_, m, next, at) => ((LIGHT.test(m) ? !/[\p{L}\p{N}]/u.test(next) : at && next) ? ` ${word(m, lang)} ` : next ? ' ' : '')).trim();
 /** 估一段字有多宽（15px）：汉字一格，数字、大小写字母、窄字母各算各的 */
@@ -83,7 +85,7 @@ export function enhance(html: string, lang: Lang, isCase: boolean, agreed: strin
     const level = first.length > 1 && first.every((x) => /^[A-D]$/.test(x)) && new Set(first).size === first.length;
     rows.each((_, r) => { $(r).children().each((i, c) => { if (head[i]) { const l = plain(head[i], lang); $(c).attr('data-l', px(l) > 104 ? words(l).join('\u200b') : l); }; if (level && i === 0) $(c).attr('data-lv', first[$(r).index()]); }); });
     // 一种表格，三种排法，都不横着滑：放得下就排成表；每格只有一两个字的（排期表）缩紧；放不下就一行变一张卡，每格带自己的表头
-    const text = (c: any) => { const k = $(c).clone(); k.find('br').replaceWith('\n'); k.find('p, li').append('\n'); return k.text().replace(/([🟢🟡🔴])\s*$/u, (_, m) => `${m} ${word(m, lang)}`).split('\n').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean); };
+    const text = (c: any) => { const k = $(c).clone(); k.find('br').replaceWith('\n'); k.find('p, li').append('\n'); return k.text().replace(/([🟢🟡🔴])\ufe0f?[^\S\n]*/gu, (a: string, m: string, at: number, all: string) => m + lamp(m, all.slice(at + a.length).split('\n')[0], lang)).split('\n').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean); };
     const cells = Array.from({ length: n }, (_, c) => rows.map((_, r) => $(r).children().eq(c)[0]).get()), body = cells.map((l) => l.map(text)), one = body.map((l) => l.map((x) => x.join(' ')));
     // 第一列只放号（D0、1、①）：收成窄窄一列。号是 1、2、3 排下来的，手机上放在第一句话旁边
     const mark = rows.length > 0 && rows.toArray().every((r) => $(r).children().first().children('.no').length), code = n > 1 && rows.length > 1 && one[0].every((x) => /^([A-Z]{1,3}[- ]?)?\d{1,3}$/.test(x)), order = code && one[0].every((x, i) => +x === i + +one[0][0]) && +one[0][0] < 2, thin = (c: number) => !c && (mark || code || level);
@@ -172,8 +174,9 @@ export function enhance(html: string, lang: Lang, isCase: boolean, agreed: strin
   // 彩色小图最后换：前面量列宽、认标签时还要看原来的字。代码块是给人整段复制的，不动
   $('*').contents().each((_, x: any) => { if (x.type !== 'text' || !ONE.test(x.data) || $(x).closest('pre, script, style, svg').length) return;
     const box = $(x).closest('td, th, li, p, summary, h2, h3, h4, dt, dd'), all = box.text(), cell = box.is('td'); let html = '', at = 0; const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    for (const m of x.data.matchAll(ANY)) { const rest = x.data.slice(m.index! + m[0].length), w = word(m[1], lang, cell), alone = !rest.trim() && all.trimEnd().endsWith(m[0]) && (LIGHT.test(m[1]) || (cell && m[1] === '✅'));
-      html += esc(x.data.slice(at, m.index)) + `<span class="mk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DRAW[m[1]]}</svg>${rest.trimStart().startsWith(w) ? '' : alone ? w : `<span class="unseen"${LIGHT.test(m[1]) ? '' : ' data-pagefind-ignore'}>${w} </span>`}</span>`; at = m.index! + m[0].length; if (!alone && /^\s/.test(x.data.slice(at))) at++; }
+    for (const m of x.data.matchAll(ANY)) { const rest = x.data.slice(m.index! + m[0].length), light = LIGHT.test(m[1]), w = word(m[1], lang, cell), alone = !rest.trim() && all.trimEnd().endsWith(m[0]) && (light || (cell && m[1] === '✅'));
+      const said = light ? lamp(m[1], rest.trim() ? rest : alone ? '' : $(x.next).text(), lang) : '', name = said.match(/^[\p{L}]*/u)![0], other = said && $(x).closest('[lang]').attr('lang');
+      html += esc(x.data.slice(at, m.index)) + `<span class="mk"${light ? ' data-ring' : ''}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DRAW[m[1]]}</svg>${light ? (other && other !== lang ? `<span lang="${lang}">${name}</span>` : name) : rest.trimStart().startsWith(w) ? '' : alone ? w : `<span class="unseen" data-pagefind-ignore>${w} </span>`}</span>${said.slice(name.length)}`; at = m.index! + m[0].length; if (!alone && (!light || !name || said !== name) && /^\s/.test(x.data.slice(at))) at++; }
     $(x).replaceWith(html + esc(x.data.slice(at))); });
   $('td[scope]').removeAttr('scope');
   if (h1id) $.root().prepend(`<span id="${h1id}" class="anc"></span>`);
