@@ -212,9 +212,9 @@ test.describe('手机菜单', () => {
     await openMenu(page); await menu.locator('[data-close]').click(); await expect(menu).toBeHidden(); await openMenu(page); await menu.getByRole('link', { name: 'Templates', exact: true }).click(); await arrive(page, '/en/toolbox/');
   });
   test('手指按的东西都不小于 40 像素高', async ({ page }) => {
-    const bad = []; for (const u of ['/en/', '/zh/', '/en/core/how-to/run-mil/', '/en/quiz/', '/en/ask/', '/en/toolbox/', '/en/chapters/4-delivery/', SCENES[1]]) {
+    const bad = []; for (const u of ['/en/', '/zh/', '/en/core/how-to/run-mil/', '/en/quiz/', '/en/ask/', '/en/toolbox/', '/en/terms/', '/terms/', '/en/chapters/4-delivery/', SCENES[1]]) {
       await page.goto(u); if (u.includes('quiz')) await expect(page.locator('.qz-doors')).toBeVisible();
-      bad.push(...await page.locator('button, select, summary, main nav a, footer a').evaluateAll((l, at) => l.filter((e) => e.checkVisibility() && !e.closest('dialog') && e.getBoundingClientRect().height < 39.5).map((e) => `${at} ${e.textContent.trim().slice(0, 30)} ${Math.round(e.getBoundingClientRect().height)}`), u));
+      bad.push(...await page.locator('button, select, summary, .logo, main nav a, main .meta a, footer a').evaluateAll((l, at) => l.filter((e) => e.checkVisibility() && !e.closest('dialog') && e.getBoundingClientRect().height < 39.5).map((e) => `${at} ${e.textContent.trim().slice(0, 30)} ${Math.round(e.getBoundingClientRect().height)}`), u));
     } expect(bad).toEqual([]);
   });
 });
@@ -315,6 +315,12 @@ test.describe('打印', () => {
     const folds = await page.locator('main article details:not([open])').evaluateAll((l) => l.map((d) => { const s = d.querySelector('summary'), rest = [...d.children].filter((x) => x !== s && getComputedStyle(x).display !== 'none'); return { name: s.textContent.trim().slice(0, 40), open: rest.length > 0 && rest.every((x) => x.checkVisibility()) && d.getBoundingClientRect().height > s.getBoundingClientRect().height + 10 }; }));
     expect(folds.length).toBeGreaterThan(0); expect(folds.filter((x) => !x.open)).toEqual([]);
   });
+  // A4 去掉边约 710 宽：屏幕上这么窄是手机版面，纸上要用电脑的版面
+  test('纸上用电脑的版面：图是宽的那张，栏目多的空表是一格一格的', async ({ page }) => {
+    await page.setViewportSize({ width: 710, height: 1000 }); await page.emulateMedia({ media: 'print' }); const show = (sel) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).display);
+    await page.goto('/en/core/how-to/run-8d/'); await expect(page.locator('main .fig .on-wide').first()).toBeVisible(); await expect(page.locator('main .fig .on-phone').first()).toBeHidden();
+    const form = PAGES.find((u) => /class="tb form-t fields"/.test(HTML.get(u))); expect(form).toBeTruthy(); await page.goto(form); expect(await show('main .form .fields tr')).toBe('grid'); expect(await show('main .form .fields thead')).toBe('none');
+  });
   test('案例的分析没选也印出来', async ({ page }) => { await page.goto('/en/hardware/cases/8d-rejected-twice/'); await expect(page.locator('.why')).toBeHidden(); await page.emulateMedia({ media: 'print' }); await expect(page.locator('.why')).toBeVisible(); });
 });
 
@@ -327,6 +333,15 @@ test.describe('宽表格', () => {
     if (await row.count()) { // 先看前几格，别的按加号才出来
       const more = row.locator('td.more:not(:empty)').first(); await expect(more).toBeHidden(); await row.locator('td.rest summary').click(); await expect(more).toBeVisible(); expect(await slides(page)).toBeLessThanOrEqual(1);
     } await shot(page, info, 'wide-table-' + slug(u));
+  });
+});
+// 320 是最窄的手机，也是电脑上放大到 400% 的宽度。只看手机上还排成格子的那几种表，别的一行变一块，不会宽
+test.describe('最窄的手机', () => {
+  onlyPhone();
+  test('320 宽：排成格子的表不伸出正文那一栏，整页不左右滑', async ({ page }) => {
+    test.setTimeout(300_000); const { height } = page.viewportSize(), bad = [], list = PAGES.filter((u) => /class="tb [^"]*\bslim\b/.test(HTML.get(u))); expect(list.length).toBeGreaterThan(20); await page.setViewportSize({ width: 320, height });
+    for (const u of list) { await page.goto(u); await page.evaluate(() => document.fonts.ready); const out = await page.locator('main .tb.slim:visible').evaluateAll((l) => l.map((e) => Math.round(e.querySelector('table').getBoundingClientRect().width - e.getBoundingClientRect().width)).filter((n) => n > 1)); const s = await slides(page); if (out.length || s > 1) bad.push(`${u} 表宽出 ${out.join('、') || 0}px，整页 ${s}px`); }
+    expect(bad).toEqual([]);
   });
 });
 // 每一页都打开。分成几份，好几个浏览器一起跑

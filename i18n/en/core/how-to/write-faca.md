@@ -1,6 +1,6 @@
 ---
 source: core/how-to/write-faca.md
-source_sha: 67d75ad62da3
+source_sha: 173e973f4282
 ---
 
 # Write a FACA report
@@ -37,7 +37,7 @@ There is no single official version of 8D, and customers' forms do not all split
 
 ## Steps
 
-1. **Contain first, then analyze.** What the customer cares about most is that no more defective parts get out. Send a first version as soon as sections 1 and 2 are written, with the root cause marked "under investigation, conclusion by date X". Do not wait until everything is finished (a rule of thumb).
+1. **Contain first, then analyze.** What the customer cares about most is that no more defective parts get out. Send a first version as soon as sections 1 and 2 are written, with the root cause marked "under investigation, conclusion by date X". Do not wait until everything is finished (a rule of thumb). **Before you send it**, ask quality to check the quantities and the clean point, and get a yes from the approver named on the report. If the approver is away, go to the stand-in you agreed on in advance, so that you still meet the customer's deadline.
 2. **Collect evidence**: defective samples, good samples to compare, machine logs, parameter records, operator records, incoming material batches. Photos must show a scale and an ID number.
 3. **Find the root cause.** Use a fishbone diagram to list possible causes in six categories: people, machine, material, method, environment and measurement. Rule them out one by one with data. For the causes that remain, use 5 Whys. See [Root-cause thinking](../explanation/root-cause-thinking.md).
 4. **Reproduce.** If you can make the defect happen, and then add the action and it no longer happens, that is the strongest evidence.
@@ -60,6 +60,8 @@ For a completed report, see the [example on the template page](../reference/temp
 | At the customer | Are there any in the customer's warehouse or on their line? Who checks them, and by which day? |
 
 **Then write the clean point**: the batch, serial number or date from which every unit shipped is guaranteed good, and how the outer carton is marked. Without it, the customer does not know which of the units they hold can be used.
+
+**Also write what happens to the defective units you found**: scrapped, or reworked and inspected again, and who approved it. Until that is decided, keep them tagged and locked away, off the line and out of stock.
 
 **Last, write when the containment ends**: remove the temporary 100% inspection only after the permanent action is verified and the customer has confirmed.
 
@@ -152,4 +154,4 @@ If they keep asking: do not change it, and do not sign it. Keep the request and 
 
 ## Next step
 
-Finish sections 1 and 2 today and send them to the customer first. For the root cause, write "under investigation, conclusion by date X". Use the [FACA report template](../reference/templates/faca.md).
+Finish sections 1 and 2 today, have quality check them, get the approver's yes, and send them to the customer. For the root cause, write "under investigation, conclusion by date X". Use the [FACA report template](../reference/templates/faca.md).

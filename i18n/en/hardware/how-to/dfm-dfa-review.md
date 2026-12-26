@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/dfm-dfa-review.md
-source_sha: e72040502184
+source_sha: f79d16d7d068
 ---
 
 # Do a DFM/DFA review
@@ -14,9 +14,11 @@ For an automation equipment maker, the DFM/DFA review asks one question: **can a
 
 ## Steps
 
+Before you quote, go through steps 1 and 2 quickly, and write what you find into the assumptions of the quote. After you win the job, do all five steps in full. If you did not raise an issue at quotation, it is hard to ask for money later; see [the common cases of who pays](#who-pays).
+
 1. **Get all the inputs**: product 3D and 2D drawings (with tolerances), BOM (bill of materials), process flow, incoming material specifications, appearance standards. If the customer only shows files on a screen and does not send them, ask for them through the official channel, and list each missing file in the assumptions of the report.
 2. **Go through the check items for each process step** (see the "Check items" table below). For each issue, record: a screenshot of the location, a description of the issue, the impact on the equipment (cycle time / yield / cost), a suggestion, and the severity.
-3. **Internal review**: mechanical, controls, vision and process engineers go through it together and confirm that the issues and suggestions hold up.
+3. **Internal review**: mechanical, controls, vision and process engineers go through it together and confirm that the issues and suggestions hold up. The engineering manager and the quality manager must be there too: they decide whether it can be done and whether a risk is acceptable.
 4. **Review with the customer**: go through it item by item. The customer decides: "accept the suggestion and change the design" / "do not change it; the equipment side finds a way" / "do not change it; accept the risk". **Record the decision.** You will need it later at acceptance. Discuss the impact on cost and delivery separately; see ["Who pays" below](#who-pays).
 5. **Follow up**: each of the three decisions has its own next step:
     - **The design changes**: when the customer changes the design, update the drawing revision and confirm again that the issue is closed.

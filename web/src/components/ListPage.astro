@@ -5,7 +5,7 @@ import { CHAPTERS, T, L, base, items, kind, later, blurb, outline, question, typ
 const { lang, which } = Astro.props as { lang: Lang; which: 'projects' | 'toolbox' }; const b = base(lang), ks = ['模板', '检查表', '速查', '案例'];
 const list = items(lang, (t) => ks.includes(t.kind)), wait = later(lang, (t) => ks.includes(t.kind)), sets = T.projects.map((p) => ({ ...p, all: outline(lang, 'beside:' + p.id) })), open = sets.every((p) => p.all.every((i) => i.state === 'ready')), n = (k: string) => list.filter((i) => i.tag.kind === k).length;
 const h = { projects: L(lang, '跟一个项目，从头走到尾', 'Follow one project from start to finish'), toolbox: L(lang, '工具箱', 'Toolbox') }[which];
-const em = { projects: L(lang, '从头走到尾', 'from start to finish'), toolbox: L(lang, '工具', 'Toolbox') }[which];
+const em = { projects: L(lang, '从头走到尾', 'from start to finish'), toolbox: L(lang, '工具箱', 'Toolbox') }[which];
 const d = {
   projects: L(lang, open ? '两个虚构的硬件项目，从立项走到量产和复盘，每一步的文件都能打开看。' : '两个虚构的硬件项目，从立项走到量产和复盘。', open ? 'Two made-up hardware projects, from kickoff to mass production and review, with every document open to read.' : 'Two made-up hardware projects, from kickoff to mass production and review.'),
   toolbox: L(lang, '模板、检查表、速查和案例放在一起，按类型或章筛选。', 'Templates, checklists, quick references and cases in one place. Filter by type or chapter.'),

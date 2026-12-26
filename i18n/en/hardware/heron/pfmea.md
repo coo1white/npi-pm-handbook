@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/pfmea.md
-source_sha: 3b9ed00ac17a
+source_sha: c3fea11230cc
 ---
 
 # Heron PFMEA
@@ -21,7 +21,7 @@ This document answers: how each station can go wrong, what prevents it and what 
 
 - There are 18 entries, 2 more than in Rev C. Before actions, the AP (Action Priority) is high for 12 and medium for 6. After actions it is high for 4, medium for 12 and low for 2.
 - **O was rescored with mass production data for the 5 "high" entries of Rev C.** PF-04 and PF-12 drop to medium, but 2 more units would put them back to high. PF-03, 07 and 09 stay high.
-- 2 new entries: adhesive pads coming off at low temperature (PF-17) is high, and rib height (PF-18) is medium. All actions are done.
+- 2 new entries: adhesive pads coming off at low temperature (PF-17) is high, and rib height (PF-18) is medium. All actions are done. Each of the 4 "high" entries still has a gap; section 5.2 shows who watches it.
 
 ## 2. Version history
 
@@ -148,14 +148,16 @@ In the Owner column, "engineer" is left out.
 
 **Why the project can be handed over with 4 "high" entries.**
 
-| No. | Why the current controls are enough | What is still missing |
-|---|---|---|
-| PF-03 | ST4 tests every unit; all 34 units in mass production were stopped in the factory | The source of the fiber |
-| PF-07 | ST5 tests every unit, with sampling at low temperature | The sound level gauge is only accepted with conditions |
-| PF-09 | ST3 checks every screw, and ST4 follows | It depends on a person noticing |
-| PF-17 | The old pads are cleared out, and the pads on all 4,900 shipped units have been replaced | No low-temperature test for each batch |
+| No. | Why the current controls are enough | What is still missing | Who watches it, and when they act |
+|---|---|---|---|
+| PF-03 | ST4 tests every unit; all 34 units in mass production were stopped in the factory | The source of the fiber | Process; above 0.50% in a week, look for the source |
+| PF-07 | ST5 tests every unit, with sampling at low temperature | The sound level gauge is only accepted with conditions | Electronics; above 0.9% in a week, reopen MIL-015 |
+| PF-09 | ST3 checks every screw, and ST4 follows | It depends on a person noticing | Process; above 1.2% in a week, reopen MIL-014 |
+| PF-17 | The old pads are cleared out, and the pads on all 4,900 shipped units have been replaced | No low-temperature test for each batch | Process; if the customer reports 1 unit, stop shipping that batch and reopen MIL-023 |
 
-After handover: the 5 defect types keep one code each. "Other" had 5 + 6 + 6 = 17 units in three weeks, 2.5/1,000, and has to be split up.
+These 4 have no completion date; they are watched all the time. The process engineer works out the weekly numbers every Friday; see section 7 of the [control plan](control-plan.md) and section 1.2 of the [handover report](ramp-handover.md). The limits for stripped screws and low sound level are too loose, and the process engineer resets them by 2026-09-18.
+
+After handover: the 5 defect types keep one code each. "Other" had 5 + 6 + 6 = 17 units in three weeks, 2.5/1,000, and has to be split up: the process engineer lists the causes separately every week, and any cause that reaches 3 units in a week gets its own code.
 
 ## 6. How this matches the other documents
 

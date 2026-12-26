@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/plan-spare-parts.md
-source_sha: 374a18a39688
+source_sha: 861626fbd7c1
 ---
 
 # Decide how many spare parts and wear parts to stock
@@ -105,9 +105,12 @@ With 2 servo motors you get 94%, only just short. Is one more motor worth the mo
 
 ## 4. Write the list and give it an owner { #handover }
 
-One row for each part, nine columns: part number and model, station, class, in use, life or MTBF, lead time (to site), reorder point or stock, on hand, who orders.
+One row for each part, ten columns: part number and model, station, class, in use, life or MTBF, lead time (to site), latest order date, reorder point or stock, on hand, who orders.
+
+**Latest order date = line start − lead time (to site).** For the servo motors, with a lead time of 42 days, order at least 42 days before the line starts, or the shelf will be empty on that day. If the date has already passed, say so the same day, and agree on what to do if one fails before the parts arrive.
 
 - [ ] Every line can show how the quantity was calculated
+- [ ] The customer has reviewed the list, agreed to it and signed it, with name and date
 - [ ] The contract says who replaces the spare parts used during the warranty, and who pays
 - [ ] Check parts when they arrive: model and version match; if you can try the part on the machine, do it
 - [ ] For parts that need parameters (servo drives, cameras, PLCs), the program and parameter backup is kept with them, and people know how to load it

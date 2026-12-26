@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/receipt-to-payment.md
-source_sha: 5de8813c6d50
+source_sha: a0a1ad00e05f
 ---
 
 # From receipt to payment: three papers that must match
@@ -47,6 +47,7 @@ Correct the paper that is wrong. Don't change a correct invoice to fit a wrong r
 | What doesn't match | Ask first | Who fixes it, and how |
 |---|---|---|
 | Quantity | What does the POD say? | Really short: logistics sends the missing parts, or finance issues a [credit note](../../core/reference/glossary.md#credit_note).[^release] Counted wrong: the customer's warehouse corrects the receipt, using your POD |
+| Goods are damaged | Which parts? Are there photos? | Tell quality and logistics the same day, and ask the customer to hold those parts and not use them. Quality and the customer judge together if they can be used. If not, agree on one of two: logistics sends new ones, or finance issues a credit note. The contract says who pays for transport damage |
 | Price | Was a new price agreed in writing? | Sales asks the customer to update the order, or finance credits the difference[^release] |
 | Order number or line | Which order did the customer receive it against? | Finance corrects the invoice, or the customer corrects the receipt |
 | Nothing, but it's still blocked | Is an inspection still open? Some systems hold the invoice until it's decided[^quality] | Quality gets the decision. You track it on the [issue list](../../core/how-to/run-mil.md) |

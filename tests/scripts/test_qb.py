@@ -190,7 +190,7 @@ class Build(Base):
         self.assertIn("标着「待校验」的连这一步也还没做", self.page(Q))
         md = self.page(Q.replace("待校验", "AI 已核对"))
         self.assertIn(" · AI 已核对</small>", md)
-        self.assertIn("标着「AI 已核对」的是新题", md)
+        self.assertIn("标着「AI 已核对」的，维护者也没有逐题看过", md)
         self.assertNotIn("待校验", md)
         md = self.page(Q.replace("待校验", "已校验"))  # AI 核对过不等于从业者看过，这句一直在
         self.assertIn('!!! warning "还没有从业者看过"', md)

@@ -16,4 +16,4 @@ followup: 整柜测试 fail 了，怎么判断是哪一级的问题？
 pages:
 - hardware/extension/ai-server.md
 source: notion
-status: 已校验
+status: AI 已核对

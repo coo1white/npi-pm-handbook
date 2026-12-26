@@ -1,5 +1,5 @@
 id: q116
-source_sha: dc962ae3e5d2
+source_sha: 0f9043e6fe2d
 source_answer: [C]
 stem: >-
   CI got a new check, but in three days 11 agent PRs went red because the check had not been run locally. It turns out

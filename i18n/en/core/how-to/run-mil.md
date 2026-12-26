@@ -1,6 +1,6 @@
 ---
 source: core/how-to/run-mil.md
-source_sha: 5ccd37cb538a
+source_sha: 47c3994620eb
 ---
 
 # Run a MIL meeting and drive issues to closure
@@ -45,7 +45,7 @@ Severity decides two things: how long an issue can be stuck before you escalate 
 1. **How often**: once a day during trial runs and ramp-up, 15–30 minutes. Once the line is stable, once or twice a week.
 2. **Before the meeting**: invite the owners of the issues you will cover today, plus quality and the shift lead from the line. Each owner updates their own rows. The PM (project manager) sorts the table by severity and by overdue items.
 3. **In the meeting, cover only three kinds of issues**: new issues (set the category, severity and owner; issues that were closed and then reopened count too), overdue issues (why, the new date, what support is needed), and requests to close (check the evidence). Do not read through the issues that are on track.
-4. **After the meeting**: send the updated MIL and the action items within 10 minutes.
+4. **After the meeting**: send the updated MIL and the action items to everyone who was there within 10 minutes. **The customer must be able to see the status too**: send it to your contact there. Agree at the start of the project on which entries they get, and how often.
 
 Class A does not wait for the meeting. The moment it happens, contain it and notify people as described in [Handle an abnormality on the line](../../hardware/how-to/handle-line-abnormality.md).
 
@@ -75,6 +75,8 @@ Close it only when all four are met:
 2. **There is verification data**: it meets the requirement in the severity table above, with 0 recurrences of the same defect during that time.
 3. **It is standardized**: the SOP (standard operating procedure), routine check sheet, parameter table and design documents related to this action are updated and in effect, so that anyone who takes over does it the same way. If there is no document to change, write "none" and the reason.
 4. **The customer confirms**: needed only for issues that involve the customer.
+
+**Who closes it**: the owner can only ask. Someone who did not work on the action checks the evidence and agrees, and only then does the PM change the status to Closed. For defects, that is quality; for safety, the person responsible for safety; for anything else, the team that was affected. Write who agreed, and when, in the closure evidence.
 
 **Rolling the action out to other lines or projects does not hold up this entry.** Open a separate entry with an owner and a date. If the customer wants the roll-out finished before you close, do it the customer's way.
 
@@ -164,7 +166,7 @@ In software, most issues reach the user anyway, so "did it escape?" does not hel
 
 !!! note "What has a source, and what is this handbook's advice"
     - With a source: one accountable person for each issue (see the footnote). For the number of units (rule of three) and the sample of 299 parts, the sources are in [Write a FACA report](write-faca.md) and the [metrics quick reference](../../hardware/reference/metrics.md#escape-zero).
-    - This handbook's advice: classes A, B and C; stopping at once if someone could get hurt, and restarting only after the person responsible for safety agrees; the limits of 4 hours, 24 hours, 1 week and 2 weeks; 3 days in a row; the drop to one tenth; the meeting length and how to split 15 minutes; 2 due-date changes; the closing conditions; and the two ways out. If the customer has their own rules, use them.
+    - This handbook's advice: classes A, B and C; stopping at once if someone could get hurt, and restarting only after the person responsible for safety agrees; the limits of 4 hours, 24 hours, 1 week and 2 weeks; 3 days in a row; the drop to one tenth; the meeting length and how to split 15 minutes; 2 due-date changes; the closing conditions; who closes an issue; and the two ways out. If the customer has their own rules, use them.
 
 ## Check yourself
 
@@ -187,6 +189,6 @@ In software, most issues reach the user anyway, so "did it escape?" does not hel
 
 ## Next step
 
-In tomorrow's morning meeting, cover only new, overdue and ready-to-close issues. Give each one owner and one date, and send the updated list to everyone within 10 minutes after the meeting. Use the [MIL template](../reference/templates/mil.md).
+In tomorrow's morning meeting, cover only new, overdue and ready-to-close issues. Give each one owner and one date, and send the updated list to everyone who was there within 10 minutes after the meeting. The customer gets theirs as agreed. Use the [MIL template](../reference/templates/mil.md).
 
 [^raci]: [PMI blog on RACI (July 2026)](https://www.pmi.org/blog/stakeholder-management-raci): several people can be Responsible for a task, but every task has exactly one Accountable person.

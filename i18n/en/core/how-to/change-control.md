@@ -1,6 +1,6 @@
 ---
 source: core/how-to/change-control.md
-source_sha: 0087e5f4c8c7
+source_sha: 94506669fd0a
 ---
 
 # Manage a change
@@ -125,6 +125,8 @@ To use the emergency route, meet all of these:
 - You know how to go back if it goes wrong
 
 Afterward, complete the request, the impact assessment and the written confirmation within the agreed time (for example 24 hours, a rule of thumb). If the assessment shows that the impact is bigger than you thought, decide again: keep it, modify it or go back.
+
+**Hold the units made with the urgent change**: record which unit is the first one of the new version, keep them apart, tag them, and do not ship them. When you complete the impact assessment, list the verifications to repeat. Release the units only when all of them have passed and, if the customer has to approve, the approval is there. If a verification fails, treat these units as nonconforming parts.
 
 "The customer is pushing" or "we have to make the date" is not an emergency change. It is a normal change with faster approval.
 

@@ -697,8 +697,8 @@ test("首页改设置、清空记录后，新的数字进播报区；播报区�
   a.click("清空记录"); assert.match(live.textContent, /^还没有记录/); assert.equal(live.textContent, now(".qz-stats"));
 });
 test("待校验、AI 已核对的题（选择题、开放题都一样），答完后正文里写明是什么意思，不只在鼠标提示里；已校验的不写", async () => {
-  const notes = { zh: { "待校验": /待校验：AI 出题/, "AI 已核对": /AI 已核对：新题/, "已校验": null },
-    en: { "Not yet verified": /Not yet verified: Written/, "Checked by AI": /Checked by AI: New question/, "Verified": null } };
+  const notes = { zh: { "待校验": /待校验：AI 出题/, "AI 已核对": /AI 已核对：另一个 AI/, "已校验": null },
+    en: { "Not yet verified": /Not yet verified: Written/, "Checked by AI": /Checked by AI: A second AI/, "Verified": null } };
   for (const lang of ["zh", "en"]) for (const type of ["single", "open"]) for (const [status, want] of Object.entries(notes[lang])) {
     const a = await open({ lang, data: (d) => { d.questions = d.questions.filter((q) => q.type === type).slice(0, 1).map((q) => ({ ...q, status })); return d; } });
     await a.practice([type]); a.start();

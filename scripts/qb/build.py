@@ -85,7 +85,7 @@ ZH = SimpleNamespace(
     partial="",
     warn_title="还没有从业者看过",
     warn="题目由 AI 出题或改写，再由另一个 AI 独立核对过，还没有行业从业者逐题看过。",
-    warn_ai="标着「AI 已核对」的是新题，维护者也还没看过。",
+    warn_ai="标着「AI 已核对」的，维护者也没有逐题看过。",
     warn_pending="标着「待校验」的连这一步也还没做。",
     report_hint="发现题目有错，展开那道题的答案，点最后一行的链接告诉我们。",
     toc_width=20, jump="跳到：", jump_item="[{label}](#{dim})（{n}）",
@@ -125,7 +125,7 @@ EN_TEXT = SimpleNamespace(
     warn_title="Not yet reviewed by people in the industry",
     warn="These questions were written or rewritten by AI, and a second AI then checked them. No one who works in the "
          "industry has reviewed them one by one yet.",
-    warn_ai=" Questions marked \"Checked by AI\" are new, and the maintainer has not reviewed them either.",
+    warn_ai=" The maintainer has not reviewed the questions marked \"Checked by AI\" one by one either.",
     warn_pending=" Questions marked \"Not yet verified\" have not had this second check either.",
     report_hint="Found a mistake? Open the answer to that question and use the links in the last line to tell us.",
     toc_width=28, jump="Jump to: ", jump_item="[{label}](#{dim}) ({n})",

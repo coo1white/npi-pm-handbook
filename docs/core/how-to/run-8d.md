@@ -138,6 +138,8 @@
 - **干净点**（clean point）：从 L0908 起，出去的货每件都查过方向，外箱贴绿标。这是客户手册里会用到的词[^adient]。
 - **什么时候撤**：写清楚，别自己定。各家不一样，见 D6。
 
+**恢复之前**：全检证明查得出来，质量和生产都同意，才能开线。先把干净点告诉客户，再由有权放行的人同意，才能发货。谁能同意，见[谁说了算](../../hardware/reference/quality-decisions.md)。
+
 ??? note "公开资料怎么说"
     马上不让不良影响客户；要查围堵本身有没有效，恢复发货前按约定通知客户[^as]；所有可能受影响的产品都要算进去，措施要留记录[^bsh]。
 
@@ -476,7 +478,7 @@
 
 ## 下一步
 
-今天先写 D2：把能数的事实写下来，不写原因，发给客户核对。表格用 [FACA 报告模板](../reference/templates/faca.md)。
+投诉刚到，先做 D0：回客户，停止出货。做完了，今天就写 D2：把能数的事实写下来，不写原因，发给客户核对。表格用 [FACA 报告模板](../reference/templates/faca.md)。
 
 [^asq]: [ASQ：Eight Disciplines (8D)](https://asq.org/quality-resources/eight-disciplines-8d)，美国质量协会的公开说明。它说有的组织另加 D0。
 [^as]: [SAE AS13000A，Problem Solving Requirements for Suppliers](https://webstore.ansi.org/preview-pages/sae/preview_as13000a.pdf)，航空标准，2014 年发布，2024-09 转为稳定状态。第 3 节是定义，第 8 节是 D0 到 D8 的要求。时限在 8.1 和 8.6 节，从发现问题那天算起；撤围堵的规定在 8.7 节。看的是公开预览页，不是买来的全文。

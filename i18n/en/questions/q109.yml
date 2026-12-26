@@ -1,5 +1,5 @@
 id: q109
-source_sha: dbfd8f31a961
+source_sha: 27bf609e759e
 stem: >-
   Open question: the rollback drill for Kestrel's RC1 failed. After going back to the previous version, the
   application showed an error at startup and could not open the local data (no data was lost), so GA was delayed by

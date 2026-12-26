@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/mil.md
-source_sha: d7cca5da0fd8
+source_sha: 1455bd9f84da
 ---
 
 # Heron master issue list (MIL)
@@ -13,7 +13,7 @@ This document answers: which problems came up, who owns each one, on what eviden
 |---|---|
 | Document | Master Issue List (MIL) |
 | Version | Handover version, status as of the end of work on 2026-08-28 (Friday of W34) |
-| Prepared by | Project manager; the quality engineer checks the closure evidence |
+| Prepared by | Project manager; the quality engineer checks the closure evidence; for the 3 issues the quality engineer owns (MIL-013, 018, 019), the project manager checks it |
 | Received by | Production supervisor, who maintains the list from next week on |
 
 ## 1. Status at handover
@@ -132,7 +132,7 @@ An insert is a small piece of the mold that can be replaced on its own. An [ECN]
 | MIL-024 dents on color box | Not known yet. Check the incoming boxes first, then the stacking | Temporary: look at every box before packing | Required: root cause written down, and two batches in a row with no dents in the sample check |
 
 - **MIL-014 to 017** were closed under the rule set before PVT2 started: no more than 1 unit each. The numbers are too small to say more than "the direction is right". Mass production checks them every week. The denominators for PVT1 are the units put in; for PVT2 they are the units actually tested at the station.
-- **MIL-023:** Customer B agreed in writing on 2026-08-12, and we switched on August 17. When the issue was closed, the customer had agreed to the new material in writing, had received the new pads, and had promised to replace the old ones before installation. We counted that as "the customer has confirmed". The old pads were not all replaced yet. The process engineer kept following this, and on August 28 the customer replied that all were replaced.
+- **MIL-023:** Customer B agreed in writing on 2026-08-12, and we switched on August 17. When the issue was closed on August 21, all new units and all units in stock had the new pads, so we counted the action as "in place". The customer had agreed to the new material in writing, had received the new pads, and had promised to replace the old ones before installation, so we counted that as "the customer has confirmed". The pads on the 4,900 units at the customer were not all replaced yet. There was no separate issue for this; it was in section 6 of the W33 [weekly report](weekly-reports.md). The process engineer checked the progress every day, and on August 28 the customer replied that all were replaced. A safer way is to open a separate issue for the replacement, with an owner and a date, and close it only when the last pad is replaced.
 - **MIL-024:** if we have to change the material or the structure of the color box, open an ECN first.
 
 ## 5. How one class A issue went from start to finish: MIL-013

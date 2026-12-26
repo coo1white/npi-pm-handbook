@@ -33,7 +33,7 @@
   const open = async (v) => {
     dlg.showModal(); if (typeof v === 'string') q.value = v; q.focus();
     bad = lost = false; run();
-    if (!idx) { try { idx = await fetch(BASE + 'titles.json').then((r) => { if (!r.ok) throw r.status; return r.json(); }); } catch { bad = true; } run(); }
+    if (!idx) { try { idx = await fetch(BASE + 'titles.json?v=' + (R.dataset.v || '')).then((r) => { if (!r.ok) throw r.status; return r.json(); }); } catch { bad = true; } run(); }
     if (full === undefined) { full = null; try { full = await import(new URL(ROOT + 'pagefind/pagefind.js', location.href)); await full.init(); } catch { full = undefined; lost = true; } run(); }
   };
   // 每个词都要有；命中的词标出来。连字符、空格有没有都算：打 kick-off 找得到 kickoff 和 kick off，打 signoff 也找得到 sign-off 和 sign off

@@ -1,5 +1,5 @@
 id: q103
-source_sha: 20ecfd9ab8f1
+source_sha: 22f709b25400
 stem: >-
   Open question: you know hardware NPI. Explain what the hardware PVT phase corresponds to in software delivery,
   what each side is validating, and why software cannot skip this step.
