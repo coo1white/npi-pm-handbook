@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/mil.md
-source_sha: e151c8ce502f
+source_sha: adacb066a655
 ---
 
 # MIL (master issue list) template
@@ -9,12 +9,19 @@ One issue per row. The template marks issues that are overdue, due for escalatio
 
 **[Download the Excel template](/assets/downloads/mil-template-en.xlsx)**: it uses only functions that older Excel versions also have, holds 100 issues, and prints on A3 landscape. If your team works in Chinese, use the [Chinese version](/assets/downloads/mil-template.xlsx); the rules are the same.
 
-1. Look at "Example": 5 completed rows, with the date fixed at 2026-08-28. If there are too many columns, go to "Issue list" and click the small "1" at the top left. Only 10 fields to fill in stay: ID, date found, station, description, category, severity, owner, original due date, status, last progress. That is enough to give the numbers and to cover new and overdue issues. Click "2" to expand the rest when you move a date, ask to close an issue, or need to write the temporary action for a class A issue.
-2. In "Issue list", fill in the light yellow cells from row 8 down. Choose category, severity, status and customer confirmation from the lists. In Containment, Root Cause, Corrective Action, Evidence and Risk Acceptance, "Not applicable", "N/A" or "None" counts as empty. Gray cells are formulas; leave them alone. "Cover in the meeting" shows new, reopened after a recurrence, overdue, and asking to close. "Watch" shows due for escalation and rescheduled more than once. The last column says in red what is missing or wrong. To add rows, insert them above the last row, then select T to X in the row above and drag down. A row without formulas is not counted, and the cell to the right of C1 tells you so.
-3. When you pass a gate (FAT, SAT or close-out), enter its date in C6 the same day. The meeting view shows which date is in C6, or that it is empty. Issues found by that date and still open are being carried through the gate: if the risk acceptance, the closure criteria or the temporary action is missing, the last column says so. It also marks a class A issue with "Handed to after-sales". With C6 empty, the sheet checks only the entries that have something under "Risk Acceptance". Entries with a recurrence are also checked only that way, because the sheet cannot tell whether they were reopened after the gate.
+1. Look at "Example": 5 completed rows.
+2. In "Issue list", fill in the light yellow cells from row 8 down, one issue per row. Gray cells are formulas; leave them alone.
+3. When you pass a gate (FAT, SAT or close-out), enter its date in C6 the same day.
 4. Before the meeting, look at "Meeting view": how many issues are new, reopened, overdue and asking to close, and how to filter for them. After the meeting, copy the number of open issues to "Trend".
 
-The sheet counts in days, so a person has to watch the 4 hours for class A. It shows "Escalate" only from the day after the issue was found, if the temporary action or the plan for finding the cause is still missing. Write that plan in the root cause field, for example "TBD, bit comparison done by Aug 26". After that, class A is marked like class B, after 7 days without progress. (The table of time limits does not have this rule; the sheet adds it.)
+??? note "The details"
+    - **Dates**: the date in "Example" is fixed at 2026-08-28.
+    - **Too many columns?** In "Issue list", click the small "1" at the top left. Only 10 fields to fill in stay: ID, date found, station, description, category, severity, owner, original due date, status, last progress. That is enough to give the numbers and to cover new and overdue issues. Click "2" to expand the rest when you move a date, ask to close an issue, or need to write the temporary action for a class A issue.
+    - **What counts as empty**: choose category, severity, status and customer confirmation from the lists. In Containment, Root Cause, Corrective Action, Evidence and Risk Acceptance, "Not applicable", "N/A" or "None" counts as empty.
+    - **What the gray cells show**: "Cover in the meeting" shows new, reopened after a recurrence, overdue, and asking to close. "Watch" shows due for escalation and rescheduled more than once. The last column says in red what is missing or wrong.
+    - **Adding rows**: insert them above the last row, then select T to X in the row above and drag down. A row without formulas is not counted, and the cell to the right of C1 tells you so.
+    - **The gate date**: the meeting view shows which date is in C6, or that it is empty. Issues found by that date and still open are being carried through the gate: if the risk acceptance, the closure criteria or the temporary action is missing, the last column says so. It also marks a class A issue with "Handed to after-sales". With C6 empty, the sheet checks only the entries that have something under "Risk Acceptance". Entries with a recurrence are also checked only that way, because the sheet cannot tell whether they were reopened after the gate.
+    - **The sheet counts in days**, so a person has to watch the 4 hours for class A. It shows "Escalate" only from the day after the issue was found, if the temporary action or the plan for finding the cause is still missing. Write that plan in the root cause field, for example "TBD, bit comparison done by Aug 26". After that, class A is marked like class B, after 7 days without progress. (The table of time limits does not have this rule; the sheet adds it.)
 
 The sheet looks for these words, so write them as shown (upper or lower case does not matter):
 
@@ -27,7 +34,7 @@ The sheet looks for these words, so write them as shown (upper or lower case doe
 
 ## Column definitions
 
-In an online sheet, create these columns yourself. The example is one issue from the first week of the trial run on Falcon line L1 (illustrative). For how to set the severity and when an issue can close, see [Run a MIL meeting and drive issues to closure](../../how-to/run-mil.md).
+In an online sheet, create these columns yourself. "Cover in the meeting", "Watch" and the error column are formulas in the Excel file. Your own sheet does not have them, so check overdue and stuck issues by eye. The example is one issue from the first week of the trial run on Falcon line L1 (illustrative). For how to set the severity and when an issue can close, see [Run a MIL meeting and drive issues to closure](../../how-to/run-mil.md).
 
 | Column | Notes | Example |
 |---|---|---|
@@ -82,3 +89,9 @@ stateDiagram-v2
 When you reopen an issue, change the status to Reopened, move the old evidence to the end of the description, and clear "Evidence" and "Customer Confirmed". Do not clear the closed date yet. As long as it is there, "Cover in the meeting" keeps showing the issue as reopened, so the issue is not missed even if someone changes the status to In Progress too early. Clear it after the meeting has covered the issue, and change the status to In Progress when work starts. For a Won't Fix that is reopened, also choose Reopened, and add "Won't Fix, reopened" and the reason after the description. It does not count as a recurrence. Move the old "Risk Acceptance" to the end of the description too, and clear the field; otherwise the workbook treats the issue as carried through a gate.
 
 Carrying an issue through a gate (conditional exit) does not change its status: it still counts as open. You only fill in one more field, "Risk Acceptance". The same goes for issues handed to after-sales at close-out: change the owner to one person in after-sales.
+
+## Next step
+
+Today, write one row for each issue you have, with one owner and one date. Send it to the team.
+
+- How to run the meeting, and what to escalate: [run a MIL meeting](../../how-to/run-mil.md)

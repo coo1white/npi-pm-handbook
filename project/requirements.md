@@ -8,24 +8,25 @@
 
 | 编号 | 能力需求（来自 JD） | 覆盖页面 | 自测卡组 | 状态 |
 |---|---|---|---|---|
-| R1 | 自动化产线 NPI 全流程，独立负责新项目从导入到量产落地：设备架线、调试、验证、试产、量产爬坡 | `hardware/tutorial/01-kickoff.md`…`07-closeout.md`；`hardware/explanation/npi-phases.md`；`core/explanation/stage-gates.md`；`hardware/how-to/run-buyoff-test.md`；`hardware/reference/checklists/buyoff.md`、`mp-readiness.md`；`hardware/reference/machine-safety.md`；`hardware/reference/templates/qa-list.md`、`compliance-matrix.md`、`buyoff-report.md` | `npi.tsv` | ✅ |
-| R2 | 制定项目进度计划、管控节点、协调内外部资源，跟进落地与复盘 | `core/how-to/build-schedule.md`、`change-control.md`、`take-over-project.md`；`core/reference/templates/schedule.md`、`weekly-report.md`、`change-request.md`；`hardware/tutorial/07-closeout.md`；`hardware/cases/ecn-mid-build.md` | `pm.tsv` | ✅ |
+| R1 | 自动化产线 NPI 全流程，独立负责新项目从导入到量产落地：设备架线、调试、验证、试产、量产爬坡 | `hardware/tutorial/01-kickoff.md`…`07-closeout.md`；`hardware/explanation/npi-phases.md`；`core/explanation/stage-gates.md`；`hardware/how-to/run-buyoff-test.md`；`hardware/reference/checklists/buyoff.md`、`mp-readiness.md`；`hardware/reference/machine-safety.md`；`hardware/reference/templates/qa-list.md`、`compliance-matrix.md`、`buyoff-report.md`；`hardware/how-to/compile-ppap.md`；`hardware/heron/`（一个虚构项目的整套文件） | `npi.tsv` | ✅ |
+| R2 | 制定项目进度计划、管控节点、协调内外部资源，跟进落地与复盘 | `core/how-to/build-schedule.md`、`change-control.md`、`take-over-project.md`、`scope-statement.md`、`get-others-to-deliver.md`；`core/reference/decision-rights.md`；`core/reference/templates/schedule.md`、`weekly-report.md`、`change-request.md`；`hardware/tutorial/07-closeout.md`；`hardware/cases/ecn-mid-build.md` | `pm.tsv` | ✅ |
 | R3 | 英文客户会议、需求对接、方案检讨与汇报；熟悉 A 客户项目体系 | `core/how-to/english-customer-meeting.md`；`core/reference/english-phrases.md`、`glossary.md`；`core/reference/templates/meeting-minutes.md`、`weekly-report.md`（带英文例子）；`hardware/explanation/npi-phases.md`；`english/`（按情境的句型和常见错误） | `english.tsv` | ✅ |
 | R4 | MIL 问题攻坚：牵头跨部门攻克制程、设备、品质问题，落地改善对策 | `core/how-to/run-mil.md`；`core/reference/templates/mil.md`；`core/explanation/closed-loop.md` | `quality.tsv` | ✅ |
-| R5 | 现场不良、客诉异常做根因分析，独立输出 FACA 失效分析报告，推动闭环 | `core/how-to/write-faca.md`；`core/reference/templates/faca.md`；`core/explanation/root-cause-thinking.md`；`hardware/cases/fa-conclusion-overturned.md`、`8d-rejected-twice.md` | `quality.tsv` | ✅ |
-| R6 | 技术方案检讨、可行性评估 | `hardware/tutorial/02-design-review.md`；`hardware/reference/checklists/tech-review.md` | `npi.tsv` | ✅ |
-| R7 | 项目成本分析与成本优化 | `hardware/how-to/cost-down.md`；`core/how-to/supplier-price-hike.md`；`hardware/explanation/cost-structure.md` | `pm.tsv` | ✅ |
+| R5 | 现场不良、客诉异常做根因分析，独立输出 FACA 失效分析报告，推动闭环 | `core/how-to/write-faca.md`、`run-8d.md`；`core/reference/templates/faca.md`；`core/explanation/root-cause-thinking.md`；`hardware/cases/fa-conclusion-overturned.md`、`8d-rejected-twice.md` | `quality.tsv` | ✅ |
+| R6 | 技术方案检讨、可行性评估 | `hardware/how-to/read-rfq.md`；`hardware/tutorial/02-design-review.md`；`hardware/reference/checklists/tech-review.md` | `npi.tsv` | ✅ |
+| R7 | 项目成本分析与成本优化 | `hardware/how-to/cost-down.md`、`quote-and-handover.md`、`price-down-brief.md`；`core/how-to/supplier-price-hike.md`；`hardware/explanation/cost-structure.md` | `pm.tsv` | ✅ |
 | R8 | DFM/DFA 可制造性分析，优化生产工艺，建立标准化作业流程 | `hardware/how-to/dfm-dfa-review.md`；`hardware/tutorial/02-design-review.md` | `npi.tsv` | ✅ |
-| R9 | 编制 SOP、量产风险报告等工程文档 | `hardware/how-to/write-sop.md`、`core/how-to/mass-production-risk-report.md`；`hardware/reference/templates/sop.md`、`core/reference/templates/risk-report.md` | `pm.tsv` | ✅ |
-| R10 | 现场异常处理、产线管控、优化制程、解决量产异常 | `hardware/how-to/handle-line-abnormality.md`；`hardware/reference/quality-tools.md`、`worked-examples.md`；`hardware/tutorial/06-ramp.md`；`hardware/cases/yield-stuck-at-92.md`、`uph-gap-before-buyoff.md` | `quality.tsv` | ✅ |
+| R9 | 编制 SOP、量产风险报告等工程文档 | `hardware/how-to/write-sop.md`、`core/how-to/mass-production-risk-report.md`、`risk-register.md`；`hardware/reference/templates/sop.md`、`core/reference/templates/risk-report.md` | `pm.tsv` | ✅ |
+| R10 | 现场异常处理、产线管控、优化制程、解决量产异常 | `hardware/how-to/handle-line-abnormality.md`、`line-down-response.md`、`work-with-quality.md`、`spot-weak-answers.md`；`hardware/reference/quality-tools.md`、`worked-examples.md`、`quality-roles.md`、`quality-decisions.md`；`hardware/tutorial/06-ramp.md`；`hardware/cases/yield-stuck-at-92.md`、`uph-gap-before-buyoff.md` | `quality.tsv` | ✅ |
 | R11 | 产线操作培训、人员培训、沉淀项目经验 | `core/how-to/team-and-training.md`；`core/reference/templates/skill-matrix.md`；`hardware/tutorial/07-closeout.md`；`hardware/cases/` | `pm.tsv` | ✅ |
 | R12 | 小型团队统筹：日常管理、任务分配、进度复盘 | `core/how-to/team-and-training.md`；`core/reference/templates/skill-matrix.md`、`weekly-report.md`；`core/explanation/humans-and-agents.md` | `pm.tsv` | ✅ |
 | R13 | 工程报表：进度计划、工程报表、FACA 报告熟练制作 | `core/reference/templates/`（全部）；`hardware/reference/templates/build-daily-report.md`；`hardware/reference/metrics.md`、`worked-examples.md` | `npi.tsv` | ✅ |
 | R18 | （来源：海外外派 NPI / 转产 PM 岗位 JD）产线转移（转产）与海外现场交付：基线冻结、拆机运输清关、复机对比验证、客户再认证、驻场与撤场移交 | `hardware/how-to/line-transfer.md`、`overseas-site-delivery.md`、`plan-spare-parts.md`；`hardware/reference/checklists/line-transfer.md`；`hardware/reference/templates/transfer-schedule.md`、`site-daily-report.md`；`hardware/cases/yield-drop-after-transfer.md`、`handover-after-site-exit.md`、`used-machine-import.md`；`hardware/tutorial/04-install-sat.md` | `npi.tsv` `pm.tsv` | ✅ |
+| R19 | （来源：维护者 2026-12-26 定的九章目录，第 4 章「持续交付」）交付与回款：从客户预测、备料、排交付计划到签收、开票、收款，认出灰色地带 | `hardware/how-to/forecast-to-payment.md`、`plan-materials.md`、`delivery-plan.md`、`receipt-to-payment.md`、`grey-areas.md` | （无） | ✅ |
 
 ## 软件线（来源：维护者用 AI 代理做软件产品的实践，脱敏）
 
-需求来源：维护者用 AI 编码代理做软件产品的实践，脱敏后写成通用做法；贯穿的虚构项目是「Kestrel」。不写真实产品名、公司名和内部系统。每条需求先登记，页面写出来改 🟡，维护者核对过改 ✅。
+需求来源：维护者用 AI 编码代理做软件产品的实践，脱敏后写成通用做法；贯穿的虚构项目是「Kestrel」。不写真实产品名、公司名和内部系统。每条需求先登记，页面写出来改 🟡，维护者核对过改 ✅。2026-12-26 起这条线不再更新：页面原地址还能看，不在菜单和搜索里，软件题和软件卡也不进做题页。
 
 | 编号 | 能力需求 | 覆盖页面 | 自测卡组 | 状态 |
 |---|---|---|---|---|
@@ -44,8 +45,8 @@
 
 | 编号 | 需求 | 覆盖 | 状态 |
 |---|---|---|---|
-| R14 | 题库开源化：把维护者的 50 题题库搬进仓库，个人信息改写为通用题，继续扩充 | `questions/`（其中 49 道来自原题，其余是新出的；总题数不写在这里，网站首页构建时自动数）；练习「面试怎么答」；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
-| R15 | 用户在线做题，免费、免注册 | 练习「在线做题与复习」：按维度/难度/题型筛选、随机 10 题、错题本、即时解析和面试官追问、回链到手册章节、按维度的掌握度雷达图（加软件线后是七维） | ✅ |
+| R14 | 题库开源化：把维护者的 50 题题库搬进仓库，个人信息改写为通用题，继续扩充 | `questions/`（其中 49 道来自原题，其余是新出的；总题数不写在这里，`python scripts/qb/build.py` 会数；网站首页的数不含软件题）；练习「面试怎么答」；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
+| R15 | 用户在线做题，免费、免注册 | 练习「在线做题与复习」：按维度/难度/题型筛选、随机 10 题、错题本、即时解析和面试官追问、回链到手册章节、每个主题最近一次答对几题（六个主题，不含软件题） | ✅ |
 | R16 | 不装软件也能间隔复习 | 「今日复习」：题库 + 自测卡用 FSRS 排程，每天新卡数可调，连续学习天数，记录导出导入；练习「入职前 4 周每日练习」 | ✅ |
 | R17 | 题目质量可追踪 | 每题带「待校验 / AI 已核对 / 已校验」状态；issue 模板「题目勘误 / 出题」 | ✅ 新增的题先标「待校验」，没写过它的 AI 独立核对后标「AI 已核对」，从业者或维护者看过才标「已校验」。q001–q118 标「已校验」是维护者 2026-12-22 同意的那一轮，也只有 AI 核对过，**还没有从业者看过**；现在是哪种看每道题的 `status` |
 

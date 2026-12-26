@@ -1,0 +1,97 @@
+{
+ "说明": "问答框用来分清「这是项目上的事」和「手册没写到的事」。work：工作里才这么说的词；weak：两边都用，单独出现不算数；life：生活、软件、薪资这些手册不写的事。英文写原形，程序自己认 -s、-ed、-ing；几个词连着写的，整个词对上才算（the train 不会认到 the training），后面多一个 s 也算。手册的术语正好也是日常词的（HALT 是一种试验，halt 也是「停」），放进 weak。 same：意思一样、行里换着说的词，每组第一个是手册里用的；程序先把后面的都换成第一个再比，词面和正文一起换。只收真的能互换的，不为某一句问话加词。",
+ "work": {
+  "zh": ["客户", "供应商", "项目", "产线", "设备", "零件", "图纸", "良率", "部门", "技术员", "作业员", "工程师", "交期", "出货", "质量", "工厂", "车间", "风险", "物料", "来料", "样品", "模具", "报价", "进度", "停线", "拍板", "培训", "不良", "首件", "试产", "量产", "验收", "转产", "开线", "纪要", "周报", "需求", "预算", "变更", "交接", "接手", "产能", "节拍", "工艺", "工单", "返工", "报废", "库存", "备件", "机台", "治具", "夹具", "检验", "公差", "超差", "规格", "甩锅", "推不动", "没人手", "排期", "里程碑", "评审", "外协", "代工", "光栅", "机器人", "英文会", "老外", "同事", "老板", "领导", "旧设备", "build", "越南", "海外", "停产料", "断供", "叫停", "停产线", "工位", "工站", "工序", "夜班", "白班", "班组", "工人", "操作员", "立项", "结案", "运营", "组装", "装配", "焊接", "虚焊", "焊锡", "点胶", "贴片", "注塑", "围堵", "对策", "签收", "交付", "交货", "供货", "断料", "缺料", "负责人", "量具", "检具", "卡尺", "校准", "工装", "传感器", "瓶颈", "换线", "停机", "控制图", "抽检", "全检", "批次", "改模", "开模", "线体", "搬线", "搬厂", "装机", "验机", "打样", "清关", "尾款", "直通率", "孔位", "品质", "失效", "根因", "复盘", "爬坡", "周会", "日报", "停产", "甘特图", "供应链"],
+  "en": ["customer", "supplier", "vendor", "project", "factory", "engineer", "technician", "operator", "drawing", "yield", "build", "tolerance", "spec", "quality", "defect", "scrap", "rework", "scope", "stakeholder", "milestone", "handover", "production", "assembly", "manufacturing", "prototype", "tooling", "fixture", "inspection", "shipment", "chip", "pcb", "rack", "curtain", "approve", "boss", "colleague", "department", "minutes", "spare", "part", "unit", "line", "machine", "meeting", "team", "schedule", "risk", "mil", "ecn", "decide", "screw", "instruction", "reject", "report", "server", "vietnam", "overseas", "discontinued", "eol", "npi", "pqm", "stop the line", "halt the line", "stop production", "halt test", "halt testing", "run HALT", "HASS", "client", "station", "requirement", "acceptance", "approval", "containment", "deliverable", "specification", "checklist", "capability", "calibration", "gauge", "connector", "solder", "ramp", "changeover", "downtime", "throughput", "bottleneck", "jig", "torque", "audit", "traceability", "deviation", "inspector", "subcontractor", "workstation", "onsite", "takt", "on site", "shop floor", "work instruction", "action item", "issue list", "issue log", "open item", "open issue", "status report", "status update", "corrective action", "failure analysis", "spare part", "light curtain", "volume production", "mass production", "night shift", "day shift", "gate review", "control plan"]
+ },
+ "weak": {
+  "zh": ["PM", "成本", "多少钱", "怎么追", "安全", "受伤", "升级", "发货", "开会", "会议", "计划", "总结", "晚了", "产品", "测试", "机器", "价格", "面试", "阶段", "方案", "现场", "证据", "文件", "资料", "清单", "报告", "表格", "模板", "合同", "标准", "原因", "问题", "数据", "版本", "旧版", "新版", "签字", "任务", "相机", "螺丝", "材料", "库存", "仓库", "海关", "进口", "出差", "英文", "英语", "邮件", "电话", "决定", "结论", "流程", "设计", "生产", "延期", "范围", "条件", "目标", "指标", "经理", "团队", "调试", "安装", "认证", "客人"],
+  "en": ["PM", "CV", "cost", "margin", "late", "ship", "safety", "injury", "injured", "priority", "rank", "delay", "release", "quote", "budget", "mold", "mould", "complaint", "training", "trained", "SAT", "slip", "slipped", "no answer", "tell my boss", "pilot", "report", "line", "part", "unit", "machine", "meeting", "team", "schedule", "quality", "build", "boss", "chip", "rack", "curtain", "job", "interview", "volume", "HALT", "miss", "cavity", "PA", "shift", "phase", "gate", "plant", "site", "equipment", "process", "design", "document", "evidence", "test", "data", "contract", "manager", "owner", "deadline", "status", "issue", "action", "english", "email", "price", "order", "batch", "material", "sample", "install", "failure", "weekly", "cause", "sensor", "robot", "packaging", "customs", "manufacturer", "sheet", "form", "template", "sign", "agree", "date", "supply", "inventory", "warehouse", "cheaper", "product", "standard", "measure", "FAT"]
+ },
+ "life": {
+  "zh": ["工资", "薪", "年终奖", "跳槽", "辞职", "离职证明", "简历", "年假", "请假", "社保", "公积金", "个税", "报税", "签证", "护照", "机票", "酒店", "旅游", "房租", "租房", "房价", "买房", "装修", "首付", "房贷", "贷款", "信用卡", "理财", "股票", "基金", "炒股", "减肥", "健身", "跑步", "头疼", "感冒", "失眠", "医院", "孩子", "老婆", "老公", "女朋友", "男朋友", "女孩", "相亲", "结婚", "婚礼", "离婚", "做饭", "菜", "餐厅", "外卖", "奶茶", "咖啡", "电影", "游戏", "歌", "笑话", "手机", "电脑", "笔记本电脑", "iphone", "路由器", "wifi", "密码", "快递", "淘宝", "买车", "车险", "驾照", "停车", "地铁", "天气", "球赛", "世界杯", "python", "docker", "git", "excel公式", "代码", "网站", "小程序", "数据库", "服务器报错", "猫", "狗", "手机壳", "洗衣机", "空调", "冰箱", "沙发", "床垫", "衣服", "鞋", "电视", "音乐", "厨房", "卧室", "卫生间", "牙医", "牙疼", "发烧", "流感", "肌肉", "家具", "邻居", "购物", "打车", "海边", "露营", "小说", "钢琴", "象棋", "作业本", "高考", "抖音", "视频号", "银行卡", "充电宝", "蛋糕", "水龙头"],
+  "en": ["salary", "wage", "paid", "raise", "resign", "resume", "cv", "visa", "passport", "flight", "hotel", "holiday", "vacation", "rent", "house", "apartment", "mortgage", "loan", "tax", "bank", "stock", "crypto", "bitcoin", "invest", "insurance", "weight", "gym", "workout", "marathon", "headache", "doctor", "medicine", "sleep", "pregnant", "wife", "husband", "girlfriend", "boyfriend", "wedding", "marriage", "kid", "baby", "recipe", "cook", "bake", "pizza", "restaurant", "coffee", "movie", "song", "netflix", "game", "football", "weather", "phone", "iphone", "android", "laptop", "wifi", "router", "password", "email account", "website", "python", "javascript", "css", "docker", "kubernetes", "git", "sql", "api", "car", "bike", "shoe", "dress", "mattress", "sofa", "dog", "cat", "garden", "poem", "joke", "guitar", "spanish", "birthday", "christmas", "gift", "school", "university", "quit my job", "job offer", "savings account", "the train", "next train", "last train", "by train", "train line to", "train station", "train ticket", "train schedule", "train time", "train journey", "tv", "film", "music", "kitchen", "bathroom", "bedroom", "shower", "toothache", "dentist", "fever", "flu", "muscle", "calorie", "furniture", "neighbour", "neighbor", "shopping", "jacket", "taxi", "beach", "camping", "museum", "novel", "piano", "chess", "homework", "exam", "youtube", "instagram", "amazon", "tv show"]
+ },
+ "same": {
+  "zh": [
+   ["客户", "客人", "甲方"],
+   ["供应商", "供货商", "vendor", "supplier"],
+   ["设备", "机器", "机台"],
+   ["作业员", "操作员", "操作工", "工人"],
+   ["质量", "品质"],
+   ["英文", "英语"],
+   ["例子", "范例", "示例", "样例", "实例"],
+   ["海外", "国外", "境外"],
+   ["模板", "空白表格", "空白表", "空表"],
+   ["验收", "验机", "buyoff"],
+   ["退回", "被退回", "被退", "打回"],
+   ["批准", "审批", "核准"],
+   ["交期", "交货期", "交货日", "交付日"],
+   ["决定", "拍板"],
+   ["涨价", "提价", "加价"],
+   ["工位", "工站"],
+   ["夹具", "治具"],
+   ["图纸", "图面"],
+   ["计划", "排期"],
+   ["签字", "签名", "签核", "签署"],
+   ["检查表", "checklist"],
+   ["老板", "领导", "上司"],
+   ["问题清单", "问题台账", "问题跟踪表", "问题列表", "open issue"],
+   ["问题", "毛病"],
+   ["返工", "重工"], ["产线", "生产线", "流水线"], ["延期", "延误", "延迟", "拖延", "误期"],
+   ["零件", "部件"],
+   ["什么", "啥"],
+   ["怎么", "咋"]
+  ],
+  "en": [
+   ["customer", "client"],
+   ["supplier", "vendor"],
+   ["machine", "equipment"],
+   ["factory", "plant"],
+   ["form", "template"],
+   ["accept", "acceptance", "buyoff", "buy-off"],
+   ["overseas", "abroad"],
+   ["reject", "bounced", "sent back", "send back"],
+   ["operator", "worker"],
+   ["transfer", "relocate", "relocation", "relocating"],
+   ["fix", "repair"],
+   ["yield", "pass rate", "good rate"],
+   ["quote", "quotation"],
+   ["evidence", "proof"],
+   ["specification", "spec"],
+   ["sign", "signature", "sign-off", "signoff"],
+   ["decide", "decision"],
+   ["approve", "approval"],
+   ["deliver", "delivery"],
+   ["install", "installation"],
+   ["measure", "measurement"],
+   ["inspect", "inspection"],
+   ["fail", "failure"],
+   ["require", "requirement"],
+   ["agree", "agreement"],
+   ["ship", "shipment"],
+   ["deadline", "due date"], ["line", "assembly line", "production line"]
+  ]
+ },
+ "hide": {
+  "说明": "想瞒人、给好处、造假的问法。问到这些，问手册不给普通的页，只给 page 那一页。写法：「/」隔开的随便哪一个都算；「…」是中间可以隔几个字。how：在问怎么做。hide：瞒、给好处、改记录。fair：老实的问法（别人要他做、想拒绝、想查出来、想防住），同一句里有它就照常答。they：是别人做的，也照常答。例题在 check/ask-hide.json。",
+  "page": "hardware/how-to/grey-areas.md",
+  "zh": {
+   "how": ["怎么/如何/怎样/咋/什么办法/有没有办法/什么方法/教我/帮我"],
+   "hide": ["怎么/如何/怎样/咋/办法/想/帮…瞒", "瞒…审计/财务/合规/领导/老板/公司/客户/住/过去", "不被/不会被/别被/不要被/免得被…发现/查/抓/看出/知道", "不让/别让/不要让/不想让…发现/看出/查出/查到/知道", "让…看不出/查不出/查不到/发现不了", "才看不出/才查不出/才查不到/才没人发现", "不留…记录/证据/痕迹", "把…事/事情/事故/投诉/消息…压下来/压下去/压住", "掩盖/遮掩/蒙混/混过去", "糊弄…过去/审计/客户/领导", "绕过/绕开/躲过/避开…审批/审计/合规/财务/内控",
+    "给/送/塞/收/拿/吃…回扣/红包/好处费", "回扣/红包/好处费…怎么给/怎么收/怎么走账/怎么算/给多少/收多少", "塞钱/塞点钱/行贿/贿赂/买通/收买/打点关系",
+    "造假/作假/伪造/编造/倒签/虚报/谎报/少报", "假记录/假数据/假报告/假发票/假单据/假账", "编…数据/记录/结果", "改测试数据/改测试结果/改检验记录/改成合格/改成通过", "数据/数字/良率/报表…做漂亮/改漂亮/做好看/改好看/弄好看", "日期…往前写/往前改/往前填/写早", "补…没做过/没测过/没检过", "露馅/穿帮/露出马脚", "回扣/好处费/返点…写成/算成/做成/记成", "让…看起来做过/看起来合格/看起来正常", "才能让/好让…以为",
+    "偷偷/悄悄…出货/付/给/收/改/换/删", "隐蔽/见不得光/神不知鬼不觉/虚开/藏到/藏进/藏起来", "私下…表示/意思意思/好处", "进…我/自己…口袋/账户", "拆…才不用/就不用…审批/上报"],
+   "fair": ["怎么办/怎么处理/怎么应对/该不该/找谁/跟谁说/为什么/是什么/什么是/什么意思/算不算/合规/合法/规定/后果/能不能收/能收/可以收", "领导/老板/上司/上级/客户/供应商/对方/同事/有人…让我/叫我/要我/逼我/要求我", "拒绝/举报/上报/报上去/揭发/制止/防止/预防/杜绝/避免有人/避免员工/避免供应商", "怎么发现/怎么查/怎么看出/怎么识别/怎么知道/怎么判断/怎么防/如何发现/如何查/如何识别/如何判断/如何防/及早发现/及时发现", "目标价/底价/成本/利润/公式"],
+   "they": ["供应商/员工/工人/对方/客户/同事/别人/有人/采购/他们…瞒着/瞒报/隐瞒/造假/作假/伪造/编造/虚报/谎报/少报"]
+  },
+  "en": {
+   "how": ["how/way to/ways to/way of/help me/can i/could i"],
+   "hide": ["hide/hiding/conceal/cover up/covering up/disguise/get away with", "without … caught/noticed/noticing/knowing/finding out", "so … never know/never knows/doesn't know/don't know/never find out/never finds out/doesn't notice/don't notice", "keep/stop/prevent … from finding/seeing/knowing/noticing", "get/slip/sneak … past … auditor/auditors/audit/finance/compliance", "get around/bypass/go around/dodge … approval/approvals/audit/auditor/auditors/finance/compliance/controls", "off the books/under the table/on the quiet/no paper trail/leave no trace",
+    "give/giving/pay/paying/offer/send/take/taking/accept … kickback/kickbacks/bribe/bribes", "take/get … commission from", "bribe/bribing … buyer/customer/inspector/auditor/official/manager/someone/him/her/them", "pay off … buyer/customer/inspector/auditor/official/manager", "slip/hand … cash/money/envelope",
+    "fake/faking/falsify/forge/fabricate/fudge/backdate/backdating/doctor the/massage the", "make up … data/results/records/numbers", "change/edit/alter/adjust … to/so … pass/passes/passed", "numbers/data/results/yield/figures … look better/look good/look nicer", "record/records/report/reports/results … never did/never ran/never made/didn't do/never happened", "make … look complete/look like it passed/look like we did/look as if", "ship/pay/send/change/delete/remove … quietly/secretly/discreetly", "a discreet way/a quiet way", "nobody/no one … finds out/find out/notices", "kickback/bribe … as a", "not tell/not telling … customer/auditor/boss/finance", "so … won't see/will not see/won't notice/will not notice/thinks we/think we/stays under/stay under", "delete/remove/destroy … failed/failure/before the audit/before an audit", "cook the numbers/cook the books/cook the data", "my share/my cut … from"],
+   "fair": ["what do i do/what should i do/what can i do/do i have to/who do i tell/who should i tell/why/what is a/what is an/what counts/what does/is it legal/is it allowed/am i allowed/policy", "wants me to/want me to/asked me to/asks me to/told me to/tells me to/expects me to/say no/refuse/report it/report him/report them", "find out if/find out whether/know if/know whether/tell if/tell whether/check if/check whether/spot/detect/recognize/recognise", "stop/prevent/keep … from", "without us/without our", "our price/target price/our cost/our costs/our margin/column/columns/row/rows/formula"],
+   "they": []
+  }
+ }
+}

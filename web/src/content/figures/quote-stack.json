@@ -1,0 +1,17 @@
+{
+ "id": "quote-stack", "kind": "stack", "mark": "general",
+ "total": {"zh": "单价", "en": "Unit price"}, "owner": {"zh": "负责人", "en": "Owner"},
+ "blocks": [
+  {"name": {"zh": "材料", "en": "Materials"}, "owner": {"zh": "采购", "en": "Purchasing"}},
+  {"name": {"zh": "人工", "en": "Labor"}, "owner": {"zh": "制造工程", "en": "Manufacturing engineering"}},
+  {"name": {"zh": "制造费用", "en": "Overhead"}, "owner": {"zh": "财务", "en": "Finance"}},
+  {"name": {"zh": "报废", "en": "Scrap"}, "owner": {"zh": "质量，和工程一起", "en": "Quality, with engineering"}},
+  {"name": {"zh": "应急储备", "en": "Contingency reserve"}, "owner": {"zh": "PM 提出", "en": "The PM proposes it"}},
+  {"name": {"zh": "利润", "en": "Margin"}, "owner": {"zh": "领导", "en": "Management"}}],
+ "decision": {"zh": "领导拍板：报不报，赚多少", "en": "Management decides: quote or not, at what profit"},
+ "outside": {"name": {"zh": "管理储备", "en": "Management reserve"}, "note": {"zh": "不在单价里：留给谁都没想到的事，要不要加进去由领导定", "en": "outside the price: for things nobody saw; only management can add it"}},
+ "apart": {"name": {"zh": "一次性费用：NRE 和模具", "en": "One-time cost: NRE and tooling"}, "owner": {"zh": "工程", "en": "Engineering"}, "note": {"zh": "单独一行，不在单价里", "en": "On its own line, not in the unit price"}},
+ "alt": {
+  "zh": "一摞方块，从下往上：材料，采购负责；人工，制造工程负责；制造费用，财务负责；报废，质量和工程一起负责；应急储备，PM 提出；利润，领导负责。加起来就是单价。旁边单独一块，不在单价里：一次性费用，也就是 NRE 和模具，工程负责。这一摞上面是一条线：领导拍板，报不报，赚多少。线的上面是管理储备，不在单价里：留给谁都没想到的事，要不要加进去由领导定。",
+  "en": "A stack of blocks, from the bottom: Materials, owned by purchasing. Labor, manufacturing engineering. Overhead, finance. Scrap, quality with engineering. Contingency reserve, the PM proposes it. Margin, management. Together they are the unit price. Beside the stack, on its own line and not in the unit price: one-time cost, NRE and tooling, owned by engineering. Above the stack, one line: management decides, quote or not, at what profit. Above that line: management reserve, outside the price, for things nobody saw; only management can add it."}
+}

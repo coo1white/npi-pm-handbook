@@ -1,0 +1,6 @@
+---
+// 标题里一个词用蓝色：落地页的大标题和首页每一节的标题共用
+const { t, em } = Astro.props as { t: string; em?: string };
+const i = em ? t.indexOf(em) : -1;
+---
+{i < 0 ? t : <Fragment>{t.slice(0, i)}<em>{em}</em>{t.slice(i + em!.length)}</Fragment>}

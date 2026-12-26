@@ -25,8 +25,8 @@ test("存储里个别记录坏了，只丢那几条，其他记录还在", async
   assert.ok(!a.text().includes(FAILED));
   assert.match(a.text(), /题库做过 1 \/ \d+ 题，最近一次答对 1 题，错题本 0 题/);
   assert.deepEqual(a.due(), [1, 10]);
-  assert.match(a.text(), /已连续学习 1 天/);
-  a.click("开始复习");
+  assert.match(a.text(), /连续 1 天/);
+  a.click("开始今天的");
   a.answerNow(false);
   assert.equal(a.store.saved().days["2026-12-22"].reviews, 1);
 });
@@ -36,7 +36,7 @@ for (const [name, bad] of [["stability 不是数字", { stability: "x" }], ["难
     const c = DATA.cards[0];
     const a = await open({ store: record({ srs: { [c.id]: card(NOON - MIN, bad) }, settings: { newPerDay: 50, scope: ["c"] } }) });
     assert.deepEqual(a.due(), [0, 50]);
-    a.click("开始复习");
+    a.click("开始今天的");
     assert.equal(a.current().id, c.id);
     a.click("显示答案"); a.click("良好");
     assert.equal(a.store.saved().srs[c.id].reps, 1);
@@ -53,7 +53,7 @@ test("题目改了题型，旧记录照样能用", async () => {
   const a = await open({
     data: (d) => { const q = d.questions.find((x) => x.id === single.id); q.type = "open"; q.reference = "要点"; delete q.options; delete q.answer; return d; },
     store: record({ q: { [single.id]: { tries: 1, ok: 0, last: false, at: 1 } }, srs: { [single.id]: card(NOON - MIN) }, settings: { newPerDay: 10, scope: ["q"] } }) });
-  a.click("开始复习");
+  a.click("开始今天的");
   assert.equal(a.current().id, single.id);
   a.click("显示参考答案"); a.click("良好");
   assert.equal(a.store.saved().q[single.id].last, true);
@@ -87,18 +87,18 @@ test("导入时点了取消，再选同一个文件还能触发", async () => {
 });
 test("导出再导入到新设备，记录逐字段一致", async () => {
   const a = await open();
-  a.click("开始复习");
+  a.click("开始今天的");
   for (let i = 0; i < 6; i++) {
     a.answerNow(i % 2 === 0);
     a.click(a.button("下一题") ? "下一题" : "良好");
   }
-  a.click("结束"); a.click("回到首页");
+  a.click("结束"); a.click("回到练习首页");
   const text = await a.exportText();
   assert.equal(a.download, "npi-pm-handbook-progress-2026-12-22.json");
   const b = await open({ clock: a.clock });
   await b.importFile(text);
   assert.deepEqual(b.store.saved(), a.store.saved());
-  assert.equal(b.root.querySelector(".qz-review").textContent, a.root.querySelector(".qz-review").textContent);
+  assert.equal(b.root.querySelector(".qz-today").textContent, a.root.querySelector(".qz-today").textContent);
 });
 test("导入文件里的 HTML 不会变成页面元素", async () => {
   const x = '<img src=x onerror="window.hit=1">';
@@ -149,7 +149,7 @@ test("本站存储被禁用：一打开就提示，做题照常", async () => {
   const a = await open({ store });
   assert.ok(a.text().includes(NOT_SAVED));
   await a.practice(["single"]); a.start();
-  a.answerNow(false); a.click("结束"); a.click("回到首页");
+  a.answerNow(false); a.click("结束"); a.click("回到练习首页");
   assert.match(a.text(), /错题本 1 题/);
   assert.ok(a.text().includes(NOT_SAVED));
 });
@@ -191,7 +191,7 @@ test("存不上的时候另一个标签页写了新记录：两边的都留着�
   store.full = false;
   b.set(b.root.querySelector("select"), "20");
   await b.practice(["multi"]); b.start(); const other = b.answerNow(true);
-  a.click("结束"); a.click("回到首页");
+  a.click("结束"); a.click("回到练习首页");
   assert.match(a.text(), /题库做过 6 \/ \d+ 题，最近一次答对 4 题，错题本 2 题/);
   assert.ok(a.text().includes(NOT_SAVED), "还没存上，提示要在");
   const out = JSON.parse(await a.exportText());
@@ -205,7 +205,8 @@ test("存不上的时候另一个标签页写了新记录：两边的都留着�
 });
 // 本页有没存上的记录，另一页又写过：只并本页改过的，其余以存储里的为准
 const cardsOnly = (n) => record({ settings: { newPerDay: n, scope: ["c"] } });
-const home = (a) => { a.click("结束"); a.click("回到首页"); };
+const someRecord = () => record({ q: { [DATA.questions.find((q) => q.type === "open").id]: { tries: 1, ok: 1, last: true, at: 1 } } });
+const home = (a) => { a.click("结束"); a.click("回到练习首页"); };
 const perDay = (a, n) => a.set(a.root.querySelector("select"), String(n));
 // 答 5 道单选，后 3 道没存上
 async function stuck(a) {
@@ -219,6 +220,7 @@ test("另一个标签页清空或导入过：本页一存，只补没存上的�
   for (const act of ["clear", "import"]) {
     const store = storage(), a = await open({ store }), b = await open({ store, seed: 7 });
     const ids = await stuck(a), other = multi.id;
+    b.shown(); // 切到另一页，它先读到本页存好的，「清空记录」才能按
     if (act === "clear") b.click("清空记录");
     else await b.importFile(JSON.stringify(record({ q: { [other]: { tries: 1, ok: 1, last: true, at: 1 } } })));
     home(a); perDay(a, 20);
@@ -230,7 +232,7 @@ test("另一个标签页清空或导入过：本页一存，只补没存上的�
 });
 test("本页清空或导入时没存上，另一个标签页又写过：旧记录不会回来，另一页后来答的留着", async () => {
   for (const act of ["clear", "import"]) {
-    const store = storage(), a = await open({ store }), b = await open({ store, seed: 7 });
+    const store = storage(someRecord()), a = await open({ store }), b = await open({ store, seed: 7 }); // 有记录，「清空记录」才能按
     await b.practice(["single"]); b.start(); b.answerNow(true); b.click("下一题"); // 本页还没读到的，也在「全部记录」里
     store.full = true;
     if (act === "clear") a.click("清空记录");
@@ -254,9 +256,9 @@ test("改了设置没存上，另一个标签页改了另一项：两项都留�
 });
 test("当天次数：两边各学各的要加起来，学了同一张新卡只占一个名额", async () => {
   const store = storage(cardsOnly(10)), a = await open({ store }), b = await open({ store });
-  store.full = true; a.click("开始复习");
+  store.full = true; a.click("开始今天的");
   for (let i = 0; i < 6; i++) { a.answerNow(); a.click("简单"); }
-  store.full = false; b.click("开始复习"); // 自测卡按固定顺序出，这 4 张和上面的前 4 张一样
+  store.full = false; b.click("开始今天的"); // 自测卡按固定顺序出，这 4 张和上面的前 4 张一样
   for (let i = 0; i < 4; i++) { b.answerNow(); b.click("简单"); }
   home(b); await b.practice(["single"]); b.start();
   for (let i = 0; i < 2; i++) { b.answerNow(true); b.click("下一题"); }
@@ -267,7 +269,7 @@ test("当天次数：两边各学各的要加起来，学了同一张新卡只�
 test("日期调错过的卡打了分没存上，另一个标签页又写过：这次打分还在", async () => {
   const c = DATA.cards[0], late = card(NOON - MIN, { last_review: new Date(NOON + 30 * DAY).toISOString() });
   const store = storage(Object.assign(cardsOnly(5), { srs: { [c.id]: late } })), a = await open({ store }), b = await open({ store });
-  a.click("开始复习"); store.full = true;
+  a.click("开始今天的"); store.full = true;
   assert.equal(a.answerNow().id, c.id); a.click("良好");
   store.full = false; perDay(b, 20); home(a);
   assert.equal(JSON.parse(await a.exportText()).srs[c.id].reps, 3);
@@ -291,7 +293,7 @@ async function randomRun(seed, steps) {
     ops.push(tabs.indexOf(t) + ":" + op + (store.full ? "满" : ""));
     if (op < 2) {
       t.gone = saved.slice(); t.pending = []; t.wiped = true;
-      if (op) a.click("清空记录");
+      if (op && !a.button("清空记录").disabled) a.click("清空记录"); // 这一页以为还没有记录时按不了，改成导入，走的是同一段代码
       else {
         const e = { id: singles[rnd(6)].id, ok: true, at: k + 1, old: true }; t.pending.push(e);
         await a.importFile(JSON.stringify(record({ q: { [e.id]: { tries: 1, ok: 1, last: true, at: e.at } } })));
@@ -316,16 +318,16 @@ test("存不上的时候两个标签页做了同一题：留较新的一次", as
     const a = await open({ store, clock, data: only }), b = await open({ store, clock, data: only });
     await a.practice(["single"]); a.start(); await b.practice(["single"]); b.start();
     const doA = () => { store.full = true; a.answerNow(true); store.full = false; };
-    if (lateA) { b.answerNow(false); doA(); b.click("看结果"); b.click("回到首页"); b.set(b.root.querySelector("select"), "20"); }
+    if (lateA) { b.answerNow(false); doA(); b.click("看结果"); b.click("回到练习首页"); b.set(b.root.querySelector("select"), "20"); }
     else { doA(); clock.now += MIN; b.answerNow(false); }
-    a.click("看结果"); a.click("回到首页");
+    a.click("看结果"); a.click("回到练习首页");
     assert.match(a.text(), lateA ? /错题本 0 题/ : /错题本 1 题/);
   }
 });
 test("翻自测卡前，另一个标签页做过题：不会冲掉", async () => {
   const store = storage(record({ settings: { newPerDay: 10, scope: ["c"] } }));
   const a = await open({ store }), b = await open({ store });
-  a.click("开始复习");
+  a.click("开始今天的");
   await b.practice(["single"]); b.start(); const q = b.answerNow(true);
   const c = a.answerNow(); a.click("良好");
   assert.deepEqual(Object.keys(store.saved().srs).sort(), [c.id, q.id].sort());
@@ -334,7 +336,7 @@ test("翻自测卡前，另一个标签页做过题：不会冲掉", async () =>
 test("同一张卡在另一个标签页刚打过分：按现在的时刻接着算，复习时间不倒退", async () => {
   const store = storage(record({ settings: { newPerDay: 10, scope: ["c"] } })), clock = { now: NOON };
   const a = await open({ store, clock }), b = await open({ store, clock });
-  a.click("开始复习"); b.click("开始复习");
+  a.click("开始今天的"); b.click("开始今天的");
   const c = a.answerNow(); assert.equal(b.answerNow().id, c.id);
   clock.now += MIN; b.click("良好");
   const first = store.saved().srs[c.id].last_review;
@@ -345,39 +347,48 @@ test("同一张卡在另一个标签页刚打过分：按现在的时刻接着�
 });
 test("改复习范围、导出、从结束页回首页：都先读另一个标签页的新记录", async () => {
   for (const act of ["scope", "export", "home"]) {
-    const store = storage(), a = await open({ store }), b = await open({ store, seed: 7 });
-    if (act === "home") { a.click("开始复习"); a.click("结束"); }
+    const store = storage(someRecord()), a = await open({ store }), b = await open({ store, seed: 7 }); // 有记录，「导出记录」才能按
+    if (act === "home") { a.click("开始今天的"); a.click("结束"); }
     await b.practice(["single"]); b.start(); b.answerNow(true);
     if (act === "scope") {
       a.set(a.root.querySelector('input[name="scope"][value="c"]'), false);
       assert.deepEqual(store.saved().settings.scope, ["q"]);
-      assert.equal(Object.keys(store.saved().q).length, 1);
-    } else if (act === "export") assert.equal(Object.keys(JSON.parse(await a.exportText()).q).length, 1);
-    else { a.click("回到首页"); assert.match(a.text(), /题库做过 1 \/ /); }
+      assert.equal(Object.keys(store.saved().q).length, 2);
+    } else if (act === "export") assert.equal(Object.keys(JSON.parse(await a.exportText()).q).length, 2);
+    else { a.click("回到练习首页"); assert.match(a.text(), /题库做过 2 \/ /); }
   }
+});
+// 两个窗口并排开着，不会有「切回来」这一下，浏览器只发 storage 事件
+test("首页打开时还没有记录，另一个窗口做了题：不用切走再切回来，就能导出和清空", async () => {
+  const store = storage(), a = await open({ store }), b = await open({ store, seed: 7 });
+  await b.practice(["single"]); b.start(); const q = b.answerNow(true);
+  a.w.dispatchEvent(new a.w.StorageEvent("storage", { key: KEY }));
+  assert.deepEqual([a.button("导出记录").disabled, a.button("清空记录").disabled], [false, false]);
+  assert.deepEqual(Object.keys(JSON.parse(await a.exportText()).q), [q.id]);
+  a.click("清空记录"); assert.deepEqual(store.saved().q, {});
 });
 
 /* ---------- 复习队列 ---------- */
 test("新卡名额：学过几张就少几张，调高后补上；题库和自测卡交替", async () => {
   const a = await open();
   assert.deepEqual(a.due(), [0, 10]);
-  a.click("开始复习");
+  a.click("开始今天的");
   const kinds = [];
   for (let i = 0; i < 4; i++) {
     const q = a.answerNow(true); kinds.push(q.type ? "q" : "c"); a.click("简单"); }
   assert.deepEqual(kinds, ["q", "c", "q", "c"]);
-  a.click("结束"); a.click("回到首页");
+  a.click("结束"); a.click("回到练习首页");
   assert.deepEqual(a.due(), [0, 6]);
   a.set(a.root.querySelector("select"), "20");
   assert.deepEqual(a.due(), [0, 16]);
 });
 test("一整轮复习：学习阶段的卡在末尾再出一次，做完当天不再出现", async () => {
   const a = await open({ store: record({ settings: { newPerDay: 5, scope: ["c"] } }) });
-  a.click("开始复习");
+  a.click("开始今天的");
   const seen = {}; let n = 0, last = 0;
   while (a.button("显示答案")) {
     const c = a.current(); seen[c.id] = (seen[c.id] || 0) + 1; n++;
-    const [i, total] = a.root.querySelector(".qz-meta span").textContent.split(" / ").map(Number);
+    const [i, total] = a.at().split(" / ").map(Number);
     assert.equal(i, n); assert.ok(total >= i);
     const w = parseFloat(a.root.querySelector(".qz-progress i").style.width); assert.ok(w >= last); last = w;
     a.click("显示答案"); a.click("良好");
@@ -385,37 +396,37 @@ test("一整轮复习：学习阶段的卡在末尾再出一次，做完当天�
   }
   assert.deepEqual(Object.values(seen), [2, 2, 2, 2, 2]);
   assert.match(a.text(), /看了 10 次，答对或记得 10 次/);
-  a.click("回到首页");
-  assert.match(a.text(), /今天的任务完成了/);
-  assert.equal(a.button("开始复习").disabled, true);
+  a.click("回到练习首页");
+  assert.match(a.text(), /今天练完了/);
+  assert.equal(a.button("开始今天的"), undefined);
 });
 test("练习里答错的题，回首页马上就在今日复习里（结束页是这么写的）", async () => {
   const a = await open();
   await a.practice(["single"], "rand10"); a.start();
   for (let i = 0; i < 10; i++) { a.answerNow(false); a.click(i < 9 ? "下一题" : "看结果"); }
   assert.match(a.text(), /看了 10 次，答对或记得 0 次。错的题进了错题本，也会出现在今日复习里/);
-  a.click("回到首页");
+  a.click("回到练习首页");
   assert.match(a.text(), /错题本 10 题/);
   assert.equal(a.due()[0], 10);
 });
 for (const mode of ["practice", "review"]) {
   test("答错后直接点「结束」：这次作答也要排进复习（" + mode + "）", async () => {
     const a = await open({ store: record({ settings: { newPerDay: 10, scope: ["q"] } }) });
-    if (mode === "practice") { await a.practice(["single"]); a.start(); } else a.click("开始复习");
+    if (mode === "practice") { await a.practice(["single"]); a.start(); } else a.click("开始今天的");
     while (a.current().type === "open") { a.click("显示参考答案"); a.click("简单"); }
     const q = a.answerNow(false);
     a.click("结束");
     const s = a.store.saved();
     assert.equal(s.q[q.id].last, false);
     assert.equal(s.srs[q.id].reps, 1);
-    a.click("回到首页");
+    a.click("回到练习首页");
     assert.equal(a.due()[0], 1);
   });
 }
 test("复习时最后一张答错：还会再出一次，按钮写「下一题」不写「看结果」", async () => {
   const a = await open({ store: record({ srs: { [single.id]: card(NOON - MIN) }, days: { "2026-12-22": { reviews: 10, fresh: 10 } } }) });
   assert.deepEqual(a.due(), [1, 0]);
-  a.click("开始复习");
+  a.click("开始今天的");
   a.answerNow(false);
   assert.equal(a.button("看结果"), undefined);
   a.click("下一题");
@@ -425,18 +436,18 @@ test("复习时最后一张答错：还会再出一次，按钮写「下一题�
 });
 test("首页开着过了午夜：切回来名额、连续天数是新一天的", async () => {
   const a = await open({ store: record({ srs: { [single.id]: card(NOON + 20 * 60 * MIN) }, days: { "2026-12-22": { reviews: 10, fresh: 10 } } }) });
-  assert.match(a.text(), /今天的任务完成了/);
+  assert.match(a.text(), /今天练完了/);
   a.clock.now += DAY;
   a.shown();
   assert.deepEqual(a.due(), [1, 10]);
-  assert.equal(a.button("开始复习").disabled, false);
+  assert.equal(a.button("开始今天的").disabled, false);
 });
-test("首页开着过了午夜没切走：点「开始复习」用当时的队列", async () => {
+test("首页开着过了午夜没切走：点「开始今天的」用当时的队列", async () => {
   const a = await open({ store: record({ srs: { [single.id]: card(NOON + 20 * 60 * MIN) }, days: { "2026-12-22": { reviews: 5, fresh: 5 } } }) });
   assert.deepEqual(a.due(), [0, 5]);
   a.clock.now += DAY;
-  a.click("开始复习");
-  assert.match(a.root.querySelector(".qz-meta").textContent, /^1 \/ 11/);
+  a.click("开始今天的");
+  assert.equal(a.at(), "1 / 11");
   assert.equal(a.current().id, single.id);
 });
 test("切回来时什么都没变：不重画首页，选好的练习条件还在", async () => {
@@ -456,23 +467,23 @@ test("切回来时有卡到期了：首页更新，选好的练习条件还在",
   assert.match(a.text(), new RegExp("这组共 " + n + " 题"));
 });
 test("做题做到一半切走再回来，不会被打回首页", async () => {
-  const a = await open(); a.click("开始复习"); const id = a.current().id;
+  const a = await open(); a.click("开始今天的"); const id = a.current().id;
   a.clock.now += DAY; a.shown();
   assert.equal(a.current().id, id);
 });
 test("连续天数：昨天学过今天没学也算，断一天归零", async () => {
   const day = { reviews: 1, fresh: 0 };
   let a = await open({ store: record({ days: { "2026-12-21": day, "2026-12-20": day, "2026-12-18": day } }) });
-  assert.match(a.text(), /已连续学习 2 天/);
+  assert.match(a.text(), /连续 2 天/);
   a = await open({ store: record({ days: { "2026-12-20": day } }) });
-  assert.match(a.text(), /今天开始第一天/);
+  assert.doesNotMatch(a.text(), /连续/);
 });
 
 test("按钮上写几天后，存下来的就是几天后", async () => {
   const srs = {}; // 稳定度 20 天的卡，间隔会被算法随机微调几天
   DATA.cards.slice(0, 10).forEach((c) => { srs[c.id] = card(NOON - MIN, { stability: 20, scheduled_days: 20, last_review: new Date(NOON - 20 * DAY).toISOString() }); });
   const a = await open({ store: record({ srs, settings: { newPerDay: 5, scope: ["c"] } }) });
-  a.click("开始复习");
+  a.click("开始今天的");
   for (let i = 0; i < 10; i++) {
     const c = a.current(); a.click("显示答案");
     const at = a.clock.now, label = a.button("困难").querySelector("small").textContent;
@@ -502,16 +513,19 @@ test("多选题：选对、漏选、错选、取消后再提交", async () => {
 test("上次复习的时间比现在晚（手机日期调错过）：照样能判分、打分，不会卡住", async () => {
   const c = DATA.cards[0], late = { last_review: new Date(NOON + 30 * DAY).toISOString() };
   const store = record({ srs: { [single.id]: card(NOON - 2 * MIN, late), [c.id]: card(NOON - MIN, late) } });
-  const a = await open({ store }); a.click("开始复习");
+  const a = await open({ store }); a.click("开始今天的");
   assert.equal(a.answerNow(false).id, single.id); a.click("下一题");
   assert.equal(a.answerNow().id, c.id); a.click("良好");
   const srs = a.store.saved().srs;
   for (const id of [single.id, c.id]) { assert.equal(srs[id].reps, 3); assert.equal(srs[id].last_review.slice(0, 10), "2026-12-22"); }
 });
-test("双击「结束」：第二下落在「回到首页」上，不会跳过结果", async () => {
-  const a = await open(); a.click("开始复习");
-  a.click("结束"); a.click("回到首页", true);
+test("双击「结束」：第二下落在「回到练习首页」「再来 10 题」上，不会跳过结果", async () => {
+  const a = await open(); a.click("开始今天的");
+  a.click("结束"); a.click("回到练习首页", true);
   assert.match(a.text(), /今天的复习先到这里/);
+  a.click("回到练习首页"); await a.practice(["single"]); a.start();
+  a.click("结束"); a.click("再来 10 题", true);
+  assert.match(a.text(), /这一组做完了/);
 });
 test("单选题：答完再点别的选项不改结果", async () => {
   const a = await open(); await a.practice(["single"]); a.start();
@@ -552,11 +566,29 @@ test("页面写的题数和实际一组的题数一致", async () => {
     const n = await a.practice(types, mode);
     if (want) assert.equal(n, want);
     a.start();
-    assert.match(a.root.querySelector(".qz-meta").textContent, new RegExp("^1 / " + n + "\\D"));
+    assert.equal(a.at(), "1 / " + n);
   }
   const a = await open();
   assert.equal(await a.practice(["single"], "wrong"), 0);
   assert.equal(a.button("开始练习").disabled, true);
+});
+test("点一行就开始、再来一组：题数对得上，没做过的先出，再是答错的，最后才是答对过的", async () => {
+  const dim = single.dim, ids = DATA.questions.filter((q) => q.dim === dim).map((q) => q.id), did = (last) => ({ tries: 1, ok: +last, last, at: 1 });
+  const q = Object.fromEntries(ids.slice(3).map((id, i) => [id, did(i > 1)])), store = record({ q, days: { "2026-12-22": { reviews: 10, fresh: 10 } } });
+  const a = await open({ store }), order = (n) => { const out = []; for (let i = 0; i < n; i++) { out.push(a.current().id); a.answerNow(true); a.click(a.button("能讲到") || (i < n - 1 ? "下一题" : "看结果")); } return out; };
+  for (const [label, n] of [["再随机做 10 题", 10], ["所有主题", 10], ["错题本", 2]]) {
+    a.click(label); assert.equal(a.at(), "1 / " + n); assert.equal(!q[a.current().id], n === 10, label); home(a); }
+  a.click(DATA.dims[dim]); assert.equal(a.at(), "1 / 10");
+  const got = order(10);
+  assert.deepEqual([got.slice(0, 3).sort(), got.slice(3, 5).sort()], [ids.slice(0, 3).sort(), ids.slice(3, 5).sort()]);
+  a.click("再来 10 题"); assert.equal(a.at(), "1 / 10"); assert.equal(a.current().dim, dim);
+});
+test("错题做对了，没有下一组：结束页不给「再来 10 题」，只留「回到练习首页」", async () => {
+  const store = record({ q: { [single.id]: { tries: 1, ok: 0, last: false, at: 1 } } });
+  for (const right of [true, false]) {
+    const a = await open({ store }); a.click("错题本"); a.answerNow(right); a.click("看结果");
+    assert.equal(!!a.button("再来 10 题"), !right); assert.equal(a.button("回到练习首页").className, right ? "qz-main" : "qz-btn");
+  }
 });
 
 /* ---------- 键盘和读屏 ---------- */
@@ -580,7 +612,7 @@ test("只用键盘走完各种题：焦点每一步都在新内容上，不会�
     assert.equal(a.d.activeElement, a.d.body, "刚打开页面时不抢焦点");
     if (mode === "practice") await a.practice([type]);
     for (let i = 0; i < 2; i++) {
-      const stem = at(a, a.press(i ? (a.button("下一题") ? "下一题" : a.button("良好") ? "良好" : "能讲到") : mode === "review" ? "开始复习" : "开始练习"), what);
+      const stem = at(a, a.press(i ? (a.button("下一题") ? "下一题" : a.button("良好") ? "良好" : "能讲到") : mode === "review" ? "开始今天的" : "开始练习"), what);
       assert.equal(stem.textContent, a.current().stem);
       if (type === "open") assert.match(at(a, a.press("显示参考答案"), what).textContent, /^参考答案要点：/);
       else {
@@ -593,15 +625,17 @@ test("只用键盘走完各种题：焦点每一步都在新内容上，不会�
       }
     }
     assert.match(at(a, a.press("结束"), what).textContent, mode === "review" ? /今天的复习先到这里/ : /这一组做完了/);
-    assert.equal(at(a, a.press("回到首页"), what).textContent, "今日复习");
+    assert.match(at(a, a.press("回到练习首页"), what).textContent, /^今天练 \d+ 题$/);
   }
   const a = await open({ store: record({ settings: { newPerDay: 10, scope: ["c"] } }) });
-  assert.equal(at(a, a.press("开始复习"), "翻卡").textContent, a.current().front);
+  assert.equal(at(a, a.press("开始今天的"), "翻卡").textContent, a.current().front);
   assert.equal(at(a, a.press("显示答案"), "翻卡").textContent, a.current().back);
   assert.equal(at(a, a.press("良好"), "翻卡").textContent, a.current().front);
 });
 test("首页重画后，焦点还在刚才那个控件上；控件不能用了就到开头", async () => {
   const a = await open({ store: record({ srs: { [single.id]: card(NOON + 60 * MIN) }, settings: { newPerDay: 5, scope: ["q"] } }) });
+  const boxes = [".qz-plan", ".qz-more"].map((s) => () => a.root.querySelector(s).open); // 收起来的话，里面的控件就拿不到焦点了
+  a.root.querySelectorAll("details").forEach((n) => { n.open = true; }); await tick();
   const sel = a.root.querySelector("select"); sel.focus(); a.set(sel, "20");
   assert.equal(a.d.activeElement, a.root.querySelector("select"));
   const c = a.root.querySelector('input[name="scope"][value="c"]'); c.focus(); a.set(c, true);
@@ -609,8 +643,22 @@ test("首页重画后，焦点还在刚才那个控件上；控件不能用了�
   const m = a.root.querySelector('input[name="mode"][value="wrong"]'); m.focus(); a.set(m, true);
   a.clock.now += 50 * MIN; a.shown();
   assert.notEqual(a.d.activeElement, m); assert.equal(a.d.activeElement.value, "wrong");
-  assert.equal(a.press("清空记录").textContent, "清空记录");
+  a.button("清空记录").focus(); a.clock.now += DAY; a.shown();
+  assert.equal(a.d.activeElement, a.button("清空记录"));
+  assert.deepEqual(boxes.map((f) => f()), [true, true]);
+  assert.equal(a.press("清空记录"), a.root.querySelector(".qz-big")); assert.equal(a.button("清空记录").disabled, true);
 });
+// 按钮上的数字变了、小标题不止一个，也还是同一个控件
+for (const [name, find] of [["「开始今天的」按钮", (a) => a.button("开始今天的")], ["做过题的那一行主题", (a, q) => a.button(DATA.dims[q.dim])],
+  ["「每天几题」那一行", (a) => a.root.querySelector(".qz-plan summary")], ["「按难度、题型挑」", (a) => a.root.querySelector(".qz-more summary")]]) {
+  test("另一个标签页做过题，切回来首页重画：焦点还在" + name + "上", async () => {
+    const store = storage(), a = await open({ store }), b = await open({ store, seed: 7 });
+    perDay(b, 20); await b.practice(["single"]); b.start(); const q = b.answerNow(true), was = find(a, q);
+    was.focus(); assert.equal(a.d.activeElement, was); a.shown();
+    assert.notEqual(find(a, q), was, "首页没有重画");
+    assert.equal(a.d.activeElement, find(a, q), "焦点跑到了「" + a.d.activeElement.textContent.slice(0, 20) + "」");
+  });
+}
 test("判分结果加进早就在页面上的播报区", async () => {
   for (const right of [true, false]) {
     const a = await open({ data: only("multi") }); await a.practice(["multi"]); a.start();
@@ -628,7 +676,7 @@ test("焦点到题干时，第几题、单选还是多选也念得到", async ()
     const a = await open({ data }), n = await a.practice([type]); a.start();
     assert.deepEqual(said(a), prefix ? ["1 / " + n] : ["1 / " + n, name]);
   }
-  const a = await open({ store: record({ settings: { newPerDay: 10, scope: ["c"] } }) }); a.click("开始复习");
+  const a = await open({ store: record({ settings: { newPerDay: 10, scope: ["c"] } }) }); a.click("开始今天的");
   assert.deepEqual(said(a), ["1 / 10", "自测卡 · " + DATA.decks[a.current().deck]]);
 });
 test("首页改设置、清空记录后，新的数字进播报区；播报区不跟着重画，开始做题就清掉", async () => {
@@ -639,14 +687,14 @@ test("首页改设置、清空记录后，新的数字进播报区；播报区�
   a.w.setTimeout = (f) => { timers.set(++last, f); return last; }; a.w.clearTimeout = (i) => { timers.delete(i); };
   const now = (sel) => { assert.equal(a.d.querySelector(".qz-live"), live); return a.root.querySelector(sel).textContent; };
   a.set(a.root.querySelector("select"), "20");
-  assert.match(live.textContent, /学 20 张新的/); assert.equal(live.textContent, now(".qz-big"));
+  assert.match(live.textContent, /^今天练 20 题$/); assert.equal(live.textContent, now(".qz-big"));
   a.set(a.root.querySelector('input[name="scope"][value="c"]'), true); assert.equal(live.textContent, now(".qz-big"));
   assert.equal(timers.size, 1, "前一句的定时器要取消，不然会把后一句提前清掉");
   timers.forEach((f) => f()); assert.equal(live.textContent, "", "念完清掉，往下逐行读时不会再听到一遍");
-  a.set(a.root.querySelector("select"), "10"); assert.match(live.textContent, /学 10 张新的/);
-  a.click("开始复习"); assert.equal(live.textContent, "");
-  a.answerNow(false); a.click("结束"); a.click("回到首页"); assert.equal(live.textContent, "");
-  a.click("清空记录"); assert.match(live.textContent, /^题库做过 0 /); assert.equal(live.textContent, now(".qz-stats p"));
+  a.set(a.root.querySelector("select"), "10"); assert.match(live.textContent, /^今天练 10 题$/);
+  a.click("开始今天的"); assert.equal(live.textContent, "");
+  a.answerNow(false); a.click("结束"); a.click("回到练习首页"); assert.equal(live.textContent, "");
+  a.click("清空记录"); assert.match(live.textContent, /^还没有记录/); assert.equal(live.textContent, now(".qz-stats"));
 });
 test("待校验、AI 已核对的题（选择题、开放题都一样），答完后正文里写明是什么意思，不只在鼠标提示里；已校验的不写", async () => {
   const notes = { zh: { "待校验": /待校验：AI 出题/, "AI 已核对": /AI 已核对：新题/, "已校验": null },
@@ -656,7 +704,7 @@ test("待校验、AI 已核对的题（选择题、开放题都一样），答�
     await a.practice([type]); a.start();
     for (const w of Object.values(notes[lang])) if (w) assert.doesNotMatch(a.text(), w);
     a.answerNow(true);
-    const text = a.root.querySelector(".qz-explain:not([role=status])").textContent;
+    const text = a.root.querySelector(".qz-explain").textContent;
     for (const w of Object.values(notes[lang])) if (w) (w === want ? assert.match : assert.doesNotMatch)(text, w);
   }
 });
@@ -674,19 +722,26 @@ test("进度条有角色和数值", async () => {
   assert.deepEqual([v("valuemin"), v("valuenow"), v("valuemax"), v("valuetext"), v("label")], ["0", "1", "10", "已完成 1 / 10", "做题进度"]);
 });
 test("打分按钮念得清楚，念的时间和写的一样", async () => {
-  const a = await open({ store: record({ settings: { newPerDay: 10, scope: ["c"] } }) }); a.click("开始复习"); a.click("显示答案");
+  const a = await open({ store: record({ settings: { newPerDay: 10, scope: ["c"] } }) }); a.click("开始今天的"); a.click("显示答案");
   const bs = [...a.root.querySelectorAll(".qz-rate button")];
   assert.equal(bs.length, 4);
   bs.forEach((b) => assert.equal(b.getAttribute("aria-label"), b.firstChild.textContent + "，" + b.querySelector("small").textContent + "后再出现"));
 });
-test("首页每组条件都有名字，雷达图指到旁边的表格", async () => {
-  const a = await open(); refsOk(a);
+test("首页每组条件都有名字；每个主题答对多少写成字，不只画一条线", async () => {
+  const q = Object.fromEntries(DATA.questions.map((x, i) => [x.id, { tries: 1, ok: +(i % 3 > 0), last: i % 3 > 0, at: 1 }])), first = DATA.questions[0].dim;
+  DATA.questions.forEach((x) => { if (x.dim === first) delete q[x.id]; }); // 第一个主题还没做过
+  const a = await open({ store: record({ q }) }); refsOk(a);
   const name = (n) => a.d.getElementById(n.getAttribute("aria-labelledby")).textContent;
   a.root.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach((i) => assert.ok(i.closest('[role="group"], [role="radiogroup"]'), i.name));
-  assert.deepEqual([...a.root.querySelectorAll('[role="group"], [role="radiogroup"]')].map(name), ["范围", "维度", "难度", "题型", "方式"]);
-  const table = a.d.getElementById(a.root.querySelector("svg").getAttribute("aria-describedby"));
-  assert.equal(table.tagName, "TABLE");
-  assert.equal(table.querySelectorAll("tbody tr").length, Object.keys(DATA.dims).length);
+  assert.deepEqual([...a.root.querySelectorAll('[role="group"], [role="radiogroup"]')].map(name), ["从哪里出", "主题", "难度", "题型", "出多少"]);
+  for (const [dim, label] of Object.entries(DATA.dims)) {
+    const all = DATA.questions.filter((x) => x.dim === dim), ok = all.filter((x) => q[x.id] && q[x.id].last).length, b = a.button(label), line = b.querySelector("s");
+    assert.equal(b.textContent, label + (dim === first ? all.length + " 题" : "答对 " + ok + " / " + all.length));
+    assert.equal(line && line.style.width, dim === first ? null : Math.round(100 * ok / all.length) + "%", label);
+  }
+  a.root.querySelectorAll("svg").forEach((n) => assert.equal(n.getAttribute("aria-hidden"), "true", "画只是装饰，不念"));
+  // 画写在新网站的网页里（data-art），旧网站的做题页没有：新的一定要画出来，旧的一定没有
+  assert.equal(Boolean(a.root.querySelector("svg")), !a.d.querySelector('meta[name="generator"][content^="mkdocs-"]'));
 });
 test("英文题的题干和选项标明是英文", async () => {
   for (const lang of ["en", "zh"]) {
@@ -699,7 +754,7 @@ test("中文站里整段英文的卡片背面、面试官追问标明是英文�
   const han = /[\u4e00-\u9fff]/;
   for (const english of [true, false]) {
     let a = await open({ store: cardsOnly(5), data: (d) => { d.cards = d.cards.filter((c) => c.deck === "english" && !han.test(c.back) === english); return d; } });
-    a.click("开始复习"); a.answerNow();
+    a.click("开始今天的"); a.answerNow();
     assert.equal(a.root.querySelector(".qz-back").getAttribute("lang"), english ? "en" : null);
     a = await open({ data: (d) => { d.questions = d.questions.filter((q) => q.type === "single" && !han.test(q.followup) === english); return d; } });
     await a.practice(["single"]); a.start(); const q = a.answerNow(true);
@@ -710,7 +765,7 @@ test("中文站里整段英文的卡片背面、面试官追问标明是英文�
 test("没存上的提示：换题时不重建，读屏不会每题念一遍", async () => {
   const a = await open(); await a.practice(["single"]); a.start(); a.store.full = true;
   a.answerNow(true); const n = a.root.querySelector('[role="alert"]');
-  a.click("下一题"); a.answerNow(true); a.click("结束"); a.click("回到首页");
+  a.click("下一题"); a.answerNow(true); a.click("结束"); a.click("回到练习首页");
   assert.equal(a.root.querySelector('[role="alert"]'), n);
   assert.equal(a.root.firstChild, n);
 });
@@ -802,7 +857,7 @@ test("英文站：每道题、每张卡都能走完，屏幕上没有中文，�
   // 除了一张新卡，其他卡都设成今天到期，一轮走完整套自测卡
   const srs = Object.fromEntries(DATA_EN.cards.slice(1).map((c) => [c.id, card(NOON - MIN)]));
   a = await open({ lang: "en", store: record({ srs, settings: { newPerDay: 5, scope: ["c"] } }) });
-  a.click("Start review");
+  a.click("Start today's");
   const seen = new Set();
   while (a.button("Show answer")) { seen.add(a.answerNow(true).id); look(a); assert.ok(!a.text().includes("<br>")); a.click("Easy"); }
   assert.equal(seen.size, DATA_EN.cards.length);
@@ -820,10 +875,10 @@ test("换语言接着复习：中文站学的卡，英文站算学过，再换�
   const ids = new Set(DATA_EN.cards.map((c) => c.id));
   const only = (d) => { d.cards = d.cards.filter((c) => ids.has(c.id)); return d; }; // 原文新加、还没译的卡先不管
   const z = await open({ data: only, store: record({ settings: { newPerDay: 5, scope: ["c"] } }) });
-  z.click("开始复习"); const c = z.answerNow(false); z.click("重来");
+  z.click("开始今天的"); const c = z.answerNow(false); z.click("重来");
   const e = await open({ lang: "en", store: z.store });
-  assert.match(e.text(), /Today: 1 card to review and 4 new cards to learn/);
-  e.click("Start review");
+  assert.match(e.text(), /5 cards for today1 card is due for review and 4 are new\./);
+  e.click("Start today's");
   assert.equal(e.current().id, c.id); assert.notEqual(e.current().front, c.front);
   e.answerNow(true); e.click("Easy");
   assert.deepEqual((await open({ data: only, store: z.store })).due(), [0, 4]);
@@ -832,7 +887,7 @@ test("英文站没有的题：记录原样留着，不显示也不算数", async
   const wrong = { tries: 1, ok: 0, last: false, at: 1 }, due = card(NOON - MIN), gone = DATA_EN.questions[0].id;
   const a = await open({ lang: "en", data: (d) => { d.questions = d.questions.slice(1); return d; }, store: record({ q: { [gone]: wrong }, srs: { [gone]: due } }) });
   assert.match(a.text(), /On your mistake list: 0/);
-  a.click("Start review"); while (a.current().type) { a.answerNow(true); a.click(a.button("Next") ? "Next" : "Good"); }
+  a.click("Start today's"); while (a.current().type) { a.answerNow(true); a.click(a.button("Next") ? "Next" : "Good"); }
   a.answerNow(true); a.click("Good");
   assert.deepEqual([a.store.saved().q[gone], a.store.saved().srs[gone]], [wrong, due]);
 });

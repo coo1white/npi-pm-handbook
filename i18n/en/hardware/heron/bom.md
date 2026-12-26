@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/bom.md
-source_sha: 9573fdc13cc2
+source_sha: d4ca320dffd5
 ---
 
 # Heron BOM and cost sheet
@@ -45,8 +45,8 @@ A PCBA is a circuit board with its components mounted. A battery delivery was on
 |---|---|---|---|---|---|
 | Rev A | None | EVT (engineering verification) | Sealing ring cord diameter 1.50 mm, RMB 0.60 | Original design | 28.75 |
 | Rev B | ECN-001 | From DVT (design verification) on | Sealing ring cord diameter 1.60 mm, RMB 0.65 | 5/30 units failed the EVT leak test | 28.80 |
-| Rev C | ECN-002 | New parts of 2026-05-14 | Thicker screw bosses, torque 0.50 → 0.45 N·m | 3/15 cracked after the low-temperature drop test | 28.80 |
-| Rev D | ECN-004 | 2026-08-17 | Adhesive pad changed to a low-temperature type, RMB 0.35 → 0.42 | 3/200 came off at -20 °C | 28.94 |
+| Rev C | ECN-002 | New parts of 2026-05-14 | Thicker screw bosses, torque from 0.50 to 0.45 N·m | 3/15 cracked after the low-temperature drop test | 28.80 |
+| Rev D | ECN-004 | 2026-08-17 | Adhesive pad changed to a low-temperature type, from RMB 0.35 to 0.42 | 3/200 came off at -20 °C | 28.94 |
 
 - Rev B = 28.75 + (0.65 - 0.60) × 1 = RMB 28.80; Rev D = 28.80 + (0.42 - 0.35) × 2 = RMB 28.94.
 - ECN-003 only brought the mold back to the drawing, so the BOM did not get a new revision. See the [change records](ecn.md).

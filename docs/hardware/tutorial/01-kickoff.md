@@ -9,16 +9,18 @@ A 客户的设备工程师发来一份 ERS（Equipment Requirement Specification
 ## PM 要做的事
 
 1. **拆需求**：逐条读 ERS，每条标成「明确 / 模糊 / 缺失」。模糊和缺失的整理成 **Q&A 清单**发给客户确认。
-2. **定验收口径**：UPH 是按理论 CT 算，还是连续跑 4 小时实测？良率算不算来料不良？Cpk 抽多少样？**这些不在立项时写清楚，验收时一定吵。** 答案写进逐条回复表的「怎么验」一列。
-3. **内部立项会**：拉齐机构、电控、视觉、工艺、采购、品质。明确每个人的交付物和第一个节点。和客户的[启动会](../../english/kickoff-meeting.md)是另一场，也在第 1 周开。
-4. **建项目基础文件**：项目主计划（里程碑级）、[MIL](../../core/reference/templates/mil.md)（问题总清单）、联系人清单、RACI（每件事谁做、谁拍板、先问谁、事后告诉谁）、[周报模板](../../core/reference/templates/weekly-report.md)。
-5. **风险登记**：第一版风险登记册，至少包括技术风险（新工艺、精度极限）、交期风险（长交期物料）、商务风险（付款节点）。怎么写、怎么打分，借用[量产风险报告](../../core/how-to/mass-production-risk-report.md)里的步骤和评分表。
+2. **定验收口径**：UPH 是按理论 CT 算，还是连续跑 4 小时实测？良率算不算来料不良？Cpk 抽多少样？**这些不在立项时写清楚，验收时很容易吵。** 验收方案本来就是从需求规格来的，而且要在测试前先批准。[^urs] 答案写进逐条回复表的「怎么验」一列。
+3. **双方签字**：把 ERS 逐条回复和验收标准写上版本和日期，请客户和我方有权签字的人都签。最晚在冻结方案之前签完，没签完就不冻结。
+4. **内部立项会**：拉齐机构、电控、视觉、工艺、采购、品质。明确每个人的交付物和第一个节点。和客户的[启动会](../../english/kickoff-meeting.md)是另一场，也在第 1 周开。
+5. **建项目基础文件**：项目主计划（里程碑级）、[MIL](../../core/reference/templates/mil.md)（问题总清单）、联系人清单、RACI（每件事谁做、谁拍板、先问谁、事后告诉谁；拍板的只能有一个人[^raci]）、[周报模板](../../core/reference/templates/weekly-report.md)。
+6. **风险登记**：第一版风险登记册，至少包括技术风险（新工艺、精度极限）、交期风险（长交期物料）、商务风险（付款节点）。怎么写、怎么打分，借用[量产风险报告](../../core/how-to/mass-production-risk-report.md)里的步骤和评分表。
 
 ## 交付物
 
-- [ ] ERS 逐条回复（Compliance Matrix：每条写「满足 / 部分满足 / 不满足 + 说明 + 怎么验」），见[模板和填好的例子](../reference/templates/compliance-matrix.md)
+- [ ] ERS 逐条回复（Compliance Matrix：每条写「满足 / 部分满足 / 不满足 + 说明 + 怎么验」，并给每条编号、注明出自哪份文件[^matrix]），见[模板和填好的例子](../reference/templates/compliance-matrix.md)
 - [ ] Q&A 清单及客户回复，见[模板和填好的例子](../reference/templates/qa-list.md)
-- [ ] 验收标准草案（UPH、良率、Cpk、GR&R、OEE 的定义和测试方法）
+- [ ] 验收标准（UPH、良率、Cpk、GR&R、OEE 的定义和测试方法）
+- [ ] 双方在 ERS 逐条回复和验收标准上的签字，写明版本和日期
 - [ ] 项目主计划 v0.1（见[排项目进度计划](../../core/how-to/build-schedule.md)）
 - [ ] 项目组织与 RACI
 - [ ] 风险登记册 v0.1
@@ -31,8 +33,26 @@ A 客户的设备工程师发来一份 ERS（Equipment Requirement Specification
     - **来料公差没人管**：设备精度再高，来料超差也白搭。在 ERS 回复里写明「来料须符合图纸公差，超差件不计入良率」。
     - **忽略现场条件**：电压、气压、地面承重、洁净度、网络，海外工厂尤其要提前问。
 
+!!! note "哪些有出处，哪些是本手册的建议"
+    - 有出处的：验收方案以需求规格为基础、每件事只有一个人担责、需求逐条编号并注明来源，见页末脚注。
+    - 本手册的建议：「明确 / 模糊 / 缺失」的标法、谁签字、最晚什么时候签、立项会和基础文件的清单、第一版至少登记的三类风险、常见坑。
+    - UPH 600、4 小时、CT 5.1 s 是 Falcon 线（虚构项目）的合同值，换成你的合同。
+
 ## 自测
 
 1. ERS Compliance Matrix 每一行要写什么？
 2. 为什么立项时就要定 UPH 的测试方法？举一个不定会出什么问题。
 3. 风险登记册第一版至少包括哪三类风险？
+
+??? note "答案"
+    1. 满足、部分满足或不满足，加上说明、怎么验、编号、出自哪份文件。
+    2. 不定，验收时会吵。例如 CT 6 s 不等于实测 600：OEE 85% 时每小时只有约 510 件。
+    3. 技术、交期、商务。
+
+## 下一步
+
+把客户签过字的规格和 Q&A 清单交给工程，带进下一步：[2. 方案检讨与 DFM](02-design-review.md)。
+
+[^urs]: [Control.com：怎么做 FAT](https://control.com/technical-articles/how-to-perform-a-factory-acceptance-test/)：用户需求规格（URS）是 FAT 方案的基础；FAT 之前先写好并批准方案。本页的 ERS 起同样的作用。
+[^raci]: [PMI 博客：RACI（2026-07）](https://www.pmi.org/blog/stakeholder-management-raci)：做事的人（Responsible）可以有几个，担责的人（Accountable）每项任务只有一个。
+[^matrix]: NASA 系统工程手册[附录 D 的需求验证矩阵](https://www.nasa.gov/reference/appendix-d-requirements-verification-matrix)：每条「必须」都有唯一编号，并写明来自哪里。「满足 / 部分满足 / 不满足」是本手册的写法。

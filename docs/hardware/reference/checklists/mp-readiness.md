@@ -47,3 +47,12 @@
 
 - [ ] 驻场 / 远程支持计划已书面确认：谁、到哪天、夜班找谁
 - [ ] 售后响应时间已写进合同或邮件：多久回复、多久到场
+
+!!! note "哪些有出处，哪些是本手册的建议"
+    - 有出处的：**检查哪几个方面**。美国国防部的制造成熟度（MRL）也查过程能力、质量管理、制造人员、设施和物料[^mrl]，生产准备评审（PRR）还看工装和测试设备、人员培养和认证、流程文件、供应商和库存[^prr]。**安全装置要重测**：一家光栅厂的检查单要求每次开机、换班、换工装或改机器后都测[^safe]，英国对机械冲床要求每个工作时段开始后 4 小时内测，装模、调模动过防护装置之后也要测[^hse]。
+    - 本手册的建议：具体条目、过两次的做法、前 5 项停机原因、关键技能至少两人。条目不是从某份标准抄来的，客户有自己的检查表就用客户的。
+
+[^mrl]: [美国政府问责局 GAO-10-439](https://www.gao.gov/new.items/d10439.pdf) 表 2：制造成熟度的几条线。原本用于国防采购，这里只借它的分类。
+[^prr]: [AcqNotes：Production Readiness Review](https://acqnotes.com/acqNote/production-readiness-review)，国防采购的说明网站，不是官方原文。
+[^safe]: [Banner S4B 光栅每日检查单（Turck 网站）](https://www.turck.de/attachment/S4B_Daily_Checkout_230288_gb.pdf)。以你用的光栅的说明书为准。
+[^hse]: [英国 HSE INDG316](https://www.hse.gov.uk/pubns/indg316.pdf)，只管机械冲床和折弯机，不管液压机。

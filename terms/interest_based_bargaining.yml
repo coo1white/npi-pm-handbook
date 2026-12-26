@@ -1,0 +1,11 @@
+id: interest_based_bargaining
+label: Interest-based bargaining
+en: Interest-based bargaining
+zh: 基于利益的谈判
+also_en: [Interest-based negotiation, Principled negotiation]
+category: project
+status: official
+source: [pon]
+def_zh: 谈各自真正需要什么，不争立场
+def_en: Negotiation about what each side needs, not about the positions they take
+added: '2026-12-26'

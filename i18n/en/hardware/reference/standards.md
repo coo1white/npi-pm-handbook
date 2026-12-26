@@ -1,11 +1,13 @@
 ---
 source: hardware/reference/standards.md
-source_sha: 2cc6d43d7f49
+source_sha: 9286c4dbe856
 ---
 
 # Industry standards quick reference
 
 Standards often mentioned in the question bank and the handbook. This page lists only "what it is, which edition is current, and when you use it". For the actual clauses, read the official version.
+
+There are six tables by use: electronics assembly, protection against static electricity, quality systems, project management, machine safety, and data centers. In-house rules such as the line-stop rule are not standards; they follow after the tables.
 
 **First check which edition the contract names, then which edition is current.** After a new edition comes out, the customer's drawings and quality agreements often still name the old one, and acceptance follows the edition that is written down. If the contract only says "per IPC-A-610", with no revision or class, ask in writing before work starts, for example "IPC-A-610J, Class 2".
 
@@ -125,14 +127,15 @@ Rules like this are set by the factory or the customer themselves. **They are no
 
 **Also write down in advance how you count**: this handbook adds up only the same defect at the same station. If the customer wants to count for the whole line, or to include AOI false calls, agree on that separately. If this is not written, some people will say stop and others will say go on, with the same hour of data. For how to try the numbers first, see step 1 of [Handle an abnormality on the line](../how-to/handle-line-abnormality.md).
 
-**Agree in advance how to count, too**: are the 5 parts counted per station or for the whole line, and do different defects add up? For how to try the numbers on a high-output line first, see step 1 of [handling a line abnormality](../how-to/handle-line-abnormality.md).
-
 ## How to maintain this page { #maintain }
 
 - **Check the whole page every six months.** Change the check date at the top only after everything has been checked. If you update only one row in between, write that day's date in that cell and leave the date at the top alone.
 - Trust only the publisher's website or official store. Treat what forums, training companies and resale sites say only as a lead.
 - When an edition changes, update the edition, and also check that the "What it is" cell is still right. For example, when the control plan was split out of APQP, the table needed one more row.
-- The names in the first column are the reference names used by the question bank. **Do not change how they are written.** To use a newly added standard in a question, you must also add the same name to `STANDARDS` in `scripts/qb/build.py`.
+
+## Next step
+
+List the standards, editions and classes named in your contract, and go through the list with quality. If an edition is missing, ask the customer in writing today. For the machine safety standards, use the "Safety" items in the [technical design review checklist](checklists/tech-review.md) at the design review.
 
 [^ipcname]: [ANSI: IPC Becomes the Global Electronics Association](https://www.ansi.org/standards-news/member-updates/6-26-25-ipc-becomes-the-global-electronics-association)
 [^ipc]: Publisher's pages: [recently released standards](https://www.electronics.org/recently-released-ipc-standards-and-documents), [document revision table](https://www.electronics.org/ipc-document-revision-table) (includes J-STD-001, J-STD-020 and J-STD-033; J-STD-033 is marked "No Longer Maintained", which the table explains as no revision expected at this time; obsolete documents are marked "Obsolete" instead), [IPC-7095E table of contents](https://www.electronics.org/TOC/IPC-7095E_toc.pdf), [IPC-7525C table of contents](https://www.electronics.org/TOC/IPC-7525C_TOC.pdf), [IPC-6012 store page](https://shop.electronics.org/taxonomy/term/760), [A-620 store page](https://shop.electronics.org/taxonomy/term/605). Years are those of the English edition; the Chinese edition usually comes out a few months to almost two years later.

@@ -1,11 +1,11 @@
 ---
 source: index.md
-source_sha: ebee548185e8
+source_sha: 5b78fa81dcd4
 ---
 
-# Loopbook (English)
+# Yokoten (English)
 
-Loopbook is an open, free handbook for project managers (PMs) who take a new product from kickoff to stable delivery: step-by-step guides, templates, cases and workplace English. No account, no install.
+Yokoten is an open, free handbook for project managers (PMs) who take a new product from kickoff to stable delivery: step-by-step guides, templates, cases and workplace English. No account, no install.
 
 It is written mainly for:
 
@@ -35,7 +35,7 @@ To look up a term or an abbreviation, use the [Chinese–English glossary](core/
 
 ## Chinese and English
 
-The handbook is written in Chinese first, and Chinese is the source of truth. Every page, quiz question and flashcard is also in English. When a Chinese page changes, the English one can be out of date for a short time. If the two disagree, go by the [Chinese site](https://yokoten.app/).
+The handbook is written in Chinese first, and Chinese is the source of truth. Almost every page, quiz question and flashcard is also in English. When a Chinese page changes, the English one can be out of date for a short time. If the two disagree, go by the [Chinese site](https://yokoten.app/).
 
 ## How it is built
 

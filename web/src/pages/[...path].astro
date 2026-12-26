@@ -1,0 +1,13 @@
+---
+// 每个原有页面，网址和原来一样，只有中文首页从 / 搬到 /zh/（/ 现在是英文首页）；版式在 components/Doc.astro
+import { site, type Lang } from '../lib/data';
+import Home from '../components/Home.astro'; import Doc from '../components/Doc.astro'; import Scene from '../components/Scene.astro';
+export function getStaticPaths() {
+  return (['zh', 'en'] as Lang[]).flatMap((lang) => Object.values<any>(site[lang].pages).filter((p) => !(lang === 'zh' && p.src === 'en.md'))
+    .map((p) => ({ params: { path: p.url.replace(/^\/|\/$/g, '') || undefined }, props: { lang, id: p.src } })))
+    .concat([{ params: { path: 'en' }, props: { lang: 'en', id: 'index.md' } }] as any);
+}
+const { lang, id } = Astro.props as { lang: Lang; id: string };
+const p = site[lang].pages[id];
+---
+{id === 'index.md' ? <Home lang={lang} /> : p.scene ? <Scene lang={lang} p={p} /> : <Doc lang={lang} p={p} />}

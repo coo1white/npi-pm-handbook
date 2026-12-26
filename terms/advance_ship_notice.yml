@@ -1,0 +1,14 @@
+id: advance_ship_notice
+label: ASN
+en: Advance ship notice
+abbr: ASN
+zh: 发货通知
+also_en: [Advance shipping notice, Advanced shipping notice]
+also_zh: [提前装运通知]
+category: supply
+status: common
+source: [cscmp, adient_sc]
+source_zh: [kongsberg_zh]
+def_zh: 货到之前发给客户的电子通知，写明车上有什么、多少
+def_en: An electronic message sent before the goods arrive that tells the customer what is in the shipment
+added: '2026-12-26'

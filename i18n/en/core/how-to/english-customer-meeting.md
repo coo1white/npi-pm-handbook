@@ -1,6 +1,6 @@
 ---
 source: core/how-to/english-customer-meeting.md
-source_sha: 231b975c8e56
+source_sha: 2f570decb861
 ---
 
 # Run a customer meeting in English
@@ -11,7 +11,7 @@ For a full list of phrases, see [English phrases for customer communication](../
 
 ## Before the meeting
 
-1. **Send the agenda** one day ahead. Include the time (with the time zone), the attendees, each topic and how long it takes, and anything the customer needs to decide. First find out **who has the authority to approve it**, and ask that person to join.
+1. **Send the agenda** one day ahead. Include the time (with the time zone), the attendees, each topic and how long it takes, and anything the customer needs to decide[^agenda]. First find out **who has the authority to approve it**, and ask that person to join.
 2. **Prepare a one-page status (one-pager)**: schedule, top 3 issues, and what support you need from the customer. Lead with data and charts, and keep the text short. You can also use the [weekly report](../reference/templates/weekly-report.md) as it is.
 3. **Expect the hard questions.** What is the customer most likely to ask? Prepare answers and data in advance. For questions you cannot answer, decide beforehand how to say "I'll confirm after the meeting".
 
@@ -49,7 +49,7 @@ An action item counts only when **its owner says "yes" personally, in the meetin
 | You asked once and still don't understand | Ask them to type it, above all numbers, dates and model numbers | *Could you type that in the chat, please? I want to get it right.* |
 | You more or less understood | Repeat it in your own words and let them say whether it is right | *Just to make sure I understand, you'd like us to … Is that correct?* |
 | Several people talk at once | Call names to set the order, and remember to come back to the ones who waited | *Sorry, can we go one at a time? Dana first, then Ken.* |
-| The customer says nothing | Wait about 5 seconds first (a rule of thumb), then call a name and ask one specific question. Do not ask *Any questions?* | *Dana, are you OK with starting SAT on August 13?* |
+| The customer says nothing | Wait about 5 seconds first (in classroom research, students' answers clearly improved when the wait was 3 seconds or more[^wait]; allow a little more for people speaking a foreign language), then call a name and ask one specific question. Do not ask *Any questions?* | *Dana, are you OK with starting SAT on August 13?* |
 | Still no answer | Ask when they can answer, and say out loud that this is not decided yet | *No problem. When can you let us know? I'll keep it as an open item for now.* |
 
 ## After the meeting
@@ -75,6 +75,11 @@ An action item counts only when **its owner says "yes" personally, in the meetin
 - **Bad news comes with a plan**: as soon as you have stated the problem, give the action and the new date.
 - **The customer uses wrong data in front of everyone**: in the meeting, first show that you take the concern seriously. Do not argue about who is right, and do not give a number you have not checked. Only say when you will have the result: *Thanks for raising this. Let me go through the numbers with you right after this meeting. I'll send everyone the confirmed data by 5 pm today, your time.* After the meeting, first check the numbers with that person alone. The same day, send the checked data to **everyone who was in the meeting**. State which version counts, and do not name who used the wrong one. If your own numbers were wrong, say so. If the customer is about to make a decision based on that number, ask them to wait until it is checked.
 
+!!! note "What has a source, and what is this handbook's advice"
+    - With a source: sending the agenda first, giving each item a time, stating who decides, and waiting a few seconds after a question. See the footnotes. The research on waiting was done in classrooms, not in customer meetings.
+    - This handbook's advice: how to split the 30 minutes, minutes within 2 hours, the two kinds of items when nobody replies, and what to say when nobody speaks or someone uses wrong data.
+    - The Falcon line example is fictional, and this handbook wrote the English sample sentences.
+
 ## Check yourself
 
 1. In tomorrow's meeting, you need the customer to approve some money. What do you find out before the meeting? What goes into the agenda?
@@ -83,7 +88,22 @@ An action item counts only when **its owner says "yes" personally, in the meetin
 4. The minutes have two items: Ken agreed in the meeting to send a document on Monday, and the customer adds a booster valve for RMB 8,000. Nobody replied to the minutes, and the deadline for corrections has passed. Which item can you act on, and which one can you not?
 5. In front of their boss, the customer uses an old report to say that your yield is poor. What do you say in the meeting? What do you send afterward, and to whom?
 
-??? note "Answers to questions 2 and 4"
+??? note "Answers"
+    Question 1: find out who has the authority to approve the money, and ask them to join. In the agenda, give it its own line: who decides what, with the amount and the change number.
+
     Question 2: no. The owner has to agree personally. If Ken is there, ask right away: *Ken, you'll send the document by 5 pm on Monday. Is that right?* If Ken is not, confirm it with Ken separately after the meeting.
 
+    Question 3: *Let me check with the team and get back to you by noon tomorrow, your time.* Give the time of your answer, not the date they want.
+
     Question 4: you can act on Ken's document. The booster valve costs money, and no reply does not count as agreement: do not order it yet, keep working to the current version, and keep chasing the written reply.
+
+    Question 5: take the concern seriously, do not argue, and say only when you will have the result. Check the numbers with the customer alone after the meeting. The same day, send them to everyone who was there, and say which version counts.
+
+## Next step
+
+Write the agenda email for your next meeting. Put the decision you need in the subject line, and send it one day ahead.
+
+- After the meeting: [meeting minutes template](../reference/templates/meeting-minutes.md)
+
+[^agenda]: [University of Minnesota Extension: Planning an effective meeting agenda](https://extension.umn.edu/leadership-development/planning-effective-meeting-agenda): send the agenda before the meeting, give each item a realistic time slot, and work out who makes each decision and how. It does not say how many days ahead.
+[^wait]: [Kent State University: Wait Time](https://www.kent.edu/ctl/wait-time-making-space-authentic-learning), citing research by Mary Budd Rowe: when teachers waited 3 seconds or more after a question, students' answers and attitudes changed clearly, usually for the better.

@@ -1,0 +1,17 @@
+{
+ "id": "material-zones", "kind": "timeline", "mark": "general",
+ "today": {"zh": "今天", "en": "Today"}, "later": {"zh": "以后", "en": "Later"},
+ "zones": [
+  {"number": 1, "name": {"zh": "正式订单", "en": "Firm order"}},
+  {"number": 2, "name": {"zh": "书面授权", "en": "Written authorization"}},
+  {"number": 3, "name": {"zh": "只有预测", "en": "Forecast only"}}],
+ "rows": [
+  {"label": {"zh": "可以买什么", "en": "What you may buy"}, "cells": [
+   {"zh": "订单要用的", "en": "What the order needs"}, {"zh": "只买写明的料、数量和期限", "en": "Only the parts, quantity and period it names"}, {"zh": "先不买", "en": "Nothing yet"}]},
+  {"label": {"zh": "需求降了，通常谁出钱", "en": "Who usually pays if demand drops"}, "cells": [
+   {"zh": "客户", "en": "The customer"}, {"zh": "客户，以授权的范围为限", "en": "The customer, up to what they authorized"}, {"zh": "你们公司", "en": "Your company"}]}],
+ "reach": {"to": 3, "name": {"zh": "一种料的交期，伸到了第 3 段", "en": "The lead time of one part, reaching into zone 3"}, "namePhone": {"zh": ["一种料的", "交期伸到", "第 3 段"], "en": ["The lead", "time of", "one part,", "into zone 3"]}},
+ "alt": {
+  "zh": "一条时间线，从今天往后切成三段。1 正式订单：可以买订单要用的；需求降了，通常客户出钱。2 书面授权：只买写明的料、数量和期限；客户出钱，以授权的范围为限。3 只有预测：先不买；买了，通常你们公司出钱。上面有一条蓝线，是一种料的交期，从今天一直伸到第 3 段。",
+  "en": "One time line from today into the future, cut into three zones. 1 Firm order: you may buy what the order needs; if demand drops, the customer usually pays. 2 Written authorization: only the parts, quantity and period it names; the customer pays, up to what they authorized. 3 Forecast only: buy nothing yet; if you do, your company usually pays. A blue line above shows the lead time of one part. It starts today and reaches into zone 3."}
+}

@@ -1,0 +1,12 @@
+id: dock_appointment
+label: Dock appointment
+en: Dock appointment
+zh: 卸货时段
+also_zh: [码头预约]
+category: supply
+status: common
+source: [ibm_dock]
+source_zh: [item_dock_zh]
+def_zh: 和仓库约好的一段时间，车在收货码头装卸货
+def_en: A booked time at a warehouse dock for a truck to load or unload
+added: '2026-12-26'

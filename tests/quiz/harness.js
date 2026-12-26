@@ -1,6 +1,6 @@
 "use strict";
 /* 在 jsdom 里打开构建出来的做题页，执行真实的 quiz.js、questions.json 和 ts-fsrs，再像读者一样点按钮。
-   只有四样是假的：时钟、随机数、localStorage（可以模拟写满、禁用、两个标签页共用）、confirm / alert。 */
+   假的只有：时钟、随机数、localStorage（可以模拟写满、禁用、两个标签页共用）、confirm / alert，还有网络（fetch 和加载脚本都直接读构建出来的文件）。 */
 process.env.TZ = "Asia/Shanghai"; // 固定时区，跨午夜的用例在哪台机器上跑都一样
 const fs = require("node:fs");
 const path = require("node:path");
@@ -107,6 +107,7 @@ async function open(opts) {
     b.click();
     if (errors.length) throw errors[0];
   };
+  app.at = () => app.root.querySelector("#qz-pos").textContent; // 第几题 / 一共几题
   // 用键盘按：焦点先在按钮上。按完看焦点落在哪
   app.press = (label) => { const b = typeof label === "string" ? app.button(label) : label; b.focus(); app.click(b); return d.activeElement; };
   app.current = () => {
@@ -149,7 +150,14 @@ async function open(opts) {
   app.exportText = () => { app.click("导出记录"); return new Promise((ok) => {
     const r = new w.FileReader(); r.onload = () => ok(r.result); r.readAsText(app.blob); }); };
   app.shown = () => d.dispatchEvent(new w.Event("visibilitychange"));
-  app.due = () => { const m = /复习 (\d+) 张到期的，学 (\d+) 张新的/.exec(app.text()); return m ? [+m[1], +m[2]] : [0, 0]; };
+  // [到期的, 新的]。数字在 data-* 上，读者看到的是大标题、下面那句和按钮，几处要对得上（只用在中文站）
+  app.due = () => {
+    const t = app.root.querySelector(".qz-today"), due = +t.dataset.due, fresh = +t.dataset.new, n = due + fresh, seen = t.textContent;
+    const want = !n ? ["今天练完了"] : ["今天练 " + n + " 题", "开始今天的 " + n + " 题",
+      !due ? "今天都是新的" : due + " 题到了该复习的时间" + (fresh ? "，" + fresh + " 题是新的。" : "。")];
+    want.forEach((s) => { if (!seen.includes(s)) throw new Error("首页写的和 data-due / data-new 对不上，没有「" + s + "」：" + seen); });
+    return [due, fresh];
+  };
   return app;
 }
 

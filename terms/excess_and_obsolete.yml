@@ -1,0 +1,11 @@
+id: excess_and_obsolete
+label: E&O
+en: Excess and obsolete
+abbr: E&O
+zh: 多余料和呆滞料
+category: supply
+status: common
+source: [elisa_ncnr]
+def_zh: 多余料：还能用，但超过已授权的需求；呆滞料：现在和计划中的生产都用不上
+def_en: 'Excess: usable parts above authorized demand. Obsolete: parts that no current or planned build can use'
+added: '2026-12-26'

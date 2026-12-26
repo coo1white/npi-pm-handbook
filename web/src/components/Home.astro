@@ -1,0 +1,14 @@
+---
+// 首页，从上到下四样：问一句；九章的图；现在遇到什么；附录
+import Shell from './Shell.astro'; import Hero from './Hero.astro'; import Ask from './Ask.astro'; import Title from './Title.astro'; import Path from './Path.astro'; import Situation from './Situation.astro';
+import { homeUrl, L, situations, type Lang } from '../lib/data'; import { BESIDE } from '../lib/view';
+import { NAME } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const S = situations(lang).filter((s: any) => !s.off), alt = homeUrl(lang === 'zh' ? 'en' : 'zh');
+---
+<Shell lang={lang} home title={`${NAME}${L(lang, '：项目经理的开源手册', ': an open handbook for project managers')}`} desc={L(lang, '硬件制造项目经理的开源手册。问一句，或者挑你卡住的情况。免费，不用注册。', 'An open handbook for hardware manufacturing project managers. Ask, or pick where you are stuck. Free, no account.')} path={homeUrl(lang)} alt={alt}>
+  <section class="band first"><Hero pill={L(lang, '免费，不用注册', 'Free, no account')} h={L(lang, '你现在卡在哪？', 'Where are you stuck?')} em={L(lang, '卡在哪', 'stuck')} sub={L(lang, '硬件制造项目经理的开源手册', 'An open handbook for project managers in hardware manufacturing')}><Ask lang={lang} /></Hero></section>
+  <section class="band"><h2><Title t={L(lang, '一个项目，九章', 'One project, nine chapters')} em={L(lang, '九章', 'nine chapters')} /></h2><Path lang={lang} /></section>
+  {S.length > 0 && <section class="band"><h2><Title t={L(lang, '现在遇到什么', 'What is happening now')} em={L(lang, '现在', 'now')} /></h2><div class="now">{S.map((s: any, n: number) => <Situation lang={lang} s={s} open={!n} />)}</div></section>}
+  <section class="band"><h2><Title t={L(lang, '附录', 'Appendix')} em={L(lang, '附录', 'Appendix')} /></h2><ul class="appendix">{BESIDE(lang).map((x) => <li><a href={x.u}><b>{x.t}</b><small>{x.d}</small></a></li>)}</ul></section>
+</Shell>

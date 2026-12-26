@@ -1,0 +1,13 @@
+---
+import Shell from './Shell.astro'; import Head from './Head.astro'; import Toc from './Toc.astro'; import SceneBody from './SceneBody.astro'; import PrevNext from './PrevNext.astro';
+import { L, RV, REVISING, chapter, ready, chapterUrl, tagOf, type Lang } from '../lib/data'; import { altOf, sceneSteps } from '../lib/view'; import { mdUrl } from '../lib/agent';
+const { lang, p } = Astro.props as { lang: Lang; p: any };
+const isReady = ready(lang, p.src), steps = sceneSteps(lang).filter((x) => x.id !== 'more' || p.scene.more.some((id: string) => ready(lang, id)));
+const t = tagOf.get(p.src)!, ch = chapter(t.chapter)!, c = p.scene[lang];
+---
+<Shell lang={lang} title={c.title} desc={c.first} path={p.url} alt={altOf(lang, p.src)} now={t.chapter} sec="chapters" id={p.src} md={mdUrl(p)} say menu>
+  <div class="cols">
+    <div class="mid"><div class="page-tools"><Toc fold toc={steps} label={L(lang, '这一页', 'On this page')} /></div><Head lang={lang} up={[chapterUrl(lang, ch.id), L(lang, ch.zh, ch.en)]} h={c.title} quote={c.line} by={c.who} chips={[L(lang, '场景练习', 'Practice scene'), L(lang, '约 5 分钟', 'About 5 minutes')]} mark={{ state: 0, t: RV(lang)[0] }} />{!isReady && <p class="revising">{REVISING(lang)}</p>}<SceneBody lang={lang} s={p.scene} find={isReady} /><PrevNext lang={lang} t={t} /></div>
+    <aside class="rail"><Toc toc={steps} label={L(lang, '这一页', 'On this page')} /></aside>
+  </div>
+</Shell>

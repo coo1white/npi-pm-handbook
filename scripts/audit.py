@@ -59,6 +59,9 @@ ODD = re.compile(f"[{''.join(SAME)}]")
 # 不是在说哪家公司：网页技术里的固定写法，依赖清单里的哈希（随机字母，短词会撞上）。哈希按真实长度删，紧跟在后面的词还要查
 TECH = re.compile(r"-apple-system|apple-touch-icon|apple-mobile-web-app|sha(?:256-[a-zA-Z0-9+/]{43}=|384-[a-zA-Z0-9+/]{64}|512-[a-zA-Z0-9+/]{86}==)")
 TAG = re.compile(r"<!--(?:(?!-->)[^<])*-->|</?([a-zA-Z][a-zA-Z0-9]*)(?![a-zA-Z0-9])[^<>]*>")
+# 只有这一个文件的 "life" 一栏例外：问答框靠它认出手册不写的生活话题（比如手机怎么用），直说手册没写，里面免不了有日常说的产品名。
+# 它不是在说哪家客户，也不显示在页面上。只认单独成一条的公开词；写进句子、写在别的栏、私有词，照样报
+LIFE_WORDS = "web/src/config/scope-words.json"
 BLOCK = {"br": " ", **dict.fromkeys("td th tr li dt dd p div h1 h2 h3 h4 h5 h6".split(), "|")}  # 读者看到换行或另起一格的标签，前后的字不粘在一起
 CONFLICT = re.compile(r"^(?:<{7}(?=\s|$)|>{7}(?=\s|$)|\|{7} )", re.M)  # git 总写在行首，后面是空格或换行。竖线那行是 diff3 样式才有的，要求带空格：光有竖线可能是空表格
 BASE64 = re.compile(r"(?<![A-Za-z0-9+/_-])[A-Za-z0-9+/_-]{40,}(?:\r?\n[ \t]*[A-Za-z0-9+/_-]{4,})*={0,2}")
@@ -572,6 +575,9 @@ def main() -> int:
         elif text is None:
             problem("读不了", f"{safe(name)}: 读不了，或不是 UTF-8 文本，查不了内容 → 转成 UTF-8，或不要放进仓库")
         else:
+            if name == LIFE_WORDS:
+                before, life, words = text.partition('"life"')
+                text = before + life + re.sub(r'"([^"\n]*)"', lambda m: '""' if m[1] in public else m[0], words)
             # 公开词表自己当然有公开词，但不能写进私有词
             scan(text, f"{safe(name)}:{{n}}: ", private_pats if path == PUBLIC_FILE else pats)
 

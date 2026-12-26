@@ -61,6 +61,13 @@ class Links(Sandbox):
     def test_other_site(self):
         self.broken("[x](../../docs/index.md)", page="i18n/en/p.md", expect="跑出了")
 
+    def test_scenes_of_the_new_site(self):
+        """场景练习的文字在 web/ 里，正文链接写成 scenes/名字.md；名字写错照样算断链。"""
+        self.base = {**self.base, "web/src/content/scenes/no-reply.json": "{}"}
+        self.good("[x](../scenes/no-reply.md)", "[x](../scenes/no-reply.md#say)")
+        self.good("[x](scenes/no-reply.md)", page="i18n/en/p.md")
+        self.broken("[x](../scenes/no-replay.md)", "[x](scenes/no-reply.md)")
+
     def test_planned_pages(self):
         self.ok({"docs/a/page.md": "[x](todo.md)"}, "待内容补齐")
         self.broken("[x](old.md)", "[x](old2.md)")

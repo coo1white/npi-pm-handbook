@@ -1,11 +1,11 @@
 ---
 source: english/common-mistakes.md
-source_sha: 362a4b2a590b
+source_sha: 99145383200b
 ---
 
 # Common mistakes
 
-The "Common mistakes" from every situation page, grouped by type. Each one links back to its situation page. Mistakes from new situations are added here too. See which type has the most entries, and practice that type first.
+Cover the second column, correct the sentence yourself, and then look. Practice three sentences a day from the type you get wrong most often. The mistakes come from the situation pages. They are grouped by type here, and each one links back to its page.
 
 To look up "how do I say this to a customer?", use the [word table for talking to customers](customer-word-table.md), which is sorted by situation. The words in that table are not repeated here.
 

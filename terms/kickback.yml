@@ -1,0 +1,11 @@
+id: kickback
+label: Kickback
+en: Kickback
+zh: 回扣
+category: supply
+status: official
+source: [far_kickback]
+source_zh: [oracle_zh]
+def_zh: 为了不正当地换取或酬谢优待，给钱、礼物或别的好处
+def_en: Money, a gift or another benefit given to improperly get or reward favorable treatment
+added: '2026-12-26'

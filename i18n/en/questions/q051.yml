@@ -1,5 +1,5 @@
 id: q051
-source_sha: 0c03a6aba52e
+source_sha: 8ffb5f6e72e8
 source_answer: [B]
 stem: >-
   You run the FAT for a machine in your own factory, and the customer comes to accept it. Which approach best prevents
@@ -16,6 +16,6 @@ explanation: >-
   most likely drop on site. If the real material has not arrived, you can run UPH on them first, but yield must be run
   later on real material. C is wrong because it takes out the parts close to the tolerance limits, which will certainly
   come up on site. Run every part that is within tolerance, and list separately only those that are out of tolerance. D
-  leaves the metrics most likely to fail for the site, where solving a problem costs 5 to 10 times as much as in the
-  factory (a rule of thumb).
+  leaves the metrics most likely to fail for the site, where fixing the same problem also costs you travel, shipped parts
+  and line stops.
 followup: One metric in the contract cannot be tested in your factory. What do you agree with the customer?

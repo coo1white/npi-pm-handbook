@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/06-ramp.md
-source_sha: 2b17201d6930
+source_sha: 70b5a05fd7a5
 ---
 
 # 6. Mass-production ramp-up
@@ -15,9 +15,10 @@ The ramp-up plan: 300 UPH (units per hour) in week 1 (project week 17), +100 eac
 
 1. **Use OEE to break down the losses**: OEE = availability × performance × quality. First find which factor is lowest, then break it down into specific causes of downtime. See the [metrics quick reference](../reference/metrics.md).
 2. **Push on the top 5 downtime causes**: each downtime cause has an owner, an action and a verification date. Check every week whether the top 5 have changed.
-3. **Push on yield**: do a FACA (failure analysis and corrective action) on the top three items of the NG (no good) Pareto. After the action is in place, follow at least three days of data to confirm it works.
-4. **Standardize**: write the tuned parameters, changeover steps and routine check items into the SOP (standard operating procedure) and the routine check sheet, and hand them to the customer. See [Write an SOP (work instruction)](../how-to/write-sop.md).
-5. **Pass the "full output" gate**: this time, compare with the contract targets. Update the [mass-production risk report](../../core/how-to/mass-production-risk-report.md) you wrote before mass production started, and assess the residual risks again (single points of failure, wear-part life, reliance on key people). Then go through the [mass-production readiness checklist](../reference/checklists/mp-readiness.md) again. Items marked "full output" must now be ticked too. Write anything still missing into the report; before you leave the site, every item must be ticked.
+3. **Push on yield**: do a FACA (failure analysis and corrective action) on the top three items of the NG (no good) Pareto: find the root cause and choose an action.
+4. **Raise a change request before an action goes in**: if an action from step 2 or 3 changes the equipment, the material or a parameter that is already fixed, raise a [change request](../../core/how-to/change-control.md) first, however small the change is. Ask the customer in writing whether they have to approve it. If they do, wait for their written approval before you switch, and write down the serial number from which the new version is used. Once any action is in place, follow at least three days of data to confirm it works.
+5. **Standardize**: write the tuned parameters, changeover steps and routine check items into the SOP (standard operating procedure) and the routine check sheet, and hand them to the customer. See [Write an SOP (work instruction)](../how-to/write-sop.md).
+6. **Pass the "full output" gate**: this time, compare with the contract targets. Update the [mass-production risk report](../../core/how-to/mass-production-risk-report.md) you wrote before mass production started, and assess the residual risks again (single points of failure, wear-part life, reliance on key people). Then go through the [mass-production readiness checklist](../reference/checklists/mp-readiness.md) again. Items marked "full output" must now be ticked too. Write anything still missing into the report; before you leave the site, every item must be ticked.
 
 ### When changeovers take too long, use SMED {#smed}
 
@@ -33,11 +34,13 @@ The Falcon line runs only one model, so it has no changeovers. But you can break
 
 - [ ] Top 5 downtime list, updated every week
 - [ ] OEE data for one full week, with downtime records signed by both sides (OEE was not tested at SAT (site acceptance test); it was left for this step)
+- [ ] A change request for each action that needs one, with the customer's written reply
 - [ ] Final SOPs and routine check sheets; assessment records for the customer's technicians
 - [ ] Mass-production risk report, signed by the decision maker
 
 ## How the Falcon line handled it
 
+- Changes: the anti-stacking guide, the two glue syringes and the new holding time and pressure below each started with a change request. The line switched at a set serial number, after customer A had agreed in writing.
 - Jams: an anti-stacking guide was added to the vibratory bowl track. Jams went down from 12 per shift to 2. Dispensing was changed to two glue syringes that switch over, and the stop for a glue change went down from 3 minutes to 30 seconds.
 - Yield: most of the remaining NG was glue squeezing out after pressure holding. A DOE (design of experiments) tuned the holding time and pressure, and yield reached 99.2%. For how a DOE goes from raw data to a conclusion, see the [2×2 example](../reference/worked-examples.md#doe-2x2). For the way of thinking behind this, see the case [Yield stuck at 92%](../cases/yield-stuck-at-92.md).
 - In week 5 the line reached 610 UPH (good parts), with OEE at 86% (610 ÷ 706) for a full week.
@@ -48,5 +51,15 @@ The Falcon line runs only one model, so it has no changeovers. But you can break
 2. After an action is in place, why follow at least three days of data?
 3. What three kinds of residual risk does a mass-production risk report focus on?
 4. A changeover stops the line for 40 minutes. Which three SMED steps shorten it? Which step is "assemble and adjust the fixture off the line first"?
+
+??? note "Answers"
+    1. Availability, performance and quality. Look at the lowest one first.
+    2. To confirm with data that the action really works, and that it was not one lucky day.
+    3. Single points of failure, wear-part life, and dependence on key people.
+    4. Separate, convert, simplify. It is step 2, convert: work done during the stop moves to the time when the line is running.
+
+## Next step
+
+After one full week on target, ask the decision maker to sign off full production, and agree with the customer on the day your on-site team leaves. Then read [7. Close-out and review](07-closeout.md).
 
 [^smed]: For the definitions of internal and external work and the order of the three steps, see [Lean Production: SMED](https://leanproduction.com/smed). Viewed 2026-12-22.

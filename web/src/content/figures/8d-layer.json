@@ -1,0 +1,20 @@
+{
+ "id": "8d-layer", "kind": "stratification", "mark": "made-up",
+ "numbers": {"checked": 6300, "lot": 2000, "last": 300, "bad": 40, "group": 40, "rest": 1880},
+ "top": 40,
+ "panels": [
+  {"title": {"zh": "按批次分", "en": "By lot"}, "unit": {"zh": ["不良件数，共查 {checked} 件"], "en": ["Bad parts, {checked} checked"]}, "bars": [
+   {"name": "L0903", "count": 40, "of": 2000, "note": {"zh": "查 {of}", "en": "of {of}"}},
+   {"name": "L0904", "count": 0, "of": 2000, "note": {"zh": "查 {of}", "en": "of {of}"}},
+   {"name": "L0905", "count": 0, "of": 2000, "note": {"zh": "查 {of}", "en": "of {of}"}},
+   {"name": "L0907", "count": 0, "of": 300, "note": {"zh": "查 {of}", "en": "of {of}"}}]},
+  {"title": {"zh": "再按序列号分", "en": "Then by serial number"}, "unit": {"zh": ["L0903 的不良件数，每 {group} 件一组；", "其余 {rest} 件也是 0"], "en": ["Bad parts in L0903, in groups of {group};", "the other {rest} are also 0"]}, "bars": [
+   {"name": "0253–0292", "count": 0, "note": {"zh": "前 {group} 件", "en": "{group} before"}},
+   {"name": "0293–0332", "count": 40, "note": {"zh": "这 {group} 件", "en": "these {group}"}},
+   {"name": "0333–0372", "count": 0, "note": {"zh": "后 {group} 件", "en": "{group} after"}}]}
+ ],
+ "alt": {
+  "zh": "层别法，两张柱图，是同样的 {bad} 件不良。第一张按批次分，共查 {checked} 件：L0903 查 {lot} 件，{bad} 件不良；L0904、L0905 各查 {lot} 件，L0907 查 {last} 件，都是 0。第二张再把 L0903 按序列号分，每 {group} 件一组：0293–0332 这 {group} 件全是不良，前 {group} 件（0253–0292）和后 {group} 件（0333–0372）都是 0，其余 {rest} 件也是 0。",
+  "en": "Stratification in two bar charts of the same {bad} bad parts. The first is by lot, {checked} checked: L0903 has {bad} of {lot}; L0904 and L0905 have 0 of {lot} each, and L0907 has 0 of {last}. The second splits L0903 by serial number, in groups of {group}: all {group} parts from 0293 to 0332 are bad, the {group} before (0253–0292) and the {group} after (0333–0372) have 0, and the other {rest} are also 0."
+ }
+}

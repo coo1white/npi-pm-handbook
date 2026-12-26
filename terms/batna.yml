@@ -1,0 +1,13 @@
+id: batna
+label: BATNA
+en: Best alternative to a negotiated agreement
+abbr: BATNA
+zh: 谈判协议最佳替代方案
+also_zh: [最佳替代方案]
+category: project
+status: official
+source: [cips, pon]
+source_zh: [batna_zh]
+def_zh: 谈不成时，你手上最好的另一条路
+def_en: The best thing you can do if the talks end with no deal
+added: '2026-12-26'

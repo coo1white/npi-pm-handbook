@@ -66,5 +66,18 @@
 3. 撤场标准至少包括哪几项？谁签字？
 4. 为什么要「让本地人先上」，驻场人员在旁边看？
 
+??? note "答案"
+    1. 人、证、货、场、后方。
+    2. 当天书面告知客户，不口头答应：用条件差异确认单，写约定是多少、实测是多少、影响什么。
+    3. 指标连续几天达标，且报警由本地人处理；A 类问题全关；每班有人会；当地语言的文件；备件；远程支持。标准和客户一起定，双方签字。
+    4. 人走以后要靠他们自己处理。只看过、没独立做过，撤场后第一周就会出问题。
+
+## 下一步
+
+下次出发前，把「人、证、货、场、后方」五行抄下来，每行写一个负责人和一个日期。
+
+- 每天怎么报：[现场日报模板](../reference/templates/site-daily-report.md)
+- 撤场时交什么：[移交清单](../../core/reference/templates/handover-list.md)
+
 [^permit]: 以越南为例：第 393/2026/ND-CP 号法令 2026-12-05 生效，取代 2025 年的第 219 号法令。管理人员、专家和技术工人一个自然年内累计工作不超过 90 天的，不用办工作许可，但用人方要在开工前至少 3 个工作日通知主管部门；在当地形成雇佣、领工资关系的仍要办。见 [Baker McKenzie 的说明](https://www.bakermckenzie.com/en/insight/publications/2026/11/vietnam-new-decree-on-foreign-employees)和[法令英译本](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html)（查看于 2026-12-22）。签证是另一件事，要分开确认。法规会变，以出发时的规定为准。
 [^ot]: 以越南为例：加班要本人同意，每天不超过正常工时的 50%，每月不超过 40 小时，每年不超过 200 小时；出口电子产品制造等行业和特定情形可以到每年 300 小时。见越南公报 2026 年 2 月刊登的[《劳动法》第 107 条](https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf)和[越南政府网 2026 年 9 月的答疑](https://baochinhphu.vn/xac-dinh-so-gio-lam-them-vuot-quy-dinh-102260828111110724.htm)（越南文，查看于 2026-12-22）。每月 60 小时是疫情期间的临时放宽（2022 年第 17/2022/UBTVQH15 号决议），从 2023-01-01 起已经失效，见[第 80/2023/QH15 号决议](https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Resolution-80-2023-QH15-continuation-implementation-certain-covid-19-management-policies-561318.aspx)第 4 条第 2 款和附录（查看于 2026-12-22）。排计划按 40 小时；客户说能做 60 小时的，请客户 HR 书面写明现行的法律依据，拿不到就按 40 小时。客户厂规可能更严，按更严的来。

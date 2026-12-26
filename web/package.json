@@ -1,0 +1,23 @@
+{
+  "name": "handbook-site",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "read": "${PYTHON:-python3} read/read.py",
+    "tokens": "node design/tokens.mjs",
+    "speech": "node speech/get.mjs",
+    "build": "npm run read && npm run speech && npm run tokens && astro build && pagefind --site dist",
+    "check": "node check/all.mjs",
+    "dev": "npm run read && npm run speech && npm run tokens && astro dev"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "cheerio": "1.2.0",
+    "pagefind": "1.6.0"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/plan-spare-parts.md
-source_sha: 5ef7781e3f20
+source_sha: 374a18a39688
 ---
 
 # Decide how many spare parts and wear parts to stock
@@ -45,8 +45,8 @@ Order when the stock (including what is ordered but not yet here) falls to the r
 
 | Part | In use | Life | Usage per day | Usage in 14 days | Reorder point |
 |---|---|---|---|---|---|
-| Screwdriver bit | 4 lines × 2 = 8 | 20,000 screws | 8 × 12,000 ÷ 20,000 = 4.8 | 67.2 | 67.2 × 1.2 → **81** |
-| Dispensing needle | 4 lines × 1 = 4 | 8,000 parts | 4 × 12,000 ÷ 8,000 = 6 | 84 | 84 × 1.2 → **101** |
+| Screwdriver bit | 4 lines × 2 = 8 | 20,000 screws | 8 × 12,000 ÷ 20,000 = 4.8 | 67.2 | 67.2 × 1.2, rounded up to **81** |
+| Dispensing needle | 4 lines × 1 = 4 | 8,000 parts | 4 × 12,000 ÷ 8,000 = 6 | 84 | 84 × 1.2, rounded up to **101** |
 
 The first time, stock "reorder point + one refill". For example, if you refill bits every two weeks, 68 at a time, there must be 81 + 68 = 149 on the shelf when the line starts.
 
@@ -105,9 +105,7 @@ With 2 servo motors you get 94%, only just short. Is one more motor worth the mo
 
 ## 4. Write the list and give it an owner { #handover }
 
-| Part number and model | Station | Class | In use | Life or MTBF | Lead time (to site) | Reorder point or stock | On hand | Who orders |
-|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |
+One row for each part, nine columns: part number and model, station, class, in use, life or MTBF, lead time (to site), reorder point or stock, on hand, who orders.
 
 - [ ] Every line can show how the quantity was calculated
 - [ ] The contract says who replaces the spare parts used during the warranty, and who pays
@@ -129,6 +127,17 @@ With 2 servo motors you get 94%, only just short. Is one more motor worth the mo
 1. Why are the quantities of wear parts and critical spare parts calculated in different ways?
 2. 24 servo motors, 20 h a day, lead time 42 days, MTBF 50,000 h: how many fail on average during the lead time? With 2 in stock, what is the probability that it is enough?
 3. 120 sensors with an MTBF of 100,000 h run 20 h a day. About how often does one fail?
+
+??? note "Answers"
+    1. Wear parts are changed at the end of their life, so usage × lead time gives the number. Critical parts fail at random, so you can only calculate the probability that the stock is enough, with the Poisson distribution.
+    2. m = 24 × 20 × 42 ÷ 50,000 = 0.40 motors. With 2 in stock, the probability that it is enough is about 94%.
+    3. 100,000 ÷ (120 × 20) ≈ 42 days for one failure.
+
+## Next step
+
+In the electrical and mechanical BOM, find the parts that stop the line and that you cannot get on site within one day. Calculate those first.
+
+- Put the quantities in section 5 of the [mass-production risk report template](../../core/reference/templates/risk-report.md)
 
 [^poisson]: NIST Engineering Statistics Handbook, [section 8.1.7.1](https://itl.nist.gov/div898/handbook/apr/section1/apr171.htm): with a constant failure rate λ, the number of failures up to time T follows a Poisson distribution with mean λT, and MTBF = 1/λ. This model only fits the flat middle part of the "bathtub curve". The m on this page is the λT of all the parts in use together.
 [^excel]: With `TRUE` as the third argument you get the cumulative probability of 0 to x events, x included; see Microsoft's page on the [POISSON.DIST function](https://support.microsoft.com/en-US/excel/functions/poisson-dist-function).

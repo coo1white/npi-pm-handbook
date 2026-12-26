@@ -1,0 +1,14 @@
+---
+// 术语索引：一个词一个永久编号，数据由术语任务维护，这里只读。改名不改编号，链接就不断。
+import Shell from './Shell.astro'; import Hero from './Hero.astro'; import { terms as all, ready, L, base, page, short, RV, type Lang } from '../lib/data'; import { termsUrl } from '../lib/agent';
+const { lang } = Astro.props as { lang: Lang }; const b = base(lang);
+const terms = [...all].sort((x: any, y: any) => x.en.localeCompare(y.en, 'en'));
+const cats = [...new Set(terms.map((t: any) => t.cat))] as string[]; const CE: any = { 项目: 'Project', 质量: 'Quality', 产线: 'Production', 供应: 'Supply' };
+const ST = (s: string) => /官方/.test(s) ? L(lang, '有官方出处', 'Official source') : /手册/.test(s) ? L(lang, '手册自己的叫法', "This handbook's own name") : L(lang, '行业通行叫法', 'Common industry name');
+---
+<Shell lang={lang} title={L(lang, '术语索引', 'Term index')} desc={L(lang, `硬件制造项目经理用的 ${terms.length} 个专业词，中英文、解释和出处，每个词一个不变的编号。`, `${terms.length} terms for hardware manufacturing project managers, with a plain definition, a source and one ID that never changes.`)} path={b + 'terms/'} alt={base(lang === 'zh' ? 'en' : 'zh') + 'terms/'} sec="toolbox" md={termsUrl(lang)}>
+  <div class="band first" data-filter-root><Hero h={L(lang, '术语索引', 'Term index')} em={L(lang, '术语', 'Term')} sub={L(lang, `${terms.length} 个词，每个词一个不变的编号。以后改名、加语言，编号都不动。`, `${terms.length} terms. Each has one ID that never changes, even when a name is corrected or a language is added.`)}><div class="meta"><p class="rv" data-rv="0">{RV(lang)[0]}</p><a class="link" href={termsUrl(lang)}>{L(lang, '纯文字版', 'Plain Markdown')}</a></div></Hero>
+  <div class="filter"><div><b>{L(lang, '分类', 'Topic')}</b><p><button data-set="cat=" aria-pressed="true">{L(lang, '全部', 'All')}</button>{cats.map((c) => <button data-set={'cat=' + c} aria-pressed="false">{L(lang, c, CE[c] || c)}</button>)}</p></div>
+  <p class="count"><span><span data-count>{terms.length}</span>{L(lang, ' 个词', ' terms')}</span></p></div>
+  <dl class="terms">{terms.map((t: any) => <div data-row data-cat={t.cat} id={t.id}><dt>{lang === 'zh' ? <Fragment><b>{t.zh || t.en}</b><span lang="en">{t.en}{t.ab && ` (${t.ab})`}</span></Fragment> : <Fragment><b>{t.en}{t.ab && ` (${t.ab})`}</b><span lang="zh">{t.zh}</span></Fragment>}<code>{t.id}</code></dt><dd><p class="df" set:html={L(lang, t.dz, t.de)} /><p>{ST(t.st)}{t.src && <Fragment>{L(lang, '：', ': ')}{t.url ? <a href={t.url}>{t.src}</a> : t.src}</Fragment>}</p>{t.pages.filter((p: string) => ready(lang, p)).map((p: string) => page(lang, p)).slice(0, 3).map((p: any) => <a class="pg" href={p.url}>{short(p.h1)}</a>)}</dd></div>)}</dl></div>
+</Shell>

@@ -1,0 +1,13 @@
+id: material_authorization
+label: Material authorization
+en: Material authorization
+zh: 备料授权
+also_en: [Raw material authorization (RAW)]
+also_zh: [物料授权, 原材料授权]
+category: supply
+status: common
+source: [kongsberg, adient_sc]
+source_zh: [kongsberg_zh]
+def_zh: 客户书面同意：下单前先买写明的料；需求降了，这些料由客户承担
+def_en: The customer's written yes to buy named material before an order, and to carry its cost if demand drops
+added: '2026-12-26'

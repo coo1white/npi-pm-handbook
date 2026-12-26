@@ -1,0 +1,6 @@
+---
+// 一组页：每行是页名、它回答的问题、是哪一类。修订中的和还没写的是灰字，不能点，右边写明是哪一种
+import { kind, question, STATE, type Item, type Lang } from '../lib/data';
+const { lang, list } = Astro.props as { lang: Lang; list: Item[] };
+---
+<ul class="rows">{list.map((i) => i.state !== 'ready' ? <li class="wait"><span>{i.t}</span><i>{STATE(lang)[i.state]}</i></li> : <li><a href={i.url}><b>{i.t}</b><small>{question(lang, i.tag)}</small><i>{kind(lang, i.tag.kind)}</i></a></li>)}</ul>

@@ -1,11 +1,11 @@
 ---
 source: hardware/reference/checklists/tech-review.md
-source_sha: 3e4ee5a05414
+source_sha: cf6b198f391f
 ---
 
 # Technical design review checklist
 
-Go through it before the DR (design review). For every item, you must be able to point to the document that shows it. If you cannot, do not tick it.
+Go through it before the DR (design review). For every item, you must be able to point to the document that shows it. If you cannot, do not tick it. Put every item without a tick on the [issue list (MIL)](../../../core/how-to/run-mil.md), with one owner and a date. Do not freeze the design while an open item can still change the design or the price.
 
 **Requirements**
 
@@ -16,7 +16,8 @@ Go through it before the DR (design review). For every item, you must be able to
 **Cycle time**
 
 - [ ] Design CT (cycle time) worked back from OEE: 3600 ÷ contract good-part UPH × contract OEE. Falcon line: 3600 ÷ 600 × 85% = 5.1 s, 15% shorter than the takt time of 6.0 s; see the [worked example](../metrics.md#uph-oee-example)
-- [ ] Cycle time allocation table: every station's CT ≤ design CT. The margin for stops and material changes is already in the design CT (an OEE target of 85–90% leaves 10–15%); do not subtract it again
+- [ ] Cycle time allocation table: every station's CT ≤ design CT. The margin for stops, material changes, slow running and defects is already in the design CT (a contract OEE of 85% leaves 15%); do not subtract it again
+- [ ] The contract OEE has a basis: measured values from a similar line, or a figure from the customer. 85% is often called "world class", and most factories are closer to 60%[^wcoee]. Do not use 85% as a default
 - [ ] Bottleneck station identified, with a plan to speed it up or run stations in parallel
 
 **Accuracy**
@@ -46,7 +47,7 @@ Go through it before the DR (design review). For every item, you must be able to
 
 **Safety**
 
-- [ ] Risk assessment report available (ISO 12100); every danger point has a protective measure
+- [ ] Risk assessment report available ([ISO 12100](../standards.md#machine-safety)); every danger point has a protective measure
 - [ ] Safety light curtains, door locks, emergency stops, two-hand start and similar designed in; the required Performance Level (PL) and the light curtain safety distance are calculated
 - [ ] Meets the customer's safety specifications and local regulations. For what each standard covers and which edition is current, see the [industry standards quick reference](../standards.md#machine-safety)
 
@@ -60,3 +61,10 @@ Go through it before the DR (design review). For every item, you must be able to
 
 - [ ] Cost breakdown within budget, or the difference explained
 - [ ] Long-lead parts listed with lead time, latest order date and who orders them. For each part: what happens if it is 2 weeks late, and whether to order it before the DR (design review)
+
+!!! note "What has a source, and what is this handbook's advice"
+    - With a source: the 85% and 60% OEE figures (see the footnote). For tolerance stack-up, static protection ([ESD](../standards.md#esd)) and machine safety, the sources are on the linked pages.
+    - This handbook's advice: all the other items. They are questions to ask in the review, not clauses of a standard.
+    - 600 UPH, 85% and 5.1 s are contract values of the Falcon line (a fictional project).
+
+[^wcoee]: [OEE.com: World-Class OEE](https://oee.com/world-class-oee): the 85% comes from Seiichi Nakajima's 1984 book and applies to discrete manufacturing. Most manufacturing companies are closer to 60%, and no single target suits every company.

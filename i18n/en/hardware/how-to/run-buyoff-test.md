@@ -1,16 +1,18 @@
 ---
 source: hardware/how-to/run-buyoff-test.md
-source_sha: 3da24bed7a60
+source_sha: ca8cfc8301b6
 description: "How to run the 4-hour FAT/SAT acceptance test without an argument: six rules to sign first, what to record, how to calculate UPH and yield, and disputes."
 ---
 
 # Run the 4-hour acceptance test
 
-The part of FAT and SAT (factory and site acceptance tests) most likely to end in an argument: run with material for 4 hours without a break, and see whether the UPH (units per hour) is high enough.
+The part of FAT and SAT (factory and site acceptance tests) that can easily end in an argument: run with material for 4 hours without a break, and see whether the UPH (units per hour) is high enough.
 
 **Result**: raw records signed by both sides, and one number that comes out the same whoever calculates it.
 
-Most arguments are not about the machine. They start because **nobody wrote the rules down first**. For the same run, different rules can give a good-part UPH of 572 or 648 (see the [worked example](#four-hour-example) below). For what else to check in the whole acceptance, see the [FAT/SAT acceptance checklist](../reference/checklists/buyoff.md). Write the results into the [acceptance report](../reference/templates/buyoff-report.md).
+**The 4 hours come from the contract of the Falcon line, a fictional project. They are not a public standard.** We found no common run time. For example, one FAT guide for packaging machines recommends dry cycling (running without product) for at least 24 hours, and stating separately how many packages to run and how fast[^dry]. Follow your own contract.
+
+The thing to prevent is that **nobody wrote the rules down first**. For the same run, different rules can give a good-part UPH of 572 or 648 (see the [worked example](#four-hour-example) below). For what else to check in the whole acceptance, see the [FAT/SAT acceptance checklist](../reference/checklists/buyoff.md). Write the results into the [acceptance report](../reference/templates/buyoff-report.md).
 
 ## 1. Before the run: sign six rules {#before}
 
@@ -25,7 +27,7 @@ It is best to put them into the acceptance procedure at kickoff. At the latest, 
 | **May anyone touch the machine during the run?** | An engineer tunes parameters the whole time, and the result is not the mass-production state | Only actions that are in the SOP (standard operating procedure): refill, change glue, clear jams. If you change a parameter, a program or a part that is not a wear part, start again from zero |
 | **What if it fails?** | Run again on the spot, and again, until it passes | First write down the cause and the action, then agree on a new time. No more than 2 repeats. After that, the contract's clause for missed targets applies |
 
-Agree on two smaller points too. How short is a **minor stop**? (On the Falcon line: under 60 s each.) And who loads the parts? **At SAT, the customer's own line operators must load.** At FAT there are none, so use people who did not take part in the debugging. If the equipment maker's engineers load, the number will drop in mass production.
+Agree on two smaller points too. How short is a **minor stop**? (On the Falcon line: under 60 s each. OEE.com describes it as a stop well under 5 minutes that needs no maintenance staff, and you set the limit yourself[^small].) And who loads the parts? **At SAT, the customer's own line operators must load.** At FAT there are none, so use people who did not take part in the debugging. If the equipment maker's engineers load, the number is likely to drop in mass production.
 
 !!! tip "Run it yourself first"
     Before the official run, do a full 4 hours yourself, with the same rules and the same way of loading. See the case [A UPH gap one week before acceptance](../cases/uph-gap-before-buyoff.md): waiting at loading did not show up in the factory. It was found only on site, where it made up about 15 of the 60 UPH that were missing.
@@ -89,7 +91,7 @@ Both pass only just. There are only 4 more good parts than 2,400. Another half m
 
 ### Step 3: OEE is only for reference
 
-Use the design CT of 5.1 s as the theoretical CT, and 4 h as the planned time:
+The formula is the usual one[^oee]. Use the design CT of 5.1 s as the theoretical CT, and 4 h as the planned time:
 
 | Factor | Calculation | Result |
 |---|---|---|
@@ -126,6 +128,11 @@ Three minutes can turn a pass into a fail. Once it is settled, add it to the rul
 - **Halfway through, it looks like a fail, so people start feeding only the best parts and tuning parameters**: the data from this run is worthless, and so is the trust. It is better to stop, write down the cause, and run again another day.
 - **Calling a near miss "basically on target"**: write the number, the margin and the next step.
 
+!!! note "What has a source, and what is this handbook's advice"
+    - With a source: the OEE formula, the description of minor stops, and the 24-hour dry-cycling example. See the footnotes.
+    - This handbook's advice: the six rules and how the Falcon line wrote them (30 minutes, no more than 2 repeats, the customer's operators load), how to record, and how to handle a dispute. We found no public standard that sets these. They count only if they are in your acceptance procedure.
+    - The stop record and the counts of line 2 are fictional.
+
 ## Check yourself
 
 1. Which six rules must be signed before the run?
@@ -133,3 +140,20 @@ Three minutes can turn a pass into a fail. Once it is settled, add it to the rul
 3. The run gives 2,404 good parts in 4 hours. Why can't you report 2,404 ÷ actual running time as the UPH?
 4. The stop record and the output do not add up to 4 hours. What does that tell you?
 5. A stop happens that the rules do not cover. What do you write in the report?
+
+??? note "Answers"
+    1. When the clock starts and stops, whether stops count, whose problem waiting for material is, how bad incoming parts count, whether anyone may touch the machine, and what happens if it fails.
+    2. No. The material was at the line and was only refilled late, so it counts in the 4 hours. It is the customer's side only when the warehouse did not bring it to the line.
+    3. That gives 648, the speed when the machine never stops. You will not get it in mass production. Under the signed rules, stops count, so it is 2,404 ÷ 4 = 601.
+    4. Either a stop was not recorded, or the CT is not what you think. Find out before you calculate further.
+    5. Put both calculations in the report, with the difference in parts and in UPH. Give it to the people both sides named in advance, who answer within 24 hours.
+
+## Next step
+
+Write the six rules with your own numbers. Get both sides to sign them the day before, and run the test yourself once first.
+
+- Where the results go: [acceptance report template](../reference/templates/buyoff-report.md)
+
+[^dry]: [Packaging World: Roadmap for a Successful Factory Acceptance Test](https://www.packworld.com/home/article/13363910/roadmap-for-a-successful-factory-acceptance-test): specify how long the machine should be dry-cycled (at least 24 hours is recommended), and how many packages to produce at what speed.
+[^small]: [OEE.com: Six Big Losses](https://www.oee.com/oee-six-big-losses/): a minor stop typically lasts a minute or two, well under five minutes, and needs no maintenance personnel. Where it ends and a breakdown begins depends on your own rule for recording stop reasons.
+[^oee]: [OEE.com: Calculating OEE](https://www.oee.com/calculating-oee/): OEE = availability × performance × quality. Availability = run time ÷ planned production time; performance = ideal cycle time × total count ÷ run time; quality = good count ÷ total count.

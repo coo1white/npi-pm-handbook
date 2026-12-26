@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/handover-list.md
-source_sha: 5b5d81a40313
+source_sha: f83dba4272c9
 ---
 
 # Handover list template
@@ -30,6 +30,8 @@ MIL = master issue list. SOP = standard operating procedure. PM = project manage
 | Accounts and access | Equipment administrator account, remote connection | Administrators of the cloud, the repository, the app store and monitoring |
 | Open issues | MIL; after-sales keeps updating it | Issue board; operations keeps updating it |
 | Support | Who to contact, how fast they reply, how fast they are on site | Who to contact, how fast they reply |
+
+Where each type goes in the blank table below: the first four go in section 1, "Items". Open issues go in section 2, accounts and access in section 3, and support in section 4.
 
 ## How to hand over accounts { #accounts }
 

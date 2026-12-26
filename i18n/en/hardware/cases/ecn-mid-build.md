@@ -1,12 +1,12 @@
 ---
 source: hardware/cases/ecn-mid-build.md
-source_sha: be42f4d8504b
+source_sha: 4a9dcd298775
 description: "Case: 800 of 2,000 DVT units are started when the customer changes the drawing. When to switch, how many fixtures to change, and who pays."
 ---
 
 # Halfway through a build, the customer changes the drawing
 
-> Tags: DVT · engineering change (ECN) · switching revisions · cost · R1 R2 R4 ([what the R numbers mean](index.md))
+> Tags: DVT · engineering change (ECN) · switching revisions · cost
 
 ## Situation
 
@@ -92,3 +92,7 @@ The team expedites 10. Expediting all 20 costs RMB 6,000 more and saves only 1 d
 - **Principle**: when an ECN arrives, first ask what the old parts are still good for. The answer decides the switch point. When two revisions are not interchangeable, making the wrong one impossible to load is safer than putting on labels.
 
 When the two revisions are interchangeable and you switch during mass production while using up the old ones, it works differently. See the [example in the materials and change management quick reference](../reference/materials-and-changes.md#ecn-example).
+
+## Next step
+
+On the day the new drawing arrives, count where the old parts are and how many, and ask the customer what the old parts can still be used for. Write the impact into the [change request template](../../core/reference/templates/change-request.md) and report all of it in one go.

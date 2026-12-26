@@ -1,10 +1,12 @@
 ---
 source: hardware/reference/metrics.md
-source_sha: a993bff5c0e6
+source_sha: b292987630e3
 description: "Quick reference for production-line metrics: CT, takt time, UPH, yield, OEE, Cpk and more, with definitions, formulas and worked examples."
 ---
 
 # Metrics quick reference
+
+Four tables: capacity (CT, UPH), efficiency (OEE), quality (yield, escapes), and process capability and measurement (Cpk, GR&R). MTBF and MTTR are in the last one.
 
 ## Capacity: CT (cycle time), takt time and UPH {#capacity}
 
@@ -27,7 +29,7 @@ A CT of 6 s only tells you that the **theoretical** UPH is 600. The measured UPH
 | Performance | (Theoretical CT × total output) ÷ actual run time. For theoretical CT, use the design CT, not the takt time | Minor stops, reduced speed |
 | Quality | Parts that are good the first time ÷ total output. Parts that pass only after rework do not count as good[^oee] | Defects, rework |
 
-For 3C (consumer electronics) automation lines, the acceptance target is often around 85% (a rule of thumb; the contract decides).
+The contract sets the acceptance target. This handbook's Falcon line (a fictional project) uses 85%. 85% is often called "world class", and most factories are closer to 60%[^wcoee]. Do not use it as a default target.
 
 ### Worked example: calculate OEE from CT and UPH {#uph-oee-example}
 
@@ -67,6 +69,17 @@ When you multiply the three factors, the middle terms cancel out. Two useful for
 | DPPM (Defective Parts Per Million) | Number of **defective parts** in every million parts. A part with three defects still counts as one |
 
 Example: 1,000 parts go in, 980 pass the first time, 15 pass after rework, 5 are scrapped. FPY = 98.0%, final yield = 99.5%. To calculate OEE, use 98.0%. If you report only 99.5%, nobody sees the capacity that rework uses up.
+
+### Before you report an overall yield, say which part of the line it covers {#rty-scope}
+
+RTY is the FPY of all the stations multiplied together, so the more stations, the lower it gets. That is why **"98% yield" can mean completely different things** for the same product. When you report a number, say four things in one sentence:
+
+1. **Which part of the line**: only SMT (surface-mount: printing, placement, reflow, AOI, ICT and so on), only FATP (final assembly, test and packing), or the whole product from start to finish.
+2. **Which phase**: EVT, DVT, early PVT, late PVT, or which week of mass production. During ramp-up the difference is big.
+3. **Counted how**: passed the first time (FPY / RTY), or final yield after rework.
+4. **How many units, over how long**: the units put in and the number of days.
+
+Example (numbers are illustrative): the FPY of the 6 SMT stations is 99.8%, 99.9%, 99.7%, 99.6%, 99.5% and 99.4%. Multiplied, RTY ≈ 97.9%. If the RTY of FATP is 96.5%, the RTY of the whole product ≈ 97.9% × 96.5% ≈ 94.5%. If you only say "98% yield", people may think the whole product is at 98%. Write "**SMT**, **late PVT**, **first pass**, 97.9% with all stations multiplied, 2,000 boards put in". Nobody misunderstands it, and they know where to look for the problem.
 
 ### How to verify an escape rate that is "required to be 0" {#escape-zero}
 
@@ -118,8 +131,13 @@ Example: the tolerance band is 0.10 mm wide, σ of the measurement = 0.0016 mm, 
 !!! note
     The values in these tables are common rules of thumb in the industry. The customer's specifications and the contract decide.
 
+## Next step
+
+Before you report the next number, write down four things: which part of the line, which phase, counted how, and how many units. Let quality look at it before you send it. For the daily report, use the [trial-run daily NG report template](templates/build-daily-report.md).
+
 [^mtbf]: This follows [IBM's formula](https://www.ibm.com/think/topics/mttr-vs-mtbf), which counts only running time. For parts that are replaced instead of repaired, use MTTF (mean time to failure). In [ISO 22400-2:2014](https://cdn.standards.iteh.ai/samples/54497/10e33d2a34c144558b5e3024ee5e1cb0/ISO-22400-2-2014.pdf), clause 5.1.4, the "time between failures" also includes repair time. The two methods give different results, so the contract must choose one.
 [^oee]: For the definitions, see [OEE.com: Calculating OEE](https://www.oee.com/calculating-oee/): good parts are parts that pass the first time, without rework; performance should not be above 100%, and if it is, the theoretical CT is most likely set wrong.
 [^zero]: This is the zero-failure sampling formula. For a worked example (escape rate 1%, 95% confidence → 299 parts), see [Pocket Stats: Sample size for pass-fail tests](https://processexcellencenetwork.com/lean-six-sigma-business-performance/columns/pocket-stats-part-3-sample-size-for-pass-fail-test). It assumes that the samples are independent of each other and represent the defects in mass production.
 [^cpk]: For the approximate formula of the confidence limit and the sample size advice, see [NIST/SEMATECH e-Handbook 6.1.6](https://itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm). Lower limit in the table = Cpk − 1.645 × √(1/(9n) + Cpk²/(2(n − 1))). It is based on the standard deviation of all the parts together. With within-subgroup variation the limit is slightly lower: for 125 parts (25 subgroups of 5), about 1.16 (our own estimate).
 [^grr]: For what each of the two shares is used for, see [Minitab: interpreting the results of a crossed gage R&R study](https://support.minitab.com/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/how-to/gage-study/crossed-gage-r-r-study/interpret-the-results/all-statistics-and-graphs). The 10% / 30% limits apply to both shares; see the [Minitab Blog](https://blog.minitab.com/en/quality-data-analysis-and-statistics/how-to-interpret-gage-output-part-2).
+[^wcoee]: [OEE.com: World-Class OEE](https://oee.com/world-class-oee): the 85% comes from Seiichi Nakajima's 1984 book and applies to discrete manufacturing. Most manufacturing companies are closer to 60%, and no single target suits every company.

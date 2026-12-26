@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/dfm-dfa-review.md
-source_sha: 8b567e8e694a
+source_sha: e72040502184
 ---
 
 # Do a DFM/DFA review
@@ -14,11 +14,29 @@ For an automation equipment maker, the DFM/DFA review asks one question: **can a
 
 ## Steps
 
-1. **Get all the inputs**: product 3D and 2D drawings (with tolerances), BOM (bill of materials), process flow, incoming material specifications, appearance standards.
-2. **Go through the check items for each process step** (see the table below). For each issue, record: a screenshot of the location, a description of the issue, the impact on the equipment (cycle time / yield / cost), a suggestion, and the severity.
+1. **Get all the inputs**: product 3D and 2D drawings (with tolerances), BOM (bill of materials), process flow, incoming material specifications, appearance standards. If the customer only shows files on a screen and does not send them, ask for them through the official channel, and list each missing file in the assumptions of the report.
+2. **Go through the check items for each process step** (see the "Check items" table below). For each issue, record: a screenshot of the location, a description of the issue, the impact on the equipment (cycle time / yield / cost), a suggestion, and the severity.
 3. **Internal review**: mechanical, controls, vision and process engineers go through it together and confirm that the issues and suggestions hold up.
 4. **Review with the customer**: go through it item by item. The customer decides: "accept the suggestion and change the design" / "do not change it; the equipment side finds a way" / "do not change it; accept the risk". **Record the decision.** You will need it later at acceptance. Discuss the impact on cost and delivery separately; see ["Who pays" below](#who-pays).
-5. **Follow up**: when the customer changes the design, update the drawing revision and confirm again that the issue is closed.
+5. **Follow up**: each of the three decisions has its own next step:
+    - **The design changes**: when the customer changes the design, update the drawing revision and confirm again that the issue is closed.
+    - **No change, the equipment side finds a way**: put it on the [issue list (MIL)](../../core/how-to/run-mil.md) with one owner and one date. Close it only when the solution has been tried and works.
+    - **No change, accept the risk**: put it in the [risk register](../../core/how-to/risk-register.md). Write who accepted it, who watches it, and the review date. If it happens, move it to the issue list the same day.
+
+## Who does what in the review meeting
+
+The PM runs the meeting, but **the PM does not make the technical decisions**. Agree on the roles before the meeting, so that the loudest voice doesn't decide.
+
+| Role | What they do in the meeting |
+|---|---|
+| PM (runs it) | Sets the agenda and the time. Goes through the issues one by one. Writes down the conclusion, the owner and the date for each on the spot. For an open one, writes who decides and by when. Sends the minutes the same day |
+| Engineering manager | Decides whether the process and the equipment can do it, and which solution to use. Answers for the effect on cycle time and yield |
+| Quality manager | Decides whether a quality risk is acceptable, and how the inspection and release standards are set |
+| Mechanical, controls, vision and process engineers | Present the issues and the evidence, and make suggestions |
+| Customer (in the customer review) | Decides whether to change the design, and whether to accept a risk |
+
+- If engineering and quality disagree, the PM doesn't choose for them. Write down both sides' reasons and costs, and ask their manager or the customer to decide by an agreed date.
+- When someone says "OK" in the meeting, the minutes say who agreed to what, and on what conditions. For the format, see [Meeting minutes](../../core/reference/templates/meeting-minutes.md).
 
 ## Check items (from the automation point of view)
 
@@ -118,5 +136,20 @@ When you write the conclusion into the DFM report, state which method you used a
 3. From the automation point of view, name at least five categories of DFM check items.
 4. Worst case fails and RSS passes. How do you decide whether to go ahead?
 5. The customer says: "We will not change the design; you find a way on the equipment." What do you write about cost in the DFM report?
+6. In the DFM review meeting, the engineering manager says it can be done, and the quality manager says the risk is too high. What does the PM do?
+
+??? note "Answers"
+    1. DFM: is the part easy to make, so that it can be machined, located and inspected reliably? DFA: is the product easy to assemble? It looks at the number of parts, the assembly direction and the difficulty.
+    2. Accept the suggestion and change the design; do not change it, and the equipment side finds a way; do not change it, and accept the risk. You need it later at acceptance, and cost and delivery depend on it, so write down who decided and when.
+    3. For example: locating datum, tolerance, picking, protecting cosmetic surfaces, mistake-proofing. The others are in the "Check items" table.
+    4. Check the conditions for RSS first: errors are centered and independent, no item dominates, you have process data, no safety is involved, and the customer does not require worst case. If one fails, use worst case and do not go ahead, or get measured data first.
+    5. Write "cost open", who quotes, and by which day you answer. Do not write "at the equipment maker's cost".
+    6. Do not choose for them. Write down the reasons and the cost on both sides, and ask their manager or the customer to decide by an agreed date.
+
+## Next step
+
+Take one drawing you are working on and go through the "Check items" table. Write up the issue that hurts yield most, in the format of "What one item in a DFM report looks like".
+
+- Before the review meeting: [technical design review checklist](../reference/checklists/tech-review.md)
 
 [^rss]: For the conditions (centered, independent, enough items with none dominating, tolerance equal to 3σ), see [Scholz, Tolerance Stack Analysis Methods](https://faculty.washington.edu/fscholz/DATAFILES498B2008/TOLSTACK.pdf) (1995, a Boeing research report, on the University of Washington website). It also warns that real results are often not as good as calculated. For the definitions of worst case and RSS, see [PTC Creo Help: Types of Tolerance Stackup](https://support.ptc.com/help/creo/creo_pma/usascii/model_analysis/eztol/types_of_tol_stackup.html). The last three points are engineering experience.

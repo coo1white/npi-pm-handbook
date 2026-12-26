@@ -1,4 +1,4 @@
-/* 全站主题：墨蓝 + 安全橙。只用系统字体，不依赖外部 CDN。 */
+/* 旧网站（MkDocs，留作退路）的主题，线上的样式在 web/src/styles/：墨蓝 + 安全橙。只用系统字体，不依赖外部 CDN。 */
 
 :root {
   --md-text-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",

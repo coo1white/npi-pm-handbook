@@ -1,0 +1,12 @@
+{
+ "id": "layer-plain", "kind": "stratification", "mark": "general",
+ "together": {"zh": "混在一起", "en": "All together"}, "split": {"zh": "分开看", "en": "Split"}, "axis": {"zh": "测量值", "en": "Measured value"},
+ "groups": [
+  {"name": {"zh": "机台 A", "en": "Machine A"}, "shape": [3, 9, 20, 30, 22, 10, 3, 0, 0, 0, 0]},
+  {"name": {"zh": "机台 B", "en": "Machine B"}, "shape": [0, 0, 0, 0, 3, 9, 19, 30, 21, 9, 3]}
+ ],
+ "alt": {
+  "zh": "层别法，通用的样子。左边一张柱图：两台机的测量值混在一起，有两个峰，看不出原因。右边两张：按机台分开，机台 A 的峰偏左，机台 B 的峰偏右。",
+  "en": "The general form of stratification. On the left, one bar chart: the measurements of two machines all together show two peaks and no reason. On the right, two bar charts split by machine: the peak of machine A is to the left, and the peak of machine B is to the right."
+ }
+}

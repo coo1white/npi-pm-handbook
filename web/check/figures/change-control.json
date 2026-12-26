@@ -1,0 +1,18 @@
+{
+ "_": "只给检查用，不放在任何一页上：照着 docs/core/how-to/change-control.md 画的一列流程图，证明只加一个 JSON 就能多一张图。",
+ "id": "change-control", "kind": "flowchart", "mark": "general",
+ "columns": [{"nodes": [
+  {"id": "start", "shape": "end", "text": {"zh": "有人要改基线", "en": "Someone wants a change"}},
+  {"id": "small", "shape": "decision", "text": {"zh": ["小改的五条", "全部满足？"], "en": ["All five", "small rules met?"]}, "yes": {"out": {"zh": ["照常做", "留日常记录"], "en": ["Just do it,", "keep a record"]}}},
+  {"id": "urgent", "shape": "decision", "text": {"zh": ["不马上改，", "损失会扩大？"], "en": ["Will waiting", "cost more?"]}, "yes": {"out": {"zh": ["先口头批准", "只改止损的"], "en": ["Spoken yes,", "stop the loss"]}, "then": "raise"}},
+  {"id": "raise", "text": {"zh": ["提出：一张纸写清"], "en": ["Raise it on one page"]}},
+  {"id": "assess", "text": {"zh": ["评估影响", "五个方面都问到"], "en": ["Assess the impact", "in all five areas"]}},
+  {"id": "approve", "shape": "decision", "text": {"zh": ["有权的人", "书面同意？"], "en": ["Approved", "in writing?"]}, "no": {"out": {"zh": ["不改或暂缓", "回复理由"], "en": ["Stop or hold,", "say why"]}}},
+  {"id": "effective", "text": {"zh": ["验证过了才切换", "通知到人"], "en": ["Verify, then switch,", "tell the people"]}},
+  {"id": "verify", "text": {"zh": ["落地，再验证", "更新文件"], "en": ["Do it, check again,", "update the files"]}},
+  {"id": "end", "shape": "end", "text": {"zh": "关闭", "en": "Close"}}]}],
+ "alt": {
+  "zh": "变更流程图。有人要改基线，先问小改的五条是不是全部满足：是，就照常做，留日常记录。否，再问不马上改，损失会不会扩大：会，就先由有权的人口头批准，只改止损必须改的，再回来补手续；不会，就走正常变更。提出，一张纸写清；评估影响，五个方面都问到；有权的人书面同意吗：不同意或暂缓，就回复理由；同意，就定生效点，验证过了才切换，通知到人；落地后再验证一次，更新文件，最后关闭。",
+  "en": "Flowchart of a change. Someone wants to change the baseline. First ask whether all five conditions for a small change are met: if yes, just do it and keep a record. If no, ask whether the loss grows if we wait: if yes, the right person approves it by word first, change only what stops the loss, then come back for the paperwork; if no, it is a normal change. Raise it on one page, assess the impact in all five areas, then ask whether the right person approves in writing: if not, stop or hold and say why; if yes, set where it starts, switch only after it is verified, tell the people, do it, verify it once more, update the documents, and close."
+ }
+}

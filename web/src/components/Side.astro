@@ -1,0 +1,13 @@
+---
+// 左边菜单：九章分两组，下面是附录。你在的那一章展开，只有「就是这一页」那一行带底色。手机上（all）多首页和问手册两个入口
+// 展开的一章先列写好的页；修订中的和还没写的收在最后一行里，灰字，不能点。章页自己就是这份单子，那里菜单不再重复一遍
+import { L, PARTS, chapterUrl, grouped, openSteps, outline, type Lang } from '../lib/data'; import { BESIDE, NAV } from '../lib/view'; import Later from './Later.astro';
+const { lang, now, id, sec, all } = Astro.props as { lang: Lang; now?: string; id?: string; sec?: string; all?: boolean };
+const groups = [...PARTS(lang).map((p) => ({ t: p.t, rows: p.list.map((c) => ({ id: c.id, n: c.n, t: L(lang, c.zh, c.en), u: chapterUrl(lang, c.id) })) })), { t: L(lang, '附录', 'Appendix'), rows: BESIDE(lang).map((x) => ({ id: 'beside:' + x.id, n: 0, t: x.t, u: x.u })) }];
+const sets = (k: string) => (k.startsWith('beside:') ? [{ t: '', list: outline(lang, k) }] : grouped(lang, k)).map((g) => ({ ...g, list: g.list.filter((i) => i.state === 'ready') })).filter((g) => g.list.length);
+const waiting = (k: string) => [...outline(lang, k).filter((i) => i.state !== 'ready').sort((a, b) => +(a.state === 'unwritten') - +(b.state === 'unwritten')), ...openSteps(lang, k).map((t) => ({ id: '', t, state: 'unwritten' as const }))];
+---
+{all && <nav aria-label={L(lang, '全站', 'Site')}><ul>{NAV(lang).slice(0, 2).map((n) => <li><a href={n.u} aria-current={sec === n.id ? 'page' : undefined}>{n.t}</a></li>)}</ul></nav>}
+<nav aria-label={L(lang, '九章和附录', 'Chapters and appendix')}>{groups.map((g) => <Fragment><b class="group">{g.t}</b><ul>{g.rows.map((r) => { const open = now === r.id; return <li><a href={r.u} class:list={{ num: r.n }} aria-current={!open ? undefined : id ? 'true' : 'page'}>{r.n > 0 && <i>{r.n}</i>}{r.t}</a>
+  {open && id && sets(r.id).map((s) => <Fragment>{s.t && <b class="sub">{s.t}</b>}<ul>{s.list.map((i) => <li><a href={i.url} aria-current={i.id === id ? 'page' : undefined}>{i.t}</a></li>)}</ul></Fragment>)}
+  {open && id && <Later lang={lang} list={waiting(r.id)} id={id} />}</li>; })}</ul></Fragment>)}</nav>

@@ -104,3 +104,9 @@
 - **数字没有来源**：门上用的数字说不出是哪天、从哪导出的。解决：证据里每个数字都写来源和时间。见案例[进度报错了](../../software/cases/stale-progress-report.md)。
 
 两条线的门怎么一一对上，见[软硬件对照表](../reference/crosswalk.md)。
+
+## 下一步
+
+挑你项目的下一道门，写三行：退出标准是什么、谁拍板、哪天开，发给拍板的人确认。写不出来的，今天就去问。
+
+- 开始量产那道门：[量产准备度检查表](../../hardware/reference/checklists/mp-readiness.md)

@@ -1,0 +1,12 @@
+id: invoice
+label: Invoice
+en: Invoice
+zh: 发票
+also_en: [Commercial invoice]
+category: supply
+status: official
+source: [un1001_inv]
+source_zh: [icguide_zh]
+def_zh: 卖方按约定条件，要买方付货款或服务费的单据
+def_en: The document in which a seller claims payment for goods or services, on the agreed terms
+added: '2026-12-26'

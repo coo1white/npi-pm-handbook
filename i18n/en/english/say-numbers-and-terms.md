@@ -1,6 +1,6 @@
 ---
 source: english/say-numbers-and-terms.md
-source_sha: 1807c050497a
+source_sha: 8e7fe6623dd6
 ---
 
 # How to say numbers and terms: a quick look before a meeting
@@ -117,7 +117,7 @@ Cover the answer first, and speak.
 ??? question "1. FAT result: UPH 608, target ≥ 600. Cpk 1.21, target ≥ 1.33."
     *UPH is six hundred and eight. The target is at least six hundred. Cpk is one point two one. The target is at least one point three three, so it doesn't pass.*
 
-??? question "2. Yield: 96.7% → 98.5%"
+??? question "2. Yield was 96.7%. Now it is 98.5%. Say the change."
     *Yield is up one point eight points, from ninety-six point seven percent to ninety-eight point five percent.* The difference is 1.8 percentage points, so do not say *up 1.8 percent*.
 
 ??? question "3. Defects 7 / 3,500. How many ppm is that?"

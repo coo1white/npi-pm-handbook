@@ -1,0 +1,11 @@
+---
+// GitHub Pages 对任何不存在的网址都给这一页，所以中英文都写，链接都用绝对路径。问答框只有一个：先是英文的，读者用中文时换成中文的。网址在 /en/ 下面时只留英文
+import Shell from '../components/Shell.astro'; import Hero from '../components/Hero.astro'; import Ask from '../components/Ask.astro';
+---
+<Shell lang="en" title="Page not found" desc="There is no page at this address." path="" hide>
+  <div class="band first not-found"><Hero h="Page not found"><span slot="title" lang="zh" data-zh>页面找不到</span></Hero>
+    <section lang="en"><p>There is no page at this address. It may be mistyped, or the page may have moved. Ask the handbook, or start from the <a href="/">home page</a>, the <a href="/en/toolbox/">toolbox</a> or the <a href="/en/quiz/">quiz</a>.</p></section>
+    <section lang="zh" data-zh><p>这个网址没有对应的页面，可能是打错了，或者页面已经挪走。可以问手册，或者从<a href="/zh/">中文首页</a>、<a href="/toolbox/">工具箱</a>、<a href="/quiz/">在线做题</a>接着找。</p></section>
+    <div lang="en" data-box><Ask lang="en" /></div><div lang="zh" data-box hidden><Ask lang="zh" /></div></div>
+  <script is:inline>(function(){var all=function(s,f){document.querySelectorAll(s).forEach(f)},l;if(location.pathname.indexOf('/en/')===0){all('[data-zh]',function(e){e.hidden=true});return}try{l=localStorage.getItem('yokoten:lang')}catch(e){}if((l||navigator.language||'').toLowerCase().indexOf('zh')===0)all('[data-box]',function(e){e.hidden=e.lang!=='zh'})})()</script>
+</Shell>

@@ -1,0 +1,10 @@
+id: cash_flow
+label: Cash flow
+en: Cash flow
+zh: 现金流
+category: supply
+status: official
+source: [cips]
+def_zh: 公司进来和出去的钱
+def_en: The amount of money going into and out of a business
+added: '2026-12-26'

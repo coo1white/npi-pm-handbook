@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/change-request.md
-source_sha: c7e08ce4caeb
+source_sha: e99965f9aa85
 ---
 
 # Change request template
@@ -51,6 +51,7 @@ Cost: ☐ Charged, quote No. __  ☐ Not charged (actual cost __)  ☐ Not appli
 | Customer (if contract scope, dates, price or acceptance criteria change) | | | |
 
 ## 5. Effectivity & Notification
+- Checks to pass and customer approval to get before the switch:
 - Effective point (date / serial number / version):
 - What happens to the old version:
 - Documents to update, with new version numbers:
@@ -118,6 +119,7 @@ Both projects are fictional and the numbers are illustrative: Falcon is an autom
     | 2 Other people | The fixture supplier; the controls and vision engineers; the customer must supply Rev.B mid-frames by Wednesday of week 9 |
     | 3 Options | **A (recommended)**: remake the fixture now and run FAT on the new version. B: run FAT on the old version and change the fixture on site; it uses no buffer, but the deformation and Cpk (process capability index) tests must be redone on site, it costs more, and the FAT data is no longer valid |
     | 4 Decision | A approved. Customer A's product owner confirmed the date and the quote by email; it is over the PM's authorized budget, so our project director approved it. Tuesday of week 6. Cost: charged, as in the quote |
+    | 5 Before the switch | To pass before FAT: the deformation test and the check of the new AOI template. Customer approval: received, see section 4 |
     | 5 Effective point | Line 1: from the installation of fixture Rev.B. The fixtures for the other 3 lines have not been started, so they are made to Rev.B directly. The 2 old sets are labeled "Obsolete" and quarantined |
     | 5 People told | The fixture supplier, the controls and vision engineers, and Customer A have all replied that they received it |
     | 6 Verification | Friday of week 9: 30 Rev.B mid-frames, maximum deformation 0.016 mm, within the criterion; the new AOI template confirmed with golden samples |
@@ -143,6 +145,7 @@ Both projects are fictional and the numbers are illustrative: Falcon is an autom
     | 2 Other people | Beta users who use the export; lines of work that change `export/` have to queue |
     | 3 Options | **A (recommended)**: add it as the last column. B: put it next to the amount; it looks better, but every script that reads columns by position will read the wrong one |
     | 4 Decision | A approved. PM (also the product owner), Wednesday of week 7, written into the decision log |
+    | 5 Before the switch | To pass: the test of the export against the bill, and the test that no old column changed. Customer approval: none needed |
     | 5 Effective point | From beta 2. Files exported earlier are not redone |
     | 5 People told | The line of work that changes `export/` has replied; beta users are told in the release notes |
     | 6 Verification | Friday of week 7: the old and new versions exported the same test data, and the old columns match row by row; the user who asked for it could match their bills in both currencies |

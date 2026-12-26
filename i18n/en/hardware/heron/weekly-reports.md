@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/weekly-reports.md
-source_sha: d7e59aa40548
+source_sha: 479903435a37
 ---
 
 # Heron weekly reports (5 selected)
@@ -24,6 +24,8 @@ A weekly report answers: is the project green, yellow or red now; will we keep t
 | W23 | 2026-06-12 | 🔴 | 7 | First trial build missed its targets |
 | W25 | 2026-06-26 | 🟡 | 1 | Second trial build met its targets; PVT passed its gate |
 | W33 | 2026-08-21 | 🟢 | 1 | Ramp-up; switched to a low-temperature adhesive pad |
+
+This project judges the color by two things: whether the gate targets are met, and whether the customer's delivery date can be kept. The [weekly report template](../../core/reference/templates/weekly-report.md) is stricter: a forecast later than the baseline is red. Agree with the customer at the start which rule you use.
 
 FPY (First Pass Yield) is the share of units that pass the first time, with no rework. Good-unit UPH (Units Per Hour) is the number of units per hour that pass the first time. OEE (Overall Equipment Effectiveness) = UPH ÷ 90, where 90 units/h is the theoretical speed of the slowest station. GR&R is the error of a gauge as a share of the tolerance. Ppk shows how far a dimension stays from its specification limits. The MIL is the [issue list](mil.md), and class A is the most serious. For other abbreviations, see the [index page](index.md). Dates without a year are in 2026.
 

@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/risk-report.md
-source_sha: b5d21e6481bf
+source_sha: 9da140018833
 description: "Mass-production risk report template in English: conclusion, current performance, risk register, open issues, spare parts and wear parts, risk acceptance."
 ---
 
@@ -62,7 +62,7 @@ Recommended stock (a rule of thumb): the quantity used up while you wait for a n
 ## 6. Risk Acceptance and Sign-off
 To be filled in by the decision maker (one person):
 ☐ I agree to proceed according to the conclusion in section 1  ☐ I do not agree; reason: ____
-Risks accepted in writing (numbers from section 3): ____  Valid until: ____ (if the dates differ, write one for each risk)
+Risks accepted in writing (numbers from section 3): ____  Valid until (if the dates differ, write one for each risk): ____
 Open issues accepted in writing (MIL IDs from section 4): ____  Valid until: ____
 
 | Role | Name | Date |

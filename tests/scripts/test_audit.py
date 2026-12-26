@@ -206,6 +206,18 @@ class Audit(Sandbox):
         for text in (fruit, f"-{fruit.title()}-System"):
             self.bad({"docs/a.md": text, "scripts/banned-words.txt": fruit}, f"「{fruit}」")
 
+    def test_life_words_of_the_question_box(self):
+        """问答框的词表里，life 那一栏可以有单独成一条的公开词；别的写法、别的栏、别的文件、私有词都照报。"""
+        name = "web/src/config/scope-words.json"
+        life = lambda x, work="客户": f'{{\n "work": {{"zh": ["{work}"]}},\n "life": {{"en": ["phone", {x}]}}\n}}\n'
+        self.ok({name: life('"acme", "foo bar"')}, "0 命中")
+        for x in ('"acme parts"', '"my acme"', '"Acme-1"', 'acme'):
+            self.bad({name: life(x)}, f"{name}:3: ")
+        self.bad({name: life('"x"', work="acme")}, f"{name}:2: ")
+        for other in ("web/src/config/spoken.json", "docs/scope-words.json", "docs/a.md"):
+            self.bad({other: life('"acme"')}, f"{other}:3: ")
+        self.assertNotIn(SECRET.lower(), self.bad({name: life(f'"{SECRET}"')}, f"{name}:3: ", env={"AUDIT_EXTRA_WORDS": SECRET}).lower())
+
     def test_private_word_is_never_printed(self):
         """日志是公开的：命中私有词时，词本身、变体、带这个词的文件名都不能出现。"""
         files = {"docs/a.md": f"x\n{SECRET}\n", f"docs/{SECRET}.md": SECRET.upper(), f"docs/{SECRET}.docx": b"\xff"}

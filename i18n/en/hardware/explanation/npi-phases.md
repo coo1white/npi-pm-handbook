@@ -1,6 +1,6 @@
 ---
 source: hardware/explanation/npi-phases.md
-source_sha: dfcf4470173b
+source_sha: 903c3eb48d0b
 description: "How Proto, EVT, DVT, PVT and MP at the brand line up with the equipment maker's delivery: what must be ready for which build, and why the two are hard to match."
 ---
 
@@ -15,7 +15,7 @@ A consumer-electronics brand develops its product on one timeline. The equipment
 | Proto (prototype) | Can the concept be built at all? | Receives the RFQ (request for quotation), assesses feasibility, gives early DFM (design for manufacturing) feedback |
 | EVT (Engineering Verification Test) | Does the design meet the functional requirements? Choose one design that can be mass-produced | Concept and DR (design review), DOE (design of experiments) on key processes; the product design will still change |
 | DVT (Design Verification Test) | Does the design meet the full specification, including reliability? The parts now come from mass-production molds | Builds and debugs the equipment, runs FAT (factory acceptance test); some equipment starts going onto the line to support builds |
-| PVT (Production Validation Test) | Can the mass-production process and equipment produce stably at mass-production speed? | SAT (site acceptance test) and trial runs; the equipment must be validated under mass-production conditions |
+| PVT (Production Validation Test) | Can the mass-production process and equipment produce stably at mass-production speed? | SAT (site acceptance test), best finished before PVT starts and passed before PVT ends at the latest; support for the trial run, with the equipment validated under mass-production conditions |
 | MP / Ramp (mass production / ramp-up) | Output ramps up to the planned capacity | Ramp-up support, pushing yield and OEE (overall equipment effectiveness), handover |
 
 !!! note
@@ -62,6 +62,12 @@ The equipment maker's milestones come from the [tutorial](../tutorial/index.md).
 At the usual 8–12 weeks, FAT would fall in weeks 11–15 and SAT in weeks 15–19, which is 1–5 weeks later than PVT needs. So on this line, the long-lead parts must be ordered in the first week after DR, and single stations are pre-assembled and debugged before all the parts have arrived.
 
 What really happened: the lead time of the servo motors went from 4 to 6 weeks, and FAT slipped to week 11. Building took 8 weeks. The PVT date did not move. The lost week could only come out of shipping and installation: 4 weeks were squeezed into 3, and SAT was still in week 14. **Equipment can be late. The customer's build will not wait.** On the day you know you will be late, tell the customer the impact and how you will catch up. For how to do it, see the case [A UPH gap one week before acceptance](../cases/uph-gap-before-buyoff.md).
+
+## Next step
+
+Ask the customer for the date and the number of units of each build. Count back from each date, and write the latest day for SAT, FAT and DR.
+
+- How to set the dates and where to put the buffer: [build a project schedule](../../core/how-to/build-schedule.md)
 
 [^formlabs]: For the number of units and the state of molds and fixtures, see [Formlabs: From POC to EVT, DVT, PVT, and Mass Production](https://formlabs.com/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/).
 [^instrumental]: For the number of units, soft and hard tooling, and the requirements for test stations, see the [Instrumental: EVT DVT PVT Whitepaper (PDF)](https://instrumental.com/wp-content/uploads/2020/10/EVT-DVT-PVT-Whitepaper.pdf). It does not say what volume these numbers are for; "high volume" is our inference from the numbers and its example schedule.

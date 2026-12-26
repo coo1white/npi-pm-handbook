@@ -1,0 +1,46 @@
+{
+ "id": "no-reply", "chapter": "6-people", "group": "drive", "also": ["9-risk-change"], "question": {"zh": "消息已读不回，怎么说才有答复？", "en": "My messages are read but not answered: what do I say?"},
+ "en": {
+  "title": "The owner doesn't reply",
+  "who": "Tao, packaging engineer", "line": "(Two messages, both read. No answer.)",
+  "facts": [["Now", "Wednesday, 14:00. Tao is at work today"], ["What you need", "The finished drawing of the shipping carton"], ["What you wrote", "Monday: \"Any update on the carton?\" Tuesday: \"Please reply ASAP\""], ["The deadline", "The carton supplier needs the drawing by 17:00 tomorrow. Each working day late moves the first shipment by one working day"], ["Who Tao reports to", "Not you"]],
+  "first": "Is something stopping the carton drawing, or is it just not at the top of your list?",
+  "why": "Don't send a third message. Go to Tao's desk, or call. Your two messages didn't say what you need, by when, or why, so they were easy to put off. This question is easy to answer, and either answer tells you what to do next: clear the obstacle, or talk about the order.",
+  "say": [
+   {"l": "en", "t": "Hi Tao, do you have two minutes? I should have said this more clearly on Monday. The carton supplier needs your drawing by 5 pm tomorrow. For each working day we're late, the first shipment moves by a day. Is something stopping the drawing, or is it just not at the top of your list?"},
+   {"l": "zh", "t": "Tao，有两分钟吗？周一那条我没说清楚。纸箱供应商明天 17:00 前要拿到你的图纸，晚一个工作日，第一批货就晚一天出。图纸是卡在哪里了，还是没排上？"}
+  ],
+  "push": [
+   {"q": "Sorry, I've been really busy. I'll do it soon.", "a": "I can see that. The supplier will ask me for a day and a time, though. Can you send it by 5 pm tomorrow? If that won't work, tell me what will, and I'll call the supplier now.", "k": "Turn \"soon\" into a day and a time"},
+   {"q": "I can't finish it. Nobody gave me the final product size.", "a": "Thanks for telling me. Let me get that for you. Is the size the only thing missing? I'll get it to you by 10 tomorrow morning. If you have it by then, can you send the drawing by 5 pm?", "k": "Clear the obstacle yourself, and keep the date"},
+   {"q": "That's not mine any more. Ask the design team.", "a": "Okay, I didn't know that. Who has it now, and do they know? Let's call them together now. I'll ask if they can send it by 5 pm tomorrow, and I'll change the owner on the list once they say yes.", "k": "An owner is a person, not a team, and that person has to say yes"}
+  ],
+  "turn": "Tao says: \"I'll try to send it tomorrow.\" What do you say?",
+  "marks": ["You turned \"try\" into a time, or asked what could stop it", "You stayed with the drawing and the date, and didn't complain about the two messages", "You both know when you'll check, and what happens if it isn't on track"],
+  "sample": "Thanks, Tao. What could stop you from sending it by 5 pm? If anything comes up, call me and I'll help. I'll come by at 10 tomorrow morning to see how it's going. If it doesn't look possible by then, let's go to your manager together and ask who can help. Is that okay?",
+  "up": {"when": "10:00 tomorrow, if Tao still hasn't agreed to a time, or if the drawing won't be ready by 5 pm. That leaves until 5 pm to fix it. If you can't reach Tao at all today, ask the team this afternoon who is covering", "who": "Tao's manager. Tell Tao first: \"I still need a time for the drawing, so I'll ask your manager for help at 10. Do you want to come with me?\"", "bring": "Four lines: what is missing, when it's needed, what one day costs, and two ways out: Tao gets the time to finish it, or someone else does"},
+  "basis": "The time limits and wording are this handbook's advice. Adapt them to your company. The names, numbers and situation are made up."
+ },
+ "zh": {
+  "title": "负责人不回消息",
+  "who": "包装工程师 Tao", "line": "（两条消息，都已读，没回。）",
+  "facts": [["现在", "周三 14:00，Tao 今天在上班"], ["你要什么", "画好的外箱图纸"], ["你发过什么", "周一：「纸箱有进展吗？」周二：「请尽快回复」"], ["期限", "纸箱供应商明天 17:00 前要拿到图纸。晚一个工作日，第一批货就晚一个工作日出"], ["Tao 归谁管", "不归你"]],
+  "first": "图纸是卡在哪里了，还是没排上？",
+  "why": "别发第三条消息了，走过去，或者打电话。前两条没说清要什么、几点前要、为什么要，所以很容易被往后放。这一句好回答，而且怎么答你都知道下一步：卡住了就去清掉障碍，没排上就谈先后。",
+  "say": [
+   {"l": "zh", "t": "Tao，有两分钟吗？周一那条我没说清楚。纸箱供应商明天 17:00 前要拿到你的图纸，晚一个工作日，第一批货就晚一天出。图纸是卡在哪里了，还是没排上？"},
+   {"l": "en", "t": "Hi Tao, do you have two minutes? I should have said this more clearly on Monday. The carton supplier needs your drawing by 5 pm tomorrow. For each working day we're late, the first shipment moves by a day. Is something stopping the drawing, or is it just not at the top of your list?"}
+  ],
+  "push": [
+   {"q": "不好意思，最近太忙了，我尽快弄。", "a": "看得出来你忙。不过供应商会问我哪天几点。明天 17:00 前能给吗？不行的话，你说个能做到的时间，我现在就给供应商打电话。", "k": "把「尽快」变成哪天、几点"},
+   {"q": "画不完，没人给我产品的最终尺寸。", "a": "谢谢你告诉我，这个我去要。只差尺寸吗？明天 10:00 前我给你。10:00 拿到的话，17:00 前图纸能不能给我？", "k": "障碍你去清，日期不变"},
+   {"q": "这个不归我了，你问设计部。", "a": "好，这个我还不知道。现在是谁在管，本人知道吗？我们现在一起打个电话，我顺便问明天 17:00 前能不能给。对方答应了，我再把清单上的负责人改过来。", "k": "负责人是一个人，不是一个部门，而且要本人答应"}
+  ],
+  "turn": "Tao 说：「我尽量明天发给你。」你怎么接？",
+  "marks": ["把「尽量」变成了一个时间，或者问了什么会让它做不完", "只谈图纸和日期，没有抱怨那两条没回的消息", "两个人都清楚什么时候再看一次，来不及的话怎么办"],
+  "sample": "谢谢 Tao。有什么会让你 17:00 前发不出来吗？有情况就打给我，我来帮忙。明天 10:00 我过来看看进展。到时候要是来不及，我们一起去找你经理，看谁能帮一把。这样行吗？",
+  "up": {"when": "明天 10:00，Tao 还没答应一个时间，或者图纸 17:00 前出不来，就升级，这样到 17:00 前还来得及补救。今天要是怎么都找不到 Tao，下午就问组里谁在代班", "who": "找 Tao 的经理。先跟 Tao 说一声：「图纸几点能给，我还没有准信。10:00 我去请你经理帮忙，你要不要一起来？」", "bring": "四行字：缺什么、几点前要、晚一天的代价，再加两条出路：给 Tao 腾出时间做完，或者换个人做完"},
+  "basis": "时限和说法是手册的建议，按你们公司的规矩改。人名、数字和情境都是虚构的。"
+ },
+ "more": ["core/how-to/run-mil.md", "english/follow-up-email.md", "english/escalate-an-issue.md"]
+}

@@ -1,0 +1,5 @@
+---
+import P from '../../../components/ChapterPage.astro'; import { CHAPTERS } from '../../../lib/data';
+export const getStaticPaths = () => CHAPTERS.map((c) => ({ params: { k: c.id } }));
+---
+<P lang="en" k={Astro.params.k!} />

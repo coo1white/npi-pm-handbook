@@ -1,6 +1,6 @@
 ---
 source: core/explanation/stage-gates.md
-source_sha: 4a2c886a54ec
+source_sha: 8e7f01688c24
 ---
 
 # How to set up stage gates
@@ -108,4 +108,10 @@ The two tabs below describe the two lines with the same structure. When you pick
 - **The gate becomes a status meeting**: people read out progress, and nobody decides. Fix: the first sentence of the meeting is "Today we need to decide…". The last sentence is the decision maker's conclusion.
 - **Numbers with no source**: nobody can say which day a number at the gate is from, or where it was exported from. Fix: give every number in the evidence a source and a time. See the case [The progress report was wrong](../../software/cases/stale-progress-report.md).
 
-To see how the gates on the two lines match one to one, see the [hardware ↔ software crosswalk](../reference/crosswalk.md).
+To see how the gates on the two lines match one to one, see the [hardware and software crosswalk](../reference/crosswalk.md).
+
+## Next step
+
+Take the next gate in your project. Write three lines: the exit criteria, who decides, and on which day. Send them to the person who decides to confirm. If you cannot fill one in, ask today.
+
+- For the gate into mass production: [mass-production readiness checklist](../../hardware/reference/checklists/mp-readiness.md)

@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/index.md
-source_sha: 60506cf7e64e
+source_sha: 07c25ed1a120
 ---
 
 # Templates
@@ -9,7 +9,7 @@ Each template goes with a how-to guide. Read the guide first, then fill in the t
 
 **How to copy them**{ #copy }
 
-- **The blank templates in gray boxes are Markdown source.** Use the copy button in the top right corner. A tool that understands Markdown turns them into tables. If you still see rows of vertical bars after pasting, the tool does not support it; draw the table yourself from the column names.
+- **Blank templates**: press "Copy this form" above the form. In Word or Excel it pastes as a table. If you need the Markdown source, open "Show the plain text" below it.
 - **Anything already shown as a table on the page** (completed examples, the MIL columns) can be selected, copied and pasted into Excel cell by cell.
 - **For anything you send as an email** (weekly report, minutes, site daily report), start from the completed example, not from the source.
 

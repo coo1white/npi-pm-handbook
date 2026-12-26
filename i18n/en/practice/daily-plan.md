@@ -1,6 +1,6 @@
 ---
 source: practice/daily-plan.md
-source_sha: 666e2e47a280
+source_sha: 1a8468a4d2dc
 ---
 
 # Daily practice for the 4 weeks before you start
@@ -15,14 +15,14 @@ If you work on the software line, keep the speaking practice, and read the [soft
 
 | Time | What | How |
 |---|---|---|
-| 5 minutes | **Review cards** | Open the [online review](../quiz/index.md), include only "Flashcards", 5 new cards per day. Answer out loud first, then turn the card over |
-| 5 minutes | **Read one page** | Read only the sections named in the table. On most days that is about 1,000 words or less; the pages for week 3 day 3 and week 4 day 1 are longer (1,300–1,500 words), so allow a few more minutes. If the page ends with "Check yourself", close it and answer the questions about the sections you read |
+| 5 minutes | **Review cards** | Open the [online review](../quiz/index.md), under "Take from" keep only "flashcards", 5 new cards per day. Answer out loud first, then turn the card over |
+| 5 minutes | **Read one page** | Read only the sections named in the table. On most days that is about 1,000 words or less; the pages for week 3 day 3 and week 4 day 1 are longer (about 2,000–2,700 words), so allow a few more minutes. If the page ends with "Check yourself", close it and answer the questions about the sections you read |
 | 8 minutes | **Speak English** | Do a "phrase day" or a "conversation day", as below |
 
 - **Phrase day**: read "Situation" and "Goals" (2 minutes) → choose the 5 sentences you are most likely to use, and say them aloud (2 minutes) → cover the English sentence, look at "What you want to say", and say it (3 minutes) → record yourself once and listen once (1 minute).
 - **Conversation day**: read it aloud once (2 minutes) → cover the bold lines; for each line the other person says, give your answer (4 minutes) → do one exercise from "Practice" (2 minutes). The meaning has to be right; the words can be different. If the conversation is long, practice only the part named in the table, and stop when the time is up.
 
-The cards come in this order: NPI → schedule → MIL/FACA → English → software. That is roughly the order of the topics below, a few days behind. At 6 days a week and 5 cards a day, you learn 120 new cards in 4 weeks. The first three decks have about 110 cards, so you finish them all. In the English deck you only get started (running a meeting, reporting progress, explaining a problem). From week 5 you go on with the sentences from the other situations, still 5 a day, and finish in less than two weeks. During these 4 weeks, the daily speaking practice covers them. After that come the software cards. If you work on the hardware line, you can skip them.
+The cards come in this order: NPI → schedule → MIL/FACA → English. That is roughly the order of the topics below, a few days behind. At 6 days a week and 5 cards a day, you learn 120 new cards in 4 weeks. The first three decks have 115 cards, so you finish them all and only just start the English deck. From week 5 you go on with it, still 5 a day, and finish in about two weeks. During these 4 weeks, the daily speaking practice covers it. The software cards are not in the web review. If you work on the software line, download the [Anki deck](index.md#decks).
 
 !!! tip "No time, or you missed a few days"
     If you have only 10 minutes, do the review cards and the speaking. If you missed a few days, go on from the day where you stopped. Don't catch up and don't do double. For the cards, first finish the ones that are due.
@@ -77,9 +77,9 @@ The cards come in this order: NPI → schedule → MIL/FACA → English → soft
 
 ## Weekend check { #check }
 
-Do this on day 6 of each week. It takes about 20 minutes: 8 minutes of questions, 4 minutes of speaking, 8 minutes of writing. Don't look anything up in any of the three. **Don't do the review cards on this day**; leave the ones that are due for day 7. Questions you see for the first time in "Practice by topic" also use up that day's new cards. At the end, press "Export records" at the bottom of the quiz page and save a copy.
+Do this on day 6 of each week. It takes about 20 minutes: 8 minutes of questions, 4 minutes of speaking, 8 minutes of writing. Don't look anything up in any of the three. **Don't do the review cards on this day**; leave the ones that are due for day 7. Questions you see for the first time in "Choose your own" also use up that day's new cards. At the end, press "Export records" at the bottom of the quiz page and save a copy.
 
-| Week | Questions: 10 at random in [Practice by topic](../quiz/index.md) | Speaking: record 1 minute | Writing: on one page |
+| Week | Questions: open "Choose by level or type" on the [quiz page](../quiz/index.md), 10 at random | Speaking: record 1 minute | Writing: on one page |
 |---|---|---|---|
 | 1 | Topic: only "NPI and yield fundamentals". Level: only "Basic" | Exercise 1 on the [DFM review](../english/dfm-review.md) page | Draw DR → FAT → shipping → SAT → trial run → mass production, and write one deliverable for each step. Compare with the [tutorial](../hardware/tutorial/index.md) |
 | 2 | Only "Customer communication and cross-functional work". Levels "Basic" and "Advanced" | The six steps for [reporting a delay](../english/report-a-delay.md), with a new date that you make up | Two parts of a [weekly report](../core/reference/templates/weekly-report.md#example) in English: one sentence of overall status, and one top issue |
@@ -98,7 +98,7 @@ DR = design review. FAT / SAT = factory / site acceptance test.
     4. You made none of the mistakes listed under "Common mistakes" on that page.
 - **Writing**: every field has a specific person, date, number or document. No "as soon as possible", no "following up".
 
-**If you don't pass**: repeat only the part you failed, not the whole week. Questions: on days 1 and 2 of the next week, do "Only my mistakes" instead of reading a page. Speaking: on day 1 of the next week, record this one again instead of that day's English. Writing: finish it now, with the template open.
+**If you don't pass**: repeat only the part you failed, not the whole week. Questions: on days 1 and 2 of the next week, do "My mistakes" instead of reading a page. Speaking: on day 1 of the next week, record this one again instead of that day's English. Writing: finish it now, with the template open.
 
 ### A completed example: week 2
 

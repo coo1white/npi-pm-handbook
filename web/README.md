@@ -1,0 +1,71 @@
+# 新网站
+
+用 [Astro](https://astro.build/) 做的网站，就是线上的 <https://yokoten.app/>。它和旧的 MkDocs 网站读同一批文字：`docs/`、`i18n/en/`、`questions/`、`terms/`。写内容时只有加新页要顾到这里：在 `src/config/pages.json` 里登记一行，写好了再在 `src/config/ready.json` 里记一行。
+
+旧网站还留在仓库里，CI 每次照样构建、检查，但不发布：它是退路。怎么上线、怎么退回，见 [RELEASE.md](RELEASE.md)。
+
+## 做一次网站
+
+要 Node 22.23.4 以上（CI 用 22.24.0），Python 3.12 以上，装好仓库根目录的 `requirements.txt`。
+
+```bash
+cd web
+npm ci
+npm run build     # 做出 web/dist/，约 15 秒
+npm run check     # 跑全部检查，约 30 秒
+npm run dev       # 边改边看
+```
+
+## 每一步做什么
+
+```mermaid
+flowchart LR
+  A[docs、i18n、questions、terms] --> B[read/read.py]
+  B --> C[.data 和 .public]
+  D[design/RULES.md] --> E[tokens.css]
+  C --> F[Astro]
+  E --> F
+  F --> G[dist]
+  G --> H[check/all.mjs]
+```
+
+| 文件夹 | 放什么 |
+|---|---|
+| `read/` | 把 Markdown、题库、术语读成数据。正文一个字不改，小标题的 `#锚点` 和旧网站一样。例外只有「全部题目」：软件题去掉，锚点留着 |
+| `design/` | 外观规则 `RULES.md`，数据放在哪、有哪些字段（`DATA.md`），中文的设计规范（`system/`），和检查有没有守规则的程序。颜色、字号只在那张表里改。`drawn.mjs` 列着脚本画出来的每个画面（做题、搜索、问手册、录音、流程图），`check.mjs` 和存好的页一起查；加了新脚本或新画面，要在那里加一行 |
+| `src/config/` | 每一页在哪一章、回答哪个问题（`pages.json`），九章、附录和首页的情况（`taxonomy.json`），AI 对照公开资料核对过没有（`review.json`），写好没有（`ready.json`），问答框认得的词（`scope-words.json`；`hide` 那一段是怎么瞒、怎么给好处、怎么改记录的说法，问到只给「认出灰色地带」那一页，例题在 `check/ask-hide.json`） |
+| `src/config/spoken.json` | 大多数内容页平时会怎么问，中英文一般各七句，AI 写的，只给「问手册」找页用，不显示 |
+| `src/content/scenes/` | 场景练习，一个文件一个 |
+| `src/content/figures/` | 图的内容，一张图一个 JSON 文件，字段见 `design/DATA.md`；`src/figures/` 是画图的程序 |
+| `src/pages/`、`src/layouts/`、`src/components/`、`src/styles/`、`src/lib/` | 网址、版式、样式和取数据的程序 |
+| `src/lib/agent.ts` | 给 AI 读的两样：每个讲内容的页一份 Markdown（网址去掉末尾 `/` 加 `.md`），和总目录 `/llms.txt`（只列写好的页）。跟着网站一起生成，不用手写 |
+| `static/` | 在读者浏览器里跑的小程序：搜索、问手册、录音、流程图 |
+| `speech/` | 录音转文字用的 Whisper。文件约 107 MB，不进 Git，见 `speech/get.mjs` 开头 |
+| `check/` | 检查 |
+
+## 常做的事
+
+- **加一页**：照旧写 `docs/` 和 `i18n/en/`，在 `mkdocs.yml` 和 `mkdocs.en.yml` 的导航里加一行，再在 `src/config/pages.json` 里写它在哪一章、回答哪一个问题、是哪一类。没进导航、没在 `pages.json` 登记，`npm run build` 会停下来说；没写回答哪个问题，`npm run check` 会说。写好了，在 `src/config/ready.json` 里加一行，中文、英文分开写 `true`；不加就一直显示「修订中」：菜单里收在最后一行，灰字，不能点；搜索和「问手册」不给读者看。想让「问手册」更容易找到它，再在 `src/config/spoken.json` 里写几句大家平时会怎么问（不会显示在页面上）。
+- **加一个场景练习**：在 `src/content/scenes/` 加一个 JSON 文件，中英文都写在里面。写好了，在 `src/config/ready.json` 里加一行 `scenes/名字.md`；不加就显示「修订中」。
+- **AI 对照公开资料核对过一页**：`python read/approve.py zh,en "对照了什么" 页面路径`。第一个参数是核对过的那种语言（两种都核对过写 `zh,en`），没核对过的那种不会跟着变。网站上写「AI 对照公开资料核对过」和日期。以后那一页一改，日期还在，`npm run check` 会提醒再核对一次。真的逐条核对过才能跑；这不表示有人审过。
+- **一页变慢了**：检查里「每一页一秒内打开」不过时，跑 `node check/speed.mjs`，看最慢的几页和它们要的文件。它不开浏览器，照文件的真实大小和先后顺序算，每次结果一样；手机排版的时间算不进去，所以限在 800 毫秒。
+- **不再收的内容**：写进 `taxonomy.json` 的 `scope.off`。地址照样能开，只是不进菜单、列表和搜索。
+
+## 用了别人的什么
+
+| 东西 | 许可 | 全文 |
+|---|---|---|
+| IBM Plex Sans、IBM Plex Mono（字体） | SIL OFL 1.1 | `static/fonts/LICENSE-IBM-Plex.txt`，随网站发布 |
+| Mermaid（画流程图） | MIT | `docs/assets/vendor/mermaid.LICENSE.txt`，随网站发布 |
+| ts-fsrs（安排复习时间） | MIT | `docs/assets/vendor/ts-fsrs.LICENSE.txt`，随网站发布 |
+| Pagefind 1.6.0（搜索） | MIT | `static/pagefind.LICENSE.txt`，随网站发布 |
+
+其余在 `package.json` 里的（Astro、cheerio、jsdom 和它们带来的包）只在构建和检查时用，不进网站。语音文件的许可写在 `speech/files.json`。
+
+## 「开口练」转文字
+
+语音文件约 107 MB，不在仓库里，现在线上也没有：「开口练」能录音、回放、打字，没有「转成文字」。以后要加：
+
+1. 维护者先定文件放哪（比如放一个 GitHub Release）。
+2. CI 里在「新网站构建」之前加一步，把文件取到 `web/speech/files/`。指纹在 `speech/files.json`，对不上会停。
+3. 「新网站全部检查」那一步加环境变量 `LIVE: "1"`：以后少了语音文件就不放行。

@@ -1,0 +1,12 @@
+id: finished_goods
+label: Finished goods
+en: Finished goods
+zh: 成品
+also_zh: [产成品]
+category: supply
+status: official
+source: [ias2]
+source_zh: [mof_zh]
+def_zh: 做完、可以卖的产品，还在库存里
+def_en: Completed products held in stock, ready to be sold or shipped
+added: '2026-12-26'

@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/ppap.md
-source_sha: 7c5516fc0921
+source_sha: 24f406db75d2
 ---
 
 # Heron PPAP submission package
@@ -17,6 +17,7 @@ Production Part Approval Process (PPAP), version 1.0, 2026-07-03. Sections 9 and
 - **Dimensions:** the groove depth was measured on 100 parts from each cavity. 0 were out of tolerance. The process capability Ppk is 2.03 for cavity 1 and 1.98 for cavity 2.
 - **Gauge error (GR&R):** 3 gauges are accepted; the gauges for torque and sound level are accepted with conditions, see section 5.
 - **5 items are not finished,** see section 8. None of them is a class A issue.
+- **Result (added 2026-07-15):** Customer B approved it, see section 9.
 
 ## 2. What the customer requires
 
@@ -100,9 +101,9 @@ After the leaks, we checked for similar problems elsewhere, as the [leak FACA](f
 | Field | Entry |
 |---|---|
 | Part and change level | Heron door-open alarm, BOM Rev C |
-| Reason for submission and level | ☑ Initial submission, ☑ Level 3 |
+| Reason for submission and level | Initial submission, Level 3 |
 | Molds and production rate | 1 upper housing mold and 1 lower housing mold with 2 cavities each, all four cavities included; 300 units ÷ 4.0 h = 75 units/h |
-| Meets drawing and specification | ☑ Yes |
+| Meets drawing and specification | Yes |
 | Comments | Control plan version 1.0 not released, MIL-020 open; see section 8 |
 | Supplier signature | Quality engineer, Manufacturer H, 2026-07-03 |
 
@@ -144,10 +145,10 @@ There is no need to wait for agreement when we adjust a parameter within the ran
 | No. | Defect | Units in three weeks | Per 1,000 units | Priority |
 |---|---|---|---|---|
 | PF-03 | Trapped fiber | 20 | 2.9 | High, no change |
-| PF-04 | Sealing ring not fully seated | 12 | 1.7 | High → **medium** |
+| PF-04 | Sealing ring not fully seated | 12 | 1.7 | From high to **medium** |
 | PF-07 | Low sound level | 15 | 2.2 | High, no change |
 | PF-09 | Stripped screw | 21 | 3.0 | High, no change |
-| PF-12 | Sensing distance too short | 12 | 1.7 | High → **medium** |
+| PF-12 | Sensing distance too short | 12 | 1.7 | From high to **medium** |
 
 ## Appendix A: process flow diagram
 

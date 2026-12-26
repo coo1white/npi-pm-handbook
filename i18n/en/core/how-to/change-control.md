@@ -1,6 +1,6 @@
 ---
 source: core/how-to/change-control.md
-source_sha: 97d970a82f9b
+source_sha: 0087e5f4c8c7
 ---
 
 # Manage a change
@@ -54,6 +54,8 @@ Two exceptions always need the process, however small they are: a change that yo
 
 ## Five steps
 
+Request, assess the impact, approve, set the effective point and tell people, verify and close.
+
 ### 1. Request: put it on one page
 
 Anyone can request a change. Use the [change request template](../reference/templates/change-request.md) and fill in three lines first: **what it is now (which baseline version), what it should become, and why**. Give it a number and enter it in the change log.
@@ -91,7 +93,9 @@ Decide who can approve what when the project starts. An example is below. Set th
 
 ### 4. Set the effective point and tell people
 
-Approved does not mean in effect. Before the work starts, write down:
+Approved does not mean in effect. **Verify first, then switch**: the new version starts only when every verification that step 2 said to repeat has passed, and any new customer approval you need (such as [PPAP](../reference/glossary.md#production_part_approval_process), the production part approval process) is there in writing. Until then, hold everything made with the new version: do not ship or release it.
+
+Before the work starts, write down:
 
 - **Where the new version starts**: which day, which serial number, which version. Say what happens to the old ones made before that point.
 - **Which documents change with it**: specification, plan, acceptance criteria, task cards, SOP (standard operating procedure). Raise the version number of the baseline.
@@ -104,7 +108,7 @@ For how to put it in place in hardware, see the [four questions for putting an E
 You need all three before you close:
 
 - The change is **in place**, and nobody uses the old version anymore
-- There is **verification data**: the change does what it should, and nothing that worked before is broken
+- There is **verification data**: check once more after the switch that the change does what it should, and that nothing that worked before is broken
 - The documents and the baseline are **updated**, and the change log shows the close date
 
 Also record the time and money it really took. Your next estimate will be better.
@@ -187,7 +191,15 @@ The [change request template page](../reference/templates/change-request.md#exam
 4. The change was approved. A week later you find that the supplier is still machining to the old drawing. Which step was missed? What must that step write down?
 5. In an emergency change you "act first and complete it later". What is it that you complete later? What can never come later?
 
-??? note "Answer to question 1"
-    (b) does: it changes the acceptance criteria, so the party responsible for acceptance has to approve it. (a) does not, as long as it meets all five conditions; keep the parameter log. If the parameters are already locked, or a line transfer is under way, even a tiny change needs the process.
+??? note "Answers"
+    1. (b) does: it changes the acceptance criteria, so the party responsible for acceptance has to approve it. (a) does not, as long as it meets all five conditions; keep the parameter log. If the parameters are already locked, or a line transfer is under way, even a tiny change needs the process.
+    2. Repeat it back, give a time for your answer, and send a confirmation email the same day. Until you have written confirmation, work to the current version.
+    3. Time, cost, quality, risk and other people: for example the program, the AOI (automated optical inspection) template and repeating the verification.
+    4. Step 4. It must say from where the new version is used, which documents change with it, and who is told; and each of them must confirm.
+    5. The paperwork: the request, the impact assessment and the written confirmation. Approval by the person with authority can never come later.
 
-For how the change terms of the two lines match one to one, see [Changes and materials](../reference/crosswalk.md#changes-and-materials) in the hardware ↔ software crosswalk.
+For how the change terms of the two lines match one to one, see [Changes and materials](../reference/crosswalk.md#changes-and-materials) in the hardware and software crosswalk.
+
+## Next step
+
+Today, write a change that somebody only asked for verbally into a request, give it a number, and send it to the person who approves, with the date by which you need an answer. Use the [change request template](../reference/templates/change-request.md).

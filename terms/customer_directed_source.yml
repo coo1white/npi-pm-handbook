@@ -1,0 +1,11 @@
+id: customer_directed_source
+label: Customer-directed source
+en: Customer-directed source
+zh: 客户指定来源
+also_en: [Directed buy]
+category: supply
+status: official
+source: [iatf_dnv]
+def_zh: 供应商由客户选定；工厂仍要盯它的表现，做不好要处理
+def_en: The customer picks the supplier; the factory must still monitor its performance and act on problems
+added: '2026-12-26'

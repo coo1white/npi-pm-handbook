@@ -1,0 +1,10 @@
+id: response_time
+label: Response time
+en: Response time
+zh: 响应时间
+category: supply
+status: common
+source: [fresh_rt]
+def_zh: 从报修到对方按约定回应的时间；怎样算回应，看合同
+def_en: The time from the call to the agreed reply; the contract says what counts as a reply
+added: '2026-12-26'

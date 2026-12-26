@@ -1,12 +1,12 @@
 ---
 source: hardware/cases/8d-rejected-twice.md
-source_sha: 8bf4264e973d
+source_sha: cf19c0bb93ad
 description: "Case: Customer A rejects an 8D on broken glue beads twice. What the first two got wrong, and why agreeing on the verification first got the third one closed."
 ---
 
 # An 8D is rejected twice
 
-> Tags: mass production · 8D · customer communication · R5 ([what the R numbers mean](index.md))
+> Tags: mass production · 8D · customer communication
 
 (8D = Eight Disciplines, a problem-solving report in eight steps, D1 to D8. In this case: D3 = containment, D4 = root cause, D5 = choosing the actions, D6 = putting them in place and verifying them, D7 = preventing recurrence.)
 
@@ -96,3 +96,7 @@ Ask yourself before you send an 8D:
 2. **If you cross out the word "training", what is left of the action?**
 3. **If nothing had been changed, how likely would this verification result be?** If it is quite likely, the sample is too small, or you counted the wrong thing.
 4. **Where else are parts like this?** In process, in stock, in transit, in the customer's warehouse, and on other lines.
+
+## Next step
+
+Take the 8D you are about to send and check it against the four questions above. If it was rejected before, go through the customer's reasons one by one and write which section holds the evidence for each. For the eight steps, see [Run an 8D](../../core/how-to/run-8d.md).

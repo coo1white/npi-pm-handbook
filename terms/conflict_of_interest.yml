@@ -1,0 +1,11 @@
+id: conflict_of_interest
+label: Conflict of interest
+en: Conflict of interest
+zh: 利益冲突
+category: project
+status: official
+source: [cips]
+source_zh: [oracle_zh]
+def_zh: 个人的利益或关系，让人没法保持公正
+def_en: A personal, professional or public interest that keeps someone from being impartial
+added: '2026-12-26'

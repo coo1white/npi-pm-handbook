@@ -1,0 +1,12 @@
+id: delegation_of_authority
+label: DOA
+en: Delegation of authority
+abbr: DOA
+zh: 授权
+category: project
+status: common
+source: [undp]
+source_zh: [icguide_zh]
+def_zh: 有权的人把做某些决定的权力交给另一个人，写明范围
+def_en: Someone with authority gives another person the right to take certain decisions, within set limits
+added: '2026-12-26'

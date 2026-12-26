@@ -1,14 +1,16 @@
 ---
 source: about.md
-source_sha: 62969c024e22
+source_sha: 3e25e171e25b
 description: "Where this handbook comes from: 13 requirements from a typical 3C equipment PM job description and the pages that cover them, plus anonymization rules."
 ---
 
 # About this project
 
+The name comes from yokoten (横展, from the Japanese 横展開 yokotenkai), a lean manufacturing practice [used widely at Toyota](https://www.lean.org/the-lean-post/articles/yokoten-capturing-and-sharing-best-practices/): what one place has learned is spread to other places, which learn from it and adapt it instead of copying it blindly.
+
 ## Where the requirements come from
 
-The table of contents of this handbook is not guesswork. It starts from a typical job description (JD) for a "PM, 3C equipment" role (project manager, consumer electronics equipment) at a 3C automation equipment maker. We split the JD into 13 capability requirements (R1–R13), and each one must be covered by at least one page. In addition, R18 (line transfer and overseas site delivery) comes from a JD for an overseas assignment, and S1–S10 on the software line come from the maintainer's own practice of building software with AI agents. The table below lists only the JD requirements. The full traceability table is in the repository: [`project/requirements.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/requirements.md) (in Chinese).
+The table of contents of this handbook is not guesswork. It starts from a typical job description (JD) for a "PM, 3C equipment" role (project manager, consumer electronics equipment) at a 3C automation equipment maker. We split the JD into 13 capability requirements (R1–R13), and each one must be covered by at least one page. In addition, R18 (line transfer and overseas site delivery) comes from a JD for an overseas assignment, R19 (delivery and payment) comes from the nine-chapter plan set by the maintainer, and S1–S10 on the software line come from the maintainer's own practice of building software with AI agents. The table below lists only the JD requirements. The full traceability table is in the repository: [`project/requirements.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/requirements.md) (in Chinese).
 
 | Requirement in the JD | Where to look |
 |---|---|

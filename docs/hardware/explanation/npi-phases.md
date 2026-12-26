@@ -9,7 +9,7 @@
 | Proto（原型） | 概念能不能做出来 | 接 RFQ，评估可行性，DFM 初步反馈 |
 | EVT（工程验证） | 设计是否满足功能要求，选定一个能量产的设计 | 方案、DR，关键工艺 DOE；产品设计还会改 |
 | DVT（设计验证） | 设计是否满足全部规格、可靠性；零件换成量产模具做的 | 制造、调试、FAT；部分设备开始上线支持 build |
-| PVT（生产验证） | 量产工艺和设备能否按量产速度稳定生产 | SAT、试产，设备必须在量产条件下验证 |
+| PVT（生产验证） | 量产工艺和设备能否按量产速度稳定生产 | SAT 最好在 PVT 开始前做完，最晚在 PVT 结束前通过；支援试产，设备在量产条件下验证 |
 | MP / Ramp（量产 / 爬坡） | 产能爬坡到计划 | 爬坡支持、良率 / OEE 攻坚、移交 |
 
 !!! note
@@ -56,6 +56,12 @@
 如果按常见的 8–12 周做，FAT 会落在第 11–15 周，SAT 落在第 15–19 周，比 PVT 要求的晚 1–5 周。所以这条线必须在 DR 后第一周就把长交期料下单，物料没到齐时先做单站预装和单站调试。
 
 实际结果：伺服电机交期从 4 周变 6 周，FAT 拖到第 11 周，制造用了 8 周。PVT 的日期没有动，这 1 周只能从出货和架线里抢，4 周压成 3 周，SAT 仍在第 14 周。**设备会晚，客户的 build 不会等。** 知道会晚的当天，就把影响和追赶办法一起告诉客户，做法见案例[验收前一周的 UPH 缺口](../cases/uph-gap-before-buyoff.md)。
+
+## 下一步
+
+问客户要每个 build 的日期和台数，从日期往回数，写出 SAT、FAT、DR 各自最晚哪天。
+
+- 日期怎么排、缓冲放哪：[排项目进度计划](../../core/how-to/build-schedule.md)
 
 [^formlabs]: 台数、模具和治具状态见 [Formlabs: From POC to EVT, DVT, PVT, and Mass Production](https://formlabs.com/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/)。
 [^instrumental]: 台数、软模 / 硬模和测试站要求见 [Instrumental: EVT DVT PVT Whitepaper（PDF）](https://instrumental.com/wp-content/uploads/2020/10/EVT-DVT-PVT-Whitepaper.pdf)。原文没写这些台数对应多大走量，「走量大」是按台数和它的排期示例推断的。

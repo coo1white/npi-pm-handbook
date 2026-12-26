@@ -1,0 +1,30 @@
+{
+ "id": "8d-path", "kind": "path", "mark": "general",
+ "title": {"zh": "一页看完一次 8D", "en": "An 8D on one page"},
+ "phases": [
+  {"name": {"zh": "止血", "en": "Stop the damage"}, "steps": [
+   {"code": "D0", "link": {"zh": "d0", "en": "d0-preparation-and-emergency-response-actions"}, "name": {"zh": "准备和应急", "en": "Prepare and respond"},
+    "does": {"zh": "先回客户，先停货；决定要不要开 8D", "en": "Answer the customer, stop shipping; 8D or not?"}, "gives": {"zh": "开 8D 的决定，负责人", "en": "The decision to open an 8D, one owner"}},
+   {"code": "D1", "link": {"zh": "d1", "en": "d1-team"}, "name": {"zh": "组队", "en": "Build the team"},
+    "does": {"zh": "找懂产品和工艺的人，每人管一件具体的事", "en": "People who know the product, one clear job each"}, "gives": {"zh": "一份名单", "en": "A list of names"}},
+   {"code": "D2", "link": {"zh": "d2", "en": "d2-problem-description"}, "name": {"zh": "描述问题", "en": "Describe the problem"},
+    "does": {"zh": "用 5W2H 和「是 / 不是」写成能数的事实", "en": "Use 5W2H and is / is not to write facts you can count"}, "gives": {"zh": "一段没有猜测的事实", "en": "A set of facts with no guesses"}},
+   {"code": "D3", "link": {"zh": "d3", "en": "d3-interim-containment-action-ica"}, "name": {"zh": "临时围堵", "en": "Contain it"},
+    "does": {"zh": "圈出可疑范围，全部查一遍，锁住不良品", "en": "Check every suspect part, lock up the bad ones"}, "gives": {"zh": "四个地方的数量", "en": "Quantities in four places"}}]},
+  {"name": {"zh": "治病", "en": "Remove the cause"}, "steps": [
+   {"code": "D4", "link": {"zh": "d4", "en": "d4-root-cause-analysis-and-escape-point"}, "name": {"zh": "找根因", "en": "Find the root causes"},
+    "does": {"zh": "用鱼骨图把原因列全，再用 5 Whys 往下问", "en": "List causes on a fishbone, then ask 5 Whys"}, "gives": {"zh": "发生、流出各一条有证据的原因", "en": "Two causes with evidence"}},
+   {"code": "D5", "link": {"zh": "d5", "en": "d5-permanent-corrective-action-pca"}, "name": {"zh": "选对策，先试", "en": "Choose actions, try them"},
+    "does": {"zh": "能防错的优先；上线前先试", "en": "Error-proofing first; try it before it goes live"}, "gives": {"zh": "试过有效的对策", "en": "Actions that worked in a trial"}},
+   {"code": "D6", "link": {"zh": "d6", "en": "d6-implement-and-validate-the-permanent-corrective-action"}, "name": {"zh": "落地，再证明", "en": "Implement and validate"},
+    "does": {"zh": "装到量产线，用量产数据证明有效", "en": "Put them on the line, prove them in production"}, "gives": {"zh": "达到约定证据的对策", "en": "Actions that met the agreed evidence"}}]},
+  {"name": {"zh": "不再犯", "en": "Keep it from coming back"}, "steps": [
+   {"code": "D7", "link": {"zh": "d7", "en": "d7-prevent-recurrence"}, "name": {"zh": "防再发", "en": "Prevent recurrence"},
+    "does": {"zh": "查别的线，改文件，问下一个产品", "en": "Other lines, documents, the next product"}, "gives": {"zh": "改好的文件，检查结果", "en": "Updated documents, check results"}},
+   {"code": "D8", "link": {"zh": "d8", "en": "d8-closure-and-team-celebration"}, "name": {"zh": "结案，感谢团队", "en": "Close, thank the team"},
+    "does": {"zh": "和客户对证据，撤围堵，关闭", "en": "Go through the evidence, end containment, close"}, "gives": {"zh": "客户的书面确认", "en": "The customer's written confirmation"}}]}
+ ],
+ "beside": {"from": "D3", "to": "D8", "name": {"zh": "临时围堵", "en": "Containment"},
+  "text": {"zh": ["从 D3 开到 D8，每件都查过再出去。", "客户的条件满足了才撤。"], "en": ["Stays on from D3 to D8: every part is checked before it ships.", "It ends only when the customer's conditions are met."]}},
+ "back": {"zh": "D4 原因没有证据，接着查；D5 试了没用，重选对策；D6 量产里没用，回到 D4。", "en": "D4, no evidence: keep looking. D5, the trial fails: choose again. D6, it fails in production: back to D4."}
+}

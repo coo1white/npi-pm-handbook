@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/yield-drop-after-transfer.md
-source_sha: 27022d7de4e9
+source_sha: 7cea4bda9081
 ---
 
 # Yield drops 3 points after a line transfer
@@ -30,15 +30,16 @@ We chose 3. The reason: before taking the line apart, we had kept a full baselin
     - **Temperature affects viscosity**: when it is warmer, glue gets thinner, and at the same air pressure and time, more glue comes out[^1].
     - **Humidity mainly affects curing**: glue that cures with moisture cures faster in high humidity[^2]. And if refrigerated glue is opened before it is back at room temperature, water condenses and gets into it.
 3. **Compare consumables.** The glue was the same model from the same supplier. But the batch came from the Vietnam warehouse. The specification asked for cold storage, yet after arrival the glue had sat in a warehouse without temperature control for two weeks. A high storage temperature shortens the life of glue[^3]. One-component glue may also thicken early (a rule of thumb; the specification decides).
-4. **Break down the defects:**
+4. **Missed at the time, found only in the review: quarantine the suspect glue and the products made with it.** When we found that the glue had been stored badly, we should have stopped using that batch and quarantined it at once. Products made with it should have been labeled separately, held, and shipped only after the bond strength was confirmed.
+5. **Break down the defects:**
     - Glue overflow and insufficient glue: together about 2.2 points of the drop. The two defects go in opposite directions, so they must be investigated separately. In a hot workshop, glue gets thinner and tends to overflow. After poor storage, glue gets thicker and there tends to be too little of it.
     - The extra AOI NG (no good): the ceiling lights in the workshop were different from the ones in China. Ambient light got into the vision station. Most of these parts passed a manual re-check, so it was overkill (good parts rejected). This accounted for about 0.8 points.
     - The remaining 0.2 points or so (3.2 − 2.2 − 0.8) were spread over other defects, with no main cause.
-5. **Actions:**
+6. **Actions:**
     - Added local temperature and humidity control in the dispensing area, to get the temperature stable first. Glue is stored cold as the specification says, brought back to room temperature before use, and we record when each container is opened.
     - Added a light shield on the AOI station, and reconfirmed the light source parameters. Golden samples alone cannot show the improvement. We also tested the good parts that had been wrongly rejected and known defective parts, and locked the parameters only when overkill had gone down and there were no escapes (missed defects).
     - Both changes went into the change list, and at requalification we told the customer about them before they asked.
-6. **Daily update in English.** We sent the customer a comparison table with: "baseline / current / reason for the difference / action / expected recovery date".
+7. **Daily update in English.** We sent the customer a comparison table with: "baseline / current / reason for the difference / action / expected recovery date".
 
 ## Result
 

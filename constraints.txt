@@ -3,7 +3,7 @@
 # 升级（在新的虚拟环境里）：
 #   grep -v '^-c' requirements.txt > /tmp/r.txt && pip install -r /tmp/r.txt
 #   把 `pip freeze` 的输出替换掉下面的列表，跑完 CONTRIBUTING.md 里的检查，看一眼网站，再提 PR。
-# 要 Python 3.11.5 以上；CI 用 3.12。
+# 要 Python 3.12 以上；CI 用 3.12。
 babel==2.19.0
 backrefs==8.3.3
 certifi==2026.11.20

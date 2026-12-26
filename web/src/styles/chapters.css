@@ -1,0 +1,63 @@
+/* 九章：菜单、首页的图、现在遇到什么、附录、章页。规则和数值都在 design/RULES.md，这里只写档位的名字 */
+
+/* ---- 左边菜单 ---- */
+.side li > a.num { display: flex; } .side a.num i { flex: none; width: 20px; font-variant-numeric: tabular-nums; }
+.side .sub { display: block; padding: 12px 8px 4px 28px; font-size: var(--size-caption); font-weight: 500; line-height: 1.5; color: var(--ink); }
+.side li li > a { padding-left: 28px; } .side li > .sub + ul { padding-bottom: 0; } .side li > ul:last-child { padding-bottom: 8px; }
+
+/* ---- 九章的图。线由 components/loop.ts 画，这里放名字和字；坐标是同一张图上的，两边要一起改 ---- */
+.route { position: relative; width: 960px; height: 596px; margin: 0 calc(50% - 480px); } .route .lines { position: absolute; inset: 0; } .route .lines svg { display: block; } .route :is(.tall, .narrow) { display: none; }
+.s-tint { stroke: var(--tint); }
+.route li, .route p { position: absolute; } .route li { transform: translate(-50%, -50%); }
+.route a { display: flex; align-items: center; padding: 0 12px; background: var(--bg); font-size: var(--size-small); line-height: 1.3; white-space: nowrap; text-decoration: none; }
+.route i { flex: none; margin-right: 8px; border: 1px solid var(--pen); border-radius: var(--corner-full); background: var(--bg); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.route:has(.through li:nth-child(1) a:is(:hover, :focus-visible)) .r6, .route:has(.through li:nth-child(2) a:is(:hover, :focus-visible)) .r7, .route:has(.through li:nth-child(3) a:is(:hover, :focus-visible)) .r8, .route:has(.through li:nth-child(4) a:is(:hover, :focus-visible)) .r9 { stroke: var(--accent); }
+.route a:hover, .route a:focus-visible { color: var(--accent); } .route a:is(:hover, :focus-visible) i { border-color: var(--accent); } .route li:focus-within { z-index: 1; }
+.road a { background: var(--tint); font-size: var(--size-heading); } .road b { font-weight: 600; } .road i { width: 28px; height: 28px; font-size: var(--size-small); line-height: 26px; }
+.road li:nth-child(1) { left: 298px; top: 150px; } .road li:nth-child(2) { left: 480px; top: 150px; } .road li:nth-child(3) { left: 662px; top: 150px; } .road li:nth-child(4) { left: 480px; top: 446px; } .road li:nth-child(5) { left: 480px; top: 370px; }
+.through b { font-weight: 500; } .through i { width: 20px; height: 20px; font-size: var(--size-caption); line-height: 18px; } .through li { left: 480px; }
+.through li:nth-child(1) { top: 13px; } .through li:nth-child(2) { top: 41px; } .through li:nth-child(3) { top: 69px; } .through li:nth-child(4) { top: 97px; } .through a { min-height: 28px; }
+.route .trust { left: 340px; top: 230px; width: 280px; text-align: center; } .trust strong { display: block; font-size: var(--size-section); font-weight: 600; line-height: 1.35; color: var(--accent); } .trust span { display: block; margin-top: 4px; font-size: var(--size-caption); line-height: 1.5; color: var(--muted); }
+.route .same { left: 380px; top: 398px; width: 200px; font-size: var(--size-caption); line-height: 20px; text-align: center; color: var(--muted); }
+.route .back { top: 260px; width: 140px; transform: translateY(-50%); font-size: var(--size-caption); line-height: 1.5; } .back span { display: block; } .route .b1 { left: 146px; text-align: right; } .route .b3 { left: 674px; }
+.route-line { margin-top: 24px; font-size: var(--size-small); line-height: 1.6; text-align: center; color: var(--muted); }
+.route.en .road a { font-size: var(--size-small); } .route.en .road li:nth-child(-n+3) b { white-space: normal; } .route.en .road li:nth-child(1) b { width: 72px; } .route.en .road li:nth-child(2) b { width: 136px; } .route.en .road li:nth-child(3) b { width: 80px; } .route.en .trust span { width: 168px; margin: 4px auto 0; }
+
+/* ---- 首页：现在遇到什么。一行一种情况，点开先看做什么 ---- */
+.now { max-width: var(--measure); margin: 0 auto; border-top: 1px solid var(--line); } .now details { border-bottom: 1px solid var(--line); }
+.now summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 8px 0; font-weight: 500; line-height: 1.6; list-style: none; cursor: pointer; } .now summary::-webkit-details-marker { display: none; } .now summary:hover { color: var(--accent); }
+.now summary::after { content: "+"; flex: none; width: 20px; font: 400 var(--size-heading)/1 var(--sans); text-align: center; color: var(--muted); } .now details[open] > summary::after { content: "−"; }
+.now dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 4px 0 20px; font-size: var(--size-small); line-height: 1.6; } .now dt { margin-bottom: 4px; font-size: var(--size-caption); color: var(--muted); } .now dd + dd { margin-top: 4px; } .now dd a { text-decoration: none; } .now dd a:hover { color: var(--accent); } .now div:first-child dd a { font-weight: 500; color: var(--accent); }
+.now p { padding-bottom: 20px; font-size: var(--size-small); }
+
+/* ---- 首页：附录 ---- */
+.appendix { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--line); padding-top: 24px; } .appendix a { display: block; text-decoration: none; } .appendix a:hover b { color: var(--accent); } .appendix b { display: block; font-weight: 500; line-height: 1.5; } .appendix small { display: block; margin-top: 4px; font-size: var(--size-small); line-height: 1.6; color: var(--muted); }
+
+/* ---- 章页 ---- */
+.part { scroll-margin-top: calc(var(--header) + 24px); } .part + .part { margin-top: var(--above-section); } .part > h2 { margin-bottom: 20px; font-size: var(--size-section); font-weight: 600; line-height: 1.35; }
+.set { scroll-margin-top: calc(var(--header) + 24px); } .set + .set { margin-top: var(--above-heading); } .set > :is(h2, h3) { margin-bottom: 12px; font-size: var(--size-heading); font-weight: 600; line-height: 1.4; }
+.steps-table td.none { color: var(--muted); } .part .aside { margin-top: 12px; font-size: var(--size-caption); line-height: 1.5; color: var(--muted); }
+.rows { border-top: 1px solid var(--line); } .rows li { border-bottom: 1px solid var(--line); } .rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; padding: 12px 0; text-decoration: none; } .rows a:hover b { color: var(--accent); } .rows b { font-weight: 500; line-height: 1.6; } .rows small { grid-column: 1; font-size: var(--size-small); line-height: 1.6; color: var(--muted); } .rows i { grid-column: 2; grid-row: 1; font-size: var(--size-caption); line-height: 2; color: var(--muted); }
+
+/* 手机、平板和纸上：另一张图，358 宽。路竖着走，四圈的名字叠在上面，每个 40 高，好按。
+   图比正文那一栏宽，所以按正中放，伸进左右的留白里：360 宽的屏幕正好放得下。左右的位置都从正中量，下面 320 宽的那张才能共用 */
+@media print, screen and (max-width: 1023px) {
+  .route { width: 358px; height: 728px; margin: 0; left: 50%; transform: translateX(-50%); } .route .wide { display: none; } .route .tall { display: block; } .route .lines { left: 0; }
+  .road li:nth-child(1) { left: calc(50% - 92px); top: 184px; transform: translateY(-50%); } .road li:nth-child(2) { left: auto; right: 25px; top: 308px; transform: translateY(-50%); } .road li:nth-child(3) { left: auto; right: 25px; top: 462px; transform: translateY(-50%); } .road li:nth-child(4) { left: 50%; top: 676px; } .road li:nth-child(5) { left: 50%; top: 612px; }
+  .road a { min-height: 40px; font-size: var(--size-body); } .road li:nth-child(2) a, .road li:nth-child(3) a { flex-direction: row-reverse; background: none; } .road li:nth-child(2) i, .road li:nth-child(3) i { margin: 0 0 0 20px; }
+  .through li { left: 50%; } .through li:nth-child(1) { top: 20px; } .through li:nth-child(2) { top: 60px; } .through li:nth-child(3) { top: 100px; } .through li:nth-child(4) { top: 140px; } .through a { min-height: 40px; }
+  .route .trust { left: calc(50% - 60px); top: 344px; width: 160px; } .trust strong { font-size: var(--size-heading); } .trust span { width: 92px; margin: 4px auto 0; } .route.en .trust span { width: 100px; }
+  .route .same { left: calc(50% - 100px); top: 634px; } .route .back { width: 116px; } .route .b1 { left: calc(50% - 55px); top: 246px; text-align: left; } .route .b3 { left: calc(50% - 63px); top: 530px; text-align: right; }
+  .route.en .road li:nth-child(n+4) b { width: 96px; white-space: normal; } .route.en .b1 { width: 140px; } .en .b1 span:nth-child(-n+3) { display: inline; }
+  .route-line { max-width: 358px; margin: 16px auto 0; }
+}
+/* 比 358 还窄的屏幕（320 的小手机，或者电脑上放大到 400%）：换成 320 宽的那张。缩小的话字会不到 12px，切边的话外面四圈就断了，所以只把圈收拢，字不变 */
+@media screen and (max-width: 357px) {
+  .route { width: 320px; } .route .tall { display: none; } .route .narrow { display: block; } .road li:is(:nth-child(2), :nth-child(3)) { right: 12px; }
+}
+@media print { .route { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+
+@media screen and (max-width: 1023px) { .appendix { grid-template-columns: repeat(3, minmax(0, 1fr)); } .side li > a.num { align-items: center; } }
+@media screen and (max-width: 767px) {
+  .now dl { grid-template-columns: minmax(0, 1fr); gap: 12px; } .now dt { margin: 0; } .now dd a { display: flex; align-items: center; min-height: 40px; } .now dd + dd { margin: 0; } .appendix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

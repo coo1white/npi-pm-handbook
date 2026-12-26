@@ -1,0 +1,13 @@
+id: on_time_in_full
+label: OTIF
+en: On time in full
+abbr: OTIF
+zh: 准时足量
+also_en: ['On-time, in-full']
+category: supply
+status: common
+source: [scmr, mckinsey_otif]
+source_zh: [item_otif_zh]
+def_zh: 交货的日期和数量都对；没有统一算法，要问客户怎么算
+def_en: Delivered on the right date in the right quantity; there is no standard formula, so ask how the customer counts
+added: '2026-12-26'

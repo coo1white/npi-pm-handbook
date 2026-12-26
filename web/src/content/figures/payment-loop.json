@@ -1,0 +1,15 @@
+{
+ "id": "payment-loop", "kind": "loop", "mark": "general",
+ "steps": [
+  {"number": 1, "name": {"zh": "预测", "en": "Forecast"}},
+  {"number": 2, "name": {"zh": "备料", "en": "Materials"}},
+  {"number": 3, "name": {"zh": "生产", "en": "Build"}},
+  {"number": 4, "name": {"zh": "送货", "en": "Ship"}},
+  {"number": 5, "name": {"zh": "收货", "en": "Receipt"}},
+  {"number": 6, "name": {"zh": "开票", "en": "Invoice"}},
+  {"number": 7, "name": {"zh": "收款", "en": "Payment"}}],
+ "back": {"to": 2, "text": {"zh": "拿去买下一批料", "en": "pays for the next materials"}, "textPhone": {"zh": ["拿去买", "下一批料"], "en": ["pays for", "the next", "materials"]}},
+ "alt": {
+  "zh": "七个环节，按先后：1 预测，2 备料，3 生产，4 送货，5 收货，6 开票，7 收款。有一条箭头从收款回到备料，因为收到的钱要拿去买下一批料。",
+  "en": "Seven stations in order: 1 Forecast, 2 Materials, 3 Build, 4 Ship, 5 Receipt, 6 Invoice, 7 Payment. An arrow goes from Payment back to Materials, because the payment helps pay for the next materials."}
+}

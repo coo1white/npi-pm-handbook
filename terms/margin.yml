@@ -1,0 +1,10 @@
+id: margin
+label: Margin
+en: Margin
+zh: 利润
+category: supply
+status: common
+source: [cambridge_margin]
+def_zh: 售价减去成本剩下的钱；有人用它指百分比，先问清
+def_en: The price minus the cost. Some people mean a percentage, so ask which one
+added: '2026-12-26'

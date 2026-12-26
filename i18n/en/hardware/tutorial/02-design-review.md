@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/02-design-review.md
-source_sha: 776e568219ae
+source_sha: 02f37c71a640
 ---
 
 # 2. Design review and DFM
@@ -17,7 +17,7 @@ After the first draft of the concept, the process team found two problems. The s
 2. **Assess feasibility**: give a conclusion for each key process: "proven solution exists / needs validation (by DOE (design of experiments) or sample builds) / high risk". Put the items that need validation **into the schedule**. Do not wait until FAT (factory acceptance test) to find out.
 3. **Give DFM/DFA (design for manufacturing / design for assembly) feedback to the customer**: collect the difficulties caused by the product design (hole positions, locating datums, glue paths) into a DFM report. Make suggestions and let the customer decide whether to change the product. See [Do a DFM/DFA review](../how-to/dfm-dfa-review.md).
 4. **Break down the cost**: split it into BOM (bill of materials), outsourced machining, labor hours, travel and on-site work, and risk reserve, and look for places to cut cost. See [Do cost analysis and cost-down](../how-to/cost-down.md).
-5. **DR (design review)**: pass the internal review first, then review with the customer. Once the customer signs, the design is frozen. **From then on, every change goes through [change control](../../core/how-to/change-control.md) first.** Once it is approved, issue an ECN (engineering change notice).
+5. **DR (design review)**: pass the internal review first, then review with the customer. Once the customer signs, the design is frozen. **From then on, every change goes through [change control](../../core/how-to/change-control.md) first.** Once it is approved, issue an ECN (engineering change notice). NASA's systems engineering handbook works the same way: set the baseline at the review, and approve every later change first.[^cm]
 
 ## Deliverables
 
@@ -33,8 +33,24 @@ After the first draft of the concept, the process team found two problems. The s
 - Glue bead inspection: switched to a camera one step higher in resolution, cost +1.5%. This was not added to the quote (it shows up as an overspend at close-out). It went into the risk register and was marked as mitigated.
 - Price: fully automatic sorting of NG (no good) parts was replaced with an NG lane where a person re-checks them (the customer agreed), and screw feeding was changed from a robot arm to a vibratory bowl feeder + linear feeder. This brought the price back within budget.
 
+!!! note "What has a source, and what is this handbook's advice"
+    - With a source: freeze after the review, and approve a change before making it. See the footnote. For DFM, see [Do a DFM/DFA review](../how-to/dfm-dfa-review.md).
+    - This handbook's advice: the three levels of feasibility, how to split the cost, and doing the internal review before the customer review.
+    - The bead width, the deformation, and the quote and cost percentages are numbers of the Falcon line (a fictional project).
+
 ## Check yourself
 
 1. What are the three levels of conclusion in a feasibility assessment? What should you do with items that "need validation"?
 2. Can the PM decide alone to change the product because of a DFM finding? How should the PM move the issue forward?
 3. After the DR is signed off, what process must a design change go through? Why?
+
+??? note "Answers"
+    1. Proven solution, needs validation, high risk. Put the items that need validation into the schedule; do not wait until FAT to find out.
+    2. No. Write a DFM report with the problem, the impact and a suggestion, and let the customer decide.
+    3. Change control first, and an ECN only after approval. The signed-off design is a frozen baseline, so the cost of a change must be clear first.
+
+## Next step
+
+Once the DR is signed, freeze the drawings, and ask purchasing to order the long-lead parts within the first week. Then read [3. Build and FAT](03-build-fat.md).
+
+[^cm]: [NASA Systems Engineering Handbook, section 6.5: Configuration Management](https://www.nasa.gov/reference/6-5-configuration-management/): the product baseline is typically set when the Critical Design Review (CDR) is complete. After that, a change is proposed, evaluated and approved before it is made.

@@ -1,0 +1,6 @@
+---
+// 收起来的一行：修订中的和还没写的页，点开看名字，灰字，不能点。菜单、工具箱、跟项目共用。id 是正在看的那一页，它在里面就先打开
+import { L, STATE, type Lang, type State } from '../lib/data';
+const { lang, list, id } = Astro.props as { lang: Lang; list: { id: string; t: string; state: State }[]; id?: string }, W = STATE(lang);
+---
+{list.length > 0 && <details class="later" open={!!id && list.some((i) => i.id === id)}><summary>{[...new Set(list.map((i) => W[i.state]))].join(L(lang, '、', ', '))}<i>{list.length}</i></summary><ul>{list.map((i) => <li class="wait" aria-current={id && i.id === id ? 'page' : undefined}><span>{i.t}</span><i>{W[i.state]}</i></li>)}</ul></details>}

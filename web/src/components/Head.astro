@@ -1,0 +1,11 @@
+---
+// 「读的页」的页头：属于哪一项、标题、副标题、是什么页、AI 核对过没有
+import { type Lang } from '../lib/data';
+const { up, h, sub, chips = [], mark, quote, by } = Astro.props as { lang: Lang; up?: string[]; h: string; sub?: string; chips?: string[]; mark?: { state: number; t: string }; quote?: string; by?: string };
+---
+<header class="hd">
+  {up && <a class="up" href={up[0]}>{up[1]}</a>}
+  <h1>{h}</h1>{sub && <p class="lead">{sub}</p>}
+  {(chips.length > 0 || mark) && <div class="meta">{chips.length > 0 && <p class="chips">{chips.map((c) => <span>{c}</span>)}</p>}{mark && <p class="rv" data-rv={mark.state}>{mark.t}</p>}</div>}
+  {quote && <blockquote class="by"><b>{by}</b>{quote}</blockquote>}
+</header>

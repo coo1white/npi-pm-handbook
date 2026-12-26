@@ -1,0 +1,12 @@
+id: manufacturing_overhead
+label: Overhead
+en: Manufacturing overhead
+zh: 制造费用
+also_en: [Production overhead]
+category: supply
+status: common
+source: [openstax_ma, ias2]
+source_zh: [mof_zh]
+def_zh: 生产里没法直接算到某一件产品上的成本，如设备折旧、水电、支援人员
+def_en: Production costs that cannot be traced to one unit, such as depreciation, utilities and support labor
+added: '2026-12-26'

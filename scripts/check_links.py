@@ -12,6 +12,9 @@
 不查：http(s)、mailto 等外链，纯 #锚点，代码块和行内代码里的内容，锚点本身是否存在，以 / 开头的地址
 （后两样由看构建结果的 check_site.py 查）。
 
+场景练习只在新网站（web/）上有，不是 Markdown：链接写成 scenes/名字.md，对的是 web/src/content/scenes/名字.json（web/read/read.py 也这样认）。
+旧网站没有这些页，scripts/scenes_hook.py 构建时把链接去掉，只留文字。
+
 导航里登记了、但文件还没写出来的页面（内容还在路上），链到它不算失败，单独列成「待内容补齐」提醒。
 构建时才生成的页面（题库钩子 scripts/qb/hook.py 生成的 quiz/all.md 等）视为存在。
 
@@ -34,6 +37,7 @@ SITES = [
 ]
 # scripts/qb/build.py 的 outputs() 在构建时生成，不在仓库里；中英两站都有
 GENERATED = {"quiz/all.md", "quiz/questions.json", "practice/decks/question-bank.tsv"}
+SCENES = ROOT / "web" / "src" / "content" / "scenes"
 
 FENCE = re.compile(r"^[\s>]*(`{3,}(?=[^`]*$)|~{3,})(.*)")  # 一行写完的 ```x``` 是行内代码，不是代码块开头
 INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
@@ -129,6 +133,7 @@ def resolve(target: str, page: str, is_href: bool) -> list[str] | None:
 
 def main() -> int:
     failures, pending, checked, files = [], [], 0, 0
+    built = GENERATED | {f"scenes/{p.stem}.md" for p in SCENES.glob("*.json")}  # 不在 docs/ 里、但网站上会有的页
     for root, config in SITES:
         if not root.is_dir():
             continue
@@ -156,7 +161,7 @@ def main() -> int:
                 if any(c.startswith("../") for c in cands):
                     failures.append(f"{site}/{page}:{n}: 链接「{target}」跑出了 {site}/，每个语言站只能链本站文件")
                     continue
-                if any((root / c).is_file() or c in GENERATED for c in cands):
+                if any((root / c).is_file() or c in built for c in cands):
                     continue
                 if any(c in planned for c in cands):
                     pending.append(f"{site}/{page}:{n}: 「{target}」已登记在导航里，文件还没写")

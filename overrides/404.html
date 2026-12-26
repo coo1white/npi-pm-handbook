@@ -17,7 +17,7 @@
 {% set only_en = config.theme.language == "en" %}
 
 {% block htmltitle %}
-    <title>{% if not only_en %}页面找不到 / {% endif %}Page not found - Loopbook</title>
+    <title>{% if not only_en %}页面找不到 / {% endif %}Page not found - Yokoten</title>
 {% endblock %}
 
 {#- 主题只给有目录的页加「跳到正文」，这一页没有目录，自己补 #}
@@ -52,7 +52,7 @@
       document.querySelectorAll("[data-zh]").forEach(function (e) { e.hidden = true })
       document.documentElement.lang = "en"
       {% if not only_en %}document.body.lang = "zh"{% endif %}
-      document.title = "Page not found - Loopbook"
+      document.title = "Page not found - Yokoten"
     }
   </script>
 {% endblock %}

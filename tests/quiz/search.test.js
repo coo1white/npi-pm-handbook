@@ -1,5 +1,6 @@
 "use strict";
-/* 站内搜索搜得到、第一条合理。直接执行构建出来的主题搜索 worker，读构建出来的索引和配置，不经过页面（页面那一段由 loading.test.js 测）。
+/* 只给旧网站（MkDocs 构建出来的 site/）用：它直接跑主题的搜索 worker，新网站（web/dist）换成了 Pagefind。新网站上同样的事由 web/check/first-load.test.mjs 查，对照表见 README.md。
+   站内搜索搜得到、第一条合理。直接执行构建出来的主题搜索 worker，读构建出来的索引和配置，不经过页面（页面那一段由 loading.test.js 测）。
    改了 mkdocs.yml、mkdocs.en.yml 里 search 的设置、scripts/search_hook.py 或升级主题后，靠这里发现「一条都没有」。先构建中英两站再跑。 */
 const test = require("node:test");
 const assert = require("node:assert/strict");

@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/yield-stuck-at-92.md
-source_sha: 12f1467fcc63
+source_sha: c2d8d060d76a
 ---
 
 # Yield stuck at 92%
@@ -30,8 +30,9 @@ We chose 3. The reason: a week of parameter changes had not converged. That mean
     - So the real yield was about 95.6%, not 92%. But it was still about 3 points below the 98.5% target. **In the biggest NG item, 70% of the parts were good, so tuning parameters to fix it could never converge. But overkill was less than half of all the NG, so fixing the AOI alone was not enough either.**
 3. The cause of the overkill: AOI used the edge of the product as its locating datum (the reference it measures from). The incoming parts had burrs on the edge. The camera took the burr as the edge, so the offset measurement was shifted.
 4. We agreed with the customer to use the locating holes on the product as the vision datum instead. (In the customer's drawing, the locating holes have a tighter tolerance.)
-5. We made a new Pareto chart for the 4.4% of real defects. The top three were real offset, glue overflow and insufficient hold pressure. For real offset, we checked the positioning at the lamination station. For glue overflow and insufficient hold pressure, we ran a DOE (design of experiments) each.
-6. Every day, we reported "real yield" and "AOI yield" to the customer as two separate numbers, and stated which of the two the 98.5% target refers to.
+5. **Missed at the time, found only in the review: check the products that the old datum had passed.** With the wrong datum, parts with real offset may also have been judged OK. Once the datum was changed, we should have held and labeled the stock that the old datum had judged OK, and retested samples from it and from the shipped batches. If any were missed, the customer must be told.
+6. We made a new Pareto chart for the 4.4% of real defects. The top three were real offset, glue overflow and insufficient hold pressure. For real offset, we checked the positioning at the lamination station. For glue overflow and insufficient hold pressure, we ran a DOE (design of experiments) each.
+7. Every day, we reported "real yield" and "AOI yield" to the customer as two separate numbers, and stated which of the two the 98.5% target refers to.
 
 ## Result
 

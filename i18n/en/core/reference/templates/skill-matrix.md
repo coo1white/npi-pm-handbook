@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/skill-matrix.md
-source_sha: 9a3fc6c0eada
+source_sha: 657a7acde78f
 ---
 
 # Skill matrix and test sheet template
@@ -23,9 +23,9 @@ Companies use different scales. If the customer has their own, use it. This hand
 
 ## Completed example
 
-Two shifts on the customer's line (illustrative). ★ marks a key skill: if nobody can do it, the line stops, defects may escape, or someone may get hurt. For A–D, write real names in your own table.
+Two shifts on the customer's line (illustrative). A skill marked "key" is one where, if nobody can do it, the line stops, defects may escape, or someone may get hurt. For A–D, write real names in your own table.
 
-| Person | Role | Shift | Change material | Reset alarm | Changeover ★ | Robot alarm ★ | Routine check and maintenance |
+| Person | Role | Shift | Change material | Reset alarm | Changeover (key) | Robot alarm (key) | Routine check and maintenance |
 |---|---|---|---|---|---|---|---|
 | A | Operator | Day | 3 | 3 | 0 | 0 | 3 |
 | B | Technician | Day | 3 | 4 | 3 | 3 | 4 |
@@ -45,8 +45,8 @@ Each shift has 1 person for changeover. That is "just enough": it meets the mini
 
 | Gap | Who learns | Who teaches | Target | Test date |
 |---|---|---|---|---|
-| Robot alarm, night shift | D | The on-site engineer (B is only level 3 and cannot teach yet) | 1 → 3 | June 12 |
-| Routine check and maintenance, night shift | D | B. D moves to the day shift for two days to work alongside B, and the on-site engineer covers those two nights | 2 → 3 | June 5 |
+| Robot alarm, night shift | D | The on-site engineer (B is only level 3 and cannot teach yet) | From 1 to 3 | June 12 |
+| Routine check and maintenance, night shift | D | B. D moves to the day shift for two days to work alongside B, and the on-site engineer covers those two nights | From 2 to 3 | June 5 |
 
 Until the gap is closed, the on-site engineer covers robot alarms on the night shift and does not leave. When people change shifts or leave, or when an SOP (standard operating procedure) is revised, update the matrix the same day.
 
@@ -69,7 +69,7 @@ One row per person per skill. Before the test, each person must have done the jo
 | What is tested, and what counts as a pass | Two common alarms are set up on site; with no hints, each one is cleared within 10 minutes; no safety step is missed |
 | Actual result | Before the test: done correctly once on June 10 and once on June 11. Test: first alarm, 6 minutes; second: 8 minutes; stopped the machine and hung the lockout tag |
 | Key points repeated back | 3 of 3 correct: stop the machine and hang the tag first; confirm there is no part in the gripper; after the reset, run one cycle at low speed |
-| Result and level | Pass, 1 → 3 |
+| Result and level | Pass, from 1 to 3 |
 | Examiner's signature, date | On-site engineer, June 12 |
 | Signature of the person tested | D |
 | If failed: what to practice, and the new test date | — |
@@ -81,7 +81,7 @@ One wrong safety step is a fail. Do not average it with the other items. The tim
 ```markdown
 # <line name> Skill Matrix — updated YYYY-MM-DD
 
-| Person | Role | Shift | Skill 1 ★ | Skill 2 | Skill 3 |
+| Person | Role | Shift | Skill 1 (key) | Skill 2 | Skill 3 |
 |---|---|---|---|---|---|
 | | | | | | |
 | Level 3 or above: day / night | | | / | / | / |

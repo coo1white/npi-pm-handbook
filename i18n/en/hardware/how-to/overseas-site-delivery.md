@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/overseas-site-delivery.md
-source_sha: 3d43adc71d39
+source_sha: 9a624fe7f272
 description: "How to run an overseas equipment site: what to prepare before you leave, four things to do every day, building a local team, and the criteria for leaving."
 ---
 
@@ -71,6 +71,19 @@ For the last four items, the evidence is the [handover list](../../core/referenc
 2. Site conditions do not match what was agreed. What is the first step?
 3. At a minimum, what must the exit criteria include? Who signs them?
 4. Why "let local people take the lead", with the on-site team only watching?
+
+??? note "Answers"
+    1. People, permits, goods, site, head office.
+    2. Tell the customer in writing the same day, with a site condition notice: what was agreed, what you measured, and the impact. Do not make verbal promises.
+    3. Targets met for some days in a row with local people handling the alarms; class A issues closed; skills on every shift; local-language documents; spare parts; remote support. Agree on them with the customer; both sides sign.
+    4. After you leave, they have to handle it alone. If they have only watched, problems start in the first week.
+
+## Next step
+
+Before the next trip, copy the five lines (people, permits, goods, site, head office). Write one owner and one date on each.
+
+- For the report every day: [daily site report template](../reference/templates/site-daily-report.md)
+- For what to hand over when you leave: [handover list](../../core/reference/templates/handover-list.md)
 
 [^permit]: Vietnam as an example: Decree 393/2026/ND-CP took effect on 2026-12-05 and replaced Decree 219 of 2025. Managers, experts and technical workers who work there for no more than 90 days in total in a calendar year do not need a work permit, but the employer must notify the authorities at least 3 working days before the work starts. People who are employed and paid locally still need a permit. See [Baker McKenzie's explanation](https://www.bakermckenzie.com/en/insight/publications/2026/11/vietnam-new-decree-on-foreign-employees) and the [English translation of the decree](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html) (viewed 2026-12-22). The visa is a separate matter; confirm it separately. Laws change. Follow the rules in force when you leave.
 [^ot]: Vietnam as an example: overtime needs the employee's own consent. It may not exceed 50% of normal hours per day, 40 hours per month, or 200 hours per year. Some industries, such as the manufacture of electronics for export, and certain situations may go up to 300 hours per year. See [Article 107 of the Labor Code](https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf), published in Vietnam's official gazette in February 2026, and a [Q&A on the Vietnamese government website, September 2026](https://baochinhphu.vn/xac-dinh-so-gio-lam-them-vuot-quy-dinh-102260828111110724.htm) (both in Vietnamese, viewed 2026-12-22). The 60 hours per month that some people still quote was a temporary COVID-19 measure (Resolution 17/2022/UBTVQH15). It ended on 2023-01-01; see Article 4(2) and the appendix of [Resolution 80/2023/QH15](https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Resolution-80-2023-QH15-continuation-implementation-certain-covid-19-management-policies-561318.aspx) (viewed 2026-12-22). Plan with 40 hours. If the customer says 60 is possible, ask the customer's HR to state the current legal basis in writing; without it, stay at 40. The customer's site rules may be stricter; follow the stricter one.

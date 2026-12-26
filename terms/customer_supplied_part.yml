@@ -1,0 +1,12 @@
+id: customer_supplied_part
+label: Customer-supplied part
+en: Customer-supplied part
+zh: 客户提供的零件
+also_en: [Consigned part]
+also_zh: [客供料]
+category: supply
+status: common
+source: [pcbasic]
+def_zh: 客户送来、让工厂装进产品里的零件
+def_en: A part the customer sends to the factory to be built into the product
+added: '2026-12-26'

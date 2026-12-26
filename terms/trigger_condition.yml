@@ -1,0 +1,12 @@
+id: trigger_condition
+label: Trigger condition
+en: Trigger condition
+zh: 触发条件
+also_en: [Trigger, Risk trigger]
+category: project
+status: official
+source: [pmi]
+source_zh: [pmp_zh]
+def_zh: 说明某个风险快要发生的事件或情况
+def_en: An event or situation that shows a risk is about to happen
+added: '2026-12-26'

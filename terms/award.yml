@@ -1,0 +1,12 @@
+id: award
+label: Award
+en: Award
+zh: 定点
+also_en: [Contract award]
+category: supply
+status: common
+source: [afdb]
+source_zh: [cninfo_zh]
+def_zh: 客户比较各家报价后，选定供应商并通知
+def_en: The customer compares the offers, picks the supplier and tells the bidders
+added: '2026-12-26'

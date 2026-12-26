@@ -1,11 +1,11 @@
 ---
 source: hardware/heron/mil.md
-source_sha: f0561e8b8d4f
+source_sha: d7cca5da0fd8
 ---
 
 # Heron master issue list (MIL)
 
-This document answers: which problems came up, who owns each one, on what evidence it was closed, and what is still open at handover. It is for the project team, the production supervisor and Customer B.
+This document answers: which problems came up, who owns each one, on what evidence it was closed, and what is still open at handover. It is for the project team, the production supervisor and Customer B. For the 24 issues, go straight to section 4. To follow one issue from start to finish, see section 5.
 
 > Fictional project: Heron was made up for this handbook. The companies, the product and the numbers are not real.
 
@@ -106,30 +106,30 @@ An insert is a small piece of the mold that can be replaced on its own. An [ECN]
 
 | No. | Root cause | Action | Closure evidence |
 |---|---|---|---|
-| MIL-001 | Sealing ring too thin; minimum compression ratio 10.3%, ≥ 15% required | ECN-001, cord diameter changed to 1.60 mm | 30 units retested, 0 leaks |
-| MIL-002 | Threshold of the Hall sensor (it senses the magnet) too strict | Change the threshold | 30 units retested, 0 false alarms |
-| MIL-003 | Terminal contacts not springy enough | Replace the terminal contacts | 10 units vibrated, 0 loose |
-| MIL-004 | Gap between the light pipe and the upper housing | Add a light-blocking rib before tooling | No light leaks out on a lit sample |
-| MIL-005 | The plan left no buffer | Check progress twice a week | First shots (T1) arrived on time |
-| MIL-006 | Thick plastic where the boss joins the outer wall, holding pressure (the pressure kept on the plastic while it cools in the mold) too low | Adjust the holding pressure | 10 parts from each cavity passed |
-| MIL-007 | The parting line did not close tightly | Repair the mold | 10 new samples without flash, all from cavity 1 |
-| MIL-008 | The label adhesive gets hard at low temperature | Change the label adhesive | 15 units at -25 °C, 0 lifted edges |
-| MIL-009 | Root of the boss too thin, torque too high | ECN-002, thicker bosses, torque changed to 0.45 N·m | 15 units retested, 0 cracked; see section 7 of the [DVT report](dvt-report.md) |
-| MIL-010 | At low temperature, the drive frequency no longer matches the buzzer | Change the drive frequency | 30 units at -25 °C, all ≥ 75 dB |
-| MIL-011 | PCBA (circuit board) not cleaned well enough; residue leaked current | Supplier S adds a sampling check for ionic residue | Passed after it was cleaned again, and the first sampling check passed. Added after closing: 467 units tested in PVT1, 0 over the limit |
-| MIL-012 | The sensing distance was left out of the manual | Add a drawing and the dimension: within 12 mm | New version confirmed by Customer B's representative |
-| MIL-013 | 22 units: groove depth of cavity 2 out of tolerance; 5 units: trapped fiber | ECN-003; add ionized air (it removes static) before ST1 to remove dust | See section 5 |
-| MIL-014 | The torque screwdriver was too fast and damaged the thread | Speed 600 → 400 rpm | PVT2 1/300 |
-| MIL-015 | Burrs blocked the sound hole | Add a check of the sound hole | PVT2 1/296 |
-| MIL-016 | Magnet polarity reversed | Add a polarity mark to incoming magnets | PVT2 1/296 |
-| MIL-017 | Units knocked against each other in the transfer trays | Add dividers | PVT2 1/294 |
-| MIL-018 | The caliper's error takes up 41.2% of the tolerance; the limit is 30% | Change to the dedicated dial-gauge fixture | Repeated: 8.8%, see the [gauge and capability report](msa-capability.md) |
-| MIL-019 | Everybody assumed that both cavities were the same; all the DVT lower housings were from cavity 1, and nobody asked about it | Measure every cavity at first article; require every cavity in sample deliveries and builds | Data judged again under the new rule: it would have stopped cavity 2 |
-| MIL-020 | The gasket was not listed as a wear part | Set the replacement at 20,000 cycles | After 20,000 empty cycles, the reference unit passed |
-| MIL-021 | The operator had to remember it, with no reminder | Add a barcode scan at ST7; no label, no release | 10 tries with a unit without a label, all stopped |
-| MIL-022 | Supplier D delivered late, and there was only 1 week of stock | Raise safety stock to 2 weeks | In place on 2026-08-07 |
-| MIL-023 | Room-temperature adhesive pad; never tested on a freezer | ECN-004; send new pads for the 4,900 units already shipped | 200 units at -25 °C, 0 came off; received by the customer on August 21 |
-| MIL-024 | Not known yet. Check the incoming boxes first, then the stacking | Temporary: look at every box before packing | Required: root cause written down, and two batches in a row with no dents in the sample check |
+| MIL-001 leaks 5/30 | Sealing ring too thin; minimum compression ratio 10.3%, ≥ 15% required | ECN-001, cord diameter changed to 1.60 mm | 30 units retested, 0 leaks |
+| MIL-002 false alarms | Threshold of the Hall sensor (it senses the magnet) too strict | Change the threshold | 30 units retested, 0 false alarms |
+| MIL-003 battery loose | Terminal contacts not springy enough | Replace the terminal contacts | 10 units vibrated, 0 loose |
+| MIL-004 light leak | Gap between the light pipe and the upper housing | Add a light-blocking rib before tooling | No light leaks out on a lit sample |
+| MIL-005 no mold buffer | The plan left no buffer | Check progress twice a week | First shots (T1) arrived on time |
+| MIL-006 sink marks | Thick plastic where the boss joins the outer wall, holding pressure (the pressure kept on the plastic while it cools in the mold) too low | Adjust the holding pressure | 10 parts from each cavity passed |
+| MIL-007 flash | The parting line did not close tightly | Repair the mold | 10 new samples without flash, all from cavity 1 |
+| MIL-008 label edges lift | The label adhesive gets hard at low temperature | Change the label adhesive | 15 units at -25 °C, 0 lifted edges |
+| MIL-009 screw bosses crack | Root of the boss too thin, torque too high | ECN-002, thicker bosses, torque changed to 0.45 N·m | 15 units retested, 0 cracked; see section 7 of the [DVT report](dvt-report.md) |
+| MIL-010 low sound at -25 °C | At low temperature, the drive frequency no longer matches the buzzer | Change the drive frequency | 30 units at -25 °C, all ≥ 75 dB |
+| MIL-011 current over limit | PCBA (circuit board) not cleaned well enough; residue leaked current | Supplier S adds a sampling check for ionic residue | Passed after it was cleaned again, and the first sampling check passed. Added after closing: 467 units tested in PVT1, 0 over the limit |
+| MIL-012 manual incomplete | The sensing distance was left out of the manual | Add a drawing and the dimension: within 12 mm | New version confirmed by Customer B's representative |
+| MIL-013 leaks 27/500 | 22 units: groove depth of cavity 2 out of tolerance; 5 units: trapped fiber | ECN-003; add ionized air (it removes static) before ST1 to remove dust | See section 5 |
+| MIL-014 stripped screws | The torque screwdriver was too fast and damaged the thread | Speed from 600 down to 400 rpm | PVT2 1/300 |
+| MIL-015 low sound level | Burrs blocked the sound hole | Add a check of the sound hole | PVT2 1/296 |
+| MIL-016 sensing too short | Magnet polarity reversed | Add a polarity mark to incoming magnets | PVT2 1/296 |
+| MIL-017 scratches | Units knocked against each other in the transfer trays | Add dividers | PVT2 1/294 |
+| MIL-018 gauge not acceptable | The caliper's error takes up 41.2% of the tolerance; the limit is 30% | Change to the dedicated dial-gauge fixture | Repeated: 8.8%, see the [gauge and capability report](msa-capability.md) |
+| MIL-019 only cavity 1 measured | Everybody assumed that both cavities were the same; all the DVT lower housings were from cavity 1, and nobody asked about it | Measure every cavity at first article; require every cavity in sample deliveries and builds | Data judged again under the new rule: it would have stopped cavity 2 |
+| MIL-020 gasket life not set | The gasket was not listed as a wear part | Set the replacement at 20,000 cycles | After 20,000 empty cycles, the reference unit passed |
+| MIL-021 label missing | The operator had to remember it, with no reminder | Add a barcode scan at ST7; no label, no release | 10 tries with a unit without a label, all stopped |
+| MIL-022 batteries late | Supplier D delivered late, and there was only 1 week of stock | Raise safety stock to 2 weeks | In place on 2026-08-07 |
+| MIL-023 adhesive pads come off | Room-temperature adhesive pad; never tested on a freezer | ECN-004; send new pads for the 4,900 units already shipped | 200 units at -25 °C, 0 came off; received by the customer on August 21 |
+| MIL-024 dents on color box | Not known yet. Check the incoming boxes first, then the stacking | Temporary: look at every box before packing | Required: root cause written down, and two batches in a row with no dents in the sample check |
 
 - **MIL-014 to 017** were closed under the rule set before PVT2 started: no more than 1 unit each. The numbers are too small to say more than "the direction is right". Mass production checks them every week. The denominators for PVT1 are the units put in; for PVT2 they are the units actually tested at the station.
 - **MIL-023:** Customer B agreed in writing on 2026-08-12, and we switched on August 17. When the issue was closed, the customer had agreed to the new material in writing, had received the new pads, and had promised to replace the old ones before installation. We counted that as "the customer has confirmed". The old pads were not all replaced yet. The process engineer kept following this, and on August 28 the customer replied that all were replaced.
@@ -147,7 +147,7 @@ An insert is a small piece of the mold that can be replaced on its own. An [ECN]
 | Mon, June 22 | Verifying | Ionized air blower installed | First articles of both cavities passed |
 | Wed, June 24 | Verifying | PVT2 ran 300 units | ST4 tested 299 units, 3 leaked: trapped fiber 1, ring not fully seated 2, groove depth out of tolerance 0 |
 | Thu, June 25 | Verifying | Both cavities measured, 100 parts each | 0 out of tolerance. Process capability Ppk 2.03 and 1.98, ≥ 1.67 required |
-| Fri, June 26 | Closed | The meeting looked at the evidence and agreed | The groove depth cause is gone; trapped fiber 5/494 → 1/299 |
+| Fri, June 26 | Closed | The meeting looked at the evidence and agreed | The groove depth cause is gone; trapped fiber down from 5/494 to 1/299 |
 
 - **The cause is different from MIL-001**, so we opened a new issue. For the escape causes, see the [leak FACA](faca-leak.md).
 - **The 2 units with the ring not fully seated** were followed under the gate conditions of trial build exit (G4): a ring-pressing step was added to the work instruction, done by 2026-07-17; see the [trial build report](trial-report.md).

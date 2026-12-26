@@ -1,0 +1,7 @@
+---
+// 上一页、下一页：顺序就是左边目录的顺序，只走写好的页。在修订中的页上，去它前面和后面最近的写好的页
+import { L, outline, blurb, question, type Lang, type Tag } from '../lib/data'; import Icon from './Icon.astro';
+const { lang, t } = Astro.props as { lang: Lang; t?: Tag };
+const list = t ? outline(lang, t.chapter) : [], i = list.findIndex((x) => x.id === t?.id), done = (l: typeof list) => l.filter((x) => x.state === 'ready'), a = i > 0 ? done(list.slice(0, i)).at(-1) : undefined, b = i >= 0 ? done(list.slice(i + 1))[0] : undefined;
+---
+{(a || b) && <nav class="turn-page" aria-label={L(lang, '上一页和下一页', 'Previous and next')}>{a && <a href={a.url} rel="prev"><b><Icon n="left" s={18} />{a.t}</b><small>{question(lang, a.tag) || blurb(lang, a.id)}</small></a>}{b && <a class="next" href={b.url} rel="next"><b>{b.t}<Icon n="right" s={18} /></b><small>{question(lang, b.tag) || blurb(lang, b.id)}</small></a>}</nav>}

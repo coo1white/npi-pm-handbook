@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/retrospective.md
-source_sha: c2a7dcae3d80
+source_sha: 7f165a0ee39f
 ---
 
 # Project review report template
@@ -14,6 +14,7 @@ Write it when the project is done and the team is still together. **One page at 
 3. **"Next time" is one action + one person + a date.** "Communicate better" does not count.
 4. **It is finished only when it is in a standard document**, such as a checklist, an SOP (standard operating procedure), a design standard or the quoting model. After the change, write the document name, the version and the item number, so that anyone can open it and find that sentence. If there is no document to change, write "none" and the reason.
 5. Write 5 items at most (a rule of thumb): the most expensive ones, and the ones most likely to happen again. Every number in section 1 that missed its target needs an item in section 3 that explains it.
+6. **Before you send it to the customer, save a separate version** without the cost and the internal owners.
 
 ## Blank table
 
@@ -112,4 +113,6 @@ On Friday of week 25, the PM opened every document and checked: all 5 are update
 
 Software projects use the same report. Instead of "standard document", think of `AGENTS.md`, a CI (continuous integration) check or a decision record. Instead of "version", write the commit ID. See [Review](../../../software/tutorial/07-retro.md) on the software line. For how to write the 5 lines, see the completed example in [Handle a production incident](../../../software/how-to/handle-incident.md).
 
-Before you send a version to the customer, take out the cost and the internal owners.
+## Next step
+
+Three days before the review meeting, look up the numbers for section 1 and write the source of each. Two weeks after it, open each document and check that the sentence is really there.

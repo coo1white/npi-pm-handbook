@@ -1,0 +1,13 @@
+id: clear_to_build
+label: CTB
+en: Clear to build
+abbr: CTB
+zh: 物料齐套
+also_zh: [齐套]
+category: supply
+status: common
+source: [sourceday]
+source_zh: [qitao_zh]
+def_zh: 这批要用的料都到齐了，也都能用
+def_en: Every part needed for this build quantity is here and usable
+added: '2026-12-26'

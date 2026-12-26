@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/cost-down.md
-source_sha: c5d54872f925
+source_sha: 6a237b695f22
 ---
 
 # Do cost analysis and cost-down
@@ -12,9 +12,10 @@ source_sha: c5d54872f925
 1. **Set the budget baseline**: the cost breakdown from the quote is the baseline. Break it down into at least five blocks: materials (standard parts, machined parts, bought-in modules), design labor, assembly and debug labor, site (travel, hotels, on-site person-days, visas) and other (shipping, packaging, certification, spare parts, warranty reserve). For the usual share of each block, see [cost structure](../explanation/cost-structure.md). List the risk reserve (rework, exchange rates, unknown issues) separately, and record what it was used for each time. For changes the customer pays for, move the budget too. For changes nobody pays for, leave the budget alone, so the overspend stays visible.
 2. **Recalculate the [EAC](../../core/reference/glossary.md#estimate_at_completion) (Estimate at Completion) every two weeks**: actual cost so far + cost still to come. Compare it with the budget. For the method, see [below](#eac).
 3. **Find the three biggest gaps** and analyze the cause: a design change? Rework? On-site work running longer than planned?
-4. **Find cost-down opportunities** (see [ways to cut cost](#ways)). For each, estimate the amount and the impact on delivery and quality.
-5. **Decide and put it in place**: anything that affects the customer (such as changing the concept) needs the customer's agreement. Internal items are decided by the PM (project manager) and the department heads.
-6. **Review and feed back**: feed the causes of the gaps back into the quoting model, so the next project is quoted more accurately.
+4. **Report an overrun at once**: give the EAC, the cause and the options to the person who approves the budget (your manager or the project sponsor). Ask for a written decision: add budget, use the risk reserve, or first win the money back through cost-down. Do not wait until the project closes to say it.
+5. **Find cost-down opportunities** (see [ways to cut cost](#ways)). For each, estimate the amount and the impact on delivery and quality.
+6. **Decide and put it in place**: anything that affects the customer (such as changing the concept) needs the customer's agreement. Internal items are decided by the PM (project manager) and the department heads.
+7. **Review and feed back**: feed the causes of the gaps back into the quoting model, so the next project is quoted more accurately.
 
 ## How to calculate the EAC {#eac}
 
@@ -83,7 +84,7 @@ When an interview or PMP (Project Management Professional) exam question says "a
 
 "Same specifications, 30% cheaper" is not enough. If the cheap part fails once, the line stop and the trip to the site may cost more than you saved. Before you order, have written results for these items:
 
-- [ ] **Does the contract allow it**: if the customer named the brand, get written agreement first
+- [ ] **Does the contract allow it**: if the customer named the brand, get written agreement first. After design sign-off (and on a line that is already accepted), a new brand is a change even if the customer named none, so it goes through [change control](../../core/how-to/change-control.md). If the contract or the quality agreement asks you to notify the customer or get approval, do that before the trial and have the answer in writing
 - [ ] **Specifications compared item by item**: accuracy, load, speed, service life, operating environment. Do not rely only on a cross-reference table of models
 - [ ] **It fits and connects**: mounting dimensions, electrical interface, communication protocol, whether the program must change
 - [ ] **Tested on the machine**: run it continuously at a real station. For parts that affect accuracy, measure Cpk (process capability index) and GR&R (gage repeatability and reproducibility) again. If the part does the measuring, such as a camera or a sensor, also check the bias with reference parts. The report states the sample size and the running time
@@ -126,5 +127,18 @@ Before you compare, make sure both sides count the same way. Otherwise the compa
 3. On-site costs are over budget. What are the common causes, and what can you do?
 4. Purchasing suggests replacing an imported part with a Chinese-made one that is 30% cheaper. Which written results do you need to see first?
 5. 24 people on the line, RMB 35 per person per hour, 120 units started per hour, 90% yield. What is the labor cost per unit? With everything else the same, which saves more: only cutting to 20 people, or only raising yield to 96%?
+
+??? note "Answers"
+    1. EAC = cost so far + a new estimate of the cost still to come. It is the default for equipment projects. BAC ÷ CPI assumes that the rest runs over in the same way: use it for a rough number or as a check.
+    2. Unlike a design change, it needs no customer approval; unlike a new brand, it needs no verification first. More thorough design reviews and an early DOE on key processes save the money, but people skip them most often.
+    3. Problems are solved on site instead of in the factory, full output comes late, and the weeks of watching the line are not in the budget. Clear all issues before shipping, train the customer's people, and quote those weeks.
+    4. Whether the contract allows it (after design sign-off it also goes through change control), specifications item by item, fit and connection, a test on the machine (Cpk and GR&R again for precision parts), supply and spares. Safety parts also need the safety owner's signature.
+    5. 24 × 35 ÷ (120 × 90%) = RMB 7.78. With 20 people it is 6.48, which saves 1.30. With 96% yield it is 7.29, which saves 0.49. Fewer people saves more.
+
+## Next step
+
+On your current project, ask each owner today for a new estimate of the cost still to come. Add the cost so far, and compare it with the budget.
+
+- When the customer asks for a lower price: [the customer wants a lower price](price-down-brief.md)
 
 [^eac]: For the assumption behind BAC ÷ CPI (past efficiency continues) and for VAC = BAC − EAC, see the [PMI paper on earned value analysis and forecasting](https://www.pmi.org/learning/library/earned-value-analysis-forecast-outcomes-7898); for when each of the three methods applies, see [4PMTI: Forecasting Projects in Progress With EAC](https://www.4pmti.com/learn/forecasting-projects-in-progress-with-eac-2/). That page uses a new estimate when the original one was simply wrong; "estimate again by default on equipment projects" is this handbook's advice from experience.

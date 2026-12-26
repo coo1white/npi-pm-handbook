@@ -1,0 +1,8 @@
+---
+import { L, type Lang } from '../lib/data'; import Icon from './Icon.astro';
+const { lang } = Astro.props as { lang: Lang };
+---
+<dialog class="search" id="sr" aria-label={L(lang, '搜索', 'Search')}>
+  <form method="dialog"><Icon n="search" s={20} /><input id="sq" type="search" autocomplete="off" placeholder={L(lang, '搜一个词，比如：良率、MIL、涨价', 'Search, for example: yield, MIL, price')} aria-label={L(lang, '搜索', 'Search')} /><button>{L(lang, '关闭', 'Close')}</button></form>
+  <div class="results" id="sres" aria-live="polite"></div>
+</dialog>

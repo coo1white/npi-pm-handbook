@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""检查构建结果里每一页的描述、标题、译文互指（hreflang）、分享标签和语言菜单，以及 robots.txt、sitemap、404 页、旧网址跳转页。
+"""只查旧网站（MkDocs，留作退路）；线上的网站由 web/check/pages.test.mjs 查。
+检查构建结果里每一页的描述、标题、译文互指（hreflang）、分享标签和语言菜单，以及 robots.txt、sitemap、404 页、旧网址跳转页。
 中英两站都构建完再跑。
 
 用法：python scripts/check_seo.py [site 目录，默认 site/]     # 退出码非 0 表示有问题，CI 会失败

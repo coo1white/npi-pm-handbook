@@ -1,6 +1,6 @@
 ---
 source: core/how-to/build-schedule.md
-source_sha: c21c4bc18e15
+source_sha: 69a0c7759502
 ---
 
 # Build a project schedule
@@ -9,7 +9,7 @@ source_sha: c21c4bc18e15
 
 ## Steps
 
-1. **Write down the customer's fixed dates first.** Assume that the customer's build dates (when a trial batch is made) and mass-production date cannot move. From there, list the steps in reverse order: mass production ← trial run ← SAT (site acceptance test) ← shipping ← FAT (factory acceptance test) ← debug ← assembly ← all materials in ← purchase orders placed ← DR (design review).
+1. **Write down the customer's fixed dates first.** Assume that the customer's build dates (when a trial batch is made) and mass-production date cannot move. From there, list the steps in reverse order: mass production, trial run, SAT (site acceptance test), shipping, FAT (factory acceptance test), debug, assembly, all materials in, purchase orders placed, DR (design review).
 2. **Build the WBS (Work Breakdown Structure).** Break the work down by phase → station → task, until each task is something "one person can finish within one week, and you can tell whether it is done".
 3. **Estimate durations, then plan forward once and backward once to find the critical path.** Mark the tasks that must come before each task. Planning forward from the start date gives the **earliest** day each task can start. Planning backward from the fixed date gives the **latest** day it must start. Latest minus earliest is the float (also called slack). The chain with the least float (usually 0) that runs from start to end is the critical path. **The PM (project manager) puts most of their attention on this chain.** For equipment projects it is often: long-lead parts (parts with a long delivery time) → assembly → debug → FAT. But work it out for every project; see the example below. If the forward plan ends later than the fixed date (negative float), the schedule does not work: shorten it first, or talk to the customer.
 4. **Add buffer.** Estimate each duration as the number of days the task normally takes. Do not spread spare time across every task. To see how much you can add, first plan forward with no buffer: the days left before the fixed date are the most you have. Put them in and calculate again. Buffer goes in two kinds of places only:
@@ -141,8 +141,18 @@ Two common mistakes. One is to say yes before you calculate: even if every depar
 4. A task on the critical path is 8 days late, and the buffer before the promised date is only 3 days. What are the three kinds of catch-up actions, and what does each one cost? Which kind is "start PVT before the DVT reliability test is finished"? If you cannot catch up, how do you tell the customer?
 5. The customer wants mass production 2 weeks earlier, and you have not calculated anything yet. What do you say on the spot? What do you give them afterward?
 
-??? note "Answer to question 3"
-    Final assembly is 2 days late: the two delays add up to 7 days, and they share only 5 days of float. FAT is not late: there are 3 days of buffer before it. This uses 2 of them, and 1 is left.
+??? note "Answers"
+    1. Forward gives the earliest day a task can start. Backward gives the latest day it must start. Latest minus earliest is the float. A negative float means the plan misses the fixed date: shorten it, or talk to the customer.
+    2. Spread-out margin gets used up, because people wait until the last moment to start. Keep it together: before the dates you promised the customer, and where a side chain joins the critical path.
+    3. Final assembly is 2 days late: the two delays add up to 7 days, and they share only 5 days of float. FAT is not late: there are 3 days of buffer before it. This uses 2 of them, and 1 is left.
+    4. Add resources: costs money. Work in parallel: risk of rework, usually the biggest quality risk. Cut scope: you deliver less, and the customer must agree. Starting PVT early is working in parallel. If you cannot catch up, say so early, with the new date, the reason and your actions.
+    5. Give only the time of your answer, not yes or no. Check the critical path. Then give two or three options with date, extra cost and extra risk, and recommend one. The customer chooses.
+
+## Next step
+
+Write down the one date the customer has fixed. Count back from it, and write the latest start day of each step.
+
+- Let a ready-made sheet do the math: [project schedule template](../reference/templates/schedule.md)
 
 [^1]: Herroelen and Leus, [On the merits and pitfalls of critical chain scheduling](https://www.pmi.org/learning/library/merits-pitfalls-critical-chain-scheduling-1102) (PMI, 2000).
 [^2]: China: [national rules on public holidays, 2024 revision](https://www.news.cn/politics/20241112/53da215f46c546a480f0a01d339dafa2/c.html) (in Chinese), in force since 2025-01-01; for the number of days in a row, see the [official Q&A](https://www.gov.cn/zhengce/202411/content_6986415.htm) (in Chinese). Vietnam: Article 112 of the 2019 Labor Code; for the three ways a company can arrange the days, see this [report on the Ministry of Home Affairs notice](https://cafef.vn/bo-noi-vu-thong-bao-lich-nghi-tet-nguyen-dan-dinh-mui-2027-188261010092338947.chn) (in Vietnamese).

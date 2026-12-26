@@ -1,0 +1,11 @@
+id: risk_response
+label: Risk response
+en: Risk response
+zh: 风险应对
+category: project
+status: official
+source: [pmi]
+source_zh: [pmp_zh]
+def_zh: 针对一个风险计划或已经做的事：规避、减轻、转移、接受或上报
+def_en: 'What you plan or do about a risk: avoid, mitigate, transfer, accept or escalate it'
+added: '2026-12-26'

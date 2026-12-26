@@ -1,6 +1,6 @@
 ---
 source: core/how-to/mass-production-risk-report.md
-source_sha: d4820c31a639
+source_sha: 8001cc54a8d2
 ---
 
 # Write a mass-production risk report
@@ -11,7 +11,7 @@ Fill in the [mass-production risk report template](../reference/templates/risk-r
 
 ## Steps
 
-1. **List the risks.** Look in these sources: open items in the MIL (master issue list), open items from FAT/SAT (factory / site acceptance test), unstable metrics in trial-run data, single points of failure, reliance on key people, wear-part life, the supply chain, and PFMEA (process failure mode and effects analysis) items whose AP (action priority) is high and whose actions are not in place. Write each risk as one sentence: "Because …, … may happen, and the result would be …".
+1. **List the risks.** Look in these sources: open items in the MIL (master issue list), open items from FAT/SAT (factory / site acceptance test), unstable metrics in trial-run data, single points of failure, reliance on key people, wear-part life, the supply chain, and PFMEA (process failure mode and effects analysis) items whose AP (action priority) is high and whose actions are not in place. Write each risk as one sentence: "Because …, … may happen, and the result would be …". It does the same job as the "if …, then …" form[^rio].
 2. **Score.** Use the scoring table below to score **likelihood** and **impact**. Multiply them to get the risk score. Write one sentence on the basis for each score. Score together with the site team and quality.
 3. **Set actions.** Preventive actions lower the likelihood; a contingency plan reduces the impact. Medium and high risks need both.
 4. **Score again to get the residual risk** (the risk that is left after the actions). **Count only actions that are already in place and have evidence.** Planned actions do not count.
@@ -30,8 +30,8 @@ Fill in the [mass-production risk report template](../reference/templates/risk-r
 
 Risk score = likelihood × impact (1–25). **High ≥ 15, medium 5–14, low ≤ 4**.
 
-- The scores and the cut-off lines are this handbook's suggestion (a rule of thumb). If the customer has their own standard, use it.
-- Scores only help you set the order. "Rare but severe" (1×5) and "frequent but minor" (5×1) have the same score, but they are not the same thing: **discuss every risk with an impact of 5 one by one; do not look only at the total**.
+- **What each score means and the cut-off lines are this handbook's suggestion.** The 5 × 5 scale is not our invention: the US Department of Defense's risk guide also uses 5 levels of likelihood and 5 of consequence, sorts risks into low, moderate and high, and says that a program may adapt the criteria[^rio]. If the customer has their own standard, use it.
+- Scores only help you set the order. The numbers 1 to 5 are ranks, not measurements[^rio], so 15 points are not three times as much risk as 5. "Rare but severe" (1×5) and "frequent but minor" (5×1) have the same score, but they are not the same thing: **discuss every risk with an impact of 5 one by one; do not look only at the total**.
 - The RPN (risk priority number) in FMEA uses a different scale. Do not copy it over as the risk score; score again. See [Quality tools quick reference](../../hardware/reference/quality-tools.md).
 - If personal safety or regulations are involved, a low score is not a reason to go ahead: fix it until it meets the requirement, and only then talk about MP.
 
@@ -90,6 +90,11 @@ OEE = overall equipment effectiveness. MES = manufacturing execution system.
 
 A software release does not need a separate report. Use the "Open issues and risk acceptance" table in the [release readiness checklist](../../software/reference/release-readiness.md).
 
+!!! note "What has a source, and what is this handbook's advice"
+    - With a source: 5 levels by 5 levels, the low, moderate and high groups, adapting the criteria, and scores being ranks only. See the footnote.
+    - This handbook's advice: what each score from 1 to 5 means, the lines at 15 and 4, counting only actions already in place for the residual risk, and who signs. That guide reads the level from a colored matrix and does not multiply; multiplying is this handbook's simplification.
+    - The scores and metrics in the examples are fictional.
+
 ## Check yourself
 
 1. The trial run has just ended, and you have to list the risks. Besides the open items in the MIL, where else do you look?
@@ -98,5 +103,15 @@ A software release does not need a separate report. Use the "Open issues and ris
 4. The highest residual risk is "medium". How do you write the conclusion? Who has to agree? What happens if the risk is not closed by the date?
 5. One safety guard is not installed properly. Someone scores it 1×5 = 5 (medium) and suggests "ready for MP with conditions". Do you agree?
 
-??? note "Answer to question 5"
-    No. When personal safety is involved, a score is not a reason to go ahead: fix it until it meets the requirement, and only then talk about MP.
+??? note "Answers"
+    1. Open items from FAT/SAT, unstable trial-run numbers, single points of failure, key people, wear-part life, the supply chain, and high-priority PFMEA entries whose action is not in place.
+    2. 10 is medium, 16 is high. The score only sorts the risks; discuss every risk with an impact of 5 on its own.
+    3. No. Count only actions that are in place and have evidence.
+    4. "Ready for MP with conditions", with temporary actions, owner, closing criteria and date. The decision maker accepts each one in writing. If it is still open on the date, decide again.
+    5. No. When personal safety is involved, a score is not a reason to go ahead: fix it until it meets the requirement, and only then talk about MP.
+
+## Next step
+
+Today, copy the open items from the MIL and from FAT and SAT, score them with the site team and quality, and book a time for the decision maker to sign. Use the [mass-production risk report template](../reference/templates/risk-report.md).
+
+[^rio]: US Department of Defense, [Risk, Issue, and Opportunity Management Guide (2023)](https://www.cto.mil/wp-content/uploads/2023/11/RIO-2023-2-2.pdf): the risk matrix in figure 2-5, the 1–5 levels in tables 2-1 and 2-2 (stated to be ordinal), the "if–then" risk statement, and tailoring the criteria to the program.

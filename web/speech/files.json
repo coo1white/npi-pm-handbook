@@ -1,0 +1,53 @@
+{
+ "what": {
+  "transformers.min.js": "@huggingface/transformers 4.3.2，Apache-2.0，npm",
+  "ort-wasm-simd-threaded.asyncify.*": "onnxruntime-web 1.31.0-dev.20260914-8d85527a0，MIT，npm",
+  "models/whisper-base": "OpenAI Whisper base，MIT；转成 ONNX 的 int8 版本。decoder0.bin 和 decoder1.bin 接起来就是 decoder_model_merged_int8.onnx，encoder.bin 就是 encoder_model_int8.onnx"
+ },
+ "files": {
+  "models/whisper-base/config.json": {
+   "size": 2243,
+   "sha256": "f4d0608f7d918166da7edb3e188de5ef1bfe70d9802e785d271fd88111e9cf4b"
+  },
+  "models/whisper-base/generation_config.json": {
+   "size": 3832,
+   "sha256": "61070cf8de25b1e9256e8e102ded49d8d24a8369ed36ef84fdf21549e68125a0"
+  },
+  "models/whisper-base/onnx/decoder0.bin": {
+   "size": 27000000,
+   "sha256": "5fee908230204917d637e82143ac665fe7b356fabb0df5fa991aca82a441107a"
+  },
+  "models/whisper-base/onnx/decoder1.bin": {
+   "size": 26693315,
+   "sha256": "3559411f713903fc213046bf6852b452370ee02041fe2ef6a1a5f4209dffac4f"
+  },
+  "models/whisper-base/onnx/encoder.bin": {
+   "size": 23201297,
+   "sha256": "ca6177401f86a2c6b4dc5f7fc02fbca680678906bd0c22f6d89f0b80f124253f"
+  },
+  "models/whisper-base/preprocessor_config.json": {
+   "size": 339,
+   "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
+  },
+  "models/whisper-base/tokenizer.json": {
+   "size": 2480466,
+   "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+  },
+  "models/whisper-base/tokenizer_config.json": {
+   "size": 282683,
+   "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+  },
+  "ort-wasm-simd-threaded.asyncify.mjs": {
+   "size": 53057,
+   "sha256": "0966b6105cd936744498aa60df7a22cbd47af3374dbc64a9ab561c08a71e3611"
+  },
+  "ort-wasm-simd-threaded.asyncify.wasm": {
+   "size": 26861777,
+   "sha256": "49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082"
+  },
+  "transformers.min.js": {
+   "size": 587917,
+   "sha256": "8b5a3171f8876bab2b1820a7d65eb87628e3d30bb5ea85b9dd398e76eb34decb"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "grey-steps", "kind": "loop", "mark": "general",
+ "steps": [
+  {"number": 1, "name": {"zh": "认出来", "en": "Spot it"}, "text": {"zh": "不能当着自己领导和对方公司的面讲清楚", "en": "you couldn’t explain it openly"}},
+  {"number": 2, "name": {"zh": "停一下", "en": "Stop"}, "text": {"zh": "先不答应、不签字、不收、不付", "en": "don’t agree, sign, accept or pay"}},
+  {"number": 3, "name": {"zh": "记下来", "en": "Write it down"}, "text": {"zh": "只写事实，当天就写", "en": "facts only, the same day"}},
+  {"number": 4, "name": {"zh": "报上去", "en": "Tell someone"}, "text": {"zh": "告诉领导，不用先找到证据", "en": "your manager; no proof needed first"}}],
+ "alt": {
+  "zh": "四步，按先后。1 认出来：不能当着自己领导和对方公司的面讲清楚。2 停一下：先不答应、不签字、不收、不付。3 记下来：只写事实，当天就写。4 报上去：告诉领导，不用先找到证据。",
+  "en": "Four steps in order. 1 Spot it: you couldn’t explain it openly to your manager and the other company. 2 Stop: don’t agree, sign, accept or pay. 3 Write it down: facts only, the same day. 4 Tell someone: your manager; you don’t need proof first."}
+}

@@ -1,6 +1,6 @@
 ---
 source: english/index.md
-source_sha: bac8648328a5
+source_sha: 8688b91c236f
 ---
 
 # Workplace English
@@ -47,12 +47,11 @@ DFM = design for manufacturing. MIL = master issue list. FAT = factory acceptanc
 
 Grammar and word-choice mistakes that come up in more than one situation are collected in [Common mistakes](common-mistakes.md).
 
-## Want to add a situation?
+??? note "Want to add a situation? (for people who help write this handbook)"
+    The handbook is written in Chinese first and then translated, so a new situation starts as a Chinese page. If you don't write Chinese, fill in the [situation template](_template.md) in English and [open an issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=content.md) with it. If you do write Chinese, copy the template to a new file, `docs/english/<short-english-name>.md`. Then:
 
-The handbook is written in Chinese first and then translated, so a new situation starts as a Chinese page. If you don't write Chinese, fill in the [situation template](_template.md) in English and [open an issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=content.md) with it. If you do write Chinese, copy the template to a new file, `docs/english/<short-english-name>.md`. Then:
+    - Add a row to the table of situations in the Chinese version of this page, a line under the matching category of the Workplace English section in `mkdocs.yml`, and a line in `web/src/config/pages.json`.
+    - Add the common mistakes to the Chinese version of [Common mistakes](common-mistakes.md) as well.
+    - Pick at most 3 key phrases and add them to `docs/practice/decks/english.tsv`. If the deck already has a card with nearly the same meaning, do not add another. The tag is `english <category>`, with the category copied from the first column of the table in the Chinese page.
 
-- Add a row to the table of situations in the Chinese version of this page, and a line under the matching category of the Workplace English section in `mkdocs.yml`.
-- Add the common mistakes to the Chinese version of [Common mistakes](common-mistakes.md) as well.
-- Pick at most 3 key phrases and add them to `docs/practice/decks/english.tsv`. If the deck already has a card with nearly the same meaning, do not add another. The tag is `english <category>`, with the category copied from the first column of the table in the Chinese page.
-
-The anonymization rules are the same as in the rest of the handbook: no real company names, personal names or project code names. Write "Supplier S" for a supplier and "Customer A" for a customer. The sentences should also work in another industry, so put industry-specific terms in parentheses, as examples.
+    The anonymization rules are the same as in the rest of the handbook: no real company names, personal names or project code names. Write "Supplier S" for a supplier and "Customer A" for a customer. The sentences should also work in another industry, so put industry-specific terms in parentheses, as examples.

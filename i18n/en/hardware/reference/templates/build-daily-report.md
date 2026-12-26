@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/templates/build-daily-report.md
-source_sha: 4d7069c8549d
+source_sha: e05b167fb5b4
 ---
 
 # Trial-run daily NG report template
@@ -67,9 +67,12 @@ Ask in this order (a rule of thumb). If you cannot confirm it the same evening, 
 
 This continues from the [SAT report](buyoff-report.md#sat-example) of the Falcon line, the fictional project in the tutorial. For the background, see [tutorial step 5](../../tutorial/05-trial-run.md). PVT = production validation test. (The numbers are fictional.)
 
-| Date / day number | Monday of week 15 (August 17), PVT day 1 | Line | CM F (the contract manufacturer), line 1 |
-|---|---|---|---|
-| Hours covered | 08:00–20:00, minus 2 h of breaks, 10 h in total | Material lot | All new lots, not used at SAT |
+| Field | Content |
+|---|---|
+| Date / day number | Monday of week 15 (August 17), PVT day 1 |
+| Line | CM F (the contract manufacturer), line 1 |
+| Hours covered | 08:00–20:00, minus 2 h of breaks, 10 h in total |
+| Material lot | All new lots, not used at SAT |
 
 ### 1. Summary
 

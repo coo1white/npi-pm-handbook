@@ -1,0 +1,13 @@
+id: proof_of_delivery
+label: POD
+en: Proof of delivery
+abbr: POD
+zh: 签收单
+also_zh: [签收证明]
+category: supply
+status: common
+source: [dpworld_pod]
+source_zh: [fedex_zh]
+def_zh: 证明收货方已经收到货的单据，有收货人的签字
+def_en: The document that confirms the receiver got the goods, usually with a signature
+added: '2026-12-26'

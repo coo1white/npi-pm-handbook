@@ -1,5 +1,7 @@
 # 上线新网址：yokoten.app
 
+> **已完成，留作记录。** 网址 2026-12-21 换到 yokoten.app（见 CHANGELOG v2026.12.21）。后来又变了两件事：网站现在叫 Yokoten，不叫 Loopbook；线上的网站是 `web/`（Astro），`/llms.txt` 是手册自己的目录。现在怎么上线、怎么退回，看 [web/RELEASE.md](../web/RELEASE.md)，不要照下面的「退路」和「改名」做。
+
 目标网址：中文站 `https://yokoten.app/`，英文站 `https://yokoten.app/en/`。站名不变，仍是 Loopbook 循环手册。
 
 yokoten.app 原来是 yokoten 项目（已归档）的落地页，跑在 Cloudflare Worker `yokoten-site` 上，域名在 Cloudflare 注册，2028-10-17 到期（RDAP，2026-12-21 查）。改用它就不用买新域名。
