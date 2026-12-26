@@ -5,6 +5,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { gzipSync } from
 /** 网络条件。延迟是一个来回的毫秒数，速度是每秒兆比特；server 是服务器自己要的时间 */
 export const NETS = {
   usual: { name: '普通 4G', rtt: 70, mbps: 12, server: 20 },   // 接近 Google 收集的真实手机访问（debugbear.com/blog/site-speed-device-configuration）
+  quiet: { name: '普通 4G，附近最近十分钟没人看过', rtt: 70, mbps: 12, server: 250 }, // 读者附近的 GitHub 机器上没有，要回美国取。2026-12-26 在新加坡量到 253 毫秒，伦敦、印度差不多；网站访问少时，多数第一次来的人是这样
   slow: { name: '很慢的 4G', rtt: 150, mbps: 1.6, server: 20 }, // Lighthouse 给手机用的那一档
   far: { name: '离服务器很远', rtt: 200, mbps: 12, server: 20 },
 };
@@ -33,7 +34,7 @@ export function site(DIST) {
       else if (src && attr(t, 'loading') !== 'lazy' && attr(t, 'preload') !== 'none') add(src, [], 5);
     }
     // 字体：样式到了、开始排版才去要。三种粗细每页都有；等宽的看页面里有没有用到的地方
-    const mono400 = /<(kbd|code|pre)\b|class="[^"]*\bmono\b/.test(html), mono500 = /id="quiz-app"|class="[^"]*\bclock\b/.test(html);
+    const mono400 = /<(kbd|code|pre)\b|class="[^"]*\bmono\b/.test(html), mono500 = false; // 等宽的 500 只在做题、录音开始以后才用到
     for (const c of css) for (const f of faces(c)) if (!f.mono || (f.weight === 500 ? mono500 : mono400)) add(f.url, css, 2);
     // 脚本自己再去要的
     const run = (re) => { const s = scripts.find((x) => re.test(x)); return s && [...css, ...scripts.slice(0, scripts.indexOf(s) + 1)]; };
@@ -60,11 +61,11 @@ export function site(DIST) {
     const done = (u) => { const f = by.get(u); return !f || f.done !== null; };
     for (; files.some((f) => f.done === null); t++) {
       if (t > 60000) throw new Error(`${url} 一分钟还没算完，是不是有文件互相等？`);
-      while (inAir.length && inAir[0].at <= t) { const { f, n } = inAir.shift(); f.got += n; room += 2 * n; /* 确认回来：腾出这么多，窗口再大这么多 */ if (f.left <= 0 && f.got >= f.size) f.done = t; if (f === doc && seen === null) seen = t; }
+      while (inAir.length && inAir[0].at <= t) { const { f, n } = inAir.shift(); f.got += n; room += 2 * n; /* 确认回来：腾出这么多，窗口再大这么多 */ if (f.left <= 1e-6 && f.got >= f.size - 1) f.done = t; if (f === doc && seen === null) seen = t; }
       if (seen !== null) for (const f of files) if (f.asked === null && (f.after.length ? f.after.every(done) && (!f.after.some((u) => /\.js$/.test(u)) || doc.done !== null) : true)) f.asked = t;
       if (text === null && seen !== null && files.every((f) => f.rank !== 1 || f.done !== null)) text = t; // 样式到了，字就画出来了
       link = Math.min(link + perMs, perMs * 2);
-      for (const f of [...files].sort((a, b) => a.rank - b.rank)) { if (f.asked === null || f.left <= 0 || t < f.asked + net.rtt / 2 + net.server) continue; f.size ??= f.left; const n = Math.min(f.left, link, room); if (n <= 0) break; f.left -= n; link -= n; room -= n; inAir.push({ at: t + half, f, n }); }
+      for (const f of [...files].sort((a, b) => a.rank - b.rank)) { if (f.asked === null || f.left <= 1e-6 || t < f.asked + net.rtt / 2 + net.server) continue; f.size ??= f.left; const n = Math.min(f.left, link, room); if (n <= 0) break; f.left -= n; link -= n; room -= n; inAir.push({ at: t + half, f, n }); }
     }
     const elements = (page.text.replace(/<script[\s\S]*?<\/script>/g, '').match(/<[a-z]/g) || []).length;
     return { url, text, all: Math.max(...files.map((f) => f.done)), files: files.length, sent: files.reduce((n, f) => n + get(f.url).sent, 0), html: page.sent, elements, list: files.map((f) => ({ url: f.url, asked: f.asked, done: f.done, sent: get(f.url).sent })) };

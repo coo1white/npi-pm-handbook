@@ -11,6 +11,10 @@ test(`每一页第一次打开，${NETS.usual.name}（来回 ${NETS.usual.rtt} �
   for (const x of all) if (x.elements > CROWDED) console.log(`提醒：${x.url} 有 ${x.elements} 个元素，旧手机上会慢，考虑分页`);
   assert.deepEqual(all.filter((x) => x.all > LIMIT).map(slow), []);
 });
+test(`每一页第一次打开，${NETS.quiet.name}：超过 1 秒的提醒，超过 1.2 秒不放行`, () => {
+  const all = s.pages.map((u) => s.load(u, NETS.quiet)), over = all.filter((x) => x.all > 1000); if (over.length) console.log(`提醒：附近没人看过时，${over.length} 页要 ${Math.min(...over.map((x) => x.all))} 到 ${Math.max(...over.map((x) => x.all))} 毫秒才全部到齐：${over.map((x) => x.url).join('、')}`);
+  assert.deepEqual(all.filter((x) => x.all > 1200).map(slow), []);
+});
 test('旧网址多跳一次，也在一秒内', () => {
   const { rtt, server } = NETS.usual; assert.deepEqual([...s.moved].map(([from, to]) => [from, s.load(to, NETS.usual).all + rtt + server]).filter(([, ms]) => ms > 1000), []);
 });
