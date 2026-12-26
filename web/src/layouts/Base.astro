@@ -1,7 +1,7 @@
 ---
 import '../styles/tokens.css'; import '../styles/site.css'; import '../styles/chapters.css'; import '../styles/quiz.css';
 import Search from '../components/Search.astro';
-import { NAME, SITE } from '../lib/site';
+import { NAME, SITE } from '../lib/site'; import { asset } from '../lib/asset';
 import { L, base, type Lang } from '../lib/data';
 interface Props { lang: Lang; title: string; desc: string; path: string; alt?: string; cls?: string; quiz?: boolean; say?: boolean; diagram?: string[]; hide?: boolean; home?: boolean }
 const { lang, title, desc, path, alt, cls = '', quiz, say, diagram, hide, home, md } = Astro.props;
@@ -10,7 +10,7 @@ const other = lang === 'zh' ? 'en' : 'zh', zhUrl = lang === 'zh' ? path : alt, e
 const name = NAME, LOCALE = { zh: 'zh_CN', en: 'en_US' };
 ---
 <!doctype html>
-<html lang={lang} data-root="/" data-base={base(lang)}>
+<html lang={lang} data-root="/" data-base={base(lang)} data-v="0000000000">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{home ? title : `${title} - ${name}`}</title>
@@ -26,7 +26,7 @@ const name = NAME, LOCALE = { zh: 'zh_CN', en: 'en_US' };
   {/* 每一页都要的字体，和样式一起要，不等样式到了再要：附近最近没人看过时，每多等一趟要三分之一秒。等宽字手机上不显示 */}
   {['400', '500', '600'].map((w) => <link rel="preload" href={`/fonts/ibm-plex-sans-${w}.woff2`} as="font" type="font/woff2" crossorigin />)}
   <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" media="(min-width: 1024px)" crossorigin />
-  {quiz && <Fragment><link rel="preload" href={`${path}questions.json`} as="fetch" crossorigin /><link rel="preload" href="/assets/vendor/ts-fsrs.umd.js" as="script" /></Fragment>}
+  {quiz && <Fragment><link rel="preload" href={asset(`${path}questions.json`)} as="fetch" crossorigin /><link rel="preload" href={asset('/assets/vendor/ts-fsrs.umd.js')} as="script" /></Fragment>}
   {diagram?.map((f) => <link rel="modulepreload" href={f} fetchpriority="low" />)}
   {/* 旧名字存过的设置搬到新名字下，只搬一次 */}<script is:inline>try{var o='loopbook:',S=localStorage,K=Object.keys(S),i;for(i=0;i<K.length;i++)if(K[i].indexOf(o)===0){var n='yokoten:'+K[i].slice(o.length);if(S.getItem(n)===null)S.setItem(n,S.getItem(K[i]));S.removeItem(K[i])}}catch(e){}</script>
   {Astro.url.pathname === '/' && <script is:inline>try{var l=localStorage.getItem('yokoten:lang');if(l==='zh'||(!l&&/^zh/i.test(navigator.language||'')))location.replace('/zh/'+location.hash)}catch(e){}</script>}
@@ -37,9 +37,9 @@ const name = NAME, LOCALE = { zh: 'zh_CN', en: 'en_US' };
   {alt && <aside class="lb" data-lb hidden lang={other}><a href={alt} data-lang-to={other}>{lang === 'zh' ? 'Read this page in English' : '这一页有中文版'}</a><button type="button" data-lb-x aria-label={lang === 'zh' ? 'Stay on the Chinese page' : '留在英文页'}>×</button></aside>}
   <slot />
   <Search lang={lang} />
-  <script is:inline src="/app.js" defer></script>
-  {say && <script is:inline src="/say.js" defer></script>}
-  {diagram && <script is:inline src="/mermaid-diagrams.js" defer></script>}
-  {quiz && <script is:inline src="/assets/quiz.js" defer></script>}
+  <script is:inline src={asset('/app.js')} defer></script>
+  {say && <script is:inline src={asset('/say.js')} defer></script>}
+  {diagram && <script is:inline src={asset('/mermaid-diagrams.js')} defer></script>}
+  {quiz && <script is:inline src={asset('/assets/quiz.js')} defer></script>}
 </body>
 </html>

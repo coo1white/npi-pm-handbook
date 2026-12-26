@@ -1,5 +1,5 @@
 ---
-import Shell from './Shell.astro'; import Hero from './Hero.astro'; import Ask from './Ask.astro'; import { L, base, type Lang } from '../lib/data';
+import Shell from './Shell.astro'; import Hero from './Hero.astro'; import Ask from './Ask.astro'; import { L, base, type Lang } from '../lib/data'; import { asset } from '../lib/asset';
 const { lang } = Astro.props as { lang: Lang }; const b = base(lang);
 const ex = lang === 'zh' ? ['良率突然掉了，客户在问，我先做什么？', 'D4 根本原因怎么验证？', '客户口头要加功能，怎么回？', '接手项目第一周要问什么？', 'FAT 和 SAT 有什么区别？'] : ['Yield suddenly dropped and the customer is asking. What do I do first?', 'How do I run a MIL meeting?', 'What is the difference between FAT and SAT?', 'What should I ask in my first week on a project?'];
 ---
@@ -8,5 +8,5 @@ const ex = lang === 'zh' ? ['良率突然掉了，客户在问，我先做什么
     <div class="examples" data-exs>{ex.map((e) => <button type="button" data-ex>{e}</button>)}</div>
     <div data-ans aria-live="polite"></div>
     <p class="how">{L(lang, '它不会自己编答案：下面都是手册原文，不上网搜，问的话也不离开你的设备。想要一段完整的回答，把问题和这几段一起交给你自己的 AI。', 'It does not write answers of its own. What you see is the handbook text. It does not search the web, and your question stays on your device. For a full answer, pass the question and these passages to your own AI.')}</p></div>
-  <script is:inline src="/ask.js" defer></script>
+  <script is:inline src={asset('/ask.js')} defer></script>
 </Shell>

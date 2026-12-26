@@ -2,7 +2,7 @@
 import Shell from './Shell.astro'; import Head from './Head.astro'; import Toc from './Toc.astro';
 import { L, kind, next, off, rank, ready, REVISING, stateOf, type Lang, type Page } from '../lib/data';
 import { view, sectionOf, altOf, isCase, headOf, markOf } from '../lib/view';
-import { NOTICE } from '../lib/site';
+import { NOTICE } from '../lib/site'; import { asset } from '../lib/asset';
 import { diagramFiles } from '../lib/diagram'; import { forAgents, mdUrl } from '../lib/agent'; import Copy from './Copy.astro'; import PrevNext from './PrevNext.astro'; import QuizArt from './QuizArt.astro';
 const { lang, p } = Astro.props as { lang: Lang; p: Page };
 const v = view(lang, p), t = v.t!, H = headOf(lang, p), quiz = p.src === 'quiz/index.md', md = forAgents(p) ? mdUrl(p) : undefined, nx = next(lang, t);
@@ -13,7 +13,7 @@ const noscript = v.html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || '', to
 ---
 <Shell lang={lang} title={p.title} desc={p.desc} hide={/(^|\/)_/.test(p.src)} path={p.url} alt={altOf(lang, p.src)} now={t?.chapter} sec={sectionOf(t)} id={p.src} quiz={quiz} diagram={diagramFiles(p.html)} name={p.h1} md={md} menu={!quiz}>
   {quiz ? <Fragment>
-    <span class="anc" id={oldTop}></span><div id="quiz-app" data-src="questions.json" data-fsrs={`${lang === 'zh' ? '../' : '../../'}assets/vendor/ts-fsrs.umd.js`}><div class="qz-wait"><QuizArt /><h1 class="qz-k">{p.h1}</h1><noscript set:html={noscript} /><p class="qz-loading">{L(lang, '加载中…', 'Loading…')}</p></div></div>
+    <span class="anc" id={oldTop}></span><div id="quiz-app" data-src={asset(p.url + 'questions.json').slice(p.url.length)} data-fsrs={(lang === 'zh' ? '..' : '../..') + asset('/assets/vendor/ts-fsrs.umd.js')}><div class="qz-wait"><QuizArt /><h1 class="qz-k">{p.h1}</h1><noscript set:html={noscript} /><p class="qz-loading">{L(lang, '加载中…', 'Loading…')}</p></div></div>
     <article class="doc qz-about" data-pagefind-body={ready(lang, p.src) ? '' : undefined} data-pagefind-meta={`title:${p.h1}`} set:html={about} />
   </Fragment> : <div class="cols">
     <div class="mid"><div class="page-tools">{toc.length > 1 && <Toc fold toc={toc} label={L(lang, '这一页', 'On this page')} />}<Copy lang={lang} md={md} /></div>

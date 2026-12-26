@@ -17,7 +17,7 @@
     for (const m of (q ? s.replace(STOP, ' ') : s).matchAll(/[\u4e00-\u9fff]+/g)) { const x = m[0]; for (let i = 0; i < x.length - 1; i++) o.push(x.slice(i, i + 2)); } return o; };
   let D;
   const load = async () => {
-    if (D) return D; const d = await fetch(R.dataset.askjson || BASE + 'ask.json').then((r) => { if (!r.ok) throw 0; return r.json(); });
+    if (D) return D; const d = await fetch(R.dataset.askjson || BASE + 'ask.json?v=' + (R.dataset.v || '')).then((r) => { if (!r.ok) throw 0; return r.json(); });
     learn(d.Y || []); d.df = new Map(); d.tf = d.S.map(([p, , h, t, y]) => { const m = new Map(), add = (s, w) => toks(s).forEach((x) => m.set(x, (m.get(x) || 0) + w)); add(t, 1); if (y) add(y, FOLD); add(h, 3); add(d.P[p][1], 2); for (const k of m.keys()) d.df.set(k, (d.df.get(k) || 0) + 1); return m; });
     // 每一页的门面：标题、简介、小标题、人话。词出现在门面里，比只在正文里提到一句更说明这一页讲的是它
     d.face = d.P.map((p) => { const m = new Map(), put = (s, w) => toks(s || '').forEach((x) => m.set(x, Math.max(m.get(x) || 0, w))); put(p[1], 1); put(p[6], 1); put(p[5], .7); return [m, put]; });
