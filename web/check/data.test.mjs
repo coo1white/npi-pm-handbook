@@ -19,9 +19,9 @@ const NEED = {
   questions: ['id', 'dim', 'type', 'difficulty', 'stem', 'pages', 'status'], cards: ['id', 'deck', 'front', 'back'], scenes: ['id', 'chapter', 'question', 'zh', 'en', 'more'], figures: ['id', 'kind', 'mark'],
 };
 const FIGURE = { path: () => ['title', 'phases'], flowchart: () => ['columns', 'alt'], fishbone: () => ['head', 'bones', 'alt'], 'five-whys': (d) => (d.mark === 'general' ? ['levels', 'evidence', 'alt'] : ['problem', 'chains']), stratification: (d) => (d.mark === 'general' ? ['together', 'split', 'axis', 'groups', 'alt'] : ['top', 'panels', 'alt']),
-  loop: () => ['steps', 'alt'], timeline: (d) => (d.zones ? ['zones', 'rows', 'reach', 'today', 'later', 'alt'] : ['points', 'alt']), 'price-bars': () => ['price', 'today', 'next', 'words', 'bars', 'alt'], stack: () => ['total', 'owner', 'blocks', 'decision', 'apart', 'outside', 'alt'], boxes: () => ['boxes', 'below', 'alt'], papers: () => ['papers', 'rows', 'ends', 'alt'], circles: () => ['left', 'right', 'both', 'alt'] };
+  loop: () => ['steps', 'alt'], timeline: (d) => (d.zones ? ['zones', 'rows', 'reach', 'today', 'later', 'alt'] : ['points', 'alt']), 'price-bars': () => ['price', 'today', 'next', 'words', 'bars', 'alt'], 'load-chart': () => ['weeks', 'rate', 'shared', 'normal', 'limit', 'fixed', 'words', 'alt'], stack: () => ['total', 'owner', 'blocks', 'decision', 'apart', 'outside', 'alt'], boxes: () => ['boxes', 'below', 'alt'], papers: () => ['papers', 'rows', 'ends', 'alt'], circles: () => ['left', 'right', 'both', 'alt'] };
 /** 这几种画：第一屏放得下，电脑上最高 460，手机上最高 560 */
-const LOW = ['loop', 'timeline', 'price-bars', 'stack', 'boxes', 'papers', 'circles'], TALLEST = [460, 560];
+const LOW = ['loop', 'timeline', 'price-bars', 'load-chart', 'stack', 'boxes', 'papers', 'circles'], TALLEST = [460, 560];
 const MARKS = ['made-up', 'adapted', 'public', 'general'], PLACES = ['beside:home', 'beside:about', 'beside:software']; // PLACES：不在九章里、菜单上也没有的几个地方；software 是不再更新的软件页
 const none = (v) => v === undefined || v === null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length), both = (v) => !!v && ['zh', 'en'].every((l) => ![v[l]].flat().every(none));
 /** 把一份数据里的每个对象、每个字走一遍 */
@@ -66,7 +66,7 @@ function figure(d, sources, bad) {
   if (!FIGURE[d.kind]) return say(`没有 ${d.kind} 这一种画法`); const lacks = FIGURE[d.kind](d).filter((f) => none(d[f])); lacks.forEach((f) => say(`缺 ${f}`));
   let counts = !!Object.keys(d.numbers || {}).length;
   walk(d, (x, at) => {
-    if (/(^|\.)count$/.test(at) || (d.kind === 'price-bars' && d.mark !== 'general' && at === 'price')) counts = true;
+    if (/(^|\.)count$/.test(at) || (d.kind === 'price-bars' && d.mark !== 'general' && at === 'price') || at === 'weeks') counts = true;
     if (x && typeof x === 'object' && !Array.isArray(x) && ('zh' in x || 'en' in x)) { if (!both(x)) say(`${at} 只有一种语言`); else if (digits(x.zh) !== digits(x.en)) say(`${at} 两种语言的数不一样：${digits(x.zh)} / ${digits(x.en)}`); }
     else if (typeof x === 'string' && /[\u4e00-\u9fff]/.test(x) && !/^_|\.(zh|en)(\.|$)|^(zh|en)(\.|$)/.test(at)) say(`${at} 是中文，却没有英文`);
   });
@@ -90,6 +90,7 @@ function relations(d, say) {
   if (d.points) { count(d.points, 3, 6, '点'); inOrder(d.points.filter((p) => p.number !== undefined), '点'); (d.spans || []).forEach((x) => { if (!(x.from >= 0 && x.to > x.from && x.to < d.points.length)) say(`时间段从 ${x.from} 到 ${x.to}，没有这两个点`); }); if (d.back && !(both(d.back.start) && both(d.back.end))) say('往回数的时间线，两头都要写字'); }
   if (d.zones) { count(d.zones, 3, 3, '段'); inOrder(d.zones, '段'); d.rows.forEach((r) => { if (r.cells.length !== d.zones.length) say(`「${r.label.zh}」要给每一段写一格`); }); if (!d.zones[d.reach.to - 1]) say(`伸到不存在的一段 ${d.reach.to}`); }
   if (d.kind === 'price-bars') { count(d.bars, 4, 4, '柱子'); if (d.bars[0].price === undefined) say('第一根是今天，要写今天的价格'); d.bars.forEach((b) => { if (!(b.cost > 0)) say(`「${[b.name.zh].flat().join('')}」没写成本`); }); }
+  if (d.kind === 'load-chart') { count(d.weeks, 6, 12, '周'); if (!(d.normal > 0 && d.limit > d.normal)) say(`上限 ${d.limit} 要比正常线 ${d.normal} 高`); if (!(d.rate > 0 && d.shared >= 0)) say('每小时良品数要大于 0，别的产品的小时不能是负的'); if (!(d.fixed.to >= 1 && d.fixed.to < d.weeks.length)) say(`已经排定到第 ${d.fixed.to} 周，没有这一周`); const need = d.weeks.map((q) => q / d.rate + d.shared); if (need.some((v) => !Number.isInteger(v) || v <= 0)) say(`要的小时不是整数：${need}`); for (const l of ['zh', 'en']) [...new Set([...need, d.normal, d.limit])].forEach((v) => { if (!new RegExp(`(?<!\\d)${v}(?!\\d)`).test(d.alt[l])) say(`${l} 的文字说明里没有 ${v}，和图对不上`); }); }
   if (d.kind === 'boxes') count(d.boxes, 2, 4, '框');
   if (d.kind === 'papers') { count(d.papers, 3, 3, '单子'); d.rows.forEach((r) => { if (r.cells.length !== d.papers.length) say('每一行要给每张单子写一格'); if (r.same.length < 2 || r.same.some((i) => !r.cells[i])) say(`要一样的两格，有一格是空的：${r.same}`); }); }
 }
@@ -132,6 +133,9 @@ catches('时间线：时间段指向不存在的点', /没有这两个点/, (w) 
 catches('时间线：有一段少写一格', /要给每一段写一格/, (w) => { fig(w, 'material-zones').rows[1].cells.pop(); });
 catches('价格的例子没写是编的', /有数字，却没写/, (w) => { delete fig(w, 'price-ways-example').mark; });
 catches('通用的样子里写了真的数', /通用的样子里写了数/, (w) => { fig(w, 'price-ways').today = { zh: '今天的价格 18.00', en: 'Today’s price 18.00' }; });
+catches('负荷图：改了数量，文字说明没跟着改', /文字说明里没有 47/, (w) => { fig(w, 'load-capacity').weeks[4] = 3900; });
+catches('负荷图：上限比正常线低', /上限 30 要比正常线 40 高/, (w) => { fig(w, 'load-capacity').limit = 30; });
+catches('负荷图：已经排定的周比图上的还多', /已经排定到第 9 周/, (w) => { fig(w, 'load-capacity').fixed.to = 9; });
 catches('三张单子：连到空的一格', /有一格是空的/, (w) => { fig(w, 'three-papers').rows[2].same = [0, 1, 2]; });
 catches('图太高，第一屏放不下', /手机上有 .+ 高，最高 560/, (w) => { const d = fig(w, 'scope-boxes'); d.boxes[0].example.zh = d.boxes[0].example.zh.repeat(16); d.boxes[0].example.en = d.boxes[0].example.en.repeat(16); });
 catches('一个字放不下框', /放不下/, (w) => { fig(w, 'payment-loop').steps[1].name.en = 'Materialsandcomponents'; fig(w, 'quote-stack').blocks[1].owner.en = 'Manufacturingengineeringdepartmentandothers'; });
@@ -144,6 +148,11 @@ test('只加一个 JSON 就多一张图：照「管好一次变更」那页画�
 test('给 AI 读的那份：页上每张图都换成了文字说明，号也还在', () => {
   let n = 0; for (const l of ['zh', 'en']) for (const p of Object.values(world.text[l])) { const list = figures(p); if (!list.length) continue; const t = fs.readFileSync(path.join(WEB, 'dist', p.url.replace(/\/$/, '.md')), 'utf8'); const folded = new Set([...p.md.matchAll(/^>.*data-figure="([\w-]+)"/gm)].map((m) => m[1])); let k = 0; list.forEach((id) => { n++; const plain = 'page' in FIGURES[id] || folded.has(id); assert.ok((plain || t.includes(`**${l === 'zh' ? '图' : 'Figure'} ${++k}** `)) && t.includes(FIGURES[id].alt(l)), `${p.url} ${id}`); }); } // 一页报告和折起来的图不编号
   assert.ok(n >= 14); assert.match(fs.readFileSync(path.join(WEB, 'dist/core/how-to/run-8d.md'), 'utf8'), /\| \(1\) \|/);
+});
+test('排产那一页的例子和图是同一组数：每周的台数、要的小时', () => {
+  const d = world.figures.find((x) => x.id === 'load-capacity'), page = 'hardware/how-to/plan-production.md';
+  for (const l of ['zh', 'en']) { const md = world.text[l][page].md, rows = new Map([...md.matchAll(/^> ?\| (\d)[^|]*\| ([\d,]+)[^|]*\| (\d+) \+ (\d+) = (\d+) \|/gm)].map((m) => [+m[1], m.slice(2).map((x) => +x.replace(',', ''))])); assert.equal(rows.size, 5, l);
+    d.weeks.forEach((q, i) => { const [units, own, other, sum] = rows.get(i < 4 ? 1 : i + 1); assert.deepEqual([units, own, other, sum], [q, q / d.rate, d.shared, q / d.rate + d.shared], `${l} 第 ${i + 1} 周`); }); for (const v of [d.rate, d.normal, d.limit]) assert.match(md, new RegExp(`(?<!\\d)${v}(?!\\d)`)); }
 });
 test('实体关系图：两种语言都画得出来，都有文字说明', () => { for (const l of ['zh', 'en']) { assert.ok(!/NaN|undefined/.test(FIGURES.erd.wide(l))); assert.ok(FIGURES.erd.alt(l).length > 100); } });
 test('核对标记：写在 review.json 里的才算核对过；哪里都不说有人审过', () => {

@@ -244,7 +244,7 @@ test('流程图：都画得出来，字够大', async ({ page }, info) => {
   for (const u of list) { const px = await smallestWord(await drawn(page, u)); await shot(page, info, 'chart-' + slug(u)); if (px < 10) small.push(`${u} ${px.toFixed(1)}px`); } expect(small).toEqual([]);
 });
 // 每章里讲做法的页：主图在、字够大、折起来的打得开
-const HOW = ['core/how-to/get-others-to-deliver', 'hardware/how-to/forecast-to-payment', 'hardware/how-to/plan-materials', 'hardware/how-to/delivery-plan', 'hardware/how-to/receipt-to-payment', 'hardware/how-to/read-rfq', 'hardware/how-to/quote-and-handover', 'core/how-to/risk-register', 'core/reference/decision-rights', 'hardware/how-to/price-down-brief', 'hardware/how-to/line-down-response', 'hardware/how-to/grey-areas', 'core/how-to/scope-statement'];
+const HOW = ['core/how-to/get-others-to-deliver', 'hardware/how-to/forecast-to-payment', 'hardware/how-to/plan-materials', 'hardware/how-to/plan-production', 'hardware/how-to/delivery-plan', 'hardware/how-to/receipt-to-payment', 'hardware/how-to/read-rfq', 'hardware/how-to/quote-and-handover', 'core/how-to/risk-register', 'core/reference/decision-rights', 'hardware/how-to/price-down-brief', 'hardware/how-to/line-down-response', 'hardware/how-to/grey-areas', 'core/how-to/scope-statement'];
 for (const [lang, base] of [['en', '/en/'], ['zh', '/']]) {
   test(`主图：在页上，字够大，折起来的打得开（${lang}）`, async ({ page }, info) => {
     test.setTimeout(180_000); const bad = [];

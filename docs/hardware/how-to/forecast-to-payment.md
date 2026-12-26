@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | 1 [预测](../../core/reference/glossary.md#forecast)（Forecast） | 客户预计要的数量 | 按周或按月的需求计划 | 客户的计划或采购给，你们的计划接 | 你已经开始买料，数量又变了 | [提前备料](plan-materials.md) |
 | 2 备料（Materials） | 需求计划、物料清单（BOM）、库存 | 这次生产要的料全部到齐 | 采购和物控 | 有一种料比开工日晚到 | [提前备料](plan-materials.md) |
-| 3 生产（Build） | 料、产线、人 | 质量放行的[成品](../../core/reference/glossary.md#finished_goods) | 计划、生产、质量 | 产量落后计划，或者有货被扣住 | [处理现场异常](handle-line-abnormality.md) |
+| 3 生产（Build） | 料、产线、人 | 质量放行的[成品](../../core/reference/glossary.md#finished_goods) | 计划、生产、质量 | 产量落后计划，或者有货被扣住 | [排产：做得完吗](plan-production.md)、[处理现场异常](handle-line-abnormality.md) |
 | 4 送货（Ship） | 成品、答应客户的日期 | 装上车的货，单据齐全 | 仓库和物流 | 车没订，或者卸货时间没约 | [交付计划](delivery-plan.md) |
 | 5 收货（Receipt） | 到了客户收货码头的货 | [签收单](../../core/reference/glossary.md#proof_of_delivery)，和客户系统里的[收货记录](../../core/reference/glossary.md#goods_receipt) | 客户的仓库。你们这边由客服、商务或 PM 核对 | 签收了，系统里却查不到 | [从签收到回款](receipt-to-payment.md) |
 | 6 开票（Invoice） | 订单。哪天能开，看合同：出货时、收货后，还是验收后 | 和订单、收货记录都对得上的[发票](../../core/reference/glossary.md#invoice) | 你们的财务 | 客户系统显示对不上 | [从签收到回款](receipt-to-payment.md) |
