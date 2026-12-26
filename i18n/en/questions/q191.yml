@@ -1,0 +1,11 @@
+id: q191
+source_sha: 2fed8a3f5f23
+source_answer: [D]
+stem: 'You are quoting for a charging dock, and the quotation goes to the customer on Friday. For the finish of the housing, the drawing says "sandblast and anodize" and the specification says "anodize only". The difference is RMB 1.5 per unit. Today is Wednesday. What do you do? (The numbers are made up.)'
+options:
+  A: 'Price the drawing, because drawings usually give more detail. At the kickoff, check this point with the customer and have the specification corrected'
+  B: 'Price the cheaper finish and win the job first. If the customer wants sandblasting later, ask sales to collect the extra RMB 1.5 per unit'
+  C: 'Do not quote on Friday. Ask the customer to make the two files agree, and when the new version arrives, take three days to work out the price again'
+  D: 'Ask the customer today which file wins. If there is no answer by Friday, state in the quotation which one the price is based on'
+explanation: 'D is right. A gap that changes the price has to be asked the same day. If there is no answer by the quotation date, the customer must still be able to see whether the price includes sandblasting. A chooses one file for the customer and does not say so in the quotation, so the customer will think the price covers both. B knows about the difference and keeps quiet. Once the quotation is out, there is no basis for asking for more. C: there is only one difference, and naming the file you priced lets you quote on time. Moving the quotation date is also not your decision alone.'
+followup: 'On Thursday the customer replies: "Follow the specification, but it has to look like the drawing." What do you ask next?'

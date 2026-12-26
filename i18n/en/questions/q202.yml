@@ -1,0 +1,11 @@
+id: q202
+source_sha: 2285949f5b38
+source_answer: [A]
+stem: 'At 8 pm the customer calls. Your plastic brackets crack when they are fitted, and their line has stopped. They want 500 replacements: "Send them now. We can''t wait even one hour." Your warehouse has only 2,000 pieces from the same lot, good and bad mixed. Quality says that the cracks can be seen under a lamp. Sorting out 500 good ones takes 3 hours, and the drive takes 1 hour. What do you do? (The numbers are made up.)'
+options:
+  A: 'Ask quality to hold the whole lot, sort it, and send only good parts. Tell the customer midnight at the earliest, and ask them not to fit the parts they still have'
+  B: 'Send 500 now and ask the customer to sort them under a lamp beside the line, so that good ones are fitted first. Two of your people travel along to help with the sorting'
+  C: 'Send 500 now, and check a sample of 50 in your plant at the same time. If any of the 50 is cracked, call the customer at once and ask them to stop using the parts'
+  D: 'Send nothing tonight. Wait until quality knows why they crack, make a new lot with a corrected mold, and deliver it when it has passed inspection'
+explanation: 'A is right. The replacements are suspect parts too, so only parts that were checked and found good may go out. Say when they can arrive, so the customer can plan. The parts the customer still has must be held as well, or more will crack. B sends suspect parts to a line that has already stopped and lets the customer do your inspection. One missed part is one more defect. C: a sample of 50 does not tell you which of the 500 are good, and by the time you call, some may be fitted already. D is too slow. Good parts can be sorted out, so the customer can start again while you look for the cause.'
+followup: 'The customer says: "Every hour costs us RMB 50,000, and you will pay for it." What do you answer?'

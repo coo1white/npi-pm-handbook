@@ -1,6 +1,6 @@
 ---
 source: practice/interview.md
-source_sha: 9a1bc67da9b8
+source_sha: 216a882f3aa2
 ---
 
 # How to answer in an interview
@@ -62,11 +62,11 @@ The order is always the same: **one honest sentence → what you did about it, w
 
 Add one sentence about **what you are already doing**, for example "Last week I was studying how acceptance works. Here are my notes." (Only if you really did.) A plan with no action behind it is not convincing.
 
-## Behavioral questions: prepare these six
+## Behavioral questions: prepare these seven {#behavioral-questions-prepare-these-six}
 
-Questions 2, 3 and 4 (a disagreement, a failure, several urgent things at once) appear on public lists of interview questions[^bq]. This handbook added questions 1, 5 and 6 for PM jobs.
+Questions 2, 3 and 4 (a disagreement, a failure, several urgent things at once) appear on public lists of interview questions[^bq]. This handbook added questions 1, 5, 6 and 7 for PM jobs. Question 7 is close to one on a public list[^umass].
 
-You do not need six stories. Pick 3 or 4 real ones. Each can answer one or two of these.
+You do not need seven stories. Pick 3 or 4 real ones. Each can answer one or two of these.
 
 | Question | What a good answer has | The interviewer may ask next |
 |---|---|---|
@@ -76,6 +76,43 @@ You do not need six stories. Pick 3 or 4 real ones. Each can answer one or two o
 | 4. Several things are urgent at the same time. How do you decide? | What you go by (safety, line stops, the critical path); what you postponed; whom you told the same day | How did the people whose work was postponed react? Have you ever got the order wrong? |
 | 5. Tell me about a time you gave bad news to a customer or your boss | When you knew, and when you said it; the impact, the action and the next update, all at once; how it ended | Why didn't you say it earlier? What did they say? |
 | 6. How do you decide when you don't have all the information? | What you knew and what you did not; the worst case; the fallback you kept; whether it turned out right | What would make you change your mind? |
+| 7. What issue do you see most, and how do you solve it? | Which type of issue, and how often you counted it; what you did to contain it the same day; how you proved the root cause; which standard changed, and the data after that; which part was yours | It hasn't come back in dozens of runs. Does that prove it is solved? What if you have no root cause yet and the customer wants the goods? |
+
+??? note "How to answer question 7: five steps, 60 to 90 seconds"
+    Question 1 asks for one time. This one asks for "most": the interviewer wants to know if you can see a pattern.
+
+    | Step | What to say | What they see |
+    |---|---|---|
+    | 1. Which type | One type of issue only, and how you know it is the most common: you counted | You see the pattern, not only the fire |
+    | 2. Containment | What you stopped that day, what you held, how it was checked, who released it | You protect the customer first and then look for the cause |
+    | 3. Root cause | Why it happened, why it got through, how you proved it | Your cause has evidence |
+    | 4. Prevention | Which SOP and which control plan changed, who changed them, the data after that | The change is in the system and works with other people too |
+    | 5. Your part | One sentence: what you did, and what others did | You know what is yours and what is not |
+
+    Do not answer like this:
+
+    - "I have seen every kind of problem." That is no answer.
+    - "More training" as the only action. With new people, the issue comes back.
+    - A story in which you did everything alone. It breaks down at the first follow-up question.
+    - A problem that has nothing to do with this job.
+
+??? note "An example for question 7: all made up, look only at the structure"
+    The people, the product and the numbers are made up. Do not learn it by heart and use it as your own. It is about 190 words, or a minute and a half. Use a type of issue that you have really seen and really counted.
+
+    > *(Which type)* *The problem I see most is defects in the first hour after a changeover. I counted: 15 of our 42 issues in three months were this type.*
+    >
+    > *(Containment)* *The last time, three desk lamps in a row had loose screws. We stopped the line and held all 180 units built since the changeover. We checked every one: 26 had low torque, so we reworked and rechecked them. Nothing had shipped. Quality let us restart after five good units.*
+    >
+    > *(Root cause)* *The operator had picked the program for the previous model by hand. We tried it on 10 units, and all 10 failed. With the right one, all 10 passed. The first article check covered only appearance, so it missed this.*
+    >
+    > *(Prevention)* *Process engineering changed the SOP: a label scan now selects the program. In the control plan, quality added a torque check on the first five units. In the next three months we did 36 changeovers without this fault. Issues of this type fell from 15 to 4, and those four are still open.*
+    >
+    > *(My part)* *I set an owner and a date for each action, and checked them on the night shift myself.*
+
+    You can answer the follow-up questions like this:
+
+    - "Do 36 good changeovers prove that it is solved?" They do not prove that it will never come back, so the check on the first five units stays.
+    - "What if you have no root cause yet and the customer wants the goods?" Hold them, and say on which day you will have an answer. Quality and the customer decide about the release.
 
 ## A completed example
 
@@ -149,14 +186,14 @@ A pause of two or three seconds is fine. It is better than saying *um* all the t
 
 !!! note "What has a source, and what is this handbook's advice"
     - With a source: the STAR steps and how to split the time, the length of an answer, the speaking rate, the length of an introduction, and some of the behavioral questions. See the footnotes. They are advice from universities and a job-search site, not hiring standards.
-    - This handbook's advice: the five questions about a number, the table for hard questions, the 90-day plan, the 45 seconds, and the English sentences.
-    - The examples of the kettle and of Lin are fictional.
+    - This handbook's advice: the five questions about a number, the five steps for question 7, the table for hard questions, the 90-day plan, the 45 seconds, and the English sentences.
+    - The examples of the kettle, of Lin and of the desk lamp are fictional.
 
 ## Practice
 
 Answer out loud first, and then read the key points.
 
-- Your experience: [a cross-functional issue](../quiz/all.md#q083), [a failure](../quiz/all.md#q038), [a 1-minute introduction](../quiz/all.md#q091)
+- Your experience: [a cross-functional issue](../quiz/all.md#q083), [a failure](../quiz/all.md#q038), [the issue you see most](../quiz/all.md#q207), [a 1-minute introduction](../quiz/all.md#q091)
 - The hard ones; choose those that apply to you. Your past: [why you left a job](../quiz/all.md#q036), [a gap in your timeline](../quiz/all.md#q037). Your fit: [a new industry](../quiz/all.md#q050), [the same field, another product](../quiz/all.md#q039), [travel requirements](../quiz/all.md#q040). Your work: [does the demo really work](../quiz/all.md#q046)
 - If you translate in your head while you speak: first practice [talking about your own work](../english/tell-your-work.md) for a week
 - Speaking: [Taking over a project midway: the first call with the customer](../english/take-over-a-project.md). The 30-second introduction there is for a customer, so it does not say why you want the job
@@ -164,5 +201,6 @@ Answer out loud first, and then read the key points.
 [^len]: [Duke University career hub: STAR](https://careerhub.students.duke.edu/resources/star-method-for-responding-to-interview-questions/): a strong STAR answer lasts one to two minutes.
 [^star]: [MIT Career Advising: STAR](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews): situation 20%, task 10%, action 60%, result 10%, as a guide only; say "I" and not "we"; give results as numbers where you can.
 [^bq]: [CareerOneStop, a job-search site](https://blog.careeronestop.org/?p=4718): conflict with a coworker or supervisor, and a major failure. [Question list from Hobart and William Smith Colleges](https://www.hws.edu/images/academics/career/pdfs/behavioral_interview_questions.pdf): disagreeing with a supervisor, and putting tasks in order of priority.
+[^umass]: [Question list from the HR office of the University of Massachusetts Amherst](https://www.umass.edu/hr/book/behavioral-interview-questions/problem-solving): "When faced with a work-related problem, what steps do you take to address the issue?" The list does not ask about the most common problem and gives no answers.
 [^pace]: [University of Minnesota open textbook: Vocal Delivery](https://open.lib.umn.edu/commpractice/chapter/vocal-delivery/).
 [^intro]: [Texas Tech University career center, material for international students (2026)](https://www.depts.ttu.edu/careercenter/International_resources/30_Sec_ElevatorPitch_TellMeAboutYourselfInterview_Updated_2026.pdf).

@@ -1,0 +1,11 @@
+id: q197
+source_sha: d2bb588da31f
+source_answer: [C]
+stem: '600 units have to be at the customer''s dock on Thursday, April 15, 2027, at 10 am. The truck leaves in the evening and is on the road for 2 working days. Packing and booking into stock take 1 day and happen on the day the truck leaves. Before that comes inspection and release, 1 day. Production builds 200 units a day. Working days are Monday to Friday, and Monday, April 5 is a holiday, also for the truck. By the end of which day, at the latest, must all materials be complete? (The dates and numbers are made up.)'
+options:
+  A: 'Monday, April 5'
+  B: 'Wednesday, April 7'
+  C: 'Friday, April 2'
+  D: 'Tuesday, April 6'
+explanation: 'C is right. Count back: the truck is on the road on Tuesday and Wednesday, so it leaves in the evening of Monday, April 12, and packing is on the same day. Inspection and release is on Friday, April 9. 600 ÷ 200 = 3 days, so the build is on April 6, 7 and 8. Materials must be complete on the working day before the build. April 5 is a holiday and April 3 and 4 are a weekend, so it is Friday, April 2. A forgets the holiday on April 5, when nobody is there to receive parts. B counts weekends and the holiday as working days. D leaves out the day for inspection and release.'
+followup: 'Today is March 31, and one part is promised for April 6. What do you ask the customer first, and which options do you bring?'
