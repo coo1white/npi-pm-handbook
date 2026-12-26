@@ -156,6 +156,8 @@ export function checkScreen(d, where, css, built = '') {
   // 主按钮就是填了蓝底的按钮。从样式表里找，不靠名字：换个类名也躲不过
   const blue = [...new Set(P.filter(([s, b]) => /background(-color)?:\s*var\(--accent\)/.test(b) && !/:(hover|before|after|:)/.test(s)).flatMap(([s]) => EVERY(screen, s)))].filter((e) => /^(BUTTON|A)$/.test(e.tagName) && !hidden(e));
   if (blue.length > 1) fail('one main button', where, blue.map((e) => (e.textContent.trim() || e.getAttribute('aria-label') || e.tagName).slice(0, 30)).join(' | '));
+  // 鼠标停在主按钮上要换成 accent-hover。正在录音的那个变红，不算
+  for (const e of blue) if (!P.some(([s, b]) => /:hover/.test(s) && /background(-color)?:\s*var\(--accent-hover\)/.test(b) && EVERY(screen, s.replace(/:hover|:not\(:disabled\)/g, '')).includes(e))) fail('the main button changes under the mouse', where, (e.textContent.trim() || e.className).slice(0, 30));
   // 核对标记：圆点和字说的是同一件事。脚本画的也要带 data-rv
   for (const e of d.querySelectorAll('.rv')) if (!hidden(e) && (e.dataset.rv === '2') !== /AI 对照公开资料核对过|Checked by AI/.test(e.textContent) || !/^[02]$/.test(e.dataset.rv || '')) fail('review mark', where, `data-rv="${e.dataset.rv ?? ''}" says "${e.textContent.slice(0, 40)}"`);
   // 勾选框、单选、下拉：样式表里要有专门写它的一条，不能是浏览器自带的样子

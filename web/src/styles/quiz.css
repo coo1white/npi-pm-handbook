@@ -12,8 +12,8 @@
 .qz-k { font-size: var(--size-small); font-weight: 600; line-height: 1.5; color: var(--accent); margin: 0 0 8px; } .qz-own .qz-k { color: var(--muted); }
 .qz-big { font-size: var(--size-display); font-weight: 500; line-height: 1.15; } .qz-own h2 { font-size: var(--size-title); font-weight: 500; line-height: 1.25; }
 .qz-lead { font-size: var(--size-body); line-height: 1.7; color: var(--muted); margin-top: 12px; max-width: 34em; } .qz-today .qz-lead { font-size: var(--size-lead); line-height: 1.6; margin-top: 16px; }
-#quiz-app .qz-main { background: var(--accent); color: var(--on-accent); font-weight: 500; font-size: var(--size-body); line-height: 1.4; padding: 12px 28px; min-height: 48px; border-radius: var(--corner-control); text-align: center; } #quiz-app .qz-today > .qz-main { margin-top: 32px; }
-#quiz-app .qz-btn { border: 1px solid var(--control); font-weight: 500; font-size: var(--size-small); padding: 8px 20px; min-height: 44px; border-radius: var(--corner-control); text-align: center; }
+#quiz-app .qz-main { background: var(--accent); color: var(--on-accent); font-weight: 500; font-size: var(--size-small); line-height: 1.5; padding: 8px 20px; min-height: 44px; border-radius: var(--corner-control); text-align: center; } #quiz-app .qz-main:not(:disabled):hover { background: var(--accent-hover); } #quiz-app .qz-today > .qz-main { margin-top: 32px; }
+#quiz-app .qz-btn { border: 1px solid var(--ink); font-weight: 500; font-size: var(--size-small); line-height: 1.5; padding: 8px 20px; min-height: 44px; border-radius: var(--corner-control); text-align: center; } #quiz-app .qz-btn:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
 #quiz-app .qz-main:disabled, #quiz-app .qz-btn:disabled { opacity: .5; }
 .qz-hint, .qz-count { font-size: var(--size-small); line-height: 1.6; color: var(--muted); }
 /* 每天几题：平时只有一行小字 */

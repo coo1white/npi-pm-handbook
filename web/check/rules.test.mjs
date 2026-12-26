@@ -19,6 +19,13 @@ test('一个画面一个主按钮：换个类名也算，收起来的、被窗�
   const two = '<button class="btn main">一</button><div class="ask"><button>二</button></div>', hid = '<button class="btn main">一</button><details><summary>开</summary><button class="btn main">二</button></details><p hidden><button class="btn main">三</button></p>';
   assert.deepEqual(screen(two), ['one main button']); assert.deepEqual(screen(hid), []); assert.deepEqual(screen(`${two}<dialog open><button class="btn main">三</button></dialog>`), []);
 });
+test('主按钮和次按钮，全站一个样：练习页的也是 44 高、15 号字；次按钮是 ink 边；鼠标停住要变', () => {
+  const look = (sel) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, s]) => s.split(',').some((x) => x.trim() === sel)).map(([, , b]) => b).join(';').replace(/\s+/g, '');
+  for (const s of ['.btn', '#quiz-app .qz-main', '#quiz-app .qz-btn']) for (const x of ['min-height:44px', 'padding:8px20px', 'font-size:var(--size-small)', 'font-weight:500', 'border-radius:var(--corner-control)']) assert.ok(look(s).includes(x), `${s} ${x}`);
+  for (const s of ['.btn', '#quiz-app .qz-btn']) assert.ok(look(s).includes('border:1pxsolidvar(--ink)'), s); assert.match(look('#quiz-app .qz-btn:not(:disabled):hover'), /border-color:var\(--accent\)/);
+  const still = '.new-blue { background: var(--accent); }', one = '<button class="new-blue">一</button>', hit = (x) => found(() => checkScreen(new JSDOM(`<main>${one}</main>`).window.document, '试', still + x));
+  assert.deepEqual(hit(''), ['the main button changes under the mouse']); assert.deepEqual(hit('.new-blue:not(:disabled):hover { background: var(--accent-hover); }'), []);
+});
 test('浏览器自带样子的勾选框、单选、下拉', () => {
   for (const x of ['<label><input type="checkbox"> 甲</label>', '<label><input type="radio"> 甲</label>', '<select><option>甲</option></select>']) assert.deepEqual(screen(x), ['no bare browser controls'], x);
   assert.deepEqual(screen('<label class="qz-pick"><input type="checkbox"><span>甲</span></label><div class="marks"><label><input type="checkbox">乙</label></div>'), []);
