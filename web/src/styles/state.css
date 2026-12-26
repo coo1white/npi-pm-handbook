@@ -1,0 +1,20 @@
+/* 三种状态：写好的照常；修订中的和还没写的是灰字，不能点，右端写明是哪一种。规则和数值都在 design/RULES.md，这里只写档位的名字 */
+
+/* 一行：名字在左，状态在右。菜单、章页、工具箱共用 */
+.wait { color: var(--muted); } li.wait { display: flex; justify-content: space-between; gap: 4px 16px; } .wait span { min-width: 0; } .wait i, .word { flex: none; font-size: var(--size-caption); line-height: 1.7; white-space: nowrap; }
+/* 收起来的一组：右端一个加号，展开后是减号，和别处一样 */
+.later summary { display: flex; align-items: center; min-height: 40px; font-size: var(--size-small); line-height: 1.5; color: var(--muted); list-style: none; cursor: pointer; } .later summary::-webkit-details-marker { display: none; } .later summary:hover { color: var(--ink); }
+.later summary i { margin-left: 8px; font-variant-numeric: tabular-nums; } .later summary::after { content: "+"; flex: none; width: 20px; margin-left: auto; font: 400 var(--size-heading)/1 var(--sans); text-align: center; } .later[open] > summary::after { content: "−"; }
+
+/* 目录页的表格和单子里：名字后面隔开一点，写明状态 */
+.doc .wait > span { margin-right: 4px; } .doc .wait .word { font-weight: 400; }
+
+/* 左边菜单：能点的页用正文的颜色，灰字就是不能点的 */
+.side li li > a:not([aria-current]) { color: var(--ink); } .side li li > a:not([aria-current]):hover { color: var(--accent); }
+.side .later { padding-bottom: 8px; } .side .later :is(summary, .wait) { padding: 8px 8px 8px 28px; } .side .wait[aria-current] { border-radius: var(--corner-control); background: var(--tint); color: var(--ink); }
+/* 章页 */
+.rows .wait { padding: 12px 0; line-height: 1.6; } .rows .wait i { line-height: 2; } .steps-table .word { display: block; } .steps-table td.none { min-width: 88px; }
+/* 工具箱、跟项目 */
+.band .later { margin-top: var(--above-section); border: solid var(--line); border-width: 1px 0; } .group .later { margin-top: var(--card-gap); } .band .later li { padding: 12px 0; border-top: 1px solid var(--line); font-size: var(--size-small); }
+/* 修订中的页，标题下面的一句 */
+.hd:has(+ .revising) { margin-bottom: 24px; } .revising { margin-bottom: 32px; padding: 12px 0; border: solid var(--line); border-width: 1px 0; font-size: var(--size-small); line-height: 1.6; }

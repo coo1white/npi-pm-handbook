@@ -1,0 +1,59 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yokoten</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .blue { fill: var(--accent); } .ink { fill: var(--ink); } .pale { fill: var(--key); } .hole { fill: var(--bg); } .day { fill: var(--control); }
+  .words { position: absolute; left: var(--step-32); bottom: var(--step-32); max-width: 440px; }
+  .name { margin: 0; font-size: 104px; line-height: .92; font-weight: 500; color: var(--ink); }
+  .tag { margin: var(--step-12) 0 0 6px; font-size: 14px; line-height: 20px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      accent 44 high, three bars (the one blue, most area), one of them bleeding off the right edge · ink two bars · key three bars
+  arrangement four lanes, the first three starting later as they go down, bottoms on one line step-32 above the edge
+  pattern     a schedule: this is a handbook for project managers, and Yokoten (横展) means carrying one fix across to the next line; dots are the days
+  scales      lane 44 (a button's height) with step-16 between; days every step-48; corners corner-card; holes and dots full
+-->
+<circle class="day" cx="360" cy="54" r="2"/>
+<circle class="day" cx="408" cy="54" r="2"/>
+<circle class="day" cx="456" cy="54" r="2"/>
+<circle class="day" cx="24" cy="114" r="2"/>
+<circle class="day" cx="408" cy="114" r="2"/>
+<circle class="day" cx="456" cy="114" r="2"/>
+<circle class="day" cx="24" cy="174" r="2"/>
+<circle class="day" cx="72" cy="174" r="2"/>
+<circle class="day" cx="120" cy="174" r="2"/>
+<circle class="day" cx="456" cy="174" r="2"/>
+<rect class="blue" x="24" y="32" width="200" height="44" rx="14"/>
+<rect class="pale" x="240" y="32" width="96" height="44" rx="14"/>
+<circle class="hole" cx="46" cy="54" r="6"/>
+<rect class="pale" x="72" y="92" width="136" height="44" rx="14"/>
+<rect class="ink" x="224" y="92" width="152" height="44" rx="14"/>
+<circle class="hole" cx="246" cy="114" r="6"/>
+<rect class="blue" x="168" y="152" width="256" height="44" rx="14"/>
+<circle class="hole" cx="190" cy="174" r="6"/>
+<rect class="ink" x="24" y="212" width="88" height="44" rx="14"/>
+<rect class="pale" x="128" y="212" width="104" height="44" rx="14"/>
+<rect class="blue" x="248" y="212" width="260" height="44" rx="14"/>
+<circle class="hole" cx="46" cy="234" r="6"/>
+</svg>
+</div>
+<div class="words">
+  <h1 class="name">Yokoten</h1>
+  <p class="tag">白底，细边，一种蓝，两种字体，八档字号。</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/index.md
-source_sha: 2a462bbf68a8
+source_sha: 59edc0ebc012
 ---
 
 # Tutorial: walk through NPI with the Falcon line
@@ -34,3 +34,7 @@ This section uses one **fictional project** to walk through the whole NPI (New P
 
 !!! tip "How to read this"
     Read it in order the first time. At each step, open the filled-in example and fill in the template yourself. If you don't know an abbreviation, look it up in the [glossary](../../core/reference/glossary.md). After that, jump to the [how-to guides](../how-to/index.md) when you need to know how to do a specific thing, and go to the [reference](../reference/index.md) to copy templates.
+
+## Next step
+
+Start with step 1, and fill in the blank form of each step for your own project as you read. Go to [1. Kickoff and requirements](01-kickoff.md).

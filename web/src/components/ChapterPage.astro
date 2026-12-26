@@ -1,0 +1,21 @@
+---
+// 一章：名字、一句话、这一段的步骤，再是这一章的页。这里是大纲：三种状态都按先后摆着，写好的能点，修订中的和还没写的是灰字，直说
+import Shell from './Shell.astro'; import Head from './Head.astro'; import Toc from './Toc.astro'; import Rows from './Rows.astro'; import Icon from './Icon.astro';
+import { CHAPTERS, L, base, chapter, chapterUrl, grouped, item, STATE, stateOf, tagOf, type Lang } from '../lib/data';
+const { lang, k } = Astro.props as { lang: Lang; k: string };
+const c = chapter(k)!, name = L(lang, c.zh, c.en), sets = grouped(lang, k), total = sets.flatMap((g) => g.list).filter((i) => i.state === 'ready').length, W = STATE(lang), other = lang === 'zh' ? 'en' : 'zh';
+const [a, b] = [CHAPTERS[c.n - 2], CHAPTERS[c.n]], at = (n: number) => `g${n + 1}`, page = (id?: string) => (id && stateOf(lang, id) !== 'unwritten' ? item(lang, tagOf.get(id)!) : null);
+const H = L(lang, '步骤|正式名称|谁负责|页', 'Step|Standard name|Who is responsible|Page').split('|'), steps = L(lang, '步骤', 'Steps'), pages = L(lang, '这一章的页', 'Pages in this chapter'), here = L(lang, '这一页', 'On this page');
+// 没有步骤的章只有页，不再多写一个「这一章的页」
+const heads = c.groups ? sets.map((g, n) => ({ id: at(n), t: g.t, l: 3, c: [] })) : [], toc = c.steps ? [{ id: 'steps', t: steps, l: 2, c: [] }, { id: 'pages', t: pages, l: 2, c: heads }] : heads, Sub = c.steps ? 'h3' : 'h2';
+---
+<Shell menu lang={lang} title={L(lang, `${c.n}. ${name}`, `${c.n}. ${name}`)} desc={L(lang, c.d, c.den)} path={chapterUrl(lang, k)} alt={chapterUrl(other, k)} now={k} sec="chapters">
+  <div class="cols"><div class="mid">{toc.length > 1 && <div class="page-tools"><Toc fold toc={toc} label={here} /></div>}
+    <Head lang={lang} up={[`${base(lang)}chapters/`, L(lang, '九章', 'Nine chapters')]} h={name} sub={L(lang, c.d, c.den)} chips={[L(lang, `第 ${c.n} 章`, `Chapter ${c.n}`), total ? L(lang, `${total} 页写好了`, `${total} ${total > 1 ? 'pages' : 'page'} ready`) : L(lang, '还没有写好的页', 'No page is ready yet')]} />
+    {c.steps && <section class="part" id="steps"><h2>{steps}</h2>
+      <div class="tb fit steps-table"><table><thead><tr>{H.map((h) => <th scope="col">{h}</th>)}</tr></thead><tbody>{c.steps.map((s) => { const p = page(s.page); return <tr><td>{L(lang, s.zh, s.en)}</td><td data-l={H[1]} lang={s.name ? 'en' : undefined} class:list={{ none: !s.name }}>{s.name || L(lang, '没查到统一名称', 'No common name found')}</td><td data-l={H[2]}>{L(lang, s.who.zh, s.who.en)}</td><td data-l={H[3]} class:list={{ none: p?.state !== 'ready' }}>{!p ? W.unwritten : p.state === 'ready' ? <a class="link" href={p.url}>{p.t}</a> : <Fragment>{p.t}<i class="word">{W.revising}</i></Fragment>}</td></tr>; })}</tbody></table></div>
+      <p class="aside">{L(lang, '「谁负责」是归纳，没有在职 PM 看过。', '"Who is responsible" is our summary. No working PM has reviewed it.')}</p></section>}
+    <section class="part" id="pages">{c.steps && <h2>{pages}</h2>}{sets.map((g, n) => (c.groups ? <section class="set" id={at(n)}><Sub>{g.t}</Sub><Rows lang={lang} list={g.list} /></section> : <Rows lang={lang} list={g.list} />))}</section>
+    <nav class="turn-page" aria-label={L(lang, '上一章和下一章', 'Previous and next chapter')}>{a && <a href={chapterUrl(lang, a.id)} rel="prev"><b><Icon n="left" s={18} />{a.n}. {L(lang, a.zh, a.en)}</b></a>}{b && <a class="next" href={chapterUrl(lang, b.id)} rel="next"><b>{b.n}. {L(lang, b.zh, b.en)}<Icon n="right" s={18} /></b></a>}</nav></div>
+    {toc.length > 1 && <aside class="rail"><Toc toc={toc} label={here} /></aside>}</div>
+</Shell>

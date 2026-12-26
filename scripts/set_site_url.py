@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""换网址：把站点根地址从旧的换成新的，一条命令改完所有写死的地方。
+"""换网址：把站点根地址从旧的换成新的，改下面列出的文件。
+
+web/（线上的网站）不改，要手动改：web/src/lib/site.ts 的 SITE、web/static/ask.js、web/check/site.mjs，还有 web/ 的两份说明和 CONTRIBUTING.en.md。
 
 用法：
   python scripts/set_site_url.py https://yokoten.app/            # 改

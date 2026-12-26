@@ -4,7 +4,7 @@
 
 ## 情境
 
-试产（PVT）第二周，终测良率从 98.5% 掉到 97.8%（周一、周二两天）。今天周三，A 客户的质量工程师（QE）约了一个 30 分钟的英文电话，要听原因和对策。你是项目经理，昨天现场工程师说是「作业员放料没放到位」，但你查了设备日志，真正的原因不是这个。数字都是改写过的。
+试产（PVT）第二周，终测良率从 98.5% 掉到 97.8%（周一、周二两天）。今天周三，A 客户的质量工程师（QE）约了一个 30 分钟的英文电话，要听原因和对策。你是项目经理，昨天现场工程师说是「作业员放料没放到位」，但你查了设备日志，真正的原因不是这个。数字是示意。
 
 打电话前先把账算平，客户会当场按计算器：
 
@@ -154,6 +154,6 @@
 - [写一份 FACA 报告](../core/how-to/write-faca.md)：报告的七个部分，电话就按这个顺序讲
 - [FACA 报告模板](../core/reference/templates/faca.md)
 - [产线刚停，30 分钟内通知客户](line-stop-notice.md)：原因还没查清时，第一次通知和定时更新怎么说
-- [FA 结论被推翻](../hardware/cases/fa-conclusion-overturned.md)：这个情境的原案例
+- [FA 结论被推翻](../hardware/cases/fa-conclusion-overturned.md)：相近的案例
 - [主持英文客户会议](../core/how-to/english-customer-meeting.md)：会前、会中、会后的流程
 - [英文客户沟通句式](../core/reference/english-phrases.md)

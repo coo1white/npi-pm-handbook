@@ -237,7 +237,7 @@ class Markdown(Case):
         for code in ("**/*.md", "- [ ]", "[文字](a.md)", "**", "{{ x }}", "[^1]", ":material-check:"):
             head = f'写好 <code>{code}</code> 清单<a class="headerlink" href="#x">¶</a>'
             copy = f"写好 {code} 清单"
-            self.ok(f'<title>{copy} · 参考 - Loopbook</title><nav><a>\n  {copy}\n</a></nav><h1 id="x">{head}</h1>'
+            self.ok(f'<title>{copy} · 参考 - Yokoten</title><nav><a>\n  {copy}\n</a></nav><h1 id="x">{head}</h1>'
                     f'<nav><span>\n 上一页 {copy}</span></nav>')
             self.ok(f"<nav><a>{copy}</a></nav>", files={"a/index.html": f'<h1 id="sec">{head.replace("#x", "#sec")}</h1><p id="中文"></p><a name="old"></a>'})
 

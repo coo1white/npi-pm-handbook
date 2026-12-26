@@ -1,0 +1,7 @@
+---
+// 深浅色和语言。这一页没有另一种语言时，直说去的是首页
+import { L, base, type Lang } from '../lib/data'; import Icon from './Icon.astro';
+const { lang, alt } = Astro.props as { lang: Lang; alt?: string };
+---
+<button class="theme" type="button" data-theme-toggle aria-label={L(lang, '换成深色或浅色', 'Switch between light and dark')}><span><Icon n="sun" s={18} /></span><span><Icon n="moon" s={18} /></span></button>
+<a class="language" href={alt || base(lang === 'zh' ? 'en' : 'zh')} lang={lang === 'zh' ? 'en' : 'zh'} data-lang-to={lang === 'zh' ? 'en' : 'zh'}><Icon n="globe" s={18} />{alt ? (lang === 'zh' ? 'English' : '中文') : (lang === 'zh' ? 'English home' : '中文首页')}</a>

@@ -1,6 +1,6 @@
 ---
 source: core/how-to/supplier-price-hike.md
-source_sha: 190d785fe5f0
+source_sha: 367a0990da66
 ---
 
 # The supplier wants a higher price: sign, or no deliveries
@@ -28,7 +28,7 @@ For the whole phone call, see [The supplier wants a higher price, or will not sh
 1. **Read the contract and the orders with purchasing.** Until when is the price fixed? Is there a clause for price changes? How many days' notice must they give before they stop deliveries? What is the price on the confirmed orders? Do we owe them money? If you are not sure what something means, ask legal.
 2. **Work out three numbers.** How many days the stock lasts (count it on site, do not only look at the system). How soon the second source can be used (with approval, validation and transport). What one day of line stop costs.
 3. **Find out whether the increase is real or they are just taking advantage**, and then **list what you have to bargain with**. See the two tables below.
-4. **Go two ways at once.** Short term: sign a temporary price to protect the line. Long term: bring in the second source. If you only sign and never look for a second source, it will happen again.
+4. **Go two ways at once.** Short term: sign a temporary price to protect the line. Long term: bring in the second source, and start that the same day; do not wait until the temporary price is signed. If you only sign and never look for a second source, it will happen again.
 5. **Get approval, then answer in writing.** If the date or the price for the customer is affected, tell the customer early.
 
 ## A real increase, or are they taking advantage?
@@ -64,7 +64,7 @@ The PM (project manager) does the numbers and gives a recommendation, but **cann
 
 ## Example: the numbers for your manager
 
-The numbers are made up. The price of a connector goes up 12%, or they stop deliveries. The stock lasts 8 days. The second source is already approved, has the same old price, and needs 20 days at the fastest. So the **gap is 12 days**. One day of line stop costs RMB 200,000. At the new price, you pay RMB 3,000 more per day.
+The numbers and the table below, plus who approves it, make the one page for your manager. The numbers are made up. The price of a connector goes up 12%, or they stop deliveries. The stock lasts 8 days. The second source is already approved, has the same old price, and needs 20 days at the fastest. So the **gap is 12 days**. One day of line stop costs RMB 200,000. At the new price, you pay RMB 3,000 more per day.
 
 | Way out | Extra cost, worst case | Verdict |
 |---|---|---|
@@ -93,9 +93,17 @@ It is the same in a software project. When a cloud service suddenly raises its p
 2. Material is up 30% and is 20% of the price of this part. They want 15% more. About how much of that has evidence?
 3. The stock lasts 10 days. The second source delivers in 25 days. If you only refuse, based on the contract, and order from the second source the same day, how many days of line stop is the worst case? What should you do?
 
-??? note "Answers to questions 2 and 3"
+??? note "Answers"
+    Question 1: do not agree, and do not threaten. Ask only three things: how much, from which order, and why. Say by what day and time you will reply, and ask them to ship the confirmed orders until then.
+
     Question 2: 30% × 20% = 6%. Ask them for evidence for the other 9%. If they have none, do not accept it.
 
     Question 3: 25 − 10 = 15 days. Sign a temporary price to cover the gap, and order from the second source the same day. Purchasing and the people with the authority approve it.
+
+## Next step
+
+Today, check one part that has only one supplier, together with purchasing: until when the contract price is fixed, how many days the stock lasts, and how soon you could use a second source.
+
+- What to say on the phone: [the supplier wants a higher price, or will not ship](../../english/supplier-price-increase.md)
 
 [^1]: An article by a US law firm, about the law in Michigan: [I Protest: Escaping the Offer You Can't Refuse](https://www.wnj.com/updates/i-protest-escaping-the-offer-you-cant-refuse/) (Warner Norcross + Judd, 2019-02-05).

@@ -1,0 +1,9 @@
+{
+ "id": "exchange", "kind": "circles", "mark": "general",
+ "left": {"title": {"zh": "对方要什么", "en": "What they want"}, "example": {"zh": "质量负责人：坏的一件都不流出去", "en": "Quality lead: no bad part leaves the plant"}},
+ "right": {"title": {"zh": "我要什么", "en": "What I want"}, "example": {"zh": "PM：今天出货", "en": "PM: to ship today"}},
+ "both": {"title": {"zh": "两边都要什么", "en": "What we both want"}, "start": {"zh": "从这里开始", "en": "Start here"}, "example": {"zh": "出去的货，客户收得下", "en": "a shipment the customer keeps"}},
+ "alt": {
+  "zh": "两个相交的圆。一个圆：对方要什么，例如质量负责人要坏的一件都不流出去。另一个圆：我要什么，例如 PM 要今天出货。中间相交的地方：两边都要什么，从这里开始，例如出去的货，客户收得下。",
+  "en": "Two overlapping circles. One circle: what they want, for example the quality lead wants no bad part to leave the plant. The other circle: what I want, for example the PM wants to ship today. The overlap: what we both want, start here, for example a shipment the customer keeps."}
+}

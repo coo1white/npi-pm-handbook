@@ -1,0 +1,14 @@
+{
+ "id": "delivery-count-back", "kind": "timeline", "mark": "general",
+ "back": {"start": {"zh": "从答应的那天开始，往回数", "en": "Start at the promised day and count back"}, "end": {"zh": "今天", "en": "Today"}},
+ "points": [
+  {"number": 1, "name": {"zh": "到客户码头", "en": "At the dock"}, "text": {"zh": "卸货时间约好了", "en": "unloading time confirmed"}, "gap": {"zh": "路上", "en": "on the road"}, "gapPhone": {"zh": "减去路上的时间", "en": "minus the time on the road"}},
+  {"number": 2, "name": {"zh": "发车", "en": "Truck leaves"}, "text": {"zh": "车订好了，单据齐了", "en": "truck booked, papers ready"}},
+  {"number": 3, "name": {"zh": "包装好、已入库", "en": "Packed, in stock"}, "text": {"zh": "数量对，标签对", "en": "right quantity, right labels"}, "gap": {"zh": "包装", "en": "packing"}, "gapPhone": {"zh": "减去包装的时间", "en": "minus the time to pack"}},
+  {"number": 4, "name": {"zh": "做完、已放行", "en": "Built and released"}, "text": {"zh": "质量放行了，只是做完还不算", "en": "quality has released it; built isn’t enough"}, "gap": {"zh": "生产、检验", "en": "build, inspect"}, "gapPhone": {"zh": "减去生产、检验的时间", "en": "minus the time to build and inspect"}},
+  {"number": 5, "name": {"zh": "物料齐套", "en": "Materials complete"}, "text": {"zh": "料全都到了，也都能用", "en": "every part is here and usable"}, "gap": {"zh": "等料", "en": "parts arrive"}, "gapPhone": {"zh": "减去等料的时间", "en": "minus the time for parts to arrive"}},
+  {"number": 6, "name": {"zh": "收到订单", "en": "Order received"}, "text": {"zh": "有订单，或者书面的样品要求", "en": "a PO, or a written sample request"}}],
+ "alt": {
+  "zh": "一条时间线，从今天到答应客户的那天，要从答应的那天往回数到今天。1 到客户码头：卸货时间约好了。往回减去路上的时间，是 2 发车：车订好了，单据齐了。3 包装好、已入库：数量对，标签对。往回减去包装的时间，是 4 做完、已放行：质量放行了，只是做完还不算。往回减去生产和检验的时间，是 5 物料齐套：料全都到了，也都能用。往回减去等料的时间，是 6 收到订单，也就是今天。",
+  "en": "One time line from today to the promised day. You count back from the promised day to today. 1 At the customer’s dock: unloading time confirmed. Subtract the time on the road: 2 Truck leaves, booked, papers ready. 3 Packed and in stock: right quantity, right labels. Subtract the packing: 4 Built and released: quality has released it, built isn’t enough. Subtract the build and the inspection: 5 Materials complete: every part is here and usable. Subtract the time for parts to arrive: 6 Order received, today."}
+}

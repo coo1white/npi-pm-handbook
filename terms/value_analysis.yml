@@ -1,0 +1,13 @@
+id: value_analysis
+label: VA/VE
+en: Value analysis
+abbr: VA/VE
+zh: 价值分析
+also_en: [Value engineering]
+also_zh: [价值工程]
+category: supply
+status: official
+source: [save]
+def_zh: 拿零件的作用和它的成本比，找更划算的做法；用在设计阶段叫价值工程
+def_en: Compares what a part does with what it costs; during design it is called value engineering
+added: '2026-12-26'

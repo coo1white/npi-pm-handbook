@@ -1,0 +1,12 @@
+---
+// 九章的总表：每章一句话。旧的「八项能力」也跳到这里
+import Shell from './Shell.astro'; import Head from './Head.astro';
+import { L, PARTS, base, chapterUrl, homeUrl, inside, type Lang } from '../lib/data';
+const { lang } = Astro.props as { lang: Lang }; const u = (l: Lang) => `${base(l)}chapters/`;
+const ready = (n: number) => (!n ? L(lang, '修订中', 'Being revised') : L(lang, `${n} 页`, `${n} ${n > 1 ? 'pages' : 'page'}`));
+const sub = L(lang, '前五章跟着一个项目走，后四章整条路都用。', 'The first five follow a project. The other four are used all the way.');
+---
+<Shell menu lang={lang} title={L(lang, '九章', 'Nine chapters')} desc={L(lang, '项目经理手册的九章：拿下项目、做出来、拿到批准、持续交付、持续优化，和整条路都用的四章。', 'The nine chapters of the handbook: from the quotation to improvement, and four that are used all the way.')} path={u(lang)} alt={u(lang === 'zh' ? 'en' : 'zh')} sec="chapters">
+  <div class="cols"><div class="mid"><Head lang={lang} up={[homeUrl(lang), L(lang, '首页', 'Home')]} h={L(lang, '九章', 'Nine chapters')} sub={sub} />
+    {PARTS(lang).map((p) => <section class="part"><h2>{p.t}</h2><ul class="rows">{p.list.map((c) => <li><a href={chapterUrl(lang, c.id)}><b>{c.n}. {L(lang, c.zh, c.en)}</b><small>{L(lang, c.d, c.den)}</small><i>{ready(inside(lang, c.id).length)}</i></a></li>)}</ul></section>)}</div></div>
+</Shell>

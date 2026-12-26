@@ -1,6 +1,6 @@
 ---
 source: english/yield-drop-faca-call.md
-source_sha: 38c14f9cda2b
+source_sha: 6417262c1039
 description: "English for explaining a yield drop and its FACA on a customer call: conclusion, facts, containment, root cause and corrective action, with a conversation."
 ---
 
@@ -10,7 +10,7 @@ description: "English for explaining a yield drop and its FACA on a customer cal
 
 ## Situation
 
-It is the second week of the trial run (PVT, Production Validation Test). Final-test yield dropped from 98.5% to 97.8% over two days, Monday and Tuesday. Today is Wednesday. The quality engineer (QE) at Customer A has set up a 30-minute call in English to hear the cause and the fix, that is, the FACA (failure analysis and corrective action). You are the PM (project manager). Yesterday the on-site engineer said that the operator did not place the part fully in position. But you checked the machine logs, and that is not the real cause. All the numbers have been changed from the real case.
+It is the second week of the trial run (PVT, Production Validation Test). Final-test yield dropped from 98.5% to 97.8% over two days, Monday and Tuesday. Today is Wednesday. The quality engineer (QE) at Customer A has set up a 30-minute call in English to hear the cause and the fix, that is, the FACA (failure analysis and corrective action). You are the PM (project manager). Yesterday the on-site engineer said that the operator did not place the part fully in position. But you checked the machine logs, and that is not the real cause. The numbers are illustrative.
 
 Before the call, make sure the numbers add up. The customer will check them with a calculator:
 
@@ -160,6 +160,6 @@ The customer's QE asks and you answer. Your lines are in **bold**.
 - [Write a FACA report](../core/how-to/write-faca.md): the seven parts of the report; follow the same order on the call
 - [FACA report template](../core/reference/templates/faca.md)
 - [The line has just stopped: tell the customer within 30 minutes](line-stop-notice.md): the first notice and the regular updates, while the cause is still unknown
-- [An FA conclusion is overturned](../hardware/cases/fa-conclusion-overturned.md): the case this situation is based on
+- [An FA conclusion is overturned](../hardware/cases/fa-conclusion-overturned.md): a similar case
 - [Run a customer meeting in English](../core/how-to/english-customer-meeting.md): what to do before, during and after the meeting
 - [English phrases for customer communication](../core/reference/english-phrases.md)

@@ -1,0 +1,9 @@
+---
+// 一个大输入框。首页和问答页共用
+import { L, base, type Lang } from '../lib/data'; import Icon from './Icon.astro';
+const { lang } = Astro.props as { lang: Lang };
+---
+<form class="ask" data-ask data-to={base(lang) + 'ask/'} role="search">
+  <textarea name="q" rows="2" maxlength="300" aria-label={L(lang, '问手册', 'Ask the handbook')} placeholder={L(lang, '用你自己的话问，比如：供应商说零件晚一周，我先做什么？', 'Ask in your own words, for example: the supplier is a week late, what do I do first?')}></textarea>
+  <div><span>{L(lang, '只从手册里找，每条都写明出自哪一页', 'Answers come only from this handbook, with the page named')}</span><button aria-label={L(lang, '问', 'Ask')}><Icon n="up" s={22} /></button></div>
+</form>

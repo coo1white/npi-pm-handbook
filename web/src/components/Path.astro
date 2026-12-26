@@ -1,0 +1,23 @@
+---
+// 九章的图，全站最重要的一张。五段走成一圈，4 和 5 是并排的两条道；中间是客户信任；外面四圈是整条路都用的四章；往回走的两条线从 5 出发，原因写在线上。
+// 线在 loop.ts，位置在 styles/chapters.css。名字是真的链接，按 1 到 9 的先后，几张画共用一份，键盘一个名字只停一次。图上的几句短话读屏软件不念，改念 ROUTE 那一段完整的
+import { PARTS, CHAPTERS, ROUTE, T, L, chapterUrl, type Lang } from '../lib/data'; import { wideLoop, tallLoop, SIZE } from './loop';
+const { lang } = Astro.props as { lang: Lang }; const [road, all] = PARTS(lang), name = (c: any) => L(lang, c.zh, c.en);
+/** 往回走的两句，在图上断成几行，不要句号；拼起来要和 taxonomy.json 的 back 是一样的字 */
+const BACK = { zh: [['降本要', '重新报价', '回到 1'], ['换料、改流程', '要重新批准', '回到 3']], en: [['A cost reduction', 'needs a new', 'quotation:', 'back to 1'], ['New material or', 'a changed process', 'needs approval', 'again: back to 3']] }[lang];
+const plain = (s: string) => s.replace(/[\s，。.]/g, ''); BACK.forEach((x, i) => { if (plain(x.join('')) !== plain(T.back[lang][i])) throw new Error(`九章图上的字和 taxonomy.json 的 back 不一样：${x.join(' ')}`); });
+const won = CHAPTERS.find((c) => c.n === 5)!.steps!.at(-1)!;
+/** 英文名字长，在路上断成两行；中文一行 */
+const cut: Record<string, string[]> = { 'RFQ and quotation': ['RFQ and', 'quotation'], 'New product introduction (NPI)': ['New product', 'introduction (NPI)'], 'Production approval': ['Production', 'approval'] };
+const names = road.list.map((c) => cut[name(c)] || [name(c)]), tall = names.map((x, i) => (lang === 'en' && i > 2 ? name(road.list[i]).split(/ (?=\S+$)/) : x)), small = lang === 'zh' ? 17 : 15;
+---
+<nav class={`route ${lang}`} aria-label={L(lang, '九章', 'Nine chapters')}>
+  <p class="unseen">{ROUTE(lang)}</p>
+  <div class="lines wide" set:html={wideLoop(names, SIZE[lang])} /><div class="lines tall" set:html={tallLoop(tall, small)} /><div class="lines narrow" set:html={tallLoop(tall, small, 320)} />
+  <ol class="road">{road.list.map((c) => <li><a href={chapterUrl(lang, c.id)}><i>{c.n}</i><b>{name(c)}</b></a></li>)}</ol>
+  <ol class="through" start="6">{all.list.map((c) => <li><a href={chapterUrl(lang, c.id)}><i>{c.n}</i><b>{name(c)}</b></a></li>)}</ol>
+  <p class="trust" aria-hidden="true"><strong>{L(lang, '客户信任', 'Customer trust')}</strong><span>{L(lang, won.zh, won.en)}</span></p>
+  <p class="same" aria-hidden="true">{L(lang, '4 和 5 同时进行', '4 and 5 run at the same time')}</p>
+  {BACK.map((x, i) => <p class={`back b${i ? 3 : 1}`} aria-hidden="true">{x.map((s) => <Fragment><span>{s}</span>{' '}</Fragment>)}</p>)}
+</nav>
+<p class="route-line">{L(lang, '1 到 5 走成一圈。外面四圈是 6 到 9，整条路都用。', '1 to 5 make one round. The four rings outside, 6 to 9, are used all the way.')}</p>

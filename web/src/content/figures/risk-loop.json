@@ -1,0 +1,12 @@
+{
+ "id": "risk-loop", "kind": "loop", "mark": "general",
+ "steps": [
+  {"number": 1, "name": {"zh": "看见", "en": "See it"}, "text": {"zh": "在出事之前看", "en": "look before it happens"}},
+  {"number": 2, "name": {"zh": "写下", "en": "Write it"}, "text": {"zh": "一句话，一个负责人", "en": "one sentence, one owner"}},
+  {"number": 3, "name": {"zh": "说出去", "en": "Tell it"}, "text": {"zh": "当天就说", "en": "the same day"}},
+  {"number": 4, "name": {"zh": "请人拍板", "en": "Get a decision"}, "text": {"zh": "一个人名，一个日期", "en": "a name and a date"}}],
+ "back": {"to": 1, "text": {"zh": "每周再看一遍", "en": "look again every week"}},
+ "alt": {
+  "zh": "四步连成一圈。1 看见：在出事之前看。2 写下：一句话，一个负责人。3 说出去：当天就说。4 请人拍板：一个人名，一个日期。然后有一条箭头从第 4 步回到第 1 步：每周再看一遍。",
+  "en": "Four steps in a loop. 1 See it: look before it happens. 2 Write it: one sentence, one owner. 3 Tell it: the same day. 4 Get a decision: a name and a date. Then an arrow goes from step 4 back to step 1: look again every week."}
+}

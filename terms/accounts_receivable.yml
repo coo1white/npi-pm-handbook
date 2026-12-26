@@ -1,0 +1,12 @@
+id: accounts_receivable
+label: Accounts receivable
+en: Accounts receivable
+zh: 应收账款
+also_en: [A/R]
+category: supply
+status: official
+source: [cips]
+source_zh: [mof_zh]
+def_zh: 货或服务已经交了，客户还没付的钱
+def_en: Money customers still owe for goods and services already delivered
+added: '2026-12-26'

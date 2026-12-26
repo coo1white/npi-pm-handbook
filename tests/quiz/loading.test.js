@@ -1,5 +1,6 @@
 "use strict";
-/* 一打开网页会下载什么。在 jsdom 里执行构建出来的页面、主题脚本和搜索 worker，网络是假的：本站地址读 site/，每个请求都记下来。
+/* 只给旧网站（MkDocs 构建出来的 site/）用：它要主题自己的脚本和搜索 worker，新网站（web/dist）里没有。新网站上同样的事由 web/check/first-load.test.mjs 查，对照表见 README.md。
+   一打开网页会下载什么。在 jsdom 里执行构建出来的页面、主题脚本和搜索 worker，网络是假的：本站地址读 site/，每个请求都记下来。
    主题升级后，overrides/ 里省流量的两处（仓库链接、搜索索引）可能悄悄失效，靠这里发现。先构建中英两站再跑。 */
 const test = require("node:test");
 const assert = require("node:assert/strict");

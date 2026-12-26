@@ -1,0 +1,13 @@
+id: non_cancelable_non_returnable
+label: NCNR
+en: Non-cancelable, non-returnable
+abbr: NCNR
+zh: 不可取消、不可退货
+also_en: ['Non-cancellable, non-returnable']
+category: supply
+status: official
+source: [ecia]
+source_zh: [arrow_zh]
+def_zh: 这种料下了单就不能取消或减量，也不能退；质量不良除外
+def_en: Once ordered, these parts cannot be canceled, reduced or returned, except for defects
+added: '2026-12-26'

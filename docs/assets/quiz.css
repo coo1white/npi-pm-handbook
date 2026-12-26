@@ -57,7 +57,7 @@
   #quiz-app .qz-rate:has(> :nth-child(4)) button { flex-basis: 40%; }
   :root:lang(en) #quiz-app .qz-stats th { min-width: 0; } /* 英文维度名里有长单词，表头再留 4rem，320px 的屏幕就要横滑 */
 }
-@media screen and (max-width: 31em) { /* 雷达图缩到这么窄，字只有 7–11px；同样的数字旁边的表里都有 */
+@media screen and (max-width: 31em) { /* 雷达图和旁边的表 quiz.js 已经不画了，.qz-dash、.qz-radar-* 这几条没有用处 */
   #quiz-app .qz-dash > div:first-child { display: none; }
 }
 /* 只给读屏念的一行（quiz.js 的 live）：看不见，但不能用 display: none，那样就不念了 */
@@ -74,3 +74,23 @@
   #quiz-app .qz-radar-shape { fill: Highlight; stroke: Highlight; }
   #quiz-app .qz-radar-label { fill: CanvasText; }
 }
+/* 2026-12-26 起 quiz.js 的画面照新网站画。下面让同一套画面在旧网站（退路）上也排得整齐：一列到底，沿用 Material 的颜色 */
+#quiz-app .qz-today, #quiz-app .qz-own, #quiz-app .qz-rec { padding: .4rem 0 1rem; } #quiz-app .qz-own, #quiz-app .qz-rec { border-top: 1px solid var(--qz-line); }
+#quiz-app h2 { padding-top: .6rem; } #quiz-app h2.qz-big { font-size: 1.2rem; margin: .2rem 0; padding: 0; }
+#quiz-app .qz-k { font-size: .7rem; font-weight: 700; line-height: 1.5; margin: .6rem 0 0; color: var(--md-default-fg-color--light); }
+#quiz-app .qz-lead { margin: .3rem 0 .8rem; }
+#quiz-app .qz-main { background: var(--md-primary-fg-color); color: var(--md-primary-bg-color); padding: .5rem 1.1rem; }
+#quiz-app .qz-danger { border-color: var(--qz-bad); color: var(--qz-bad); }
+#quiz-app .qz-lines, #quiz-app .qz-lines li { list-style: none; margin: 0; padding: 0; } #quiz-app .qz-lines { border-top: 1px solid var(--qz-line); }
+#quiz-app .qz-line { position: relative; display: flex; gap: .8rem; width: 100%; padding: .5rem 0; border: 0; border-bottom: 1px solid var(--qz-line); border-radius: 0; text-align: left; color: var(--md-default-fg-color); }
+#quiz-app .qz-line span { flex: 1; } #quiz-app .qz-line i { font-style: normal; font-size: .7rem; white-space: nowrap; } #quiz-app .qz-line s { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--md-primary-fg-color); }
+#quiz-app .qz-first { font-weight: 700; }
+#quiz-app .qz-set { margin: .8rem 0; } #quiz-app .qz-set > b { display: block; font-size: .7rem; margin-bottom: .3rem; }
+#quiz-app .qz-picks, #quiz-app .qz-links { display: flex; flex-wrap: wrap; gap: .4rem .9rem; } #quiz-app .qz-pick { display: inline-flex; gap: .3rem; align-items: center; }
+#quiz-app .qz-plan summary u { margin-left: .5rem; } #quiz-app .qz-actions .qz-count { margin: 0; align-self: center; }
+#quiz-app .qz-bar { display: flex; flex-wrap: wrap; gap: .3rem .9rem; align-items: center; } #quiz-app .qz-bar .qz-k { flex: 1; margin: 0; } #quiz-app .qz-bar .qz-progress { flex: 0 0 100%; }
+#quiz-app .qz-pos { font-size: .7rem; } #quiz-app .qz-quit { border: 0; padding: .2rem; text-decoration: underline; }
+#quiz-app .qz-run, #quiz-app .qz-done { padding: .6rem 0 1.2rem; } #quiz-app .qz-opts { margin: .8rem 0; }
+#quiz-app .qz-opt b { margin-right: .4rem; } #quiz-app .qz-opt b i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #quiz-app .qz-opt em { display: block; font-style: normal; font-size: .7rem; font-weight: 700; }
+#quiz-app .qz-key { border-left: 3px solid var(--md-primary-fg-color); padding: .3rem .8rem; } #quiz-app .qz-part { margin-top: .7rem; } #quiz-app .qz-part b { display: block; font-size: .7rem; }
+#quiz-app .qz-unsaved { border: 1px solid var(--qz-bad); padding: .4rem .8rem; }

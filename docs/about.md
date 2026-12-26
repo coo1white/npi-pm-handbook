@@ -1,8 +1,10 @@
 # 关于本项目
 
+名字来自精益生产的说法 yokoten（横展，日文「横展開」yokotenkai），[丰田用得很多](https://www.lean.org/the-lean-post/articles/yokoten-capturing-and-sharing-best-practices/)：一个地方学到的，推广到别的地方；不是照抄，各处先弄懂，再按自己的情况调整。
+
 ## 需求从哪来
 
-本手册的目录不是拍脑袋定的。它以一份典型的 3C 自动化设备商「PM（3C 设备）」岗位 JD 为需求来源，拆成 13 条能力需求（R1–R13），每条都要有页面覆盖。另外，R18（转产、海外交付）来自一份海外外派岗位 JD；软件线的 S1–S10 来自维护者用 AI 代理做软件的实践。下表只列 JD 里的要求，完整追溯表在仓库的 [`project/requirements.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/requirements.md)。
+本手册的目录不是拍脑袋定的。它以一份典型的 3C 自动化设备商「PM（3C 设备）」岗位 JD 为需求来源，拆成 13 条能力需求（R1–R13），每条都要有页面覆盖。另外，R18（转产、海外交付）来自一份海外外派岗位 JD；R19（交付与回款）来自维护者定的九章目录；软件线的 S1–S10 来自维护者用 AI 代理做软件的实践。下表只列 JD 里的要求，完整追溯表在仓库的 [`project/requirements.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/requirements.md)。
 
 | JD 里的要求 | 去哪看 |
 |---|---|
@@ -24,7 +26,7 @@
 
 ## 维护者
 
-由 [@coo1white](https://github.com/coo1white) 发起并维护：在 3C 自动化产线做 NPI 和转产项目的项目经理。英文读者可以看 [English overview](en.md)。
+由 [@coo1white](https://github.com/coo1white) 发起并维护：在 3C 自动化产线做 NPI 和转产项目的项目经理。英文读者可以看[英文站](en.md)。
 
 ## 参与
 

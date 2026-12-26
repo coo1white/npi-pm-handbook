@@ -1,0 +1,6 @@
+---
+// 把整页当文字复制，交给读者自己的 AI
+import Sk from './Sk.astro'; import { L, type Lang } from '../lib/data';
+const { lang, md, note } = Astro.props as { lang: Lang; md?: string; note?: boolean };
+---
+<button class="copy" type="button" data-copy-page data-ok={L(lang, '已复制', 'Copied')} data-no={L(lang, '没复制成，请手动选中', 'Could not copy. Select the text instead')}><Sk n="copy" s={18} /><span>{L(lang, '复制整页', 'Copy page')}</span></button>{note && <p class="copy-note">{L(lang, '贴给你自己的 AI，接着问。', 'Paste it into your own AI and keep asking.')}{md && <a href={md}>{L(lang, '纯文字版', 'Plain Markdown')}</a>}</p>}

@@ -1,0 +1,35 @@
+---
+// 场景练习：固定七步，三个方向共用；内容在 content/scenes/*.json，加一个场景就是加一个文件
+import { sceneSteps } from '../lib/view'; import { hasSpeech, L, item, ready, tagOf, kind, type Lang } from '../lib/data';
+const { lang, s, find } = Astro.props as { lang: Lang; s: any; find?: boolean };
+const c = s[lang], H = sceneSteps(lang).map((x) => x.t);
+const more = s.more.filter((id: string) => ready(lang, id)).map((id: string) => item(lang, tagOf.get(id)!));
+const name = { zh: L(lang, '中文', 'Chinese'), en: L(lang, '英文', 'English') } as any;
+const prompt = lang === 'zh'
+  ? `你来当我的陪练，用中文讲评。\n\n情境（虚构）：${c.facts.map((f: string[]) => f.join('：')).join('；')}。\n${c.turn}\n\n我的回答（录音转成的文字，可能有个别字词转错）：\n「{{answer}}」\n\n请按顺序做：\n1. 对照这三条，每条说过没过，引用我的原话：\n${c.marks.map((m: string, i: number) => `   (${i + 1}) ${m}`).join('\n')}\n2. 如果我说的是英文：改正语法，给一版更自然的说法，不要换掉我的意思。\n3. 列出口头填充词（um、like、you know、那个、就是）各几次。转写时可能已经被删掉，没看到就说没看到。\n4. 不要评发音和口音，你只看到文字。\n5. 最后你扮演对方再顶我一句，等我回答。`
+  : `Be my practice partner.\n\nSituation (made up): ${c.facts.map((f: string[]) => f.join(': ')).join('; ')}.\n${c.turn}\n\nMy answer (speech turned into text, so a few words may be wrong):\n"{{answer}}"\n\nPlease do this in order:\n1. Check my answer against these three points. For each one, say pass or not yet, and quote my words:\n${c.marks.map((m: string, i: number) => `   (${i + 1}) ${m}`).join('\n')}\n2. Correct my grammar and give me one more natural version. Keep my meaning.\n3. Count my filler words (um, like, you know). They may have been removed when speech became text. If you see none, say so.\n4. Don't judge pronunciation or accent. You only have the text.\n5. Then play the other person: push back once more and wait for my answer.`;
+---
+<div class="scene" data-pagefind-body={find ? '' : undefined} data-pagefind-meta={`title:${c.title}`}>
+  <dl class="facts">{c.facts.map((f: string[]) => <div><dt>{f[0]}</dt><dd>{f[1]}</dd></div>)}</dl>
+  <section id="first"><h2>{H[0]}</h2><p class="ask1">{c.first}</p><p>{c.why}</p></section>
+  <section id="say"><h2>{H[1]}</h2><div class="says">{c.say.map((x: any) => <figure lang={x.l}><figcaption>{name[x.l]}</figcaption><p>{x.t}</p></figure>)}</div></section>
+  <section id="push"><h2>{H[2]}</h2><ol class="push">{c.push.map((x: any) => <li><p class="them">{x.q}</p><div><p class="me">{x.a}</p><p class="key">{x.k}</p></div></li>)}</ol></section>
+  <section id="turn" class="turn"><h2>{H[3]}</h2><p class="q">{c.turn}</p>
+    <div class="say" data-say={s.id} data-lang={lang} data-type-only={hasSpeech ? undefined : ''}>
+      <div class="rec" hidden><button type="button" class="btn mic" data-rec><i aria-hidden="true"></i><span>{L(lang, '开始录音', 'Record my answer')}</span></button><span class="clock" data-clock aria-live="off"></span>
+        <label>{L(lang, '我要说', 'I will speak')} <select id="say-lang"><option value="en">{name.en}</option><option value="zh">{name.zh}</option></select></label></div>
+      <div class="play" data-play hidden><audio controls></audio><button type="button" class="btn stt" data-stt></button><button type="button" data-del>{L(lang, '删掉录音', 'Delete recording')}</button></div>
+      <progress max="1" hidden aria-label={L(lang, '下载进度', 'Download progress')}></progress>
+      <label class="lab" for="say-text">{L(lang, '你的回答', 'Your answer')}</label>
+      <textarea id="say-text" rows="5" placeholder={L(lang, '说完或打完，都放在这里', 'Speak or type. Your words go here')}></textarea>
+      <p class="how" data-how aria-live="polite">{L(lang, '直接打字，或者用键盘上的话筒说。', 'Type here, or tap the microphone on your keyboard.')}</p>
+      <div class="acts"><button type="button" class="btn" data-copy>{L(lang, '复制给我的 AI 评', 'Copy for my AI to judge')}</button><button type="button" data-clear>{L(lang, '清空', 'Clear')}</button><span data-note role="status"></span></div>
+      <details><summary>{L(lang, '看看会复制什么', 'See what gets copied')}</summary><pre data-prompt>{prompt}</pre></details>
+      <p class="priv">{L(lang, `录音只在这台设备上，关掉页面就没了，不会上传。你的回答（文字）会留在这个浏览器里，下次接着写；用的是公用电脑，练完按「清空」。${hasSpeech ? '转文字用 Whisper（OpenAI 的开源模型），也在这台设备上跑，不用联网服务，不花钱。' : ''}哪家的 AI 都能拿来评；别把公司的真实资料贴进去。文字里听不出发音，所以这里不评发音。`, `The recording stays on this device and is gone when you close the page. Nothing is uploaded. The text of your answer stays in this browser so you can go on later. On a shared computer, press Clear when you finish.${hasSpeech ? ' Whisper, an open-source model from OpenAI, turns it into text on this device too, with no online service and no cost.' : ''} Use any AI you like, and leave out real company details. Text can't show how you sound, so pronunciation isn't judged.`)}</p>
+    </div>
+  </section>
+  <section id="check"><h2>{H[4]}</h2>{c.sample && <details class="smp"><summary>{L(lang, '看一种说法（自己先说完再看）', 'See one way to say it (after you have said yours)')}</summary><p lang={c.samplelang || undefined}>{c.sample}</p></details>}<ul class="marks">{c.marks.map((m: string, i: number) => <li><label><input type="checkbox" id={`mk${i}`} /><span>{m}</span></label></li>)}</ul></section>
+  <section id="up"><h2>{H[5]}</h2><dl class="up"><div><dt>{L(lang, '什么时候', 'When')}</dt><dd>{c.up.when}</dd></div><div><dt>{L(lang, '找谁', 'Who')}</dt><dd>{c.up.who}</dd></div><div><dt>{L(lang, '带什么去', 'Bring')}</dt><dd>{c.up.bring}</dd></div></dl></section>
+  {more.length > 0 && <section id="more"><h2>{H[6]}</h2><ul class="more">{more.map((i: any) => <li><a href={i.url}><i>{kind(lang, i.tag.kind)}</i>{i.full}</a></li>)}</ul></section>}
+  <p class="basis">{c.basis}</p>
+</div>

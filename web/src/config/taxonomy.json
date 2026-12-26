@@ -1,0 +1,887 @@
+{
+ "chapters": [
+  {"id": "1-rfq", "n": 1, "on": "path", "zh": "拿下项目", "en": "RFQ and quotation", "d": "读懂 RFQ 和 DFM 资料，把成本、假设和不含的项目写清，报价，定点。", "den": "Read the RFQ and the customer's DFM package, write down the cost, the assumptions and what is not included, quote, and win the job.",
+   "steps": [
+    {"zh": "读 RFQ 和客户的 DFM 资料", "en": "Read the RFQ and the customer's DFM package", "name": "Review RFP/RFQ request", "who": {"zh": "商务牵头，工程一起读", "en": "Sales leads, engineering reads along"}, "page": "hardware/how-to/read-rfq.md"},
+    {"zh": "算成本，写假设、不含项和预备金", "en": "Work out the cost; write the assumptions, exclusions and reserve", "name": "Develop pricing and scheduling estimates", "who": {"zh": "工程、采购、财务各给一块", "en": "Engineering, purchasing and finance each give a part"}, "page": "hardware/how-to/quote-and-handover.md"},
+    {"zh": "决定接不接", "en": "Decide whether to take the job", "name": "Conduct profitability analysis; internal approvals", "who": {"zh": "领导", "en": "Management"}, "page": "hardware/how-to/quote-and-handover.md"},
+    {"zh": "报价，客户比价，定点", "en": "Quote; the customer compares and chooses", "name": "Submit bid/proposal/quote; notification outcome", "who": {"zh": "商务", "en": "Sales"}, "page": "hardware/how-to/quote-and-handover.md"},
+    {"zh": "把报价交接给项目", "en": "Hand the quotation over to the project", "name": "", "who": {"zh": "商务交，PM 接", "en": "Sales hands over, the PM takes over"}, "page": "hardware/how-to/quote-and-handover.md"}
+   ],
+   "risk": {"what": {"zh": "资料没写清，漏算一道工序或一台设备", "en": "The documents are unclear, and a process step or a machine is left out of the cost"}, "seen": {"zh": "读 RFQ 和 DFM 的时候", "en": "When reading the RFQ and the DFM package"}, "tell": {"zh": "工程、采购、商务", "en": "Engineering, purchasing, sales"}, "decides": {"zh": "领导：接不接，赚钱还是保客户", "en": "Management: take it or not, for profit or to keep the customer"}},
+   "rights": {"own": {"zh": "问客户什么，哪天前要答复", "en": "What to ask the customer, and by when"}, "advise": {"zh": "假设、不含项，预备金留多少", "en": "The assumptions, the exclusions and the size of the reserve"}, "approves": {"zh": "领导：价格，接不接", "en": "Management: the price, and whether to take the job"}, "written": {"zh": "报价单和假设清单", "en": "The quotation and the list of assumptions"}}},
+  {"id": "2-npi", "n": 2, "on": "path", "zh": "做出来", "en": "New product introduction (NPI)", "d": "买料、招人、看场地、研读流程，从原型走过 EVT、DVT、PVT。", "den": "Buy parts, find people, check the site, study the process, and go from the prototype through EVT, DVT and PVT.",
+   "groups": [
+    {"id": "start", "zh": "启动和阶段门", "en": "Kickoff and gates"},
+    {"id": "dfm", "zh": "可制造性", "en": "Design for manufacturing"},
+    {"id": "train", "zh": "作业指导和培训", "en": "Work instructions and training"},
+    {"id": "build", "zh": "试产和测试站", "en": "Trial runs and test stations"},
+    {"id": "move", "zh": "转产和海外现场", "en": "Line transfer and overseas sites"}
+   ],
+   "steps": [
+    {"zh": "项目启动", "en": "Start the project", "name": "Kickoff", "who": {"zh": "PM", "en": "PM"}, "page": "english/kickoff-meeting.md"},
+    {"zh": "研读工艺流程，做 DFM", "en": "Study the process flow, do the DFM review", "name": "Process flow diagram; DFM", "who": {"zh": "工程，PM 主持评审", "en": "Engineering; the PM runs the review"}, "page": "hardware/how-to/dfm-dfa-review.md"},
+    {"zh": "买长交期料", "en": "Buy the long lead time parts", "name": "Long lead time components", "who": {"zh": "采购，PM 盯", "en": "Purchasing; the PM follows up"}, "page": "hardware/how-to/plan-materials.md"},
+    {"zh": "招人、培训", "en": "Find and train people", "name": "Identify staffing requirements", "who": {"zh": "人事和生产", "en": "HR and production"}, "page": "core/how-to/team-and-training.md"},
+    {"zh": "看场地、厂房和设备", "en": "Check the site, the building and the equipment", "name": "", "who": {"zh": "厂务和工程", "en": "Facilities and engineering"}},
+    {"zh": "原型、EVT、DVT、PVT", "en": "Prototype, EVT, DVT, PVT", "name": "Prototype and build phases", "who": {"zh": "PM 盯进度，工程做", "en": "The PM tracks progress, engineering does the work"}, "page": "hardware/explanation/npi-phases.md"},
+    {"zh": "送样", "en": "Deliver samples", "name": "Sample delivery", "who": {"zh": "PM 盯，物流送", "en": "Logistics delivers; the PM follows up"}, "page": "hardware/how-to/delivery-plan.md"},
+    {"zh": "每周和客户过进度", "en": "Go through progress with the customer every week", "name": "Reporting (ISO 21502, 7.15)", "who": {"zh": "PM", "en": "PM"}, "page": "core/reference/templates/weekly-report.md"}
+   ],
+   "risk": {"what": {"zh": "工序变多，要买新设备；料来不及，人没到位", "en": "More process steps, new equipment to buy; parts are late, people are not in place"}, "seen": {"zh": "每道门之前，每周例会上", "en": "Before each gate, in the weekly meeting"}, "tell": {"zh": "客户、各部门、领导", "en": "The customer, the departments, management"}, "decides": {"zh": "钱由领导定，设计由客户定", "en": "Management decides on money, the customer on the design"}},
+   "rights": {"own": {"zh": "日程、开会、先追谁、哪天升级", "en": "The schedule, the meetings, whom to chase first, when to escalate"}, "advise": {"zh": "加设备、加人、提前买料", "en": "More equipment, more people, buying parts early"}, "approves": {"zh": "领导批钱；客户批设计和提前买的料", "en": "Management approves money; the customer approves the design and parts bought early"}, "written": {"zh": "会议纪要、变更单", "en": "Meeting minutes and change requests"}}},
+  {"id": "3-approval", "n": 3, "on": "path", "zh": "拿到批准", "en": "Production approval", "d": "交 PPAP 或验收报告，客户点头，才可以出货。", "den": "Submit the PPAP or the acceptance report. Ship only after the customer approves.",
+   "steps": [
+    {"zh": "汇总 PPAP", "en": "Put the PPAP together", "name": "Production Part Approval Process", "who": {"zh": "品质负责，PM 收齐", "en": "Quality is responsible, the PM collects"}, "page": "hardware/how-to/compile-ppap.md"},
+    {"zh": "设备项目做 FAT、SAT", "en": "For equipment projects, do FAT and SAT", "name": "Factory / site acceptance test", "who": {"zh": "PM 和工程", "en": "PM and engineering"}, "page": "hardware/reference/checklists/buyoff.md"},
+    {"zh": "量产准备度检查", "en": "Check readiness for mass production", "name": "Production readiness", "who": {"zh": "PM 牵头", "en": "The PM leads"}, "page": "hardware/reference/checklists/mp-readiness.md"},
+    {"zh": "客户批准，移交", "en": "Customer approval and handover", "name": "Customer approval; handover", "who": {"zh": "客户批，PM 交", "en": "The customer approves, the PM hands over"}, "page": "core/reference/templates/handover-list.md"}
+   ],
+   "risk": {"what": {"zh": "资料有缺口，客户不批，货出不去", "en": "Documents are missing, the customer does not approve, nothing ships"}, "seen": {"zh": "试产数据出来的当天", "en": "The day the trial run data comes out"}, "tell": {"zh": "品质、客户", "en": "Quality, the customer"}, "decides": {"zh": "客户", "en": "The customer"}},
+   "rights": {"own": {"zh": "资料哪天交齐，先补哪一份", "en": "When the documents are complete, and which to fix first"}, "advise": {"zh": "带条件先出货", "en": "Shipping early under conditions"}, "approves": {"zh": "品质和客户", "en": "Quality and the customer"}, "written": {"zh": "批准书，写明条件和到期日", "en": "The approval, with its conditions and its end date"}}},
+  {"id": "4-delivery", "n": 4, "on": "path", "zh": "持续交付", "en": "Delivery and payment", "d": "从客户预测到备料、生产、送货、签收，再到开票和收款。", "den": "From the customer forecast to parts, production, delivery and proof of delivery, then the invoice and the payment.",
+   "steps": [
+    {"zh": "接客户预测", "en": "Take in the customer forecast", "name": "Develop baseline demand forecasts", "who": {"zh": "客户给，计划接，PM 盯变化", "en": "The customer gives it, planning takes it in, the PM watches for changes"}, "page": "hardware/how-to/forecast-to-payment.md"},
+    {"zh": "提前备料", "en": "Prepare parts ahead", "name": "Create materials plan", "who": {"zh": "采购；要不要先买由客户书面同意", "en": "Purchasing; the customer agrees in writing to buying early"}, "page": "hardware/how-to/plan-materials.md"},
+    {"zh": "谈价：客户一头，供应商一头", "en": "Talk about price, with the customer and with the supplier", "name": "Price review", "who": {"zh": "商务和采购", "en": "Sales and purchasing"}},
+    {"zh": "客户指定料", "en": "Parts from a source the customer names", "name": "Customer-directed sources (directed buy)", "who": {"zh": "客户指定，品质和采购仍要管", "en": "The customer names the source; quality and purchasing still manage it"}, "page": "hardware/how-to/plan-materials.md"},
+    {"zh": "排产，排线，排人", "en": "Plan production, lines and people", "name": "Master production schedule; schedule production", "who": {"zh": "计划和生产", "en": "Planning and production"}},
+    {"zh": "物料齐套", "en": "Have the full set of parts", "name": "Material readiness; clear to build", "who": {"zh": "物控，PM 催", "en": "Material control; the PM chases"}, "page": "hardware/how-to/delivery-plan.md"},
+    {"zh": "生产，成品入库", "en": "Produce, and put finished goods in stock", "name": "Produce product; finished goods inventory", "who": {"zh": "生产和仓库", "en": "Production and warehouse"}, "page": "hardware/how-to/delivery-plan.md"},
+    {"zh": "交付计划，约送货时间", "en": "Plan the delivery and book a time slot", "name": "Delivery plan; dock appointment", "who": {"zh": "物流，PM 和客户对日期", "en": "Logistics; the PM agrees the date with the customer"}, "page": "hardware/how-to/delivery-plan.md"},
+    {"zh": "装车、卸货、点数、签收", "en": "Load, unload, count and sign", "name": "Ship product; proof of delivery", "who": {"zh": "物流送，客户收货签字", "en": "Logistics delivers, the customer signs"}, "page": "hardware/how-to/receipt-to-payment.md"},
+    {"zh": "在客户系统里确认收货", "en": "Confirm receipt in the customer's system", "name": "Goods receipt", "who": {"zh": "各家不同：客服、商务或 PM", "en": "Differs by company: customer service, sales or the PM"}, "page": "hardware/how-to/receipt-to-payment.md"},
+    {"zh": "开票", "en": "Send the invoice", "name": "Invoice customer", "who": {"zh": "财务", "en": "Finance"}, "page": "hardware/how-to/receipt-to-payment.md"},
+    {"zh": "收款，催旧账", "en": "Collect payment, chase overdue bills", "name": "Accounts receivable; collections", "who": {"zh": "财务和商务；有的公司算 PM 的", "en": "Finance and sales; in some companies the PM"}, "page": "hardware/how-to/receipt-to-payment.md"}
+   ],
+   "risk": {"what": {"zh": "提前买的料没人要；送货时间约不到；数量对不上，款收不回", "en": "Nobody wants the parts bought early; no delivery slot; the count does not match and payment is stuck"}, "seen": {"zh": "预测一变、送货之前、客户系统里", "en": "When the forecast changes, before delivery, in the customer's system"}, "tell": {"zh": "计划、采购、物流、财务、商务", "en": "Planning, purchasing, logistics, finance, sales"}, "decides": {"zh": "领导或商务，和客户谈", "en": "Management or sales, with the customer"}},
+   "rights": {"own": {"zh": "先催哪种料，和客户对哪天送", "en": "Which parts to chase first, and the delivery date with the customer"}, "advise": {"zh": "加急运费谁出，多余的料谁买单", "en": "Who pays for express freight and for leftover parts"}, "approves": {"zh": "领导或商务，和客户谈定", "en": "Management or sales, agreed with the customer"}, "written": {"zh": "签收回单、客户的书面同意", "en": "The signed delivery note and the written agreement of the customer"}}},
+  {"id": "5-improvement", "n": 5, "on": "path", "zh": "持续优化", "en": "Continuous improvement", "d": "量产的同时做 DOE、换零件、改流程、提 UPH，再报一次价。", "den": "During mass production, run DOEs, change parts, improve the process, raise UPH, and quote again.",
+   "steps": [
+    {"zh": "和客户做 DOE 验证", "en": "Run DOE trials with the customer", "name": "Design of experiments", "who": {"zh": "工艺和品质", "en": "Process engineering and quality"}},
+    {"zh": "改流程，提 UPH", "en": "Change the process, raise UPH", "name": "Monitor and optimize production process", "who": {"zh": "工艺和生产", "en": "Process engineering and production"}},
+    {"zh": "优化零部件，换料", "en": "Improve parts, change materials", "name": "Engineering change", "who": {"zh": "工程，客户批准", "en": "Engineering; the customer approves"}, "page": "hardware/reference/materials-and-changes.md"},
+    {"zh": "降本后重新报价", "en": "Quote again after a cost reduction", "name": "Price review", "who": {"zh": "商务，PM 给数据", "en": "Sales; the PM gives the data"}, "page": "hardware/how-to/price-down-brief.md"},
+    {"zh": "改完重新批准", "en": "Get approval again after the change", "name": "PPAP resubmission", "who": {"zh": "品质，客户批", "en": "Quality; the customer approves"}},
+    {"zh": "这一圈做得好，换来下一个项目", "en": "Do this round well and win the next project", "name": "Supplier performance; new business award", "who": {"zh": "商务，PM 用交付和质量说话", "en": "Sales; the PM shows delivery and quality results"}}
+   ],
+   "risk": {"what": {"zh": "换了料或流程，没重新批准就出货", "en": "Parts or process changed, and goods shipped without new approval"}, "seen": {"zh": "提方案的时候", "en": "When the change is proposed"}, "tell": {"zh": "品质、客户", "en": "Quality, the customer"}, "decides": {"zh": "客户批改动，领导定让多少价", "en": "The customer approves the change, management decides on the price"}},
+   "rights": {"own": {"zh": "收数据，提改善方案", "en": "Collecting data and proposing improvements"}, "advise": {"zh": "亏本帮客户做 DOE，降价让多少", "en": "Running a DOE at a loss for the customer, and how far to lower the price"}, "approves": {"zh": "老板先点头，才答应客户", "en": "The boss agrees first, then you promise the customer"}, "written": {"zh": "同意的邮件，写明花多少、为什么", "en": "The mail that agrees, with the amount and the reason"}}},
+  {"id": "6-people", "n": 6, "on": "all", "zh": "干系人与沟通", "en": "Stakeholders and communication", "d": "让不归你管的人按时做完，让客户和老板听得懂。", "den": "Get people who do not report to you to finish on time, and make sure the customer and your boss follow you.",
+   "groups": [
+    {"id": "drive", "zh": "推动别人", "en": "Get others to deliver"},
+    {"id": "meet", "zh": "开会和汇报", "en": "Meetings and reports"},
+    {"id": "english", "zh": "说英文", "en": "Speaking English"}
+   ]},
+  {"id": "7-scope-schedule-cost", "n": 7, "on": "all", "zh": "范围、进度与成本", "en": "Scope, schedule and cost", "d": "说好做什么、哪天完、花多少，每周对一次。", "den": "Agree on what to do, when it ends and what it costs, and check every week."},
+  {"id": "8-quality-issues", "n": 8, "on": "all", "zh": "质量与问题", "en": "Quality and issues", "d": "谁能停、谁能放行；坏了怎么止血、查因、关掉。", "den": "Who can stop and who can release; how to contain a problem, find the cause and close it.",
+   "groups": [
+    {"id": "open", "zh": "问题清单", "en": "Issue list"},
+    {"id": "line", "zh": "产线出了事", "en": "Trouble on the line"},
+    {"id": "8d", "zh": "8D 和查因", "en": "8D and root cause"},
+    {"id": "who", "zh": "谁能放行", "en": "Who can release"},
+    {"id": "look", "zh": "干活时查", "en": "Look it up"}
+   ]},
+  {"id": "9-risk-change", "n": 9, "on": "all", "zh": "风险、变更与拍板", "en": "Risk, change and decision rights", "d": "早点看出来，说出去；什么 PM 能定，什么要等谁点头。", "den": "See it early and say so; know what the PM can decide and what waits for whom."}
+ ],
+ "planned": [
+  {"id": "hardware/how-to/read-rfq.md", "chapter": "1-rfq", "zh": "读懂 RFQ，一处都不漏", "en": "Read an RFQ so nothing is missed"},
+  {"id": "hardware/how-to/quote-and-handover.md", "chapter": "1-rfq", "zh": "算出报价，交接给项目", "en": "Price the job and hand it over"},
+  {"id": "hardware/how-to/forecast-to-payment.md", "chapter": "4-delivery", "zh": "交付与回款：从客户预测到钱到账", "en": "Delivery and payment: from the forecast to the money"},
+  {"id": "hardware/how-to/plan-materials.md", "chapter": "4-delivery", "zh": "还没有订单，料先备到哪", "en": "Plan materials before there is an order"},
+  {"id": "hardware/how-to/delivery-plan.md", "chapter": "4-delivery", "zh": "排交付计划", "en": "Make the delivery plan"},
+  {"id": "hardware/how-to/receipt-to-payment.md", "chapter": "4-delivery", "zh": "从签收到回款：三张单子要对得上", "en": "From receipt to payment: three papers that must match"},
+  {"id": "hardware/how-to/line-down-response.md", "chapter": "4-delivery", "zh": "客户停线了，我们多快回应？", "en": "The customer's line is down: how fast do we respond?"},
+  {"id": "hardware/how-to/grey-areas.md", "chapter": "4-delivery", "zh": "认出灰色地带，保护好自己", "en": "Spot a gray area and protect yourself"},
+  {"id": "hardware/how-to/price-down-brief.md", "chapter": "5-improvement", "zh": "客户要降价：讲清现状，请领导拍板", "en": "The customer wants a lower price: get a decision"},
+  {"id": "core/how-to/get-others-to-deliver.md", "chapter": "6-people", "group": "drive", "zh": "让不归你管的人按时做完", "en": "Get people who don't report to you to deliver"},
+  {"id": "core/how-to/scope-statement.md", "chapter": "7-scope-schedule-cost", "zh": "写一份范围说明", "en": "Write a scope statement"},
+  {"id": "core/how-to/risk-register.md", "chapter": "9-risk-change", "zh": "从第一天开始记风险", "en": "Start a risk register on day one"},
+  {"id": "core/reference/decision-rights.md", "chapter": "9-risk-change", "zh": "什么 PM 能定，什么只能建议，什么要等人批", "en": "What a PM can decide, recommend, or must get approved"}
+ ],
+ "back": {"zh": ["降本要重新报价，回到 1。", "换料、改流程要重新批准，回到 3。"], "en": ["A cost reduction needs a new quotation: back to 1.", "New material or a changed process needs approval again: back to 3."]},
+ "beside": [
+  {"id": "toolbox", "zh": "模板", "en": "Templates", "to": "toolbox/"},
+  {"id": "cases", "zh": "案例", "en": "Cases", "to": "toolbox/#cases"},
+  {"id": "terms", "zh": "术语", "en": "Terms", "to": "terms/"},
+  {"id": "practice", "zh": "练习", "en": "Practice", "to": "quiz/"},
+  {"id": "heron", "zh": "项目 Heron", "en": "Project Heron", "to": "projects/#heron"},
+  {"id": "falcon", "zh": "项目 Falcon", "en": "Project Falcon", "to": "projects/#falcon"}
+ ],
+ "moved": {"skills/": "chapters/", "skills/plan/": "chapters/7-scope-schedule-cost/", "skills/control/": "chapters/9-risk-change/", "skills/improve/": "chapters/8-quality-issues/", "skills/quality/": "chapters/8-quality-issues/", "skills/build/": "chapters/2-npi/", "skills/supply/": "chapters/4-delivery/", "skills/drive/": "chapters/6-people/", "skills/communicate/": "chapters/6-people/"},
+ "kinds": {
+  "为什么": "Why",
+  "怎么做": "How-to",
+  "模板": "Template",
+  "检查表": "Checklist",
+  "速查": "Reference",
+  "案例": "Case",
+  "英语情境": "English",
+  "跟着做": "Walkthrough",
+  "项目文件": "Project file",
+  "练习": "Practice",
+  "项目入口": "Project",
+  "关于": "About",
+  "首页": "Home",
+  "并入入口": "Overview",
+  "场景练习": "Practice scene"
+ },
+ "lines": {
+  "通用": "Any project",
+  "硬件": "Hardware",
+  "软件": "Software"
+ },
+ "stages": [
+  {
+   "id": "立项",
+   "zh": "立项",
+   "en": "Kickoff"
+  },
+  {
+   "id": "设计",
+   "zh": "设计",
+   "en": "Design"
+  },
+  {
+   "id": "制造或开发",
+   "zh": "制造",
+   "en": "Build"
+  },
+  {
+   "id": "验收或测试",
+   "zh": "验收",
+   "en": "Accept"
+  },
+  {
+   "id": "试产或试用",
+   "zh": "试产",
+   "en": "Pilot run"
+  },
+  {
+   "id": "量产或发布",
+   "zh": "量产",
+   "en": "Ramp up"
+  },
+  {
+   "id": "结案",
+   "zh": "结案",
+   "en": "Close out"
+  }
+ ],
+ "projects": [
+  {
+   "id": "falcon",
+   "zh": "Falcon 线",
+   "en": "Falcon line",
+   "d": "一条手机中框组装线，从立项走到结案，七步",
+   "den": "A phone-frame assembly line, seven steps from kickoff to close-out"
+  },
+  {
+   "id": "heron",
+   "zh": "Heron",
+   "en": "Heron",
+   "d": "一个硬件项目的全套文件，都填好了，看写完是什么样",
+   "den": "Every document of one hardware project, filled in"
+  }
+ ],
+ "situations": [
+  {
+   "who": "别的部门",
+   "whoen": "Another team",
+   "line": "我们没人手，下个月再说。",
+   "lineen": "We don't have anyone free. Ask us again next month.",
+   "zh": "别的部门说没人手",
+   "en": "Another team says nobody is free",
+   "scene": "no-capacity",
+   "p": "",
+   "do": [
+    "core/how-to/get-others-to-deliver.md",
+    "core/how-to/run-mil.md"
+   ],
+   "case": [
+    "hardware/cases/handover-after-site-exit.md"
+   ],
+   "say": [
+    "english/escalate-an-issue.md"
+   ]
+  },
+  {
+   "who": "负责人",
+   "whoen": "The owner",
+   "line": "（已读，没回）",
+   "lineen": "(Read. No answer.)",
+   "zh": "负责人不回消息",
+   "en": "The owner doesn't reply",
+   "scene": "no-reply",
+   "p": "",
+   "do": [
+    "core/how-to/run-mil.md"
+   ],
+   "case": [
+    "hardware/cases/handover-after-site-exit.md"
+   ],
+   "say": [
+    "english/follow-up-email.md"
+   ]
+  },
+  {
+   "who": "客户",
+   "whoen": "The customer",
+   "line": "收到不良品，今天就要答复。",
+   "lineen": "We got bad parts. We need an answer today.",
+   "zh": "客户收到了不良品",
+   "en": "The customer got bad parts from us",
+   "p": "core/how-to/run-8d.md",
+   "do": [
+    "core/how-to/run-8d.md",
+    "core/how-to/write-faca.md"
+   ],
+   "case": [
+    "hardware/cases/8d-rejected-twice.md"
+   ],
+   "say": [
+    "english/customer-escalates-to-you.md"
+   ]
+  },
+  {
+   "who": "客户",
+   "whoen": "The customer",
+   "line": "你们的 8D 退回去重写。",
+   "lineen": "We can't accept this 8D. Please redo it.",
+   "zh": "客户把 8D 退回来了",
+   "en": "The customer sent the 8D back",
+   "p": "hardware/cases/8d-rejected-twice.md",
+   "do": [
+    "core/how-to/run-8d.md",
+    "core/how-to/write-faca.md"
+   ],
+   "case": [
+    "hardware/cases/8d-rejected-twice.md"
+   ],
+   "say": [
+    "english/customer-escalates-to-you.md"
+   ],
+   "off": true
+  },
+  {
+   "who": "供应商",
+   "whoen": "The supplier",
+   "line": "零件要晚一周才到。",
+   "lineen": "The parts will be a week late.",
+   "zh": "供应商说零件要晚一周",
+   "en": "The supplier says parts will be a week late",
+   "p": "english/supplier-delay.md",
+   "do": [
+    "hardware/how-to/delivery-plan.md",
+    "hardware/reference/materials-and-changes.md",
+    "core/how-to/build-schedule.md"
+   ],
+   "case": [
+    "hardware/cases/used-machine-import.md"
+   ],
+   "say": [
+    "english/supplier-delay.md"
+   ]
+  },
+  {
+   "who": "质量",
+   "whoen": "Quality",
+   "line": "这批我不能签。",
+   "lineen": "I can't sign this lot.",
+   "zh": "质量不放行今天这批货",
+   "en": "Quality won't release today's shipment",
+   "scene": "quality-holds-shipment",
+   "p": "",
+   "do": [
+    "hardware/how-to/work-with-quality.md"
+   ],
+   "case": [
+    "hardware/cases/yield-stuck-at-92.md"
+   ],
+   "say": [
+    "english/escalate-an-issue.md"
+   ]
+  },
+  {
+   "who": "客户",
+   "whoen": "The customer",
+   "line": "顺手再加个小功能吧。",
+   "lineen": "Can you just add one small thing?",
+   "zh": "客户随口要加个小功能",
+   "en": "The customer casually asks for one more feature",
+   "p": "english/customer-change-request.md",
+   "do": [
+    "core/how-to/change-control.md",
+    "core/reference/templates/change-request.md"
+   ],
+   "case": [
+    "hardware/cases/ecn-mid-build.md"
+   ],
+   "say": [
+    "english/customer-change-request.md"
+   ]
+  },
+  {
+   "who": "客户",
+   "whoen": "The customer",
+   "line": "良率怎么突然掉了？",
+   "lineen": "Why did yield suddenly drop?",
+   "zh": "良率突然掉了，客户在问",
+   "en": "Yield dropped and the customer is asking",
+   "p": "english/yield-drop-faca-call.md",
+   "do": [
+    "hardware/how-to/handle-line-abnormality.md"
+   ],
+   "case": [
+    "hardware/cases/yield-stuck-at-92.md",
+    "hardware/cases/yield-drop-after-transfer.md"
+   ],
+   "say": [
+    "english/yield-drop-faca-call.md"
+   ]
+  },
+  {
+   "who": "老板",
+   "whoen": "Your boss",
+   "line": "这个项目，下周起归你。",
+   "lineen": "This project is yours from next week.",
+   "zh": "半路接手一个项目",
+   "en": "You take over a project halfway",
+   "p": "core/how-to/take-over-project.md",
+   "do": [
+    "core/how-to/take-over-project.md",
+    "core/reference/templates/handover-list.md"
+   ],
+   "case": [
+    "hardware/cases/handover-after-site-exit.md"
+   ],
+   "say": [
+    "english/take-over-a-project.md"
+   ]
+  },
+  {
+   "who": "你自己",
+   "whoen": "You",
+   "line": "我刚当上项目经理，没人教。",
+   "lineen": "I was just made project manager. Nobody trained me.",
+   "zh": "刚当上项目经理，没人教",
+   "en": "Just put in charge, with no training",
+   "p": "hardware/tutorial/index.md",
+   "do": [
+    "hardware/tutorial/index.md",
+    "practice/daily-plan.md"
+   ],
+   "case": [
+    "hardware/heron/index.md"
+   ],
+   "say": [
+    "english/kickoff-meeting.md"
+   ]
+  }
+ ],
+ "asks": [
+  [
+   "不回我",
+   "No reply",
+   "english/follow-up-email.md"
+  ],
+  [
+   "一直不回消息",
+   "They never answer",
+   "english/follow-up-email.md"
+  ],
+  [
+   "没人手，排不上",
+   "No people for my job",
+   "scenes/no-capacity.md"
+  ],
+  [
+   "问题推不动了",
+   "The issue is stuck",
+   "english/escalate-an-issue.md"
+  ],
+  [
+   "要晚了，怎么跟客户说",
+   "How to tell the customer we are late",
+   "english/report-a-delay.md"
+  ],
+  [
+   "供应商涨价，不签就停货",
+   "Supplier wants more money or stops shipping",
+   "core/how-to/supplier-price-hike.md"
+  ],
+  [
+   "线停了",
+   "The line stopped",
+   "english/line-stop-notice.md"
+  ],
+  [
+   "客户发火了",
+   "The customer is angry",
+   "english/customer-escalates-to-you.md"
+  ],
+  [
+   "8D 被退",
+   "8D rejected",
+   "hardware/cases/8d-rejected-twice.md"
+  ],
+  [
+   "刚接手，不知道从哪开始",
+   "Just took over, where do I start",
+   "core/how-to/take-over-project.md"
+  ],
+  [
+   "客户改图纸",
+   "The customer changed the drawing",
+   "hardware/cases/ecn-mid-build.md"
+  ],
+  [
+   "人撤了线就停",
+   "We left and the line stopped",
+   "hardware/cases/handover-after-site-exit.md"
+  ],
+  [
+   "客户收到不良品，今天就要我们回复，先做什么",
+   "A customer got bad parts from us and wants to know what we are doing",
+   "core/how-to/run-8d.md"
+  ],
+  [
+   "问题清单会怎么开，问题才能关掉",
+   "How to run the weekly open issues meeting so things get closed",
+   "core/how-to/run-mil.md"
+  ],
+  [
+   "质量不放行，谁能决定",
+   "Quality refuses to release a lot, who can decide",
+   "hardware/reference/quality-decisions.md"
+  ],
+  [
+   "良率卡在一个数上不去，从哪里查起",
+   "Yield is stuck, where to start",
+   "hardware/cases/yield-stuck-at-92.md"
+  ],
+  [
+   "产线每小时实际能做多少良品",
+   "How many good units per hour the line really makes",
+   "hardware/how-to/run-buyoff-test.md"
+  ],
+  [
+   "PPAP 要交哪些资料",
+   "What goes into a PPAP submission",
+   "hardware/how-to/compile-ppap.md"
+  ],
+  [
+   "项目花多少钱，赚不赚",
+   "What does the project cost and does it make money",
+   "hardware/explanation/cost-structure.md"
+  ],
+  [
+   "EVT、DVT、PVT 有什么区别",
+   "Difference between EVT, DVT and PVT",
+   "hardware/explanation/npi-phases.md"
+  ],
+  [
+   "客户要加个小功能，谁来批，要不要收钱",
+   "The customer wants a small extra feature, who approves it",
+   "core/how-to/change-control.md"
+  ]
+ ],
+ "scope": {
+  "off": [
+   "software/",
+   "core/reference/crosswalk.md",
+   "core/explanation/humans-and-agents.md"
+  ]
+ },
+ "talk": [
+  [
+   "转线",
+   "搬线",
+   "转产",
+   "line transfer"
+  ],
+  [
+   "首件",
+   "首件检验",
+   "first article",
+   "first piece"
+  ],
+  [
+   "培训",
+   "新人",
+   "training",
+   "skill matrix"
+  ],
+  [
+   "涨价",
+   "price increase",
+   "raises price"
+  ],
+  [
+   "问题清单",
+   "MIL",
+   "open issues",
+   "open issue",
+   "issue list"
+  ],
+  [
+   "放行",
+   "release"
+  ],
+  [
+   "延期",
+   "延误",
+   "晚了",
+   "要晚",
+   "晚交",
+   "推迟",
+   "落后",
+   "拖期",
+   "赶进度",
+   "追进度",
+   "追回来",
+   "怎么追",
+   "进度晚",
+   "behind schedule",
+   "weeks behind",
+   "days behind",
+   "catch up",
+   "slip",
+   "slipped",
+   "delay",
+   "late"
+  ],
+  [
+   "停线",
+   "线停",
+   "line stop",
+   "line down",
+   "line stopped"
+  ],
+  [
+   "良率掉",
+   "良率下降",
+   "良率上不去",
+   "良率低",
+   "yield drop",
+   "low yield",
+   "yield is stuck",
+   "yield stuck",
+   "良率卡"
+  ],
+  [
+   "不配合",
+   "没人手",
+   "不归你管",
+   "推不动",
+   "升级",
+   "找老板",
+   "找他老板",
+   "老板不",
+   "上级",
+   "escalate",
+   "escalation",
+   "go over his head",
+   "go over her head",
+   "go to his boss",
+   "won't decide",
+   "stuck issue"
+  ],
+  [
+   "不良品",
+   "坏件",
+   "客诉",
+   "客户投诉",
+   "投诉",
+   "划痕",
+   "刮伤",
+   "bad parts",
+   "defective parts",
+   "defects",
+   "scratched",
+   "scratches",
+   "customer complaint",
+   "complaint"
+  ],
+  [
+   "来料不良",
+   "来料不合格",
+   "来料老是不良",
+   "供应商质量",
+   "SCAR",
+   "incoming quality",
+   "incoming inspection",
+   "supplier quality",
+   "keeps sending bad parts"
+  ],
+  [
+   "成本",
+   "花多少钱",
+   "多少钱",
+   "赚不赚",
+   "降本",
+   "超预算",
+   "超成本",
+   "cost",
+   "margin",
+   "over budget",
+   "over target",
+   "cost down"
+  ],
+  [
+   "量产",
+   "上量",
+   "爬坡",
+   "ramp",
+   "ramp up"
+  ],
+  [
+   "试产",
+   "试跑",
+   "试做",
+   "trial build",
+   "trial run",
+   "pilot run",
+   "pilot build",
+   "pilot"
+  ],
+  [
+   "验收",
+   "设备验收",
+   "FAT",
+   "SAT",
+   "buyoff",
+   "acceptance test",
+   "accept the machine",
+   "accept the new",
+   "factory acceptance"
+  ],
+  [
+   "改设计",
+   "设计变更",
+   "变更",
+   "改图纸",
+   "加功能",
+   "加需求",
+   "ECN",
+   "design change",
+   "change the design",
+   "change request",
+   "wants to change",
+   "extra feature"
+  ],
+  [
+   "交接",
+   "移交",
+   "交给工厂",
+   "handover",
+   "hand over",
+   "handoff"
+  ],
+  [
+   "接手",
+   "接管",
+   "take over",
+   "taking over",
+   "inherit"
+  ],
+  [
+   "老外",
+   "外国客户",
+   "英文会议",
+   "英语会议",
+   "听不懂",
+   "english meeting",
+   "foreign customer"
+  ],
+  [
+   "会议纪要",
+   "纪要",
+   "meeting minutes",
+   "minutes"
+  ],
+  [
+   "风险",
+   "风险排序",
+   "risk",
+   "risks"
+  ],
+  [
+   "根因",
+   "根本原因",
+   "root cause"
+  ],
+  [
+   "备件",
+   "spare parts",
+   "spares"
+  ],
+  [
+   "作业指导书",
+   "SOP",
+   "work instruction"
+  ],
+  [
+   "不回消息",
+   "不回我",
+   "没回",
+   "不回邮件",
+   "ignored my",
+   "ignores my",
+   "not replying",
+   "doesn't reply",
+   "no reply",
+   "no answer"
+  ],
+  [
+   "交接给工厂",
+   "移交清单",
+   "移交",
+   "交接",
+   "handover list",
+   "handover"
+  ],
+  [
+   "排序",
+   "优先级",
+   "rank",
+   "prioritise",
+   "prioritize",
+   "priority"
+  ],
+  [
+   "加班",
+   "人手不够",
+   "overtime",
+   "short of people"
+  ],
+  [
+   "发货",
+   "出货",
+   "ship",
+   "shipment"
+  ],
+  [
+   "报价",
+   "quote",
+   "quotation"
+  ],
+  [
+   "会议",
+   "开会",
+   "meeting"
+  ],
+  [
+   "经验教训",
+   "总结经验",
+   "复盘",
+   "lessons learned",
+   "retrospective",
+   "review the project"
+  ],
+  [
+   "预算",
+   "超支",
+   "钱不够",
+   "超预算",
+   "EAC",
+   "budget",
+   "over budget"
+  ],
+  [
+   "新员工",
+   "培训",
+   "上岗",
+   "训练",
+   "operators",
+   "trained",
+   "training"
+  ],
+  [
+   "做不了",
+   "做不出来",
+   "可制造性",
+   "DFM",
+   "can't be made",
+   "cannot be made",
+   "hard to make"
+  ],
+  [
+   "模具厂",
+   "模具",
+   "tooling",
+   "mold",
+   "mould"
+  ],
+  [
+   "缺料",
+   "断料",
+   "产能不够",
+   "做不出这么多",
+   "shortage",
+   "material shortage",
+   "can't make enough",
+   "not enough capacity"
+  ],
+  [
+   "量具",
+   "测量",
+   "测出来不一样",
+   "GR&R",
+   "MSA",
+   "gauge",
+   "gage",
+   "measurement system"
+  ],
+  [
+   "客户电话",
+   "customer call",
+   "call with the customer",
+   "customer meeting",
+   "主持英文客户会议"
+  ],
+  [
+   "受伤",
+   "安全",
+   "机器安全",
+   "injury",
+   "injured",
+   "machine safety",
+   "safety"
+  ],
+  [
+   "首件",
+   "首件检验",
+   "first article",
+   "first piece",
+   "FAI"
+  ],
+  [
+   "周报",
+   "weekly report",
+   "status report"
+  ],
+  [
+   "跟老板说",
+   "汇报",
+   "向上汇报",
+   "report to my boss",
+   "tell my boss"
+  ],
+  [
+   "先做哪个",
+   "先解决哪个",
+   "严重度",
+   "优先级",
+   "which first",
+   "severity",
+   "priority"
+  ],
+  [
+   "启动会",
+   "开踢",
+   "kickoff",
+   "kick-off"
+  ]
+ ]
+}

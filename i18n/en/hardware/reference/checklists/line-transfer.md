@@ -1,11 +1,11 @@
 ---
 source: hardware/reference/checklists/line-transfer.md
-source_sha: 222ca52e767f
+source_sha: b4d21070ce12
 ---
 
 # Line transfer checklist
 
-When moving a production line to another factory, tick the items stage by stage. For the steps and the reasons, see [Move a production line to an overseas factory](../../how-to/line-transfer.md).
+When moving a production line to another factory, tick the items stage by stage. Do not start the next stage before every item in this one is ticked. Put what is missing on the [issue list (MIL)](../../../core/how-to/run-mil.md), with one owner and a date. For the steps and the reasons, see [Move a production line to an overseas factory](../../how-to/line-transfer.md).
 
 **Scope and plan**
 
@@ -34,6 +34,7 @@ When moving a production line to another factory, tick the items stage by stage.
 
 **Taking apart, shipping and customs clearance**
 
+- [ ] Hard switch (stop first, then move): stock has reached the agreed quantity, and the customer has agreed to the line-stop day in writing, before anything is taken apart
 - [ ] All cables, connectors and modules numbered and photographed to match
 - [ ] Precision modules packed separately; motion axes locked; moisture-proof packing; tilt and shock labels attached
 - [ ] Solid wood crates and pallets carry the IPPC mark
@@ -59,3 +60,12 @@ When moving a production line to another factory, tick the items stage by stage.
 - [ ] Local team's skill matrix covers every shift; every key skill held by at least two people
 - [ ] Local-language SOPs, alarm-handling checklist, routine check and maintenance plans released
 - [ ] Every exit criterion met (see [Overseas site delivery and on-site support](../../how-to/overseas-site-delivery.md))
+
+!!! note "What has a source, and what is this handbook's advice"
+    - With a source: **telling the customer in writing before you change the production site**. For example, L3Harris asks for a written plan at least 60 days ahead[^notice60]. **Some customers must also approve first**: Littelfuse does not allow a move without written authorization[^auth]. Raw material inventory and safety stock[^stock], and good and bad samples[^sample], are each mentioned in one article on moving production. The formula for building finished stock in advance is this handbook's own. For importing used machines, the IPPC mark on wood and customs, the sources are in the footnotes of [Move a production line to an overseas factory](../../how-to/line-transfer.md).
+    - This handbook's advice: all the other items, including the 4-week baseline, the formula for building stock, restarting the line before switching to local materials, and at least two people for each key skill.
+
+[^notice60]: [L3Harris supplier quality manual QA-01.1](https://www.l3harris.com/sites/default/files/2023-04/Supplier%20Quality%20Manual%20QA-01.1.pdf), section 2.2.4.2 (relocation). Under section 2.2.4.3, moving work between plants also needs written approval first.
+[^auth]: [Littelfuse supplier PPAP handbook](https://www.littelfuse.com/~/media/15259A6205AC414A9C1EDBC0A72624E4.pdf) (2021): a plant move is a change that needs approval first. Each of the two is one customer's own rule.
+[^stock]: [Plante Moran: 12 key factors for successful production transfer](https://www.plantemoran.com/explore-our-thinking/insight/2021/06/12-key-factors-for-successful-production-transfer): have raw material inventory and safety stock in place during the transfer.
+[^sample]: [Renaud Anjoran: 45-point checklist for transferring production](https://www.globalsources.com/knowledge/how-to-plan-for-transferring-production-to-a-new-factory-45-point-checklist): the list asks whether the new factory can get examples of "good" and "not good" samples from the start, and how many pieces the pilot run needs to confirm that everything is ready.

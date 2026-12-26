@@ -1,6 +1,6 @@
 ---
 source: core/reference/crosswalk.md
-source_sha: 7467cda1c161
+source_sha: 471fd5ae911f
 ---
 
 # Hardware ↔ software crosswalk
@@ -37,7 +37,7 @@ This table puts the hardware NPI (New Product Introduction) line and the softwar
 | ECN question 3 of 4: document sync | Are related documents updated together? | Docs and `CHANGELOG` updated together ([example](https://github.com/coo1white/npi-pm-handbook/blob/main/CHANGELOG.md), in Chinese) | — |
 | ECN question 4 of 4: traceability | When something goes wrong, can you trace which version it was? | Commit ID and build number (recorded when you [freeze the release candidate](../../software/how-to/release-and-rollback.md#1)) | — |
 | BOM (bill of materials) / AVL (approved vendor list) ([Materials and change management quick reference](../../hardware/reference/materials-and-changes.md)) | What is used, and what is allowed | Dependency manifest / approved dependencies ([example](https://github.com/coo1white/npi-pm-handbook/blob/main/requirements.txt)); for how to manage them, see [Control dependencies](../../software/how-to/agent-permissions.md#4) | — |
-| Component EOL (end of life) | The supplier no longer supports it | Dependency no longer maintained | Real example: the site generator this handbook uses, Material for MkDocs, is no longer maintained after 2027-05-05 (date from a [copy of the 9.8.0 release notes](https://newreleases.io/project/pypi/mkdocs-material/release/9.8.0); the text inside the 9.8.3 package gives the same date; background in the [official announcement](https://github.com/squidfunk/mkdocs-material/issues/8523)). The [decision log](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md) (in Chinese) already plans a review of whether to migrate |
+| Component EOL (end of life) | The supplier no longer supports it | Dependency no longer maintained | Real example: the site generator this handbook used before, Material for MkDocs, is no longer maintained after 2027-05-05 (date from a [copy of the 9.8.0 release notes](https://newreleases.io/project/pypi/mkdocs-material/release/9.8.0); the text inside the 9.8.3 package gives the same date; background in the [official announcement](https://github.com/squidfunk/mkdocs-material/issues/8523)). The [decision log](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md) (in Chinese) records the move to Astro on 2026-12-26 |
 | Long-lead parts ([Build a project schedule](../how-to/build-schedule.md)) | Not in your hands, takes a long time, must be locked in early | External reviews and external dependencies: app store review, signing certificates, third-party APIs (section 8 of the [product definition template](../../software/reference/product-definition-template.md)) | — |
 
 ## Issues and quality

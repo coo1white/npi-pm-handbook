@@ -1,12 +1,12 @@
 ---
 source: core/reference/templates/faca.md
-source_sha: 0b32c2b451e7
+source_sha: 6e7f3d735dc2
 description: "FACA report template in English, from problem description (5W2H) and containment to root cause, corrective actions and verification, with a completed example."
 ---
 
 # FACA report template
 
-The first half of this page is the blank template. The second half is a [completed example](#example). For how to write each section, see [Write a FACA report](../../how-to/write-faca.md).
+The first half of this page is the blank template. The second half is a [completed example](#example). For how to write each section, see [Write a FACA report](../../how-to/write-faca.md). Send a first version as soon as sections 1 and 2 are done. In the others, write "under investigation, conclusion by date X".
 
 FACA = failure analysis and corrective action. CM = contract manufacturer. 5W2H = what, why, where, when, who, how, how many. WIP = work in process. SOP = standard operating procedure. FMEA / PFMEA = failure mode and effects analysis / process FMEA. NG = no good. MIL = master issue list. L2 / ST2 = line 2 / station 2.
 
@@ -74,12 +74,17 @@ Suspect range: from [last time confirmed good] to [line stop], __ units in total
 
 A fictional project; all numbers are illustrative. It is the same project as the [weekly report](weekly-report.md#example) and the [MIL (master issue list) template](mil.md). Those two are about the first line, L1. This one is about L2, whose trial run is at the same time. The raised screws in the second week of the trial run in [step 5 of the tutorial](../../../hardware/tutorial/05-trial-run.md) are the problem in this report. For how the root cause was found, see the 5 Whys example in [Root-cause thinking](../../explanation/root-cause-thinking.md#5-why-example). For the wording in English, see [English phrases for customer communication](../english-phrases.md).
 
-| Report No. | FACA-2026-003 | Rev. | A |
-|---|---|---|---|
-| Customer | Customer A / CM F | Line / Station | Falcon L2 / ST2 |
-| Issue Date | 2026-08-31 | Prepared by | PM (project manager) |
-| Status | Verifying (data meets the target; waiting for the customer to confirm) | Approved by | Quality manager |
-| Team | 1 person each from process, equipment, software and quality | Customer confirmed | N |
+| Field | Content |
+|---|---|
+| Report No. / Rev. | FACA-2026-003 / A |
+| Customer | Customer A / CM F |
+| Line / Station | Falcon L2 / ST2 |
+| Issue Date | 2026-08-31 |
+| Prepared by | PM (project manager) |
+| Status | Verifying (data meets the target; waiting for the customer to confirm) |
+| Approved by | Quality manager |
+| Team | 1 person each from process, equipment, software and quality |
+| Customer confirmed | N |
 
 ### 0. Summary
 
@@ -148,3 +153,7 @@ A sample check measures only a few units, so a pass may be just luck. After the 
 
 !!! note "Do not mix these numbers with MIL-041"
     The 24/2,000 (1.2%) in the [MIL template](mil.md) is **torque NG that the machine itself stopped** on L1. The 12/2,000 here is **raised screws that the machine judged OK and that reached final inspection** on L2. The two have different definitions, so count them separately and work out the number of verification units for each on its own.
+
+## Next step
+
+When sections 1 and 2 are done, show them to the quality manager and send them to the customer. Give the issue one row in the [MIL](mil.md), with one owner and a date. If the fix must also go to other lines, open a separate row for that.

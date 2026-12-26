@@ -1,0 +1,13 @@
+{
+ "id": "price-ways-example", "kind": "price-bars", "mark": "made-up",
+ "price": 16.2, "today": {"zh": "今天的价格", "en": "Today’s price"}, "next": {"zh": "横线：新价格", "en": "The line: the new price"},
+ "words": {"cost": {"zh": "成本", "en": "Cost"}, "margin": {"zh": "利润", "en": "Margin"}, "loss": {"zh": "亏损", "en": "Loss"}},
+ "bars": [
+  {"name": {"zh": "今天", "en": "Today"}, "cost": 16.7, "price": 18},
+  {"ways": [3], "name": {"zh": "第 1、2 个月：只降了价", "en": "Months 1 and 2: only the price is lower"}, "namePhone": {"zh": ["第 1、2 个月", "只降了价"], "en": ["Months 1, 2", "price only"]}, "cost": 16.7},
+  {"ways": [2], "name": {"zh": "第 3 个月：产线提速", "en": "Month 3: a faster line"}, "namePhone": {"zh": ["第 3 个月", "产线提速"], "en": ["Month 3", "a faster line"]}, "cost": 16.4},
+  {"ways": [1, 2], "name": {"zh": "第 4 个月起：再换外壳", "en": "From month 4: a new housing too"}, "namePhone": {"zh": ["第 4 个月起", "再换外壳"], "en": ["Month 4 on", "new housing"]}, "cost": 15.2}],
+ "alt": {
+  "zh": "例子里的选项 B，第 1 个月就降到 16.20，每台多少，数字是编的，按比例画。今天：价格 18.00，成本 16.70，利润 1.30。第 1、2 个月只降了价：成本 16.70，亏 0.50。第 3 个月产线提速：成本 16.40，亏 0.20。第 4 个月起再换外壳：成本 15.20，利润 1.00。",
+  "en": "Option B in the example, 16.20 from month 1, per unit, made-up numbers, drawn to scale. Today: price 18.00, cost 16.70, margin 1.30. Months 1 and 2, only the price is lower: cost 16.70, a loss of 0.50. Month 3, a faster line: cost 16.40, a loss of 0.20. From month 4, a new housing too: cost 15.20, margin 1.00."}
+}

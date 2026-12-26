@@ -1,4 +1,4 @@
-site_name: Loopbook 循环手册
+site_name: Yokoten
 site_description: 项目经理手册：共享的 PM 内核，加 3C 自动化产线 NPI 和用 AI 代理做软件交付两条线。流程、模板、案例与自测卡
 site_url: https://yokoten.app/
 repo_url: https://github.com/coo1white/npi-pm-handbook
@@ -41,6 +41,7 @@ theme:
 hooks:
   - scripts/qb/hook.py   # 构建时从 questions/*.yml 生成题库页面和数据
   - scripts/counts_hook.py   # 首页的步数、篇数、题数、卡数，写成 {{ count.… }}，构建时数
+  - scripts/scenes_hook.py # 场景练习只在新网站上有，旧网站里去掉指向它的链接，只留文字
   - scripts/seo_hook.py  # 每页的描述、译文互指、分享信息、语言菜单
   - scripts/lang_hook.py # 中文页里整段的英文标 lang="en"，英文页里的汉字标 lang="zh"，读屏软件才会换语音
   - scripts/search_hook.py # 只管中文站：把搜索索引和查询里的句子切成词，句子中间的词才搜得到
@@ -173,9 +174,13 @@ nav:
           - 人和 AI 代理怎么分工: core/explanation/humans-and-agents.md
       - 操作指南:
           - core/how-to/index.md
+          - 写一份范围说明: core/how-to/scope-statement.md
           - 排项目进度计划: core/how-to/build-schedule.md
           - 管好一次变更: core/how-to/change-control.md
+          - 从第一天开始记风险: core/how-to/risk-register.md
+          - 让不归你管的人按时做完: core/how-to/get-others-to-deliver.md
           - 开 MIL 会并推动闭环: core/how-to/run-mil.md
+          - 做一次 8D：从客诉到结案: core/how-to/run-8d.md
           - 写一份 FACA 报告: core/how-to/write-faca.md
           - 写量产风险报告: core/how-to/mass-production-risk-report.md
           - 主持英文客户会议: core/how-to/english-customer-meeting.md
@@ -184,6 +189,7 @@ nav:
           - 供应商要涨价，不签就停发: core/how-to/supplier-price-hike.md
       - 参考:
           - core/reference/index.md
+          - 什么 PM 能定，什么只能建议，什么要等人批: core/reference/decision-rights.md
           - 模板:
               - core/reference/templates/index.md
               - MIL 问题清单: core/reference/templates/mil.md
@@ -212,18 +218,31 @@ nav:
           - 7. 结案与复盘: hardware/tutorial/07-closeout.md
       - 操作指南:
           - hardware/how-to/index.md
+          - 读懂 RFQ，一处都不漏: hardware/how-to/read-rfq.md
+          - 算出报价，交接给项目: hardware/how-to/quote-and-handover.md
           - 做 DFM/DFA 检讨: hardware/how-to/dfm-dfa-review.md
           - 做成本分析与降本: hardware/how-to/cost-down.md
+          - 客户要降价：讲清现状，请领导拍板: hardware/how-to/price-down-brief.md
           - 处理现场异常: hardware/how-to/handle-line-abnormality.md
+          - 客户停线了，我们多快回应？: hardware/how-to/line-down-response.md
           - 跑 4 小时验收实测: hardware/how-to/run-buyoff-test.md
+          - 交付与回款：从客户预测到钱到账: hardware/how-to/forecast-to-payment.md
+          - 还没有订单，料先备到哪: hardware/how-to/plan-materials.md
+          - 排交付计划: hardware/how-to/delivery-plan.md
+          - 从签收到回款：三张单子要对得上: hardware/how-to/receipt-to-payment.md
           - 定备件和易损件的数量: hardware/how-to/plan-spare-parts.md
           - 写 SOP 作业指导书: hardware/how-to/write-sop.md
           - 把产线转移到海外工厂: hardware/how-to/line-transfer.md
           - 海外现场交付与驻场: hardware/how-to/overseas-site-delivery.md
           - 汇总 PPAP 资料: hardware/how-to/compile-ppap.md
+          - 和质量团队配合: hardware/how-to/work-with-quality.md
+          - 早点听出站不住脚的回答: hardware/how-to/spot-weak-answers.md
+          - 认出灰色地带，保护好自己: hardware/how-to/grey-areas.md
       - 参考:
           - hardware/reference/index.md
           - 指标速查: hardware/reference/metrics.md
+          - 质量这边都有谁: hardware/reference/quality-roles.md
+          - 谁说了算：停、放行、超差能不能用: hardware/reference/quality-decisions.md
           - 质量工具速查: hardware/reference/quality-tools.md
           - 质量算例（AOI 一致性、DOE）: hardware/reference/worked-examples.md
           - SMT 与测试站速查: hardware/reference/smt-inspection.md

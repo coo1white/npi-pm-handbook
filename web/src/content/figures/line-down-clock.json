@@ -1,0 +1,16 @@
+{
+ "id": "line-down-clock", "kind": "timeline", "mark": "general",
+ "points": [
+  {"name": {"zh": "客户来电", "en": "The customer calls"}, "text": {"zh": "开始计时", "en": "the clock starts"}},
+  {"number": 1, "name": {"zh": "有人回应", "en": "Answer"}, "text": {"zh": "能处理的人回了话", "en": "a person who can act has replied"}},
+  {"number": 2, "name": {"zh": "先稳住", "en": "Contain"}, "text": {"zh": "客户能安全地继续生产", "en": "the customer can keep running safely"}},
+  {"number": 3, "name": {"zh": "远程或到场", "en": "Remote or on site"}, "text": {"zh": "能修的人连上了，或者站在线边了", "en": "someone who can fix it is connected, or at the line"}},
+  {"number": 4, "name": {"zh": "修好复线", "en": "Fix: the line runs"}, "text": {"zh": "头几件合格，客户确认", "en": "first parts are good, the customer confirms it"}},
+  {"number": 5, "name": {"zh": "报告", "en": "Report"}, "text": {"zh": "事实、已知的原因、带日期的下一步", "en": "facts, the cause if known, next steps with dates"}}],
+ "spans": [
+  {"from": 0, "to": 1, "name": {"zh": "响应时间", "en": "Response time"}},
+  {"from": 0, "to": 4, "name": {"zh": "多久修好", "en": "Time until it is fixed"}}],
+ "alt": {
+  "zh": "一条时间线。客户来电，开始计时。然后五个节点：1 有人回应：能处理的人回了话。2 先稳住：客户能安全地继续生产。3 远程或到场：能修的人连上了，或者站在线边了。4 修好复线：头几件合格，客户确认。5 报告：事实、已知的原因、带日期的下一步。上面有两条蓝线，都从来电开始：短的到节点 1，是响应时间；长的到节点 4，是多久修好。客户在节点 2 就能继续生产，比修好早。",
+  "en": "One time line. The customer calls and the clock starts. Then five points. 1 Answer: a person who can act has replied. 2 Contain: the customer can keep running safely. 3 Remote or on site: someone who can fix it is connected, or at the line. 4 Fix: the line runs, the first parts are good, the customer confirms it. 5 Report: facts, the cause if known, next steps with dates. Two blue lines both start at the call. The short one ends at point 1: response time. The long one ends at point 4: time until it is fixed. The customer can already run at point 2, before the fix."}
+}

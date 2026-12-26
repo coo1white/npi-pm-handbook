@@ -1,6 +1,6 @@
 ---
 source: practice/interview.md
-source_sha: 74387df09547
+source_sha: 9a1bc67da9b8
 ---
 
 # How to answer in an interview
@@ -11,7 +11,7 @@ If the question is about the work itself (yield, acceptance, changes), read the 
 
 ## Tell your experience in four steps
 
-About one and a half minutes for one story (a rule of thumb). Spend most of that time on step 3.
+One to two minutes for one story[^len]. Spend most of that time on step 3. These four steps are the well-known STAR method (situation, task, action, result). MIT's career office suggests about 60% of the time for the action[^star].
 
 | Step | What to say | Good enough when |
 |---|---|---|
@@ -20,7 +20,7 @@ About one and a half minutes for one story (a rule of thumb). Spend most of that
 | 3. What you did | How you investigated, how you moved it forward, whom you went to when you were stuck | The subject is "I". If someone else did it, say who |
 | 4. Result and evidence | Before and after, the day it was closed, which standard you changed | The same metric as in step 1, calculated in the same way |
 
-End with one sentence: "If I did it again, I would do X earlier." It is the most common follow-up question, so say it yourself first.
+End with one sentence: "If I did it again, I would do X earlier." It is a natural follow-up question, so say it yourself first.
 
 ## Numbers that survive follow-up questions
 
@@ -54,7 +54,7 @@ The order is always the same: **one honest sentence → what you did about it, w
 - **Neutral does not mean invented.** If you were laid off, say "The company cut jobs, and mine was one of them." If you did not pass the probation period, say what was missing and what you changed afterward. If several jobs in a row were short, explain the common reason once, and then say what is different about how you are choosing this time.
 - **If you have nothing to show for a gap, say that too.** If you were caring for family or recovering from an illness, "It was for personal reasons, and that is settled now" is enough (say the second half only if it is true). You do not need to give details, and you should not replace it with another reason.
 
-**A 90-day plan.** Make your own (this is an example, and the days are a rule of thumb):
+**A 90-day plan.** Make your own (this is an example, and the days are this handbook's own):
 
 - By day 30: spend time on the line and watch how it runs; read the specification, the schedule and the issue list of the current project; be able to explain the phases and the key metrics here to your manager.
 - By day 60: with an experienced colleague watching, run the issue-list meeting yourself, and write the weekly report.
@@ -62,7 +62,9 @@ The order is always the same: **one honest sentence → what you did about it, w
 
 Add one sentence about **what you are already doing**, for example "Last week I was studying how acceptance works. Here are my notes." (Only if you really did.) A plan with no action behind it is not convincing.
 
-## Six common behavioral questions
+## Behavioral questions: prepare these six
+
+Questions 2, 3 and 4 (a disagreement, a failure, several urgent things at once) appear on public lists of interview questions[^bq]. This handbook added questions 1, 5 and 6 for PM jobs.
 
 You do not need six stories. Pick 3 or 4 real ones. Each can answer one or two of these.
 
@@ -106,7 +108,7 @@ This section is for people whose first language is not English. Replace the brac
 
 ### Introduce yourself: 45 seconds, 1 minute at most
 
-Write 80–90 words. At 110–120 words a minute, that takes about 45 seconds (a rule of thumb).
+Write 80–90 words. At 110–120 words a minute, that takes about 45 seconds. Most people speak English at 125–150 words a minute[^pace]; in a foreign language, a little slower is clearer. The career center at Texas Tech University suggests 60–90 seconds[^intro]. This handbook suggests practicing the short version first: if they want more, they will ask.
 
 | What to say | Template |
 |---|---|
@@ -145,6 +147,11 @@ Do not guess, and do not say *yes* first.
 
 A pause of two or three seconds is fine. It is better than saying *um* all the time. If you promise to send something, really send it the same day. Do not promise anything confidential, or anything you can no longer look up because you have left the company.
 
+!!! note "What has a source, and what is this handbook's advice"
+    - With a source: the STAR steps and how to split the time, the length of an answer, the speaking rate, the length of an introduction, and some of the behavioral questions. See the footnotes. They are advice from universities and a job-search site, not hiring standards.
+    - This handbook's advice: the five questions about a number, the table for hard questions, the 90-day plan, the 45 seconds, and the English sentences.
+    - The examples of the kettle and of Lin are fictional.
+
 ## Practice
 
 Answer out loud first, and then read the key points.
@@ -153,3 +160,9 @@ Answer out loud first, and then read the key points.
 - The hard ones; choose those that apply to you. Your past: [why you left a job](../quiz/all.md#q036), [a gap in your timeline](../quiz/all.md#q037). Your fit: [a new industry](../quiz/all.md#q050), [the same field, another product](../quiz/all.md#q039), [travel requirements](../quiz/all.md#q040). Your work: [does the demo really work](../quiz/all.md#q046)
 - If you translate in your head while you speak: first practice [talking about your own work](../english/tell-your-work.md) for a week
 - Speaking: [Taking over a project midway: the first call with the customer](../english/take-over-a-project.md). The 30-second introduction there is for a customer, so it does not say why you want the job
+
+[^len]: [Duke University career hub: STAR](https://careerhub.students.duke.edu/resources/star-method-for-responding-to-interview-questions/): a strong STAR answer lasts one to two minutes.
+[^star]: [MIT Career Advising: STAR](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews): situation 20%, task 10%, action 60%, result 10%, as a guide only; say "I" and not "we"; give results as numbers where you can.
+[^bq]: [CareerOneStop, a job-search site](https://blog.careeronestop.org/?p=4718): conflict with a coworker or supervisor, and a major failure. [Question list from Hobart and William Smith Colleges](https://www.hws.edu/images/academics/career/pdfs/behavioral_interview_questions.pdf): disagreeing with a supervisor, and putting tasks in order of priority.
+[^pace]: [University of Minnesota open textbook: Vocal Delivery](https://open.lib.umn.edu/commpractice/chapter/vocal-delivery/).
+[^intro]: [Texas Tech University career center, material for international students (2026)](https://www.depts.ttu.edu/careercenter/International_resources/30_Sec_ElevatorPitch_TellMeAboutYourselfInterview_Updated_2026.pdf).

@@ -1,6 +1,6 @@
 # FACA 报告模板
 
-上半页是空白模板，下半页是[填好的例子](#example)。每一节怎么写见[写一份 FACA 报告](../../how-to/write-faca.md)。
+上半页是空白模板，下半页是[填好的例子](#example)。每一节怎么写见[写一份 FACA 报告](../../how-to/write-faca.md)。第 1、2 节写完就先发一版，其余写「查找中，X 日给结论」，不等全部写完。
 
 ```markdown
 # FACA Report 失效分析报告：<问题标题>
@@ -66,12 +66,17 @@
 
 虚构项目，数字都是示意。和[周报](weekly-report.md#example)、[MIL 模板](mil.md)是同一个项目：那两份写首条线 L1，这份写同期试产的 L2。[教程第 5 步](../../../hardware/tutorial/05-trial-run.md)里试产第二周的那次螺丝浮高，就是这份报告写的问题。根因推导见[根因思维](../../explanation/root-cause-thinking.md)的 5 Whys 示例，英文说法见[英文客户沟通句式](../english-phrases.md)。
 
-| Report No. | FACA-2026-003 | Rev. | A |
-|---|---|---|---|
-| Customer | A 客户 / 代工厂 F | Line / Station | Falcon L2 / ST2 |
-| Issue Date | 2026-08-31 | Prepared by | PM |
-| Status | Verifying（数据已达标，待客户确认） | Approved by | 品质经理 |
-| Team | 工艺、设备、软件、品质各 1 人 | Customer confirmed | N |
+| 栏 | 内容 |
+|---|---|
+| Report No. 编号 / Rev. 版本 | FACA-2026-003 / A |
+| Customer 客户 | A 客户 / 代工厂 F |
+| Line / Station 线 / 工站 | Falcon L2 / ST2 |
+| Issue Date 日期 | 2026-08-31 |
+| Prepared by 编制 | PM |
+| Status 状态 | Verifying（数据已达标，待客户确认） |
+| Approved by 批准 | 品质经理 |
+| Team 团队 | 工艺、设备、软件、品质各 1 人 |
+| Customer confirmed 客户确认 | N |
 
 ### 0. 摘要
 
@@ -140,3 +145,7 @@
 
 !!! note "别和 MIL-041 的数字混"
     [MIL 模板](mil.md)里的 24/2000（1.2%）是 L1 **设备自己拦下的扭力 NG**，这里的 12/2000 是 L2 **设备判 OK、流到终检的浮高**。两个口径分开统计，验证片数也各算各的。
+
+## 下一步
+
+填完第 1、2 节，给品质经理看过就发给客户。这个问题在 [MIL](mil.md) 里记一行，写谁、哪天前；要推广到别的线的，另开一行。

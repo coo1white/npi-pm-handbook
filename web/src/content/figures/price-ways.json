@@ -1,0 +1,14 @@
+{
+ "id": "price-ways", "kind": "price-bars", "mark": "general",
+ "price": 74, "today": {"zh": "今天的价格", "en": "Today’s price"}, "next": {"zh": "横线：新价格", "en": "The line: the new price"},
+ "words": {"cost": {"zh": "成本", "en": "Cost"}, "margin": {"zh": "利润", "en": "Margin"}, "loss": {"zh": "亏损", "en": "Loss"}},
+ "bars": [
+  {"name": {"zh": "今天", "en": "Today"}, "cost": 82, "price": 100},
+  {"ways": [1], "name": {"zh": "换物料", "en": "Change the material"}, "cost": 60},
+  {"ways": [2], "name": {"zh": "提高 UPH", "en": "Make more per hour"}, "cost": 64},
+  {"ways": [3], "name": {"zh": "直接降价", "en": "Only lower the price"}, "cost": 82}],
+ "below": {"zh": "领导拍板", "en": "Management decides"},
+ "alt": {
+  "zh": "四根柱子，高低不按比例。今天：价格里下面是成本，上面是利润。另外三根对着一条更低的横线，也就是新价格。1 换物料：成本变低，线下面还有利润。2 提高 UPH：成本变低，线下面还有利润。3 直接降价：成本和今天一样，高过了新价格，高出来的那一段是亏损。四根下面写着：领导拍板。",
+  "en": "Four bars, not to scale. Today: the price is cost with a margin on top. The other three stand against a lower line, the new price. 1 Change the material: the cost is lower, and a margin is left under the line. 2 Make more per hour: the cost is lower, and a margin is left. 3 Only lower the price: the cost is the same as today and goes above the line. The part above it is a loss. Under all four: Management decides."}
+}

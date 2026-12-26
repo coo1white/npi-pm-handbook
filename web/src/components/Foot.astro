@@ -1,0 +1,10 @@
+---
+import { NAME, NOTICE } from '../lib/site';
+import { L, base, homeUrl, type Lang } from '../lib/data'; import Sk from './Sk.astro';
+const { lang, src, title } = Astro.props as { lang: Lang; src?: string; title?: string };
+const fix = 'https://github.com/coo1white/npi-pm-handbook/issues/new?template=content.md' + (title ? '&title=' + encodeURIComponent((lang === 'zh' ? '纠错：' : 'Correction: ') + title) : '');
+---
+<footer class="foot">
+  <div><a class="logo" href={homeUrl(lang)} data-home={lang}><b>{NAME}</b></a><p class="ref">{NOTICE[lang]}</p></div>
+  <div><p class="links"><a href={fix}>{src ? L(lang, '这页有错？告诉我们', 'Something wrong on this page?') : L(lang, '补一个案例', 'Add a case')}</a><a href={base(lang) + 'about/'}>{L(lang, '关于', 'About')}</a><a href="https://github.com/coo1white/npi-pm-handbook">GitHub</a><a href="/llms.txt">{L(lang, '给 AI 的目录', 'For AI agents')}</a></p><p>{L(lang, '内容 CC BY-SA 4.0，可以转载和改编，注明出处。脚本 MIT。', 'Text CC BY-SA 4.0. Scripts MIT.')}</p></div>
+</footer>

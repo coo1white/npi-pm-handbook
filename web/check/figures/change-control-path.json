@@ -1,0 +1,12 @@
+{
+ "_": "只给检查用，不放在任何一页上：照着 docs/core/how-to/change-control.md 写的 5 步，不分阶段，也没有同时做的事，证明一页报告不只给 8D 用。",
+ "id": "change-control-path", "kind": "path", "mark": "general",
+ "title": {"zh": "一页看完一次变更", "en": "A change on one page"},
+ "phases": [{"steps": [
+  {"code": "1", "link": {"zh": "1", "en": "1-request-put-it-on-one-page"}, "name": {"zh": "提出", "en": "Request"}, "does": {"zh": "写三行：现在是哪一版、要改成什么、为什么要改", "en": "Write three lines: what it is now, what it should be, why"}, "gives": {"zh": "一张编了号的变更请求", "en": "A numbered change request"}},
+  {"code": "2", "link": {"zh": "2", "en": "2-impact-assessment-ask-about-all-five-areas"}, "name": {"zh": "影响评估", "en": "Assess the impact"}, "does": {"zh": "时间、成本、质量、风险、其他人，五个方面都问到", "en": "Ask about schedule, cost, quality, risk and other people"}, "gives": {"zh": "不改会怎样，至少两个做法", "en": "What happens if you don't, and at least two options"}},
+  {"code": "3", "link": {"zh": "3", "en": "3-approval-by-the-person-with-the-authority-in-writing"}, "name": {"zh": "批准", "en": "Approve"}, "does": {"zh": "请有权的人书面决定：同意、不同意、暂缓", "en": "Ask the person with the authority to decide in writing"}, "gives": {"zh": "书面的决定和理由", "en": "A written decision with the reason"}},
+  {"code": "4", "link": {"zh": "4", "en": "4-set-the-effective-point-and-tell-people"}, "name": {"zh": "定生效点", "en": "Set the start point"}, "does": {"zh": "验证过了才切换；写清从哪里开始，文件一起改，通知到人", "en": "Verify, then switch; say from where, update documents, tell people"}, "gives": {"zh": "新的基线版本号，每个人的回复", "en": "A new baseline version, a reply from each person"}},
+  {"code": "5", "link": {"zh": "5", "en": "5-verify-and-close"}, "name": {"zh": "验证，关闭", "en": "Verify and close"}, "does": {"zh": "看改到位了没有，原来好的地方有没有改坏", "en": "Check that it works and that nothing else broke"}, "gives": {"zh": "验证数据，变更日志上的关闭日期", "en": "Verification data, a close date in the change log"}}]}],
+ "back": {"zh": "第 3 步没批，回复提出的人为什么；第 5 步没过，不关，接着改。", "en": "Step 3, not approved: tell the requester why. Step 5, not verified: keep it open and fix it."}
+}

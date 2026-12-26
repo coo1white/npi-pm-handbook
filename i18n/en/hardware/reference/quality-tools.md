@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/quality-tools.md
-source_sha: 40ee584f1846
+source_sha: 884cc51368eb
 description: "Quick reference for APQP, FMEA, MSA, SPC and PPAP, process capability, acceptance sampling and problem-analysis tools, with worked examples."
 ---
 
@@ -223,6 +223,8 @@ A lot of 2,000 parts, general inspection level II, AQL 0.65%, normal inspection.
 | DOE (Design of Experiments) | Several factors may interact; find the key factors with fewer experiments; see the [2×2 example](worked-examples.md#doe-2x2) |
 | 8D (Eight Disciplines) | The full process for a customer complaint or a major problem; see [Write a FACA report](../../core/how-to/write-faca.md) |
 
+The Pareto chart and the fishbone diagram are also among the [seven basic quality tools](../../core/reference/glossary.md#seven_basic_quality_tools): classic lists include stratification, while newer lists usually have the flowchart in its place.[^seven]
+
 ### When not to use them { #when-not }
 
 - **5 Whys: when several causes act together, do not use it alone.** It follows one line at a time, and a different group of people may reach a different answer.[^why] First list all possible causes with a fishbone diagram, then ask the questions for each line that has evidence. Every "why" needs data or a real part. If you stop at "the operator was careless", you have not finished.
@@ -254,6 +256,7 @@ A lot of 2,000 parts, general inspection level II, AQL 0.65%, normal inspection.
 [^first-board]: For new products and after changes, see [Venture](https://www.venture-mfg.com/first-article-inspection-in-electronics-manufacturing/); for checking the first board after a changeover, see [I-Connect007](https://iconnect007.com/article/43481/spend-less-time-at-first-board-inspection/43484/smt).
 [^limit]: For golden sample vs. limit sample, expiry and re-checking, see [PCBSync: Golden Sample](https://pcbsync.com/golden-sample-electronics/); for approval by both sides and an update at least once a year, see [IPQC's explanation](https://www.ipqcco.com/blog/what-is-limit-sample-thorough-explanation-of-necessity-creation-method-and-operation-points).
 [^trace]: For the definitions of calibration and metrological traceability, see [NIST](https://www.nist.gov/metrology/metrological-traceability-frequently-asked-questions-and-nist-policy).
+[^seven]: [ASQ: Seven Basic Quality Tools](https://asq.org/quality-resources/seven-basic-quality-tools).
 [^why]: [The problem with '5 whys' (BMJ Quality & Safety, 2016)](https://qualitysafety.bmj.com/content/early/2016/09/02/bmjqs-2016-005849.full)
 [^doe]: The NIST handbook reminds you to check the gauges first and to watch for process drift during the experiment; see [What are the steps of DOE?](https://itl.nist.gov/div898/handbook/pri/section1/pri13.htm)
 [^z14]: For the relation to the US military standard, see this [ASTM article](https://www.astm.org/news/preservation-of-the-military-standards-for-acceptance-sampling); for series of lots and the switching rules, see the [Z1.4 page in the ASQ store](https://asq.org/quality-press/display-item?item=T1164); for the table values in the example (code letter K, 125 parts, accept 2, reject 3), see [AQL Chart](https://aqlchart.com/). For a real inspection, use the original tables of the standard named in the contract.

@@ -1,0 +1,72 @@
+/* 练习页（/quiz/）。画面由 docs/assets/quiz.js 画，两张画在 QuizArt.astro。规则在 design/RULES.md「The practice page」。 */
+.pi-base { fill: var(--pic-base); } .pi-main { fill: var(--pic-main); } .pi-light { fill: var(--pic-light); } .pi-pale { fill: var(--pic-pale); } .pi-part { fill: var(--pic-part); } .pi-paper { fill: var(--pic-paper); } .pi-ink { fill: var(--pic-ink); } .pi-tray { fill: var(--pic-tray); } .pi-cell { fill: var(--pic-cell); } .pi-hot { fill: var(--pic-hot); }
+.ps-hot { stroke: var(--pic-hot); } .ps-ink { stroke: var(--pic-ink); } .ps-part { stroke: var(--pic-part); }
+#quiz-app button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; }
+#quiz-app button:disabled { cursor: default; }
+/* 开始页：两半，各管一件事 */
+.qz-doors { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); min-height: calc(100vh - var(--header) - 88px); }
+.qz-today, .qz-wait { background: var(--tint); padding: 64px max(48px, calc((100vw - var(--content)) / 2)) 56px; } .qz-today { padding-right: 56px; }
+.qz-wait .qz-art2 { display: none; } .qz-wait { min-height: calc(100vh - var(--header) - 88px); } .qz-loading { margin-top: 16px; color: var(--muted); }
+.qz-own { padding: 64px max(48px, calc((100vw - var(--content)) / 2)) 48px 56px; }
+.qz-art { display: block; width: 100%; max-width: 640px; height: auto; margin-bottom: 40px; } .qz-art2 { display: block; width: 200px; height: auto; margin-bottom: 24px; }
+.qz-k { font-size: var(--size-small); font-weight: 600; line-height: 1.5; color: var(--accent); margin: 0 0 8px; } .qz-own .qz-k { color: var(--muted); }
+.qz-big { font-size: var(--size-display); font-weight: 500; line-height: 1.15; } .qz-own h2 { font-size: var(--size-title); font-weight: 500; line-height: 1.25; }
+.qz-lead { font-size: var(--size-body); line-height: 1.7; color: var(--muted); margin-top: 12px; max-width: 34em; } .qz-today .qz-lead { font-size: var(--size-lead); line-height: 1.6; margin-top: 16px; }
+#quiz-app .qz-main { background: var(--accent); color: var(--on-accent); font-weight: 500; font-size: var(--size-body); line-height: 1.4; padding: 12px 28px; min-height: 48px; border-radius: var(--corner-control); text-align: center; } #quiz-app .qz-today > .qz-main { margin-top: 32px; }
+#quiz-app .qz-btn { border: 1px solid var(--control); font-weight: 500; font-size: var(--size-small); padding: 8px 20px; min-height: 44px; border-radius: var(--corner-control); text-align: center; }
+#quiz-app .qz-main:disabled, #quiz-app .qz-btn:disabled { opacity: .5; }
+.qz-hint, .qz-count { font-size: var(--size-small); line-height: 1.6; color: var(--muted); }
+/* 每天几题：平时只有一行小字 */
+.qz-plan { margin-top: 24px; font-size: var(--size-small); } .qz-plan summary { cursor: pointer; list-style: none; } .qz-plan summary::-webkit-details-marker { display: none; }
+.qz-plan summary { color: var(--muted); } .qz-plan summary u { color: var(--accent); margin-left: 12px; text-underline-offset: .22em; } .qz-plan .qz-hint { margin-top: 16px; }
+.qz-set { margin-top: 20px; } .qz-set > b { display: block; font-size: var(--size-caption); font-weight: 600; line-height: 1.5; color: var(--muted); margin-bottom: 8px; }
+.qz-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.qz-pick { position: relative; display: inline-flex; align-items: center; cursor: pointer; font-size: var(--size-small); line-height: 1.5; min-height: 36px; padding: 4px 16px; border: 1px solid var(--control); border-radius: var(--corner-full); background: var(--bg); color: var(--ink); }
+.qz-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.qz-pick:has(:checked) { border-color: var(--accent); background: var(--tint); color: var(--accent); font-weight: 500; } .qz-pick:hover { border-color: var(--accent); } .qz-pick:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+#quiz-app select { font-size: var(--size-small); min-height: 40px; padding: 4px 12px; border: 1px solid var(--control); border-radius: var(--corner-control); background: var(--bg); color: var(--ink); }
+/* 自己挑：一行一个主题，线上的蓝色是答对的比例 */
+.qz-lines { margin-top: 24px; border-top: 1px solid var(--line); }
+#quiz-app .qz-line { display: flex; align-items: center; gap: 16px; width: 100%; position: relative; padding: 12px 24px 12px 0; border-bottom: 1px solid var(--line); font-size: var(--size-body); line-height: 1.5; }
+.qz-line span { flex: 1; min-width: 0; } .qz-line i { font: var(--size-caption)/1.5 var(--mono); color: var(--muted); white-space: nowrap; } html[lang="zh"] .qz-line i { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.qz-line::after { content: "›"; position: absolute; right: 4px; top: 10px; font-size: var(--size-heading); line-height: 1.5; color: var(--accent); } .qz-line s { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--accent); }
+#quiz-app .qz-first { font-weight: 600; } .qz-line:hover span { color: var(--accent); }
+.qz-more { margin-top: 16px; } .qz-more form { padding-top: 12px; }
+.qz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; }
+/* 我的记录 */
+.qz-rec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; padding: 32px max(48px, calc((100vw - var(--content)) / 2)); border-top: 1px solid var(--line); font-size: var(--size-small); line-height: 1.6; color: var(--muted); }
+.qz-rec h2 { font-size: var(--size-small); font-weight: 600; line-height: 1.6; color: var(--ink); width: 100%; } .qz-links { display: flex; flex-wrap: wrap; gap: 0 24px; width: 100%; }
+#quiz-app .qz-links button { font-size: var(--size-small); color: var(--accent); text-decoration: underline; text-underline-offset: .22em; min-height: 40px; } #quiz-app .qz-links .qz-danger { color: var(--bad); margin-left: auto; } #quiz-app .qz-links button:disabled { color: var(--muted); text-decoration: none; opacity: .7; }
+/* 做一道题 */
+.qz-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; max-width: 816px; margin: 0 auto; padding: 48px 48px 0; } .qz-bar .qz-k { flex: 1; } .qz-bar .qz-k { margin: 0; }
+.qz-pos { font: 500 var(--size-small)/1.5 var(--mono); color: var(--muted); } #quiz-app .qz-quit { font-size: var(--size-small); color: var(--muted); min-height: 40px; padding: 0 4px; text-decoration: underline; text-underline-offset: .22em; } #quiz-app .qz-quit:hover { color: var(--accent); }
+.qz-progress { flex: 0 0 100%; height: 4px; border-radius: var(--corner-full); background: var(--line); overflow: hidden; margin-top: 8px; } .qz-progress > i { display: block; height: 100%; background: var(--accent); }
+.qz-run { max-width: 816px; margin: 0 auto; padding: 32px 48px 72px; }
+.qz-meta { display: flex; flex-wrap: wrap; font-size: var(--size-small); line-height: 1.6; color: var(--muted); } .qz-meta span + span::before { content: "·"; margin: 0 8px; } .qz-meta .qz-warn { color: var(--bad); }
+.qz-stem { font-size: var(--size-section); font-weight: 600; line-height: 1.5; margin: 8px 0 0; white-space: pre-wrap; } .qz-stem:focus, .qz-big:focus, .qz-explain:focus, .qz-back:focus, .qz-rate:focus { outline: 0; }
+.qz-opts { display: grid; gap: 12px; margin-top: 28px; }
+#quiz-app .qz-opt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; width: 100%; border: 1px solid var(--control); border-radius: var(--corner-card); background: var(--card); padding: 12px 20px; font-size: var(--size-body); line-height: 1.6; }
+.qz-opt b { flex: none; width: 20px; color: var(--accent); font-weight: 600; } .qz-opt b i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .qz-opt span { flex: 1 1 0; min-width: 0; } .qz-opt em { flex: 0 0 100%; padding-left: 32px; font-style: normal; font-size: var(--size-small); font-weight: 600; }
+#quiz-app .qz-opt:not(:disabled):hover { background: var(--tint); } #quiz-app .qz-opt.qz-picked { border-color: var(--accent); background: var(--tint); box-shadow: inset 0 0 0 1px var(--accent); }
+#quiz-app .qz-opt:disabled { border-color: var(--line); color: var(--muted); background: none; box-shadow: none; } #quiz-app .qz-opt.qz-right { border-color: var(--ok); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ok); } #quiz-app .qz-opt.qz-wrong { border-color: var(--bad); color: var(--ink); } .qz-right b, .qz-right em { color: var(--ok); } .qz-wrong b, .qz-wrong em { color: var(--bad); }
+.qz-verdict { font-size: var(--size-heading); font-weight: 600; line-height: 1.5; margin-top: 28px; } .qz-verdict.ok { color: var(--ok); } .qz-verdict.bad { color: var(--bad); }
+.qz-explain { margin-top: 16px; } .qz-key, .qz-back { background: var(--tint); border-radius: var(--corner-card); padding: 16px 20px; line-height: 1.7; } .qz-key b { color: var(--accent); } .qz-back { margin-top: 24px; white-space: pre-wrap; }
+.qz-part { margin-top: 20px; line-height: 1.7; } .qz-part b { display: block; font-size: var(--size-caption); font-weight: 600; line-height: 1.5; color: var(--muted); } .qz-explain .qz-hint { margin-top: 20px; } .qz-explain .qz-hint + .qz-hint { margin-top: 4px; } .qz-explain .qz-hint a { color: inherit; } .qz-part a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; } .qz-part a:hover { color: var(--accent); }
+.qz-run > .qz-hint { margin-top: 12px; } .qz-run > .qz-hint#qz-ask { margin-top: 32px; font-weight: 600; color: var(--ink); }
+.qz-rate { display: flex; gap: 12px; margin-top: 12px; } #quiz-app .qz-rate button { flex: 1 1 0; border: 1px solid var(--control); border-radius: var(--corner-control); padding: 8px 12px; min-height: 48px; font-size: var(--size-body); font-weight: 500; line-height: 1.4; text-align: center; } #quiz-app .qz-rate button:hover { border-color: var(--accent); color: var(--accent); background: var(--tint); } .qz-rate small { display: block; font-size: var(--size-caption); font-weight: 400; line-height: 1.5; color: var(--muted); }
+.qz-done { min-height: calc(100vh - 60px); }
+.qz-unsaved { margin: 0; padding: 12px max(var(--gutter), calc((100vw - var(--content)) / 2)); background: var(--bad); color: var(--on-accent); font-size: var(--size-small); } .qz-unsaved a { color: inherit; } /* 题没有加载出来：页名、红条、说明，各留各的距离 */ h1 + .qz-unsaved { margin-top: 0; } #quiz-app > h1 { margin: 0; padding: 48px max(var(--gutter), calc((100vw - var(--content)) / 2)) 24px; font-size: var(--size-title); font-weight: 500; line-height: 1.25; color: var(--ink); }
+.qz-about { max-width: calc(var(--content) + 2 * var(--gutter)); margin: 0 auto; padding: 48px var(--gutter) 0; } .qz-about > * { max-width: var(--measure); } .qz-about li { font-size: var(--size-small); line-height: 1.7; }
+@media screen and (max-width: 1023px) { .qz-doors { grid-template-columns: minmax(0, 1fr); min-height: 0; } .qz-art { max-width: 480px; } }
+@media screen and (max-width: 767px) {
+  .qz-done { min-height: 0; }
+  .qz-today, .qz-wait { padding: 28px 16px 36px; } .qz-own { padding: 36px 16px 32px; } .qz-art { margin-bottom: 24px; } .qz-art2 { width: 144px; margin-bottom: 20px; } .qz-big { line-height: 1.2; }
+  #quiz-app .qz-today > .qz-main { width: 100%; margin-top: 24px; } .qz-pick, .qz-plan summary { min-height: 40px; } .qz-plan summary { padding-top: 8px; padding-bottom: 8px; } .qz-plan { margin-top: 12px; } .qz-more { margin-top: 8px; }
+  .qz-rec { padding: 24px 16px; } .qz-bar { padding: 16px 16px 0; gap: 0 16px; } .qz-run { padding: 24px 16px 48px; } .qz-stem { font-size: var(--size-heading); } #quiz-app .qz-opt { padding: 12px 16px; } .qz-about { padding: 32px 16px 40px; }
+  .qz-rate { flex-wrap: wrap; gap: 8px; } #quiz-app .qz-rate button { flex: 1 1 40%; } .qz-run .qz-actions .qz-main { width: 100%; }
+}
+/* 只给读屏念的一行：看不见，但不能用 display: none，那样就不念了 */
+.qz-live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (forced-colors: active) { .qz-opt.qz-picked, .qz-pick:has(:checked) { border-color: Highlight; border-width: 2px; } #quiz-app .qz-opt:disabled { color: CanvasText; } .qz-progress { border: 1px solid CanvasText; } .qz-progress > i, .qz-line s { background: Highlight; } }
+/* 做题的时候只看题：下面的说明先收起来。中间隔着 quiz.js 插的那行 .qz-live，所以用 ~ 不用 + */
+#quiz-app:has(.qz-run) ~ .qz-about { display: none; }

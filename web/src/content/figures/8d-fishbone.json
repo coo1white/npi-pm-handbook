@@ -1,0 +1,25 @@
+{
+ "id": "8d-fishbone", "kind": "fishbone", "mark": "made-up",
+ "numbers": {"bad": 40, "checked": 2000},
+ "head": {"zh": ["磁铁方向反了", "{bad} / {checked} 件", "批次 L0903"], "en": ["Magnet reversed", "{bad} / {checked} pcs", "lot L0903"]},
+ "bones": [
+  {"name": {"zh": "人", "en": "Manpower"}, "cause": {"number": 1, "state": "yes",
+   "text": {"zh": ["换料时整管插反了"], "en": ["Tube loaded", "backwards"]}, "tag": {"zh": ["最可能"], "en": ["most likely"]},
+   "evidence": {"zh": "换管记录对得上，已复现", "en": "matches the tube log, reproduced"}}},
+  {"name": {"zh": "机", "en": "Machinery"}, "cause": {"number": 2, "state": "yes",
+   "text": {"zh": ["料管正反都插得进"], "en": ["Tube fits", "both ways"]}, "tag": {"zh": ["已确认"], "en": ["confirmed"]},
+   "evidence": {"zh": "现场实物，只靠贴纸分", "en": "tube and holder on the line"}}},
+  {"name": {"zh": "料", "en": "Materials"}, "cause": {"number": 3, "state": "open",
+   "text": {"zh": ["供应商灌管时装反"], "en": ["Supplier filled it", "backwards"]}, "tag": {"zh": ["可能性很小"], "en": ["very unlikely"]}}},
+  {"name": {"zh": "法", "en": "Methods"}, "cause": {"number": 4, "state": "yes",
+   "text": {"zh": ["做 PFMEA 时", "没想到会插反"], "en": ["Nobody thought of it", "in the PFMEA"]}, "textPhone": {"zh": ["做 PFMEA 时", "没想到会插反"], "en": ["Nobody", "thought of it", "in the PFMEA"]}, "tag": {"zh": ["已确认"], "en": ["confirmed"]},
+   "evidence": {"zh": "PFMEA 里没有这条", "en": "not in the PFMEA"}}},
+  {"name": {"zh": "环", "en": "Environment"}, "note": {"zh": ["没有记录，还要查"], "en": ["no record,", "still to check"]}},
+  {"name": {"zh": "测", "en": "Measurement"}, "cause": {"number": 5, "state": "out",
+   "text": {"zh": ["检查方法误判"], "en": ["The check", "misjudges"]}, "tag": {"zh": ["已排除"], "en": ["ruled out"]}}}
+ ],
+ "alt": {
+  "zh": "鱼骨图。鱼头是问题：磁铁方向反了，{bad} / {checked} 件，批次 L0903。六根大骨是六类原因，小骨是具体原因，每条有一个号，下面一个词是查到的结论。人：1 换料时整管插反了，最可能。机：2 料管正反都插得进，已确认。料：3 供应商灌管时装反，可能性很小。法：4 做 PFMEA 时没想到会插反，已确认。环：没有记录，还要查。测：5 检查方法误判，已排除。",
+  "en": "Cause-and-effect diagram. The head is the problem: magnet reversed, {bad} / {checked} pcs, lot L0903. The six bones are six groups of causes. Each small bone is one cause with a number, and the word under it is the result of the check. Manpower: 1, tube loaded backwards, most likely. Machinery: 2, tube fits both ways, confirmed. Materials: 3, supplier filled it backwards, very unlikely. Methods: 4, nobody thought of it in the PFMEA, confirmed. Environment: no record, still to check. Measurement: 5, the check misjudges, ruled out."
+ }
+}

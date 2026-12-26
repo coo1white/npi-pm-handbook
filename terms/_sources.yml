@@ -533,3 +533,267 @@ safe_zh:
   title: 控制计划新版中文解读（不是官方译本）
   read: part
   date: 2026-12-25
+iise_f:
+  name: IISE Z94
+  title: IISE, Z94.14 Operations and inventory planning and control, letter F
+  url: https://iise.org/Details.aspx?id=2412
+  read: full
+  date: 2026-12-26
+kongsberg:
+  name: Kongsberg Automotive
+  title: Kongsberg Automotive, Supplier Logistics Manual (January 2020), section 14.2
+  url: https://www.kongsbergautomotive.com/globalassets/productsservices/for-suppliers/supplier_logistics_manual_january_2020.pdf
+  read: part
+  date: 2026-12-26
+kongsberg_zh:
+  name: Kongsberg 供应商物流手册
+  title: Kongsberg Automotive 供应商物流手册中文版（2020-01）
+  url: https://www.kongsbergautomotive.com/globalassets/for-suppliers/documents-for-suppliers/purchasing-conditions--manuals---direct/supplier_logistics_manual_january_2020_-_cn.pdf
+  read: part
+  date: 2026-12-26
+ecia:
+  name: ECIA
+  title: ECIA, Non-Cancelable, Non-Returnable (NCNR) Product, an industry guideline (2022)
+  url: https://ecia.memberclicks.net/assets/ECIA%20NCNR%20GUIDELINE%202022.pdf
+  read: part
+  date: 2026-12-26
+arrow_zh:
+  name: Arrow 退货政策
+  title: Arrow 退货政策中文页（写「不可取消/不可退货（NC/NR）」）
+  url: https://www.arrow.com/zh/support/legal/rma-policy.html
+  read: part
+  date: 2026-12-26
+elisa_ncnr:
+  name: Elisa Industriq
+  title: Elisa Industriq, What is NCNR in electronics? (excess and obsolete)
+  url: https://www.elisaindustriq.com/resources/blog/ncnr-electronic-components-material-liability
+  read: part
+  date: 2026-12-26
+sourceday:
+  name: SourceDay
+  title: SourceDay, Clear to build
+  url: https://sourceday.com/blog/clear-to-build-and-your-supply-chain-what-you-need-to-know/
+  read: title
+  date: 2026-12-26
+qitao_zh:
+  name: 物料齐套率
+  title: 实在智能，物料齐套率是什么意思
+  url: https://www.ai-indeed.com/encyclopedia/35971.html
+  read: title
+  date: 2026-12-26
+ias2:
+  name: IAS 2
+  title: IAS 2 Inventories (2022 text), paragraphs 12 and 37
+  url: https://ifrs.org/content/dam/ifrs/publications/html-standards/english/2022/issued/ias2.html
+  read: part
+  date: 2026-12-26
+mof_zh:
+  name: 会计科目
+  title: 财政部，《会计科目和主要账务处理》（财会[2006]18 号附录）
+  url: https://www2.deloitte.com/content/dam/Deloitte/cn/Documents/audit/casplus/rules/deloitte-cn-audit-appendix-zh-230911.pdf
+  read: part
+  date: 2026-12-26
+ibm_dock:
+  name: IBM
+  title: IBM, Scheduling dock appointments
+  url: https://www.ibm.com/docs/en/SS73R8_9.4.0/com.ibm.help.wms.user.doc/c_SchedulingDockAppointments.html
+  read: part
+  date: 2026-12-26
+item_dock_zh:
+  name: item 词汇表
+  title: item.com 中文词汇表：码头预约
+  url: https://www.item.com/zh/glossary/dock-appointment
+  read: full
+  date: 2026-12-26
+item_otif_zh:
+  name: item 词汇表
+  title: item.com 中文词汇表：准时足量（OTIF）
+  url: https://www.item.com/zh/glossary/otif
+  read: full
+  date: 2026-12-26
+adient_sc:
+  name: Adient
+  title: Adient, Global Supplier Standards Manual, supply chain management
+  url: https://www.adient.com/wp-content/uploads/2023/04/Adient-Global-Supplier-Standards-Manual-Supply-Chain-Management.pdf
+  read: part
+  date: 2026-12-26
+mckinsey_otif:
+  name: McKinsey
+  title: McKinsey, Defining on-time, in-full in the consumer sector (2019)
+  url: https://www.mckinsey.com/capabilities/operations/our-insights/defining-on-time-in-full-in-the-consumer-sector
+  read: title
+  date: 2026-12-26
+ucp600:
+  name: UCP 600
+  title: ICC, UCP 600, article 31, Partial Drawings or Shipments
+  url: https://library.iccwbo.org/content/tfb/RULES/tfb-ucp600-rules.htm
+  read: part
+  date: 2026-12-26
+dpworld_pod:
+  name: DP World
+  title: DP World glossary, Proof of delivery (POD)
+  url: https://www.dpworld.com/en/glossary/proof-of-delivery-pod
+  read: full
+  date: 2026-12-26
+fedex_zh:
+  name: FedEx
+  title: FedEx 词汇表：什麼是簽收證明（POD）？（繁体页，只看到标题）
+  url: https://www.fedex.com/zh-tw/shipping/glossary/what-is-a-pod.html
+  read: title
+  date: 2026-12-26
+sap_gr:
+  name: SAP Learning
+  title: SAP Learning, Processing a goods receipt for a purchase order
+  url: https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana/processing-a-goods-receipt-for-a-purchase-order
+  read: part
+  date: 2026-12-26
+ms_match:
+  name: Microsoft
+  title: Microsoft, Accounts payable invoice matching overview
+  url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching
+  read: part
+  date: 2026-12-26
+ms_match_zh:
+  name: 微软中文文档
+  title: 微软，应付账款发票匹配概览（中文页，写「三向匹配」）
+  url: https://learn.microsoft.com/zh-cn/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching
+  read: part
+  date: 2026-12-26
+beancount_zh:
+  name: Beancount.io
+  title: Beancount.io，三单匹配（采购订单、收货记录、发票）
+  url: https://beancount.io/zh/blog/2026/09/01/three-way-match-accounts-payable-controls-duplicate-phantom-payments
+  read: part
+  date: 2026-12-26
+un1001_inv:
+  name: UNTDID 1001
+  title: UNTDID 1001 document name code, 380 Commercial invoice (Peppol copy)
+  url: https://docs.peppol.eu/poacc/billing/3.0/codelist/UNCL1001-inv
+  read: part
+  date: 2026-12-26
+un1001_cn:
+  name: UNTDID 1001
+  title: UNTDID 1001 document name code, 381 Credit note (Peppol copy)
+  url: https://docs.peppol.eu/poacc/billing/3.0/codelist/UNCL1001-cn
+  read: part
+  date: 2026-12-26
+icguide_zh:
+  name: 内部控制应用指引
+  title: 《企业内部控制应用指引》（网上副本，写「权限指引」「应收账款」「采购发票」）
+  url: https://southern-ficc.github.io/share/%E4%BC%81%E4%B8%9A%E5%86%85%E9%83%A8%E6%8E%A7%E5%88%B6%E5%BA%94%E7%94%A8%E6%8C%87%E5%BC%95.pdf
+  read: part
+  date: 2026-12-26
+guru99_zh:
+  name: Guru99 中文
+  title: Guru99，SAP FB65：过账供应商贷项通知单
+  url: https://www.guru99.com/zh-CN/how-to-post-a-purchase-returns-credit-memo.html
+  read: part
+  date: 2026-12-26
+cips:
+  name: CIPS glossary
+  title: CIPS, Glossary of terms (letters A to C)
+  url: https://1prd-dxp.cips.org/intelligence-hub/glossary-of-terms
+  read: part
+  date: 2026-12-26
+jlc_excl:
+  name: JLC
+  title: JLC, Excluding work from a contract
+  url: https://www.jlconline.com/business/legal/excluding-work-from-a-contract_o
+  read: part
+  date: 2026-12-26
+openstax_ma:
+  name: OpenStax
+  title: OpenStax, Principles of Managerial Accounting, chapter 2 key terms
+  url: https://openstax.org/books/principles-managerial-accounting/pages/2-key-terms
+  read: full
+  date: 2026-12-26
+cambridge_margin:
+  name: Cambridge Dictionary
+  title: Cambridge Dictionary, margin (business senses)
+  url: https://dictionary.cambridge.org/dictionary/english/margin
+  read: part
+  date: 2026-12-26
+afdb:
+  name: AfDB
+  title: African Development Bank, procurement glossary, Award
+  url: https://www.afdb.org/pt/node/24127
+  read: part
+  date: 2026-12-26
+cninfo_zh:
+  name: 巨潮资讯
+  title: 上市公司公告：收到客户定点通知（2024-09-26）
+  url: https://static.cninfo.com.cn/finalpage/2024-09-26/1221290612.PDF
+  read: part
+  date: 2026-12-26
+pmbok_cnblogs:
+  name: PMBOK 旧版中文术语
+  title: PMBOK 旧版中英术语表（网友抄录，博客园）
+  url: https://www.cnblogs.com/sekihin/p/3356680.html
+  read: part
+  date: 2026-12-26
+pmp_zh:
+  name: PMP 中文练习题
+  title: PMP 第 11 章专题训练（写「触发条件」「风险应对」；不是官方译本）
+  url: https://juejin.cn/post/6944563906266267678
+  read: part
+  date: 2026-12-26
+pcbasic:
+  name: PCBasic
+  title: PCBasic, Statement on consigned components
+  url: https://pcbasic.com/helpcenter/statement_on_consigned_components.html
+  read: part
+  date: 2026-12-26
+undp:
+  name: UNDP
+  title: UNDP policies and procedures glossary, Delegation of authority
+  url: https://popp.undp.org/glossary/az-taxonomy-term-name/A/az-taxonomy-term-name/D/policy-chapter/336/policy-page-title/Delegation%20of%20Authorities
+  read: part
+  date: 2026-12-26
+dealhub:
+  name: DealHub
+  title: DealHub glossary, Price erosion
+  url: https://dealhub.io/glossary/price-erosion/
+  read: part
+  date: 2026-12-26
+save:
+  name: SAVE International
+  title: SAVE International, Value Methodology Standard (1997 text, university copy)
+  url: https://homepages.uc.edu/~suchargg/cm3/livetext/doc/3154790/pZ9fCC9K_VE_Methodology.pdf
+  read: part
+  date: 2026-12-26
+pon:
+  name: Harvard PON
+  title: Program on Negotiation at Harvard Law School, Principled negotiation
+  url: https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/
+  read: full
+  date: 2026-12-26
+batna_zh:
+  name: 维基百科
+  title: 维基百科，谈判协议最佳替代方案
+  url: https://zh.wikipedia.org/wiki/%E8%AB%87%E5%88%A4%E5%8D%94%E8%AD%B0%E6%9C%80%E4%BD%B3%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88
+  read: part
+  date: 2026-12-26
+fresh_rt:
+  name: Freshworks
+  title: Freshworks, What is SLA response time?
+  url: https://www.freshworks.com/itsm/sla/response-time/
+  read: part
+  date: 2026-12-26
+iev_ttr:
+  name: IEV 192-07-06
+  title: IEC Electropedia, 192-07-06
+  url: https://electropedia.org/iev/iev.nsf/IEVref_xref/en:192-07-06
+  read: full
+  date: 2026-12-26
+oracle_zh:
+  name: Oracle 供应商准则
+  title: Oracle 供应商道德和商业行为准则（写「利益冲突」「回扣」）
+  url: https://oracle.com/webfolder/assets/ebook/supplier-code-of-conduct/pdf/ZH_CH.pdf
+  read: part
+  date: 2026-12-26
+far_kickback:
+  name: FAR 52.203-7
+  title: US Federal Acquisition Regulation 52.203-7, Anti-Kickback Procedures
+  url: https://www.law.cornell.edu/cfr/text/48/52.203-7
+  read: full
+  date: 2026-12-26

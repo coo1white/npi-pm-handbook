@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/ecn.md
-source_sha: 14eeaa8455b6
+source_sha: f4a716c63e2c
 ---
 
 # Heron change records (ECN)
@@ -34,11 +34,13 @@ EVT, DVT and PVT are engineering verification, design verification and productio
 | Mold | ECN. If the first shots only need a repair back to the drawing, record it in the MIL | ECN, also for repairs back to the drawing |
 | Other small design changes | Change the drawing and record it in the [MIL](mil.md) | ECN |
 | Supplier | Depends on the size of the change | ECN |
-| Process parameters, inspection methods | Change the work documents | Issue a new version of the [control plan](control-plan.md); no ECN |
+| Process parameters, manufacturing methods, inspection methods | Change the work documents | Issue a new version of the [control plan](control-plan.md); no ECN |
 
 Changes that leave the part specification alone, such as adding to the user manual or marking incoming parts, are recorded in the MIL without an ECN. Examples are MIL-012 and MIL-016.
 
 **Who approves:** the project sponsor. Two kinds of change also need written agreement from Customer B: a change that affects appearance, performance specifications or the installation method; and any change of design, material, mold or supplier after the PPAP (the package the customer approves before mass production) has been approved.
+
+**A change without an ECN may still need the customer's agreement:** after PPAP approval, if we change a manufacturing or inspection method, reduce a check (such as sampling instead of 100% inspection), or move a parameter outside the range in the control plan, we switch only after Customer B agrees in writing. If we only add checks, or adjust a parameter within the range in the control plan, we just send a copy of the new version. See section 10 of the [PPAP](ppap.md).
 
 **Answer four questions before approval:** how much does it cost, how long is the delay, what are the quality risks, and what happens to parts in stock and in transit?
 
@@ -46,23 +48,23 @@ Changes that leave the part specification alone, such as adding to the user manu
 
 | No. | What changes | Reason | Approved | Effective point (from which unit on the new version is used) | Issue |
 |---|---|---|---|---|---|
-| ECN-001 | Sealing ring cord diameter 1.50 → 1.60 mm | EVT leaks 5/30 | 2026-03-04 | From DVT on | MIL-001 |
-| ECN-002 | Thicker screw bosses, torque 0.50 → 0.45 N·m | Cracks after the low-temperature drop, 3/15 | 2026-05-08 | From the new parts of 2026-05-14 on | MIL-009 |
+| ECN-001 | Sealing ring cord diameter from 1.50 to 1.60 mm | EVT leaks 5/30 | 2026-03-04 | From DVT on | MIL-001 |
+| ECN-002 | Thicker screw bosses, torque from 0.50 to 0.45 N·m | Cracks after the low-temperature drop, 3/15 | 2026-05-08 | From the new parts of 2026-05-14 on | MIL-009 |
 | ECN-003 | Groove-depth insert of cavity 2 in the lower housing mold replaced; back to the drawing | PVT1 groove depth out of tolerance, 22 leaks | 2026-06-15 | From PVT2 (2026-06-24) on | MIL-013 |
 | ECN-004 | Double-sided adhesive pad changed to a low-temperature type | 3/200 came off at -20 °C | 2026-08-05 internal, 2026-08-12 customer | From 2026-08-17 (W33) on | MIL-023 |
 
 | No. | One-time cost (RMB) | Per unit (RMB) | BOM | Contingency reserve left (RMB) |
 |---|---|---|---|---|
-| ECN-001 | 2,800 (mold modification) | +0.05 | Rev A → B | 36,200 |
-| ECN-002 | 4,500 (mold modification) + 6,500 (retest) = 11,000 | 0 | Rev B → C | 25,200 |
+| ECN-001 | 2,800 (mold modification) | +0.05 | Rev A to B | 36,200 |
+| ECN-002 | 4,500 (mold modification) + 6,500 (retest) = 11,000 | 0 | Rev B to C | 25,200 |
 | ECN-003 | 9,500 (mold modification) | 0 | No change | 15,700 |
-| ECN-004 | 1,800 (verification) | +0.14 | Rev C → D | 10,700 |
+| ECN-004 | 1,800 (verification) | +0.14 | Rev C to D | 10,700 |
 
 After ECN-003, the contingency reserve also paid RMB 3,200 for the dedicated groove depth fixture: 15,700 - 3,200 - 1,800 = 10,700.
 
 **Documents changed together:** 001: sealing ring drawing; 002: upper housing drawing, work instruction, torque routine check sheet, PFMEA; 003: first-article inspection sheet, control plan, PFMEA; 004: adhesive pad specification, work instruction, control plan, PFMEA.
 
-## 4. ECN-001: sealing ring cord diameter 1.50 → 1.60 mm
+## 4. ECN-001: sealing ring cord diameter from 1.50 to 1.60 mm
 
 **Reason.** 5 of 30 EVT units leaked. At a cord diameter of 1.50, the minimum compression ratio is only 10.3%, while 15% to 35% is required. DFM-01 in the [DFM review](dfm.md) had raised this.
 
@@ -70,7 +72,7 @@ After ECN-003, the contingency reserve also paid RMB 3,200 for the dedicated gro
 
 | Question | Answer |
 |---|---|
-| Cost | Mold modification RMB 2,800; unit price 0.60 → 0.65 |
+| Cost | Mold modification RMB 2,800; unit price from 0.60 to 0.65 |
 | Schedule | No impact; the lead time for sealing rings is 2 weeks |
 | Quality | The margin at the lower limit is very small, so the groove depth must stay within tolerance |
 | In stock and in transit | The 1.50 sample rings are scrapped; nothing is in transit. The EVT units are not shipped |
@@ -79,7 +81,7 @@ After ECN-003, the contingency reserve also paid RMB 3,200 for the dedicated gro
 
 **Effective point.** All EVT units have 1.50, and all units from DVT on have 1.60.
 
-## 5. ECN-002: thicker screw bosses, torque 0.50 → 0.45 N·m
+## 5. ECN-002: thicker screw bosses, torque from 0.50 to 0.45 N·m
 
 **Reason.** After the DVT low-temperature drop, 3 of 15 units had cracked screw bosses. The root of the boss is too thin, it is under stress once the screw is tightened, and the plastic turns brittle at low temperature. DFM-02 had raised this. Customer B was worried about sink marks, so nothing was changed at that time.
 
@@ -121,7 +123,7 @@ After ECN-003, the contingency reserve also paid RMB 3,200 for the dedicated gro
 
 | Question | Answer |
 |---|---|
-| Cost | Verification RMB 1,800; unit price 0.35 → 0.42, per unit 0.07 × 2 = RMB 0.14 |
+| Cost | Verification RMB 1,800; unit price from 0.35 to 0.42, per unit 0.07 × 2 = RMB 0.14 |
 | Schedule | No impact on shipments; the lead time for the pads is 1 week |
 | Quality | The holding strength at room temperature has to be confirmed again; the old and the new pads look alike and are easy to mix up |
 | In stock and in transit | Handled in four places, see below |

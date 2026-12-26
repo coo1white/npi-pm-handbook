@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """题库：校验 questions/*.yml，并生成网站用的三样东西。
 
-题目只有 questions/ 这一份。网站构建时（mkdocs 钩子 scripts/qb/hook.py）自动生成：
+题目只有 questions/ 这一份。网站构建时自动生成（线上的网站由 web/read/read.py，旧网站由 mkdocs 钩子 scripts/qb/hook.py；线上的做题页和全部题目页再去掉软件题）：
   quiz/questions.json         在线做题和复习页读的数据（题目 + docs/practice/decks 里的自测卡）
   quiz/all.md                 全部题目浏览页（答案折叠）
   practice/decks/question-bank.tsv   Anki 卡组
@@ -104,7 +104,7 @@ EN_TEXT = SimpleNamespace(
         "ai": "Extension: AI servers",
         "software": "Software delivery and working with AI",
     },
-    # 雷达图的标签位置窄，全名放不下
+    # 以前给雷达图用的短名。quiz.js 已经不画雷达图，现在没有地方读它
     short={"npi": "NPI, yield", "quality": "Quality, FA", "supply": "Supply, cost", "comms": "Communication",
            "english": "English, interviews", "ai": "AI servers", "software": "Software, AI"},
     types={"single": "Single answer", "multi": "Multiple answers", "open": "Open question"},

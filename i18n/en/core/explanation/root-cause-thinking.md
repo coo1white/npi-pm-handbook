@@ -1,6 +1,6 @@
 ---
 source: core/explanation/root-cause-thinking.md
-source_sha: 60a2c49b7c22
+source_sha: 8ee812ffc724
 description: "Symptom, direct cause and root cause: how to tell them apart, why a defect has an occurrence cause and an escape cause, with Is / Is Not and 5 Whys examples."
 ---
 
@@ -31,7 +31,7 @@ A problem often has more than one cause, so you need to know how to read the ans
 | Occurrence cause | Why was this defect made? | The worn bit slips, and the machine has no bit-life counter | The merge logic counts a dropped and reconnected session as two sessions |
 | Escape cause | Why was it not stopped, so it reached the next station or the customer? | The machine judges only the final torque value, not the curve | The test data had no dropped and reconnected sessions, and nobody watched the change in cost from the previous period during the staged rollout |
 
-For the full story of the software example, see [Handle a production incident](../../software/how-to/handle-incident.md). For other matching terms on the two lines, see the [hardware ↔ software crosswalk](../reference/crosswalk.md).
+For the full story of the software example, see [Handle a production incident](../../software/how-to/handle-incident.md). For other matching terms on the two lines, see the [hardware and software crosswalk](../reference/crosswalk.md).
 
 The customer often cares more about the **escape cause**. A defect may happen once in a while, but it should not reach the customer. Investigate both kinds, and have an action for both. A FACA (failure analysis and corrective action) report that gives only the occurrence cause will most likely be sent back.
 
@@ -101,3 +101,7 @@ Sources for the limits: [Wikipedia: Five whys](https://en.wikipedia.org/wiki/Fiv
 2. **Starting with a conclusion, then looking for evidence**: this happens most easily under pressure on site. First list every possibility, then rule them out one by one with data.
 3. **Mistaking correlation for cause**: more defects on the night shift does not have to mean a problem with the night-shift people. Maybe it is colder at night, or the night shift uses a different batch of material.
 4. **One cause explains everything**: if the defect rate only drops by half after the action, first confirm that the action is really in place. If it is, there is another cause.
+
+## Next step
+
+Today, write your own problem as two chains: why it happened, and why it was not stopped. Give each level one piece of evidence. Where you have none, write "not checked yet", and fill the gaps with the engineers. To turn it into a report, see [Write a FACA report](../how-to/write-faca.md).

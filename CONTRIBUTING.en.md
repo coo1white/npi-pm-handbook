@@ -11,7 +11,7 @@ You don't need to read Chinese to help. This is a short guide for English reader
 | Report a mistake on a page, English or Chinese | [Open a content issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=content.md): the page link, the sentence, what is wrong, and what you base this on |
 | Report a mistake in a quiz question, or suggest a new question | [Open a question issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=question-en.md). For a new question: a real work situation, the options (3 or 4 with one right answer, or 4 to 6 with two or more), the answer, and why each other option is wrong |
 | Share a case from your own work | Fill in the [case template](https://yokoten.app/en/hardware/cases/_template/), follow the [anonymization rules](#anonymization-rules), and paste it into a [content issue](https://github.com/coo1white/npi-pm-handbook/issues/new?template=content.md) |
-| Improve the English wording | Open a pull request (PR) that edits the file in `i18n/en/` directly |
+| Improve the English wording | Open a pull request (PR) that edits the file in `i18n/en/` directly. The glossary page is made from `terms/`: open an issue for that one |
 
 Before you open an issue, search the [existing issues](https://github.com/coo1white/npi-pm-handbook/issues) for the topic. If there is one, add a comment there.
 
@@ -41,7 +41,7 @@ This repository is public, and so is every issue and PR. Anonymize your text **b
 
 ## Open a pull request
 
-1. For a small wording fix, use the edit button at the top of the page on the [English site](https://yokoten.app/en/). GitHub opens the right file and helps you create a PR. Quiz questions have no edit button: on [All questions](https://yokoten.app/en/quiz/all/), open the answer and follow the link to the source file in its last line. For anything bigger, fork the repository and create a branch from `main` in your fork: `fix/<topic>` for corrections, `content/<topic>` for new content, `ci/<topic>` for scripts and CI (continuous integration), `docs/<topic>` for repository documents such as this one.
+1. For a small wording fix, edit the file on GitHub. The page `https://yokoten.app/en/core/how-to/run-mil/` is the file `i18n/en/core/how-to/run-mil.md`; the first page of a section is its `index.md`. Open the file and press the pencil: GitHub helps you create a PR. For a quiz question, go to [All questions](https://yokoten.app/en/quiz/all/), open the answer and follow the link to the source file in its last line. For anything bigger, fork the repository and create a branch from `main` in your fork: `fix/<topic>` for corrections, `content/<topic>` for new content, `ci/<topic>` for scripts and CI (continuous integration), `docs/<topic>` for repository documents such as this one.
 2. Keep one topic per PR.
 3. Fill in the PR template. English is fine. If you only fixed wording, write "wording only" under "Requirement". You don't have to run the commands in the self-check yourself: CI runs them.
 4. CI must be all green. On your first PR, GitHub may hold the checks until the maintainer approves the run, so nothing is wrong if they don't start at once. The maintainer then merges the PR, and merging publishes the website. Nobody pushes to `main` directly.
@@ -59,19 +59,22 @@ python scripts/terms.py                # term index: IDs, sources, both glossary
 python scripts/check_glossary.py       # glossary: no term in two rows
 python scripts/check_links.py          # internal links
 python scripts/i18n_check.py           # translation status; an out-of-date page is only a reminder
+(cd web && npm ci && npm run build && npm run check)   # the live website; needs Node 22.23.4 or later
+# Three real browsers (Chromium, Firefox, WebKit): CI runs them every time, you don't have to. How to run them: tests/browsers/README.md
+# The next four lines are for the previous site (MkDocs). It is no longer published, but CI still checks it: it is the way back
 mkdocs build --strict                  # Chinese site; build this first. Do not add -q: it hides the warnings, so --strict finds nothing
 mkdocs build --strict -f mkdocs.en.yml # English site, written to site/en/
 python scripts/check_seo.py            # page descriptions, titles, sitemap; needs both sites built
 python scripts/check_site.py           # broken links and anchors, and empty table headers, in the built pages; needs both sites built
 ```
 
-To see the result, run `python -m http.server -d site` after both builds and open <http://localhost:8000/en/>.
+To see the result, run `python -m http.server -d web/dist` after the build and open <http://localhost:8000/en/>.
 
 Only if you changed code:
 
 ```bash
 python -m unittest discover -s tests/scripts   # after a change in scripts/
-# After a change in docs/assets/quiz.js, overrides/ or the search settings. Needs Node 22 and both sites built:
+# After a change in docs/assets/quiz.js, overrides/ or the search settings. Needs Node 22.23.4 or later and both sites built:
 npm ci --prefix tests/quiz && node --test tests/quiz/quiz.test.js tests/quiz/loading.test.js tests/quiz/search.test.js
 ```
 
@@ -79,4 +82,4 @@ The scripts print their messages in Chinese. A failure names the file. If the me
 
 ## License
 
-Your contribution is published under the license of the part you change. Text, questions and flashcards: [CC BY-SA 4.0](LICENSE). Scripts and configuration (`scripts/`, `.github/`, `mkdocs.yml`): MIT, see [scripts/LICENSE](scripts/LICENSE). Send only what you wrote yourself or have the right to share.
+Your contribution is published under the license of the part you change. Text, questions and flashcards: [CC BY-SA 4.0](LICENSE). Scripts and configuration (`scripts/`, `web/`, `.github/`, `mkdocs.yml`): MIT, see [scripts/LICENSE](scripts/LICENSE). Send only what you wrote yourself or have the right to share.

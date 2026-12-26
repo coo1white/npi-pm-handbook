@@ -1,6 +1,6 @@
 # 转产检查表
 
-把产线搬到另一个工厂时，按阶段逐项打勾。步骤和道理见[把产线转移到海外工厂](../../how-to/line-transfer.md)。
+把产线搬到另一个工厂时，按阶段逐项打勾。这一段没打完勾，不进下一段；没做完的记进[问题清单（MIL）](../../../core/how-to/run-mil.md)，写谁、哪天前。步骤和道理见[把产线转移到海外工厂](../../how-to/line-transfer.md)。
 
 **范围与计划**
 
@@ -29,6 +29,7 @@
 
 **拆机、运输与清关**
 
+- [ ] 一刀切（先停再搬）的：备货已到约定数量，客户已书面同意停线日，才开始拆机
 - [ ] 线缆、接头、模组全部贴编号并拍照对应
 - [ ] 精密模组单独装箱，运动轴已固定，防潮包装，倾斜和冲击标签已贴
 - [ ] 实木箱和托盘有 IPPC 标识
@@ -54,3 +55,12 @@
 - [ ] 本地团队技能矩阵每班覆盖，关键技能至少两人掌握
 - [ ] 当地语言 SOP、报警处理清单、点检和保养计划已发布
 - [ ] 撤场标准逐项满足（见[海外现场交付与驻场](../../how-to/overseas-site-delivery.md)）
+
+!!! note "哪些有出处，哪些是本手册的建议"
+    - 有出处的：**换生产地点要先书面告诉客户**，例如 L3Harris 要求提前至少 60 天提交书面计划[^notice60]；**有的客户还要先批准**，例如 Littelfuse 没有书面授权不能搬[^auth]。原料库存和安全库存[^stock]、良品和不良样品[^sample]，各有一篇转产文章提到；提前做成品备货的公式是本手册的。旧机器进口、木箱 IPPC 标识、海关这几条的出处，在[把产线转移到海外工厂](../../how-to/line-transfer.md)的脚注里。
+    - 本手册的建议：其余条目，包括 4 周基线、备货公式、先复机再换当地物料、关键技能至少两人。
+
+[^notice60]: [L3Harris 供应商质量手册 QA-01.1](https://www.l3harris.com/sites/default/files/2023-04/Supplier%20Quality%20Manual%20QA-01.1.pdf) 2.2.4.2 节（搬迁）；2.2.4.3 节：在工厂之间转移工作还要先拿到书面批准。
+[^auth]: [Littelfuse 供应商 PPAP 手册](https://www.littelfuse.com/~/media/15259A6205AC414A9C1EDBC0A72624E4.pdf)（2021）：搬厂属于要先批准的变更。两份都只是一家客户的规定。
+[^stock]: [Plante Moran：成功转产的 12 个因素](https://www.plantemoran.com/explore-our-thinking/insight/2021/06/12-key-factors-for-successful-production-transfer)：转产期间要备好原料库存和安全库存。
+[^sample]: [Renaud Anjoran：转移生产的 45 条检查表](https://www.globalsources.com/knowledge/how-to-plan-for-transferring-production-to-a-new-factory-45-point-checklist)：清单里问，新工厂能不能一开始就拿到「好」和「不好」的样品，以及用多少件试产来确认准备好了。

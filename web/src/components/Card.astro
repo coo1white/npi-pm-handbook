@@ -1,0 +1,5 @@
+---
+// 能点的卡片：标题一行，说明一行。工具箱和跟项目两个列表页用
+const { url, t, d, k, n } = Astro.props as { url: string; t: string; d?: string; k?: string; n?: number };
+---
+<a class="card" href={url}>{n && <i class="dot">{n}</i>}<b>{t}</b>{d && <small>{d}</small>}{k && <span class="kind">{k}</span>}</a>

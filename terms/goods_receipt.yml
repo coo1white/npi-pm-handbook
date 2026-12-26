@@ -1,0 +1,12 @@
+id: goods_receipt
+label: Goods receipt
+en: Goods receipt
+zh: 收货记录
+also_en: [Product receipt]
+category: supply
+status: common
+source: [sap_gr, ms_match]
+source_zh: [beancount_zh]
+def_zh: 买方在自己系统里记的：对着哪张订单，收到了多少
+def_en: The buyer's own system entry for what arrived, linked to the purchase order
+added: '2026-12-26'

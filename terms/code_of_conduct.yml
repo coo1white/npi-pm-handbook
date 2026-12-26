@@ -1,0 +1,11 @@
+id: code_of_conduct
+label: Code of conduct
+en: Code of conduct
+zh: 行为准则
+category: project
+status: official
+source: [cips]
+source_zh: [oracle_zh]
+def_zh: 公司定的规则，写明什么行为合适
+def_en: A company's rules on what behavior is acceptable
+added: '2026-12-26'

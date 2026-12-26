@@ -1,0 +1,20 @@
+.ds-pad { padding: 24px; }
+.ds-pad > article, .ds-pad > .ds-stack, .ds-pad > dl { max-width: var(--measure); margin: 0 auto; }
+.ds-stack > * + * { margin-top: 32px; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; }
+.ds-say { margin-bottom: 8px; font-size: var(--size-caption); line-height: 1.5; color: var(--muted); }
+.ds-mid { max-width: 816px; margin: 0 auto; padding: 0 48px; }
+.ds-two { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 96px; } .ds-two > aside.side, .ds-two > .rail > [data-toc] { display: block; position: static; } .ds-two > .side { flex: 0 0 var(--menu); border-right: 1px solid var(--line); } .ds-two > .rail { flex: 0 0 var(--toc); }
+.ds-phone { box-sizing: border-box; width: 390px; max-width: 100%; margin: 0 auto; padding: 24px var(--gutter); border: 1px solid var(--line); border-radius: var(--corner-card); background: var(--bg); }
+.ds-stack > .ds-phone { margin-top: 32px; }
+.ds-tint { padding: 4px 12px; border-radius: var(--corner-control); background: var(--tint); }
+.ds-blue { font-weight: 500; color: var(--accent); }
+.ds-red { padding: 4px 12px; border: 1px solid var(--bad); border-radius: var(--corner-control); color: var(--bad); }
+.ds-signs td:first-child { width: 232px; } .ds-signs td:first-child > span { display: block; min-height: 28px; font-weight: 400; } .ds-signs td:first-child > b { display: block; margin-top: 4px; font-size: var(--size-caption); font-weight: 400; color: var(--muted); } .ds-signs svg { display: inline-block; vertical-align: middle; }
+.ds-bare { padding: 0; overflow: hidden; }
+.ds-pad > dialog.search { position: static; margin: 0 auto; max-width: 100%; }
+#quiz-app .qz-doors { min-height: 0; }
+.ds-pad > .hd, .ds-pad > .turn-page { max-width: var(--measure); margin: 0 auto; }
+/* 上面没有别的东西，第一块不用让出距离 */
+.ds-pad > article > :first-child, .ds-pad > article > .step:first-child > h2, body > .foot { margin-top: 0 !important; }
+.ds-gap { height: 48px; }

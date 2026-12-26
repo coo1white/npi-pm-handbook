@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/pfmea.md
-source_sha: f77183dfc7cb
+source_sha: 3b9ed00ac17a
 ---
 
 # Heron PFMEA
@@ -111,11 +111,11 @@ W32 to W34 started 2,000 + 2,400 + 2,500 = 6,900 units. The limit for an O of 6 
 
 | No. | PVT1, per 1,000 | PVT2, per 1,000 | Units in three weeks | Three weeks, per 1,000 | O | AP |
 |---|---|---|---|---|---|---|
-| PF-03 Trapped fiber | 10.1 | 3.3 | 7 + 7 + 6 = 20 | 20 ÷ 6.9 = 2.9 | 6 → 6 | High |
-| PF-04 Not fully seated | 0.0 | 6.7 | 4 + 4 + 4 = 12 | 12 ÷ 6.9 = 1.7 | 6 → 5 | High → **medium** |
-| PF-07 Low sound level | 8.6 | 3.4 | 5 + 5 + 5 = 15 | 15 ÷ 6.9 = 2.2 | 6 → 6 | High |
-| PF-09 Stripped screw | 12.0 | 3.3 | 7 + 7 + 7 = 21 | 21 ÷ 6.9 = 3.0 | 6 → 6 | High |
-| PF-12 Sensing distance too short | 6.4 | 3.4 | 4 + 4 + 4 = 12 | 12 ÷ 6.9 = 1.7 | 6 → 5 | High → **medium** |
+| PF-03 Trapped fiber | 10.1 | 3.3 | 7 + 7 + 6 = 20 | 20 ÷ 6.9 = 2.9 | 6, no change | High |
+| PF-04 Not fully seated | 0.0 | 6.7 | 4 + 4 + 4 = 12 | 12 ÷ 6.9 = 1.7 | From 6 to 5 | From high to **medium** |
+| PF-07 Low sound level | 8.6 | 3.4 | 5 + 5 + 5 = 15 | 15 ÷ 6.9 = 2.2 | 6, no change | High |
+| PF-09 Stripped screw | 12.0 | 3.3 | 7 + 7 + 7 = 21 | 21 ÷ 6.9 = 3.0 | 6, no change | High |
+| PF-12 Sensing distance too short | 6.4 | 3.4 | 4 + 4 + 4 = 12 | 12 ÷ 6.9 = 1.7 | From 6 to 5 | From high to **medium** |
 
 - A lower score does not mean the risk is gone. Over all six weeks, "not fully seated" is 21 ÷ 10,000 = 2.1/1,000 and sensing distance is 22 ÷ 10,000 = 2.2/1,000, which would still be a 6. The first three weeks were ramp-up, so they do not count here.
 - With the first-pass defects taken out of the denominator, 12 ÷ (6,900 - 121) = 1.8/1,000, still a 5.
@@ -127,24 +127,24 @@ In the Owner column, "engineer" is left out.
 
 | No. | Action | Owner | Done | S/O/D after actions, AP | Reason |
 |---|---|---|---|---|---|
-| PF-01 | Switch to the dial-gauge fixture (MIL-018); measure every cavity at first article (MIL-019) | Quality | 2026-06-19 | 8/3/6, medium | The fixture is accepted; cavity 1 Ppk 1.94 |
-| PF-02 | Replace the cavity 2 insert (ECN-003); the other two as for PF-01 | Mechanical, quality | 2026-06-19 | 8/3/6, medium | Mass production, 75 parts per cavity, 0 out of tolerance, Ppk 1.94 and 1.95 |
-| PF-03 | Add an ionized air blower before ST1 (MIL-013) | Process | 2026-06-22 | 8/6/5, **high** | 2.9/1,000, source of the fiber not found |
-| PF-04 | Add "press the ring all along the groove" to the work instruction | Process | 2026-07-17 | 8/5/5, medium | 1.7/1,000 |
-| PF-05 | No further action | Process | Keep as is | 8/2/5, medium | The battery doesn't fit in backward |
-| PF-06 | Add a sampling check for ionic residue at Supplier S (MIL-011) | Electronics | 2026-05-19 | 7/5/5, medium | Trial builds, 467 + 296 = 763 units, 0 over the limit |
-| PF-07 | Check the sound hole for burrs before assembly (MIL-015) | Electronics | Before PVT2 | 7/6/5, **high** | 2.2/1,000 |
-| PF-08 | Thicken the screw bosses, change the torque to 0.45 ± 0.05 N·m (ECN-002) | Mechanical | 2026-05-22 | 8/5/6, medium | 15 units retested, 0 cracks, but few units |
-| PF-09 | Slow the torque screwdriver from 600 to 400 rpm (MIL-014) | Process | Before PVT2 | 8/6/6, **high** | 3.0/1,000 |
-| PF-10 | Check the leak tester with reference units every shift | Process | 2026-07-17 | 8/4/6, medium | A deviation is found within the shift |
-| PF-11 | Replace the gasket every 20,000 cycles (MIL-020) | Process | 2026-07-17 | 5/4/6, low | Replaced when the count is reached |
-| PF-12 | Add a polarity mark to incoming magnets (MIL-016) | Electronics | Before PVT2 | 7/5/5, medium | 1.7/1,000 |
-| PF-13 | Check the test fixture with reference units every shift | Electronics | 2026-07-17 | 7/4/6, medium | Same as PF-10 |
-| PF-14 | Add dividers to the transfer trays (MIL-017) | Process | Before PVT2 | 4/6/8, medium | 8 + 8 + 8 = 24 units, 24 ÷ 6.9 = 3.5/1,000 |
-| PF-15 | Add a barcode scan at ST7 (MIL-021) | Production supervisor | 2026-07-31 | 6/5/5, low | W30 to W34 started 9,400 units, 0 missing labels |
-| PF-16 | No further action | Production supervisor | Keep as is | 6/5/8, medium | Trial builds, 0 left out |
-| PF-17 | Change to low-temperature pads (ECN-004), clear out the old ones, check the carton labels | Process | 2026-08-17 | 8/5/8, **high** | 200 units tested at -25 °C, 0 came off, but no long-term data |
-| PF-18 | Measure every cavity at first article | Quality | 2026-06-22 | 8/4/6, medium | First articles of both cavities passed |
+| PF-01 groove depth, both cavities | Switch to the dial-gauge fixture (MIL-018); measure every cavity at first article (MIL-019) | Quality | 2026-06-19 | 8/3/6, medium | The fixture is accepted; cavity 1 Ppk 1.94 |
+| PF-02 groove depth, one cavity | Replace the cavity 2 insert (ECN-003); the other two as for PF-01 | Mechanical, quality | 2026-06-19 | 8/3/6, medium | Mass production, 75 parts per cavity, 0 out of tolerance, Ppk 1.94 and 1.95 |
+| PF-03 trapped fiber | Add an ionized air blower before ST1 (MIL-013) | Process | 2026-06-22 | 8/6/5, **high** | 2.9/1,000, source of the fiber not found |
+| PF-04 ring not fully seated | Add "press the ring all along the groove" to the work instruction | Process | 2026-07-17 | 8/5/5, medium | 1.7/1,000 |
+| PF-05 battery backward | No further action | Process | Keep as is | 8/2/5, medium | The battery doesn't fit in backward |
+| PF-06 current over limit | Add a sampling check for ionic residue at Supplier S (MIL-011) | Electronics | 2026-05-19 | 7/5/5, medium | Trial builds, 467 + 296 = 763 units, 0 over the limit |
+| PF-07 low sound level | Check the sound hole for burrs before assembly (MIL-015) | Electronics | Before PVT2 | 7/6/5, **high** | 2.2/1,000 |
+| PF-08 screw boss cracks | Thicken the screw bosses, change the torque to 0.45 ± 0.05 N·m (ECN-002) | Mechanical | 2026-05-22 | 8/5/6, medium | 15 units retested, 0 cracks, but few units |
+| PF-09 stripped screw | Slow the torque screwdriver from 600 to 400 rpm (MIL-014) | Process | Before PVT2 | 8/6/6, **high** | 3.0/1,000 |
+| PF-10 leak judged good | Check the leak tester with reference units every shift | Process | 2026-07-17 | 8/4/6, medium | A deviation is found within the shift |
+| PF-11 good unit judged leaking | Replace the gasket every 20,000 cycles (MIL-020) | Process | 2026-07-17 | 5/4/6, low | Replaced when the count is reached |
+| PF-12 sensing too short | Add a polarity mark to incoming magnets (MIL-016) | Electronics | Before PVT2 | 7/5/5, medium | 1.7/1,000 |
+| PF-13 sound or current misjudged | Check the test fixture with reference units every shift | Electronics | 2026-07-17 | 7/4/6, medium | Same as PF-10 |
+| PF-14 scratches | Add dividers to the transfer trays (MIL-017) | Process | Before PVT2 | 4/6/8, medium | 8 + 8 + 8 = 24 units, 24 ÷ 6.9 = 3.5/1,000 |
+| PF-15 label missing | Add a barcode scan at ST7 (MIL-021) | Production supervisor | 2026-07-31 | 6/5/5, low | W30 to W34 started 9,400 units, 0 missing labels |
+| PF-16 accessory left out | No further action | Production supervisor | Keep as is | 6/5/8, medium | Trial builds, 0 left out |
+| PF-17 adhesive pad comes off | Change to low-temperature pads (ECN-004), clear out the old ones, check the carton labels | Process | 2026-08-17 | 8/5/8, **high** | 200 units tested at -25 °C, 0 came off, but no long-term data |
+| PF-18 rib height | Measure every cavity at first article | Quality | 2026-06-22 | 8/4/6, medium | First articles of both cavities passed |
 
 **Why the project can be handed over with 4 "high" entries.**
 

@@ -5,9 +5,9 @@ search:
 
 # English overview
 
-**Reading in English? Go to the [English site](https://yokoten.app/en/).** Every page of the handbook is there in English. This page is a short summary of what the handbook contains.
+**Reading in English? Go to the [English site](https://yokoten.app/en/).** Almost every page of the handbook is there in English. This page is a short summary of what the handbook contains.
 
-Loopbook is an open, free handbook for project managers (PMs). It has a shared PM core and two lines of work: NPI (new product introduction) on consumer-electronics (3C) automation lines, and software delivery with AI coding agents. The handbook is written in Chinese first, and Chinese is the source of truth.
+Yokoten is an open, free handbook for project managers (PMs). It has a shared PM core and two lines of work: NPI (new product introduction) on consumer-electronics (3C) automation lines, and software delivery with AI coding agents. The handbook is written in Chinese first, and Chinese is the source of truth.
 
 ## What it covers
 
@@ -15,9 +15,9 @@ Loopbook is an open, free handbook for project managers (PMs). It has a shared P
 |---|---|---|
 | Shared core | Skills both lines need: stage gates, schedules, MIL (master issue list) meetings, FACA (failure analysis and corrective action) reports, risk reports, customer meetings in English, leading a small team, and how people and AI agents split the work. Includes templates and a hardware–software crosswalk | [Shared core](https://yokoten.app/en/core/) |
 | Hardware line | A fictional project, the "Falcon line", in {{ count.hardware_steps }} steps from kickoff to close-out. Also DFM/DFA (design for manufacturing / assembly) reviews, cost-down, line abnormalities, SOPs (standard operating procedures), spare parts, line transfer, overseas site delivery, templates, checklists, machine safety, metrics and anonymized cases | [Hardware NPI](https://yokoten.app/en/hardware/) |
-| Software line | A fictional project, "Kestrel", in {{ count.software_steps }} steps from product definition to review. Also preparing the repository, task cards for AI agents, running a swarm (several agents in parallel), CI (continuous integration) as a quality gate, release and rollback, incidents, agent costs, templates, checklists and cases | [Software delivery](https://yokoten.app/en/software/) |
+| Software line (no longer updated) | A fictional project, "Kestrel", in {{ count.software_steps }} steps from product definition to review. Also preparing the repository, task cards for AI agents, running a swarm (several agents in parallel), CI (continuous integration) as a quality gate, release and rollback, incidents, agent costs, templates, checklists and cases | [Software delivery](https://yokoten.app/en/software/) |
 | Workplace English | Phrases by situation: project meetings, reporting a delay, follow-up emails, line stops, customer calls about a yield drop, escalations and more, with common mistakes and exercises. Written for people whose first language is not English | [Workplace English](https://yokoten.app/en/english/) |
-| Practice | {{ count.questions }} scenario questions with interviewer follow-ups and {{ count.cards }} flashcards. All of them are in English. Also a four-week daily practice plan and a guide to job interviews. The quiz and spaced repetition (FSRS) run in the browser: no account, no install | [Online quiz](https://yokoten.app/en/quiz/) |
+| Practice | {{ count.questions }} scenario questions with interviewer follow-ups and {{ count.cards }} flashcards. Almost all of them are in English. Also a four-week daily practice plan and a guide to job interviews. The quiz and spaced repetition (FSRS) run in the browser: no account, no install | [Online quiz](https://yokoten.app/en/quiz/) |
 
 ## How it is built
 

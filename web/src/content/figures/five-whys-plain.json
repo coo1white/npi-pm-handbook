@@ -1,0 +1,9 @@
+{
+ "id": "five-whys-plain", "kind": "five-whys", "mark": "general",
+ "levels": [{"zh": "问题", "en": "Problem"}, {"zh": "原因 1", "en": "Cause 1"}, {"zh": "原因 2", "en": "Cause 2"}, "…", {"zh": "根因", "en": "Root cause"}],
+ "evidence": {"zh": "证据", "en": "evidence"},
+ "alt": {
+  "zh": "5 Whys，通用的样子：从上往下是问题、原因 1、原因 2……一直到根因，每往下一层问一次为什么。每个原因的框里都写着证据。",
+  "en": "The general form of 5 Whys: from top to bottom, the problem, cause 1, cause 2 and so on down to the root cause, asking why at each step. The box of every cause has its evidence in it."
+ }
+}

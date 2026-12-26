@@ -6,7 +6,7 @@
 
 ## 会前
 
-1. **发议程**（Agenda）：提前一天，写清时间（带时区）、参会人、每个议题和时长、需要客户决定的事。先问清**这件事谁有权批**，请他到场。
+1. **发议程**（Agenda）：提前一天，写清时间（带时区）、参会人、每个议题和时长、需要客户决定的事[^agenda]。先问清**这件事谁有权批**，请他到场。
 2. **准备一页现状**（One-pager）：进度、关键问题 Top 3、需要客户支持的事。数据和图优先，少字。直接用[周报](../reference/templates/weekly-report.md)也行。
 3. **预想难问题**：客户最可能追问什么？提前准备答案和数据。不会的先想好怎么说「我会后确认」。
 
@@ -44,7 +44,7 @@
 | 问了一遍还是没懂 | 请对方打字，数字、日期、型号尤其要写下来 | *Could you type that in the chat, please? I want to get it right.* |
 | 大概懂了 | 用自己的话复述，让对方说对不对 | *Just to make sure I understand, you'd like us to … Is that correct?* |
 | 几个人同时说 | 点名排顺序，后面的人记得叫回来 | *Sorry, can we go one at a time? Dana first, then Ken.* |
-| 客户不出声 | 先等 5 秒左右（经验值），再点名问一个具体问题。不要问 *Any questions?* | *Dana, are you OK with starting SAT on August 13?* |
+| 客户不出声 | 先等 5 秒左右（课堂研究发现，等 3 秒以上，学生的回答明显变好[^wait]；对方说外语，再多留一点），再点名问一个具体问题。不要问 *Any questions?* | *Dana, are you OK with starting SAT on August 13?* |
 | 还是没有答复 | 问什么时候能答复，当场说明这件事还没定 | *No problem. When can you let us know? I'll keep it as an open item for now.* |
 
 ## 会后
@@ -70,6 +70,11 @@
 - **坏消息配方案**：说完问题，马上说措施和新日期。
 - **客户当众用错了数据**：会上先接住担忧，不争对错，不报没核对过的数，只说几点给结果：*Thanks for raising this. Let me go through the numbers with you right after this meeting. I'll send everyone the confirmed data by 5 pm today, your time.* 会后先和他一对一核对，当天把核对后的数据发给**所有与会人**：写明以哪一版为准，不点名谁用错了；是我方的数错了，就直接承认。客户正要拿这个数做决定，就请他等核对完再定。
 
+!!! note "哪些有出处，哪些是本手册的建议"
+    - 有出处的：先发议程、每项给时间、写清谁来定，和提问后多等几秒，见页末脚注。等待的研究做的是课堂，不是客户会议。
+    - 本手册的建议：30 分钟的分法、2 小时内发纪要、没回复算不算同意的两类、遇到冷场和数据用错时怎么说。
+    - Falcon 线的例子是虚构的；英文例句是本手册写的。
+
 ## 自测
 
 1. 明天的会要请客户批一笔钱。会前先问清什么？议程里要写什么？
@@ -78,7 +83,22 @@
 4. 纪要写了两条：Ken 当场答应周一交文件；客户加一个 8,000 元的增压阀。发出后没人回复，更正期限也过了。哪条可以按纪要做，哪条不行？
 5. 客户当着他老板的面，拿一份旧报表说你们良率差。会上怎么说？会后发什么、发给谁？
 
-??? note "第 2、4 题答案"
+??? note "答案"
+    第 1 题：先问清这笔钱谁有权批，请到会上来。议程里单独写一条「需要谁决定什么」，写上金额和编号。
+
     第 2 题：不算，要负责人自己答应。Ken 在场就当场问他：*Ken, you'll send the document by 5 pm on Monday. Is that right?* 不在场就会后单独确认。
 
+    第 3 题：*Let me check with the team and get back to you by noon tomorrow, your time.* 只给答复时间，不给日期。
+
     第 4 题：Ken 交文件可以按纪要做。增压阀要花钱，没回复不算同意：先不下单，按现行版本做，继续追书面回复。
+
+    第 5 题：先接住担忧，不争对错，只说几点给结果。会后先和客户一对一核对，当天把核对后的数据发给所有与会人，写明以哪一版为准。
+
+## 下一步
+
+给下一场会写一封议程邮件，把「需要客户决定的事」写进标题，提前一天发。
+
+- 会后用：[会议纪要模板](../reference/templates/meeting-minutes.md)
+
+[^agenda]: [明尼苏达大学推广部：怎么排会议议程](https://extension.umn.edu/leadership-development/planning-effective-meeting-agenda)：会前发议程；给每一项安排实际的时间；想清楚每个决定由谁来做、怎么做。提前几天没有写。
+[^wait]: [肯特州立大学：Wait Time](https://www.kent.edu/ctl/wait-time-making-space-authentic-learning)，引用 Mary Budd Rowe 的研究：老师提问后等 3 秒或更久，学生的回答和态度有明显变化，一般认为是变好。

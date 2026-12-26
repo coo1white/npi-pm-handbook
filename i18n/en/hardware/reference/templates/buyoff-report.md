@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/templates/buyoff-report.md
-source_sha: a9bc718a45d5
+source_sha: 363eba6b17ca
 ---
 
 # FAT/SAT acceptance report template
@@ -63,14 +63,17 @@ The box you tick often decides payment and shipping. Write what each result mean
 
 This continues from [tutorial step 4](../../tutorial/04-install-sat.md) and the [weekly report](../../../core/reference/templates/weekly-report.md#example) of week 13. Each of the first 4 lines gets its own report. This one covers line 1 only. The example leaves out the "Raw data" column; in a real report, put the attachment number there. (Numbers and names are fictional.)
 
-| Report No. | FALCON-L1-SAT-01 | Rev. | A |
-|---|---|---|---|
-| Type | SAT | Date / time | August 13–14, 2026 (Thursday and Friday of week 14); 4-hour run on August 14, 10:00–14:00 |
-| Place / line | CM (contract manufacturer) F, line 1 | Acceptance procedure, version | Rev. B (signed by both sides on June 5) |
+| Field | Content |
+|---|---|
+| Report No. / Rev. | FALCON-L1-SAT-01 / A |
+| Type | SAT |
+| Date / time | August 13–14, 2026 (Thursday and Friday of week 14); 4-hour run on August 14, 10:00–14:00 |
+| Place / line | CM (contract manufacturer) F, line 1 |
+| Acceptance procedure, version | Rev. B (signed by both sides on June 5) |
 
 ### 1. Result
 
-☐ Accepted  **☑ Accepted with conditions**  ☐ Not accepted
+Ticked: **Accepted with conditions**
 
 - **In one sentence**: 605 good UPH (units per hour) over 4 hours in a row, target 600; yield, Cpk (process capability index), inspection capability and safety are all on target.
 - **Not tested**: resending MES (manufacturing execution system) data after a network cut should have been tested at SAT, but was not (item 2). That is why the result is "accepted with conditions". OEE (overall equipment effectiveness) must be counted shift by shift over many shifts; the contract says it is verified during ramp-up (item 1).

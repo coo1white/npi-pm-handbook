@@ -1,6 +1,6 @@
 ---
 source: english/tell-your-work.md
-source_sha: bbe84130050b
+source_sha: 818d2f75d0a0
 ---
 
 # Talk about your own work in English, without translating in your head
@@ -18,6 +18,8 @@ For what to say in a meeting or when you report a delay, see [the situations](in
 - You can talk about one thing you did in 45 seconds, with no stop longer than 3 seconds (a rule of thumb).
 - When you talk about the past, every verb is in the past tense.
 - When you forget a word, you can say it another way and go on.
+
+Start today with "10 minutes a day" further down. The three sections before it (short sentences, frames, grammar slips) are the material you look at while you practice.
 
 ## Split it into short sentences first
 

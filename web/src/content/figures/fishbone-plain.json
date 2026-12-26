@@ -1,0 +1,16 @@
+{
+ "id": "fishbone-plain", "kind": "fishbone", "mark": "general",
+ "head": {"zh": ["问题"], "en": ["Problem"]},
+ "bones": [
+  {"name": {"zh": "人", "en": "Manpower"}, "any": {"zh": "原因", "en": "Cause"}},
+  {"name": {"zh": "机", "en": "Machinery"}, "any": {"zh": "原因", "en": "Cause"}},
+  {"name": {"zh": "料", "en": "Materials"}, "any": {"zh": "原因", "en": "Cause"}},
+  {"name": {"zh": "法", "en": "Methods"}, "any": {"zh": "原因", "en": "Cause"}},
+  {"name": {"zh": "环", "en": "Environment"}, "any": {"zh": "原因", "en": "Cause"}},
+  {"name": {"zh": "测", "en": "Measurement"}, "any": {"zh": "原因", "en": "Cause"}}
+ ],
+ "alt": {
+  "zh": "鱼骨图，通用的样子：一根脊指向问题，六根大骨是人、机、料、法、环、测，每根大骨上接着小骨，一条小骨是一条可能的原因。",
+  "en": "The general form of a cause-and-effect diagram: a spine points to the problem, and the six bones are manpower, machinery, materials, methods, environment and measurement. A small line joined to each bone is one possible cause."
+ }
+}

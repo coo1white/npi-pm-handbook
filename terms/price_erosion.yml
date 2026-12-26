@@ -1,0 +1,10 @@
+id: price_erosion
+label: Price erosion
+en: Price erosion
+zh: 价格侵蚀
+category: supply
+status: common
+source: [dealhub]
+def_zh: 产品的价格随时间慢慢往下走
+def_en: The gradual fall in the price of a product over time
+added: '2026-12-26'

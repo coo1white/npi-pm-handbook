@@ -1,5 +1,5 @@
 ---
-title: Loopbook 循环手册   # 搜索结果里用的名字；页面上的大标题在下面
+title: Yokoten   # 搜索结果里用的名字；页面上的大标题在下面
 hide:
   - navigation
   - toc

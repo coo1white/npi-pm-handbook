@@ -1,0 +1,7 @@
+---
+// 这一页的目录。右边那份跟着读到哪亮到哪，小标题只在读到那一节时展开；窗口窄时（fold）收成正文上面的一行，点开看
+import type { Toc } from '../lib/data'; import Icon from './Icon.astro'; import { plain } from '../lib/enhance';
+const { toc, label, fold } = Astro.props as { toc: Toc[]; label: string; fold?: boolean }, say = (t: string) => plain(t, /[\u4e00-\u9fff]/.test(t) ? 'zh' : 'en');
+---
+{fold ? <nav class="contents" aria-label={label}><details><summary><Icon n="list" s={18} />{label}<Icon n="down" s={18} /></summary><ul>{toc.map((t) => <li><a href={'#' + t.id}>{say(t.t)}</a></li>)}</ul></details></nav>
+: <nav data-toc aria-label={label}><b class="label"><Icon n="list" s={18} />{label}</b><ul>{toc.map((t) => <li><a href={'#' + t.id}>{say(t.t)}</a>{t.c.length > 1 && <ul>{t.c.map((c) => <li><a href={'#' + c.id}>{say(c.t)}</a></li>)}</ul>}</li>)}</ul></nav>}

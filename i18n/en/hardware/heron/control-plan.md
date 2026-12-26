@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/control-plan.md
-source_sha: fec19861901d
+source_sha: a24251499fb3
 ---
 
 # Heron control plan (mass production)
@@ -32,12 +32,13 @@ Version 1.3 only adds checks, so under the [PPAP](ppap.md) we send Customer B a 
 ## 2. Symbols
 
 - **SC** is a special characteristic. Not one unit outside the specification may be released.
-- **PF** is the entry number in the PFMEA. The 4 entries marked ▲ (PF-03, 07, 09, 17) are still "high" after actions.
+- **PF** is the entry number in the PFMEA. The 4 entries with "high" after the number (PF-03, 07, 09, 17) still have a high priority after actions.
+- **ST** is a station: ST1 fit the sealing ring, ST2 fit the circuit board and battery, ST3 close the housing and drive the screws, ST4 leak test, ST5 functional test, ST6 labels and visual inspection, ST7 packing.
 - **GR&R** is the gauge error as a share of the tolerance.
 
 ## 3. General rules
 
-1. **Stop:** if the same defect appears on 3 units in a row or on 4 units within 1 hour, or a routine check fails, operators stop their own station right away. Leaks are counted together, whatever the cause.
+1. **Stop:** if the same defect appears on 3 units in a row or on 4 units within 1 hour, or a routine check fails, operators stop their own station right away. Leaks are counted together, whatever the cause. The limit of 4 units within 1 hour is Heron's own. It is stricter than the 5 units this handbook usually uses; on your line, use the number you agreed with the customer.
 2. **Quarantine:** hang a red tag with the defect code, the cavity numbers of the upper and lower housings and the time the unit was started.
 3. **Trace-back units:** all units that have gone through this station since the last routine check that passed, including those in the finished goods warehouse. If some may already have been shipped, tell the project manager and Customer B's representative within 30 minutes.
 4. **Finished goods:** they can ship only after the check before the next line start has passed. If units must go out the same day, do ST3-1, ST4-2 and ST5-4 first.
@@ -52,32 +53,32 @@ Version 1.3 only adds checks, so under the [PPAP](ppap.md) we send Customer B a 
 | Incoming-1 | **SC1** groove depth, lower housing, 2.00 ± 0.05 mm | First-article report, dial-gauge fixture | Every molding date; after a mold repair, 5 parts per cavity | 01, 02 |
 | Incoming-2 | Ionic residue on the PCBA | Supplier S's report | Every batch | 06 |
 | Incoming-3 | Magnet polarity | Compare with a reference magnet | Every part | 12 |
-| Incoming-4 | Adhesive pads are the low-temperature type | Carton label, report | Every carton | 17 ▲ |
+| Incoming-4 | Adhesive pads are the low-temperature type | Carton label, report | Every carton | 17 (high) |
 | Incoming-5 | Rib height, upper housing, 0.80 ± 0.05 mm | First-article report, CMM (coordinate measuring machine) | Same as Incoming-1 | 18 |
 | ST1-1 | **SC1** groove depth, lower housing, see section 6 | Dial-gauge fixture, GR&R 8.8% | Every shift and at a new molding date, 5 parts per cavity | 01, 02 |
-| ST1-2 | No fiber in the groove or on the sealing ring | By eye; routine check of the ionized air | Every unit; every shift | 03 ▲ |
+| ST1-2 | No fiber in the groove or on the sealing ring | By eye; routine check of the ionized air | Every unit; every shift | 03 (high) |
 | ST1-3 | Sealing ring pressed all along the groove | Pressed by hand, by eye | Every unit | 04 |
 | ST2-1 | Battery direction | Mistake-proofing rib, by eye | Every unit; after a mold modification, try to fit a battery backward | 05 |
-| ST2-2 | No burr at the sound hole | Compare with a limit sample (a part that shows the worst condition we still accept) | Every unit | 07 ▲ |
+| ST2-2 | No burr at the sound hole | Compare with a limit sample (a part that shows the worst condition we still accept) | Every unit | 07 (high) |
 | ST3-1 | **SC2** torque 0.45 ± 0.05 N·m | Torque meter, GR&R 14.2% | Every shift and after changing a torque screwdriver or bit, 5 readings per screwdriver | 08 |
-| ST3-2 | Torque screwdriver speed 400 rpm | Read the controller | Every shift, after changing a torque screwdriver | 09 ▲ |
-| ST3-3 | None of the 4 screws spins freely | Look and listen, screw by screw | Every unit | 09 ▲ |
-| ST4-1 | **SC3** leak test at 10 kPa, pressure drop ≤ 80 Pa in 10 s | Leak tester, GR&R 9.2% | Every unit | 03 ▲, 04, 10 |
+| ST3-2 | Torque screwdriver speed 400 rpm | Read the controller | Every shift, after changing a torque screwdriver | 09 (high) |
+| ST3-3 | None of the 4 screws spins freely | Look and listen, screw by screw | Every unit | 09 (high) |
+| ST4-1 | **SC3** leak test at 10 kPa, pressure drop ≤ 80 Pa in 10 s | Leak tester, GR&R 9.2% | Every unit | 03 (high), 04, 10 |
 | ST4-2 | The leak tester judges correctly, and its parameters have not been changed | Reference good unit, reference leaking unit | Every shift and after changing a gasket, including the spare tester | 10 |
 | ST4-3 | Gasket replaced at 20,000 cycles | Read the count | Every shift | 11 |
-| ST5-1 | **SC4** sound level ≥ 75 dB (1 m) | Functional test fixture, GR&R 17.5% | Every unit | 07 ▲, 13 |
+| ST5-1 | **SC4** sound level ≥ 75 dB (1 m) | Functional test fixture, GR&R 17.5% | Every unit | 07 (high), 13 |
 | ST5-2 | **SC5** quiescent current ≤ 12 µA | Functional test fixture, GR&R 7.6% | Every unit | 06, 13 |
 | ST5-3 | Reads "door closed" with the magnet at 12 mm | Functional test fixture | Every unit | 12 |
 | ST5-4 | The functional test fixture judges correctly | Reference good unit, reference bad unit | Every shift, after a repair | 12, 13 |
 | ST5-5 | **SC4** sound level ≥ 75 dB at -25 °C | Tested after 24 h in the cold chamber | At least 5 units for each PCBA batch and each week | 13 |
 | ST6-1 | Scratches on the housing | Compare with a limit sample; routine check of the dividers | Every unit; every shift | 14 |
 | ST6-2 | Label present, straight, easy to read | By eye | Every unit | 15 |
-| ST6-3 | 2 low-temperature adhesive pads | Carton label; count | Every carton; every unit | 17 ▲ |
+| ST6-3 | 2 low-temperature adhesive pads | Carton label; count | Every carton; every unit | 17 (high) |
 | ST7-1 | The barcode on the label can be scanned | Barcode scanner | Every unit; every shift, try a unit without a label | 15 |
 | ST7-2 | Magnet and manual included | By eye | Every unit before the box is closed | 16 |
 | Shipping-1 | Routine checks complete, quarantine tickets closed | Check the records | Every lot | 10, 13 |
 | Shipping-2 | Leak test, functional test, label, accessories | Open the box and test again | 20 units per lot | 10, 13, 15, 16 |
-| Shipping-3 | New adhesive pads on the 162 units of old stock | Look at every unit | One time only, done | 17 ▲ |
+| Shipping-3 | New adhesive pads on the 162 units of old stock | Look at every unit | One time only, done | 17 (high) |
 
 - **ST3-1:** the gauge is accepted with conditions, so the routine check passes only at 0.41 to 0.49.
 - **ST5-4:** sound level is accepted with conditions, so choose a reference bad unit just below 75 dB. For sensing distance, use a magnet with reversed polarity.
@@ -153,19 +154,21 @@ The process engineer calculates these every Friday. W29 to W34 started 600, 1,00
 
 | PF | Code | Weekly rate above | What to do | W29 to W34 (units) |
 |---|---|---|---|---|
-| 03 ▲ | Trapped fiber | 0.50% | Look for the source of the fiber | 3, 5, 6, 7, 7, 6 |
+| 03 (high) | Trapped fiber | 0.50% | Look for the source of the fiber | 3, 5, 6, 7, 7, 6 |
 | 04 | Not fully seated | 0.7% | Stop ST1, look at how the ring is pressed | 2, 3, 4, 4, 4, 4 |
-| 09 ▲ | Stripped screw | 1.2% | Reopen MIL-014 | 4, 5, 7, 7, 7, 7 |
+| 09 (high) | Stripped screw | 1.2% | Reopen MIL-014 | 4, 5, 7, 7, 7, 7 |
 | 14 | Scratch | 1.1% | Reopen MIL-017 | 4, 6, 8, 8, 8, 8 |
-| 07 ▲ | Low sound level | 0.9% | Reopen MIL-015 | 3, 4, 5, 5, 5, 5 |
+| 07 (high) | Low sound level | 0.9% | Reopen MIL-015 | 3, 4, 5, 5, 5, 5 |
 | 12 | Sensing distance too short | 0.6% | Reopen MIL-016 | 3, 3, 4, 4, 4, 4 |
 
-The last five limits come from the trial builds and are rather loose. They will be set again by 2026-09-18. If PF-04 or PF-12 reaches 2.0/1,000 over the latest three weeks, its ▲ comes back and the PFMEA goes back to "high". Each is at 1.7 now.
+The last five limits come from the trial builds and are rather loose. They will be set again by 2026-09-18. If PF-04 or PF-12 reaches 2.0/1,000 over the latest three weeks, we add "high" after its number again and set it back to "high" in the PFMEA. Each is at 1.7 now.
 
 ## 8. How to change this document
 
-- Process parameters, check methods, sampling: raise the version of this document. Nothing may be reduced by word of mouth.
-- Design, material, molds, suppliers: open an ECN first.
+- Process parameters, manufacturing methods, inspection methods, sampling: raise the version of this document. Nothing may be reduced by word of mouth.
+- If this changes a manufacturing or inspection method, reduces a check (such as sampling instead of 100% inspection), or moves a parameter outside the range in this document: first notify Customer B in writing, and switch only after it agrees in writing.
+- If we only add checks, or adjust a parameter within the range in this document: there is no need to wait for agreement. Send Customer B a copy of the new version. This follows section 10 of the [PPAP](ppap.md).
+- Design, material, molds, suppliers: open an [ECN](ecn.md) first, and here too, switch only after Customer B agrees in writing.
 
 ## How to read this document
 

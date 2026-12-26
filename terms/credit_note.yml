@@ -1,0 +1,12 @@
+id: credit_note
+label: Credit note
+en: Credit note
+zh: 贷项通知单
+also_en: [Credit memo]
+category: supply
+status: official
+source: [un1001_cn]
+source_zh: [guru99_zh]
+def_zh: 把已经开出的发票金额减掉一部分或全部的单据
+def_en: A document that takes back part or all of an invoice already sent
+added: '2026-12-26'

@@ -13,7 +13,7 @@ terms/_page_zh.md、_page_en.md   两页的开头，{{ table }} 换成表格
   python scripts/terms.py --build    # 重新生成两页
   python scripts/terms.py --fix      # 页面链接上的旧名字换成现在的名字
   python scripts/terms.py --old      # 列出正文里还在用旧名字的地方（只提醒，引用客户原话时可以不改）
-只用标准库和 PyYAML，不依赖建站工具：网站换了工具，只要重写 page() 和 table()。
+只用标准库和 PyYAML，不依赖建站工具：网站换了工具，只要重写 pages() 和 table()。
 """
 from __future__ import annotations
 

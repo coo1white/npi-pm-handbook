@@ -1,0 +1,11 @@
+{
+ "id": "scope-boxes", "kind": "boxes", "mark": "general",
+ "boxes": [
+  {"title": {"zh": "做", "en": "In"}, "text": {"zh": "我们做什么", "en": "What we do"}, "example": {"zh": "数得出来的东西：治具、试产、零件、报告", "en": "Things you can count: fixtures, builds, parts, reports"}},
+  {"title": {"zh": "不做", "en": "Out"}, "text": {"zh": "我们不做什么，由谁做", "en": "What we don’t do, and who does it"}, "example": {"zh": "哪件事，哪家公司做，你哪天前要", "en": "The work, the company that does it, and the date you need it"}},
+  {"title": {"zh": "怎么算做完", "en": "Done when"}, "text": {"zh": "两边怎么知道做完了", "en": "How both sides will know it’s finished"}, "example": {"zh": "「做」里的每一项，配一行查得出来的标准", "en": "One checkable line for each item under In"}}],
+ "below": {"zh": "客户批准，我方领导批准。以后每次改动都走变更控制。", "en": "Approved by the customer and by our management. After that, every change goes through change control."},
+ "alt": {
+  "zh": "三个并排的框。做：我们做什么，写数得出来的东西，比如治具、试产、零件、报告。不做：我们不做什么，由谁做，写哪件事、哪家公司做、你哪天前要。怎么算做完：两边怎么知道做完了，「做」里的每一项配一行查得出来的标准。三个框下面压着一条：客户批准，我方领导批准。以后每次改动都走变更控制。",
+  "en": "Three boxes side by side. In: what we do. Write things you can count: fixtures, builds, parts, reports. Out: what we don’t do, and who does it. Write the work, the company that does it, and the date you need it. Done when: how both sides will know it’s finished. Write one checkable line for each item under In. Under all three, one bar: approved by the customer and by our management. After that, every change goes through change control."}
+}

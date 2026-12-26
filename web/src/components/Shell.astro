@@ -1,0 +1,20 @@
+---
+// 每一页的骨架：顶栏，左边菜单（只有「读的页」有），正文，页脚
+import Base from '../layouts/Base.astro'; import Foot from './Foot.astro'; import Side from './Side.astro'; import Icon from './Icon.astro'; import Sk from './Sk.astro'; import Tools from './Tools.astro';
+import '../styles/state.css'; // 排在 Base 里那几份后面
+import { L, homeUrl } from '../lib/data'; import { NAME } from '../lib/site'; import { NAV } from '../lib/view';
+const { lang, title, desc, path, alt, now, sec, id, quiz, say, name, home, hide, diagram, md, menu } = Astro.props as any;
+const find = L(lang, '搜索', 'Search');
+---
+<Base lang={lang} title={title} desc={desc} path={path} alt={alt} quiz={quiz} say={say} hide={hide} diagram={diagram} md={md} home={home} cls={menu ? 'read' : 'land'}>
+  <header class="top">
+    <a class="logo" href={homeUrl(lang)} data-home={lang}><b>{NAME}</b></a>
+    <nav aria-label={L(lang, '全站', 'Site')}><ul>{NAV(lang).slice(1).map((n) => <li><a href={n.u} aria-current={sec === n.id ? 'true' : undefined}>{n.t}</a></li>)}</ul></nav>
+    <button class="find" type="button" data-search=""><Icon n="search" s={18} /><span>{find}</span><kbd>Ctrl K</kbd></button>
+    <div class="tools"><Tools lang={lang} alt={alt} /></div>
+    <button class="square" type="button" data-search="" aria-label={find}><Icon n="search" s={22} /></button><button class="square" type="button" data-menu aria-label={L(lang, '菜单', 'Menu')}><Icon n="menu" s={22} /></button>
+  </header>
+  {menu && <aside class="side"><button class="find" type="button" data-search=""><Icon n="search" s={18} /><span>{find}</span><kbd>Ctrl K</kbd></button><Side lang={lang} now={now} id={id} /></aside>}
+  <dialog id="menu" class="side" aria-label={L(lang, '菜单', 'Menu')}><button class="square" type="button" data-close aria-label={L(lang, '关闭', 'Close')}><Icon n="close" s={22} /></button><Side lang={lang} now={now} id={id} sec={sec} all /><div class="tools"><Tools lang={lang} alt={alt} /></div></dialog>
+  <main id="main"><slot /><Foot lang={lang} src={id} title={name} /></main>
+</Base>

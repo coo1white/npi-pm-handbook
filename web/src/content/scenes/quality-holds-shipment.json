@@ -1,0 +1,46 @@
+{
+ "id": "quality-holds-shipment", "chapter": "8-quality-issues", "group": "who", "also": ["6-people"], "question": {"zh": "质量说不能签，当场先问什么？", "en": "Quality says it can't sign: what do I ask on the spot?"},
+ "en": {
+  "title": "Quality won't release today's shipment",
+  "who": "Mei, quality lead", "line": "I can't sign this lot.",
+  "facts": [["Now", "Thursday, 14:00. The truck leaves at 18:00"], ["The lot", "1,200 router top covers. The order is for 1,150"], ["What was found", "80 checked, 3 over the limit, all from fixture B. The rule for this lot: 2 is a pass, 3 is a fail"], ["The defect", "Gap 0.34 to 0.36 mm. The limit is 0.30 mm"], ["Who can release", "Mei. Not you"]],
+  "first": "What would you need to see to release it?",
+  "why": "It shows that you accept the hold, and it turns a no into a list. If you start with the truck, Mei has to defend the no.",
+  "say": [
+   {"l": "en", "t": "Mei, I'm not asking you to sign this as it is. What would you need to see to release it? Checking one part takes about 30 seconds. With five people that's at least two hours for all 1,200, so I'd plan for 17:00. Then you re-inspect, on your plan. If that's enough for you, I'll get the five people now."},
+   {"l": "zh", "t": "Mei，我不是来请你就这样签的。你要看到什么，才能放？查一件大概 30 秒，五个人把 1,200 件全查完至少要两小时，我按 17:00 做完来排，然后照你定的方案复检。这样够的话，我现在就去找这五个人。"}
+  ],
+  "push": [
+   {"q": "Three over the limit is a fail. That's the standard.", "a": "Agreed, and I'm not asking to change it. As it stands, this lot doesn't ship. If we sort every part and you re-inspect, is that a lot you could release? If not, what's missing?", "k": "Accept the limit, then ask about the next step"},
+   {"q": "You only care about the date.", "a": "I do have a date, that's fair. I also have to explain it if the customer finds these. Tell me what would worry you even after sorting, and I'll add it to the plan.", "k": "Own it, then ask for the real worry"},
+   {"q": "Then get the plant manager to sign.", "a": "A signature doesn't make the parts good. What the plant manager can give us is more people or a later truck. Let's ask for that together, on one page that we both agree on. Could you check the first two lines with me now?", "k": "Go to the manager together, not behind Mei's back"}
+  ],
+  "turn": "Mei says: \"Sorting won't help if the cause is still there.\" What do you say?",
+  "marks": ["You didn't ask for an exception or argue about the limit", "You offered something concrete: how many parts, how many people, by when", "You asked what is still missing, and left the release to Mei"],
+  "sample": "You're right, sorting only covers this lot. All 3 bad parts came from fixture B, so I'll ask production to stop it, and to hold everything it made since its last good check. For today: we sort all 1,200, and I'll tell the customer that the cause is still open. Does that cover today's lot?",
+  "up": {"when": "By 14:30, tell the customer that today's shipment is at risk. At 15:00, go up if you and Mei still have no plan you both accept", "who": "The plant manager, for people, overtime, a later truck or a part shipment. Not for a signature: a failed lot stays failed. Tell Mei first", "bring": "One page: 3 of 80 over the limit, the sorting plan, what it doesn't cover, and what happens if more than 50 parts fail and the order can't be filled"},
+  "basis": "The time limits and wording are this handbook's advice. The names, numbers and situation are made up. The pass and fail numbers match ANSI/ASQ Z1.4 for a lot of 1,200, general level II, AQL 1.0, normal inspection."
+ },
+ "zh": {
+  "title": "质量不放行今天这批货",
+  "who": "质量负责人 Mei", "line": "这批我不能签。",
+  "facts": [["现在", "周四 14:00，车 18:00 走"], ["这一批", "1,200 件路由器上盖，订单要 1,150 件"], ["查出什么", "抽 80 件，3 件超差，都是治具 B 做的。这一批的规则：2 件算合格，3 件就不合格"], ["什么不良", "间隙 0.34 到 0.36 mm，上限 0.30 mm"], ["谁能放行", "Mei，不是你"]],
+  "first": "你要看到什么，才能放？",
+  "why": "这一句说明你接受扣货，对方就不只是说不行，还会告诉你差什么。一开口就说车几点走，Mei 只能一直说不行。",
+  "say": [
+   {"l": "zh", "t": "Mei，我不是来请你就这样签的。你要看到什么，才能放？查一件大概 30 秒，五个人把 1,200 件全查完至少要两小时，我按 17:00 做完来排，然后照你定的方案复检。这样够的话，我现在就去找这五个人。"},
+   {"l": "en", "t": "Mei, I'm not asking you to sign this as it is. What would you need to see to release it? Checking one part takes about 30 seconds. With five people that's at least two hours for all 1,200, so I'd plan for 17:00. Then you re-inspect, on your plan. If that's enough for you, I'll get the five people now."}
+  ],
+  "push": [
+   {"q": "超差 3 件就是不合格，标准就是标准。", "a": "对，我不是要改标准。照现在这样，这批不发。如果每一件都挑过，你再复检，这样的一批你能不能放？不能的话，还差什么？", "k": "先认标准，再问下一步"},
+   {"q": "你就只关心交期。", "a": "我确实背着交期，这话没错。可客户要是查出来，也是我去解释。你说说，挑完以后你还担心什么，我加进方案里。", "k": "先认，再问真正担心的是什么"},
+   {"q": "那你去找厂长签。", "a": "签了字，零件也不会变好。厂长能给我们的是人手，或者晚一点的车。我们拿一页两个人都认的东西，一起去要。前两行你现在帮我看一下，对不对？", "k": "一起去找厂长，不背着 Mei 去"}
+  ],
+  "turn": "Mei 说：「原因还在，光挑选没有用。」你怎么接？",
+  "marks": ["没有要对方破例，也没有争标准", "给了具体的方案：多少件、几个人、几点前", "问了还差什么，放不放行留给 Mei 定"],
+  "sample": "你说得对，挑选只管得住这一批。3 件坏的都是治具 B 做的，我去请生产停用治具 B，把它上次点检合格以后做的全部扣住。今天这批：1,200 件全挑，我也会告诉客户原因还没查清。这样今天这批够不够？",
+  "up": {"when": "14:30 之前，先告诉客户今天的货有风险。15:00 你和 Mei 还没有都认的方案，就往上走", "who": "找厂长要人手、加班、晚一点的车，或者先发一部分。不是去要签字：不合格的一批还是不合格。先跟 Mei 说一声", "bring": "一页纸：80 件里 3 件超差、挑选方案、挑选管不住什么；要是挑出来超过 50 件，订单凑不齐怎么办"},
+  "basis": "时限和说法是手册的建议。人名、数字和情境都是虚构的。合格和不合格的数，和 ANSI/ASQ Z1.4 里 1,200 件一批、一般检验水平 II、AQL 1.0、正常检验的查表结果一致。"
+ },
+ "more": ["hardware/reference/quality-decisions.md", "hardware/how-to/work-with-quality.md", "english/escalate-an-issue.md"]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "8d-five-whys", "kind": "five-whys", "mark": "made-up",
+ "numbers": {"failed": 8, "assembled": 300, "bad": 40, "checked": 2000},
+ "problem": {"zh": ["装到盒身上，盖子弹开", "{failed} / {assembled} 件，批次 L0903"], "en": ["The lid pops open after assembly", "{failed} / {assembled} pcs, lot L0903"]},
+ "chains": [
+  {"name": {"zh": "发生", "en": "Occurrence"}, "asks": {"zh": "为什么会有不良？", "en": "Why did it happen?"}, "levels": [
+   {"text": {"zh": ["磁铁方向反了"], "en": ["Magnet reversed"]}, "evidence": {"zh": ["全检 {bad} / {checked} 件"], "en": ["100% check: {bad} / {checked} pcs"]}},
+   {"number": 1, "text": {"zh": ["换料时整管插反了"], "en": ["Tube loaded backwards"]}, "evidence": {"zh": ["换管记录对得上，已复现"], "en": ["matches the tube log,", "reproduced"]}},
+   {"number": 2, "text": {"zh": ["料管正反都插得进"], "en": ["Tube fits both ways"]}, "evidence": {"zh": ["现场实物，只靠贴纸分"], "en": ["tube and holder on the line"]},
+    "action": {"step": {"zh": "D5 对策 1", "en": "D5 action 1"}, "text": {"zh": ["料管加缺口", "反了插不进"], "en": ["Notch the tube", "and the holder"]}, "textPhone": {"zh": "料管加缺口，反了插不进", "en": "Notch the tube and the holder"}}},
+   {"number": 4, "text": {"zh": ["做 PFMEA 时没想到会插反"], "en": ["Nobody thought of it", "in the PFMEA"]}, "evidence": {"zh": ["PFMEA 里没有这条"], "en": ["not in the PFMEA"]},
+    "action": {"step": {"zh": "D7 文件", "en": "D7 documents"}, "text": {"zh": ["PFMEA 加上", "整管插反"], "en": ["Add it to", "the PFMEA"]}, "textPhone": {"zh": "PFMEA 加上「整管插反」", "en": "Add it to the PFMEA"}}}]},
+  {"name": {"zh": "流出", "en": "Escape"}, "asks": {"zh": "为什么没拦住？", "en": "Why didn't we catch it?"}, "levels": [
+   {"rows": 2, "text": {"zh": ["两道检查都不查磁铁方向"], "en": ["Neither check covers", "direction"]}, "evidence": {"zh": ["传感器只看有没有", "终检靠眼睛，看不出"], "en": ["sensor: presence only", "final inspection: by eye"]},
+    "action": {"step": {"zh": "D5 对策 2", "en": "D5 action 2"}, "text": {"zh": ["加磁极传感器", "反了就停机"], "en": ["Polarity sensor,", "machine stops"]}, "textPhone": {"zh": "加磁极传感器，反了就停机", "en": "Polarity sensor stops the machine"}}},
+   {"text": {"zh": ["控制计划没写磁铁方向"], "en": ["Direction is not in the", "control plan"]}, "evidence": {"zh": ["图纸和控制计划对照"], "en": ["drawing against plan"]},
+    "action": {"step": {"zh": "D7 文件", "en": "D7 documents"}, "text": {"zh": ["控制计划加上", "磁铁方向"], "en": ["Add it to the", "control plan"]}, "textPhone": {"zh": "控制计划加上「磁铁方向」", "en": "Add it to the control plan"}}},
+   {"text": {"zh": ["没拿图纸逐条对一遍"], "en": ["Plan never compared", "with the drawing"]}, "evidence": {"zh": ["评审记录没有这一步"], "en": ["review record"]},
+    "action": {"step": {"zh": "D7 下一个产品", "en": "D7 next product"}, "text": {"zh": ["新产品检查表", "加三问"], "en": ["3 questions in", "the checklist"]}, "textPhone": {"zh": "新产品检查表加三问", "en": "3 questions in the checklist"}}}]}
+ ]
+}

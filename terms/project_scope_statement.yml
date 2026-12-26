@@ -1,0 +1,12 @@
+id: project_scope_statement
+label: Scope statement
+en: Project scope statement
+zh: 项目范围说明书
+also_zh: [范围说明书, 范围说明]
+category: project
+status: official
+source: [pmi]
+source_zh: [pmbok_cnblogs]
+def_zh: 写明做什么、交什么，有哪些假设和限制
+def_en: Describes the project scope, the major deliverables, the assumptions and the constraints
+added: '2026-12-26'

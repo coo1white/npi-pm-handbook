@@ -1,0 +1,10 @@
+id: exclusion
+label: Exclusion
+en: Exclusion
+zh: 不含项
+category: project
+status: common
+source: [jlc_excl]
+def_zh: 报价或范围里写明不包括的工作或东西
+def_en: Work or items that the quotation or scope says are not included
+added: '2026-12-26'

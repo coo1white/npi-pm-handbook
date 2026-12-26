@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/schedule.md
-source_sha: a2326e58269e
+source_sha: 37fd3c65f9c2
 ---
 
 # Project schedule template

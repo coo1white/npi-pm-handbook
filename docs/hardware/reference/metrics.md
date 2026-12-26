@@ -1,5 +1,7 @@
 # 指标速查
 
+四张表：产能（CT、UPH）、效率（OEE）、质量（良率、漏杀）、过程能力与测量（Cpk、GR&R）。MTBF 和 MTTR 在最后一张表里。
+
 ## 产能
 
 | 指标 | 定义 | 公式 / 说明 |
@@ -21,7 +23,7 @@ CT 6 s 只能说明**理论** UPH 是 600，实测一定更低。怎么换算见
 | 性能率（Performance） | （理论 CT × 总产出）÷ 实际运行时间。理论 CT 用设计 CT，不用需求节拍 | 小停机、速度降低 |
 | 良品率（Quality） | 一次通过的良品数 ÷ 总产出，返工后才合格的不算良品[^oee] | 不良、返工 |
 
-3C 自动化线的验收目标常见 85% 左右（经验值，以合同为准）。
+验收目标以合同为准，本手册的 Falcon 线（虚构项目）用 85%。85% 常被叫作「世界级」，多数工厂更接近 60%[^wcoee]，不要当默认目标。
 
 ### 算例：CT、UPH、OEE 怎么连起来 {#uph-oee-example}
 
@@ -121,8 +123,13 @@ n = ln(1 − 置信度) ÷ ln(1 − 漏杀率上限)，向上取整[^zero]
 !!! note
     表中数值为行业常见经验值，具体以客户规范和合同为准。
 
+## 下一步
+
+下次报数前写清四样：哪一段、哪个阶段、什么口径、多少件，先给质量看一眼再发。日报用[试产 NG 日报模板](templates/build-daily-report.md)。
+
 [^mtbf]: 这里按 [IBM 的写法](https://www.ibm.com/think/topics/mttr-vs-mtbf)，分子只算运行时间；坏了就换、不修的件用 MTTF（平均失效前时间）。[ISO 22400-2:2014](https://cdn.standards.iteh.ai/samples/54497/10e33d2a34c144558b5e3024ee5e1cb0/ISO-22400-2-2014.pdf) 5.1.4 的「故障间隔」把修复时间也算在内。两种算法的结果不同，合同里只能选一种。
 [^oee]: 口径见 [OEE.com: Calculating OEE](https://www.oee.com/calculating-oee/)：良品指第一次就通过、没有返工的件；性能率不应超过 100%，超过多半是理论 CT 设错。
 [^zero]: 零失效抽样公式，算例（漏杀率 1%、95% 置信度 → 299 件）见 [Pocket Stats: Sample size for pass-fail tests](https://processexcellencenetwork.com/lean-six-sigma-business-performance/columns/pocket-stats-part-3-sample-size-for-pass-fail-test)。前提是样本相互独立，能代表量产中的不良。
 [^cpk]: 置信限近似公式和样本量建议见 [NIST/SEMATECH e-Handbook 6.1.6](https://itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm)。表里的下限 = Cpk − 1.645 × √(1/(9n) + Cpk²/(2(n − 1)))，按所有件一起算的标准差推出。σ 用组内变差时下限略低，例如 125 件（25 组，每组 5 件）约 1.16（自行估算）。
 [^grr]: 两种比例的用途见 [Minitab: Crossed Gage R&R 结果解读](https://support.minitab.com/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/how-to/gage-study/crossed-gage-r-r-study/interpret-the-results/all-statistics-and-graphs)；10% / 30% 判定线对两种比例都适用，见 [Minitab Blog](https://blog.minitab.com/en/quality-data-analysis-and-statistics/how-to-interpret-gage-output-part-2)。
+[^wcoee]: [OEE.com：World-Class OEE](https://oee.com/world-class-oee)：85% 来自中岛清一 1984 年的书，是给离散制造的；多数制造企业更接近 60%；没有一个对所有公司都合适的目标。

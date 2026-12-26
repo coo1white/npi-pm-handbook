@@ -1,0 +1,12 @@
+id: partial_shipment
+label: Partial shipment
+en: Partial shipment
+zh: 分批交货
+also_zh: [分批装运]
+category: supply
+status: official
+source: [ucp600]
+source_zh: [kongsberg_zh]
+def_zh: 一张订单的货分几次发
+def_en: The goods of one order are sent in more than one shipment
+added: '2026-12-26'

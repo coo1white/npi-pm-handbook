@@ -1,6 +1,6 @@
 ---
 source: software/explanation/review-is-the-bottleneck.md
-source_sha: 7e8347b5fef2
+source_sha: 16816e6fc8bb
 ---
 
 # Why the bottleneck moved from writing code to acceptance
@@ -84,7 +84,7 @@ You can let agents take on more and more of the checking, but the decision "merg
 1. After a merge, a person is responsible for the consequences. The agent is not.
 2. "Solved the problem on the card" and "solved the user's problem" are not the same thing. An agent can check the first. The second needs you to know who the user is and where the product is going.
 
-There is one exception. For a repository with very low risk, where changes are easy to undo, a person can **make one decision** — merge automatically when CI is all green. This handbook's repository works this way. It is still a human decision; it is just made once, and written down using the six items in [Authorizing in writing, in advance](../../core/explanation/humans-and-agents.md#pre-authorize). If a repository releases automatically after a merge, allowing auto-merge also allows the release. If nothing is written down, every PR waits for a person to say "merge".
+There is one exception. For a repository with very low risk, where changes are easy to undo, a person can **make one decision** — merge automatically when CI is all green. This handbook's repository used to work this way. Since 2026-12-22 it also needs an independent review first. It is still a human decision; it is just made once, and written down using the six items in [Authorizing in writing, in advance](../../core/explanation/humans-and-agents.md#pre-authorize). If a repository releases automatically after a merge, allowing auto-merge also allows the release. If nothing is written down, every PR waits for a person to say "merge".
 
 ## A way to check { #check }
 

@@ -1,15 +1,17 @@
 ---
 source: hardware/heron/index.md
-source_sha: 21b631cad62e
+source_sha: 98b8b445f541
 ---
 
 # A complete set of project documents: Heron (fictional)
 
 These are the 17 documents of one hardware project, from kickoff to the lessons learned review, all filled in and in agreement with each other. They are for anyone who wants to see what a finished document looks like.
 
+**Start with the first one, the [project charter](charter.md).** The "Document list" has all 17 in date order; read down the list. If you have little time, pick one path under "Read by what you want to learn".
+
 > Fictional project: Heron was made up for this handbook. The companies, the product and the numbers are not real.
 >
-> Status: checked by AI. An AI wrote these documents and another AI checked the numbers and how they fit together. Nobody who works in the field has read them yet. Ask a colleague who knows the work to read them before you use them; for anything about safety, ask a safety engineer first.
+> Status: not checked against public sources yet. An AI wrote these documents and another AI checked the numbers and how they fit together. Nobody who works in the field has read them yet. Ask a colleague who knows the work to read them before you use them; for anything about safety, ask a safety engineer first.
 
 - **Try it yourself:** [Practice with Heron](exercises.md), 4 exercises.
 - **Download the Excel files:** the [BOM and cost sheet](/assets/downloads/heron-bom-cost-en.xlsx), where you change a unit price and the cost and the break-even quantity follow; and the [GR&R worksheet](/assets/downloads/heron-grr-en.xlsx), where you can put in your own readings.
@@ -110,3 +112,7 @@ flowchart TD
 - To fill one in yourself, use the [blank templates](../../core/reference/templates/index.md).
 - To learn what to do at each step, read the [Falcon tutorial](../tutorial/index.md). Falcon is another fictional project. Don't mix its numbers with Heron's.
 - Learn from Heron how much detail to write and how the documents agree. Take the numbers and pass/fail limits from your own customer's requirements.
+
+## Next step
+
+Read the [project charter](charter.md) first and compare: which section is missing from your own kickoff document? Ask your project sponsor today.

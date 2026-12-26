@@ -1,6 +1,6 @@
 ---
 source: core/how-to/write-faca.md
-source_sha: dca49dd209c0
+source_sha: 67d75ad62da3
 ---
 
 # Write a FACA report
@@ -43,6 +43,8 @@ There is no single official version of 8D, and customers' forms do not all split
 4. **Reproduce.** If you can make the defect happen, and then add the action and it no longer happens, that is the strongest evidence.
 5. **Write the actions.** At least one action for each root cause. The action must change the **system** (mistake-proofing, parameters, routine checks, standards). Do not write only "more training" or "operators will be more careful".
 6. **Verify.** Give data, not adjectives.
+7. **Check similar places and update the documents.** Check similar machines and stations one by one, and fix every one that has the same cause. Contain the parts they made as soon as the root cause is known; do not wait for this step. Then update the PFMEA, the control plan, the SOP and the check sheets, and write down the new version number and the date.
+8. **Get the customer's confirmation, then close.** Send the customer the final version and ask for written confirmation. Only then set the Status to Closed and end the temporary 100% inspection. No reply does not mean yes.
 
 For a completed report, see the [example on the template page](../reference/templates/faca.md#example).
 
@@ -141,5 +143,13 @@ If they keep asking: do not change it, and do not sign it. Keep the request and 
 4. The suspect units on the line have all been sorted. Which three other places do you still have to check? How does the customer know which of the units they hold can be used?
 5. The root cause is bit wear. After the action you ran 300 units, all with a new bit, and found 0 defects. Can you tell the customer "the defect rate is 0, and the problem is solved"? What should you say?
 
-??? note "Answer to question 5"
-    No. There are two problems. The number of units: with 0 defects in 300 units, all you can say is that at 95% confidence the defect rate is no higher than about 1%. The conditions: you used a new bit all the way and never ran to the end of its life, so this does not prove that the wear problem is solved. You can say: "So far we have run 300 units with 0 defects. We are still verifying. We will run to the end of the bit's life and give you a conclusion once we have enough units."
+??? note "Answers"
+    1. The escape cause: why nobody stopped it.
+    2. It changes people, not the system. Change it toward mistake-proofing, parameters, routine checks and standards.
+    3. Reproduction: you can make the defect happen, and with the action in place you can no longer make it happen.
+    4. Stock, in transit, and at the customer. The customer looks at the clean point and the marking on the outer carton.
+    5. No. There are two problems. The number of units: with 0 defects in 300 units, all you can say is that at 95% confidence the defect rate is no higher than about 1%. The conditions: you used a new bit all the way and never ran to the end of its life, so this does not prove that the wear problem is solved. You can say: "So far we have run 300 units with 0 defects. We are still verifying. We will run to the end of the bit's life and give you a conclusion once we have enough units."
+
+## Next step
+
+Finish sections 1 and 2 today and send them to the customer first. For the root cause, write "under investigation, conclusion by date X". Use the [FACA report template](../reference/templates/faca.md).

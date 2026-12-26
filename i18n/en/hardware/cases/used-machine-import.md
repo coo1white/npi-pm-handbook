@@ -1,11 +1,11 @@
 ---
 source: hardware/cases/used-machine-import.md
-source_sha: 1d803a4fcb58
+source_sha: 00bb6493a72a
 ---
 
 # Two old ovens almost keep the whole line at the port
 
-> Tags: line transfer · importing used equipment · comparing the total cost · R1 R7 R18 ([what the R numbers mean](index.md))
+> Tags: line transfer · importing used equipment · comparing the total cost
 
 ## Situation
 
@@ -22,7 +22,7 @@ At the scope meeting on September 21, all 10 machines are marked "move as a whol
 The PM (project manager) asked for only one extra thing at the meeting: **a photo of each machine's nameplate**, instead of the asset list.
 
 - The asset list says the two curing ovens are from 2018. The nameplates say **2016**: the list has the year they were booked, not the year they were made.
-- The PM sends the photos and the five questions to the customs broker, and has a written reply one week later (September 30):
+- The PM sends the photos and the five questions to the customs broker, and has a written reply one week later (September 30). These answers affect the plan:
 
 | Question | The broker's reply | What it means for the plan |
 |---|---|---|
@@ -90,6 +90,10 @@ B costs RMB 23,000 more than C. C is cheaper, but another model means one more c
 - **What we would do differently**: stop the line two weeks earlier, so that shipping does not cross the new year. Building stock started on September 26 already, so the scope meeting would have to be a month earlier.
 - **Do not use the result to prove the decision.** Even if the ship had been on time, B would have been right. What we estimated then was "about 10%, which is above 7%", not "it will be late".
 - **Principle**: when you compare total cost, include what it costs if things go wrong. If you compare only the price of the equipment, the cheapest option often hides its risk in the schedule.
+
+## Next step
+
+Today, take a photo of the nameplate of every machine you want to move, and send the photos to a customs broker. Ask for a written answer to five questions: does it go in as a complete line or as single machines, and under which tariff code; is any machine too old; is an inspection needed, and on which day; is the import permanent or temporary; and who is the importer. For the rest of the preparation, tick off the [line transfer checklist](../reference/checklists/line-transfer.md).
 
 [^cert]: Circular 56/2026/TT-BKHCN of Vietnam's Ministry of Science and Technology, Article 9: for a single used machine made in a G7 country or Korea, a consularly legalized confirmation from the original maker is enough. Without one, or for a machine made anywhere else, a certificate from a designated inspection body is needed. If the certificate is not ready, you can register for the inspection, put the goods into storage, and hand it in within 30 days. Article 11 requires the certificate to say whether the machine was running during the inspection. See the [English translation](https://english.luatvietnam.vn/circular-no-56-2026-tt-bkhcn-dated-september-5-2026-of-the-ministry-of-science-and-technology-providing-for-the-import-of-used-machinery-equipment-446926-doc1.html) and the [full text in Vietnamese](https://thutucxuatnhapkhau.vn/thong-tu-56-2026-tt-bkhcn/) (viewed 2026-12-22).
 [^over]: Article 10 of the same circular: 2 working days to check that the application is complete, 2 to pass it on, 5 for opinions, 3 for the answer. 12 is the sum of these limits. It does not include time for missing documents or for the post (viewed 2026-12-22).

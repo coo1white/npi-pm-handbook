@@ -1,0 +1,13 @@
+id: three_way_match
+label: Three-way match
+en: Three-way match
+zh: 三单匹配
+also_en: [Three-way matching]
+also_zh: [三向匹配, 三方匹配]
+category: supply
+status: common
+source: [ms_match]
+source_zh: [beancount_zh, ms_match_zh]
+def_zh: 付款前核对：发票的价格对采购订单，数量对收货记录
+def_en: Before payment, the invoice price is checked against the purchase order and its quantity against the goods receipt
+added: '2026-12-26'

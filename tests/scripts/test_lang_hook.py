@@ -80,7 +80,7 @@ class Lang(unittest.TestCase):
         root = pathlib.Path(__file__).resolve().parents[2]
         for name in ("mkdocs.yml", "mkdocs.en.yml"):
             self.assertEqual(set(load_config(str(root / name))["hooks"]),
-                             {f"scripts/{x}.py" for x in ("qb/hook", "counts_hook", "seo_hook", "lang_hook", "search_hook")}, name)
+                             {f"scripts/{x}.py" for x in ("qb/hook", "counts_hook", "scenes_hook", "seo_hook", "lang_hook", "search_hook")}, name)
 
     def test_chinese_outside_the_text_is_left_alone(self):
         for html in ('<a title="中文 > 英文" href="#a">x</a>', "<!-- 中文 -->", "<p>Plain English — “quoted”</p>"):

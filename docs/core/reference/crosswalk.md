@@ -32,7 +32,7 @@
 | ECN 四问之三：文件同步 | 相关文件是否一起更新 | 文档、`CHANGELOG` 同步（[实例](https://github.com/coo1white/npi-pm-handbook/blob/main/CHANGELOG.md)） | — |
 | ECN 四问之四：追溯 | 出了问题能不能查到是哪一版 | 提交号和构建号（[冻结发布候选](../../software/how-to/release-and-rollback.md#1)时记下） | — |
 | BOM / AVL（[物料与变更](../../hardware/reference/materials-and-changes.md)） | 用了什么、允许用什么 | 依赖清单 / 允许使用的依赖（[实例](https://github.com/coo1white/npi-pm-handbook/blob/main/requirements.txt)），怎么管见[管住依赖](../../software/how-to/agent-permissions.md#4) | — |
-| 料件 EOL 停产 | 供应方不再支持 | 依赖停止维护 | 实例：本手册用的网站生成器 Material for MkDocs 2027-05-05 停止维护（日期见 [9.8.0 版发布说明的转载](https://newreleases.io/project/pypi/mkdocs-material/release/9.8.0)，9.8.3 安装包自带的说明也是这个日期；背景见[官方公告](https://github.com/squidfunk/mkdocs-material/issues/8523)），[决策记录](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md)里已排了评估迁移 |
+| 料件 EOL 停产 | 供应方不再支持 | 依赖停止维护 | 实例：本手册原来用的网站生成器 Material for MkDocs 2027-05-05 停止维护（日期见 [9.8.0 版发布说明的转载](https://newreleases.io/project/pypi/mkdocs-material/release/9.8.0)，9.8.3 安装包自带的说明也是这个日期；背景见[官方公告](https://github.com/squidfunk/mkdocs-material/issues/8523)），[决策记录](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md)记着 2026-12-26 换成了 Astro |
 | 长交期料（[排项目计划](../how-to/build-schedule.md)） | 不在自己手里、时间长、要提前锁 | 外部审核和外部依赖：应用商店审核、签名证书、第三方接口（[产品定义模板](../../software/reference/product-definition-template.md)第 8 节） | — |
 
 ## 问题与质量

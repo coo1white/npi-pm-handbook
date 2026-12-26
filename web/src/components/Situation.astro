@@ -1,0 +1,9 @@
+---
+// 首页的一种情况：点开先看做什么，再看怎么说、别人怎么踩的坑、能不能练。内容都在 taxonomy.json 的 situations
+import { L, item, off, page, tagOf, type Lang } from '../lib/data';
+const { lang, s, open } = Astro.props as { lang: Lang; s: any; open?: boolean };
+const links = (ids: string[] = []) => ids.filter((id) => !off(id)).map((id) => item(lang, tagOf.get(id)!)).filter(Boolean) as { url: string; t: string }[];
+const parts = [[L(lang, '先做', 'Do first'), links(s.do)], [L(lang, '用英文说', 'Say it in English'), links(s.say)], [L(lang, '别人踩过的坑', 'What went wrong for others'), links(s.case)]] as [string, { url: string; t: string }[]][];
+const scene = s.scene && page(lang, `scenes/${s.scene}.md`)?.url;
+---
+<details name="now" open={open}><summary>{s.t}</summary><dl>{parts.filter(([, l]) => l.length).map(([t, l]) => <div><dt>{t}</dt>{l.map((i) => <dd><a href={i.url}>{i.t}</a></dd>)}</div>)}</dl>{scene && <p><a class="link" href={scene}>{L(lang, '开口练一次', 'Practice it out loud')}</a></p>}</details>

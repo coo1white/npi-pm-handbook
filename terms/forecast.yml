@@ -1,0 +1,11 @@
+id: forecast
+label: Forecast
+en: Forecast
+zh: 预测
+category: supply
+status: official
+source: [iise_f]
+source_zh: [pmbok_cnblogs]
+def_zh: 客户预计以后要多少；不是订单
+def_en: What the customer expects to need in the coming weeks or months; it is not an order
+added: '2026-12-26'

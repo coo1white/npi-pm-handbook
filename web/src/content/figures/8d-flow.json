@@ -1,0 +1,32 @@
+{
+ "id": "8d-flow", "kind": "flowchart", "mark": "general",
+ "columns": [
+  {"title": {"zh": "止血", "en": "Stop the damage"}, "steps": "D0–D3", "nodes": [
+   {"id": "start", "shape": "end", "text": {"zh": "收到投诉", "en": "Complaint"}},
+   {"id": "d0", "name": "D0", "text": {"zh": "准备和应急", "en": "Prepare, respond"}},
+   {"id": "open", "shape": "decision", "text": {"zh": "要开 8D？", "en": "Open an 8D?"}, "no": {"out": "MIL"}},
+   {"id": "d1", "name": "D1", "text": {"zh": "组队", "en": "Team"}},
+   {"id": "d2", "name": "D2", "text": {"zh": "描述问题", "en": "Describe the problem"}},
+   {"id": "d3", "name": "D3", "text": {"zh": "临时围堵", "en": "Contain (ICA)"}}]},
+  {"title": {"zh": "治病", "en": "Remove the cause"}, "steps": "D4–D6", "nodes": [
+   {"id": "d4", "name": "D4", "text": {"zh": "找根因", "en": "Find root causes"}},
+   {"id": "proved", "shape": "decision", "text": {"zh": "原因有证据？", "en": "Cause proved?"}, "no": {"back": "d4"}},
+   {"id": "d5", "name": "D5", "text": {"zh": "选对策，先试", "en": "Choose, then try"}},
+   {"id": "trial", "shape": "decision", "text": {"zh": "试了有效？", "en": "Works in trial?"}, "no": {"back": "d5"}},
+   {"id": "d6", "name": "D6", "text": {"zh": "落地，再证明", "en": "Implement, validate"}},
+   {"id": "live", "shape": "decision", "text": {"zh": "量产里有效？", "en": ["Works in", "production?"]}, "no": {"back": "d4"}}]},
+  {"title": {"zh": "不再犯", "en": "Stop it coming back"}, "steps": "D7–D8", "nodes": [
+   {"id": "d7", "name": "D7", "text": {"zh": "防再发", "en": "Prevent recurrence"}},
+   {"id": "d8", "name": "D8", "text": {"zh": "结案，感谢团队", "en": "Close, thank team"}},
+   {"id": "end", "shape": "end", "text": {"zh": "关闭", "en": "Closed"}}]}
+ ],
+ "lane": {"from": "d3", "to": "d8",
+  "text": {"zh": ["围堵一直开着", "每件都查过再出去"], "en": ["Containment stays on", "every part checked"]},
+  "textPhone": {"zh": ["围堵一直开着", "每件都查过再出去"], "en": ["Containment", "stays on", "", "every part", "checked"]},
+  "until": {"zh": ["撤除条件", "满足了？"], "en": ["Exit criteria", "met?"]},
+  "untilPhone": {"zh": ["撤除条件", "满足了？"], "en": ["Exit", "criteria", "met?"]}},
+ "alt": {
+  "zh": "8D 流程图。止血：收到投诉，D0 准备和应急，判断要不要开 8D；不开就记进问题清单 MIL，要开就走 D1 组队、D2 描述问题、D3 临时围堵。D3 以后分成两路，同时走。一路是治病：D4 找根因，判断原因有没有证据，没有就回到 D4；有证据就走 D5 选对策、先试，试了没效就回到 D5；有效就走 D6 落地、再证明，量产里没效就回到 D4，有效才到 D7。另一路是围堵一直开着，每件都查过再出去，判断撤除条件满足了没有，没满足就继续开着，满足了才能到 D8。最后是不再犯：D7 防再发，D8 结案并感谢团队，关闭。退回的线是灰色，围堵的框和线是蓝色。",
+  "en": "Flowchart of an 8D. Stop the damage: a complaint arrives, D0 prepare and respond, then decide whether to open an 8D. If not, it goes on the issue list (MIL). If yes: D1 team, D2 describe the problem, D3 contain. After D3 the work splits, and both parts run at the same time. One part removes the cause: D4 find root causes, then ask whether the cause is proved, and if not go back to D4. If it is, D5 choose an action and try it, and if it does not work in the trial go back to D5. If it does, D6 implement and validate; if it does not work in production go back to D4, and if it does go on to D7. In the other part the containment stays on and every part is checked. Ask whether the exit criteria are met: if not, the containment stays on; if they are, go on to D8. Last, stop it coming back: D7 prevent recurrence, D8 close, closed. The lines that go back are gray, and the boxes and lines of the containment are blue."
+ }
+}

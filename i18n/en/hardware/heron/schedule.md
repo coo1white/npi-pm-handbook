@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/schedule.md
-source_sha: 68f3d0dec2ad
+source_sha: 3686aa43b30e
 ---
 
 # Heron project schedule
@@ -36,7 +36,7 @@ The dates of all milestones are in section 7 of the [project charter](charter.md
 
 ## 3. Task table
 
-All dates are in 2026. Tasks are planned from Monday to Friday. No tasks are planned on these days: Spring Festival shutdown February 14 to February 24, Qingming April 6, Labor Day May 1 to May 5. On June 19, the Dragon Boat Festival, the factory works overtime and the G4 review goes ahead.
+**These three tables show Rev A, the baseline.** The dates after the DVT exit were replanned on May 22, see section 7. All dates are in 2026. Tasks are planned from Monday to Friday. No tasks are planned on these days: Spring Festival shutdown February 14 to February 24, Qingming April 6, Labor Day May 1 to May 5. On June 19, the Dragon Boat Festival, the factory works overtime and the G4 review goes ahead.
 
 Float is how many working days a task can be late without affecting what comes next. A float of 0 means the task is on the critical path. IDs starting with L under "Depends on" are the long-lead parts in section 6.
 

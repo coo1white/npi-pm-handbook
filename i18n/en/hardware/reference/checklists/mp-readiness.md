@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/checklists/mp-readiness.md
-source_sha: 2f203eb00ff4
+source_sha: 851873ea3523
 ---
 
 # Mass-production readiness checklist
@@ -52,3 +52,12 @@ Each item needs evidence: a report, a record or a signature. "Somebody said so" 
 
 - [ ] On-site / remote support plan confirmed in writing: who, until when, and who to call at night
 - [ ] After-sales response time written in the contract or an email: how soon you reply, and how soon someone is on site
+
+!!! note "What has a source, and what is this handbook's advice"
+    - With a source: **which areas to check**. The US Department of Defense's manufacturing readiness levels (MRL) also look at process capability, quality management, manufacturing personnel, facilities and materials[^mrl]. A production readiness review (PRR) also looks at tooling and test equipment, personnel development and certification, process documents, suppliers and inventory[^prr]. **Testing safety devices again**: one light curtain maker's checklist asks for a test at every power-up, shift change, and tooling or machine change[^safe]. For mechanical power presses, the UK asks for a test within the first 4 hours of every working period, and after setting or adjusting the tools when a guard was disturbed[^hse].
+    - This handbook's advice: the individual items, going through the list twice, the top 5 stop causes, and at least two people for each key skill. The items are not copied from a standard. If the customer has their own checklist, use it.
+
+[^mrl]: [US GAO report GAO-10-439](https://www.gao.gov/new.items/d10439.pdf), table 2: the threads of manufacturing readiness. They were made for defense purchasing; we borrow only the categories.
+[^prr]: [AcqNotes: Production Readiness Review](https://acqnotes.com/acqNote/production-readiness-review), a website that explains defense purchasing, not an official text.
+[^safe]: [Daily checkout procedure for the Banner S4B light curtain (on Turck's website)](https://www.turck.de/attachment/S4B_Daily_Checkout_230288_gb.pdf). Follow the manual of the light curtain you use.
+[^hse]: [UK HSE, INDG316](https://www.hse.gov.uk/pubns/indg316.pdf). It covers mechanical power presses and press brakes, not hydraulic presses.

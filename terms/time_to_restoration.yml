@@ -1,0 +1,10 @@
+id: time_to_restoration
+label: Time to restoration
+en: Time to restoration
+zh: 恢复时间
+category: line
+status: official
+source: [iev_ttr]
+def_zh: 从故障发生到恢复正常的时间；不是从来电算起
+def_en: The time from the failure until the item works again; it does not start at the call
+added: '2026-12-26'

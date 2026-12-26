@@ -217,6 +217,8 @@ GR&R 只看**重复测、换人测时数字散不散**。整体偏了一截，�
 | DOE（实验设计） | 多个因素可能有交互，用较少的实验找出关键因素，见 [2×2 算例](worked-examples.md#doe-2x2) |
 | 8D | 客诉或重大问题的完整处理流程，见 [写一份 FACA 报告](../../core/how-to/write-faca.md) |
 
+帕累托图和鱼骨图也在[质量七大工具](../../core/reference/glossary.md#seven_basic_quality_tools)里：经典的清单有分层（层别法），较新的清单多半换成流程图。[^seven]
+
 ### 什么时候不该用 { #when-not }
 
 - **5 Whys：几个原因同时起作用时，别只用它。** 它一次只追一条线，换一组人问，答案可能就不同。[^why] 先用鱼骨图把可能原因列全，再对每条有证据的线各问一遍。每个「为什么」都要有数据或实物，追到「员工粗心」就停，等于没追完。
@@ -248,6 +250,7 @@ GR&R 只看**重复测、换人测时数字散不散**。整体偏了一截，�
 [^first-board]: 新产品和各种变更后要做，见 [Venture](https://www.venture-mfg.com/first-article-inspection-in-electronics-manufacturing/)；换线后查第一块板，见 [I-Connect007](https://iconnect007.com/article/43481/spend-less-time-at-first-board-inspection/43484/smt)。
 [^limit]: 两种样品的区别、有效期和复核，见 [PCBSync: Golden Sample](https://pcbsync.com/golden-sample-electronics/)；双方签认、至少每年更新，见 [IPQC 的说明](https://www.ipqcco.com/blog/what-is-limit-sample-thorough-explanation-of-necessity-creation-method-and-operation-points)。
 [^trace]: 校准和计量溯源的定义，见 [NIST 的说明](https://www.nist.gov/metrology/metrological-traceability-frequently-asked-questions-and-nist-policy)。
+[^seven]: [ASQ：Seven Basic Quality Tools](https://asq.org/quality-resources/seven-basic-quality-tools)。
 [^why]: [The problem with '5 whys'（BMJ Quality & Safety, 2016）](https://qualitysafety.bmj.com/content/early/2016/09/02/bmjqs-2016-005849.full)
 [^doe]: NIST 手册的提醒是先检查量具、留意实验中的过程漂移，见 [What are the steps of DOE?](https://itl.nist.gov/div898/handbook/pri/section1/pri13.htm)
 [^z14]: 和美军标的关系见 [ASTM 文章](https://www.astm.org/news/preservation-of-the-military-standards-for-acceptance-sampling)；连续批和转移规则见 [ASQ 商店的 Z1.4 页](https://asq.org/quality-press/display-item?item=T1164)；算例的查表结果（字码 K、125 件、收 2 退 3）见 [AQL Chart](https://aqlchart.com/)，正式检验以合同写明的标准原表为准。

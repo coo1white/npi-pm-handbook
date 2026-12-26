@@ -1,5 +1,5 @@
 /* 流程图、状态图、甘特图：用本站自带的 mermaid 11.17.2（MIT，vendor/mermaid/），不连 unpkg。
-   只有带图的页引用本文件（见 overrides/main.html）。
+   只有旧网站带图的页引用本文件（见 overrides/main.html）；线上的网站用 web/static/mermaid-diagrams.js。
    Material 主题发现全局已有 mermaid 就不再去 unpkg 下载，所以这里先放一个同名的薄壳：
    主题要画图时才加载真正的 mermaid，并且只加载这一种图用到的文件，不拖慢页面其他功能。
    加载失败或没有 JS 时，页面上保留图的文字源码。 */

@@ -1,0 +1,18 @@
+{
+ "id": "three-papers", "kind": "papers", "mark": "general",
+ "papers": [
+  {"title": {"zh": "采购订单", "en": "Purchase order"}, "text": {"zh": "当初说好的", "en": "what was agreed"}},
+  {"title": {"zh": "收货记录", "en": "Goods receipt"}, "text": {"zh": "实际到的", "en": "what arrived"}},
+  {"title": {"zh": "发票", "en": "Invoice"}, "text": {"zh": "我们要收的", "en": "what we ask for"}}],
+ "rows": [
+  {"cells": [{"zh": "订单号", "en": "Order number"}, {"zh": "订单号", "en": "Order number"}, {"zh": "订单号", "en": "Order number"}], "same": [0, 1, 2]},
+  {"cells": [{"zh": "料号", "en": "Part number"}, {"zh": "料号", "en": "Part number"}, {"zh": "料号", "en": "Part number"}], "same": [0, 1, 2]},
+  {"cells": [{"zh": "价格", "en": "Price"}, "", {"zh": "价格", "en": "Price"}], "same": [0, 2]},
+  {"cells": [{"zh": "订了多少", "en": "Quantity ordered"}, {"zh": "收到多少", "en": "Quantity received"}, {"zh": "数量", "en": "Quantity"}], "same": [1, 2]}],
+ "ends": [
+  {"when": {"zh": "都对得上", "en": "All lines match"}, "then": {"zh": "付款", "en": "Paid"}},
+  {"when": {"zh": "有一处对不上", "en": "One doesn’t match"}, "then": {"zh": "停在这里，等那张单子改对", "en": "Stopped until that paper is corrected"}}],
+ "alt": {
+  "zh": "三张单子并排：采购订单，当初说好的；收货记录，实际到的；发票，我们要收的。有线连着的要一样：订单号，三张都一样；料号，三张都一样；价格，发票和采购订单一样，收货记录上通常不写；数量，发票和收货记录一样。都对得上：付款。有一处对不上：停在这里，等那张单子改对。",
+  "en": "Three papers side by side: purchase order, what was agreed; goods receipt, what arrived; invoice, what we ask for. Entries joined by a line must be the same. Order number: the same on all three. Part number: the same on all three. Price: the invoice and the purchase order; the receipt usually doesn’t show it. Quantity: the invoice and the goods receipt. All lines match: paid. One doesn’t match: stopped until that paper is corrected."}
+}
