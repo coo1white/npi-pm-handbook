@@ -39,6 +39,8 @@ const MANY = 9, FIRST = 4;
     只认这一种说法，别的表照旧；表头换了说法，check/pages.test.mjs 会说 */
 const DECIDES = /^(你|我|别人|客户|领导|对方).{0,3}(定|决定|建议|批准|拍板)$|^(You|Someone else|Others|The customer|(Your )?[Mm]anagement) (can )?(decide|recommend|suggest|propose|approve)s?$/;
 export const sideBySide = (head: string[]) => head.length > 2 && head.every((h) => DECIDES.test(h));
+/** 时间线都是示意，长短不照比例画。图下面那句话没说，就替它补上 */
+const SCALE = /比例|to scale/i;
 export type Out = { html: string; lead: string; steps: { id: string; t: string }[]; judge: null | { opts: string[]; pick: number }; modes: { own: string; head: string }[] };
 export function enhance(html: string, lang: Lang, isCase: boolean, agreed: string[] = []): Out {
   const modes: Out['modes'] = [];
@@ -66,7 +68,7 @@ export function enhance(html: string, lang: Lang, isCase: boolean, agreed: strin
   // 一页报告不编图号：它是页里的字。链到的那一节不在，就停下来，不留一条点了没反应的链接
   $('[data-figure]').filter((_, e) => isPage($(e).attr('data-figure')!)).each((_, e) => { const name = $(e).attr('data-figure')!, note = ($(e).children('p').first().html() ?? $(e).html() ?? '').trim(), h = drawn(lang, name); for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) if (!$('[id]').toArray().some((x: any) => x.attribs.id === id)) throw new Error(`${name}（${lang}）链到 #${id}，这一页没有这一节`); $(e).replaceWith(h + (note ? `<p class="path-note">${note}</p>` : '')); });
   let count = 0; // 折起来的（通用画法、流程图）不编号，正文里看得到的图才排 1、2、3
-  $('[data-figure]').each((_, e) => { const i = $(e).closest('details').length ? 0 : ++count, name = $(e).attr('data-figure')!, how = $(e).children('ul').first().addClass('how'), cap = $(e).children('p').first().html() ?? $(e).html()!.trim(); how.children('li').each((_, li) => { const b = $(li).children('strong').first(), after = b[0]?.next as any; const c = after?.type === 'text' && after.data.match(/^[：:]\s*/); if (c) { after.data = after.data.slice(c[0].length); b.append(`<span class="unseen">${c[0]}</span>`); } });
+  $('[data-figure]').each((_, e) => { const i = $(e).closest('details').length ? 0 : ++count, name = $(e).attr('data-figure')!, how = $(e).children('ul').first().addClass('how'), note = $(e).children('p').first().html() ?? $(e).html()!.trim(), cap = kindOf(name) === 'timeline' && !SCALE.test(note) ? note + (lang === 'zh' ? '长短不按比例。' : ' Not to scale.') : note; how.children('li').each((_, li) => { const b = $(li).children('strong').first(), after = b[0]?.next as any; const c = after?.type === 'text' && after.data.match(/^[：:]\s*/); if (c) { after.data = after.data.slice(c[0].length); b.append(`<span class="unseen">${c[0]}</span>`); } });
     $(e).replaceWith(`<figure class="fig${how.length ? ' method' : ''}" ${i ? `id="fig-${i}" ` : ''} data-kind="${kindOf(name)}">${how.length ? `<div class="pair">${drawn(lang, name)}${$.html(how)}</div>` : drawn(lang, name)}<figcaption>${i ? `<b>${lang === 'zh' ? '图' : 'Figure'} ${i}</b>` : ''}${cap}</figcaption></figure>`); });
   // 第一张图（或流程图）在第一节之前，又没有一页报告，就是这一页的主图：放在「结果」那一句下面，不放在它上面
   const lead = $.root().children('.path').length ? $([] as any[]) : $.root().children('.fig, pre.mermaid').first();

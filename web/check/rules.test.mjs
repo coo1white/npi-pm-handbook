@@ -30,6 +30,19 @@ test('手机上单独站着的链接都有 40 高：名字、页脚、术语索�
   const block = [...css.matchAll(/@media screen and \(max-width:\s*767px\)\s*\{((?:[^{}]*\{[^{}]*\})*)/g)].map((m) => m[1]).join(''), high = [...block.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , b]) => /min-height:\s*40px/.test(b) && /inline-flex/.test(b)).flatMap(([, s]) => s.split(',').map((x) => x.trim()));
   for (const [url, sel] of [['/terms/', 'main .meta a'], ['/en/terms/', 'main .meta a'], ['/en/terms/', '.logo'], ['/en/terms/', 'footer .links a']]) { const l = [...new JSDOM(read(url)).window.document.querySelectorAll(sel)]; assert.ok(l.length, `${url} ${sel}`); for (const e of l) assert.ok(high.some((s) => e.matches(s)), `${url} ${sel}`); }
 });
+test('间距只用表里那几档；让开前面的号可以，只准在左右', () => {
+  const off = (x) => found(() => checkCss(`.a { ${x} }`, '试')).length > 0; for (const x of ['margin-top: 28px', 'padding: 36px 16px', 'gap: 40px', 'padding: 72px', 'margin: 0 0 56px', 'padding: 0 0 0 60px', 'padding-top: calc(100vh - 6px)', 'margin-top: -28px', 'padding: 3px 6px']) assert.ok(off(x), x);
+  for (const x of ['margin-top: 24px', 'padding: 12px 20px 12px 56px', 'padding-left: 100px', 'margin: 0 calc(50% - 480px)', 'padding: 64px max(48px, calc((100vw - var(--content)) / 2)) 48px', 'margin: 0 -1px -1px 0', 'padding: 2px 0', 'gap: 8px 32px !important']) assert.ok(!off(x), x);
+});
+test('标题的蓝字：只有一个词的，整个是蓝的', () => {
+  for (const [u, em] of [['/toolbox/', '工具箱'], ['/en/toolbox/', 'Toolbox']]) assert.match(read(u), new RegExp(`<h1><em>${em}</em></h1>`), u);
+});
+test('时间线都不按比例，图下面都写明', () => {
+  for (const u of ['hardware/how-to/plan-materials/', 'hardware/how-to/delivery-plan/', 'hardware/how-to/line-down-response/']) for (const l of ['', 'en/']) { assert.equal((read('/' + l + u).match(/data-kind="timeline"[^]*?<figcaption>[^]*?<\/figcaption>/)[0].match(/比例|to scale/gi) || []).length, 1, l + u); assert.deepEqual(page(l + u, (h) => h.replace(/(按|照)?比例|to scale/gi, '')), ['a timeline says that it is not to scale'], l + u); }
+});
+test('正文、做题都是同一栏宽，字号的行高手机上也不另写', () => {
+  assert.match(css, /\.qz-run\{[^}]*max-width:calc\(var\(--measure\) \+ 96px\)/); for (const [, s, b] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (/\.hero h1|\.qz-big/.test(s) && /line-height/.test(b)) assert.match(b, /line-height:\s*1\.15/, s);
+});
 test('浏览器自带样子的勾选框、单选、下拉', () => {
   for (const x of ['<label><input type="checkbox"> 甲</label>', '<label><input type="radio"> 甲</label>', '<select><option>甲</option></select>']) assert.deepEqual(screen(x), ['no bare browser controls'], x);
   assert.deepEqual(screen('<label class="qz-pick"><input type="checkbox"><span>甲</span></label><div class="marks"><label><input type="checkbox">乙</label></div>'), []);

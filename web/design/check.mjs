@@ -22,6 +22,12 @@ for (const k of ['light', 'dark']) {
 const size = (n, k) => parseFloat(R.type.find((t) => t.name === n)[k]);
 for (const k of ['computer', 'phone']) { const [a, b, c, d] = ['title', 'section', 'heading', 'body'].map((n) => size(n, k)); if (!(a / b >= 1.2 && b / c >= 1.2 && c / d >= 1.1)) fail('heading steps', 'RULES.md', `${k}: ${a}, ${b}, ${c}, ${d}`); }
 
+// 间距只用 RULES.md 第 4 节那几档。左右另外准这几个：字要让开前面的号、标签、色块、按钮，让出的宽是那几样加起来（右边写着怎么加）；1px、2px 是压住边、挪正一点
+const STEPS = new Set([0, 1, 2, ...R.text.match(/Use these steps: ([\d, ]+)\./)[1].split(', ').map(Number)]), ASIDE = { 28: '8 + 20', 52: '20 + 20 + 12', 56: '20 + 24 + 12', 100: '92 + 8', 112: '92 + 20', 160: 'the copy button' };
+const sides = (v) => { const out = ['']; let d = 0; for (const c of v) { d += c === '(' ? 1 : c === ')' ? -1 : 0; if (c === ' ' && !d) out.push(''); else out[out.length - 1] += c; } return out; };
+/** 一条间距里不在档上的数。居中用的 calc(50% - …) 不算 */
+export const offGrid = (p, v) => { const l = sides(v.replace(/\s*!important/, '')), beside = (i) => /-(left|right)$/.test(p) || (/^(padding|margin)$/.test(p) && l.length > 1 && i % 2 === 1); return l.flatMap((x, i) => (/50%/.test(x) ? [] : [...x.matchAll(/(\d*\.?\d+)px/g)].map((m) => +m[1]).filter((n) => !STEPS.has(n) && !(beside(i) && ASIDE[n])))); };
+
 // 2. 样式表：只用表里的颜色、字号、字重、圆角
 export function checkCss(text, where) {
   const t = text.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -34,7 +40,7 @@ export function checkCss(text, where) {
       if (!root && /\b(white|black|red|blue|green|gray|grey|yellow|orange)\b/.test(v) && !/font/.test(p)) fail('colour', at, `${p}: ${v}`);
       // 正文的标题只能用那两档，谁也不能单独改小
       if (/(\.doc h[23]|\.scene h2)(,|$)/.test(sel) && /^font(-size)?$/.test(p) && !/var\(--size-(section|heading)\)|inherit/.test(v)) fail('heading steps', at, `${p}: ${v}`);
-      if (/^(padding|margin|gap|row-gap|column-gap)(-\w+)?$/.test(p) && !/\.dense/.test(sel)) for (const n of v.match(/(?<![\w.(-])\d+(?=px)/g) || []) if (+n > 3 && n % 4) fail('4px steps', at, `${p}: ${v}`);
+      if (/^(padding|margin|gap|row-gap|column-gap)(-\w+)?$/.test(p) && offGrid(p, v).length) fail('4px steps', at, `${p}: ${v}`);
       if (/\.admonition/.test(sel) && !/\.danger/.test(sel) && /--bad\b/.test(v)) fail('only a real danger is red', at, `${p}: ${v}`);
       if (/gradient\(/.test(v)) fail('no gradients', at, v.slice(0, 60));
       if (p === 'box-shadow' && !/^(none|var\(--shadow-(tab|float|lift)\)|inset 0 0 0 1px var\()/.test(v)) fail('shadow', at, v);
@@ -100,6 +106,7 @@ export function checkPage(h, where, url = where, marks = new Set()) {
   // 查不出的（颜色有没有说清、箭头说的是不是「下一步」）要人看
   for (const [fig] of body.matchAll(/<figure class="fig[\s\S]*?<\/figure>/g)) { const kind = (fig.match(/data-kind="([^"]+)"/) || [])[1], most = Object.hasOwn(ARROWS, kind) ? ARROWS[kind] : 0;
     for (const [svg] of fig.matchAll(/<svg[\s\S]*?<\/svg>/g)) { const n = (svg.match(/class="[^"]*\barrow\b[^"]*"/g) || []).length; if (n > most) fail('an arrow means "comes next"', where, `${kind || 'a figure without a kind'}: ${n} arrows, at most ${most}`); }
+    if (kind === 'timeline' && !/比例|to scale/i.test((fig.match(/<figcaption>[\s\S]*<\/figcaption>/) || [''])[0])) fail('a timeline says that it is not to scale', where, 'the caption does not say it');
     if (/stroke-dasharray/.test(fig) && !/虚线|dashed/i.test((fig.match(/<figcaption>[\s\S]*<\/figcaption>/) || [''])[0])) fail('a dashed line says what it means', where, `${kind}: the caption does not say it`); }
   for (const m of body.matchAll(/<b class="(no [^"]+)"/g)) { fail('numbers have one look', where, `class="${m[1]}"`); break; }
   const main1 = body.search(/<figure class="fig[ "]|<div class="path[ "]/); if (main1 >= 0 && (body.slice(0, main1).match(/<h2[\s>]/g) || []).length > 1) fail('one main structure', where, 'the first figure comes after the second heading');

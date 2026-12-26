@@ -82,6 +82,8 @@ Centred text breaks into lines of about the same length. Text that reads from th
 
 Everything sits on a 4px grid. Use these steps: 4, 8, 12, 16, 20, 24, 32, 48, 64, 96.
 
+Two things are not steps. An indent that puts words behind a mark, a label or a block is the sum of what stands there: 56px is 20 + 24 + 12. And 2px moves a mark or a ground inside a line of text to where the eye expects it.
+
 | Name | Computer | Phone | Use it for |
 |---|---|---|---|
 | gutter | 28px | 16px | Left and right edge of a page |
@@ -89,7 +91,7 @@ Everything sits on a 4px grid. Use these steps: 4, 8, 12, 16, 20, 24, 32, 48, 64
 | above-section | 64px | 64px | Above a second-level heading |
 | above-heading | 48px | 48px | Above a third-level heading: a new step announces itself |
 | above-point | 32px | 32px | Above a fourth-level heading, and around a figure or an excerpt |
-| card-pad | 24px | 20px | Inside a card |
+| card-pad | 24px | 20px | Inside a box that holds controls: the filter, the box to record in |
 | card-gap | 16px | 12px | Between cards |
 
 | Name | Value | Use it for |
@@ -157,7 +159,7 @@ Each kind of thing has one look on every page, so the reader learns it once.
 | Main button | Filled blue, corner 8, 15px/500, 44px high. One on a screen |
 | Second button | 1px ink border, same shape |
 | Text link | Ink text with a 2px blue line under it |
-| Card | White, thin border, corner 14, title 17px/500, one line in muted 15px |
+| Card | White, thin border, corner 14, 16px above and below, 20px at the sides, title 17px/500, one line in muted 15px |
 | Card that leads to a page | The same; under the mouse the border turns blue |
 | Menu row | 15px, corner 8. A chapter is muted, a page you can open is ink. The row you are on: tint behind, blue text |
 | Contents list | A thin line on the left. The part you are reading: blue line, blue text |
@@ -168,7 +170,7 @@ Each kind of thing has one look on every page, so the reader learns it once.
 | Label in the text | "Published sources:", "Handbook advice:" at the start of a paragraph: 500, `muted`. A label that comes back in every section never looks like a heading |
 | Excerpt | Words to put in a report. Folded at the end of its step; the line says "In the report" and which step. Open: the text in `body`, 24px in from the left |
 | Note | No box: a thin line above and below, 15px `muted`, the title in ink. A `warning` looks the same: its title says what to watch. Only a real `danger` gets a box, with a red border: someone gets hurt, a law or a contract is broken, or data is lost |
-| Folded part | One 15px/500 line: the words on the left, a plus sign at the right end, a minus sign when it is open. A thin line above and below. The same on every page. Inside, the distances are the same as outside. Never a fold inside a fold |
+| Folded part | One 15px/500 line: the words on the left, a plus sign at the right end, a minus sign when it is open. A thin line above and below. The same on every page, with two exceptions in size only: a situation on the home page is 17px, because that line is what people came to read, and the line that holds pages that are not ready is 400 and `muted`, because nothing in it opens. Inside, the distances are the same as outside. Never a fold inside a fold |
 | Footnote | 15px `muted`, links with a 1px line. The way back is the word "Back", not an arrow |
 | Quote | A 2px line on the left, normal text colour |
 | One page report | One row for each step, a thin line between rows, at least 52px high. A 32px circle with the code, circles joined by a thin line; the name 600; what runs beside is a block on the tint at the right, 92px wide |
@@ -351,7 +353,7 @@ How to draw the others. Each one is drawn from left to right on a computer, and 
 
 - **Flowchart**: a box is a step, and its words start with a verb. A diamond is a decision: one short question, with "Yes" and "No" on its two ways out. The way that goes well runs straight on. A way back uses `quiet`, ends at the step to do again, and the caption says why.
 - **Loop or chain**: 3 to 7 boxes in their order. An arrow between two boxes says "comes next". A blue line back in a loop is the way back, and its reason stands on it, such as "this payment buys the next materials". Nothing else goes back.
-- **Timeline**: one line for the time. A point is something that happens, with its date and its name. A zone is a time with a name, such as "frozen". A span is how long something takes, with its length in words. All three sit on the same line. When the distances are not to scale, the caption says so.
+- **Timeline**: one line for the time. A point is something that happens, with its date and its name. A zone is a time with a name, such as "frozen". A span is how long something takes, with its length in words. All three sit on the same line. The distances are not to scale, and the caption says so. The build adds that sentence when the page doesn't have it.
 - **Bars with named parts**: 2 to 4 bars on one base line, at one scale. Every part has its name, and its number when there is one: inside the part from 24px high, beside it when it is lower. The limit is one line across all bars, with its name at the end. Blue is the one part that the caption names. One bar alone shows what a price is made of, with the owner beside each part.
 - **Boxes side by side**: 2 to 4 boxes of the same size, with the same points in the same order. No arrow between them. One line or one result below holds them together, and says how in words.
 - **Papers that must match**: 3 papers side by side, one row for each entry. A blue line without an arrow joins the entries that must be the same. Below them, in words: what happens when all of them match, and when one doesn't.
