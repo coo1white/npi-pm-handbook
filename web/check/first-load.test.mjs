@@ -32,10 +32,10 @@ for (const [lang, [u, list]] of Object.entries(FIRST)) test(`搜索（标题加�
   if (lang === 'zh') { const from = process.cpuUsage(); type(a, '客户说这周的良率又掉了而且产线停了两次我们要在周五之前给出临时对策'.repeat(3)); await until('很长的一句话', () => a.$('#sres a')); const ms = Math.round(process.cpuUsage(from).user / 1000); assert.ok(ms < 3000, `算了 ${ms} 毫秒`); /* 算的是这次搜索自己用掉的时间，不是钟上的：几项检查一起跑、机器忙的时候也准 */ }
   a.close(); await p.destroy?.();
 });
-// 打一个术语，第一条是讲它的页（术语表、速查、怎么做、为什么、检查表）或者拿来用的，不是虚构项目、案例、练习。看的是全部术语，隔几个抽一个；不为哪个词开例外
+// 打一个术语，第一条是讲它的页（术语表、速查、怎么做、为什么、检查表）或者拿来用的，不是虚构项目、案例、练习。看的是全部术语，隔几个抽一个，「项目经理」每次都查（首页有一个情况带着这个词，通到虚构项目）；不为哪个词开例外
 for (const lang of ['zh', 'en']) test(`搜一个术语，第一条不是编出来的例子：${lang}`, async () => {
   const p = await engine(lang), a = await open(lang === 'zh' ? '/zh/' : '/', { ...NEWCOMER, before: (w) => { w.pagefindStub = { init: async () => {}, search: (q) => p.search(q) }; } }); a.$('[data-search]').click(); type(a, 'x'); await until('目录', () => !/loading|加载/.test(a.$('#sres').textContent));
-  const made = new Set(STATES.filter((x) => /^beside:(heron|falcon)$/.test(x.tag.chapter) || ['案例', '练习'].includes(x.tag.kind)).map((x) => x.url)), all = data('terms').filter((t) => t.cat !== '软件'), some = all.filter((_, i) => i % 9 === 0).flatMap((t) => [t.ab, t[lang]].filter(Boolean)), bad = []; assert.ok(made.size > 30 && some.length > 40);
+  const made = new Set(STATES.filter((x) => /^beside:(heron|falcon)$/.test(x.tag.chapter) || ['案例', '练习'].includes(x.tag.kind)).map((x) => x.url)), all = data('terms').filter((t) => t.cat !== '软件'), some = all.filter((t, i) => i % 9 === 0 || t.id === 'project_manager').flatMap((t) => [t.ab, t[lang]].filter(Boolean)), bad = []; assert.ok(made.size > 30 && some.length > 40);
   for (const q of some) { type(a, q); const t = await until(`搜「${q}」`, () => a.$('#sres a')); if (made.has(new URL(t.href).pathname)) bad.push(`${q}：${t.href}`); } await wait(200); assert.deepEqual(bad, []); a.close(); await p.destroy?.();
 });
 // 和页面上的规矩一样：前 16 条里要有这个词，或者去掉词尾以后的那一截（forecasting、forecast 算一个词）。留 1% 的余地：索引先按词根找，separators 会先给一堆 separate

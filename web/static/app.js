@@ -58,11 +58,13 @@
     if (!v) { res.innerHTML = ''; return; }
     if (!idx) { msg(bad ? (zh ? '搜索没加载出来。检查一下网络，关掉再打开就会重试。' : "Search couldn't load. Check your connection, then close this and open it again.") : (zh ? '搜索正在加载……' : 'Search is loading…')); return; }
     const A = [], B = [], S = [], G = [], E = [], key = v.replace(/[\s-]+/g, ''), seen = new Set(), once = (u) => !seen.has(u) && seen.add(u); // 一个网址只出现一次，留最前面、最对得上的那一条
-    for (const p of idx.filter((p) => p.a)) if (has(p.t, w) || v.includes(fold(p.t))) { if (S.length < 5 && once(p.u)) S.push(row(p.u, p.t, p.k, w, esc(p.p))); }
     // 打的正好是一个术语：给它在术语表里的那一条。标题里就有这个词、又是讲它的页排在术语前面；只是用到它的（模板、英语情境）排在后面，虚构项目和案例（r 是 2）再后面，单独一栏
     // 中文只打了前几个字（首件 → 首件检验）也给，放在标题和小标题后面
     const book = idx.find((p) => p.g), exact = book && book.w.find((x) => x.includes(key, 2) || (/[a-z]s$/.test(key) && x.includes(key.slice(0, -1), 2)));
     const term = exact || (book && /^[\u4e00-\u9fff]{2,}$/.test(key) && book.w.filter((x) => x.slice(2).some((n) => n.startsWith(key))).sort((x, y) => x[1].length - y[1].length)[0]);
+    // 首页的情况最先给。例外：打的正好是一个术语，那个情况又通到虚构项目（项目经理 → Falcon 线的教程），就放到最后的例子里，先看讲它的页
+    const tale = new Set(idx.filter((p) => p.r > 1).map((p) => p.u));
+    for (const p of idx.filter((p) => p.a)) if (has(p.t, w) || v.includes(fold(p.t))) { const to = exact && tale.has(p.u) ? E : S; if (to.length < 5 && once(p.u)) to.push(row(p.u, p.t, p.k, w, esc(p.p))); }
     for (const p of idx.filter((p) => !p.a && !p.g && !seen.has(p.u))) {
       if (has(p.t, w)) { const to = p.r > 1 ? E : A; if (to.length < 8 && once(p.u)) to.push(row(p.u, p.t, p.k, w)); if (to === A && !p.r) A.told = 1; }
       else { const h = p.h.find((x) => has(p.t + ' ' + x[1], w)), to = p.r > 1 ? E : B; if (h && to.length < 8 && once(p.u)) to.push(row(p.u + '#' + h[0], h[1], p.k, w, esc(p.t))); }
