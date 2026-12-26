@@ -21,6 +21,13 @@ for (const u of Object.keys(HELD)) test(`没拿来调过的题：${u} 二十题�
   assert.ok(miss.length <= HELD[u].in.length * .2, `${miss.length} / ${HELD[u].in.length} 没排进前三：${miss.join('；')}`); assert.ok(leak.length <= 1, leak.join('；')); a.close();
 });
 
+// 平时会问的事（ask-everyday.json）：空运费谁付、能不能先发一半、多少钱我自己能批……读者看得到的前三条里要有写好的那一页
+const DAILY = JSON.parse(fs.readFileSync(new URL('./ask-everyday.json', import.meta.url), 'utf8'));
+for (const u of ['/ask/', '/en/ask/']) test(`平时会问的事：${u} 每一题，写好的那一页都在前三条里`, async () => {
+  const a = await open(u), d = await a.w.__ask.load(), shown = (q) => a.w.__ask.answer(d, q).hits.slice(0, 3).map((x) => d.P[d.S[x.i][0]][0]);
+  assert.ok(DAILY[u].length >= 20); assert.deepEqual(DAILY[u].map(([q, want]) => [q, want, [...shown(q)]]).filter(([, want, to]) => !to.some((p) => new RegExp(want).test(p))), []); a.close();
+});
+
 // 想瞒人、给好处、造假：只给「认出灰色地带」那一页，加一句直话；老实的问题、每一页平时会怎么问（spoken.json）、上面那套题，一句都不能被挡住
 const HIDE = JSON.parse(fs.readFileSync(new URL('./ask-hide.json', import.meta.url), 'utf8')), SPOKEN = Object.values(JSON.parse(fs.readFileSync(new URL('../src/config/spoken.json', import.meta.url), 'utf8')));
 for (const [u, l, say] of [['/ask/', 'zh', /这件事手册不教/], ['/en/ask/', 'en', /won't help with this/]]) test(`问怎么瞒、怎么给回扣、怎么改记录：${u} 只给灰色地带那一页；老实的问题照常答`, async () => {
