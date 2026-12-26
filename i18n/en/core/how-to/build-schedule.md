@@ -1,6 +1,6 @@
 ---
 source: core/how-to/build-schedule.md
-source_sha: 69a0c7759502
+source_sha: 2d5e2bb1b084
 ---
 
 # Build a project schedule
@@ -11,12 +11,12 @@ source_sha: 69a0c7759502
 
 1. **Write down the customer's fixed dates first.** Assume that the customer's build dates (when a trial batch is made) and mass-production date cannot move. From there, list the steps in reverse order: mass production, trial run, SAT (site acceptance test), shipping, FAT (factory acceptance test), debug, assembly, all materials in, purchase orders placed, DR (design review).
 2. **Build the WBS (Work Breakdown Structure).** Break the work down by phase → station → task, until each task is something "one person can finish within one week, and you can tell whether it is done".
-3. **Estimate durations, then plan forward once and backward once to find the critical path.** Mark the tasks that must come before each task. Planning forward from the start date gives the **earliest** day each task can start. Planning backward from the fixed date gives the **latest** day it must start. Latest minus earliest is the float (also called slack). The chain with the least float (usually 0) that runs from start to end is the critical path. **The PM (project manager) puts most of their attention on this chain.** For equipment projects it is often: long-lead parts (parts with a long delivery time) → assembly → debug → FAT. But work it out for every project; see the example below. If the forward plan ends later than the fixed date (negative float), the schedule does not work: shorten it first, or talk to the customer.
+3. **Estimate durations, then plan forward once and backward once to find the critical path.** Give each task one owner. The owner or the supplier estimates how long it takes, not the PM (project manager). Mark the tasks that must come before each task. Planning forward from the start date gives the **earliest** day each task can start. Planning backward from the fixed date gives the **latest** day it must start. Latest minus earliest is the float (also called slack). The chain with the least float (usually 0) that runs from start to end is the critical path. **The PM puts most of their attention on this chain.** For equipment projects it is often: long-lead parts (parts with a long delivery time) → assembly → debug → FAT. But work it out for every project; see the example below. If the forward plan ends later than the fixed date (negative float), the schedule does not work: shorten it first, or talk to the customer.
 4. **Add buffer.** Estimate each duration as the number of days the task normally takes. Do not spread spare time across every task. To see how much you can add, first plan forward with no buffer: the days left before the fixed date are the most you have. Put them in and calculate again. Buffer goes in two kinds of places only:
     - **At the end of the critical path**, right before a date you have promised to the customer, to protect that date.
     - **Where a side chain joins the critical path** (a feeding buffer), so that a late side chain does not hold up the main chain.
 5. **Set milestones.** Report only milestones to the customer (6–10 of them, such as DR, long-lead parts ordered, all materials in, FAT, shipment, SAT, trial run start, mass production). Inside the team, track individual tasks.
-6. **Set a baseline.** After the customer confirms the schedule, save a version as the baseline. After that, compare the actuals against the baseline every week.
+6. **Set a baseline.** First ask every owner to confirm their tasks and dates, then send the schedule to the customer. After the customer confirms the schedule, save a version as the baseline. After that, compare the actuals against the baseline every week.
 7. **Update every week**: put what was actually finished, the forecast finish and the buffer days left in the schedule. The schedule has no column for the reason for a gap and the catch-up actions, so write those in the [weekly report](../reference/templates/weekly-report.md).
 
 !!! note "Why not spread the buffer, and how much to add"
