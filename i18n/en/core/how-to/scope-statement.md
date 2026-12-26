@@ -1,6 +1,6 @@
 ---
 source: core/how-to/scope-statement.md
-source_sha: ef55ae01918d
+source_sha: 09b96f3957f7
 ---
 
 # Write a scope statement
@@ -102,7 +102,7 @@ You write and propose the scope. You don't approve it. See [decision rights](../
     |---|---|---|---|
     | 1 | Each fixture tests 10 good and 10 known bad docks. All 40 results are right | M's test engineer runs it, C's quality engineer watches | October 30 |
     | 2 | 200 docks built. At least 194 (97%) pass the functional test first time, with no rework | M's quality engineer counts from the test log, C's quality engineer checks the log | November 13 |
-    | 3 | 5 packed cartons pass the drop test in C's packaging specification, revision B | C's quality engineer signs the report | November 20 |
+    | 3 | On 5 packed cartons, every box and carton label matches C's final artwork and every barcode scans. Then the 5 cartons pass the drop test in C's packaging specification, revision B | C's quality engineer checks the labels and signs the report | November 20 |
     | 4 | 3,000 docks that passed the functional test arrive at the warehouse | C's warehouse counts them and signs the delivery note | December 18 |
 
     **Prepared by**: M's PM. **Approved by**: C's project director, September 14; M's general manager, September 14.
