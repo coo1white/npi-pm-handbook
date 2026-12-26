@@ -1,5 +1,5 @@
 // 每一页的页头、网址、译文互指、旧网址、sitemap、404。scripts/check_seo.py 查旧网站，这里查新网站，要求一样
-import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { gunzipSync } from 'node:zlib';
 import { JSDOM } from 'jsdom'; import { NOTICE } from '../src/lib/site.ts'; import { DIST, LIVE, data, file, pages, read } from './site.mjs';
 const ALL = pages(), URLS = new Set(ALL.map(([u]) => u)), CJK = /[\u3000-\u9fff\uff00-\uffef]/, lang = (u) => (u === '/' || u.startsWith('/en/') ? 'en' : 'zh');
 const head = new Map(ALL.map(([u, h]) => { const d = new JSDOM(h.slice(0, h.indexOf('</head>'))).window.document, meta = (n) => [...d.querySelectorAll(`meta[name="${n}"], meta[property="${n}"]`)].map((m) => m.content); return [u, { d, meta, title: d.title, canonical: d.querySelector('link[rel=canonical]')?.href, alt: Object.fromEntries([...d.querySelectorAll('link[hreflang]')].map((l) => [l.hreflang, l.href])) }]; }));
@@ -26,6 +26,10 @@ test('正文一个字没丢：原来每一段、每一格的字，新页里都�
     for (const e of doc.querySelectorAll('p, li, td, th, h2, h3, h4, dd, dt')) { if (e.children.length && e.querySelector('p, li, ul, table')) continue; const t = e.textContent.replace(/\s+/g, ''); if (t && t !== 'Note' && !t.replace(/^[A-Z]\w{0,24}:/, '').split(/[⭐✅❌🟢🟡🔴⚠]\ufe0f?/u).every((x) => all.includes(x))) lost.push(p.url + ' ' + t.slice(0, 40)); }
   }
   none(lost.slice(0, 10));
+});
+test('给写内容的人用的模板（名字用 _ 开头）能打开，全文搜索里没有', () => {
+  const folder = path.join(DIST, 'pagefind/fragment'), found = new Set(fs.readdirSync(folder).map((f) => (gunzipSync(fs.readFileSync(path.join(folder, f))).toString().match(/"url":"([^"]+)"/) || [])[1])); assert.ok(found.has('/core/how-to/run-mil/') && found.has('/en/core/how-to/run-mil/'));
+  const own = ALL.map(([u]) => u).filter((u) => /\/_[^/]*\/$/.test(u)); assert.equal(own.length, 4); none(own.filter((u) => found.has(u) || /data-pagefind-body/.test(read(u)) || !/noindex/.test(read(u)))); none([...found].filter((u) => /\/_/.test(u)));
 });
 test('旧网址都跳到真的页，保留 #锚点', () => {
   const map = Object.entries(data('redirects')); assert.ok(map.length >= 54, '旧网址只增不删，现在只有 ' + map.length);
