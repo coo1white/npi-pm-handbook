@@ -1,7 +1,7 @@
 id: q200
 source_sha: 5c8d5f07ee24
 source_answer: [B, D]
-stem: '(Choose 2) An invoice is 10 days overdue. Finance has checked it: the invoice is correct, and it went to the right person. They have asked twice, and the customer only says "still being processed". Finance asks you for help. Which two of these does only the project have, and will also help to move this invoice forward?'
+stem: '(Choose 2) An invoice is 10 days overdue. Finance has checked it: the invoice is correct, and it went to the right person. They have asked twice, and the customer only says "still being processed". Finance asks you for help. Which two of these come only from the project and also help to move this invoice forward?'
 options:
   A: 'A newly printed copy of the invoice, for finance to mail to the customer again this afternoon'
   B: 'The proof of delivery signed by the customer''s warehouse, with the quantity and the date'
