@@ -149,6 +149,7 @@ PM 要做的是早点看到风险，写下来，说出去。亏不亏，由领�
 拿出手上项目的报价，在每一块旁边写一个人名。
 
 - 先把缺口找出来：[读懂 RFQ](read-rfq.md)
+- 量产以后，料价变了：[谈价，两头的价格怎么接上](price-review.md)
 - 做了一阵，客户要降价：[讲清现状，请领导拍板](price-down-brief.md)
 - 弄清自己能定什么：[PM 能定什么](../../core/reference/decision-rights.md)
 

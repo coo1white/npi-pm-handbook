@@ -19,9 +19,9 @@ const NEED = {
   questions: ['id', 'dim', 'type', 'difficulty', 'stem', 'pages', 'status'], cards: ['id', 'deck', 'front', 'back'], scenes: ['id', 'chapter', 'question', 'zh', 'en', 'more'], figures: ['id', 'kind', 'mark'],
 };
 const FIGURE = { path: () => ['title', 'phases'], flowchart: () => ['columns', 'alt'], fishbone: () => ['head', 'bones', 'alt'], 'five-whys': (d) => (d.mark === 'general' ? ['levels', 'evidence', 'alt'] : ['problem', 'chains']), stratification: (d) => (d.mark === 'general' ? ['together', 'split', 'axis', 'groups', 'alt'] : ['top', 'panels', 'alt']),
-  loop: () => ['steps', 'alt'], timeline: (d) => (d.zones ? ['zones', 'rows', 'reach', 'today', 'later', 'alt'] : ['points', 'alt']), 'price-bars': () => ['price', 'today', 'next', 'words', 'bars', 'alt'], 'load-chart': () => ['weeks', 'rate', 'shared', 'normal', 'limit', 'fixed', 'words', 'alt'], stack: () => ['total', 'owner', 'blocks', 'decision', 'apart', 'outside', 'alt'], boxes: () => ['boxes', 'below', 'alt'], papers: () => ['papers', 'rows', 'ends', 'alt'], circles: () => ['left', 'right', 'both', 'alt'] };
+  loop: () => ['steps', 'alt'], timeline: (d) => (d.zones ? ['zones', 'rows', 'reach', 'today', 'later', 'alt'] : ['points', 'alt']), 'price-bars': () => ['price', 'today', 'next', 'words', 'bars', 'alt'], 'load-chart': () => ['weeks', 'rate', 'shared', 'normal', 'limit', 'fixed', 'words', 'alt'], stack: () => ['total', 'owner', 'blocks', 'decision', 'apart', 'outside', 'alt'], boxes: () => ['boxes', 'below', 'alt'], papers: () => ['papers', 'rows', 'ends', 'alt'], circles: () => ['left', 'right', 'both', 'alt'], swimlane: () => ['lanes', 'nodes', 'links', 'gap', 'alt'] };
 /** 这几种画：第一屏放得下，电脑上最高 460，手机上最高 560 */
-const LOW = ['loop', 'timeline', 'price-bars', 'load-chart', 'stack', 'boxes', 'papers', 'circles'], TALLEST = [460, 560];
+const LOW = ['loop', 'timeline', 'price-bars', 'load-chart', 'stack', 'boxes', 'papers', 'circles', 'swimlane'], TALLEST = [460, 560];
 const MARKS = ['made-up', 'adapted', 'public', 'general'], PLACES = ['beside:home', 'beside:about', 'beside:software']; // PLACES：不在九章里、菜单上也没有的几个地方；software 是不再更新的软件页
 const none = (v) => v === undefined || v === null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length), both = (v) => !!v && ['zh', 'en'].every((l) => ![v[l]].flat().every(none));
 /** 把一份数据里的每个对象、每个字走一遍 */
@@ -80,7 +80,7 @@ function figure(d, sources, bad) {
   if (lacks.length) return;
   relations(d, say);
   try { const f = KINDS[d.kind](d); for (const l of ['zh', 'en']) { const words = f.alt(l) || ''; if (words.length < 20) say(`${l} 没有给读屏软件的文字说明`); for (const s of [f.wide(l), f.small?.(l) || '', words]) if (/NaN|undefined|\{\w+\}/.test(s)) say(`${l} 画不完整：${s.match(/.{0,30}(NaN|undefined|\{\w+\})/)[0]}`);
-    if (LOW.includes(d.kind)) [f.wide(l), f.small(l)].forEach((s, i) => { const h = +s.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)[1], where = i ? '手机' : '电脑'; if (h > TALLEST[i]) say(`${l} ${where}上有 ${h} 高，最高 ${TALLEST[i]}`); if (d.kind !== 'loop' && /\barrow\b/.test(s)) say(`${d.kind} 这一种不能有箭头`); if (d.mark === 'general' && /\d[\d.,]*\d/.test(s.replace(/<[^>]*>/g, ' '))) say('通用的样子里写了数'); }); } } catch (e) { say('画不出来：' + e.message); }
+    if (LOW.includes(d.kind)) [f.wide(l), f.small(l)].forEach((s, i) => { const h = +s.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)[1], where = i ? '手机' : '电脑'; if (h > TALLEST[i]) say(`${l} ${where}上有 ${h} 高，最高 ${TALLEST[i]}`); if (!['loop', 'swimlane'].includes(d.kind) && /\barrow\b/.test(s)) say(`${d.kind} 这一种不能有箭头`); if (d.mark === 'general' && /\d[\d.,]*\d/.test(s.replace(/<[^>]*>/g, ' '))) say('通用的样子里写了数'); }); } } catch (e) { say('画不出来：' + e.message); }
 }
 
 /** 图里说的先后、从哪到哪、哪几张要一样，都要对得上 */
@@ -91,6 +91,8 @@ function relations(d, say) {
   if (d.zones) { count(d.zones, 3, 3, '段'); inOrder(d.zones, '段'); d.rows.forEach((r) => { if (r.cells.length !== d.zones.length) say(`「${r.label.zh}」要给每一段写一格`); }); if (!d.zones[d.reach.to - 1]) say(`伸到不存在的一段 ${d.reach.to}`); }
   if (d.kind === 'price-bars') { count(d.bars, 4, 4, '柱子'); if (d.bars[0].price === undefined) say('第一根是今天，要写今天的价格'); d.bars.forEach((b) => { if (!(b.cost > 0)) say(`「${[b.name.zh].flat().join('')}」没写成本`); }); }
   if (d.kind === 'load-chart') { count(d.weeks, 6, 12, '周'); if (!(d.normal > 0 && d.limit > d.normal)) say(`上限 ${d.limit} 要比正常线 ${d.normal} 高`); if (!(d.rate > 0 && d.shared >= 0)) say('每小时良品数要大于 0，别的产品的小时不能是负的'); if (!(d.fixed.to >= 1 && d.fixed.to < d.weeks.length)) say(`已经排定到第 ${d.fixed.to} 周，没有这一周`); const need = d.weeks.map((q) => q / d.rate + d.shared); if (need.some((v) => !Number.isInteger(v) || v <= 0)) say(`要的小时不是整数：${need}`); for (const l of ['zh', 'en']) [...new Set([...need, d.normal, d.limit])].forEach((v) => { if (!new RegExp(`(?<!\\d)${v}(?!\\d)`).test(d.alt[l])) say(`${l} 的文字说明里没有 ${v}，和图对不上`); }); }
+  if (d.kind === 'swimlane') { count(d.lanes, 2, 2, '道'); count(d.nodes, 3, 5, '步'); inOrder(d.nodes, '步'); const step = (n) => d.nodes[n - 1]; d.nodes.forEach((n) => { if (![0, 1].includes(n.lane)) say(`第 ${n.number} 步放在不存在的道 ${n.lane}`); }); if (d.nodes.filter((n) => n.decides).length !== 1) say('拍板的一步要正好一个'); if (d.nodes.some((n, i) => i && n.lane < d.nodes[i - 1].lane)) say('现在只会画先走完第一条道、再走第二条道的');
+    for (const x of [...d.links, d.gap]) if (!step(x.from) || !step(x.to) || x.to <= x.from) say(`从 ${x.from} 到 ${x.to}，没有这两步，或者先后反了`); if (step(d.gap.from)?.lane === step(d.gap.to)?.lane) say('中间那一段要从一条道的一步，到另一条道的一步'); }
   if (d.kind === 'boxes') count(d.boxes, 2, 4, '框');
   if (d.kind === 'papers') { count(d.papers, 3, 3, '单子'); d.rows.forEach((r) => { if (r.cells.length !== d.papers.length) say('每一行要给每张单子写一格'); if (r.same.length < 2 || r.same.some((i) => !r.cells[i])) say(`要一样的两格，有一格是空的：${r.same}`); }); }
 }
@@ -131,6 +133,10 @@ catches('一圈：回去的线没写为什么', /没写为什么/, (w) => { fig(
 catches('一圈：号跳了一个', /号要从 1 排下去/, (w) => { fig(w, 'grey-steps').steps[2].number = 5; });
 catches('时间线：时间段指向不存在的点', /没有这两个点/, (w) => { fig(w, 'line-down-clock').spans[1].to = 7; });
 catches('时间线：有一段少写一格', /要给每一段写一格/, (w) => { fig(w, 'material-zones').rows[1].cells.pop(); });
+catches('泳道图：交给不存在的一步', /没有这两步，或者先后反了/, (w) => { fig(w, 'price-lanes').links[1].to = 9; });
+catches('泳道图：中间那一段两头在同一条道', /到另一条道的一步/, (w) => { fig(w, 'price-lanes').gap.from = 3; });
+catches('泳道图：拍板的写了两步', /拍板的一步要正好一个/, (w) => { fig(w, 'price-lanes').nodes[0].decides = true; });
+catches('泳道图：缺中间那一段', /price-lanes：缺 gap/, (w) => { delete fig(w, 'price-lanes').gap; });
 catches('价格的例子没写是编的', /有数字，却没写/, (w) => { delete fig(w, 'price-ways-example').mark; });
 catches('通用的样子里写了真的数', /通用的样子里写了数/, (w) => { fig(w, 'price-ways').today = { zh: '今天的价格 18.00', en: 'Today’s price 18.00' }; });
 catches('负荷图：改了数量，文字说明没跟着改', /文字说明里没有 47/, (w) => { fig(w, 'load-capacity').weeks[4] = 3900; });
@@ -162,3 +168,8 @@ test('核对标记：写在 review.json 里的才算核对过；哪里都不说�
 });
 // 不算错：核对过的页后来改了字。日期留着，在这里提醒（all.mjs 会把「提醒：」开头的行打出来）
 for (const [id, r] of Object.entries(world.review)) for (const l of ['zh', 'en']) if (r[l] && world.text[l][id]?.mark !== r[l].mark) console.log(`提醒：${l} ${id} 在 ${r[l].date} 核对以后改过，再核对一次，然后跑 read/approve.py`);
+test('谈价那一页的例子算得对：周数 × 每周台数 × 每台差价，中英文同一组数', () => {
+  const day = (m, d) => Date.UTC(2027, m - 1, d) / 6048e5, end = day(9, 27), num = (x) => +x.replace(/[^\d.]/g, '');
+  for (const l of ['zh', 'en']) { const md = world.text[l]['hardware/how-to/price-review.md'].md, rows = [...md.matchAll(/^> ?\| ([ABC]) [^|]*\| ([^|]*)\| ([^|]*)\|/gm)].map((m) => [m[1], num(m[2]), num(m[3])]);
+    assert.deepEqual(rows, [['A', end - day(7, 26)], ['B', end - day(7, 26) - 6000 / 2000], ['C', day(8, 23) - day(7, 26)]].map(([k, w]) => [k, w, Math.round(w * 2000 * (4.6 - 4))]), l); }
+});

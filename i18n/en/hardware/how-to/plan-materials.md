@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/plan-materials.md
-source_sha: a86f8601a218
+source_sha: 2f52003359c3
 ---
 
 # Plan materials before there is an order
@@ -119,6 +119,7 @@ Limits differ from company to company. See [what a PM can decide](../../core/ref
 Take your longest lead time part. Find its latest order date, and the zone it falls in.
 
 - The whole loop: [from forecast to payment](forecast-to-payment.md)
+- Next, if a price changes: [price review](price-review.md)
 - Next station: [plan production](plan-production.md)
 - The supplier wants more money: [supplier price increase](../../core/how-to/supplier-price-hike.md)
 

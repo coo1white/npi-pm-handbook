@@ -1,9 +1,9 @@
 // 正文里写 <div class="figure" data-figure="名字">图下面那句话</div>，这里换成画。每张图有电脑和手机两种画法、一个号、一段文字说明。
 // 图的内容一张一个 JSON，在 content/figures/；按 kind 交给会画这一种的程序。加一张同样种类的图，只加 JSON
 import type { Lang } from '../lib/data'; import type { Data, Figure } from './data';
-import { flowchart } from './flow'; import { fishbone, fiveWhys } from './cause'; import { stratification } from './layer'; import { loop } from './loop'; import { timeline } from './timeline'; import { priceBars, stacked } from './parts'; import { loadChart } from './load'; import { boxes, circles, papers } from './boxes'; import { entities } from './erd'; import { path, type Sheet } from './path';
+import { flowchart } from './flow'; import { fishbone, fiveWhys } from './cause'; import { stratification } from './layer'; import { loop } from './loop'; import { timeline } from './timeline'; import { priceBars, stacked } from './parts'; import { loadChart } from './load'; import { boxes, circles, papers } from './boxes'; import { entities } from './erd'; import { path, type Sheet } from './path'; import { swimlane } from './swimlane';
 type Drawn = Figure | Sheet;
-export const KINDS: Record<string, (d: Data) => Drawn> = { flowchart, fishbone, 'five-whys': fiveWhys, stratification, path, loop, timeline, 'price-bars': priceBars, 'load-chart': loadChart, stack: stacked, boxes, papers, circles };
+export const KINDS: Record<string, (d: Data) => Drawn> = { flowchart, fishbone, 'five-whys': fiveWhys, stratification, path, loop, timeline, 'price-bars': priceBars, 'load-chart': loadChart, stack: stacked, boxes, papers, circles, swimlane };
 const DATA = Object.values(import.meta.glob('../content/figures/*.json', { eager: true, import: 'default' })) as Data[];
 export const FIGURES: Record<string, Drawn> = { erd: entities, ...Object.fromEntries(DATA.map((d) => { if (!KINDS[d.kind]) throw new Error(`${d.id}：没有「${d.kind}」这一种，见 src/figures/index.ts`); return [d.id, KINDS[d.kind](d)]; })) };
 /** 这张图是哪一种，写在页里给 design/check.mjs 看：哪几种可以有箭头 */

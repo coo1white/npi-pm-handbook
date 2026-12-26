@@ -114,6 +114,7 @@ PM 核对有没有，客户签字。电话里一句「先买吧」不够。授�
 挑出你手上交期最长的一种料，算出最晚下单日，看它落在哪一段。
 
 - 看全程：[从客户预测到钱到账](forecast-to-payment.md)
+- 下一步，料价变了：[谈价，两头的价格怎么接上](price-review.md)
 - 下一个环节：[排产：做得完吗](plan-production.md)
 - 供应商要加钱：[供应商要涨价，不签就停发](../../core/how-to/supplier-price-hike.md)
 

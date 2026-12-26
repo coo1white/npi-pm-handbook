@@ -8,6 +8,7 @@
 |---|---|---|
 | 评审产品可制造性 | [做 DFM/DFA 检讨](dfm-dfa-review.md) | [技术方案检讨](../reference/checklists/tech-review.md) |
 | 算成本、找降本 | [做成本分析与降本](cost-down.md) | — |
+| 料价变了，让客户的价跟着变 | [谈价，两头的价格怎么接上](price-review.md) | — |
 | 产线突然出问题 | [处理现场异常](handle-line-abnormality.md) | — |
 | 跑 FAT/SAT 的 4 小时实测 | [跑 4 小时验收实测](run-buyoff-test.md) | [FAT/SAT 验收](../reference/checklists/buyoff.md)、[验收报告](../reference/templates/buyoff-report.md) |
 | 定备件备什么、备几件 | [定备件和易损件的数量](plan-spare-parts.md) | [量产准备度](../reference/checklists/mp-readiness.md) |

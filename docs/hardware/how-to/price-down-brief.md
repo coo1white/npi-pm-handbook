@@ -126,6 +126,7 @@
 
 挑一个做得最久的产品，向财务要价格、成本、利润。假设客户要降 5%，算一次，写下结论。
 
+- 料价变了，想让客户的价跟着变：[谈价，两头的价格怎么接上](price-review.md)
 - 是供应商向**你**涨价：[供应商要涨价，不签就停发](../../core/how-to/supplier-price-hike.md)
 - 不确定自己能定什么：[PM 能定什么](../../core/reference/decision-rights.md)
 

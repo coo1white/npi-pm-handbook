@@ -1,0 +1,11 @@
+id: q210
+source_sha: b63d48011b4e
+source_answer: [D]
+stem: 'A supplier says in writing that one part will cost RMB 0.50 more from next Monday. Each unit uses one. The parts in stock, plus those already ordered at the old price, last 2 weeks. You ship 3,000 units a week, in the week they are built. The quarterly price review with the customer is in week 7, and under the contract the new price starts on the Monday of week 11. Next week is week 1. How much does your company carry before the customer''s new price starts? (The numbers are made up.)'
+options:
+  A: 'RMB 15,000. The part costs more from week 1, and the new price starts in week 11, so that makes 10 weeks at RMB 1,500 a week'
+  B: 'RMB 6,000. The old stock lasts to the end of week 2 and the review is in week 7, so 4 weeks at RMB 1,500 a week'
+  C: 'Nothing. At the review you also report the difference for the earlier weeks, and the customer pays it back from then on'
+  D: 'RMB 12,000. The old stock lasts to the end of week 2 and the new price starts in week 11, so 8 weeks at RMB 1,500 a week'
+explanation: 'D is right. Each unit costs more only after the old stock runs out, from week 3. The customer pays the new price from week 11. Weeks 3 to 10 are 8 weeks, and 8 × 3,000 × 0.50 = RMB 12,000. A forgets that the first two weeks still use parts at the old price. B counts only to the review. That is the day the price is decided, not the day it starts, so weeks 7 to 10 are still yours to carry. C: the contract says that the new price starts in week 11. It says nothing about paying back earlier weeks, so without a written answer from the customer the money stays on your side.'
+followup: 'How could you carry less than RMB 12,000? For each way, whose yes do you need?'
