@@ -57,11 +57,11 @@
 
 再补一句**已经在做的**，比如「上周我在学验收怎么做，这是我的笔记」（真做了才说）。只有计划没有行动，说服力弱。
 
-## 行为题：准备这 6 问
+## 行为题：准备这 7 问 {#6}
 
-第 2、3、4 问（意见不合、失败、几件事同时急）在公开的面试题清单里能找到[^bq]；第 1、5、6 问是本手册按 PM 岗位加的。
+第 2、3、4 问（意见不合、失败、几件事同时急）在公开的面试题清单里能找到[^bq]；第 1、5、6、7 问是本手册按 PM 岗位加的，其中第 7 问和一份公开题单里的一题相近[^umass]。
 
-6 问不用准备 6 个故事。挑 3–4 件真事，每件能答一到两问。
+7 问不用准备 7 个故事。挑 3–4 件真事，每件能答一到两问。
 
 | 问题 | 好答案要点 | 面试官会追问 |
 |---|---|---|
@@ -71,6 +71,55 @@
 | 4. 几件事同时都急，你怎么排 | 按什么排（安全、停线、关键路径）；推迟了什么；当天告诉了谁 | 被推后的人什么反应？有没有排错过？ |
 | 5. 讲一次你向客户或老板报坏消息 | 什么时候知道、什么时候说的；影响、对策、下次更新时间一次说清；结果如何 | 为什么不更早说？对方当时怎么回的？ |
 | 6. 信息不全时，你怎么做决定 | 当时知道什么、不知道什么；最坏会怎样；留了什么退路；后来证明对不对 | 出现什么情况你会改主意？ |
+| 7. 你最常碰到什么问题，怎么解决 | 哪一类问题，数过多少次；当天怎么止血；根因怎么证实；改了哪份标准，之后的数据；哪一段是你做的 | 几十次没再出现，就证明好了吗？还没找到根因，客户催着出货怎么办？ |
+
+??? note "第 7 问怎么答：五步，60 到 90 秒"
+    第 1 问问的是「讲一次」，这一问问的是「最常」：面试官想知道，你看不看得出规律。
+
+    | 步骤 | 说什么 | 对方从中看到 |
+    |---|---|---|
+    | 1. 哪一类 | 只说一类问题，还有你怎么知道它最常见：数过 | 你看得出规律，不只会救火 |
+    | 2. 先止血 | 当天停了什么、扣住什么、怎么查的、谁放行的 | 你先保护客户，再查原因 |
+    | 3. 查根因 | 为什么会发生，为什么没拦住，怎么证实的 | 你找到的原因有证据 |
+    | 4. 防再发 | 改了哪份 SOP、哪份控制计划，谁改的，之后的数据 | 改在制度里，换个人也一样 |
+    | 5. 你做了哪一段 | 一句话：哪些是你做的，哪些是别人做的 | 你知道哪些归你，哪些归别人 |
+
+    别这么答：
+
+    - 「什么问题都碰到过」：等于没回答。
+    - 对策只有「加强培训」：换个人，问题还会来。
+    - 说成全是自己一个人做的：一追问就对不上。
+    - 挑一个和这份工作无关的问题。
+
+??? note "第 7 问的例子：全部是编的，只看结构"
+    人物、产品和数字都是编的，不要背下来当自己的。换成你真的碰到过、真的数过的那一类。
+
+    > **（哪一类）** 我最常碰到的，是换型以后头一个小时出不良。我数过：三个月，问题清单上 42 条，15 条是这一类。
+    >
+    > **（先止血）** 最近一次是台灯，连续 3 台螺丝没锁紧。我们停线，把换型以后做的 180 台全部扣住，逐台查扭力，26 台不够，返工后重新检验。货都还没出厂。头 5 台合格，品质才同意恢复生产。
+    >
+    > **（查根因）** 上一款的锁付程序，被人手选到了这一款上。我们用那个程序试锁 10 台，10 台都不够；换成对的，10 台都合格。没拦住，是因为首件只看外观，不量扭力。
+    >
+    > **（防再发）** 工艺改了 SOP，扫产品标签自动选程序；品质改了控制计划，每次换型头 5 台都量扭力。之后三个月换型 36 次，这个问题没有再出现，这一类从 15 条降到 4 条，剩下 4 条还在查。
+    >
+    > **（我做了哪一段）** 我负责给每件事定下负责人和日期，再去夜班看有没有照做。
+
+    追问可以这么答：
+
+    - 「36 次都没事，就证明好了吗？」不能证明永远没有，所以头 5 台的检查一直留着。
+    - 「还没找到根因，客户又催着出货，怎么办？」先扣住，说清哪天给答复；能不能放行，由品质和客户定。
+
+    英文版讲同一件事，数字一个都不变。约 190 词，一分半左右说完：
+
+    > *The problem I see most is defects in the first hour after a changeover. I counted: 15 of our 42 issues in three months were this type.*
+    >
+    > *The last time, three desk lamps in a row had loose screws. We stopped the line and held all 180 units built since the changeover. We checked every one: 26 had low torque, so we reworked and rechecked them. Nothing had shipped. Quality let us restart after five good units.*
+    >
+    > *The operator had picked the program for the previous model by hand. We tried it on 10 units, and all 10 failed. With the right one, all 10 passed. The first article check covered only appearance, so it missed this.*
+    >
+    > *Process engineering changed the SOP: a label scan now selects the program. In the control plan, quality added a torque check on the first five units. In the next three months we did 36 changeovers without this fault. Issues of this type fell from 15 to 4, and those four are still open.*
+    >
+    > *I set an owner and a date for each action, and checked them on the night shift myself.*
 
 ## 填好的示范
 
@@ -144,14 +193,14 @@
 
 !!! note "哪些有出处，哪些是本手册的建议"
     - 有出处的：STAR 四步和时间分配、答题时长、语速、自我介绍时长、部分行为题，见页末脚注。都是大学或求职网站的建议，不是招聘标准。
-    - 本手册的建议：数字五问、难题怎么答的表、90 天计划、45 秒、英文句子。
-    - 电热水壶和 Lin 的例子是虚构的。
+    - 本手册的建议：数字五问、第 7 问的五步、难题怎么答的表、90 天计划、45 秒、英文句子。
+    - 电热水壶、Lin 和台灯的例子是虚构的。
 
 ## 练习
 
 先出声答，再看要点。
 
-- 讲经历：[推动跨部门问题](../quiz/all.md#q083)、[讲一次失败](../quiz/all.md#q038)、[1 分钟自我介绍](../quiz/all.md#q091)
+- 讲经历：[推动跨部门问题](../quiz/all.md#q083)、[讲一次失败](../quiz/all.md#q038)、[最常碰到的问题](../quiz/all.md#q207)、[1 分钟自我介绍](../quiz/all.md#q091)
 - 难回答的，挑和你有关的练。讲过去：[离职原因](../quiz/all.md#q036)、[时间空档](../quiz/all.md#q037)；讲匹配：[跨行业](../quiz/all.md#q050)、[同行换产品](../quiz/all.md#q039)、[出差要求](../quiz/all.md#q040)；讲作品：[演示版能不能用](../quiz/all.md#q046)
 - 英文讲不顺，一边说一边在脑子里翻译：先用[讲自己的工作](../english/tell-your-work.md)练一周
 - 英文开口：[中途接手项目，第一次和客户通话](../english/take-over-a-project.md)，那里的 30 秒自我介绍是对客户说的，不谈求职理由
@@ -159,5 +208,6 @@
 [^len]: [杜克大学就业中心：STAR](https://careerhub.students.duke.edu/resources/star-method-for-responding-to-interview-questions/)：好的 STAR 回答是 1–2 分钟。
 [^star]: [麻省理工学院就业中心：STAR](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews)：情境 20%、任务 10%、行动 60%、结果 10%，只是参考；多用「我」，少用「我们」；结果尽量给数字。
 [^bq]: [CareerOneStop 求职网站](https://blog.careeronestop.org/?p=4718)：和同事或上级的冲突、重大失败；[霍巴特和威廉史密斯学院的题单](https://www.hws.edu/images/academics/career/pdfs/behavioral_interview_questions.pdf)：和上级意见不合、几件事怎么排优先级。
+[^umass]: [麻省大学阿默斯特分校人力资源部的题单](https://www.umass.edu/hr/book/behavioral-interview-questions/problem-solving)：碰到工作上的问题，你会走哪几步去解决。这份题单没有问「最常碰到」，也没有给答案。
 [^pace]: [明尼苏达大学公开教材：Vocal Delivery](https://open.lib.umn.edu/commpractice/chapter/vocal-delivery/)。
 [^intro]: [德州理工大学就业中心，给国际学生的材料（2026）](https://www.depts.ttu.edu/careercenter/International_resources/30_Sec_ElevatorPitch_TellMeAboutYourselfInterview_Updated_2026.pdf)。
