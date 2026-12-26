@@ -122,7 +122,7 @@ test('表格：整格英文的标成英文，编号、单位和代码不标', ()
   assert.deepEqual([...h.matchAll(/<t[dh][^>]*lang="en"[^>]*>([^<]*)/g)].map((m) => m[1]), ['Word', 'Please confirm in writing.']); assert.equal((h.match(/<th [^>]*scope="col"/g) || []).length, 2);
 });
 test('打印：深色只给屏幕，手机版面也只给屏幕，折起来的会展开', () => {
-  assert.match(css.replace(/\s+/g, ''), /@mediascreen\{:root\[data-theme="?dark"?\]\{/); for (const m of css.matchAll(/@media[^{]*max-width[^{]*/g)) if (!/quiz/.test(m[0]) && /767|1023|1279|479/.test(m[0]) && !/screen/.test(m[0])) assert.fail(m[0]); assert.match(css, /details-content/);
+  assert.match(css.replace(/\s+/g, ''), /@mediascreen\{:root\[data-theme="?dark"?\]\{/); for (const m of css.matchAll(/@media[^{]*max-width[^{]*/g)) if (!/quiz/.test(m[0]) && /767|1023|1279|479/.test(m[0]) && !/screen/.test(m[0])) assert.fail(m[0]); for (const m of css.matchAll(/@media([^{]*)\{/g)) { if (/max-width/.test(m[1])) for (const part of m[1].split(',')) assert.match(part, /\bscreen\b|^\s*print\s*$/, m[0]); if (/min-width/.test(m[1])) assert.match(m[1], /^\s*print\s*,/, m[0]); } assert.match(css, /details-content/);
 });
 test('开口练：每一步只有一个蓝色按钮，就是下一步；正在录的时候一个都没有', async () => {
   const names = async (name) => { const d = new JSDOM((await draw(STATES.find((x) => x.name === name))).html).window.document; return [...d.querySelectorAll('.say .main')].filter((e) => !e.closest('[hidden]')).map((e) => (e.matches('[data-rec]') ? '录' : e.matches('[data-copy]') ? '复制' : '转')); };

@@ -315,6 +315,12 @@ test.describe('打印', () => {
     const folds = await page.locator('main article details:not([open])').evaluateAll((l) => l.map((d) => { const s = d.querySelector('summary'), rest = [...d.children].filter((x) => x !== s && getComputedStyle(x).display !== 'none'); return { name: s.textContent.trim().slice(0, 40), open: rest.length > 0 && rest.every((x) => x.checkVisibility()) && d.getBoundingClientRect().height > s.getBoundingClientRect().height + 10 }; }));
     expect(folds.length).toBeGreaterThan(0); expect(folds.filter((x) => !x.open)).toEqual([]);
   });
+  // A4 去掉边约 710 宽：屏幕上这么窄是手机版面，纸上要用电脑的版面
+  test('纸上用电脑的版面：图是宽的那张，栏目多的空表是一格一格的', async ({ page }) => {
+    await page.setViewportSize({ width: 710, height: 1000 }); await page.emulateMedia({ media: 'print' }); const show = (sel) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).display);
+    await page.goto('/en/core/how-to/run-8d/'); await expect(page.locator('main .fig .on-wide').first()).toBeVisible(); await expect(page.locator('main .fig .on-phone').first()).toBeHidden();
+    const form = PAGES.find((u) => /class="tb form-t fields"/.test(HTML.get(u))); expect(form).toBeTruthy(); await page.goto(form); expect(await show('main .form .fields tr')).toBe('grid'); expect(await show('main .form .fields thead')).toBe('none');
+  });
   test('案例的分析没选也印出来', async ({ page }) => { await page.goto('/en/hardware/cases/8d-rejected-twice/'); await expect(page.locator('.why')).toBeHidden(); await page.emulateMedia({ media: 'print' }); await expect(page.locator('.why')).toBeVisible(); });
 });
 
