@@ -19,6 +19,30 @@ test('一个画面一个主按钮：换个类名也算，收起来的、被窗�
   const two = '<button class="btn main">一</button><div class="ask"><button>二</button></div>', hid = '<button class="btn main">一</button><details><summary>开</summary><button class="btn main">二</button></details><p hidden><button class="btn main">三</button></p>';
   assert.deepEqual(screen(two), ['one main button']); assert.deepEqual(screen(hid), []); assert.deepEqual(screen(`${two}<dialog open><button class="btn main">三</button></dialog>`), []);
 });
+test('主按钮和次按钮，全站一个样：练习页的也是 44 高、15 号字；次按钮是 ink 边；鼠标停住要变', () => {
+  const look = (sel) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, s]) => s.split(',').some((x) => x.trim() === sel)).map(([, , b]) => b).join(';').replace(/\s+/g, '');
+  for (const s of ['.btn', '#quiz-app .qz-main', '#quiz-app .qz-btn']) for (const x of ['min-height:44px', 'padding:8px20px', 'font-size:var(--size-small)', 'font-weight:500', 'border-radius:var(--corner-control)']) assert.ok(look(s).includes(x), `${s} ${x}`);
+  for (const s of ['.btn', '#quiz-app .qz-btn']) assert.ok(look(s).includes('border:1pxsolidvar(--ink)'), s); assert.match(look('#quiz-app .qz-btn:not(:disabled):hover'), /border-color:var\(--accent\)/);
+  const still = '.new-blue { background: var(--accent); }', one = '<button class="new-blue">一</button>', hit = (x) => found(() => checkScreen(new JSDOM(`<main>${one}</main>`).window.document, '试', still + x));
+  assert.deepEqual(hit(''), ['the main button changes under the mouse']); assert.deepEqual(hit('.new-blue:not(:disabled):hover { background: var(--accent-hover); }'), []);
+});
+test('手机上单独站着的链接都有 40 高：名字、页脚、术语索引的「纯文字版」', () => {
+  const block = [...css.matchAll(/@media screen and \(max-width:\s*767px\)\s*\{((?:[^{}]*\{[^{}]*\})*)/g)].map((m) => m[1]).join(''), high = [...block.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , b]) => /min-height:\s*40px/.test(b) && /inline-flex/.test(b)).flatMap(([, s]) => s.split(',').map((x) => x.trim()));
+  for (const [url, sel] of [['/terms/', 'main .meta a'], ['/en/terms/', 'main .meta a'], ['/en/terms/', '.logo'], ['/en/terms/', 'footer .links a']]) { const l = [...new JSDOM(read(url)).window.document.querySelectorAll(sel)]; assert.ok(l.length, `${url} ${sel}`); for (const e of l) assert.ok(high.some((s) => e.matches(s)), `${url} ${sel}`); }
+});
+test('间距只用表里那几档；让开前面的号可以，只准在左右', () => {
+  const off = (x) => found(() => checkCss(`.a { ${x} }`, '试')).length > 0; for (const x of ['margin-top: 28px', 'padding: 36px 16px', 'gap: 40px', 'padding: 72px', 'margin: 0 0 56px', 'padding: 0 0 0 60px', 'padding-top: calc(100vh - 6px)', 'margin-top: -28px', 'padding: 3px 6px']) assert.ok(off(x), x);
+  for (const x of ['margin-top: 24px', 'padding: 12px 20px 12px 56px', 'padding-left: 100px', 'margin: 0 calc(50% - 480px)', 'padding: 64px max(48px, calc((100vw - var(--content)) / 2)) 48px', 'margin: 0 -1px -1px 0', 'padding: 2px 0', 'gap: 8px 32px !important']) assert.ok(!off(x), x);
+});
+test('标题的蓝字：只有一个词的，整个是蓝的', () => {
+  for (const [u, em] of [['/toolbox/', '工具箱'], ['/en/toolbox/', 'Toolbox']]) assert.match(read(u), new RegExp(`<h1><em>${em}</em></h1>`), u);
+});
+test('时间线都不按比例，图下面都写明', () => {
+  for (const u of ['hardware/how-to/plan-materials/', 'hardware/how-to/delivery-plan/', 'hardware/how-to/line-down-response/']) for (const l of ['', 'en/']) { assert.equal((read('/' + l + u).match(/data-kind="timeline"[^]*?<figcaption>[^]*?<\/figcaption>/)[0].match(/比例|to scale/gi) || []).length, 1, l + u); assert.deepEqual(page(l + u, (h) => h.replace(/(按|照)?比例|to scale/gi, '')), ['a timeline says that it is not to scale'], l + u); }
+});
+test('正文、做题都是同一栏宽，字号的行高手机上也不另写', () => {
+  assert.match(css, /\.qz-run\{[^}]*max-width:calc\(var\(--measure\) \+ 96px\)/); for (const [, s, b] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (/\.hero h1|\.qz-big/.test(s) && /line-height/.test(b)) assert.match(b, /line-height:\s*1\.15/, s);
+});
 test('浏览器自带样子的勾选框、单选、下拉', () => {
   for (const x of ['<label><input type="checkbox"> 甲</label>', '<label><input type="radio"> 甲</label>', '<select><option>甲</option></select>']) assert.deepEqual(screen(x), ['no bare browser controls'], x);
   assert.deepEqual(screen('<label class="qz-pick"><input type="checkbox"><span>甲</span></label><div class="marks"><label><input type="checkbox">乙</label></div>'), []);
@@ -70,12 +94,22 @@ test('红色只给真的危险；核对标记的点和字说同一件事', () =>
   const red = (x) => found(() => checkCss(`${x} { border: 1px solid var(--bad); }`, '试')); assert.deepEqual(red('.admonition.warning'), ['only a real danger is red']); assert.deepEqual(red('.admonition.danger'), []);
   for (const x of ['<p class="rv">还没核对</p>', '<p class="rv" data-rv="0">AI 对照公开资料核对过</p>', '<p class="rv" data-rv="2">Not checked yet</p>']) assert.deepEqual(screen(x), ['review mark'], x); assert.deepEqual(screen('<p class="rv" data-rv="2">AI 对照公开资料核对过，2026-12-26</p><p class="rv" data-rv="0">还没核对</p>'), []);
 });
+test('红黄绿的灯：旁边一定看得到颜色的名字；原文写了就不重复，没写就补上', () => {
+  const say = (x, l, tag = 'p') => new JSDOM(enhance(`<h1>一</h1><${tag}>${x}</${tag}>`, l, false).html.replace(/<span class="unseen"[^]*?<\/span>/g, '')).window.document.querySelector(tag).textContent;
+  for (const [x, l, want] of [['🟡 有风险。5 站', 'zh', '黄，有风险。5 站'], ['状态：🟢 On Track / 🔴 Delayed', 'zh', '状态：绿 On Track / 红 Delayed'], ['🟡 At risk', 'en', 'Yellow, At risk'], ['状态：🟢 绿', 'zh', '状态：绿'], ['Status: 🔴 red', 'en', 'Status: red'], ['🔴。先说', 'zh', '红。先说'], ['🟢', 'en', 'Green'], ['🟡 / 🔴', 'en', 'Yellow / Red'], ['🟡 <strong>有风险</strong>', 'zh', '黄，有风险']]) assert.equal(say(x, l), want, x);
+  const url = 'core/reference/templates/weekly-report/'; assert.deepEqual(page(url), []); assert.deepEqual(page(url, (h) => h.replace(/(data-ring[^]*?<\/svg>)绿/, '$1<span class="unseen">绿 </span>')), ['a ring has its colour word']);
+});
 const grid = (heads, rows) => `<table><thead><tr>${heads.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`, table = (t, agreed) => enhance('<h1>一</h1>' + t, 'zh', false, agreed);
 test('表格：短词多的缩紧，中英文听更窄的那一种，只有一行的写出第一格的表头，太多列的收起来', () => {
   const skill = grid(['Person', 'Role', 'Shift', 'Change material', 'Reset alarm', 'Changeover', 'Robot alarm', 'Routine check and maintenance'], [['A', 'Operator', 'Day', '3', '3', '0', '0', '3'], ['B', 'Technician', 'Night', '3', '4', '3', '3', '4']]);
   assert.equal(table(skill).modes[0].own, 'dense'); assert.match(table(skill).html, /class="tb c8 lv dense out/); const two = grid(['一', '二'], [['甲', '乙'], ['丙', '丁']]); assert.match(table(two).html, /class="tb c2 fit slim"/); assert.match(table(two, ['cards']).html, /class="tb c2 cards"/);
   assert.match(table(grid(['你定', '你建议'], [['先看哪一单', '早点买']])).html, /class="tb c2 one [^>]*>[^]*<td[^>]*data-l="你定"/);
   const wide = table(grid(Array.from({ length: 12 }, (_, i) => '第' + i + '列'), [Array.from({ length: 12 }, (_, i) => (i === 2 ? '—' : '一句长一点的话' + i))])).html; assert.equal((wide.match(/class="[^"]*\bmore\b/g) || []).length, 7); assert.match(wide, /话4<\/td><td class="rest"[^]*其余 7 格/);
+});
+test('手机上还排成表的：屏幕越窄，格子两边留得越少，字不缩小；320 宽也放不下的，一行变一块', () => {
+  const rule = (w) => (css.match(new RegExp(`@media screen and \\(max-width:\\s*${w}px\\)\\s*\\{[^@]*?\\.tb\\.slim :is\\(td,\\s*th\\):is\\(td,\\s*th\\)\\s*\\{([^}]*)\\}`)) || [])[1]; assert.match(rule(767), /padding:\s*8px 12px/); assert.match(rule(374), /^\s*padding:\s*8px;?\s*$/); assert.match(rule(357), /^\s*padding:\s*8px 4px;?\s*$/);
+  assert.ok(css.indexOf('(max-width:374px)') > css.lastIndexOf('(max-width:767px)', css.indexOf('(max-width:374px)')) && css.indexOf('(max-width:374px)') < css.lastIndexOf('(max-width:357px)'), '窄的写在后面，才盖得住宽的');
+  const long = 'abcdeghknopqsuvx', two = (x) => table(grid(['一', '二'], [[x, x], ['甲', '乙']])).html; assert.match(two(long.slice(1)), /class="tb c2 fit slim"/); assert.match(two(long), /class="tb c2 fit"/);
 });
 test('中英文同一张表是同一种排法', () => {
   const kinds = (u) => [...new JSDOM(read(u)).window.document.querySelectorAll('.doc .tb:not(.form-t)')].map((e) => ['cards', 'dense', 'fit'].find((x) => e.classList.contains(x)));
@@ -106,7 +140,7 @@ test('表格：整格英文的标成英文，编号、单位和代码不标', ()
   assert.deepEqual([...h.matchAll(/<t[dh][^>]*lang="en"[^>]*>([^<]*)/g)].map((m) => m[1]), ['Word', 'Please confirm in writing.']); assert.equal((h.match(/<th [^>]*scope="col"/g) || []).length, 2);
 });
 test('打印：深色只给屏幕，手机版面也只给屏幕，折起来的会展开', () => {
-  assert.match(css.replace(/\s+/g, ''), /@mediascreen\{:root\[data-theme="?dark"?\]\{/); for (const m of css.matchAll(/@media[^{]*max-width[^{]*/g)) if (!/quiz/.test(m[0]) && /767|1023|1279|479/.test(m[0]) && !/screen/.test(m[0])) assert.fail(m[0]); assert.match(css, /details-content/);
+  assert.match(css.replace(/\s+/g, ''), /@mediascreen\{:root\[data-theme="?dark"?\]\{/); for (const m of css.matchAll(/@media[^{]*max-width[^{]*/g)) if (!/quiz/.test(m[0]) && /767|1023|1279|479/.test(m[0]) && !/screen/.test(m[0])) assert.fail(m[0]); for (const m of css.matchAll(/@media([^{]*)\{/g)) { if (/max-width/.test(m[1])) for (const part of m[1].split(',')) assert.match(part, /\bscreen\b|^\s*print\s*$/, m[0]); if (/min-width/.test(m[1])) assert.match(m[1], /^\s*print\s*,/, m[0]); } assert.match(css, /details-content/);
 });
 test('开口练：每一步只有一个蓝色按钮，就是下一步；正在录的时候一个都没有', async () => {
   const names = async (name) => { const d = new JSDOM((await draw(STATES.find((x) => x.name === name))).html).window.document; return [...d.querySelectorAll('.say .main')].filter((e) => !e.closest('[hidden]')).map((e) => (e.matches('[data-rec]') ? '录' : e.matches('[data-copy]') ? '复制' : '转')); };
