@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/price-down-brief.md
-source_sha: 39eae59c1bad
+source_sha: 9e41fdc6eb0b
 ---
 
 # The customer wants a lower price: get a decision
@@ -91,9 +91,9 @@ Losing money to keep a customer can be a choice. It is always management's choic
     |---|---|---|---|---|---|
     | A Keep 18.00, change nothing | 13,000 | 13,000 | 13,000 | 13,000 | 78,000, if the customer stays. Nothing to pay for |
     | B 16.20 from month 1 | −5,000 | −5,000 | −2,000 | 10,000 | 3,000 |
-    | C 17.40 now, 16.20 from month 4 | 7,000 | 7,000 | 10,000 | 10,000 | 39,000 |
+    | C 17.40 now, 16.20 once the new housing is approved and in use (planned: month 4) | 7,000 | 7,000 | 10,000 | 10,000 | 39,000 |
 
-    **The PM's pick is C**: the price falls when the cost falls. If the customer insists on B, the monthly losses add up to 12,000 in three months, and we look again at the end of month 3. If the new housing isn't approved by then, B keeps losing 2,000 a month.
+    **The PM's pick is C**: the price falls when the cost falls. If the housing is approved late, the price falls late too, and no unit is sold at a loss. If the customer insists on B, the monthly losses add up to 12,000 in three months, and we look again at the end of month 3. If the new housing isn't approved by then, B keeps losing 2,000 a month.
 
     Management says: "C. If they refuse, B, but the monthly losses may add up to 12,000 in total, on top of the 15,000." Then sales answers the customer.
 
