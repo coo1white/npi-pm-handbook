@@ -18,12 +18,15 @@ test('原来的每个小标题锚点都在：外面的链接带着 #，也落得
   }
   none(lost);
 });
-test('正文一个字没丢：原来每一段、每一格的字，新页里都有', () => {
+// 开一页就关一页，再歇一下：jsdom 的窗口要等这一轮跑完才放得掉。以前几百页全留着，要 4 GB 多，GitHub 上跑到一半就没内存了
+const rest = () => new Promise((ok) => setImmediate(ok));
+test('正文一个字没丢：原来每一段、每一格的字，新页里都有', async () => {
   // 目录页给没写好的页添了「修订中」，那是网站自己加的字，比的时候拿掉
-  const words = (h) => { const d = new JSDOM(h).window.document; d.querySelectorAll('.doc .wait .word').forEach((e) => e.remove()); return d.body.textContent.replace(/\s+/g, ''); }, lost = [];
+  const words = (h) => { const w = new JSDOM(h).window, d = w.document; d.querySelectorAll('.doc .wait .word').forEach((e) => e.remove()); const t = d.body.textContent.replace(/\s+/g, ''); w.close(); return t; }, lost = [];
   for (const l of ['zh', 'en']) for (const p of Object.values(D[l]).filter((x) => !/^(en|index)\.md$/.test(x.src))) {
-    const all = words(read(p.url)), doc = new JSDOM(p.html).window.document;
+    const all = words(read(p.url)), w = new JSDOM(p.html).window, doc = w.document;
     for (const e of doc.querySelectorAll('p, li, td, th, h2, h3, h4, dd, dt')) { if (e.children.length && e.querySelector('p, li, ul, table')) continue; const t = e.textContent.replace(/\s+/g, ''); if (t && t !== 'Note' && !t.replace(/^[A-Z]\w{0,24}:/, '').split(/[⭐✅❌🟢🟡🔴⚠]\ufe0f?/u).every((x) => all.includes(x))) lost.push(p.url + ' ' + t.slice(0, 40)); }
+    w.close(); await rest();
   }
   none(lost.slice(0, 10));
 });
@@ -92,21 +95,21 @@ test('打开首页才会按浏览器的语言换到中文，直接打开 /en/ �
 
 /** 一页正文里的表（模板那种空表另算）：类名、表头、每一行的格子 */
 const tables = (h) => [...new JSDOM(h.slice(h.indexOf('<main'))).window.document.querySelectorAll('.tb')].map((t) => ({ t, form: t.matches('.form-t'), head: [...t.querySelectorAll('thead th')].map((x) => x.textContent.replace(/\u200b/g, '').trim()), rows: [...t.querySelectorAll('tbody tr')] }));
-test('「谁能定什么」：手机上一列一块，每一块都有自己的表头；两种语言一样；有行名的表不受影响', () => {
+test('「谁能定什么」：手机上一列一块，每一块都有自己的表头；两种语言一样；有行名的表不受影响', async () => {
   const bad = [], seen = { zh: 0, en: 0 }, who = /^(你自己定|You decide)$/;
   for (const l of ['zh', 'en']) for (const p of Object.values(D[l]).filter((x) => !/^(en|index)\.md$/.test(x.src))) {
-    const T = tables(read(p.url)), lists = T.filter((x) => x.t.matches('.lists')), other = D[l === 'zh' ? 'en' : 'zh'][p.src]; seen[l] += lists.length;
+    await rest(); const T = tables(read(p.url)), lists = T.filter((x) => x.t.matches('.lists')), other = D[l === 'zh' ? 'en' : 'zh'][p.src]; seen[l] += lists.length;
     for (const x of T) { if (x.t.matches('.lists') !== (!x.form && who.test(x.head[0]))) bad.push(`${p.url} ${x.head.join(' / ')}：是不是清单，认错了`); if (x.t.matches('.lists') && (x.rows.length !== 1 || x.t.matches('.slim, .one, .cards') || [...x.rows[0].children].some((c, i) => c.dataset.l?.replace(/\u200b/g, '') !== x.head[i]))) bad.push(`${p.url}：清单要合成一行，每格带自己的表头`); }
     if (other && l === 'zh') { const n = tables(read(other.url)).filter((x) => x.t.matches('.lists')).length; if (n !== lists.length) bad.push(`${p.url}：中文 ${lists.length} 张，英文 ${n} 张`); }
   }
   none(bad); assert.ok(seen.zh > 9 && seen.en === seen.zh, JSON.stringify(seen)); assert.match(fs.readFileSync(new URL('../src/styles/site.css', import.meta.url), 'utf8'), /\.tb\.lists[^{]*td\[data-l\][^{]*::before \{ content: attr\(data-l\)/);
 });
-test('标签和内容成对：正文里不排成「标签、内容、标签、内容」四列，手机上第二个标签会被念成内容；空表里可以，手机上每个标签带着自己那一格', () => {
-  const bad = []; let forms = 0; for (const l of ['zh', 'en']) for (const p of Object.values(D[l]).filter((x) => !/^(en|index)\.md$/.test(x.src))) for (const x of tables(read(p.url))) {
+test('标签和内容成对：正文里不排成「标签、内容、标签、内容」四列，手机上第二个标签会被念成内容；空表里可以，手机上每个标签带着自己那一格', async () => {
+  const bad = []; let forms = 0; for (const l of ['zh', 'en']) for (const p of Object.values(D[l]).filter((x) => !/^(en|index)\.md$/.test(x.src))) { await rest(); for (const x of tables(read(p.url))) {
     const n = x.head.length, half = x.head.slice(0, n / 2).join('|'), pairs = n > 2 && n % 2 === 0 && (half === x.head.slice(n / 2).join('|') || (!x.head[1] && !x.head[3]));
     if (!x.form && pairs && !x.t.matches('.slim')) bad.push(`${p.url} ${x.head.join(' / ')}`); // 手机上照样排成格子的（slim）读得对
     if (x.form && x.t.matches('.kv')) { forms++; if (x.head.length || x.rows.some((r) => r.children.length % 2)) bad.push(`${p.url}：空表的标签没有配上格子`); }
-  }
+  } }
   none(bad); assert.ok(forms > 10, `只看到 ${forms} 张`);
 });
 test('用了别人的东西：README 里列的许可全文，都跟着网站发布', () => { const list = [...fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8').matchAll(/`(?:static|docs)\/([\w./-]*LICENSE[\w.-]*)`/g)].map((m) => m[1]); assert.ok(list.length >= 4); for (const f of list) assert.ok(fs.statSync(path.join(DIST, f)).size > 500, f); });
