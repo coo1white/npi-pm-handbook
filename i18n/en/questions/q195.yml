@@ -1,0 +1,11 @@
+id: q195
+source_sha: 0a0fd8c7d83a
+source_answer: [B]
+stem: 'For three months in a row, two or three orders a month have stopped at the same place: the customer''s warehouse has signed for the goods, but there is no goods receipt in its system, so the invoice cannot be matched. Each time, customer service sends the signed proof of delivery and chases, and the receipt is entered a few days later. This month there are two more, and customer service is already chasing them. What else do you do?'
+options:
+  A: 'Ask customer service to chase on the same day: as soon as goods are signed for, send the proof of delivery to the warehouse, so the receipt is there before the invoice'
+  B: 'Put it on the issue list (MIL) as one issue. Find out at which step it gets stuck after the signature, and why, and set one owner and one date'
+  C: 'Ask finance to invoice from the proof of delivery. The warehouse has signed, so the quantity is settled, and the customer can add the record in its system later'
+  D: 'Ask management to talk to the customer''s top managers. Three slow months in a row show that they do not take payment seriously, so it needs a meeting'
+explanation: 'B is right. When the same station stops every month, fix the cause at that station. For example, the order line may be missing on the delivery note, so the warehouse cannot enter the goods. Chasing saves only the two orders you have now. A chases a little earlier, but it still saves one order at a time, and next month it stops again. C: what gets matched with the invoice is the goods receipt in the customer''s system, not the proof of delivery, so the invoice still does not match. D says that the customer does not care before anyone has looked for the cause, and in the meeting management could not say what the customer should change.'
+followup: 'It turns out that your delivery notes do not show the order line number. What has to be done before you can close this issue?'

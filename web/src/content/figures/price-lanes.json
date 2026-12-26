@@ -1,0 +1,16 @@
+{
+ "id": "price-lanes", "kind": "swimlane", "mark": "general",
+ "lanes": [
+  {"name": {"zh": ["供应商", "一头"], "en": ["Supplier", "side"]}, "namePhone": {"zh": "供应商一头", "en": "Supplier side"}},
+  {"name": {"zh": ["客户", "一头"], "en": ["Customer", "side"]}, "namePhone": {"zh": "客户一头", "en": "Customer side"}}],
+ "nodes": [
+  {"number": 1, "lane": 0, "name": {"zh": "料的新价开始", "en": "New material price starts"}, "text": {"zh": "日期要拿到书面的", "en": "get it in writing"}},
+  {"number": 2, "lane": 0, "name": {"zh": "旧料用完", "en": "Old stock runs out"}, "text": {"zh": "从这天起，每台更贵", "en": "each unit costs more"}},
+  {"number": 3, "lane": 1, "decides": true, "name": {"zh": "和客户审价", "en": "Price review"}, "text": {"zh": "定新价多少、哪天起", "en": "agree on price and first day"}},
+  {"number": 4, "lane": 1, "name": {"zh": "客户的新价开始", "en": "New customer price starts"}, "text": {"zh": "从这天起，客户多付", "en": "the customer pays more"}}],
+ "links": [{"from": 1, "to": 2}, {"from": 1, "to": 3, "text": {"zh": "带上证据", "en": "with the evidence"}}, {"from": 3, "to": 4}],
+ "gap": {"from": 2, "to": 4, "name": {"zh": "这一段的差价，我们先垫", "en": "We carry the extra cost in between"}},
+ "alt": {
+  "zh": "一张泳道图，画的是料涨价的时候。时间从 1 到 4，两条道。供应商一头：1 料的新价开始，日期要拿到书面的；然后 2 旧料用完，从这天起，每台更贵。客户一头：带上第 1 步的证据，到 3 和客户审价，定新价多少、哪天起，这是拍板的一步；然后 4 客户的新价开始，从这天起，客户多付。两条道中间压着一段，从 2 到 4：料已经贵了，客户还付旧价，这一段的差价，我们先垫。",
+  "en": "A swimlane diagram for a material price that goes up. Time runs from 1 to 4, in two lanes. Supplier side: 1 New material price starts, get the day in writing; then 2 Old stock runs out, and from then on each unit costs more. Customer side: the evidence from step 1 goes to 3 Price review, where both sides agree on the price and its first day, this is the decision; then 4 New customer price starts, and from then on the customer pays more. Between the two lanes lies a stretch from 2 to 4: the material already costs more and the customer still pays the old price. We carry the extra cost in between."}
+}

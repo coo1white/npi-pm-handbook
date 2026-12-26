@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/forecast-to-payment.md
-source_sha: 867a51c18c5c
+source_sha: a03d40ba4a20
 ---
 
 # Delivery and payment: from the forecast to the money
@@ -21,7 +21,7 @@ Seven stations. The blue line: the payment helps buy the next materials, so one 
 |---|---|---|---|---|---|
 | 1 [Forecast](../../core/reference/glossary.md#forecast) | The quantities the customer expects to need | A demand plan by week or month | The customer's planner or buyer gives it. Your planning team takes it | The number changes after you've started buying | [Plan materials](plan-materials.md) |
 | 2 Materials | Demand plan, bill of materials (BOM), stock | All parts ready for the build | Purchasing and material control | One part arrives after the build date | [Plan materials](plan-materials.md) |
-| 3 Build | Parts, line, people | [Finished goods](../../core/reference/glossary.md#finished_goods) that quality has released | Planning, production, quality | Output is behind plan, or goods are on hold | [Handle a line problem](handle-line-abnormality.md) |
+| 3 Build | Parts, line, people | [Finished goods](../../core/reference/glossary.md#finished_goods) that quality has released | Planning, production, quality | Output is behind plan, or goods are on hold | [Plan production](plan-production.md), [handle a line problem](handle-line-abnormality.md) |
 | 4 Ship | Finished goods, the promised date | Goods on the truck, with the right papers | Warehouse and logistics | No truck or unloading time is booked | [Delivery plan](delivery-plan.md) |
 | 5 Receipt | Goods at the customer's dock | A signed [proof of delivery](../../core/reference/glossary.md#proof_of_delivery), and a [goods receipt](../../core/reference/glossary.md#goods_receipt) in the customer's system | The customer's warehouse. On your side: customer service, sales or the PM checks | Signed for, but nothing in the system | [From receipt to payment](receipt-to-payment.md) |
 | 6 Invoice | The order. The contract says when you may invoice: on shipment, on receipt or after acceptance | An [invoice](../../core/reference/glossary.md#invoice) that matches the order and the receipt | Your finance team | The customer's system shows a mismatch | [From receipt to payment](receipt-to-payment.md) |

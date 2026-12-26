@@ -1,0 +1,11 @@
+id: q194
+source_sha: 4c062a536714
+source_answer: [D]
+stem: 'Every Monday you go through the open orders along the seven stations from the forecast to the payment. Nobody has raised an alarm about any of these four orders today. Following this handbook, which one do you look at first? (The content is made up.)'
+options:
+  A: 'Order 1, at materials: the last connector arrives on Wednesday, the build starts on Friday, and purchasing checks every day'
+  B: 'Order 2, at the build: output is half a day behind plan, and planning has set overtime for Thursday evening to catch up'
+  C: 'Order 3, at shipping: the goods are in stock, and the truck and the unloading time at the customer are booked for tomorrow'
+  D: 'Order 4, at payment: signed for two weeks ago, due on Friday, and nobody can say on which day the customer will pay'
+explanation: 'D is right. Start at station 7 and go back to station 1, so payment comes first. Once the goods have left, everyone moves on to the next order, and this one is easy to forget. No payment date just before the due date is the first sign of trouble at the payment station. Look at A, B and C too, but later. In A the part arrives before the build starts, and purchasing is following it. In B the order is half a day late, and there is already a plan with a date. In C the truck and the unloading time are booked. An order is finished only when the money arrives.'
+followup: 'Finance says: "The customer has not answered our email." What one question do you ask finance to put to the customer today?'

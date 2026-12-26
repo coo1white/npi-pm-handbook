@@ -1,0 +1,18 @@
+id: q206
+dim: english
+type: single
+difficulty: 进阶
+lang: en
+stem: 'You have just finished a call with a supplier. They want to raise the price of a housing from RMB 40 to RMB 44. The order for the May 20 delivery is already confirmed at RMB 40, and purchasing has checked it. Nothing was agreed on the call. Which lines do you put in the follow-up email? (The numbers are made up.)'
+options:
+  A: '"1. May 20 delivery: confirmed at RMB 40. Please ship it at that price. 2. Your request for RMB 44: not agreed yet. We''ll reply in writing by May 14."'
+  B: '"We understand that you need RMB 44 because your costs have gone up. Please ship the May 20 delivery on time, and we''ll settle the price for it afterward."'
+  C: '"1. May 20 delivery: please ship it at RMB 40, as confirmed. 2. Later orders: we can accept RMB 44 as soon as you have sent us your cost breakdown."'
+  D: '"We''re still looking at your request for RMB 44. Please don''t ship the May 20 delivery until we have both agreed on the new price in writing."'
+answer: [A]
+explanation: 选 A。两件事分两条写：这批货已经确认过，按 40 元照常发；以后的价还没谈定，写明 not agreed yet 和哪天答复。B 把两件事混在一起：「发了再定这批的价」，等于把确认过的 40 元又拿出来谈。C 分开写了，可是第 2 条已经答应了 44 元，只差一份明细，电话里没有人同意过。D 自己把这批货停了：价格没谈定，不影响一张确认过的订单，断料的是你们。
+followup: 'The supplier replies: "OK for May 20, but we need your answer on RMB 44 by tomorrow." What do you write back?'
+pages:
+  - english/supplier-price-increase.md
+source: handbook
+status: AI 已核对

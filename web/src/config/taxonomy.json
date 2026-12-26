@@ -40,12 +40,17 @@
    "risk": {"what": {"zh": "资料有缺口，客户不批，货出不去", "en": "Documents are missing, the customer does not approve, nothing ships"}, "seen": {"zh": "试产数据出来的当天", "en": "The day the trial run data comes out"}, "tell": {"zh": "品质、客户", "en": "Quality, the customer"}, "decides": {"zh": "客户", "en": "The customer"}},
    "rights": {"own": {"zh": "资料哪天交齐，先补哪一份", "en": "When the documents are complete, and which to fix first"}, "advise": {"zh": "带条件先出货", "en": "Shipping early under conditions"}, "approves": {"zh": "品质和客户", "en": "Quality and the customer"}, "written": {"zh": "批准书，写明条件和到期日", "en": "The approval, with its conditions and its end date"}}},
   {"id": "4-delivery", "n": 4, "on": "path", "zh": "持续交付", "en": "Delivery and payment", "d": "从客户预测到备料、生产、送货、签收，再到开票和收款。", "den": "From the customer forecast to parts, production, delivery and proof of delivery, then the invoice and the payment.",
+   "groups": [
+    {"id": "flow", "zh": "从预测到回款", "en": "From forecast to payment"},
+    {"id": "parts", "zh": "料和供应商", "en": "Parts and suppliers"},
+    {"id": "urgent", "zh": "客户停线，灰色地带", "en": "Customer line down, gray areas"}
+   ],
    "steps": [
     {"zh": "接客户预测", "en": "Take in the customer forecast", "name": "Develop baseline demand forecasts", "who": {"zh": "客户给，计划接，PM 盯变化", "en": "The customer gives it, planning takes it in, the PM watches for changes"}, "page": "hardware/how-to/forecast-to-payment.md"},
     {"zh": "提前备料", "en": "Prepare parts ahead", "name": "Create materials plan", "who": {"zh": "采购；要不要先买由客户书面同意", "en": "Purchasing; the customer agrees in writing to buying early"}, "page": "hardware/how-to/plan-materials.md"},
-    {"zh": "谈价：客户一头，供应商一头", "en": "Talk about price, with the customer and with the supplier", "name": "Price review", "who": {"zh": "商务和采购", "en": "Sales and purchasing"}},
+    {"zh": "谈价：客户一头，供应商一头", "en": "Talk about price, with the customer and with the supplier", "name": "Price review", "who": {"zh": "商务和采购", "en": "Sales and purchasing"}, "page": "hardware/how-to/price-review.md"},
     {"zh": "客户指定料", "en": "Parts from a source the customer names", "name": "Customer-directed sources (directed buy)", "who": {"zh": "客户指定，品质和采购仍要管", "en": "The customer names the source; quality and purchasing still manage it"}, "page": "hardware/how-to/plan-materials.md"},
-    {"zh": "排产，排线，排人", "en": "Plan production, lines and people", "name": "Master production schedule; schedule production", "who": {"zh": "计划和生产", "en": "Planning and production"}},
+    {"zh": "排产，排线，排人", "en": "Plan production, lines and people", "name": "Master production schedule; schedule production", "who": {"zh": "计划和生产", "en": "Planning and production"}, "page": "hardware/how-to/plan-production.md"},
     {"zh": "物料齐套", "en": "Have the full set of parts", "name": "Material readiness; clear to build", "who": {"zh": "物控，PM 催", "en": "Material control; the PM chases"}, "page": "hardware/how-to/delivery-plan.md"},
     {"zh": "生产，成品入库", "en": "Produce, and put finished goods in stock", "name": "Produce product; finished goods inventory", "who": {"zh": "生产和仓库", "en": "Production and warehouse"}, "page": "hardware/how-to/delivery-plan.md"},
     {"zh": "交付计划，约送货时间", "en": "Plan the delivery and book a time slot", "name": "Delivery plan; dock appointment", "who": {"zh": "物流，PM 和客户对日期", "en": "Logistics; the PM agrees the date with the customer"}, "page": "hardware/how-to/delivery-plan.md"},
@@ -89,6 +94,7 @@
   {"id": "hardware/how-to/quote-and-handover.md", "chapter": "1-rfq", "zh": "算出报价，交接给项目", "en": "Price the job and hand it over"},
   {"id": "hardware/how-to/forecast-to-payment.md", "chapter": "4-delivery", "zh": "交付与回款：从客户预测到钱到账", "en": "Delivery and payment: from the forecast to the money"},
   {"id": "hardware/how-to/plan-materials.md", "chapter": "4-delivery", "zh": "还没有订单，料先备到哪", "en": "Plan materials before there is an order"},
+  {"id": "hardware/how-to/plan-production.md", "chapter": "4-delivery", "zh": "排产：做得完吗", "en": "Plan production: can we make it in time?"},
   {"id": "hardware/how-to/delivery-plan.md", "chapter": "4-delivery", "zh": "排交付计划", "en": "Make the delivery plan"},
   {"id": "hardware/how-to/receipt-to-payment.md", "chapter": "4-delivery", "zh": "从签收到回款：三张单子要对得上", "en": "From receipt to payment: three papers that must match"},
   {"id": "hardware/how-to/line-down-response.md", "chapter": "4-delivery", "zh": "客户停线了，我们多快回应？", "en": "The customer's line is down: how fast do we respond?"},

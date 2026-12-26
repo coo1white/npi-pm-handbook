@@ -122,6 +122,8 @@ nav:
           - Run the 4-hour acceptance test: hardware/how-to/run-buyoff-test.md
           - "Delivery and payment: from the forecast to the money": hardware/how-to/forecast-to-payment.md
           - Plan materials before there is an order: hardware/how-to/plan-materials.md
+          - "Price review: connect the supplier's price and the customer's": hardware/how-to/price-review.md
+          - "Plan production: can we make it in time?": hardware/how-to/plan-production.md
           - Make the delivery plan: hardware/how-to/delivery-plan.md
           - "From receipt to payment: three papers that must match": hardware/how-to/receipt-to-payment.md
           - Decide how many spare parts to stock: hardware/how-to/plan-spare-parts.md

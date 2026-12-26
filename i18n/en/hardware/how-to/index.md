@@ -13,6 +13,7 @@ How to do one thing: **steps only**. This section covers work that is specific t
 |---|---|---|
 | Review a product's manufacturability | [Do a DFM/DFA review](dfm-dfa-review.md) | [Technical design review](../reference/checklists/tech-review.md) |
 | Work out costs and find savings | [Do cost analysis and cost-down](cost-down.md) | — |
+| Let the customer's price follow a material price | [Price review](price-review.md) | — |
 | Handle a sudden problem on the line | [Handle an abnormality on the line](handle-line-abnormality.md) | — |
 | Run the 4-hour test at FAT/SAT | [Run the 4-hour acceptance test](run-buyoff-test.md) | [FAT/SAT acceptance](../reference/checklists/buyoff.md), [acceptance report](../reference/templates/buyoff-report.md) |
 | Decide what spare parts to stock, and how many | [Decide how many spare parts and wear parts to stock](plan-spare-parts.md) | [Mass-production readiness](../reference/checklists/mp-readiness.md) |

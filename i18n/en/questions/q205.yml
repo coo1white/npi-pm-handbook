@@ -1,0 +1,11 @@
+id: q205
+source_sha: 6defc7d0d0cb
+source_answer: [C]
+stem: 'A supplier wants to raise the price of a cable by 10%. The next delivery is already on a confirmed order. On the phone, their sales manager says: "Just say yes, and we''ll ship on time." You can''t approve prices. Purchasing has agreed that you may promise a written reply by noon on Friday. Which answer keeps the door open without agreeing to the price? (The situation is made up.)'
+options:
+  A: '"Okay, please ship it on time. The price shouldn''t be a problem, and we can work out the details next week."'
+  B: '"That sounds like a threat to me. If this delivery is late, we''ll move the cable to another supplier."'
+  C: '"I can''t say yes to something I can''t approve. What I can do is get you a clear answer by noon on Friday."'
+  D: '"Price isn''t my area, so I can''t help you with that. Please talk to purchasing directly and let me know what they say."'
+explanation: 'C is right. First you say that you have no authority to approve it, and then you offer something you can do: a clear answer by noon on Friday. You have not agreed, and the other side does not hang up with nothing. A: "The price shouldn''t be a problem" will be heard as a yes to the increase, and next week it is too late to discuss it. B uses another supplier as pressure while this delivery is still in their hands. The talk can easily turn into a fight, and changing the supplier is not your decision either. D is true, but it pushes the other person away. There is no time for an answer, and nobody takes care of this delivery.'
+followup: 'The sales manager says: "Friday is too late. I need it today." What do you say, without giving a price?'

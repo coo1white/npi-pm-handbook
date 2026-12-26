@@ -228,6 +228,8 @@ nav:
           - 跑 4 小时验收实测: hardware/how-to/run-buyoff-test.md
           - 交付与回款：从客户预测到钱到账: hardware/how-to/forecast-to-payment.md
           - 还没有订单，料先备到哪: hardware/how-to/plan-materials.md
+          - 谈价：两头的价格怎么接上: hardware/how-to/price-review.md
+          - 排产：做得完吗: hardware/how-to/plan-production.md
           - 排交付计划: hardware/how-to/delivery-plan.md
           - 从签收到回款：三张单子要对得上: hardware/how-to/receipt-to-payment.md
           - 定备件和易损件的数量: hardware/how-to/plan-spare-parts.md

@@ -1,0 +1,10 @@
+id: time_fence
+label: Time fence
+en: Time fence
+zh: 时间围栏
+category: supply
+status: official
+source: [csus_mps, reid_mps]
+def_zh: 排产计划里的一条界线；界线以内的几周已经排定，要改得由更高一级批准
+def_en: A line in the production schedule; the weeks inside it are frozen, and a change there needs approval from a higher level
+added: '2026-12-26'

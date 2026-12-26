@@ -1,0 +1,10 @@
+id: load
+label: Load
+en: Load
+zh: 负荷
+category: supply
+status: official
+source: [rr_load]
+def_zh: 一条线或一台设备，一段时间里要做的活，常换成小时；和产能比，就知道做不做得完
+def_en: The work a line or a piece of equipment has to do in a period, often in hours; compare it with the capacity to see if it fits
+added: '2026-12-26'

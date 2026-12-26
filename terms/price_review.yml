@@ -1,0 +1,10 @@
+id: price_review
+label: Price review
+en: Price review
+zh: 审价
+category: supply
+status: common
+source: [faro_sanmina]
+def_zh: 买卖两边按约好的日子一起看价格要不要改；多久一次，看合同
+def_en: A meeting on an agreed day where buyer and seller decide if a price should change; the contract says how often
+added: '2026-12-26'

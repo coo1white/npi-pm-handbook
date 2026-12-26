@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/plan-materials.md
-source_sha: 933f251b0bb5
+source_sha: 2f52003359c3
 ---
 
 # Plan materials before there is an order
@@ -39,7 +39,7 @@ Put each new forecast beside the last one and ask:
 2. Which zone are those weeks in?
 3. What have we already bought for them?
 
-A drop in zone 2 means money: tell purchasing and sales the same day. For a rise, check lead times before anyone says yes.
+A drop in zone 2 means money: tell purchasing and sales the same day. For a rise, check lead times, then check that [the line can make it](plan-production.md), before anyone says yes.
 
 ## 3 Find the parts that cross a line
 
@@ -119,7 +119,8 @@ Limits differ from company to company. See [what a PM can decide](../../core/ref
 Take your longest lead time part. Find its latest order date, and the zone it falls in.
 
 - The whole loop: [from forecast to payment](forecast-to-payment.md)
-- Next station: [make the delivery plan](delivery-plan.md)
+- Next, if a price changes: [price review](price-review.md)
+- Next station: [plan production](plan-production.md)
 - The supplier wants more money: [supplier price increase](../../core/how-to/supplier-price-hike.md)
 
 [^ncnr]: CalcuQuote (Elisa Industriq), [What is NCNR in electronics?](https://www.elisaindustriq.com/resources/blog/ncnr-electronic-components-material-liability), November 2026.

@@ -1,0 +1,12 @@
+id: master_production_schedule
+label: MPS
+en: Master production schedule
+abbr: MPS
+zh: 主生产计划
+category: supply
+status: official
+source: [csus_mps]
+source_zh: [siemens_mps_zh]
+def_zh: 工厂的正式排产表：哪种成品、做多少、哪天做完；由计划负责
+def_en: "The factory's formal schedule: which finished product, how many, and finished by when; planning owns it"
+added: '2026-12-26'

@@ -1,0 +1,11 @@
+id: q208
+source_sha: da55b5e430ef
+source_answer: [D]
+stem: 'One line builds two products. In week 5, your product needs 4,200 units. The line makes 120 good units an hour, measured, with a yield of 96%. The other product takes 9 hours to build. On top of that, there are two changeovers of 1 hour each. The line normally has 40 hours a week. HR has confirmed that up to 8 hours of overtime on Saturday is allowed. Can the line finish week 5? (The numbers are made up.)'
+options:
+  A: 'It needs 35 hours, less than 40. It fits without overtime, so you can tell the customer today that there is no problem'
+  B: 'It needs 44 hours, 4 too many. Half a day on Saturday is enough. No product is made in a changeover, so you leave it out'
+  C: 'It needs 47.5 hours, 7.5 too many. You also divide by 96%, so the overtime is almost full. Ask the customer for a new date first'
+  D: 'It needs 46 hours, 6 too many. If no earlier week has room, ask production for Saturday overtime, within the 8 hours'
+explanation: 'D is right. 4,200 ÷ 120 = 35 hours. Add 9 hours for the other product and 2 hours of changeover, and you get 46 hours, 6 above normal. First see if an earlier week has room. If not, use Saturday, and then check the parts and the people. A counts only your own product and forgets the other work on the line. B leaves out the changeovers: the line stands still, so those 2 hours cannot make product. C takes out the rejects twice. "120 good units an hour" already leaves them out, and dividing by 96% makes you move a date that you can keep.'
+followup: 'Production says that 120 is the design speed, not a measured one. What do you do next?'

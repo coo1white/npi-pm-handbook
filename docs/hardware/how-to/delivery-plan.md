@@ -15,7 +15,7 @@
 | 1 到客户码头 | PM 或商务谈定日期和地点，物流约卸货时间 |
 | 2 发车 | 物流 |
 | 3 包装好，[成品](../../core/reference/glossary.md#finished_goods)（Finished goods）入库 | 仓库 |
-| 4 做完、已放行 | 生产做完，再由[质量放行](../reference/quality-decisions.md) |
+| 4 做完、已放行 | 生产做完（[做得完吗](plan-production.md)），再由[质量放行](../reference/quality-decisions.md) |
 | 5 [物料齐套](../../core/reference/glossary.md#clear_to_build)（Clear to build，CTB） | 物控 |
 | 6 收到采购订单（Purchase order，PO），或者书面的样品要求 | 商务或 PM |
 
@@ -119,7 +119,7 @@
 
 拿你的下一次交货，把到码头的日期写在最上面，往回数到今天。
 
-- 前一个环节：[还没有订单，料先备到哪](plan-materials.md)
+- 前一个环节：[排产：做得完吗](plan-production.md)
 - 看全程：[从客户预测到钱到账](forecast-to-payment.md)
 
 [^keen]: Keenfinity，[Supplier Logistics Manual](https://www.keenfinity-group.com/media/pb/media/support_1/information_for_business_partners/keenfinity-logistics-supplier-manual.pdf)，2.1、5.1 和 6.3 节，2025-10。

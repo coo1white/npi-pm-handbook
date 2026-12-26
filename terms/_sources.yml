@@ -797,3 +797,45 @@ far_kickback:
   url: https://www.law.cornell.edu/cfr/text/48/52.203-7
   read: full
   date: 2026-12-26
+rr_load:
+  name: Rolls-Royce
+  title: Rolls-Royce, How to Understand and Manage Load and Capacity, version 2 (2020)
+  url: https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/sustainability/value-chain-competitiveness/6-vcc-how-to-understand-and-manage-load-and-capacity-v2.pdf
+  read: part
+  date: 2026-12-26
+odette_lg11:
+  name: Odette LG11
+  title: Odette, Production Capacity Assessment Tool Guidelines, LG11 (2014)
+  url: https://www.odette.org/uploads/resources/document/LG11_Production_Capacity_Assessment-Tool.pdf
+  read: part
+  date: 2026-12-26
+csus_mps:
+  name: CSU Sacramento
+  title: California State University, Sacramento, Chapter 12 Key Terms
+  url: https://csus.edu/indiv/f/freemand/class%20notes/ch%2012%20key%20terms.htm
+  read: part
+  date: 2026-12-26
+siemens_mps_zh:
+  name: 西门子
+  title: 西门子中国，主生产计划
+  url: https://www.siemens.com/zh-cn/technology/master-production-schedule/
+  read: part
+  date: 2026-12-26
+reid_mps:
+  name: Reid & Sanders
+  title: Reid and Sanders, Operations Management, 5th edition, Supplement D, Stabilizing the MPS
+  url: https://www.oreilly.com/library/view/operations-management-an/9781118122679/supled-sec012.html
+  read: part
+  date: 2026-12-26
+faro_sanmina:
+  name: FARO and Sanmina contract
+  title: FARO Technologies and Sanmina, manufacturing agreement (2021), section 2
+  url: https://contracts.justia.com/companies/faro-technologies-inc-507/contract/205185/
+  read: part
+  date: 2026-12-26
+accountingtools:
+  name: AccountingTools
+  title: AccountingTools, Purchase price variance definition
+  url: https://www.accountingtools.com/articles/purchase-price-variance
+  read: part
+  date: 2026-12-26

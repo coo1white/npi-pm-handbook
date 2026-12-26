@@ -1,0 +1,11 @@
+id: q189
+source_sha: e6a9d5fbab05
+source_answer: [C]
+stem: 'The quotation has to go to the customer by the end of today. Finance has worked out that at the price sales has discussed, you lose RMB 2 on every unit, and the customer expects 10,000 units a month. The sales manager says: "Management said in the meeting that this is a strategic customer. We take the job even if we lose a little." You have nothing in writing. What do you do first? (The numbers are made up.)'
+options:
+  A: 'Send it today. Management has already spoken in the meeting, so you note it in the minutes and complete the approval form before the kickoff'
+  B: 'Do not send it today. A job that loses money should not be taken, so ask sales to raise the price above cost and send a new quotation then'
+  C: 'Before it goes out, ask management to decide in writing: why we accept a loss, the most we may lose, for how many units, and when to review it'
+  D: 'Send it today. Work out the cost with a yield of 99% instead of 95%, so there is no loss on paper, and make up the rest with a faster line later'
+explanation: 'C is right. The loss is RMB 20,000 a month, and whether to take the job is management''s decision. Your part is to show the size of the loss the same day and get a decision with a limit, and only then does sales send the price. A: one sentence in a meeting has no amount and no end date. Once the quotation is out, you cannot take it back, and if the loss grows, nobody can say who agreed to it. B makes the decision for management: earning less or accepting a loss to keep a customer can be the company''s choice. D only hides the loss. Management sees a false number, and every unit still loses money in mass production.'
+followup: 'Management replies with one word, "Approved", and gives no limit. What do you ask next?'

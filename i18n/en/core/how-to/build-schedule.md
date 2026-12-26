@@ -1,6 +1,6 @@
 ---
 source: core/how-to/build-schedule.md
-source_sha: 2d5e2bb1b084
+source_sha: bf439c08d82b
 ---
 
 # Build a project schedule
@@ -120,7 +120,7 @@ If the customer only asks how it is going, answer from the latest schedule: what
 If the customer wants an earlier date, for example: "Can mass production start 2 weeks earlier?" It works like catching up after a delay: calculate first, then answer.
 
 1. **On the spot, only say when you will answer.** Do not say yes, and do not say no: *Let me check what we can move. I'll come back to you with options by noon on Wednesday, your time.*
-2. **Look at which parts of the critical path can get shorter.** Can the long-lead parts be expedited or come in batches? Is there enough capacity, or can you add shifts? Which validations can you not skip? If you shorten only work that is not on the critical path, the date does not move.
+2. **Look at which parts of the critical path can get shorter.** Can the long-lead parts be expedited or come in batches? Is there enough capacity, or can you add shifts ([how to work it out](../../hardware/how-to/plan-production.md))? Which validations can you not skip? If you shorten only work that is not on the critical path, the date does not move.
 3. **Give two or three options, and recommend one.** For each, write the date, the extra cost and the extra risk, and let the customer choose. Before you send any cost, show it to the person on your side who has the authority to quote:
 
     | Option (illustrative numbers) | Date | Extra cost | Extra risk |

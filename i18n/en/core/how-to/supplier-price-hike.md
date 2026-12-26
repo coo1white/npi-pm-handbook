@@ -1,6 +1,6 @@
 ---
 source: core/how-to/supplier-price-hike.md
-source_sha: 367a0990da66
+source_sha: 13202813a917
 ---
 
 # The supplier wants a higher price: sign, or no deliveries
@@ -104,6 +104,7 @@ It is the same in a software project. When a cloud service suddenly raises its p
 
 Today, check one part that has only one supplier, together with purchasing: until when the contract price is fixed, how many days the stock lasts, and how soon you could use a second source.
 
+- The new price is signed, when can the customer's price follow: [price review](../../hardware/how-to/price-review.md)
 - What to say on the phone: [the supplier wants a higher price, or will not ship](../../english/supplier-price-increase.md)
 
 [^1]: An article by a US law firm, about the law in Michigan: [I Protest: Escaping the Offer You Can't Refuse](https://www.wnj.com/updates/i-protest-escaping-the-offer-you-cant-refuse/) (Warner Norcross + Judd, 2019-02-05).

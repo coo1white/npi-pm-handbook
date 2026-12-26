@@ -1,0 +1,18 @@
+id: q205
+dim: english
+type: single
+difficulty: 进阶
+lang: en
+stem: 'A supplier wants to raise the price of a cable by 10%. The next delivery is already on a confirmed order. On the phone, their sales manager says: "Just say yes, and we''ll ship on time." You can''t approve prices. Purchasing has agreed that you may promise a written reply by noon on Friday. Which answer keeps the door open without agreeing to the price? (The situation is made up.)'
+options:
+  A: '"Okay, please ship it on time. The price shouldn''t be a problem, and we can work out the details next week."'
+  B: '"That sounds like a threat to me. If this delivery is late, we''ll move the cable to another supplier."'
+  C: '"I can''t say yes to something I can''t approve. What I can do is get you a clear answer by noon on Friday."'
+  D: '"Price isn''t my area, so I can''t help you with that. Please talk to purchasing directly and let me know what they say."'
+answer: [C]
+explanation: 选 C。先说清自己没有权批，再给一件做得到的事：周五中午前给答复。没答应，也没让对方空手挂电话。A 的 The price shouldn't be a problem 会被听成答应涨价，下周再谈就晚了。B 用换供应商来压人，这批货还在对方手上，容易把话说僵，你也没有权决定换不换。D 说的是实话，可是等于把对方推开：没有答复时间，这批货怎么办也没有人接。
+followup: 'The sales manager says: "Friday is too late. I need it today." What do you say, without giving a price?'
+pages:
+  - english/supplier-price-increase.md
+source: handbook
+status: AI 已核对

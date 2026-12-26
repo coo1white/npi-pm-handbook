@@ -101,6 +101,7 @@ PM 算账、给建议，**不能自己答应涨价**。具体额度按公司规�
 
 今天和采购一起查一颗只有一家供的料：合同价保到哪天、库存撑几天、第二家最快几天能用上。
 
+- 新价签了，客户的价哪天能跟着变：[谈价，两头的价格怎么接上](../../hardware/how-to/price-review.md)
 - 电话里英文怎么说：[供应商要涨价，不同意就不发货](../../english/supplier-price-increase.md)
 
 [^1]: 美国律所文章，讲的是密歇根州法律：[I Protest: Escaping the Offer You Can't Refuse](https://www.wnj.com/updates/i-protest-escaping-the-offer-you-cant-refuse/)（Warner Norcross + Judd，2019-02-05）。

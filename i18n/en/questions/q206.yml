@@ -1,0 +1,11 @@
+id: q206
+source_sha: 32b1855a723d
+source_answer: [A]
+stem: 'You have just finished a call with a supplier. They want to raise the price of a housing from RMB 40 to RMB 44. The order for the May 20 delivery is already confirmed at RMB 40, and purchasing has checked it. Nothing was agreed on the call. Which lines do you put in the follow-up email? (The numbers are made up.)'
+options:
+  A: '"1. May 20 delivery: confirmed at RMB 40. Please ship it at that price. 2. Your request for RMB 44: not agreed yet. We''ll reply in writing by May 14."'
+  B: '"We understand that you need RMB 44 because your costs have gone up. Please ship the May 20 delivery on time, and we''ll settle the price for it afterward."'
+  C: '"1. May 20 delivery: please ship it at RMB 40, as confirmed. 2. Later orders: we can accept RMB 44 as soon as you have sent us your cost breakdown."'
+  D: '"We''re still looking at your request for RMB 44. Please don''t ship the May 20 delivery until we have both agreed on the new price in writing."'
+explanation: 'A is right. Two topics, two separate lines. This delivery is already confirmed, so it ships at RMB 40 as planned. The price for the future is still open, so you write "not agreed yet" and say when you will reply. B mixes the two. "Ship first, and settle the price for it afterward" opens up the confirmed RMB 40 again. C keeps them apart, but line 2 already accepts RMB 44, with only the breakdown missing, and nobody agreed to that on the call. D stops your own delivery. An open price talk does not change a confirmed order, and you are the one who would run out of parts.'
+followup: 'The supplier replies: "OK for May 20, but we need your answer on RMB 44 by tomorrow." What do you write back?'

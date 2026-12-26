@@ -1,0 +1,10 @@
+id: capacity
+label: Capacity
+en: Capacity
+zh: 产能
+category: supply
+status: official
+source: [rr_load, odette_lg11]
+def_zh: 一条线或一组人，一段时间里能做多少；常分两个数：正常的，和加班加班次以后的上限
+def_en: How much a line or a team can do in a period; often two numbers, the normal one and the limit with overtime and extra shifts
+added: '2026-12-26'

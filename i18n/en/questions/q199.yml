@@ -1,0 +1,11 @@
+id: q199
+source_sha: debeb8958de2
+source_answer: [D]
+stem: 'Both sides have confirmed by email that from March 1 the price of a bracket drops from RMB 48 to RMB 45. In March the customer received 1,000 pieces. The quantity is correct, and you invoiced RMB 45 each. The customer''s system says that the price does not match and blocks the invoice. The purchase order still says RMB 48. Who corrects which paper? (The numbers are made up.)'
+options:
+  A: 'Finance changes the invoice back to RMB 48, so it matches the order and the customer pays. The extra RMB 3,000 is returned next month'
+  B: 'The customer''s warehouse corrects the goods receipt and enters RMB 45. Then two of the three papers agree, and the system releases the invoice'
+  C: 'Finance issues a credit note for RMB 3,000, which is RMB 3 for each piece, to bring the invoice down to the new price'
+  D: 'Sales sends the email that confirms the lower price to the customer''s buyer, and asks them to change the price in the order to RMB 45'
+explanation: 'D is right. Correct the paper that is wrong. The agreed price is RMB 45, so the invoice is correct. The purchase order was not updated. The customer''s buyer has to change it, and sales asks for that with the written confirmation. A turns a correct paper into a wrong one. The papers match, but the price is not the one you agreed on, and you have to return money later. B picks the wrong paper. The goods receipt is about the quantity and usually shows no price. C: a credit note is for an invoice that is too high. This one already says RMB 45, and taking off another RMB 3 would make it RMB 42.'
+followup: 'The customer says that changing the order needs two weeks of approvals, and this invoice is due next week. Who do you ask to talk to whom, and about what?'

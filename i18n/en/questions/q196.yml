@@ -1,0 +1,11 @@
+id: q196
+source_sha: ed5e75126e4e
+source_answer: [A]
+stem: 'The authorization signed by the customer says: part number X, 2,400 pieces, USD 3 each, non-cancelable and non-returnable (NCNR), and the customer pays for what is not used. The supplier sells a reel of 3,000 pieces and has already refused to split one. The latest order date is 4 days away, and purchasing wants to order today. What do you do? (The numbers are made up.)'
+options:
+  A: 'First ask the customer to sign for 3,000 pieces, and to pay for the extra 600 as well if they are not used'
+  B: 'Order 3,000 today. The authorization says that the customer pays for what is not used, and that includes the 600'
+  C: 'Order 2,400 today, exactly the number in the authorization, and ask purchasing to talk to the supplier about splitting a reel'
+  D: 'Order 3,000 today. Put the extra 600 on the list of excess material, and claim the money from the customer at the end of the month'
+explanation: 'A is right. The authorization covers only 2,400 pieces. The extra 600 are worth USD 1,800, and nothing says who pays for them. You still have 4 days, and adding this before the order is the easiest way. B treats something the customer never wrote as if it were written. They will say that they authorized 2,400. C: the supplier has already refused to split a reel, so it will not accept this order, and you lose several days. D does it in the wrong order. NCNR parts cannot be returned once the order is accepted. If you ask for the money later, you have nothing to show, and your own company will probably pay.'
+followup: 'Four days have passed, and the customer has not signed the addition. What do you take to management, and what do you ask them to decide?'

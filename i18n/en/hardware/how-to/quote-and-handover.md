@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/quote-and-handover.md
-source_sha: e8293c958d66
+source_sha: 849d19d9424d
 ---
 
 # Price the job and hand it over
@@ -58,7 +58,19 @@ Profitability analysis and internal approval come before the quotation goes out.
 
 The PM's part is to see the risk early, write it down and tell people. Taking the loss is management's decision.
 
-## 4 After award: hand it over
+## 4 After the quotation goes out, before the award {#before-award}
+
+The customer compares your quotation with others, and you may have to change it. A general process list has its own step for revising a quotation.[^apqc] Sales answers the customer, and the PM supplies the facts. **Until management approves again, nobody agrees to a new price, date or term on the spot.**
+
+| The customer says | How to answer | Who decides |
+|---|---|---|
+| "The volume has changed" or "One line of the specification has changed" | Work out the affected blocks again, update the assumptions and exclusions, and send a new version | Each block's owner gives the number; management approves the new price |
+| "Can you go lower?", and nothing else has changed | Say which block can get cheaper, and what has to change for that. If no block changes, the cut comes out of the margin | Management |
+| Terms that differ from your last version: payment, delivery, liability | List every difference, line by line, with the extra cost and risk | Management, in writing, before you accept |
+
+Put a version number, a date and an end date on every version, and say that the old one is no longer valid. After the award, compare with the last version.
+
+## 5 After award: hand it over {#4-after-award-hand-it-over}
 
 Compare the [award](../../core/reference/glossary.md#award) with your last quotation, line by line: price, volume, dates and terms may have moved. If one line is different, ask sales not to accept the award yet and to tell the customer so in writing, because management approved something else. Send the difference to sales and management in writing. Either management approves it in writing, or sales goes back to the customer. Once every line matches or is approved, sales and the PM go through this list together, before the kickoff.
 
@@ -124,15 +136,17 @@ This is experience. We haven't found a study that measures it.
 1. A station is added in NPI that nobody saw. Is it the contingency reserve or the management reserve?
 2. Sales says: "We'll lose money, but they're strategic." What do you ask for?
 3. Someone offers you a competitor's quotation. What do you do?
+4. Three days after the quotation went out, the customer says: "Take off 3% and you win the job today." Volume and specification are the same. How do you answer?
 
 ??? note "Answers"
     1. Management reserve, so ask management. First check if a written assumption lets sales talk to the customer.
     2. Written approval from management, with the reason, a limit in money and time, and a date to look again.
     3. Don't take it and don't use it. Tell your manager or legal.
+    4. Don't agree on the spot. First check if any block can really get cheaper. If none can, the 3% comes out of the margin, so management decides. Sales tells the customer which day you will answer.
 
 ??? note "Sources, and what is this handbook's advice"
-    - From sources: the parts of a price; the two reserves and who typically controls them; what two contracts say about price changes; profitability analysis and approval before the quotation goes out; what counts as an unfair practice.
-    - This handbook's advice: the owners, one decision on one page, a limit on every planned loss, and the handover list. We found no standard name or list for this handover.
+    - From sources: the parts of a price; the two reserves and who typically controls them; what two contracts say about price changes; profitability analysis and approval before the quotation goes out, and new versions after it; what counts as an unfair practice.
+    - This handbook's advice: the owners, one decision on one page, a limit on every planned loss, how to answer the customer before the award, and the handover list. We found no standard name or list for this handover.
     - This page is a reference to help you decide. It isn't legal advice, and laws differ by country. AI has checked it. No working PM has reviewed it yet.
 
 ## Next step
@@ -140,6 +154,7 @@ This is experience. We haven't found a study that measures it.
 Take your current project's quotation, and write one name beside each block.
 
 - Find the gaps first: [read an RFQ](read-rfq.md)
+- A material price changes in mass production: [price review](price-review.md)
 - The customer wants a lower price later: [get a decision](price-down-brief.md)
 - Know your limits: [who can decide what](../../core/reference/decision-rights.md)
 
@@ -148,4 +163,4 @@ Take your current project's quotation, and write one name beside each block.
 [^faro]: [Manufacturing services agreement between FARO Technologies and Sanmina](https://contracts.justia.com/companies/faro-technologies-inc-507/contract/205185/), July 2021, section 2.1. One contract, not a general rule.
 [^flex]: Flex, [Manufacturing Services Agreement, template](https://flex.com/downloads/corporate-manufacturing-services-agreement-msa), 2022, section 3.4. One template, not a general rule.
 [^wipo]: World Intellectual Property Organization, [Trade secrets: frequently asked questions](https://www.wipo.int/en/web/trade-secrets/tradesecrets_faqs), read December 2026.
-[^apqc]: APQC, Process Classification Framework, cross-industry, version 8.0, steps 3.5.3.10 to 3.5.3.13, listed on [this APQC page](https://www.apqc.org/resources/benchmarking/open-standards-benchmarking/measures/business-entity-revenue-generated-b2b).
+[^apqc]: APQC, Process Classification Framework, cross-industry, version 8.0, steps 3.5.3.10 to 3.5.3.15, listed on [this APQC page](https://www.apqc.org/resources/benchmarking/open-standards-benchmarking/measures/business-entity-revenue-generated-b2b).
