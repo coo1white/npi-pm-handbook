@@ -303,7 +303,7 @@ A question sits in the middle in the text column. The answer choices are the sam
 
 ## 7. Phone
 
-One column, 16px at the sides. Nothing slides sideways and no text is cut off with dots. One exception: a diagram much wider than it is tall slides inside its own frame, because shrinking it makes its words too small to read. The smallest thing to tap is 40px high. Between a phone and 768px a diagram keeps its phone drawing, at most 400px wide. Every page is checked at 390px and 1440px, in light and dark, before release. Pages that a script draws are checked after they are drawn.
+One column, 16px at the sides. Nothing slides sideways and no text is cut off with dots. One exception: a flow chart that doesn't fit slides inside its own frame once shrinking it further makes its words too small to read (12px, or 10px in a chart taller than it is wide). The smallest thing to tap is 40px high. Between a phone and 768px a diagram keeps its phone drawing, at most 400px wide. Every page is checked at 390px and 1440px, in light and dark, before release. Pages that a script draws are checked after they are drawn.
 
 **On paper** (A4): only the text, in light colours, also when the screen is dark. It uses the computer layout and the wide drawings. A figure, a one page report, an excerpt or a table row is never cut across two pages, and a heading stays with the text below it. Folded parts print open where the browser can do that.
 

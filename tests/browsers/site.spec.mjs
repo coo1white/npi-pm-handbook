@@ -336,7 +336,7 @@ for (let n = 0; n < PARTS; n++) test(`每一页：没有字被切掉、跑到屏
   for (const u of PAGES.filter((_, i) => i % PARTS === n)) {
     await page.goto(u);
     const x = await page.evaluate(async (screen) => {
-      await document.fonts.ready; const root = document.documentElement, W = Math.min(root.clientWidth, screen), out = new Set(), seen = new Map(); if (root.scrollWidth > W + 1) out.add(`整页能左右滑 ${root.scrollWidth - W}px`);
+      await document.fonts.ready; const root = document.documentElement, W = Math.min(root.clientWidth, screen), out = new Set(), seen = new Map(); if (root.scrollWidth > W + 1) out.add(`整页能左右滑 ${root.scrollWidth - W}px：` + [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right + scrollX > W + 1).slice(-3).map((e) => `${e.tagName}.${e.className?.baseVal ?? e.className} ${e.textContent.trim().slice(0, 20)}`).join('；'));
       // 只给读屏听的字缩成 1 像素，不算；同一个框只量一次
       const box = (p) => { if (!seen.has(p)) { const s = getComputedStyle(p), clip = /hidden|clip/.test(s.overflowX); seen.set(p, { unseen: clip && s.position === 'absolute' && p.offsetWidth <= 1, clip: clip && p.getBoundingClientRect() }); } return seen.get(p); };
       const past = (b, l, r) => b.right > r + 1 || b.left < l - 1;
@@ -344,7 +344,9 @@ for (let n = 0; n < PARTS; n++) test(`每一页：没有字被切掉、跑到屏
       while (w.nextNode()) {
         const t = w.currentNode, e = t.parentElement; if (!t.data.trim() || e.closest('script, style, svg, textarea, option') || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
         const up = []; for (let p = e; p && p.tagName !== 'MAIN'; p = p.parentElement) up.push(box(p)); if (up.some((b) => b.unseen)) continue;
-        const r = document.createRange(), word = t.data.trim().slice(0, 30); r.selectNodeContents(t); const lines = [...r.getClientRects()].filter((b) => b.width >= 1);
+        const r = document.createRange(), word = t.data.trim().slice(0, 30), rects = () => [...r.getClientRects()].filter((b) => b.width >= 1); r.selectNodeContents(t); let lines = rects();
+        // 折行的地方连着几个空格，空格会伸出去，看不见也不算。伸出去的时候，再一个词一个词量
+        if (lines.some((b) => past(b, 0, W) || up.some(({ clip }) => clip && past(b, clip.left, clip.right)))) lines = [...t.data.matchAll(/\S+/g)].flatMap((m) => { r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); return rects(); });
         if (lines.some((b) => past(b, 0, W))) out.add('在屏幕外：' + word); if (up.some(({ clip }) => clip && lines.some((b) => past(b, clip.left, clip.right)))) out.add('被切掉：' + word);
       } return [...out].slice(0, 5);
     }, page.viewportSize().width); if (x.length) bad.push([u, ...x]);

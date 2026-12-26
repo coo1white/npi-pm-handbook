@@ -16,10 +16,10 @@ An issue is closed only when it has gone through all five steps (this handbook's
 flowchart LR
   accTitle: Five steps to close an issue
   accDescr: From left to right: find and record it → analyze and find the root cause → act and put the action in place → verify with data that it works → standardize, so it no longer depends on someone remembering
-  A[Find<br>record it] --> B[Analyze<br>find the root cause]
-  B --> C[Act<br>put the action in place]
-  C --> D[Verify<br>data shows it works]
-  D --> E[Standardize<br>no longer depends on someone remembering]
+  A[Find<br>record it] --> B[Analyze<br>root cause]
+  B --> C[Act<br>in place]
+  C --> D[Verify<br>with data]
+  D --> E[Standardize<br>nobody has to remember]
 ```
 
 After you find an issue, contain it first (quarantine, 100% inspection; in software, a rollback), and then analyze it. Containment only stops the damage. **It does not close the loop.**

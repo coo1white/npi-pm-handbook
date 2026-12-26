@@ -2,7 +2,7 @@
  "_": "AI 对照公开资料核对过的页，一页一条：对照了什么（against），中文、英文各自的日期和当时那一版的指纹。没写在这里的，网站上写「还没核对」。只用 read/approve.py 加，真的核对过才加。这不是有人审过的意思。",
  "pages": {
   "core/how-to/run-8d.md": {"status": "checked", "against": "ASQ, SAE AS13000A (preview), VDA, BSH, Vestas, Adient, Motherson, 3M manuals", "zh": {"date": "2026-12-26", "mark": "5abf0edd8d48"}, "en": {"date": "2026-12-26", "mark": "7ea3adb2ef03"}},
-  "core/explanation/closed-loop.md": {"status": "checked", "against": "ASQ, PMI 2026, NASA 2004", "zh": {"date": "2026-12-26", "mark": "f263f95ea2e1"}, "en": {"date": "2026-12-26", "mark": "ee0702158a3d"}},
+  "core/explanation/closed-loop.md": {"status": "checked", "against": "ASQ, PMI 2026, NASA 2004", "zh": {"date": "2026-12-26", "mark": "f263f95ea2e1"}, "en": {"date": "2026-12-26", "mark": "1042ac683c69"}},
   "core/how-to/english-customer-meeting.md": {"status": "checked", "against": "Minnesota Extension, Kent State", "zh": {"date": "2026-12-26", "mark": "2f570decb861"}, "en": {"date": "2026-12-26", "mark": "eede145f8be7"}},
   "core/how-to/mass-production-risk-report.md": {"status": "checked", "against": "US DoD risk guide 2023", "zh": {"date": "2026-12-26", "mark": "8001cc54a8d2"}, "en": {"date": "2026-12-26", "mark": "18200f16aa8a"}},
   "core/how-to/run-mil.md": {"status": "checked", "against": "PMI 2026, own simulation, SLAC stop-work procedure, 30 CFR 250.1930", "zh": {"date": "2026-12-26", "mark": "5ccd37cb538a"}, "en": {"date": "2026-12-26", "mark": "ede531ae72d4"}},
