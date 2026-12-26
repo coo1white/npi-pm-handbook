@@ -106,6 +106,11 @@ test('表格：短词多的缩紧，中英文听更窄的那一种，只有一�
   assert.match(table(grid(['你定', '你建议'], [['先看哪一单', '早点买']])).html, /class="tb c2 one [^>]*>[^]*<td[^>]*data-l="你定"/);
   const wide = table(grid(Array.from({ length: 12 }, (_, i) => '第' + i + '列'), [Array.from({ length: 12 }, (_, i) => (i === 2 ? '—' : '一句长一点的话' + i))])).html; assert.equal((wide.match(/class="[^"]*\bmore\b/g) || []).length, 7); assert.match(wide, /话4<\/td><td class="rest"[^]*其余 7 格/);
 });
+test('手机上还排成表的：屏幕越窄，格子两边留得越少，字不缩小；320 宽也放不下的，一行变一块', () => {
+  const rule = (w) => (css.match(new RegExp(`@media screen and \\(max-width:\\s*${w}px\\)\\s*\\{[^@]*?\\.tb\\.slim :is\\(td,\\s*th\\):is\\(td,\\s*th\\)\\s*\\{([^}]*)\\}`)) || [])[1]; assert.match(rule(767), /padding:\s*8px 12px/); assert.match(rule(374), /^\s*padding:\s*8px;?\s*$/); assert.match(rule(357), /^\s*padding:\s*8px 4px;?\s*$/);
+  assert.ok(css.indexOf('(max-width:374px)') > css.lastIndexOf('(max-width:767px)', css.indexOf('(max-width:374px)')) && css.indexOf('(max-width:374px)') < css.lastIndexOf('(max-width:357px)'), '窄的写在后面，才盖得住宽的');
+  const long = 'abcdeghknopqsuvx', two = (x) => table(grid(['一', '二'], [[x, x], ['甲', '乙']])).html; assert.match(two(long.slice(1)), /class="tb c2 fit slim"/); assert.match(two(long), /class="tb c2 fit"/);
+});
 test('中英文同一张表是同一种排法', () => {
   const kinds = (u) => [...new JSDOM(read(u)).window.document.querySelectorAll('.doc .tb:not(.form-t)')].map((e) => ['cards', 'dense', 'fit'].find((x) => e.classList.contains(x)));
   for (const u of ['hardware/heron/schedule/', 'hardware/heron/bom/', 'hardware/how-to/cost-down/', 'core/reference/templates/skill-matrix/', 'core/reference/templates/schedule/']) assert.deepEqual(kinds('/' + u), kinds('/en/' + u), u);

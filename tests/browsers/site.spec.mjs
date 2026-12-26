@@ -335,6 +335,15 @@ test.describe('宽表格', () => {
     } await shot(page, info, 'wide-table-' + slug(u));
   });
 });
+// 320 是最窄的手机，也是电脑上放大到 400% 的宽度。只看手机上还排成格子的那几种表，别的一行变一块，不会宽
+test.describe('最窄的手机', () => {
+  onlyPhone();
+  test('320 宽：排成格子的表不伸出正文那一栏，整页不左右滑', async ({ page }) => {
+    test.setTimeout(300_000); const { height } = page.viewportSize(), bad = [], list = PAGES.filter((u) => /class="tb [^"]*\bslim\b/.test(HTML.get(u))); expect(list.length).toBeGreaterThan(20); await page.setViewportSize({ width: 320, height });
+    for (const u of list) { await page.goto(u); await page.evaluate(() => document.fonts.ready); const out = await page.locator('main .tb.slim:visible').evaluateAll((l) => l.map((e) => Math.round(e.querySelector('table').getBoundingClientRect().width - e.getBoundingClientRect().width)).filter((n) => n > 1)); const s = await slides(page); if (out.length || s > 1) bad.push(`${u} 表宽出 ${out.join('、') || 0}px，整页 ${s}px`); }
+    expect(bad).toEqual([]);
+  });
+});
 // 每一页都打开。分成几份，好几个浏览器一起跑
 const PARTS = 8;
 for (let n = 0; n < PARTS; n++) test(`每一页：没有字被切掉、跑到屏幕外，没有脚本错误，没有缺文件，第 ${n + 1} 份`, async ({ page }, info) => {

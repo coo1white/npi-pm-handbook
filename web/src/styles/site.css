@@ -277,6 +277,9 @@ dialog.search { width: 720px; max-width: calc(100vw - 32px); max-height: 78vh; m
   @supports selector(:has(a)) { .tb:not(.slim, .form-t) tr:not(:has(.rest details[open])) td.more.more { display: none; } .tb:not(.slim, .form-t) tr td.rest { display: block; } .doc .rest details { padding: 0; border: 0; } .rest summary { min-height: 40px; color: var(--accent); } }
   .form .tb:not(.kv) td { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; font-size: var(--size-small); } .form .tb:not(.kv) td:first-child:empty::before { content: attr(data-l); font-size: var(--size-caption); font-weight: 400; line-height: 1.5; color: var(--muted); } .form .tb:not(.kv) td:empty { display: grid; height: auto; min-height: 32px; } .form .tb.kv tr { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); padding: 0; } .form .tb.kv td { padding: 8px 12px; font-size: var(--size-small); } .form .tb.kv td + td { margin: 0; border-left: 1px solid var(--line); } .form .tb.kv td:empty { display: block; }
 }
+/* 手机上还排成表的那几种（slim），字不缩小：屏幕比 375 窄，格子左右留 8px；比 358 窄（320 的小手机、电脑上放大到 400%），留 4px */
+@media screen and (max-width: 374px) { .tb.slim :is(td, th):is(td, th) { padding: 8px; } }
+@media screen and (max-width: 357px) { .tb.slim :is(td, th):is(td, th) { padding: 8px 4px; } }
 @media screen and (max-width: 479px) { .by-skill.four, .by-skill .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } .card, .btn, .turn-page a { transition: border-color .15s, background-color .15s; } }
 
