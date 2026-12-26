@@ -1,6 +1,6 @@
 ---
 source: core/how-to/mass-production-risk-report.md
-source_sha: 8001cc54a8d2
+source_sha: f0cd71286a01
 ---
 
 # Write a mass-production risk report
@@ -16,7 +16,7 @@ Fill in the [mass-production risk report template](../reference/templates/risk-r
 3. **Set actions.** Preventive actions lower the likelihood; a contingency plan reduces the impact. Medium and high risks need both.
 4. **Score again to get the residual risk** (the risk that is left after the actions). **Count only actions that are already in place and have evidence.** Planned actions do not count.
 5. **Set an owner and a date.** One person per risk.
-6. **Write the conclusion.** Give a clear recommendation based on the residual level. The decision maker accepts in writing any risk you carry forward.
+6. **Write the conclusion.** Check the preconditions first: name the gate, make sure the metrics meet the targets of that gate, and make sure every issue that has to be closed first is closed. If one of these is missing, write "not recommended for MP". If all are met, give a clear recommendation based on the residual level. The decision maker accepts in writing any risk you carry forward. For which issues have to be closed first, see [how to conclude](#how-to-conclude-and-who-can-accept-the-risk).
 
 ## Scoring table
 

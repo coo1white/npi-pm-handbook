@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/05-trial-run.md
-source_sha: 9f7968c80c1a
+source_sha: 5d3a1e84319e
 ---
 
 # 5. Trial run validation
@@ -17,19 +17,21 @@ On the first day of the PVT build, yield was 94%. Half of the NG (no good) parts
 
 ## What the PM (project manager) does
 
-1. **Prepare before the build**: spare parts, a shift plan for the debugging staff (ask the customer how many shifts they will run), operator training, and SOPs (standard operating procedures) posted at the stations.
+1. **Prepare before the build**: spare parts, a shift plan for the debugging staff (ask the customer how many shifts they will run), operator training, and SOPs (standard operating procedures) posted at the stations. Also agree on two things with the customer in writing: when to stop the line, and the ramp-up plan, with UPH (units per hour), yield and OEE (overall equipment effectiveness) targets for each week.
 2. **Close the data loop every day**: output, yield, NG Pareto chart, downtime → send to the customer the same evening. For a template and the filled-in report of day 1, see the [trial-run daily NG report](../reference/templates/build-daily-report.md).
 3. **Sort the NG parts**: first sort them into "equipment issue / incoming-material issue / operator issue (how the work is done) / false call", then rank the top 3 within each group. Count overkill and escapes (missed defects) separately.
-4. **Put issues into the MIL (master issue list)**: every top issue gets an owner and a date, and is covered in the next morning's meeting.
+4. **Put issues into the MIL (master issue list)**: every top issue gets an owner and a date, and is covered in the next morning's meeting. If defective parts may get through, do not wait for the meeting: stop the line or hold the suspect parts at once, and tell the customer within 30 minutes. See [Handle an abnormality on the line](../how-to/handle-line-abnormality.md).
 5. **Build report**: when the build ends, write a summary: what was achieved, open issues, and the improvement plan for the next phase.
-6. **Pass the "start mass production" gate**: before the trial run, agree on the ramp-up plan with the customer, with UPH (units per hour), yield and OEE (overall equipment effectiveness) targets for each week. When the trial run ends, compare the results with the week 1 target, write the [mass-production risk report](../../core/how-to/mass-production-risk-report.md) and go through the [mass-production readiness checklist](../reference/checklists/mp-readiness.md). The customer's decision maker decides.
+6. **Pass the "start mass production" gate**: when the trial run ends, compare the results with the week 1 target of the ramp-up plan, write the [mass-production risk report](../../core/how-to/mass-production-risk-report.md) and go through the [mass-production readiness checklist](../reference/checklists/mp-readiness.md). The customer's decision maker decides.
 
 ## Deliverables
 
+- [ ] Stop rules and ramp-up plan, agreed with the customer
 - [ ] Daily build report, every evening
 - [ ] Incoming-material abnormality report (with photos and quantities; ask the customer to confirm who is responsible)
 - [ ] Operator training records; SOPs posted at the stations
 - [ ] Build summary report
+- [ ] Mass-production risk report, signed by the decision maker
 
 ## How the Falcon line handled it
 
@@ -40,7 +42,7 @@ On the first day of the PVT build, yield was 94%. Half of the NG (no good) parts
 
 !!! note "What has a source, and what is this handbook's advice"
     - With a source: the EVT, DVT and PVT phases and their purpose. See the footnote and [How NPI phases line up with equipment delivery](../explanation/npi-phases.md). They are industry habit; no single international standard defines them.
-    - This handbook's advice: sorting NG parts into four groups before ranking the top 3, sending the report the same evening, and comparing the end of the trial run with the week 1 target of the ramp-up plan.
+    - This handbook's advice: sorting NG parts into four groups before ranking the top 3, sending the report the same evening, telling the customer within 30 minutes, and comparing the end of the trial run with the week 1 target of the ramp-up plan.
     - The yield, the overkill rate, 300 images, 200 pieces and 20,000 screws are numbers of the Falcon line (a fictional project), not recommended values.
 
 ## Check yourself

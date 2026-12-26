@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/03-build-fat.md
-source_sha: 75eb20021b0d
+source_sha: 872c7fc319c7
 ---
 
 # 3. Build and factory acceptance test (FAT)
@@ -13,7 +13,7 @@ The lead time of the purchased servo motors went from 4 weeks to 6 weeks. After 
 
 ## What the PM (project manager) does
 
-1. **Watch long-lead parts**: in the first week after the DR (design review), order the long-lead parts (motors, cameras, custom parts). Check their delivery status every week. If one is late, find a substitute or adjust the schedule right away.
+1. **Watch long-lead parts**: in the first week after the DR (design review), order the long-lead parts (motors, cameras, custom parts). Check their delivery status every week. If one is late, find a substitute or adjust the schedule right away. If the delay reaches FAT or another date promised to the customer, tell the customer the same day, with the new date, the reason and how you will catch up. Change the plan only after they agree in writing.
 2. **Make assembly and debugging progress visible**: split the debugging work by station and check the completion rate every day. Issues go into the MIL (master issue list) and are covered in the daily stand-up.
 3. **Internal pre-acceptance**: before FAT, run the equipment yourself against the customer's acceptance criteria (a dry run + a run with material). Invite the customer only when every metric meets the target.
 4. **Prepare FAT material**: first decide which test needs which parts, then work out the quantities. Yield and Cpk need the customer's real parts[^mat]: 500 on the Falcon line. UPH (units per hour) 600 counts good parts only, so a continuous 4-hour run needs 2,400 good parts. At 99% yield, that means at least 2,425 parts going in. If there are not enough real ones, you can use replica parts, but write this into the acceptance procedure beforehand. The escape test needs known defective parts. Get the arrival date from the customer in writing. If the parts do not arrive, explain the impact in writing.
@@ -30,6 +30,7 @@ The lead time of the purchased servo motors went from 4 weeks to 6 weeks. After 
 
 ## How the Falcon line handled it
 
+- Late servo motors: the team told the customer the day it found out. FAT moved from week 10 to week 11, SAT stayed in week 14, and the message gave the reason and how the team would catch up. For how to work out the delay and win days back, see [Build a project schedule](../../core/how-to/build-schedule.md).
 - Torque variation: FA (failure analysis) found a size deviation in the screw heads of one batch. The team switched to a good batch and added sampling of the head size at incoming inspection. Cpk reached 1.52. The work was written up as a FACA (failure analysis and corrective action) report; see [Write a FACA report](../../core/how-to/write-faca.md). Screwdriver bit wear only showed up during the trial run; see [Trial run validation](05-trial-run.md).
 - Material delay: the team first ran UPH and stability on replica parts made in-house. When the real material arrived, the team ran yield and Cpk on it. The FAT report describes the two runs in separate sections.
 

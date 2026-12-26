@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/templates/buyoff-report.md
-source_sha: 363eba6b17ca
+source_sha: 76db29932621
 ---
 
 # FAT/SAT acceptance report template
@@ -26,6 +26,7 @@ The customer's managers often read only section 1. So the conclusion comes first
 
 - In one sentence:
 - Not met or not tested:
+- If accepted with conditions: what to test, on which day, and what happens if it fails:
 - What the customer needs to decide:
 
 ## 2. Test Data
@@ -77,6 +78,7 @@ Ticked: **Accepted with conditions**
 
 - **In one sentence**: 605 good UPH (units per hour) over 4 hours in a row, target 600; yield, Cpk (process capability index), inspection capability and safety are all on target.
 - **Not tested**: resending MES (manufacturing execution system) data after a network cut should have been tested at SAT, but was not (item 2). That is why the result is "accepted with conditions". OEE (overall equipment effectiveness) must be counted shift by shift over many shifts; the contract says it is verified during ramp-up (item 1).
+- **What to test, on which day, and what happens if it fails**: resending MES data after a network cut, by August 21. If it fails, Equipment maker T fixes it and it is tested again before mass production starts on Friday of week 16 (August 28). Until then, people check the records after every network cut and enter the missing ones by hand. If it fails again, Customer A decides whether mass production can start.
 - **What the customer needs to decide**: agree that the PVT (production validation test) build starts as planned on Monday, August 17; set a time for the network-cut test.
 
 ### 2. Test data

@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/06-ramp.md
-source_sha: 70b5a05fd7a5
+source_sha: ff4c16b3b801
 ---
 
 # 6. Mass-production ramp-up
@@ -18,7 +18,8 @@ The ramp-up plan: 300 UPH (units per hour) in week 1 (project week 17), +100 eac
 3. **Push on yield**: do a FACA (failure analysis and corrective action) on the top three items of the NG (no good) Pareto: find the root cause and choose an action.
 4. **Raise a change request before an action goes in**: if an action from step 2 or 3 changes the equipment, the material or a parameter that is already fixed, raise a [change request](../../core/how-to/change-control.md) first, however small the change is. Ask the customer in writing whether they have to approve it. If they do, wait for their written approval before you switch, and write down the serial number from which the new version is used. Once any action is in place, follow at least three days of data to confirm it works.
 5. **Standardize**: write the tuned parameters, changeover steps and routine check items into the SOP (standard operating procedure) and the routine check sheet, and hand them to the customer. See [Write an SOP (work instruction)](../how-to/write-sop.md).
-6. **Pass the "full output" gate**: this time, compare with the contract targets. Update the [mass-production risk report](../../core/how-to/mass-production-risk-report.md) you wrote before mass production started, and assess the residual risks again (single points of failure, wear-part life, reliance on key people). Then go through the [mass-production readiness checklist](../reference/checklists/mp-readiness.md) again. Items marked "full output" must now be ticked too. Write anything still missing into the report; before you leave the site, every item must be ticked.
+6. **Assess the customer's technicians**: every shift needs someone who can handle common alarms, do routine maintenance and restart production after a power cut, without help. Have them do it on the equipment, and keep training those who don't pass. Before your on-site team leaves, every shift must have someone who has passed. See [Line training and running a small team](../../core/how-to/team-and-training.md).
+7. **Pass the "full output" gate**: this time, compare with the contract targets. Update the [mass-production risk report](../../core/how-to/mass-production-risk-report.md) you wrote before mass production started, and assess the residual risks again (single points of failure, wear-part life, reliance on key people). Then go through the [mass-production readiness checklist](../reference/checklists/mp-readiness.md) again. Items marked "full output" must now be ticked too. Write anything still missing into the report; before you leave the site, every item must be ticked.
 
 ### When changeovers take too long, use SMED {#smed}
 

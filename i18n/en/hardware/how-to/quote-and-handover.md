@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/quote-and-handover.md
-source_sha: f81758fd8053
+source_sha: e8293c958d66
 ---
 
 # Price the job and hand it over
@@ -60,7 +60,7 @@ The PM's part is to see the risk early, write it down and tell people. Taking th
 
 ## 4 After award: hand it over
 
-Compare the [award](../../core/reference/glossary.md#award) with your last quotation, line by line: price, volume, dates and terms may have moved. Then sales and the PM go through this list together, before the kickoff.
+Compare the [award](../../core/reference/glossary.md#award) with your last quotation, line by line: price, volume, dates and terms may have moved. If one line is different, ask sales not to accept the award yet and to tell the customer so in writing, because management approved something else. Send the difference to sales and management in writing. Either management approves it in writing, or sales goes back to the customer. Once every line matches or is approved, sales and the PM go through this list together, before the kickoff.
 
 | What the quotation hands over | Where it goes |
 |---|---|

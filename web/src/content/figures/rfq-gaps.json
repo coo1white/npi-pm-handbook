@@ -2,10 +2,11 @@
  "id": "rfq-gaps", "kind": "flowchart", "mark": "general",
  "columns": [{"nodes": [
   {"id": "gap", "shape": "end", "text": {"zh": "RFQ 里的一个缺口", "en": "A gap in the RFQ"}},
+  {"id": "safe", "shape": "decision", "text": {"zh": ["能确定做得", "安全、合法吗？"], "en": ["Are we sure", "it is safe", "and legal?"]}, "no": {"out": {"zh": "报价前交给领导", "en": "To management, before quoting"}, "outPhone": {"zh": ["报价前", "交给领导"], "en": ["Management", "first"]}}},
   {"id": "ours", "shape": "decision", "text": {"zh": "该我们做吗？", "en": "Is it our work?"}, "no": {"out": {"zh": "3 写明不含", "en": "3 Exclude in writing"}, "outPhone": {"zh": "3 写明不含", "en": ["3 Exclude", "in writing"]}}},
   {"id": "value", "shape": "decision", "text": {"zh": ["我们能给一个", "合理的数吗？"], "en": ["Can we put a", "sensible value", "on it?"]}, "yes": {"out": {"zh": "2 写成假设，同时去问", "en": "2 Assume in writing, and ask"}, "outPhone": {"zh": ["2 写成假设，", "同时去问"], "en": ["2 Assume in", "writing,", "and ask"]}}},
   {"id": "ask", "shape": "end", "text": {"zh": ["1 问客户", "报价日前没答复，", "按 3 写明不含"], "en": ["1 Ask the customer", "No answer by the", "quote date: exclude (3)"]}}]}],
  "alt": {
-  "zh": "RFQ 里的一个缺口，先问：该我们做吗？不该：3 写明不含。该：再问，我们能给一个合理的数吗？能：2 写成假设，同时去问。不能：1 问客户；报价日前没答复，按 3 写明不含。",
-  "en": "For each gap in the RFQ, first ask: is it our work? No: 3 exclude in writing. Yes: can we put a sensible value on it? Yes: 2 assume in writing, and ask. No: 1 ask the customer; no answer by the quote date: exclude (3)."}
+  "zh": "RFQ 里的一个缺口，先问：能确定做得安全、合法吗？不能确定：报价前交给领导。能确定，再问：该我们做吗？不该：3 写明不含。该：最后问，我们能给一个合理的数吗？能：2 写成假设，同时去问。不能：1 问客户；报价日前没答复，按 3 写明不含。",
+  "en": "For each gap in the RFQ, first ask: are we sure we can make it safely and legally? No: take it to management before quoting. Yes: is it our work? No: 3 exclude in writing. Yes: can we put a sensible value on it? Yes: 2 assume in writing, and ask. No: 1 ask the customer; no answer by the quote date: exclude (3)."}
 }

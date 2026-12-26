@@ -1,6 +1,6 @@
 ---
 source: hardware/tutorial/04-install-sat.md
-source_sha: df241ae7a45c
+source_sha: ff5174b02750
 ---
 
 # 4. Site installation and site acceptance test (SAT)
@@ -15,9 +15,10 @@ The equipment arrived at the overseas factory of CM F (the contract manufacturer
 
 1. **Pre-entry checklist**: visas, work permits, tools, spare parts, and training on the customer's site rules. See [what to confirm before you leave](../how-to/overseas-site-delivery.md). You should already have the measured values for site conditions (power, air, floor, network, cleanliness), in writing, from before shipping. If any are missing, chase them now. Do not wait until you are on site to measure.
 2. **Installation plan**: unload → move into position → level → connect power and air → re-debug each machine on its own → link the machines → run with material. Estimate the hours for each step and plan it day by day.
-3. **Handle differences in site conditions**: when something does not match what was agreed (such as air pressure), **tell the customer in writing first**. At the same time, give a temporary solution (add a booster valve). Write down clearly who pays and who is responsible. For what the Falcon line team wrote that day, see the [filled-in notice](../reference/templates/site-daily-report.md#scn-example).
+3. **Handle differences in site conditions**: when something does not match what was agreed (such as air pressure), **tell the customer in writing first**. At the same time, give a temporary solution (add a booster valve). Write down clearly who pays and who is responsible. Do not order or install anything until the person with the authority to approve the cost has done so in writing, so state the last day for their approval. For what the Falcon line team wrote that day, see the [filled-in notice](../reference/templates/site-daily-report.md#scn-example).
 4. **Daily site report**: what was done today, issues, the plan for tomorrow, what support is needed from the customer, and what is still missing before SAT. Write it in both Chinese and English, or in English only. [Here is the template](../reference/templates/site-daily-report.md).
-5. **Run the SAT**: run against the acceptance criteria and confirm the data with the customer on the spot. Then get the report signed. For how to run the 4 hours without a break and which stops count, see [Run the 4-hour acceptance test](../how-to/run-buyoff-test.md).
+5. **Train the customer's people**: at SAT the customer's operators load the material, so train them before it. Teach the technicians routine maintenance and how to handle common alarms. Record who was trained, and hand over the operation and maintenance manuals. For how to teach, see [Line training and running a small team](../../core/how-to/team-and-training.md).
+6. **Run the SAT**: run against the acceptance criteria and confirm the data with the customer on the spot. Then get the report signed. For how to run the 4 hours without a break and which stops count, see [Run the 4-hour acceptance test](../how-to/run-buyoff-test.md).
 
 ## Deliverables
 
