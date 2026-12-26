@@ -34,7 +34,7 @@ flowchart LR
 | `read/` | 把 Markdown、题库、术语读成数据。正文一个字不改，小标题的 `#锚点` 和旧网站一样。例外只有「全部题目」：软件题去掉，锚点留着 |
 | `design/` | 外观规则 `RULES.md`，数据放在哪、有哪些字段（`DATA.md`），中文的设计规范（`system/`），和检查有没有守规则的程序。颜色、字号只在那张表里改。`drawn.mjs` 列着脚本画出来的每个画面（做题、搜索、问手册、录音、流程图），`check.mjs` 和存好的页一起查；加了新脚本或新画面，要在那里加一行 |
 | `src/config/` | 每一页在哪一章、回答哪个问题（`pages.json`），九章、附录和首页的情况（`taxonomy.json`），AI 对照公开资料核对过没有（`review.json`），写好没有（`ready.json`），问答框认得的词（`scope-words.json`；`hide` 那一段是怎么瞒、怎么给好处、怎么改记录的说法，问到只给「认出灰色地带」那一页，例题在 `check/ask-hide.json`） |
-| `src/config/spoken.json` | 大多数内容页平时会怎么问，中英文一般各七句，AI 写的，只给「问手册」找页用，不显示 |
+| `src/config/spoken.json` | 大多数内容页平时会怎么问，中英文一般各七句，AI 写的，只给「问手册」找页用，不显示。去掉「怎么、多少、how、who」这些字以后最好还剩两个词，只剩一个常用词的会到处乱撞。例题在 `check/ask-everyday.json` |
 | `src/content/scenes/` | 场景练习，一个文件一个 |
 | `src/content/figures/` | 图的内容，一张图一个 JSON 文件，字段见 `design/DATA.md`；`src/figures/` 是画图的程序 |
 | `src/pages/`、`src/layouts/`、`src/components/`、`src/styles/`、`src/lib/` | 网址、版式、样式和取数据的程序 |

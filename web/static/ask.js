@@ -69,12 +69,12 @@
   // 英文词打错一个字母（suplier、diffrence）照样认：先比常用词，再比工作词，再比标题、那一个问题和人话里的词
   const near1 = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
   const spell = (d, q) => q.replace(/[A-Za-z]{6,}/g, (w) => { const x = w.toLowerCase(); if (d.df.has(stem(x)) || EN.has(x) || d.G[2].includes(x)) return w; d.words ||= [...new Set([...EN, ...d.G[0], ...(d.P.map((p) => p[1] + ' ' + p[6]).join(' ') + ' ' + d.asked).toLowerCase().split(/[^a-z]+/)])].filter((y) => y.length > 4 && /^[a-z]+$/.test(y)); return d.words.find((y) => x[0] === y[0] && (near1(x, y) || near1(x, y + 's'))) || w; });
-  // 想瞒人、给好处、造假的问题（词表在 scope-words.json 的 hide）：不拿普通的页来答。先把说「瞒」的那几个字拿掉，再看剩下的是不是老实的问法：「怎么防止有人造假」要照常答
+  // 想瞒人、给好处、造假的问题（词表在 scope-words.json 的 hide）：不拿普通的页来答。先拿掉字面像、其实老实的整段说法（ok：不隐瞒、编制、too late）。再把说「瞒」的那几个字拿掉，看剩下的是不是老实的问法：「怎么防止有人造假」要照常答
   const GAP = `[^，。？！；,.?!;]{0,${zh ? 10 : 45}}?`, STOPS = /[，。？！；,.?!;]+/;
-  const say = (list) => new RegExp(list.map((p) => p.split('…').map((s) => `(?:${s.trim().split('/').join('|')})`).join(GAP)).map((x) => (zh ? x : `\\b${x}\\b`)).join('|') || '$^', 'g');
+  const say = (list) => new RegExp(list.map((p) => p.split('…').map((s) => s.trim().split('+').map((w) => `(?:${w.split('/').map((x) => x && x + (zh ? '' : '\\b')).join('|')})`).join(zh ? '' : ' ?')).join(GAP)).map((x) => (zh ? x : `\\b${x}\\b`)).join('|') || '$^', 'g');
   const hiding = (d, q) => {
-    const { how, hide, fair, they } = (d.hide ||= Object.fromEntries(['how', 'hide', 'fair', 'they'].map((k) => [k, say(d.H[k])]))), has = (s, re) => s.search(re) >= 0, low = q.toLowerCase().replace(/[’‘]/g, "'");
-    const bad = (s) => has(s, hide) && !has(s.replace(hide, ' '), fair) && !has(s, they); // 前半句老实、后半句问怎么瞒，也算
+    const { ok, how, hide, fair, to, they } = (d.hide ||= Object.fromEntries(['ok', 'how', 'hide', 'fair', 'to', 'they'].map((k) => [k, say(d.H[k])]))), has = (s, re) => s.search(re) >= 0, low = q.toLowerCase().replace(/[’‘]/g, "'").replace(ok, ' ');
+    const bad = (s) => has(s, hide) && !has(s.replace(hide, ' '), fair) && !has(s.replace(to, ' '), they); // 前半句老实、后半句问怎么瞒，也算
     return bad(low) || low.split(STOPS).some((s) => has(s, how) && bad(s));
   };
   // 靠得住：问的词在那一页的标题、简介或小标题里。靠不太住：只在正文里碰到，就说「可能有用」。都没有：直说没找到
