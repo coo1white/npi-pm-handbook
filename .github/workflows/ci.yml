@@ -28,7 +28,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 60   # 平时约 25 分钟，多半花在三种浏览器上；第一次跑过以后按实际的改
+    timeout-minutes: 30   # 平时 9 到 13 分钟，其中三种浏览器约 6 到 8 分钟
     steps:
       - name: 【环境】取代码
         uses: actions/checkout@v7
