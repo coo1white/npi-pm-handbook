@@ -53,8 +53,8 @@ const picture = async (u, size) => {
   await until('图', () => a.$('.mm svg')); return { a, box: a.$('.mm'), watched: watched.filter(([e]) => e.matches('.mm')), given };
 };
 const css = () => fs.readFileSync(new URL('../src/styles/site.css', import.meta.url), 'utf8');
-for (const [size, why] of [['500 1260', '竖的图'], ['430 94', '放得下的横图'], ['512 700', '360 宽的小手机上正好放得下的图']]) test(`${why}（${size}）不左右滚`, async () => { const { a, box, watched } = await picture('/core/explanation/closed-loop/', size); assert.ok(!box.classList.contains('wide')); assert.equal(watched.length, 0); a.close(); });
-for (const [size, least, why] of [['568 1260', 364, '竖的图，再缩字就不到 10px'], ['656 94', 492, '横的图，再缩字就不到 12px'], ['700 1200', 448, '很宽但更高的图']]) test(`${why}（${size}）在自己的框里左右滚`, async () => { const { a, box } = await picture('/core/explanation/closed-loop/', size); assert.ok(box.classList.contains('wide')); assert.equal(box.style.getPropertyValue('--least'), least + 'px'); a.close(); });
+for (const [size, why] of [['460 1260', '竖的图'], ['430 94', '放得下的横图'], ['468 700', '360 宽的小手机上正好放得下的图']]) test(`${why}（${size}）不左右滚`, async () => { const { a, box, watched } = await picture('/core/explanation/closed-loop/', size); assert.ok(!box.classList.contains('wide')); assert.equal(watched.length, 0); a.close(); });
+for (const [size, least, why] of [['568 1260', 398, '竖的图，再缩字就不到 10px'], ['656 94', 492, '横的图，再缩字就不到 11px'], ['700 1200', 490, '很宽但更高的图']]) test(`${why}（${size}）在自己的框里左右滚`, async () => { const { a, box } = await picture('/core/explanation/closed-loop/', size); assert.ok(box.classList.contains('wide')); assert.equal(box.style.getPropertyValue('--least'), least + 'px'); a.close(); });
 for (const [u, name] of [['/core/explanation/closed-loop/', /左右滚动/], ['/en/core/explanation/closed-loop/', /scroll/]]) test(`${u}：横的长图在手机上左右滚；放不下时键盘能停在图上，放得下时不能`, async () => {
   const { a, box, watched } = await picture(u, '916.5 94'); assert.ok(box.classList.contains('wide')); assert.equal(box.style.getPropertyValue('--least'), '687px');
   assert.match(css(), /\.mm\.wide \{[^}]*overflow-x: auto/); assert.match(css(), /\.mm\.wide svg \{[^}]*min-width: var\(--least\)/);

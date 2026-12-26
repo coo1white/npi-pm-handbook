@@ -18,11 +18,11 @@
     + '.taskText.taskText,.taskText0,.taskText1,.taskText2,.taskText3{fill:var(--on-accent)!important}';
   const setup = () => ({ startOnLoad: false, theme: 'base', darkMode: R.dataset.theme === 'dark', fontFamily: getComputedStyle(document.body).fontFamily, gantt, flowchart, themeCSS: css,
     themeVariables: { background: V('bg'), primaryColor: V('tint'), primaryTextColor: V('ink'), primaryBorderColor: V('accent'), secondaryColor: V('tint'), tertiaryColor: V('tint'), lineColor: V('muted'), textColor: V('ink'), edgeLabelBackground: V('bg'), clusterBkg: V('card'), clusterBorder: V('line') } });
-  // 手机上图最多缩到 75%（16px 的字剩 12px），高比宽大的缩到 64%（剩 10px）。再小就看不清了，所以放不下时在自己的框里左右滚；真的要滚时键盘才停在图上
+  // 图里的字是 15px。手机上图最多缩到 75%（字剩 11px），高比宽大的缩到 70%（剩 10.5px）。再小就看不清了，所以放不下时在自己的框里左右滚；真的要滚时键盘才停在图上
   const place = (pic, svg) => {
     const div = document.createElement('div'); div.className = 'mm'; div.innerHTML = svg;
     const [, w, h] = /\sviewBox="\S+ \S+ (\S+) (\S+)"/.exec(svg) || [];
-    const least = Math.round(w * (+w > +h ? 0.75 : 0.64));
+    const least = Math.round(w * (+w > +h ? 0.75 : 0.7));
     if (least > 328) {
       div.classList.add('wide'); div.style.setProperty('--least', least + 'px');
       const title = div.querySelector('title'), name = (title && title.textContent ? title.textContent + (zh ? '。' : '. ') : '') + (zh ? '图表，可以左右滚动' : 'Diagram, scrolls sideways');
