@@ -39,6 +39,7 @@
   "core/how-to/scope-statement.md": {"status": "checked", "against": "PMI, Röchling", "zh": {"date": "2026-12-26", "mark": "09b96f3957f7"}, "en": {"date": "2026-12-26", "mark": "93138f1adf57"}},
   "core/reference/decision-rights.md": {"status": "checked", "against": "Crowe, Treasury Board of Canada, PMI 2026", "zh": {"date": "2026-12-26", "mark": "e5ddd9616261"}, "en": {"date": "2026-12-26", "mark": "18fd05135f2f"}},
   "hardware/reference/materials-and-changes.md": {"status": "checked", "against": "IATF 16949 (via IATF), NASA MSFC, Sensata (Kavlico), MIL-HDBK-61A, PTC, Arena, Altera, TI, Littelfuse, EU RoHS, Linux kernel, ISO 2859-1 (via SQC Online)", "zh": {"date": "2026-12-26", "mark": "72ea0f0fa87d"}, "en": {"date": "2026-12-26", "mark": "2bb01fb07fae"}},
-  "hardware/how-to/price-review.md": {"status": "checked", "against": "FARO 2021, Isilon 2006 contracts, Flex template 2022, AccountingTools", "zh": {"date": "2026-12-26", "mark": "0211583aa407"}, "en": {"date": "2026-12-26", "mark": "10a328d1adfc"}}
+  "hardware/how-to/price-review.md": {"status": "checked", "against": "FARO 2021, Isilon 2006 contracts, Flex template 2022, AccountingTools", "zh": {"date": "2026-12-26", "mark": "0211583aa407"}, "en": {"date": "2026-12-26", "mark": "10a328d1adfc"}},
+  "hardware/how-to/plan-production.md": {"status": "checked", "against": "CSU Sacramento, APQC 7.4, Odette LG11, BRP, Rolls-Royce, Reid & Sanders (public part), Chongqing HR bureau, Schaeffler", "zh": {"date": "2026-12-26", "mark": "fc2cca91c870"}, "en": {"date": "2026-12-26", "mark": "c0ac952851e5"}}
  }
 }
