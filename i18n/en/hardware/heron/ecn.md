@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/ecn.md
-source_sha: f4a716c63e2c
+source_sha: c863320bade6
 ---
 
 # Heron change records (ECN)
@@ -20,7 +20,7 @@ All amounts are in RMB, without tax and freight.
 
 ## 1. Conclusions
 
-- All 4 ECNs are approved, verified and switched over. No change is in progress.
+- All 4 ECNs are approved and switched over, and no change is in progress. Each one was tested, **but the evidence for ECN-002 is still weak**: 15 new units were retested with 0 cracks, and the customer released it on that basis. This does not yet prove that the cracking is solved; see section 5.
 - The one-time cost was 2,800 + 11,000 + 9,500 + 1,800 = **RMB 25,100**, all paid from the contingency reserve. The material cost per unit went up by 0.05 + 0.14 = **RMB 0.19**.
 - Only ECN-002 affected a milestone: DVT exit was 7 days late. The first delivery was on time on 2026-07-31.
 
