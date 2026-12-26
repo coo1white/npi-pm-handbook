@@ -110,6 +110,9 @@ test('手机上还排成表的：屏幕越窄，格子两边留得越少，字�
   const rule = (w) => (css.match(new RegExp(`@media screen and \\(max-width:\\s*${w}px\\)\\s*\\{[^@]*?\\.tb\\.slim :is\\(td,\\s*th\\):is\\(td,\\s*th\\)\\s*\\{([^}]*)\\}`)) || [])[1]; assert.match(rule(767), /padding:\s*8px 12px/); assert.match(rule(374), /^\s*padding:\s*8px;?\s*$/); assert.match(rule(357), /^\s*padding:\s*8px 4px;?\s*$/);
   assert.ok(css.indexOf('(max-width:374px)') > css.lastIndexOf('(max-width:767px)', css.indexOf('(max-width:374px)')) && css.indexOf('(max-width:374px)') < css.lastIndexOf('(max-width:357px)'), '窄的写在后面，才盖得住宽的');
   const long = 'abcdeghknopqsuvx', two = (x) => table(grid(['一', '二'], [[x, x], ['甲', '乙']])).html; assert.match(two(long.slice(1)), /class="tb c2 fit slim"/); assert.match(two(long), /class="tb c2 fit"/);
+  // 套在红框里的，里面窄 42：同一张表，外面排得下，框里排不下
+  const row = grid(['指标', '目标', '本周', '判定'], [['良品 UPH', '≥ 97.0%', '98.6%', '没达到']]), room = grid(['一', '二'], [['好', '好'], ['甲', '乙']]);
+  assert.match(table(row).html, /class="tb c4 one fit slim out"/); assert.match(table(`<div class="admonition danger">${row}${room}</div>`).html, /class="tb c4 one fit out"[^]*class="tb c2 fit slim"/);
 });
 test('中英文同一张表是同一种排法', () => {
   const kinds = (u) => [...new JSDOM(read(u)).window.document.querySelectorAll('.doc .tb:not(.form-t)')].map((e) => ['cards', 'dense', 'fit'].find((x) => e.classList.contains(x)));

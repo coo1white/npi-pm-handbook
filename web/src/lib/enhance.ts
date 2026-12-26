@@ -23,6 +23,8 @@ const words = (s: string) => [...segmenter.segment(s)].reduce<string[]>((a, x) =
 const FOUR = 64;
 /** 最窄的手机（320 宽）正文只有 288，去掉外框 286。那里格子左右各留 4px（site.css），每列最长的词还排不进去，就不排成表，一行变一块 */
 const NARROW = 286;
+/** 表外面还套着框或缩进，里面就更窄：红框左右各 20 加边线 1，引用 22，例子、清单 24（site.css） */
+const roomFor = (t: any) => NARROW - 42 * t.parents('.admonition.danger').length - 22 * t.parents('blockquote').length - 24 * t.parents('details.example, li').length;
 /** 手机上（正文 342px）排成表时，一格最多几行。按浏览器分列宽的办法估：先给每列最长的词，剩下的按需要分 */
 const phoneLines = (cols: string[][][], least: number[], pad = 25, room = 340) => {
   const min = least.map((x) => x + pad), max = cols.map((c, i) => Math.max(min[i], ...c.flat().map((x) => px(x) + pad))), low = min.reduce((a, b) => a + b, 0), more = max.reduce((a, b) => a + b, 0) - low;
@@ -94,7 +96,7 @@ export function enhance(html: string, lang: Lang, isCase: boolean, agreed: strin
     // 第一列只放号（D0、1、①）：收成窄窄一列。号是 1、2、3 排下来的，手机上放在第一句话旁边
     const mark = rows.length > 0 && rows.toArray().every((r) => $(r).children().first().children('.no').length), code = n > 1 && rows.length > 1 && one[0].every((x) => /^([A-Z]{1,3}[- ]?)?\d{1,3}$/.test(x)), order = code && one[0].every((x, i) => +x === i + +one[0][0]) && +one[0][0] < 2, thin = (c: number) => !c && (mark || code || level);
     const cols = cells.map((_, c) => { const v = [head[c] || '', ...one[c]], long = Math.max(...v.map(px)), word = Math.max(1.05 * Math.max(0, ...words(head[c] || '').flatMap((w) => w.split(CUT)).map(px)), ...one[c].map((x) => Math.max(0, ...x.split(CUT).map(px)))); return { long, word, need: thin(c) ? Math.max(56, word + 17) : Math.max(word, Math.min(long, c ? 92 : 110)) + 33, tiny: Math.max(0, ...one[c].map(px)) <= 34 }; });
-    const need = cols.reduce((a, c) => a + c.need, 0), small = cols.map((c) => Math.max(15, c.word, Math.min(FOUR, c.long * 1.05))), slim = !lists && rows.length > 0 && small.reduce((a, w) => a + w + 9, 0) <= NARROW && phoneLines(cells.map((_, c) => [[head[c] || ''], ...body[c]]), small) <= 3;
+    const need = cols.reduce((a, c) => a + c.need, 0), small = cols.map((c) => Math.max(15, c.word, Math.min(FOUR, c.long * 1.05))), slim = !lists && rows.length > 0 && small.reduce((a, w) => a + w + 9, 0) <= roomFor(t) && phoneLines(cells.map((_, c) => [[head[c] || ''], ...body[c]]), small) <= 3;
     // 缩紧（13px 的字，左右少留一点）：格子都是一两个字的排期表；或者六列以上、多半的格子是短词，缩紧以后一格不超过 4 行，像要竖着看的技能矩阵
     const S = 15 / 13, tight = cols.filter((c) => c.tiny).length >= n - 3 && n > 7 && cols.every((c, i) => !i || c.word <= (528 / (n - 1) - 9) * S), all = one.slice(1).flat().filter(Boolean), short = n > 5 && all.filter((x) => px(x) <= 110).length >= all.length * 0.6 && phoneLines(cells.map((_, c) => [[head[c] || ''], ...body[c]]), cols.map((c, i) => Math.max(thin(i) ? 40 * S : 0, c.word * 1.03)), 17 * S, 702 * S) <= 4;
     const own = lists || need <= 704 ? 'fit' : tight || short ? 'dense' : 'cards', layout = LAYOUTS[Math.max(LAYOUTS.indexOf(own), LAYOUTS.indexOf(agreed[modes.length]))];
