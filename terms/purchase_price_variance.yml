@@ -1,0 +1,11 @@
+id: purchase_price_variance
+label: PPV
+en: Purchase price variance
+abbr: PPV
+zh: 采购价差
+category: supply
+status: common
+source: [accountingtools]
+def_zh: 实际买价和标准价的差额，乘上买的数量
+def_en: The actual price minus the standard price, times the quantity bought
+added: '2026-12-26'

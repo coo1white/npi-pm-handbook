@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/quote-and-handover.md
-source_sha: e8293c958d66
+source_sha: a34f3f3137d8
 ---
 
 # Price the job and hand it over
@@ -140,6 +140,7 @@ This is experience. We haven't found a study that measures it.
 Take your current project's quotation, and write one name beside each block.
 
 - Find the gaps first: [read an RFQ](read-rfq.md)
+- A material price changes in mass production: [price review](price-review.md)
 - The customer wants a lower price later: [get a decision](price-down-brief.md)
 - Know your limits: [who can decide what](../../core/reference/decision-rights.md)
 

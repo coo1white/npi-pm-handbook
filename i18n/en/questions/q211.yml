@@ -1,0 +1,12 @@
+id: q211
+source_sha: 60a7fc2f33f6
+source_answer: [B, D]
+stem: '(Choose 2) Next week you have a price review with the customer. You want to change the product price because one part went up. The contract says two things: "The price may rise only as much as the cost really rose" and "The new price starts when the old stock is used up." Sales asks you for evidence. Which two items fit these two sentences best?'
+options:
+  A: 'A chart of the market price of the raw material over three months, showing a rise of 20%, with two articles from the trade press'
+  B: 'The supplier''s written quotation, and two purchase orders for this part, one from before the increase and one from after it'
+  C: 'A table from finance: the margin on this product fell from 8% to 5%, and without a new price it is hard to go on'
+  D: 'The old parts counted in the warehouse, plus those already ordered at the old price, and the day they will run out'
+  E: 'A message from the supplier''s sales rep: "Every customer got an increase, and yours is already the smallest one"'
+explanation: 'B and D are right. B proves how much more you really pay, which fits the first sentence. D proves when the old stock runs out, which fits the second and gives the new price its start day. A: a market rise of 20% does not mean that your part went up by 20%, so it is only background. C: a thin margin is your own problem. The contract looks at how much the cost rose, and you should not show your margin to the customer without a reason. E is only a claim, with no amount, no date and no link to an order.'
+followup: 'After seeing the evidence, the customer accepts only half of the increase. What do you do about the other half?'

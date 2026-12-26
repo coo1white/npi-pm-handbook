@@ -43,7 +43,7 @@
    "steps": [
     {"zh": "接客户预测", "en": "Take in the customer forecast", "name": "Develop baseline demand forecasts", "who": {"zh": "客户给，计划接，PM 盯变化", "en": "The customer gives it, planning takes it in, the PM watches for changes"}, "page": "hardware/how-to/forecast-to-payment.md"},
     {"zh": "提前备料", "en": "Prepare parts ahead", "name": "Create materials plan", "who": {"zh": "采购；要不要先买由客户书面同意", "en": "Purchasing; the customer agrees in writing to buying early"}, "page": "hardware/how-to/plan-materials.md"},
-    {"zh": "谈价：客户一头，供应商一头", "en": "Talk about price, with the customer and with the supplier", "name": "Price review", "who": {"zh": "商务和采购", "en": "Sales and purchasing"}},
+    {"zh": "谈价：客户一头，供应商一头", "en": "Talk about price, with the customer and with the supplier", "name": "Price review", "who": {"zh": "商务和采购", "en": "Sales and purchasing"}, "page": "hardware/how-to/price-review.md"},
     {"zh": "客户指定料", "en": "Parts from a source the customer names", "name": "Customer-directed sources (directed buy)", "who": {"zh": "客户指定，品质和采购仍要管", "en": "The customer names the source; quality and purchasing still manage it"}, "page": "hardware/how-to/plan-materials.md"},
     {"zh": "排产，排线，排人", "en": "Plan production, lines and people", "name": "Master production schedule; schedule production", "who": {"zh": "计划和生产", "en": "Planning and production"}},
     {"zh": "物料齐套", "en": "Have the full set of parts", "name": "Material readiness; clear to build", "who": {"zh": "物控，PM 催", "en": "Material control; the PM chases"}, "page": "hardware/how-to/delivery-plan.md"},

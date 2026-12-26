@@ -80,7 +80,7 @@ Each link is written at one end only:
 8. A step or a situation that points to a page that is neither in `pages.json` nor in `planned`. A `ready.json` line for a page that does not exist, or true for a language without text.
 9. A check record without its status, what it was checked against, a date or a fingerprint.
 10. More than nine chapters, more than two pages in `next`, or more than 12 pages in a chapter without small headings.
-11. A figure of the kinds `loop` to `circles` that is higher than 460px on a computer or 560px on a phone.
+11. A figure of the kinds `loop` to `circles`, or a swimlane, that is higher than 460px on a computer or 560px on a phone.
 
 `scripts/terms.py`, `scripts/qb/build.py` and `read/read.py` already check terms, questions and links between pages. This check repeats only the required fields, an ID used twice, and the links from a question or a term to a page.
 
@@ -107,6 +107,7 @@ The words and numbers are data. The drawing code only knows how to draw a kind. 
 | boxes | `scope-boxes` | `boxes`: `title`, `text`, maybe `example`; `below`: one bar under all of them | 2 to 4 boxes |
 | papers | `three-papers` | `papers`: `title`, `text`; `rows`: one cell for each paper, and `same`: which papers must agree (0 is the first); `ends`: `when`, `then` | 3 papers. A line joins what must agree, without an arrow |
 | circles | `exchange` | `left`, `right`, `both`: `title`, `example`; `both` also has `start` | Two circles |
+| swimlane | `price-lanes` | `lanes`: `name` (`namePhone`); `nodes` in the order of time: `number`, `lane` (0 or 1), `name`, `text`, and `decides` on the one step with the blue frame; `links`: `from` a step `to` a step, maybe `text` (what is handed over); `gap`: the stretch between the lanes, `from` a step in one lane `to` a step in the other, `name`, maybe `text` (computer only) | 2 lanes, 3 to 5 steps, the first lane is done before the second. No way back. PPAP and "who decides" need more |
 | stratification | `8d-layer`, `layer-plain` | `top` (highest value on the axis), two `panels`, each with `title`, `unit` and `bars`: `name`, `count`, `note`. The general form has `together`, `split`, `axis` and two `groups` (`name`, `shape`) instead | Two panels, whole numbers |
 
 `evidence` on a fishbone is not drawn, because it doesn't fit. It is there so that nobody can mark a cause as confirmed without writing down why. The text of the page gives it too.
@@ -124,7 +125,7 @@ From the list of 36 pages. No code until the page is made. Every one also has `i
 | Gantt chart | NPI phases, transfer schedule | `scale` (week or day), `rows`: `name`, `bars` with `from`, `to`; `gates`: `name`, `at` |
 | Network diagram | Project schedule | `tasks`: `id`, `name`, `days`, `after` (task IDs). Earliest, latest, float and critical path are worked out |
 | Probability and impact matrix | Mass production risk report | `size` (5), `limits` (two cut-off scores), `risks`: `number`, `name`, `before` and `after` as [probability, impact] |
-| Swimlane | Who decides, PPAP | `lanes`: `id`, `name`; `nodes` as in a flowchart, plus `lane` |
+| Swimlane with a way back, or with 3 lanes | Who decides, PPAP | `price-lanes` has two lanes and no way back. Still needed: `lanes`: `id`, `name`; `nodes` as in a flowchart, plus `lane` |
 | Histogram | Heron capability | `unit`, `edges` of the classes, `series`: `name`, `counts`; maybe `limits` (specification) |
 | Control chart | Quality tools | `unit`, `points`: subgroup `mean` and `range`; `center`, `upper`, `lower`, worked out from at least 20 subgroups |
 | Scatter diagram | Quality tools | `x` and `y`: `name`, `unit`; `points` as [x, y] |

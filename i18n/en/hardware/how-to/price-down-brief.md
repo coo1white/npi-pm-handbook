@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/price-down-brief.md
-source_sha: 9e41fdc6eb0b
+source_sha: 367fddd76afd
 ---
 
 # The customer wants a lower price: get a decision
@@ -131,6 +131,7 @@ A price has to last for both sides. See [price the job](quote-and-handover.md).
 
 Take your oldest product. Ask finance for price, cost and margin. Suppose the customer wants 5% off, work it out, and write the result.
 
+- A material price changed, and the customer's price should follow: [price review](price-review.md)
 - A supplier asks **you** for a higher price: [supplier price increase](../../core/how-to/supplier-price-hike.md)
 - Not sure what you may decide: [decision rights](../../core/reference/decision-rights.md)
 

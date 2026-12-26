@@ -693,7 +693,8 @@ test("首页改设置、清空记录后，新的数字进播报区；播报区�
   timers.forEach((f) => f()); assert.equal(live.textContent, "", "念完清掉，往下逐行读时不会再听到一遍");
   a.set(a.root.querySelector("select"), "10"); assert.match(live.textContent, /^今天练 10 题$/);
   a.click("开始今天的"); assert.equal(live.textContent, "");
-  a.answerNow(false); a.click("结束"); a.click("回到练习首页"); assert.equal(live.textContent, "");
+  if (a.answerNow(false).type === "open") a.click("良好"); // 当天抽到开放题：自评以后才有记录可清
+  a.click("结束"); a.click("回到练习首页"); assert.equal(live.textContent, "");
   a.click("清空记录"); assert.match(live.textContent, /^还没有记录/); assert.equal(live.textContent, now(".qz-stats"));
 });
 test("待校验、AI 已核对的题（选择题、开放题都一样），答完后正文里写明是什么意思，不只在鼠标提示里；已校验的不写", async () => {
