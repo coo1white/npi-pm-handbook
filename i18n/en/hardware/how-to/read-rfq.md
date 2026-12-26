@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/read-rfq.md
-source_sha: 93fa0a824c3e
+source_sha: 65d445041f0c
 ---
 
 # Read an RFQ so nothing is missed
@@ -11,7 +11,7 @@ source_sha: 93fa0a824c3e
 
 <div class="figure" data-figure="rfq-gaps" markdown="1">
 
-Ask the two questions from the top. Every gap ends at 1, 2 or 3.
+Ask the three questions from the top. If safety or law is in doubt, it goes to management. Every other gap ends at 1, 2 or 3.
 
 </div>
 
@@ -57,7 +57,7 @@ Then go the other way: find the step for every drawing note. A note without a st
 
 ## 4 Send each gap one of three ways
 
-First: "Is it our work?" If it is: "Can we put a sensible value on it?"
+First: "Are we sure we can make it safely and legally?" If not, take it to management before you quote. Don't write it as an assumption or an exclusion. If you are sure: "Is it our work?" If it is: "Can we put a sensible value on it?"
 
 1. **Ask** the customer when you can't. If there is no answer by the quotation date, go to 3. The [Q&A list](../reference/templates/qa-list.md) shows how to word it, and what to do when nobody replies.
 2. **Assume** when you can. Write the value as an assumption, price it, and ask the customer at the same time. See step 5.
