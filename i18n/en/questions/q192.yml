@@ -1,5 +1,5 @@
 id: q192
-source_sha: 1b8859876b91
+source_sha: aed37c61ffa4
 source_answer: [A, C]
 stem: '(Choose 2) Before the quotation, engineering gives you the process flow for a sensor. It has nine steps: incoming inspection, fit the circuit board, apply the sealing glue, close the housing, drive the screws, load the program, function test, apply the label, packing. Each step does only what its name says. You go the other way and check the notes on the drawing. Which two notes have no step in the flow? (The content is made up.)'
 options:
@@ -7,5 +7,5 @@ options:
   B: '"Four screws in the bottom housing, torque 0.6 ± 0.05 N·m"'
   C: '"No oil or dust on the inside of the housing before it is closed"'
   D: '"After power is switched on, the light must turn green within 3 seconds"'
-explanation: 'A and C are right. Applying glue is not the same as curing it. A needs one more step, with an oven and time. C asks for a clean housing before it is closed, and none of the nine steps is responsible for cleaning. Drying or curing and cleaning are among the steps that are easy to forget. B has a step: the torque is a value that the screw station has to reach, so it goes into the requirements for that station. D has one too: the light is checked in the function test. A missed station means missed people, a missed machine and a missed fixture, and the price is too low.'
+explanation: 'A and C are right. Applying glue is not the same as curing it. A needs one more step, with an oven and time. C asks for a clean housing before it is closed. Incoming inspection is not enough, because the housing can get dirty again while the board and the glue go in, and none of the nine steps is responsible for cleaning. Drying or curing and cleaning are among the steps that are easy to forget. B has a step: the torque is a value that the screw station has to reach, so it goes into the requirements for that station. D has one too: the light is checked in the function test. A missed station means missed people, a missed machine and a missed fixture, and the price is too low.'
 followup: 'The customer says: "30 minutes is too long. Find a way." Which of the three ways does this gap go, and what do you write in the quotation?'

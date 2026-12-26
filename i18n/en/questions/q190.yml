@@ -1,5 +1,5 @@
 id: q190
-source_sha: 15f1a134dbf1
+source_sha: 64c5c67dc5b9
 source_answer: [B]
 stem: 'A chip has a lead time of 18 weeks, including inspection. It is non-cancelable and non-returnable (NCNR), and the smallest order is one reel, USD 10,000. Production needs it in week 19, so today is the latest order date. For that week the customer has given you only a forecast, and the contract allows you to buy parts only up to week 12. The customer''s buyer says on the phone: "Go ahead and buy. You''ll have the authorization next week." What do you do? (The numbers are made up.)'
 options:

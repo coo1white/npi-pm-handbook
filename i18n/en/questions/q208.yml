@@ -1,7 +1,7 @@
 id: q208
-source_sha: 732a73d144f6
+source_sha: da55b5e430ef
 source_answer: [D]
-stem: 'One line builds two products. In week 5, your product needs 4,200 units. The line makes 120 good units an hour, measured, with a yield of 96%. The other product takes 9 hours, and there are two changeovers of 1 hour each. The line normally has 40 hours a week. HR has confirmed that up to 8 hours of overtime on Saturday is allowed. Can the line finish week 5? (The numbers are made up.)'
+stem: 'One line builds two products. In week 5, your product needs 4,200 units. The line makes 120 good units an hour, measured, with a yield of 96%. The other product takes 9 hours to build. On top of that, there are two changeovers of 1 hour each. The line normally has 40 hours a week. HR has confirmed that up to 8 hours of overtime on Saturday is allowed. Can the line finish week 5? (The numbers are made up.)'
 options:
   A: 'It needs 35 hours, less than 40. It fits without overtime, so you can tell the customer today that there is no problem'
   B: 'It needs 44 hours, 4 too many. Half a day on Saturday is enough. No product is made in a changeover, so you leave it out'

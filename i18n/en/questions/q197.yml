@@ -1,5 +1,5 @@
 id: q197
-source_sha: d2bb588da31f
+source_sha: 96b85e9b7391
 source_answer: [C]
 stem: '600 units have to be at the customer''s dock on Thursday, April 15, 2027, at 10 am. The truck leaves in the evening and is on the road for 2 working days. Packing and booking into stock take 1 day and happen on the day the truck leaves. Before that comes inspection and release, 1 day. Production builds 200 units a day. Working days are Monday to Friday, and Monday, April 5 is a holiday, also for the truck. By the end of which day, at the latest, must all materials be complete? (The dates and numbers are made up.)'
 options:

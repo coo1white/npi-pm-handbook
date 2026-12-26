@@ -1,11 +1,11 @@
 id: q204
-source_sha: 417ceefe056d
+source_sha: 3c35f4781964
 source_answer: [D]
 stem: 'You are building a line for Customer N, and the fixtures will be made by an outside shop. Customer N''s buyer tells you in private: "My cousin runs a fixture shop. Give them this batch, and the award for the next project will be easy." Your manager wants that next project very much. What do you do? (The situation is made up.)'
 options:
   A: 'Agree to let this shop quote and compare it with two others. If it is the cheapest, it gets the job, and then nobody can say anything against it'
   B: 'Tell the buyer on the spot that this breaks the rules, and then write to the head of purchasing at Customer N and pass on what was said'
   C: 'Keep it to yourself for now. Find out who owns the shop and what it has quoted before, and decide whether to report it once you have proof'
-  D: 'Say that you need to check your company''s rules, and agree to nothing. The same day, write down who, when and what was said, and tell your manager'
+  D: 'Say that you need to check the rules, and agree to nothing. The same day, write down who, when and what was said, tell your manager, and let the company decide'
 explanation: 'D is right. Trading the next project for this batch uses a benefit to influence a decision. Stop, write it down and tell someone. Compliance or management judges whether anything is wrong. A looks fair, but you have already agreed to half of it, and your company does not know about the family connection. Even if the comparison is done correctly, it will look biased later. B: confronting the buyer and writing to the other company are not your job. Your company decides who talks to them. C: you do not have to investigate, and you do not need proof first. Waiting without a report is the worst choice for you.'
 followup: 'Your manager listens and says: "This customer is important. Handle it as you see fit." Who do you go to next, and what do you say?'
