@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/run-buyoff-test.md
-source_sha: ca8cfc8301b6
+source_sha: 4b3c7a44d993
 description: "How to run the 4-hour FAT/SAT acceptance test without an argument: six rules to sign first, what to record, how to calculate UPH and yield, and disputes."
 ---
 
@@ -30,7 +30,7 @@ It is best to put them into the acceptance procedure at kickoff. At the latest, 
 Agree on two smaller points too. How short is a **minor stop**? (On the Falcon line: under 60 s each. OEE.com describes it as a stop well under 5 minutes that needs no maintenance staff, and you set the limit yourself[^small].) And who loads the parts? **At SAT, the customer's own line operators must load.** At FAT there are none, so use people who did not take part in the debugging. If the equipment maker's engineers load, the number is likely to drop in mass production.
 
 !!! tip "Run it yourself first"
-    Before the official run, do a full 4 hours yourself, with the same rules and the same way of loading. See the case [A UPH gap one week before acceptance](../cases/uph-gap-before-buyoff.md): waiting at loading did not show up in the factory. It was found only on site, where it made up about 15 of the 60 UPH that were missing.
+    A few days before the official run, do a full 4 hours yourself, with the same rules and the same way of loading. Then there is still time to fix what you find. See the case [A UPH gap one week before acceptance](../cases/uph-gap-before-buyoff.md): waiting at loading did not show up in the factory. It was found only on site, where it made up about 15 of the 60 UPH that were missing.
 
 ## 2. During the run: record, don't argue
 
@@ -40,6 +40,7 @@ Agree on two smaller points too. How short is a **minor stop**? (On the Falcon l
 4. **Compare numbers every hour**: check the total of good parts against 600, 1,200, 1,800 and 2,400. If you are behind, you know by how much.
 5. **Sort the NG (no good) parts on the spot**: three boxes, for equipment, incoming material and false rejects. Number them and keep them. Do not throw them away or put them back on the line.
 6. **Safety comes first**: if anyone is in danger, anybody may press the emergency stop. Record this stop like the others. Decide afterward whether to run again.
+7. **When the 4 hours are over, sign the totals before anyone calculates**: both recorders read the counter together, count the parts in the three boxes, and write the total output, the good parts and each type of NG on the same sheet. Both sides sign it on the spot. These numbers decide whether the test passes.
 
 ## 3. After the run: the 4 hours of Falcon line 2 {#four-hour-example}
 
@@ -150,7 +151,7 @@ Three minutes can turn a pass into a fail. Once it is settled, add it to the rul
 
 ## Next step
 
-Write the six rules with your own numbers. Get both sides to sign them the day before, and run the test yourself once first.
+Write the six rules with your own numbers and send them to the other side today. Get both sides to sign them early, and no later than the day before the run. Put your own trial run in the schedule too, a few days before the official one.
 
 - Where the results go: [acceptance report template](../reference/templates/buyoff-report.md)
 

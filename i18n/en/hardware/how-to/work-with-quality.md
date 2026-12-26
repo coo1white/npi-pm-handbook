@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/work-with-quality.md
-source_sha: d6a6d8841c32
+source_sha: 4e7a61561b73
 ---
 
 # Work with the quality team: what to bring, and when
@@ -22,15 +22,15 @@ Everything on this page is handbook advice, apart from standard names. Adapt it 
 | Kickoff | The customer's quality requirements, and what's new since the last product | Which customer rules apply, and how long the tests take | PQM or quality lead |
 | Design review | The drawings, and last product's complaints | The biggest design risks, and how each key feature will be measured | DQE |
 | Choosing suppliers | The parts list, with new suppliers and new tools marked | Audit dates and first-sample checks | SQE |
-| First builds (EVT, DVT) | Quantity, versions, test plan | Sample size and pass limits, **written before the build** | DQE, PQE |
-| Pilot run (PVT) | Process flow, control plan, open issues | The line-stop rule, the PPAP dates, and who releases | PQE, PQM |
+| First builds (EVT, DVT) | Quantity, versions, test plan | Sample size, pass limits, the line-stop rule, who can stop and who releases, **all written before the build** | DQE, PQE, PQM |
+| Pilot run (PVT) | Process flow, control plan, open issues | The PPAP dates, and any change to the line-stop rule or the person who releases | PQE, PQM |
 | Every shipment | One release request, see below | A release, or what's missing | OQC, release person |
 | Any change | What changes, why, and from which lot | What must be checked again, and whether the customer must approve | PQE, SQE or CQE |
 | A complaint | The customer's own words, photos, lot numbers | How many parts are at risk and where they are, and who talks to the customer | CQE |
 
 ## A release request that quality can answer quickly
 
-Send it once, complete. The example is made up and follows on from [Quality won't release today's shipment](../../scenes/quality-holds-shipment.md).
+Send it once, complete. If other lots may have the same problem, say whether any have already shipped: how many, and where they are. The example is made up and follows on from [Quality won't release today's shipment](../../scenes/quality-holds-shipment.md).
 
 ```text
 Release request: router top cover, lot 0612
@@ -41,7 +41,8 @@ What we did: checked all 1,200 with a go/no-go gauge. Gauge checked at 14:20.
 Re-inspection: plan set by Mei before sorting, 80 pieces, 0 allowed. Result: 0.
 Rejected parts: 31, red bin, counted and locked.
 Still open: cause not confirmed. All 3 bad parts in the first sample of 80 came from fixture B.
-Other lots: fixture B is stopped. Everything it made since its last good check is on hold: lots 0610 and 0611.
+Other lots: fixture B is stopped. Everything it made since its last good check is on hold: lots 0610 and 0611. Shipping records checked: none of it has shipped.
+Customer: told at 14:25 that today's shipment is at risk and the cause is still open.
 Decision needed: release 1,150 units, yes or no?
 ```
 

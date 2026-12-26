@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/skill-matrix.md
-source_sha: 657a7acde78f
+source_sha: 194f5e890b63
 ---
 
 # Skill matrix and test sheet template
@@ -43,12 +43,12 @@ Each shift has 1 person for changeover. That is "just enough": it meets the mini
 
 ## Turn each gap into an action
 
-| Gap | Who learns | Who teaches | Target | Test date |
-|---|---|---|---|---|
-| Robot alarm, night shift | D | The on-site engineer (B is only level 3 and cannot teach yet) | From 1 to 3 | June 12 |
-| Routine check and maintenance, night shift | D | B. D moves to the day shift for two days to work alongside B, and the on-site engineer covers those two nights | From 2 to 3 | June 5 |
+| Gap | Who learns | Who teaches | Target | Test date | Who covers until then |
+|---|---|---|---|---|---|
+| Robot alarm, night shift | D | The on-site engineer (B is only level 3 and cannot teach yet) | From 1 to 3 | June 12 | The on-site engineer works the night shift |
+| Routine check and maintenance, night shift | D | B. D moves to the day shift for two days to work alongside B | From 2 to 3 | June 5 | D does it with the on-site engineer watching. On the two nights when D is on the day shift, the on-site engineer does it |
 
-Until the gap is closed, the on-site engineer covers robot alarms on the night shift and does not leave. When people change shifts or leave, or when an SOP (standard operating procedure) is revised, update the matrix the same day.
+The on-site engineer does not leave until both gaps are closed. When people change shifts or leave, or when an SOP (standard operating procedure) is revised, update the matrix the same day.
 
 ## How to fill it in so people can trust it
 
@@ -87,9 +87,9 @@ One wrong safety step is a fail. Do not average it with the other items. The tim
 | Level 3 or above: day / night | | | / | / | / |
 | Result (enough / just enough / shift gap / single point of failure) | | | | | |
 
-| Gap | Who learns | Who teaches | Target level | Test date |
-|---|---|---|---|---|
-| | | | | |
+| Gap | Who learns | Who teaches | Target level | Test date | Who covers until then |
+|---|---|---|---|---|---|
+| | | | | | |
 
 | Name / role / shift | Skill / SOP version | What is tested, what counts as a pass | Actual result | Key points repeated back | Result and level | Examiner's signature / date | Signature of the person tested | If failed: what to practice, new test date |
 |---|---|---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/quality-decisions.md
-source_sha: c4bdff47a4ea
+source_sha: 1193643c5c5e
 ---
 
 # Who decides: stop, release, or use as is
@@ -52,6 +52,8 @@ Handbook advice. Three moves that work, in this order:
 1. **Ask what would release it.** "What would you need to see to release this lot?"
 2. **Offer something smaller.** Sort the lot, or ship only the part that the records can clear.
 3. **Go up together.** One page, both views, and quality has read it first. A plant manager can give you people, overtime, a later truck or a part shipment. **A plant manager can't turn a failed lot into a pass,** and can't replace the customer's written approval.
+
+**Tell the customer while you're still talking.** If today's delivery is at risk, the agreed contact tells them within 30 minutes, without waiting for the outcome. A part shipment or a new time counts only when the customer has said yes.
 
 Four moves that cost you later:
 

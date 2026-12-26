@@ -17,7 +17,7 @@
   ],
   "turn": "Mei says: \"Sorting won't help if the cause is still there.\" What do you say?",
   "marks": ["You didn't ask for an exception or argue about the limit", "You offered something concrete: how many parts, how many people, by when", "You asked what is still missing, and left the release to Mei"],
-  "sample": "You're right, sorting only covers this lot. All 3 bad parts came from fixture B, so I'll ask production to stop it, and to hold everything it made since its last good check. For today: we sort all 1,200, and I'll tell the customer that the cause is still open. Does that cover today's lot?",
+  "sample": "You're right, sorting only covers this lot. All 3 bad parts came from fixture B, so I'll ask production to stop it, and to hold everything it made since its last good check. I'll also check whether any of those parts have already shipped. For today: we sort all 1,200. I'll tell the customer that the cause is still open, and if they already have suspect parts, which lots. Does that cover today's lot?",
   "up": {"when": "By 14:30, tell the customer that today's shipment is at risk. At 15:00, go up if you and Mei still have no plan you both accept", "who": "The plant manager, for people, overtime, a later truck or a part shipment. Not for a signature: a failed lot stays failed. Tell Mei first", "bring": "One page: 3 of 80 over the limit, the sorting plan, what it doesn't cover, and what happens if more than 50 parts fail and the order can't be filled"},
   "basis": "The time limits and wording are this handbook's advice. The names, numbers and situation are made up. The pass and fail numbers match ANSI/ASQ Z1.4 for a lot of 1,200, general level II, AQL 1.0, normal inspection."
  },
@@ -38,7 +38,7 @@
   ],
   "turn": "Mei 说：「原因还在，光挑选没有用。」你怎么接？",
   "marks": ["没有要对方破例，也没有争标准", "给了具体的方案：多少件、几个人、几点前", "问了还差什么，放不放行留给 Mei 定"],
-  "sample": "你说得对，挑选只管得住这一批。3 件坏的都是治具 B 做的，我去请生产停用治具 B，把它上次点检合格以后做的全部扣住。今天这批：1,200 件全挑，我也会告诉客户原因还没查清。这样今天这批够不够？",
+  "sample": "你说得对，挑选只管得住这一批。3 件坏的都是治具 B 做的，我去请生产停用治具 B，把它上次点检合格以后做的全部扣住，再查出货记录，看有没有已经发出去的。今天这批：1,200 件全挑。我也会告诉客户原因还没查清；有发出去的，就说清是哪几批。这样今天这批够不够？",
   "up": {"when": "14:30 之前，先告诉客户今天的货有风险。15:00 你和 Mei 还没有都认的方案，就往上走", "who": "找厂长要人手、加班、晚一点的车，或者先发一部分。不是去要签字：不合格的一批还是不合格。先跟 Mei 说一声", "bring": "一页纸：80 件里 3 件超差、挑选方案、挑选管不住什么；要是挑出来超过 50 件，订单凑不齐怎么办"},
   "basis": "时限和说法是手册的建议。人名、数字和情境都是虚构的。合格和不合格的数，和 ANSI/ASQ Z1.4 里 1,200 件一批、一般检验水平 II、AQL 1.0、正常检验的查表结果一致。"
  },

@@ -8,6 +8,6 @@ also_zh: [临时遏制措施]
 category: quality
 status: official
 source: [asq_8d, q1_8d]
-def_zh: 找到根因前先保住客户：隔离、挑选、加检；要证明真的挡得住
-def_en: 'Protects the customer until the root cause is found: hold, sort, add checks; prove that it really stops the defect'
+def_zh: 永久对策落地并证明有效之前，先保住客户：隔离、挑选、加检；要证明真的挡得住
+def_en: 'Protects the customer until the permanent action is in place and proved: hold, sort, add checks; prove that it really stops the defect'
 added: '2026-12-25'

@@ -1,6 +1,6 @@
 ---
 source: core/how-to/get-others-to-deliver.md
-source_sha: 65b83abe1b35
+source_sha: ff5bfa2b0478
 ---
 
 # Get people who don't report to you to deliver
@@ -80,7 +80,7 @@ Limits differ from company to company. Ask for yours in writing.
     |---|---|
     | 1 What I want | "I need the approved reflow profile for board C from Wei by 5 pm on Thursday, because without it we can't build the first five boards on Friday." |
     | 2 What they want | Wei: "Line 2's yield comes first, and I have no board to measure on." Two reasons. The manufacturing engineering manager sets Wei's priorities |
-    | 3 What we both want | You: "If the profile is wrong on Monday, we'll both be doing rework." Wei agrees. You bring a spare board by noon on Wednesday. You ask the owner of the Line 2 problem if Wei can have Thursday morning, and get a yes |
+    | 3 What we both want | You: "If the profile is wrong on Monday, we'll both be doing rework." Wei agrees. You bring a spare board by noon on Wednesday. You ask the owner of the Line 2 problem if Wei can have Thursday morning, and get a yes. Then you tell the manufacturing engineering manager, who agrees to the swap |
     | Agreed | "Wei: approved profile for board C, Thursday 5 pm. We look at the first curve on Thursday at 11." |
     | 4 Hold it | Thursday, 11:00: one zone is too hot. Six hours are left, and Wei needs one more run. You keep the board and the oven free. Approved at 4:30 pm. On Friday, you tell Wei and Wei's manager that the first five boards passed |
 
