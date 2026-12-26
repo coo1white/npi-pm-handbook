@@ -18,7 +18,7 @@
   "hardware/tutorial/02-design-review.md": {"status": "checked", "against": "NASA handbook 6.5", "zh": {"date": "2026-12-26", "mark": "02f37c71a640"}, "en": {"date": "2026-12-26", "mark": "bb605af57bc0"}},
   "hardware/tutorial/03-build-fat.md": {"status": "checked", "against": "Control.com, NASA 2004", "zh": {"date": "2026-12-26", "mark": "75eb20021b0d"}, "en": {"date": "2026-12-26", "mark": "cf9c7f80bdc2"}},
   "hardware/tutorial/04-install-sat.md": {"status": "checked", "against": "Control.com", "zh": {"date": "2026-12-26", "mark": "df241ae7a45c"}, "en": {"date": "2026-12-26", "mark": "86bbcbd6b297"}},
-  "hardware/tutorial/05-trial-run.md": {"status": "checked", "against": "Instrumental", "zh": {"date": "2026-12-26", "mark": "9f7968c80c1a"}, "en": {"date": "2026-12-26", "mark": "78bd565cbcf7"}},
+  "hardware/tutorial/05-trial-run.md": {"status": "checked", "against": "Instrumental", "zh": {"date": "2026-12-26", "mark": "5d3a1e84319e"}, "en": {"date": "2026-12-26", "mark": "88c1ecbb95a4"}},
   "hardware/tutorial/07-closeout.md": {"status": "checked", "against": "US Army after-action review, via Wharton", "zh": {"date": "2026-12-26", "mark": "f874e8cabcae"}, "en": {"date": "2026-12-26", "mark": "a9e56298fdac"}},
   "practice/interview.md": {"status": "checked", "against": "Duke, MIT, CareerOneStop, Texas Tech", "zh": {"date": "2026-12-26", "mark": "9a1bc67da9b8"}, "en": {"date": "2026-12-26", "mark": "5de56bb530ba"}},
   "hardware/reference/quality-roles.md": {"status": "checked", "against": "ASQ, CQI (China), HARMAN, seven public job adverts", "zh": {"date": "2026-12-26", "mark": "993329f0638b"}, "en": {"date": "2026-12-26", "mark": "d5813786627f"}},

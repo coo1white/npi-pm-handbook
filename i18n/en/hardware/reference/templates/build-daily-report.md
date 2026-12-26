@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/templates/build-daily-report.md
-source_sha: e05b167fb5b4
+source_sha: ad176ccb2318
 ---
 
 # Trial-run daily NG report template
@@ -33,6 +33,8 @@ Today: __ units started, yield __% (target __%), downtime __ min. The biggest pr
 | Incoming material | | | | |
 | Operator | | | | |
 
+Suspect parts on hold (what, how many, where, who decides what to do with them, by when):
+
 ## 4. AOI: False Rejects & Escapes, kept separate
 | Item | How it was measured | Result |
 |---|---|---|
@@ -44,6 +46,8 @@ Today: __ units started, yield __% (target __%), downtime __ min. The biggest pr
 | Cause | Times | Minutes | Whose |
 |---|---|---|---|
 | No cause recorded | — | | |
+
+Stop rule reached (which defect, how many times, what was held, when the customer was told):
 
 ## 6. Plan & Support
 | # | Action | Owner | When | Done means |
@@ -100,6 +104,8 @@ The 180 units were re-checked while the line was running. Our quality people and
 
 By group: false rejects 90, equipment 63, incoming material 21, operator 6. Overkill and broken glue beads make up 80%, so tomorrow we work on those two.
 
+**Suspect parts on hold**: everything that is left of the material batch with the burrs, at the line and in the warehouse, is tagged and kept in the incoming-inspection area. Lan has every screw hole checked, and only checked parts go onto the line. The 21 units with raised screws are kept for the joint look at 9:00 tomorrow.
+
 ### 4. AOI: overkill and escapes
 
 | Item | How it was measured | Result |
@@ -122,15 +128,19 @@ Do not leave out the third row. In the NG pile you can only find overkill. The d
 | **No cause recorded** | — | **60** | To be checked; from tomorrow every station has a downtime sheet |
 | Total | | 325 | |
 
+**Stop rule reached**: broken glue beads, 9 times. The rule was agreed with the customer before the build: stop after 3 units in a row, or 5 within 1 hour, with the same defect at the same process step. AOI false rejects do not count. Each time, the line stopped for needle cleaning, and the units made since the last good check were held and looked at by a person. The line started again, with a new count, only after the first unit passed and both quality and production agreed. The customer's production line manager was told within 30 minutes of each stop.
+
 ### 6. Plan for tomorrow and support needed
 
 | # | Action | Owner | When | Done means |
 |---|---|---|---|---|
 | 1 | From tonight, collect the AOI NG images, match them with the customer's re-check results, and tune the threshold offline first | Chen (vision), Equipment maker T | Tue 20:00 | 300 NG images collected. After the change, the known defective units are tested again, 59 of each type, and the new threshold goes onto the line for a trial only if none is missed. When the threshold is final, 299 broken beads and 299 glue overflows are tested again |
 | 2 | Take off the needle, look for glue residue, take photos | Zhang (process), Equipment maker T | Tonight 23:00 | Residue or no residue; photos in the morning meeting |
-| 3 | Look at the 21 units with raised screws together | Lan (incoming quality), CM F; 1 person from Customer A | Tue 09:00 | All three sides agree whether it is an incoming-material issue. If it is, open an incoming-material report |
-| 4 | Add one person at the NG lane only for re-checking | Production line manager, CM F | Tue 08:00 | The lane no longer fills up |
-| 5 | Bring Tuesday's material to the line tonight | Material team, CM F | Tonight 22:00 | Counted; enough for the whole day |
+| 3 | Open an incoming-material report | Lan (incoming quality), CM F | Tonight 22:00 | It lists the 21 units, has photos, and has been sent to Customer A |
+| 4 | Check every screw hole of the material for Tuesday | Lan (incoming quality), CM F | Tue 06:00 | Parts with burrs are taken out, counted and kept on hold |
+| 5 | Look at the 21 units with raised screws together | Lan (incoming quality), CM F; 1 person from Customer A | Tue 09:00 | All three sides write in the incoming-material report whose issue it is |
+| 6 | Add one person at the NG lane only for re-checking | Production line manager, CM F | Tue 08:00 | The lane no longer fills up |
+| 7 | Bring Tuesday's material to the line before the shift | Material team, CM F | Tue 07:00 | Checked parts only, counted, enough for the whole day |
 
 ## The email
 
@@ -151,6 +161,8 @@ Top issues (180 NG in total):
 2. Broken glue beads: 54 units (30%). We suspect glue residue on the
    needle tip. We will check it tonight and show photos tomorrow morning.
 3. Raised screws: 21 units (12%). All 21 have burrs in the screw hole.
+   The rest of this material batch is on hold. We are checking every
+   screw hole before any more of it goes on the line.
 
 Downtime: 325 of 600 minutes. The biggest item was a full NG lane
 (80 minutes). From tomorrow, one more person will re-check NG parts.
@@ -187,5 +199,5 @@ People most often forget the last row. The recorded stops add up to only 265 min
 - **Waiting until all the data are complete**: send it at 9 p.m. and write "cause of the broken beads follows at 23:00". One late report, and the customer starts chasing you.
 - **Taking the false rejects out of the NG number**: false rejects cost capacity too. Today the line stood still for 80 minutes just waiting for re-checks. Give them their own row. Do not hide them.
 - **Changing the threshold on the line to bring overkill down**: overkill falls, but escapes may rise. Test again with known defective units first; see [how to verify escapes](../metrics.md#escape-zero). If 59 units of a type are all caught, that only proves an escape rate of 5% or less. The Falcon contract asks for 1% or less for broken beads and glue overflow. Once the threshold changes, the FAT result no longer counts, so test 299 units of each again when the threshold is final.
-- **Mentioning an incoming-material issue only in the daily report**: open a separate incoming-material report with photos and quantities, and ask the customer to confirm whose issue it is. Until then, leave these units in the yield. Do not take them out yourself. After the customer confirms, add one more row for the equipment yield: 2,820 ÷ (3,000 − 21) = 94.7%.
+- **Mentioning an incoming-material issue only in the daily report**: open a separate incoming-material report the same evening, with photos and quantities, and ask the customer to confirm whose issue it is. Until then, leave these units in the yield. Do not take them out yourself. After the customer confirms, add one more row for the equipment yield: 2,820 ÷ (3,000 − 21) = 94.7%.
 - **Writing about each day's problems as if they were new**: move the top issues into the [MIL](../../../core/reference/templates/mil.md) (master issue list) the same evening, and report their progress every day until they are closed.
