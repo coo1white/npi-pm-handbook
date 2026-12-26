@@ -1,0 +1,11 @@
+id: q209
+source_sha: def01b518ce5
+source_answer: [B]
+stem: 'A line builds only one product. It normally has 80 hours a week, and 70 are planned in every week now. Weeks 1 and 2 are frozen. Today is Monday of week 1. On the phone, the customer asks for 20% more in week 5 and wants an answer today. The parts would have to come a few days early, and material control says it still has to check. What do you do? (The numbers are made up.)'
+options:
+  A: 'Say yes on the phone. Week 5 is only 4 hours over, so one Saturday covers it, and the paperwork with HR can follow in a few days'
+  B: 'Ask planning to move the 4 hours to week 4. Tell the customer today that there is room, and confirm tomorrow after the parts check'
+  C: 'Ask management today to approve a night shift. 20% is a lot, and hiring takes weeks, so it is safer to decide on the extra people early'
+  D: 'Ask the line to build a little more every day from today, so the 4 hours are done early. The schedule can be changed in the weekly meeting'
+explanation: 'B is right. 70 × 1.2 = 84 hours, so week 5 is 4 hours over, and week 4 has 10 hours free. Moving work to a free week costs the least, and planning approves it. Until the parts are checked, the answer is not firm. A promises overtime that HR has not confirmed, and with room in week 4 no overtime is needed. C hires a night shift for 4 hours, which costs too much. Keep that option for a week that is far short, or for several weeks in a row. D changes frozen weeks, which needs approval from a higher level. Planning owns the schedule, so you cannot tell the line to build more.'
+followup: 'Material control comes back: the parts arrive on Monday of week 5 at the earliest, so the work cannot move. What is your next option, and who approves it?'

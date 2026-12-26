@@ -36,6 +36,7 @@
   "core/reference/templates/retrospective.md": {"zh": true, "en": true},
   "hardware/how-to/forecast-to-payment.md": {"zh": true, "en": true},
   "hardware/how-to/plan-materials.md": {"zh": true, "en": true},
+  "hardware/how-to/plan-production.md": {"zh": true, "en": true},
   "hardware/how-to/delivery-plan.md": {"zh": true, "en": true},
   "hardware/how-to/receipt-to-payment.md": {"zh": true, "en": true},
   "english/supplier-delay.md": {"zh": true, "en": true},

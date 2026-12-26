@@ -1,0 +1,12 @@
+{
+ "id": "load-capacity", "kind": "load-chart", "mark": "made-up",
+ "weeks": [2400, 2400, 2400, 2400, 3600, 4800, 8400, 2400], "rate": 100, "shared": 8, "normal": 40, "limit": 88,
+ "fixed": {"to": 2, "name": {"zh": "已排定", "en": "Frozen"}},
+ "words": {
+  "normal": {"zh": "正常能做 {normal} 小时", "en": "Normal: {normal} hours"},
+  "limit": {"zh": "上限 {limit} 小时", "en": "Limit: {limit} hours"},
+  "week": {"zh": "第 # 周", "en": "Week #"}, "axis": {"zh": "第几周", "en": "Week"}},
+ "alt": {
+  "zh": "负荷对产能图，八周，每周一根柱子，数字是编的，按比例画。要的小时：第 1 到 4 周每周 32，第 5 周 44，第 6 周 56，第 7 周 92，第 8 周 32。横线一：正常能做 40 小时。横线二：加班加班次以后的上限 88 小时。第 5、6 周高过正常线，低于上限；第 7 周两条线都高过。第 1、2 周已经排定，不动。",
+  "en": "Load versus capacity chart for eight weeks, one bar for each week, made-up numbers, drawn to scale. Hours needed: 32 in each of weeks 1 to 4, then 44 in week 5, 56 in week 6, 92 in week 7 and 32 in week 8. First line: 40 normal hours. Second line: the limit with overtime and an extra shift, 88 hours. Weeks 5 and 6 are above the normal line and below the limit. Week 7 is above both. Weeks 1 and 2 are frozen and stay as they are."}
+}

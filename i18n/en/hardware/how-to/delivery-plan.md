@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/delivery-plan.md
-source_sha: 7cb75f62346d
+source_sha: ff06b6973601
 ---
 
 # Make the delivery plan
@@ -20,7 +20,7 @@ Follow 1 to 6. The gray words are the time you subtract. If a step isn’t done 
 | 1 At the customer's dock | The PM or sales agrees on the date and place. Logistics books the unloading time |
 | 2 Truck leaves | Logistics |
 | 3 Packed, in [finished goods](../../core/reference/glossary.md#finished_goods) stock | Warehouse |
-| 4 Built and released | Production builds, then [quality releases](../reference/quality-decisions.md) |
+| 4 Built and released | Production builds ([can it?](plan-production.md)), then [quality releases](../reference/quality-decisions.md) |
 | 5 Materials complete: [clear to build](../../core/reference/glossary.md#clear_to_build) | Material control |
 | 6 Purchase order (PO) received, or a written sample request | Sales or PM |
 
@@ -124,7 +124,7 @@ First ask the customer how many they need on that day. Then bring options:
 
 Take your next delivery. Write the dock date at the top and count back to today.
 
-- Before this: [plan materials](plan-materials.md)
+- Before this: [plan production](plan-production.md)
 - The whole loop: [from forecast to payment](forecast-to-payment.md)
 
 [^keen]: Keenfinity, [Supplier Logistics Manual](https://www.keenfinity-group.com/media/pb/media/support_1/information_for_business_partners/keenfinity-logistics-supplier-manual.pdf), sections 2.1, 5.1 and 6.3, October 2025.
