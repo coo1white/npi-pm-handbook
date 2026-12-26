@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/skill-matrix.md
-source_sha: 194f5e890b63
+source_sha: 667bb21766b4
 ---
 
 # Skill matrix and test sheet template
@@ -46,7 +46,7 @@ Each shift has 1 person for changeover. That is "just enough": it meets the mini
 | Gap | Who learns | Who teaches | Target | Test date | Who covers until then |
 |---|---|---|---|---|---|
 | Robot alarm, night shift | D | The on-site engineer (B is only level 3 and cannot teach yet) | From 1 to 3 | June 12 | The on-site engineer works the night shift |
-| Routine check and maintenance, night shift | D | B. D moves to the day shift for two days to work alongside B | From 2 to 3 | June 5 | D does it with the on-site engineer watching. On the two nights when D is on the day shift, the on-site engineer does it |
+| Routine check and maintenance, night shift | D | B. D moves to the day shift for two days to work alongside B | From 2 to 3 | June 5 | D does it with the on-site engineer watching. On the two nights when D is on the day shift, the on-site engineer does all of D's work, changeover included |
 
 The on-site engineer does not leave until both gaps are closed. When people change shifts or leave, or when an SOP (standard operating procedure) is revised, update the matrix the same day.
 

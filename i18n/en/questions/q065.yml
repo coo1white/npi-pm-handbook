@@ -1,5 +1,5 @@
 id: q065
-source_sha: ea6c0a5439b7
+source_sha: c27df92f1a7b
 source_answer: [A, C, D]
 stem: >-
   (Choose 3) A batch of defects appears on the line, and the root cause is not confirmed yet. Which of these actions
@@ -11,11 +11,11 @@ options:
   D: Add a temporary 100% inspection before shipping, to catch the defects you have not explained yet
   E: Fit a new cutting tool, run 50 more parts, and see whether the same defect still appears
 explanation: >-
-  Stopping the damage has only one job: keep the defect from spreading until the root cause is found. A controls what
-  you have in hand, C controls what has already gone out, and D controls what is about to ship. Containment is
+  Stopping the damage has only one job: keep the defect from spreading until the permanent action is in place and
+  proved. A controls what you have in hand, C controls what has already gone out, and D controls what is about to ship. Containment is
   complete only when all three directions are blocked. It corresponds to D3 in 8D. B is a permanent action, and you
   only know what to change once the root cause is confirmed. If you change it now, you may change the wrong thing, and
   defects keep going out during the days it takes. E is a test to find the cause. It is worth doing, but it does not
   stop a single defective part, so it does not count as containment. A temporary 100% inspection is not a long-term
-  solution either. Remove it when the permanent action has been verified as effective.
+  solution either. Remove it when the permanent action has been verified as effective and the customer has agreed.
 followup: Containment and sorting are done. How do you confirm that nothing slipped through?

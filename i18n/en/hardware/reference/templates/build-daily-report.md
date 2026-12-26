@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/templates/build-daily-report.md
-source_sha: ad176ccb2318
+source_sha: 5f364cf023f0
 ---
 
 # Trial-run daily NG report template
@@ -128,7 +128,7 @@ Do not leave out the third row. In the NG pile you can only find overkill. The d
 | **No cause recorded** | — | **60** | To be checked; from tomorrow every station has a downtime sheet |
 | Total | | 325 | |
 
-**Stop rule reached**: broken glue beads, 9 times. The rule was agreed with the customer before the build: stop after 3 units in a row, or 5 within 1 hour, with the same defect at the same process step. AOI false rejects do not count. Each time, the line stopped for needle cleaning, and the units made since the last good check were held and looked at by a person. The line started again, with a new count, only after the first unit passed and both quality and production agreed. The customer's production line manager was told within 30 minutes of each stop.
+**Stop rule reached**: broken glue beads, 9 times. The rule was agreed with the customer before the build: stop after 3 units in a row, or 5 within 1 hour, with the same defect at the same process step. AOI false rejects do not count. Each time, the line stopped for needle cleaning, and the units made since the last good check were held and looked at by a person. Broken beads found there are already in the 54 above. The line started again, with a new count, only after the first unit passed and both quality and production agreed. The customer's production line manager was told within 30 minutes of each stop.
 
 ### 6. Plan for tomorrow and support needed
 

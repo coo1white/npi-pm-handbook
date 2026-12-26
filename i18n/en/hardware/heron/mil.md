@@ -1,6 +1,6 @@
 ---
 source: hardware/heron/mil.md
-source_sha: 60c43a15513e
+source_sha: 1455bd9f84da
 ---
 
 # Heron master issue list (MIL)
@@ -13,7 +13,7 @@ This document answers: which problems came up, who owns each one, on what eviden
 |---|---|
 | Document | Master Issue List (MIL) |
 | Version | Handover version, status as of the end of work on 2026-08-28 (Friday of W34) |
-| Prepared by | Project manager; the quality engineer checks the closure evidence |
+| Prepared by | Project manager; the quality engineer checks the closure evidence; for the 3 issues the quality engineer owns (MIL-013, 018, 019), the project manager checks it |
 | Received by | Production supervisor, who maintains the list from next week on |
 
 ## 1. Status at handover
