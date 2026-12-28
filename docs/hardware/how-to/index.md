@@ -7,6 +7,7 @@
 | 我要… | 看这页 | 配套模板 / 检查表 |
 |---|---|---|
 | 和客户谈报价、降价、提前交货、客诉 | [商务 PM，三步接住](business-pm.md) | — |
+| 把一个项目的钱、约定、交付、客户、人记在一起 | [一个项目一本账](project-book.md) | [Excel 模板](../../assets/downloads/project-book.xlsx) |
 | 评审产品可制造性 | [做 DFM/DFA 检讨](dfm-dfa-review.md) | [技术方案检讨](../reference/checklists/tech-review.md) |
 | 算成本、找降本 | [做成本分析与降本](cost-down.md) | — |
 | 料价变了，让客户的价跟着变 | [谈价，两头的价格怎么接上](price-review.md) | — |

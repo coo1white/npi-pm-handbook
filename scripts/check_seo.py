@@ -204,7 +204,7 @@ def main() -> int:
     redirects: dict[str, tuple[str, Head]] = {}
     for f in sorted(site.rglob("*.html")):
         rel = f.relative_to(site).as_posix()
-        if rel.endswith("404.html"):
+        if rel.endswith("404.html") or rel.startswith("assets/"):  # assets/ 里的网页是给人下载的，不是本站的页
             continue
         text = f.read_text(encoding="utf-8")
         head = Head(text)

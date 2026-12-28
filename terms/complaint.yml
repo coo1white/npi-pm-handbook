@@ -1,0 +1,13 @@
+id: complaint
+label: Complaint
+en: Complaint
+zh: 投诉
+also_en: [Customer complaint]
+also_zh: [客诉, 客户投诉]
+category: quality
+status: official
+source: [iso9000]
+source_zh: [iso9000]
+def_zh: 客户对产品、服务或处理投诉的过程表示不满，并等着答复
+def_en: The customer says they are not satisfied with a product, a service or how a complaint was handled, and expects an answer
+added: '2026-12-28'
