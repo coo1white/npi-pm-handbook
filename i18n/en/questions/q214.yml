@@ -1,0 +1,11 @@
+id: q214
+source_sha: 488dbac73d1a
+source_answer: [D]
+stem: 'The customer got bad parts and is sorting them one by one. On the phone they push: "The sorting hours, and our $2,000 for the delay: are you paying or not?" The root cause is not clear yet, and nobody has read the contract. What is the best answer?'
+options:
+  A: '"Quality is our problem, so we accept both. Send me the bill, and we''ll settle it all at the end of the month. Let''s fix the parts first."'
+  B: '"The root cause isn''t clear, so it''s too early to talk about money. When the 8D report proves it''s our fault, we can discuss it."'
+  C: '"I don''t handle money. Please call our finance team. My job is to get good parts to you quickly, and we can ship some today."'
+  D: '"We''re stopping and checking all parts today. For the costs, please send me the hours and the details of the delay. You''ll have an answer, item by item, by 5 pm on Wednesday."'
+explanation: 'D is right. You first say how the bad parts are stopped. Then you split the money into items, ask for details and give a date, and you neither agree nor refuse. A: management decides how much to pay. If you accept everything before anyone has checked the cause or the contract, you cannot take it back. B: the sorting hours may be well supported, and the customer cannot wait for the report. C sends the customer to someone else. Then two people speak for you, and their answers may not match.'
+followup: 'Management approves only the sorting hours. How do you write that sentence so that it does not sound as if you accept everything?'

@@ -1,0 +1,11 @@
+id: q212
+source_sha: 33e6c1877847
+source_answer: [B]
+stem: 'The customer''s buyer calls: "We need 10% off the unit price from next month. Everyone else has agreed." You know that at the new price you would lose a little on every unit. What is the best thing to say on this call?'
+options:
+  A: '"I don''t know what others charge. We have almost no margin left, so this price really isn''t possible. Please understand."'
+  B: '"Let me repeat that: 10% off, from next month. What''s behind the 10%? You''ll have a clear answer by noon on Friday."'
+  C: '"No problem, you''re very important to us. I''ll agree now and do the paperwork inside later. You''ll have the new quote on Friday."'
+  D: '"We can talk. Send me the other supplier''s quote, and I''ll take it to my boss. You''ll have an answer on Friday."'
+explanation: 'B is right. You repeat the request, ask why, and give a date for the answer, and you do not agree to a price. Once you know the reason, you can choose the right option. A gives away your margin and closes the door, so it is hard to come back with another offer. C: management decides on the price, so you promise something you cannot decide. D: do not ask for or accept another company''s confidential quote. Asking if the conditions are the same is enough.'
+followup: 'On Friday you bring your offer. The customer says: "All of it now, or we change supplier." What do you say?'

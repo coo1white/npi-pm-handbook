@@ -1,6 +1,6 @@
 ---
 source: english/index.md
-source_sha: 8688b91c236f
+source_sha: f6c7158d1c75
 ---
 
 # Workplace English
@@ -35,6 +35,10 @@ How this differs from [English phrases for customer communication](../core/refer
 | Progress reports | [We are going to be late: tell the customer yourself](report-a-delay.md) | 2026-12-22 |
 | Email | [The customer is not replying: chase by email and get a clear answer](follow-up-email.md) | 2026-12-22 |
 | Problems on the line | [The line has just stopped: tell the customer in English within 30 minutes](line-stop-notice.md) | 2026-12-22 |
+| Customer communication | [The customer wants a quote by Friday: ask about the gaps, write down the assumptions](business-quote.md) | 2026-12-28 |
+| Customer communication | [The customer wants 10% off: do not agree on the call, give with a condition](business-price-down.md) | 2026-12-28 |
+| Customer communication | [The customer wants the goods two weeks earlier: first ask for the minimum](business-pull-in.md) | 2026-12-28 |
+| Customer communication | [The customer got bad parts and asks who pays: answer parts and money separately](business-complaint.md) | 2026-12-28 |
 | Customer communication | [The customer raises a concern: explain the fix, or buy time](customer-concern-response.md) | 2026-12-17 |
 | Customer communication | [Customer call: yield suddenly dropped, and you have to explain the FACA in English](yield-drop-faca-call.md) | 2026-12-17 |
 | Customer communication | [The customer casually says "add one small feature": welcome it, but use change control](customer-change-request.md) | 2026-12-22 |

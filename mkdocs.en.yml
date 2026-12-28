@@ -112,6 +112,7 @@ nav:
           - 7. Close-out and review: hardware/tutorial/07-closeout.md
       - How-to:
           - hardware/how-to/index.md
+          - "Business PM: three steps for anything the customer raises": hardware/how-to/business-pm.md
           - Read an RFQ so nothing is missed: hardware/how-to/read-rfq.md
           - Price the job and hand it over: hardware/how-to/quote-and-handover.md
           - Do a DFM/DFA review: hardware/how-to/dfm-dfa-review.md
@@ -257,6 +258,10 @@ nav:
       - Problems on the line:
           - "The line has just stopped: tell the customer": english/line-stop-notice.md
       - Customer communication:
+          - "The customer wants a quote by Friday": english/business-quote.md
+          - "The customer wants 10% off: negotiate in English": english/business-price-down.md
+          - "The customer wants the goods two weeks earlier": english/business-pull-in.md
+          - "The customer got bad parts and asks who pays": english/business-complaint.md
           - "The customer raises a concern: how to respond": english/customer-concern-response.md
           - "Yield drop: explain the FACA in English": english/yield-drop-faca-call.md
           - "The customer wants a small feature: use change control": english/customer-change-request.md

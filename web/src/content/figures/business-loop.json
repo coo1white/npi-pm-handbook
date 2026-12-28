@@ -1,0 +1,11 @@
+{
+ "id": "business-loop", "kind": "loop", "mark": "general",
+ "steps": [
+  {"number": 1, "name": {"zh": "问清楚", "en": "Make it clear"}, "text": {"zh": "客户到底要什么，为什么", "en": "what the customer needs, and why"}},
+  {"number": 2, "name": {"zh": "找对人", "en": "Find the right person"}, "text": {"zh": "一个负责人，一个日期", "en": "one owner, one date"}},
+  {"number": 3, "name": {"zh": "给答复", "en": "Give one clear answer"}, "text": {"zh": "能、不能，或者有条件地能", "en": "yes, no, or yes with a condition"}}],
+ "back": {"to": 1, "text": {"zh": "客户再提一件，再走一圈", "en": "the next request starts a new round"}},
+ "alt": {
+  "zh": "三步连成一圈，从客户提一件事开始。1 问清楚：客户到底要什么，为什么。2 找对人：一个负责人，一个日期。3 给答复：能、不能，或者有条件地能。然后有一条箭头从第 3 步回到第 1 步：客户再提一件，再走一圈。",
+  "en": "Three steps in a loop. It starts when the customer raises something. 1 Make it clear: what the customer needs, and why. 2 Find the right person: one owner, one date. 3 Give one clear answer: yes, no, or yes with a condition. Then an arrow goes from step 3 back to step 1: the next request starts a new round."}
+}

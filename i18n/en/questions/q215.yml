@@ -1,0 +1,11 @@
+id: q215
+source_sha: 2ad058f56398
+source_answer: [A]
+stem: 'The customer asks for one more round of tests for free: "It''s a small favor." Engineering says it costs $3,000. You are the business PM. Who decides whether to say yes?'
+options:
+  A: 'Management. You write down what it costs and what you could get in return. After management agrees in writing, you promise it to the customer'
+  B: 'You. The customer relationship is yours, so you can agree to a favor of a few thousand dollars now and report it with the other expenses at the end of the month'
+  C: 'The engineering manager. Engineering provides the money and the people, so if they have time, you can say yes to the customer directly'
+  D: 'The customer. They are the one who pays, so you do what they ask, put it in the minutes, and mention it in the next price talk'
+explanation: 'A is right. Free help costs the company money, so it is a business concession. Management agrees in writing first, and then you promise it. Your part is to write down the cost and what you could get in return. B: looking after the relationship does not mean that you can approve money. C: engineering can only say whether it is possible and what it costs. D: the customer may ask, but cannot decide to spend your company''s money. Once the work is done, it is hard to get anything back for it.'
+followup: 'Management agrees, but wants something in return. What do you ask the customer for?'
