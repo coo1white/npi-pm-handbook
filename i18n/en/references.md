@@ -1,6 +1,6 @@
 ---
 source: references.md
-source_sha: 19c717fd669e
+source_sha: 6608f61aaddf
 description: "Whose ideas this handbook learned from, and which industry standards, AI practices and open source projects it uses, with where. Every entry has a link."
 ---
 
@@ -53,7 +53,7 @@ APQC asks everyone who uses the PCF to include this statement:
 
 | Source | What we learned, and where it is used |
 |---|---|
-| [The /llms.txt file](https://llmstxt.org/), Jeremy Howard, 2024 | Give AI a list of pages, and a Markdown copy of each page. See [our list for AI agents](https://yokoten.app/llms.txt) |
+| [The /llms.txt file](https://llmstxt.org/), Jeremy Howard, 2024 | Give AI a list of pages, and a Markdown copy of each page. See our list for AI agents |
 | [AGENTS.md](https://agents.md/), Agentic AI Foundation | Keep the rules for AI agents in one fixed place in the repository. See [our AGENTS.md](https://github.com/coo1white/yokoten/blob/main/AGENTS.md) (in Chinese) |
 | [Localizing Kubernetes documentation](https://kubernetes.io/docs/contribute/localization/), Kubernetes | Change the original first, then the translation. Our original is Chinese. See [Contributing](https://github.com/coo1white/yokoten/blob/main/CONTRIBUTING.en.md) |
 
@@ -74,10 +74,10 @@ We read these on 28 December 2026, after the website was built. They are not our
 | Project | License | Where it is used |
 |---|---|---|
 | [Astro](https://astro.build/) | MIT | Turns the text into web pages |
-| [Pagefind](https://github.com/Pagefind/pagefind) | [MIT](https://yokoten.app/pagefind.LICENSE.txt) | Search |
+| [Pagefind](https://github.com/Pagefind/pagefind) | [MIT](https://github.com/coo1white/yokoten/blob/main/web/static/pagefind.LICENSE.txt) | Search |
 | [Mermaid](https://github.com/mermaid-js/mermaid) | [MIT](https://yokoten.app/assets/vendor/mermaid.LICENSE.txt), and [the packages inside it](https://yokoten.app/assets/vendor/mermaid-packages.LICENSE.txt) | Draws flowcharts |
 | [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | [MIT](https://yokoten.app/assets/vendor/ts-fsrs.LICENSE.txt) | Plans the reviews in the [quiz](quiz/index.md) |
-| [IBM Plex](https://github.com/ibm/plex) | [SIL OFL 1.1](https://yokoten.app/fonts/LICENSE-IBM-Plex.txt) | The typeface for letters and numbers |
+| [IBM Plex](https://github.com/ibm/plex) | [SIL OFL 1.1](https://github.com/coo1white/yokoten/blob/main/web/static/fonts/LICENSE-IBM-Plex.txt) | The typeface for letters and numbers |
 | [cheerio](https://cheerio.js.org/) | MIT | Reads and writes HTML when the site is built |
 | [jsdom](https://github.com/jsdom/jsdom), [Playwright](https://playwright.dev/) | MIT, Apache-2.0 | Checks before a release |
 | [MkDocs](https://www.mkdocs.org/), [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) | BSD-2-Clause, MIT | The first website, now kept as a way back |

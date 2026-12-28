@@ -51,7 +51,7 @@ APQC 要求用到 PCF 的地方带上这段英文原话：
 
 | 来源 | 学了什么，用在哪里 |
 |---|---|
-| [The /llms.txt file](https://llmstxt.org/)，Jeremy Howard，2024 | 给 AI 一份目录，每页另有一份 Markdown。见[给 AI 的目录](https://yokoten.app/llms.txt) |
+| [The /llms.txt file](https://llmstxt.org/)，Jeremy Howard，2024 | 给 AI 一份目录，每页另有一份 Markdown。见给 AI 的目录 |
 | [AGENTS.md](https://agents.md/)，Agentic AI Foundation | 把给 AI 代理的规矩放在仓库的固定位置。见[仓库里的 AGENTS.md](https://github.com/coo1white/yokoten/blob/main/AGENTS.md) |
 | [Localizing Kubernetes documentation](https://kubernetes.io/docs/contribute/localization/)，Kubernetes | 先改原文，再改译文。我们的原文是中文，见[参与贡献](https://github.com/coo1white/yokoten/blob/main/CONTRIBUTING.md) |
 
@@ -72,10 +72,10 @@ APQC 要求用到 PCF 的地方带上这段英文原话：
 | 项目 | 许可 | 用在哪里 |
 |---|---|---|
 | [Astro](https://astro.build/) | MIT | 把文字做成网页 |
-| [Pagefind](https://github.com/Pagefind/pagefind) | [MIT](https://yokoten.app/pagefind.LICENSE.txt) | 站内搜索 |
+| [Pagefind](https://github.com/Pagefind/pagefind) | [MIT](https://github.com/coo1white/yokoten/blob/main/web/static/pagefind.LICENSE.txt) | 站内搜索 |
 | [Mermaid](https://github.com/mermaid-js/mermaid) | [MIT](https://yokoten.app/assets/vendor/mermaid.LICENSE.txt)，[它带的其他包](https://yokoten.app/assets/vendor/mermaid-packages.LICENSE.txt) | 画流程图 |
 | [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | [MIT](https://yokoten.app/assets/vendor/ts-fsrs.LICENSE.txt) | 安排[练习](quiz/index.md)的复习时间 |
-| [IBM Plex](https://github.com/ibm/plex) | [SIL OFL 1.1](https://yokoten.app/fonts/LICENSE-IBM-Plex.txt) | 西文和数字的字体 |
+| [IBM Plex](https://github.com/ibm/plex) | [SIL OFL 1.1](https://github.com/coo1white/yokoten/blob/main/web/static/fonts/LICENSE-IBM-Plex.txt) | 西文和数字的字体 |
 | [cheerio](https://cheerio.js.org/) | MIT | 做网页时读写 HTML |
 | [jsdom](https://github.com/jsdom/jsdom)、[Playwright](https://playwright.dev/) | MIT、Apache-2.0 | 上线前的检查 |
 | [MkDocs](https://www.mkdocs.org/)、[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) | BSD-2-Clause、MIT | 第一版网站，现在留作退路 |
