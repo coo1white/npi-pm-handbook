@@ -20,6 +20,7 @@ test('没有剩下网站工具专用的写法，链接都是完整网址，而�
   const bad = []; for (const [u, t] of text) { const body = t.replace(/^ *(`{3,}|~{3,})[^]*?^ *\1/gm, '').replace(/`[^`\n]*`/g, ''); for (const x of [/^\s*(!!!|\?\?\?|===)[ +]/m, /\{:?\s*[#.][\w-]+[^}]*\}/, /:(material|octicons|fontawesome)-/, /<\/?(div|span|small)\b/]) if (x.test(body)) bad.push(u + ' ' + body.match(x)[0].trim()); for (const [, a] of body.matchAll(/\]\(([^)\s]+)/g)) { if (a.startsWith('#') || /^https?:\/\/(?!yokoten\.app)/.test(a) || a.startsWith('mailto:')) continue; if (!a.startsWith(LIVE)) bad.push(u + ' ' + a); else if (!file(decodeURI(a.slice(LIVE.length)).replace(/[#?].*/, ''))) bad.push(u + ' 断链 ' + a); } }
   none(bad);
 });
+test('首页说「九章里每一页都有 Markdown 版」：真的都有', () => { const list = STATES.filter((x) => /^\d-/.test(x.tag.chapter)); assert.ok(list.length > 100); none(list.filter((x) => !COPIES.includes(x.url.replace(/\/$/, '.md'))).map((x) => x.url)); });
 // 总目录只列写好的页，加上术语索引。一种语言太长时会自动拆成一章一个文件（lib/agent.ts 的 LIMIT），这里把拆开的拼回来看
 const LIMIT = 30000, LISTED = COPIES.filter((u) => /\/terms\.md$/.test(u) || stateAt(u) === 'ready'), WAITING = COPIES.filter((u) => !LISTED.includes(u)), rowsOf = (t) => [...t.matchAll(/^- \[(.+?)\]\((\S+?\.md)\): (.+)$/gm)];
 const files = (k) => [`/llms-${k}.txt`, ...[...read(`/llms-${k}.txt`).matchAll(new RegExp(`\\]\\(\\S+?(/llms-${k}-[\\w-]+\\.txt)\\)`, 'g'))].map((m) => m[1])], whole = (k) => files(k).map(read).join('\n');
@@ -28,7 +29,7 @@ test('llms.txt 正好列出写好的页，每页一行，中英文分开，写�
   assert.deepEqual([...urls].sort(), [...LISTED].sort()); none(rows.filter((r) => r[3].length < 12).map((r) => r[0])); for (const l of ['zh', 'en']) assert.ok(t.includes(NOTICE[l]));
   let l = ''; for (const x of t.split('\n')) { if (x.startsWith('## ')) l = x.startsWith('## 中文') ? 'zh' : 'en'; const m = x.match(/^- \[.+?\]\(https:\/\/[^/]+(\S+?)\)/); if (m) assert.equal(lang(m[1]), l, x); }
   for (const k of ['en', 'zh']) assert.deepEqual(rowsOf(whole(k)).map((r) => r[2].slice(LIVE.length)).sort(), LISTED.filter((u) => lang(u) === k).sort());
-  assert.match(read('/robots.txt'), /llms\.txt/); assert.ok(read('/zh/').includes('href="/llms.txt"'));
+  assert.match(read('/robots.txt'), /llms\.txt/); for (const u of ['/', '/zh/']) assert.match(read(u).split('<main')[1], /<a [^>]*href="\/llms\.txt"/, u); // 看得见的链接，<head> 里那个不算
 });
 test('每份总目录 AI 一次取得完', (t) => {
   for (const k of ['en', 'zh']) { for (const f of files(k)) assert.ok(read(f).length < LIMIT, `${f} 有 ${read(f).length} 个字符，AI 一次取不完`); const n = read(`/llms-${k}.txt`).length; t.diagnostic(`提醒：llms-${k}.txt ${files(k).length > 1 ? `已经拆成一章一个文件，一共 ${files(k).length - 1} 个` : `有 ${n} 个字符，还能加 ${LIMIT - n} 个，再多会自动拆成一章一个文件`}`); }

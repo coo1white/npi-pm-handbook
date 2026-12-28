@@ -38,11 +38,11 @@ export const previews = async () => {
   return {
     PageFrame: { w: 1360, h: 1140, html: `<div class="read">${top(P8D)}${from(P8D, 'aside.side', 0, menu)}<main><div class="cols"><div class="mid">${from(P8D, 'header.hd')}${doc(from(P8D, 'p.goal') + sheets[0])}</div>${rail(0)}</div></main></div>` },
     Header: { w: 1120, h: 170, html: `<div class="ds-stack">${top('/ask/')}<div class="at-phone ds-phone ds-bare">${top('/ask/')}</div><p></p></div>` },
-    Hero: { h: 390, html: `<section class="band first">${from('/zh/', '.hero')}</section>` },
+    Hero: { h: 390, html: `<section class="band first">${from('/ask/', '.hero')}</section>` },
     PageHead: { w: WIDE, h: 230, html: pad(from(P8D, 'header.hd')) },
     MenuAndToc: { h: 1086, html: pad(`<div class="ds-two">${from(P8D, 'aside.side', 0, menu)}${rail(2)}</div>`) },
     PrevNext: { w: WIDE, h: 164, html: pad(from('/hardware/cases/yield-drop-after-transfer/', '.turn-page')) },
-    Footer: { w: 1120, h: 162, html: from('/zh/', '.foot') },
+    Footer: { w: 1120, h: 162, html: from('/ask/', '.foot') },
     Button: { h: 300, html: pad(`<div class="ds-stack"><div class="ds-row">${state('主按钮', button('btn main', '开始今天的 10 题'))}${state('鼠标停住', button('btn main', '开始今天的 10 题', ' is-hover'))}${state('键盘选中', button('btn main', '开始今天的 10 题', ' is-focus'))}</div><div class="ds-row">${state('次按钮', button('btn', '复制问题和这几段，交给我的 AI'))}${state('鼠标停住', button('btn', '复制问题和这几段，交给我的 AI', ' is-hover'))}</div><div class="ds-row">${state('小按钮', from(P8D, '.rail .copy'))}</div></div>`) },
     TextLink: { h: 150, html: pad(doc('<p>报告里围堵、样本量、数据怎么写才站得住，见<a href="#">写一份 FACA 报告</a>；交上去被退回，见案例<a href="#" class="is-hover">8D 被退了两次</a>。</p><figcaption>图下面的链接，线细一点：<a href="#">鱼骨图</a></figcaption>')) },
     QuestionBox: { w: WIDE, h: 514, html: pad(`<div class="ds-stack">${from('/ask/', 'form.ask')}<div data-ans>${cut(asked, '[data-ans]', 0, ($) => { const all = $('.hits > li').toArray().sort((a, b) => $(a).text().length - $(b).text().length); all.slice(1).forEach((e) => $(e).remove()); $('.btn, .mut').remove(); }).replace(/^<div[^>]*>|<\/div>$/g, '')}</div></div>`) },

@@ -21,7 +21,7 @@ export async function open(url, { before, store = {}, language = 'zh-CN' } = {})
   w.fetch = async (u) => { const f = get(u); return f ? new Response(fs.readFileSync(f)) : new Response('', { status: 404 }); };
   w.matchMedia = () => ({ matches: false, addEventListener() {} });
   w.HTMLDialogElement.prototype.showModal = function () { this.open = true; }; w.HTMLDialogElement.prototype.close = function () { this.open = false; };
-  w.scrollTo = w.scrollBy = () => {}; w.HTMLMediaElement.prototype.load = () => {};
+  w.scrollTo = w.scrollBy = w.Element.prototype.scrollIntoView = () => {}; w.HTMLMediaElement.prototype.load = () => {};
   w.fakeImport = async (u) => { if (w.pagefindStub && /\/pagefind\//.test(u)) return w.pagefindStub; const f = get(u); if (!f || /\/pagefind\//.test(u)) throw new Error('没有 ' + u); /* 全文搜索另有一条测试 */ return import(pathToFileURL(f).href); };
   if (before) before(w);
   d.querySelectorAll('link[rel=stylesheet], link[rel=icon]').forEach((l) => get(l.href));

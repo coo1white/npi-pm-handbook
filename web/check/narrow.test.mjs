@@ -1,4 +1,4 @@
-// 窄手机上首页九章的图：按样式表把每个名字、每句话的位置算出来，一样都不能伸到屏幕外，字也不能小。jsdom 不排版，真的浏览器在 tests/browsers 里再看一遍
+// 窄手机上九章页的图（以前在首页）：按样式表把每个名字、每句话的位置算出来，一样都不能伸到屏幕外，字也不能小。jsdom 不排版，真的浏览器在 tests/browsers 里再看一遍
 import test from 'node:test'; import assert from 'node:assert/strict'; import { JSDOM } from 'jsdom';
 import { read } from './site.mjs'; import { rules } from '../design/tokens.mjs';
 const R = rules(), GUTTER = parseFloat(R.spaces.find((s) => s.name === 'gutter').phone), LEAST = Math.min(...R.type.map((t) => parseFloat(t.phone)));
@@ -33,7 +33,7 @@ const boxes = (url, width) => {
   a.w.close(); return out;
 };
 for (const width of [320, 357, 358, 360, 375, 390]) test(`首页九章的图，屏幕 ${width} 宽：整张图和每个名字都在屏幕里，在正中，字不缩小`, () => {
-  for (const url of ['/zh/', '/']) {
+  for (const url of ['/chapters/', '/en/chapters/']) {
     const l = boxes(url, width), [, a, b] = l[0]; assert.equal(l.length, 14, '整张图、九个名字、四句话');
     assert.deepEqual(l.filter(([, x, y]) => x < 0 || y > width), [], url); assert.ok(Math.abs(a - (width - b)) < 0.01, `${url} 左边空 ${a}，右边空 ${width - b}`);
   }

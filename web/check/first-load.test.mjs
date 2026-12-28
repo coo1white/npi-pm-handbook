@@ -4,14 +4,15 @@ import { DIST, ORIGIN, STATES, data, open, realMermaid, until, wait, written } f
 const NEWCOMER = { store: { 'yokoten:lang': 'en' } }, type = (a, v) => { const e = a.$('#sq'); e.value = v; e.dispatchEvent(new a.w.Event('input', { bubbles: true })); };
 const count = (a, re) => a.requests.filter((r) => re.test(r)).length;
 
-for (const u of ['/en/quiz/', '/quiz/all/', '/en/quiz/all/', '/404.html', '/core/how-to/build-schedule/']) test(`打开 ${u}：不请求外站，不下载搜索的目录和索引，做题的脚本只在做题页，画图的只在有图的页`, async () => { // 真的 mermaid 留给最后那条：它第一次被引用时就要有浏览器的全局变量
+for (const u of ['/', '/chapters/', '/en/quiz/', '/quiz/all/', '/en/quiz/all/', '/404.html', '/core/how-to/build-schedule/']) test(`打开 ${u}：不请求外站，不下载搜索的目录和索引，做题的脚本只在做题页，画图的只在有图的页`, async () => { // 真的 mermaid 留给最后那条：它第一次被引用时就要有浏览器的全局变量
   const a = await open(u, { ...NEWCOMER, before: (w) => { w.fakeImport = () => new Promise(() => {}); } }); await wait(40); assert.deepEqual(a.requests.filter((r) => !r.startsWith('/')), []); assert.equal(count(a, /titles\.json|pagefind/), 0);
   assert.equal(count(a, /\/quiz\.js$/), /\/quiz\/$/.test(u) ? 1 : 0); assert.equal(count(a, /mermaid/) > 0, /build-schedule/.test(u)); a.close();
 });
 const A = STATES.find((x) => x.l === 'zh' && x.state === 'ready' && /^\d-/.test(x.tag.chapter)); // 随便一页写好的，拿它的标题来搜
 const key = (o) => (a) => a.d.body.dispatchEvent(new a.w.KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...o }));
-for (const [name, act] of [['点放大镜', (a) => a.$('[data-search]').click()], ['按 /', key({ key: '/' })], ['按 Ctrl+K', key({ key: 'k', ctrlKey: true })]]) test(`${name}：打开搜索，这时才下载目录，只下载一次；下载完之前打的字不丢`, async () => {
-  const a = await open('/zh/'); assert.equal(count(a, /titles\.json/), 0); act(a); type(a, A.title); await until('搜索结果', () => a.$$('#sres a').some((x) => new URL(x.href).pathname === A.url));
+// 首页的搜索框是新样子，别的页是旧样子，两个都试
+for (const u of ['/zh/', '/chapters/']) for (const [name, act] of [['点放大镜', (a) => a.$('[data-search]').click()], ['按 /', key({ key: '/' })], ['按 Ctrl+K', key({ key: 'k', ctrlKey: true })]]) test(`${name}：打开搜索，这时才下载目录，只下载一次；下载完之前打的字不丢 ${u}`, async () => {
+  const a = await open(u); assert.equal(count(a, /titles\.json/), 0); act(a); type(a, A.title); await until('搜索结果', () => a.$$('#sres a').some((x) => new URL(x.href).pathname === A.url));
   a.$('#sr').close(); act(a); await wait(40); assert.equal(count(a, /titles\.json/), 1); a.close();
 });
 

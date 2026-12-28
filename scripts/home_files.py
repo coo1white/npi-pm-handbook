@@ -5,6 +5,7 @@
     python scripts/home_files.py --check FILE       文件和 Excel 不一致就报错
 
 读的是单元格里存着的结果。改了模板，先在 Excel 里打开、存一次，公式的结果才会更新。
+只用标准库（xlsx_reader.py），所以 CI 每次都查：web/check/home.test.mjs。
 """
 import argparse
 import json
@@ -13,7 +14,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-from openpyxl import load_workbook
+from xlsx_reader import read_book
 
 DOWNLOADS = Path(__file__).resolve().parent.parent / "docs" / "assets" / "downloads"
 SUFFIX = {"en": "-en", "zh": ""}
@@ -38,7 +39,7 @@ LINE_ROWS = [
 
 
 def open_book(name, lang):
-    return load_workbook(DOWNLOADS / f"{name}{SUFFIX[lang]}.xlsx", data_only=True).worksheets
+    return read_book(DOWNLOADS / f"{name}{SUFFIX[lang]}.xlsx")
 
 
 def day(value):

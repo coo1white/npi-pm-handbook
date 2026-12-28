@@ -23,6 +23,8 @@ flowchart LR
   A[docs、i18n、questions、terms] --> B[read/read.py]
   B --> C[.data 和 .public]
   D[design/RULES.md] --> E[tokens.css]
+  X[Excel 例子] --> Y[src/home/files.json]
+  Y --> F
   C --> F[Astro]
   E --> F
   F --> G[dist]
@@ -32,8 +34,9 @@ flowchart LR
 | 文件夹 | 放什么 |
 |---|---|
 | `read/` | 把 Markdown、题库、术语读成数据。正文一个字不改，小标题的 `#锚点` 和旧网站一样。例外只有「全部题目」：软件题去掉，锚点留着 |
-| `design/` | 外观规则 `RULES.md`，数据放在哪、有哪些字段（`DATA.md`），中文的设计规范（`system/`），和检查有没有守规则的程序。颜色、字号只在那张表里改。`drawn.mjs` 列着脚本画出来的每个画面（做题、搜索、问手册、录音、流程图），`check.mjs` 和存好的页一起查；加了新脚本或新画面，要在那里加一行 |
-| `src/config/` | 每一页在哪一章、回答哪个问题（`pages.json`），九章、附录和首页的情况（`taxonomy.json`），AI 对照公开资料核对过没有（`review.json`），写好没有（`ready.json`），问答框认得的词（`scope-words.json`；`hide` 那一段是怎么瞒、怎么给好处、怎么改记录的说法，问到只给「认出灰色地带」那一页，例题在 `check/ask-hide.json`） |
+| `design/` | 外观规则 `RULES.md`，数据放在哪、有哪些字段（`DATA.md`），中文的设计规范（`system/`），和检查有没有守规则的程序。颜色、字号只在那张表里改。`drawn.mjs` 列着脚本画出来的每个画面（做题、搜索、问手册、录音、流程图），`check.mjs` 和存好的页一起查；加了新脚本或新画面，要在那里加一行。首页用的是第二版设计系统，规则在 `system-check.mjs`，别的页还守 `RULES.md` |
+| `src/home/`、`src/styles/system/` | 首页：结构、字、从 Excel 读来的数，和第二版设计系统的样式。改了首页用到的 Excel，跑 `python scripts/home_files.py --write web/src/home/files.json`；忘了跑，`npm run check` 会说 |
+| `src/config/` | 每一页在哪一章、回答哪个问题（`pages.json`），九章、附录和九章页上的情况（`taxonomy.json`），AI 对照公开资料核对过没有（`review.json`），写好没有（`ready.json`），问答框认得的词（`scope-words.json`；`hide` 那一段是怎么瞒、怎么给好处、怎么改记录的说法，问到只给「认出灰色地带」那一页，例题在 `check/ask-hide.json`） |
 | `src/config/spoken.json` | 大多数内容页平时会怎么问，中英文一般各七句，AI 写的，只给「问手册」找页用，不显示。去掉「怎么、多少、how、who」这些字以后最好还剩两个词，只剩一个常用词的会到处乱撞。例题在 `check/ask-everyday.json` |
 | `src/content/scenes/` | 场景练习，一个文件一个 |
 | `src/content/figures/` | 图的内容，一张图一个 JSON 文件，字段见 `design/DATA.md`；`src/figures/` 是画图的程序 |
@@ -60,6 +63,7 @@ flowchart LR
 | Mermaid（画流程图） | MIT | `docs/assets/vendor/mermaid.LICENSE.txt`，随网站发布 |
 | Mermaid 打包进去的其他包（DOMPurify、KaTeX、d3 等） | MIT、ISC、BSD-3-Clause、Apache-2.0，DOMPurify 是 MPL-2.0 或 Apache-2.0 | `docs/assets/vendor/mermaid-packages.LICENSE.txt`，随网站发布。升级 Mermaid 时跑 `python scripts/mermaid_licenses.py` 重新做 |
 | ts-fsrs（安排复习时间） | MIT | `docs/assets/vendor/ts-fsrs.LICENSE.txt`，随网站发布 |
+| 首页第一屏的照片（`static/pictures/rail.webp`，yaoy xu，Unsplash） | Unsplash License | 出处、改了什么：`static/pictures/rail.txt`，随网站发布 |
 | Pagefind 1.6.0（搜索） | MIT | `static/pagefind.LICENSE.txt`，随网站发布 |
 
 其余在 `package.json` 里的（Astro、cheerio、jsdom 和它们带来的包）只在构建和检查时用，不进网站。语音文件的许可写在 `speech/files.json`。

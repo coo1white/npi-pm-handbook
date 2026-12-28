@@ -5,6 +5,8 @@ const run = (name, cmd, args, cwd = WEB, more = {}) => new Promise((ok) => { con
 const jobs = [
   run('外观守规则', 'node', ['design/check.mjs', 'dist']),
   run('外观检查自己抓不抓得到坏例子', 'node', ['--test', 'check/rules.test.mjs']),
+  run('新设计系统的检查抓不抓得到坏例子', 'node', ['--no-warnings', '--test', 'check/system-check.test.mjs']),
+  run('首页说的话是真的：数、台账、引文、链接', 'node', ['--test', 'check/home.test.mjs']),
   run('中文设计规范跟得上 RULES.md', 'node', ['--test', 'check/system.test.mjs']),
   run('断链、断锚点、没渲染的 Markdown', PY, ['scripts/check_site.py', 'web/dist'], ROOT),
   run('网址、页头、译文、sitemap', 'node', ['--test', 'check/pages.test.mjs']),
@@ -12,7 +14,7 @@ const jobs = [
   run('数据守 DATA.md：字段、链接、编号、图、核对记录', 'node', ['--test', 'check/data.test.mjs']),
   run('像读者一样点', 'node', ['--test', 'check/reader.test.mjs']),
   run('问答框和搜索怎么比词', 'node', ['--test', 'check/words.test.mjs']),
-  run('窄手机上首页的图不出屏幕', 'node', ['--test', 'check/narrow.test.mjs']),
+  run('窄手机上九章的图不出屏幕', 'node', ['--test', 'check/narrow.test.mjs']),
   run('打开时下载什么、搜索第一条、长图和甘特图', 'node', ['--test', 'check/first-load.test.mjs']),
   run('每一页一秒内打开', 'node', ['--test', 'check/speed.test.mjs']),
   // 这份测试在 tests/quiz/，那里不一定装过 jsdom；告诉它用 web/node_modules 里的这一份

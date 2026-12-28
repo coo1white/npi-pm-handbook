@@ -1,6 +1,6 @@
 // 一页要多久才打开完：不开浏览器，照真实的大小和先后顺序算出来。同一份网站每次算出来都一样，所以拿它当放行的尺子不会时红时绿
 // 算的是网络这一段。手机排版、跑脚本的时间算不出来，给它留了余地（见 speed.test.mjs 的 LIMIT），上线后用真的浏览器量
-import fs from 'node:fs'; import path from 'node:path'; import { gzipSync } from 'node:zlib';
+import fs from 'node:fs'; import path from 'node:path'; import { gzipSync } from 'node:zlib'; import { classesIn, rulesOf } from '../design/system-check.mjs';
 
 /** 网络条件。延迟是一个来回的毫秒数，速度是每秒兆比特；server 是服务器自己要的时间 */
 export const NETS = {
@@ -21,6 +21,8 @@ export function site(DIST) {
   // 样式表里每种字体：文件、粗细、是不是等宽
   const faces = (css) => [...get(css).text.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(([, b]) => ({ url: full(b.match(/url\(["']?([^"')]+)/)[1], css), mono: /Mono/.test(b), weight: +b.match(/font-weight:\s*(\d+)/)[1] }));
 
+  // 样式表里的图片：这一页用到那个类名才算。手机上不下载的也算进来，按电脑上最多的情况算
+  const pictures = (css, html) => rulesOf(get(css).text).filter((r) => !r.selector.startsWith('@')).flatMap((r) => r.body.flatMap(([, v]) => [...v.matchAll(/url\(["']?([^"')]+)/g)].map((m) => m[1])).filter((u) => !u.startsWith('data:') && r.selector.split(',').some((s) => [...classesIn(`${s}{}`)].every((c) => new RegExp(`class="([^"]* )?${c}[ "]`).test(html)))));
   /** 这一页要的每个文件：{ url, after: 等哪些到了才会去要, rank: 小的先送 }。站外的文件一律报错 */
   function wants(url) {
     const html = get(url).text, tags = html.replace(/<!--[\s\S]*?-->/g, '').match(/<(link|script|img|source|iframe|video|audio)\b[^>]*>/g) || [], list = new Map();
@@ -36,6 +38,7 @@ export function site(DIST) {
     // 字体：样式到了、开始排版才去要。三种粗细每页都有；等宽的看页面里有没有用到的地方
     const mono400 = /<(kbd|code|pre)\b|class="[^"]*\bmono\b/.test(html), mono500 = false; // 等宽的 500 只在做题、录音开始以后才用到
     for (const c of css) for (const f of faces(c)) if (!f.mono || (f.weight === 500 ? mono500 : mono400)) add(f.url, css, 2);
+    for (const c of [...css]) for (const u of pictures(c, html)) add(u, [c], 5, c);
     // 脚本自己再去要的
     const run = (re) => { const s = scripts.find((x) => re.test(x)); return s && [...css, ...scripts.slice(0, scripts.indexOf(s) + 1)]; };
     const quiz = run(/\/quiz\.js$/), app = quiz && html.match(/<[^>]*id="quiz-app"[^>]*>/)[0]; if (quiz) for (const k of ['data-src', 'data-fsrs']) add(attr(app, k), quiz, 4);

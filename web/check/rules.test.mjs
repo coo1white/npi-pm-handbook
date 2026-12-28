@@ -1,11 +1,12 @@
 // 外观检查自己也要有人查：每一条规则塞一个坏例子，看它抓不抓得到；好的例子不能误报
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createServer } from 'vite';
-import { JSDOM } from 'jsdom'; import { bad, CARRY, checkCss, checkName, checkPage, checkScreen, classesOf, isKnown, LEAD, smallMarks } from '../design/check.mjs'; import { draw, STATES } from '../design/drawn.mjs'; import { DIST, read, STATES as SITE } from './site.mjs';
-const css = fs.readdirSync(path.join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(DIST, '_astro', f), 'utf8')).join('\n');
+import { JSDOM } from 'jsdom'; import { bad, CARRY, checkCss, checkName, checkPage, checkScreen, classesOf, isKnown, LEAD, smallMarks } from '../design/check.mjs'; import { sheets } from '../design/system-check.mjs'; import { draw, STATES } from '../design/drawn.mjs'; import { DIST, read, STATES as SITE } from './site.mjs';
+// css 只是旧样式。首页的新样式另有一套规则和坏例子：system-check.test.mjs
+const { old: { css }, system: { css: SYSTEM } } = sheets(DIST);
 const found = (f) => { bad.length = 0; f(); return [...new Set(bad.map((b) => b.rule))]; };
 const screen = (html, built = '') => found(() => checkScreen(new JSDOM(`<main>${html}</main>`).window.document, '试', css, built));
 // 已经知道、要在别处改的几处不算
-const page = (url, change = (h) => h) => { bad.length = 0; checkPage(change(read('/' + url)), url + 'index.html'); return [...new Set(bad.filter((b) => !isKnown(b)).map((b) => b.rule))]; };
+const page = (url, change = (h) => h) => { bad.length = 0; checkPage(change(read('/' + url)), url + 'index.html', undefined, undefined, SYSTEM); return [...new Set(bad.filter((b) => !isKnown(b)).map((b) => b.rule))]; };
 
 // 一页报告：不放在页上也查得到它对不对。两份：8D 的 9 步，和只给检查用的 5 步（照「管好一次变更」写的）
 const WEB = path.join(import.meta.dirname, '..'), vite = await createServer({ configFile: false, root: WEB, cacheDir: path.join(os.tmpdir(), 'handbook-vite-rules'), logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } });
@@ -14,6 +15,15 @@ const json = (f) => JSON.parse(fs.readFileSync(path.join(WEB, f), 'utf8')), D8 =
 test('旧名字：大小写、中文名、Markdown 和 JSON 里都抓得到；只放过搬设置的那段脚本和更新记录', () => {
   for (const x of ['Welcome to Loopbook', 'LOOPBOOK', '循环手册', '{"t":"loopbook"}', "<script>localStorage.getItem('loopbook:theme')</script>", `<script>${CARRY}</script> Loopbook`, `<script>${CARRY} </script>`]) assert.deepEqual(found(() => checkName(x, 'a/index.html')), ['old name'], x);
   assert.ok(read('/zh/').includes(`<script>${CARRY}</script>`)); assert.deepEqual(found(() => checkName(read('/zh/'), 'zh/index.html')), []); assert.deepEqual(found(() => checkName('Loopbook', 'changelog/index.html')), []);
+});
+test('首页用新设计系统，别的页都用旧的；搜索和问手册，首页也要有', () => {
+  assert.ok(css && SYSTEM); for (const u of ['', 'zh/', 'en/']) assert.deepEqual(page(u), [], u);
+  assert.ok(page('zh/', (h) => h.replace('<body class="page"', '<body class="land"')).includes('two kinds of page')); assert.ok(page('chapters/', (h) => h.replace('<body class="land"', '<body class="page"')).includes('two kinds of page')); assert.deepEqual(page('chapters/', (h) => h.replace('<body class="land"', '<body class="read"')).includes('two kinds of page'), true);
+  assert.ok(page('zh/', (h) => h.replaceAll('home-first', 'home-part')).includes('two kinds of page')); assert.deepEqual(page('zh/', (h) => h.replace(/ data-search/g, '')), ['search on every page']); assert.deepEqual(page('zh/', (h) => h.replaceAll('href="/ask/"', 'href="/zh/"')), ['question box from every page']);
+});
+test('落地页的页头亮着自己属于的那个去处：没亮、亮错、亮两个都不行；语言菜单里亮着的不算', () => {
+  for (const u of ['toolbox/', 'chapters/', 'ask/', 'quiz/', 'projects/', 'en/ask/', 'en/quiz/']) assert.ok(!page(u).includes('where you are'), u); const nav = (f) => page('toolbox/', (h) => h.replace(/(<header class="top">[^]*?<nav)([^]*?)(<\/nav>)/, (_, a, b, c) => a + f(b) + c));
+  assert.deepEqual(nav((x) => x.replace(' aria-current="true"', '')), ['where you are']); assert.deepEqual(nav((x) => x.replace(' aria-current="true"', '').replace(/(<a href="\/projects\/")/, '$1 aria-current="true"')), ['where you are']); assert.deepEqual(nav((x) => x.replace(/(<a href="\/projects\/")/, '$1 aria-current="true"')), ['where you are']);
 });
 test('一个画面一个主按钮：换个类名也算，收起来的、被窗口盖住的不算', () => {
   const two = '<button class="btn main">一</button><div class="ask"><button>二</button></div>', hid = '<button class="btn main">一</button><details><summary>开</summary><button class="btn main">二</button></details><p hidden><button class="btn main">三</button></p>';
