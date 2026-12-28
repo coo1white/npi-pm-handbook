@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/price-down-brief.md
-source_sha: 367fddd76afd
+source_sha: b1809b590ac3
 ---
 
 # The customer wants a lower price: get a decision
@@ -137,5 +137,5 @@ Take your oldest product. Ask finance for price, cost and margin. Suppose the cu
 
 [^va]: SAVE International, [Value Methodology Standard](https://homepages.uc.edu/~suchargg/cm3/livetext/doc/3154790/pZ9fCC9K_VE_Methodology.pdf), 1997, copy on a University of Cincinnati page. There may be a newer edition.
 [^erosion]: DealHub, [Price erosion](https://dealhub.io/glossary/price-erosion/), April 2026. A software seller's glossary.
-[^annual]: Spencer Penn, [The two percent ritual](https://gaslamp.lightsource.ai/blog/automotive-cost-downs-vs-true-cost-pricing), LightSource, May 2026. A software seller's article. An academic paper also describes yearly cuts in this industry: Bernstein and Kök, [Dynamic cost reduction through process improvement in assembly networks](https://mysite.ku.edu.tr/gkok/wp-content/uploads/sites/31/2023/07/DyCostRed.pdf), Management Science, April 2009.
+[^annual]: Spencer Penn, [The two percent ritual](https://gaslamp.lightsource.ai/blog/automotive-cost-downs-vs-true-cost-pricing), LightSource, May 2026. A software seller's article. An academic paper describes yearly target price cuts in this industry, but doesn't say they are in the contract: Bernstein and Kök, [Dynamic cost reduction through process improvement in assembly networks](https://mysite.ku.edu.tr/gkok/wp-content/uploads/sites/31/2023/07/DyCostRed.pdf), Management Science, April 2009.
 [^variable]: OpenStax, [Principles of Managerial Accounting, 10.2](https://openstax.org/books/principles-managerial-accounting/pages/10-2-evaluate-and-determine-whether-to-accept-or-reject-a-special-order). It is about one-time orders. For a price that stays, all costs have to be covered in the end: that part is our advice.

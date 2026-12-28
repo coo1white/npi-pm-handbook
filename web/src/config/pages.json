@@ -1,6 +1,8 @@
 [
  {"id": "index.md", "title": "首页", "chapter": "beside:home", "kind": "首页", "line": "通用", "stage": ""},
  {"id": "about.md", "title": "关于本项目", "chapter": "beside:about", "kind": "关于", "line": "通用", "stage": ""},
+ {"id": "references.md", "title": "参考与致谢", "chapter": "beside:about", "kind": "关于", "line": "通用", "stage": ""},
+ {"id": "sources.md", "title": "每页的出处", "chapter": "beside:about", "kind": "关于", "line": "通用", "stage": ""},
  {"id": "en.md", "title": "English overview", "chapter": "beside:about", "kind": "关于", "line": "通用", "stage": ""},
  {"id": "core/index.md", "title": "共享内核", "chapter": "beside:home", "kind": "并入入口", "line": "通用", "stage": ""},
  {"id": "core/explanation/index.md", "title": "原理（共享内核）", "chapter": "beside:home", "kind": "并入入口", "line": "通用", "stage": ""},

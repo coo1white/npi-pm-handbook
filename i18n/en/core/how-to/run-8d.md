@@ -1,6 +1,6 @@
 ---
 source: core/how-to/run-8d.md
-source_sha: b16783e2f1fe
+source_sha: 8b5b2975b66e
 ---
 
 # Run an 8D: from complaint to closure
@@ -357,7 +357,7 @@ For each document, write the old and the new revision number and the date. The t
 4. Say by name who did what. Thank people inside the company, not in the customer's report.
 
 ??? note "What published sources say"
-    Close it formally, keep the records and the lessons, and have the organization thank the team formally[^as][^asq]. At BSH, both the customer and the Sponsor sign[^bsh].
+    Close it formally, keep the records and the lessons[^as], and have the organization thank the team formally[^asq]. At BSH, both the customer and the Sponsor sign[^bsh].
 
 ??? example "In the report, D8: Closure and team celebration"
     *All corrective and preventive actions are complete. The 40 nonconforming lids were scrapped on Sept 18, and the scrap record is attached. The customer approved removal of the ICA in writing on Sept 21. On Sept 24, the customer approved in writing the removal of the separate check at the two other stations and the closure of this 8D.*
@@ -487,12 +487,12 @@ If the complaint has just come in, do D0 first: answer the customer and stop shi
 
 [^asq]: [ASQ: Eight Disciplines (8D)](https://asq.org/quality-resources/eight-disciplines-8d), a public explanation by the American Society for Quality. It says that some organizations add a D0.
 [^as]: [SAE AS13000A, Problem Solving Requirements for Suppliers](https://webstore.ansi.org/preview-pages/sae/preview_as13000a.pdf), an aerospace standard, published in 2014 and stabilized in September 2024. Section 3 has the definitions, section 8 the requirements for D0 to D8. The deadlines are in 8.1 and 8.6 and count from the day the problem is identified. The rule for removing the containment is in 8.7. We read the public preview pages, not the paid full text.
-[^bsh]: [BSH: Problem Solving with 8D, overview](https://media3.bsh-group.com/Documents/25319795_Overview_ProblemSolving_with_8D_EN-v1.pdf), a home appliance maker's guide for its suppliers. The "2–14–60–90 days" are in the supplier contract and cover only defects caused by the supplier.
+[^bsh]: [BSH: Overview 8D Problem Solving for Suppliers](https://media3.bsh-group.com/Documents/25319795_Overview_ProblemSolving_with_8D_EN-v1.pdf), a home appliance maker's guide for its suppliers. The "2–14–60–90 days" are in the supplier contract and cover only defects caused by the supplier.
 [^vda]: [VDA: Definition of Failure Cause Categories for 8D Reporting, V1.0](https://vda-qmc.de/wp-content/uploads/2023/01/VDA_Volume_8D__V1.0__EN__English.pdf), 1st edition, June 2017, free version. It is a guideline on sorting failure causes in 8D reports, not a full description of the 8D method. Page 7 lists D1–D8.
 [^vestas]: [Vestas: 8D Problem Solving Instruction](https://vestas.com/content/dam/vestas-com/global/en/about/partnering/documents/8D%20supplier%20guideline.pdf.coredownload.inline.pdf), a wind turbine maker's guide for its suppliers. The document number gives December 2024.
 [^adient]: [Adient: Global Supplier Standards Manual, Quality](https://www.adient.com/wp-content/uploads/2022/06/Global-Supplier-Standards-Manual-Quality.pdf) (June 2022). The deadlines are in section 4.11.3, the clean point in 4.10.1. The manual writes 3D, 5D and 8D for the step you have to reach. Approval of changes is in section 4.2.
 [^motherson]: [Motherson: Supplier Quality Manual (SMS-SQM-01)](https://suppliers.motherson.com/storage/supplier-expectations/metal-lighting-and-electronics/Supplier_Quality_Manual_(SMS-SQM-01).pdf).
-[^m3]: [3M: Automotive Supplier Quality Manual](https://multimedia.3m.com/mws/media/2544781O/3m-automotive-supplier-quality-manual.pdf). This manual doesn't use the term 8D. It covers corrective action. Approval of changes is in section 7.3.6.
+[^m3]: [3M: Automotive Supplier Quality Manual](https://multimedia.3m.com/mws/media/2544781O/3m-automotive-supplier-quality-manual.pdf). The link opens the French version. This manual doesn't use the term 8D. It covers corrective action. Approval of changes is in section 7.3.6.
 [^q1]: [Quality-One: 8D](https://quality-one.com/8d/), a consultancy's explanation, not a standard.
 [^layer]: [ASQ: Stratification](https://asq.org/quality-resources/stratification). The drawing and its use follow this page.
 [^fish]: [ASQ: Fishbone Diagram](https://asq.org/quality-resources/fishbone). Its six groups are Manpower, Machinery, Materials, Methods, Measurement and Mother Nature (environment).

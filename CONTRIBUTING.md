@@ -16,6 +16,7 @@
    python scripts/qb/build.py
    python scripts/qb/lint.py              # 题库体检：正确项是不是最长、位置、解析有没有逐项点名、有没有露馅的词；只提醒，CI 不跑
    python scripts/terms.py                # 术语索引：编号没丢、有出处、两页术语表是最新的、指向术语的链接用的是现在的名字
+   python scripts/sources.py              # 每页的出处：两页是最新的、新链接都打开核对过、没有来源的页分了类；要重新生成加 --build
    python scripts/check_glossary.py       # 术语表：同一个词不能有两行，中英各查一次
    python scripts/check_links.py          # 站内断链；导航里登记了但还没写的页，这一项只提醒，网站构建会停
    python scripts/i18n_check.py           # 译文过期和未翻译只提醒

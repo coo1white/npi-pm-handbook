@@ -58,6 +58,7 @@ python scripts/qb/build.py             # question bank and its translations
 python scripts/terms.py                # term index: IDs, sources, both glossary pages up to date, links use the current names
 python scripts/check_glossary.py       # glossary: no term in two rows
 python scripts/check_links.py          # internal links
+python scripts/sources.py              # sources by page: both pages up to date, new links opened and checked; --build remakes them
 python scripts/i18n_check.py           # translation status; an out-of-date page is only a reminder
 (cd web && npm ci && npm run build && npm run check)   # the live website; needs Node 22.23.4 or later
 # Three real browsers (Chromium, Firefox, WebKit): CI runs them every time, you don't have to. How to run them: tests/browsers/README.md

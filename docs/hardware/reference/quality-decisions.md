@@ -76,10 +76,10 @@
 
 第一次试制前，把第一张表的姓名那一栏填完，夜班再写一个，发给质量和生产确认。平时怎么配合，见[和质量团队配合](../how-to/work-with-quality.md)。
 
-[^iatf]: IATF 16949:2016 第 5.3.2 条，读的是 DNV 的[新旧对照表](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf)。标准原文收费，这里是我们自己的概括。
-[^si]: IATF 16949 第 8.7.1.1 条，按 IATF 自己发布的[认可解释（SI）](https://www.iatfglobaloversight.org/wp/wp-content/uploads/2024/11/IATF-16949-SIs-Nov-2024.pdf)第 9 号修改后的写法；返工见 DNV [新旧对照表](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf)里的 8.7.1.4 条。
+[^iatf]: IATF 16949:2016 第 5.3.2 条，读的是 IATF 的[新旧对照表](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf)（2016-08，放在 DNV 的网站上）。标准原文收费，这里是我们自己的概括。
+[^si]: IATF 16949 第 8.7.1.1 条，按 IATF 自己发布的[认可解释（SI）](https://www.iatfglobaloversight.org/wp/wp-content/uploads/2024/11/IATF-16949-SIs-Nov-2024.pdf)第 9 号修改后的写法；返工见 IATF 的[新旧对照表](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf)里的 8.7.1.4 条。
 [^iso]: ISO 9001:2015 第 8.6、8.7 条，读的是 [TÜV SÜD 的说明](https://www.tuvsud.com/en-id/-/media/regions/id/pdf-files/whitepaper-report-e-books/iso-9001-quality-management-system-guidance-tuv-sud-indonesia.pdf)。[2026 版](https://www.iso.org/standard/88464.html)在 2026-09-16 取代了它，这两条还在，编号和标题没变（见[目录页](https://cdn.standards.iteh.ai/sist-preview/iso/iso-9001-2026/f019c820593640a0a84140a0acb8be6d/iso-9001-2026.pdf)）；认证机构 SGS 说[第 8 章只有很小的改动](https://www.sgs.com/en-ch/showcases/iso-9001-2026-key-updates-and-transition-guidance)。标准原文收费，2026 版的原文我们没有读过。
 [^harman]: HARMAN，[Supplier Quality Manual](https://www.harman.com/documents/Supplier%20Quality%20Manual_0.pdf)，第 4 版，2016 年，5.2.2.6.3、5.4.10 节。
-[^toyota]: 丰田英国，[Andon](https://mag.toyota.co.uk/andon-toyota-production-system/)；丰田 1992 年的小册子，转引自 [Lean Blog](https://www.leanblog.org/2026/06/toyota-line-stop-cord-1992/)。
+[^toyota]: 丰田 1992 年的小册子，转引自 [Lean Blog](https://www.leanblog.org/2026/06/toyota-line-stop-cord-1992/)；丰田英国，[Andon](https://mag.toyota.co.uk/andon-toyota-production-system/)，先留时间解决、解决不了才停这一点，写在文章下面丰田的回复里。
 [^nasa]: 挑战者号事故总统调查委员会报告，1986 年，[第一卷第七章](https://www.nasa.gov/history/rogersrep/v1ch7.htm)。
 [^elsmar]: Elsmar Cove 论坛，[谁可以停产的讨论帖](https://elsmar.com/elsmarqualityforum/threads/personnel-responsible-for-quality-stopping-production-and-ts-16949-clause-5-5-1-1.7287/)。一个人的说法。

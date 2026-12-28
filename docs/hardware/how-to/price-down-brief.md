@@ -132,5 +132,5 @@
 
 [^va]: SAVE International，[Value Methodology Standard](https://homepages.uc.edu/~suchargg/cm3/livetext/doc/3154790/pZ9fCC9K_VE_Methodology.pdf)，1997 年，读的是辛辛那提大学网页上的副本。可能有更新的版本。
 [^erosion]: DealHub，[Price erosion](https://dealhub.io/glossary/price-erosion/)，2026-04。软件商的词汇表。
-[^annual]: Spencer Penn，[The two percent ritual](https://gaslamp.lightsource.ai/blog/automotive-cost-downs-vs-true-cost-pricing)，LightSource，2026-05，软件商的文章。一篇论文也写到这个行业每年降价：Bernstein、Kök，[Dynamic cost reduction through process improvement in assembly networks](https://mysite.ku.edu.tr/gkok/wp-content/uploads/sites/31/2023/07/DyCostRed.pdf)，Management Science，2009-04。
+[^annual]: Spencer Penn，[The two percent ritual](https://gaslamp.lightsource.ai/blog/automotive-cost-downs-vs-true-cost-pricing)，LightSource，2026-05，软件商的文章。一篇论文写到这个行业按年定降价目标，没有说写进合同：Bernstein、Kök，[Dynamic cost reduction through process improvement in assembly networks](https://mysite.ku.edu.tr/gkok/wp-content/uploads/sites/31/2023/07/DyCostRed.pdf)，Management Science，2009-04。
 [^variable]: OpenStax，[Principles of Managerial Accounting，10.2](https://openstax.org/books/principles-managerial-accounting/pages/10-2-evaluate-and-determine-whether-to-accept-or-reject-a-special-order)。书里讲的是一次性的订单。长期的价格，最后要盖住全部成本，这一句是我们的建议。

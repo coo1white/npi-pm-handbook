@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/quality-decisions.md
-source_sha: 1193643c5c5e
+source_sha: 7ba303bf0dc7
 ---
 
 # Who decides: stop, release, or use as is
@@ -81,10 +81,10 @@ Practise this once: [Quality won't release today's shipment](../../scenes/qualit
 
 Before the first build, fill in the names in the first table, add one more for the night shift, and send it to quality and production to confirm. For everyday work together, see [Work with the quality team](../how-to/work-with-quality.md).
 
-[^iatf]: IATF 16949:2016, clause 5.3.2, read in DNV's [comparison table](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf). The standard itself is paid; this is our summary.
-[^si]: IATF 16949, clause 8.7.1.1, as changed by the IATF's own [sanctioned interpretations](https://www.iatfglobaloversight.org/wp/wp-content/uploads/2024/11/IATF-16949-SIs-Nov-2024.pdf), number 9, and clause 8.7.1.4 in DNV's [comparison table](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf).
+[^iatf]: IATF 16949:2016, clause 5.3.2, read in the IATF's [comparison table](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf) (August 2016, on the DNV website). The standard itself is paid; this is our summary.
+[^si]: IATF 16949, clause 8.7.1.1, as changed by the IATF's own [sanctioned interpretations](https://www.iatfglobaloversight.org/wp/wp-content/uploads/2024/11/IATF-16949-SIs-Nov-2024.pdf), number 9, and clause 8.7.1.4 in the IATF's [comparison table](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf).
 [^iso]: ISO 9001:2015, clauses 8.6 and 8.7, read in [TÜV SÜD's guide](https://www.tuvsud.com/en-id/-/media/regions/id/pdf-files/whitepaper-report-e-books/iso-9001-quality-management-system-guidance-tuv-sud-indonesia.pdf). The [2026 edition](https://www.iso.org/standard/88464.html) replaced it on 2026-09-16. It keeps both clauses under the same numbers and titles ([contents page](https://cdn.standards.iteh.ai/sist-preview/iso/iso-9001-2026/f019c820593640a0a84140a0acb8be6d/iso-9001-2026.pdf)), and the certification body SGS reports [only minimal changes in clause 8](https://www.sgs.com/en-ch/showcases/iso-9001-2026-key-updates-and-transition-guidance). The standard is paid, and we haven't read the 2026 wording.
 [^harman]: HARMAN, [Supplier Quality Manual](https://www.harman.com/documents/Supplier%20Quality%20Manual_0.pdf), 4th edition, 2016, sections 5.2.2.6.3 and 5.4.10.
-[^toyota]: Toyota UK, [Andon](https://mag.toyota.co.uk/andon-toyota-production-system/); and Toyota's 1992 booklet as quoted on [Lean Blog](https://www.leanblog.org/2026/06/toyota-line-stop-cord-1992/).
+[^toyota]: Toyota's 1992 booklet as quoted on [Lean Blog](https://www.leanblog.org/2026/06/toyota-line-stop-cord-1992/); and Toyota UK, [Andon](https://mag.toyota.co.uk/andon-toyota-production-system/), where a reply by Toyota below the article says the team gets time to fix the problem before the line stops.
 [^nasa]: Presidential Commission on the Space Shuttle Challenger Accident, 1986, [volume 1, chapter 7](https://www.nasa.gov/history/rogersrep/v1ch7.htm).
 [^elsmar]: Elsmar Cove forum, [thread on who may stop production](https://elsmar.com/elsmarqualityforum/threads/personnel-responsible-for-quality-stopping-production-and-ts-16949-clause-5-5-1-1.7287/). One person's account.

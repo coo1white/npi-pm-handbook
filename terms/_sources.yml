@@ -135,9 +135,9 @@ dvpr:
 as9102:
   name: AS9102
   title: SAE AS9102C, Aerospace First Article Inspection Requirement
-  url: https://www.sae.org/standards/content/as9102c/
+  url: https://webstore.ansi.org/standards/sae/sae9102c2023
   read: title
-  date: 2026-12-25
+  date: 2026-12-28
 iec62381:
   name: IEC 62381
   title: IEC 62381, FAT, FIT, SAT and SIT for automation systems
@@ -248,7 +248,7 @@ osha:
   date: 2026-12-25
 ippc:
   name: ISPM 15
-  title: IPPC, ISPM 15
+  title: FAO, guide to ISPM 15 (2023)
   url: https://www.fao.org/3/cc5059en/cc5059en.pdf
   read: title
   date: 2026-12-25
@@ -416,7 +416,7 @@ fowler_ci:
   date: 2026-12-25
 fowler_canary:
   name: Fowler
-  title: Martin Fowler, Canary release
+  title: Danilo Sato, Canary release (on martinfowler.com)
   url: https://martinfowler.com/bliki/CanaryRelease.html
   read: full
   date: 2026-12-25
@@ -428,7 +428,7 @@ sre_pm:
   date: 2026-12-25
 sre_oncall:
   name: Google SRE
-  title: Google SRE Workbook, Being on-call
+  title: Google SRE Workbook, On-Call
   url: https://sre.google/workbook/on-call/
   read: full
   date: 2026-12-25
@@ -495,7 +495,7 @@ eu_rohs:
 cips_tco:
   name: CIPS
   title: CIPS, Total cost of ownership
-  url: https://1prd-dxp.cips.org/intelligence-hub/finance/total-cost-of-ownership
+  url: https://www.cips.org/intelligence-hub/finance/total-cost-of-ownership
   read: title
   date: 2026-12-25
 cscmp:
@@ -525,7 +525,7 @@ ncsu_target:
 simfoni_moq:
   name: Simfoni
   title: Simfoni, Minimum order quantity
-  url: https://simfoni.com/glossary/minimum-order-quantity-moq/?llm_view=1
+  url: https://simfoni.com/glossary/minimum-order-quantity-moq/
   read: title
   date: 2026-12-25
 safe_zh:
@@ -692,7 +692,7 @@ guru99_zh:
 cips:
   name: CIPS glossary
   title: CIPS, Glossary of terms (letters A to C)
-  url: https://1prd-dxp.cips.org/intelligence-hub/glossary-of-terms
+  url: https://www.cips.org/intelligence-hub/glossary-of-terms
   read: part
   date: 2026-12-26
 jlc_excl:
@@ -745,10 +745,10 @@ pcbasic:
   date: 2026-12-26
 undp:
   name: UNDP
-  title: UNDP policies and procedures glossary, Delegation of authority
-  url: https://popp.undp.org/glossary/az-taxonomy-term-name/A/az-taxonomy-term-name/D/policy-chapter/336/policy-page-title/Delegation%20of%20Authorities
+  title: UNDP policies and procedures, Delegations of Authority (uses the name, gives no definition)
+  url: https://popp.undp.org/policy-page/delegations-authority
   read: part
-  date: 2026-12-26
+  date: 2026-12-28
 dealhub:
   name: DealHub
   title: DealHub glossary, Price erosion

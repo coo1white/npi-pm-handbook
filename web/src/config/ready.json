@@ -2,6 +2,8 @@
  "_": "写好了的页：一页一行，中文、英文分开记，true 是写好了。有页但不在这里、或者记成 false 的，网站上写「修订中」；连页都没有的，写「还没写」。先后没有意思，菜单按 pages.json 排。做题页、术语表和「关于」是工具或自动生成的，不用写。规矩见 design/DATA.md",
  "pages": {
   "about.md": {"zh": true, "en": true},
+  "references.md": {"zh": true, "en": true},
+  "sources.md": {"zh": true, "en": true},
   "core/reference/templates/index.md": {"zh": true, "en": true},
   "hardware/reference/checklists/index.md": {"zh": true, "en": true},
   "hardware/cases/index.md": {"zh": true, "en": true},

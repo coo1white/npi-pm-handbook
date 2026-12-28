@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/yield-drop-after-transfer.md
-source_sha: 7cea4bda9081
+source_sha: 770181c3198f
 ---
 
 # Yield drops 3 points after a line transfer
@@ -27,7 +27,7 @@ We chose 3. The reason: before taking the line apart, we had kept a full baselin
 
 1. **First, rule out the equipment itself.** The parameter and program checksums matched the backup. We retested with the golden samples that came with the equipment. AOI's results on the golden samples matched the records from the original line. The programs and parameters had not changed. But there were only a few golden samples. They could not fully show false calls on borderline parts, and they could not prove that the dispenser still put out the same amount of glue.
 2. **Compare the environment.** In the baseline, humidity in the China workshop was about 45%–55%. In the Vietnam workshop we measured 70%–80%. Temperature was also 3–4 °C higher. Humidity had the biggest difference, but the biggest difference is not automatically the cause. We had to look at what each one affects:
-    - **Temperature affects viscosity**: when it is warmer, glue gets thinner, and at the same air pressure and time, more glue comes out[^1].
+    - **Temperature affects viscosity**: when it is warmer, glue gets thinner[^1]. So at the same air pressure and time, more glue most likely comes out (this handbook's reasoning).
     - **Humidity mainly affects curing**: glue that cures with moisture cures faster in high humidity[^2]. And if refrigerated glue is opened before it is back at room temperature, water condenses and gets into it.
 3. **Compare consumables.** The glue was the same model from the same supplier. But the batch came from the Vietnam warehouse. The specification asked for cold storage, yet after arrival the glue had sat in a warehouse without temperature control for two weeks. A high storage temperature shortens the life of glue[^3]. One-component glue may also thicken early (a rule of thumb; the specification decides).
 4. **Missed at the time, found only in the review: quarantine the suspect glue and the products made with it.** When we found that the glue had been stored badly, we should have stopped using that batch and quarantined it at once. Products made with it should have been labeled separately, held, and shipped only after the bond strength was confirmed.
