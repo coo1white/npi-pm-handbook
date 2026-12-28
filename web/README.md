@@ -58,6 +58,7 @@ flowchart LR
 |---|---|---|
 | IBM Plex Sans、IBM Plex Mono（字体） | SIL OFL 1.1 | `static/fonts/LICENSE-IBM-Plex.txt`，随网站发布 |
 | Mermaid（画流程图） | MIT | `docs/assets/vendor/mermaid.LICENSE.txt`，随网站发布 |
+| Mermaid 打包进去的其他包（DOMPurify、KaTeX、d3 等） | MIT、ISC、BSD-3-Clause、Apache-2.0，DOMPurify 是 MPL-2.0 或 Apache-2.0 | `docs/assets/vendor/mermaid-packages.LICENSE.txt`，随网站发布。升级 Mermaid 时跑 `python scripts/mermaid_licenses.py` 重新做 |
 | ts-fsrs（安排复习时间） | MIT | `docs/assets/vendor/ts-fsrs.LICENSE.txt`，随网站发布 |
 | Pagefind 1.6.0（搜索） | MIT | `static/pagefind.LICENSE.txt`，随网站发布 |
 

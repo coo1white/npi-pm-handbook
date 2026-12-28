@@ -48,7 +48,7 @@ Yokoten 是写给硬件制造**项目经理**的开源手册。它按一个项�
 - `docs/practice/decks/` — 自测卡（`.tsv`，网页复习和 Anki 共用）
 - `project/` — 本项目自己的工程文档：需求追溯表、决策记录、复盘
 - `tests/` — 检查脚本、做题页和三种浏览器的测试
-- `scripts/` — 脱敏审计 `audit.py`、卡组检查 `check_cards.py`、题库校验与生成 `qb/build.py`、术语索引 `terms.py`、术语表查重 `check_glossary.py`、断链检查 `check_links.py`、翻译检查 `i18n_check.py`、构建结果检查 `check_seo.py` 和 `check_site.py`，还有几个构建钩子 `*_hook.py`
+- `scripts/` — 脱敏审计 `audit.py`、卡组检查 `check_cards.py`、题库校验与生成 `qb/build.py`、术语索引 `terms.py`、术语表查重 `check_glossary.py`、断链检查 `check_links.py`、翻译检查 `i18n_check.py`、每页的出处 `sources.py`、构建结果检查 `check_seo.py` 和 `check_site.py`，还有几个构建钩子 `*_hook.py`
 - `.github/workflows/ci.yml` — 检查（每个 PR 都跑）和发布（main 更新后，同一套检查全过才发布）
 - `AGENTS.md` — 给 AI 代理的说明：怎么并行开发、哪些事要等维护者（`CLAUDE.md` 只是指向它）
 - `requirements.txt`、`constraints.txt` — 直接依赖，和锁住的全部确切版本

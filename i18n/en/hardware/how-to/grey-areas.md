@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/grey-areas.md
-source_sha: 87ae51bfb6f5
+source_sha: 7fc409e8e006
 ---
 
 # Spot a gray area and protect yourself
@@ -94,5 +94,5 @@ Find your code of conduct and the reporting contact today.
 
 [^rba]: Responsible Business Alliance, [Code of Conduct 8.0](https://supermicro.com/about/policies/RBACodeofConduct8.0_English.pdf), section D2, January 2024. A member company's copy.
 [^cips]: CIPS, [Code of Conduct](https://www.cips.org/about-us/cips-code-of-conduct).
-[^bank]: Europol, [Invoice fraud](https://www.europol.europa.eu/sites/default/files/documents/6_invoice_fraud.pdf); FBI, [Business email compromise](https://ic3.gov/PSA/2015/PSA150827_1.pdf), August 2015.
+[^bank]: Europol, [Invoice fraud](https://www.europol.europa.eu/sites/default/files/documents/6_invoice_fraud.pdf); FBI, [Business E-mail Compromise](https://www.ic3.gov/PSA/2017/PSA170504), May 2017.
 [^icc]: International Chamber of Commerce, [Guidelines on Whistleblowing](https://iccwbo.org/wp-content/uploads/sites/3/2022/02/icc-guidelines-on-whistleblowing-2022.pdf), 2022: a person who reports should not be expected to provide evidence.

@@ -352,7 +352,7 @@
 4. 点名说谁做了什么。感谢在内部说，不写进给客户的报告。
 
 ??? note "公开资料怎么说"
-    正式关闭，留下记录和经验，并由组织正式感谢团队[^as][^asq]。BSH 要客户和 Sponsor 都签字[^bsh]。
+    正式关闭，留下记录和经验[^as]，并由组织正式感谢团队[^asq]。BSH 要客户和 Sponsor 都签字[^bsh]。
 
 ??? example "写进报告，D8: Closure and team celebration"
     *All corrective and preventive actions are complete. The 40 nonconforming lids were scrapped on Sept 18, and the scrap record is attached. The customer approved removal of the ICA in writing on Sept 21. On Sept 24, the customer approved in writing the removal of the separate check at the two other stations and the closure of this 8D.*
@@ -482,12 +482,12 @@
 
 [^asq]: [ASQ：Eight Disciplines (8D)](https://asq.org/quality-resources/eight-disciplines-8d)，美国质量协会的公开说明。它说有的组织另加 D0。
 [^as]: [SAE AS13000A，Problem Solving Requirements for Suppliers](https://webstore.ansi.org/preview-pages/sae/preview_as13000a.pdf)，航空标准，2014 年发布，2024-09 转为稳定状态。第 3 节是定义，第 8 节是 D0 到 D8 的要求。时限在 8.1 和 8.6 节，从发现问题那天算起；撤围堵的规定在 8.7 节。看的是公开预览页，不是买来的全文。
-[^bsh]: [BSH：Problem Solving with 8D 概览](https://media3.bsh-group.com/Documents/25319795_Overview_ProblemSolving_with_8D_EN-v1.pdf)，家电厂给供应商的说明。「2–14–60–90 天」写在供应商合同里，只管供应商造成的不良。
+[^bsh]: [BSH：Overview 8D Problem Solving for Suppliers](https://media3.bsh-group.com/Documents/25319795_Overview_ProblemSolving_with_8D_EN-v1.pdf)，家电厂给供应商的说明。「2–14–60–90 天」写在供应商合同里，只管供应商造成的不良。
 [^vda]: [VDA：Definition of Failure Cause Categories for 8D Reporting，V1.0](https://vda-qmc.de/wp-content/uploads/2023/01/VDA_Volume_8D__V1.0__EN__English.pdf)，2017 年 6 月第 1 版，免费公开。它讲的是 8D 报告里失效原因怎么分类，不是完整的 8D 方法。第 7 页列出 D1–D8。
 [^vestas]: [Vestas：8D Problem Solving Instruction](https://vestas.com/content/dam/vestas-com/global/en/about/partnering/documents/8D%20supplier%20guideline.pdf.coredownload.inline.pdf)，风机厂给供应商的说明，文件编号里写的是 2024-12。
 [^adient]: [Adient：Global Supplier Standards Manual, Quality](https://www.adient.com/wp-content/uploads/2022/06/Global-Supplier-Standards-Manual-Quality.pdf)（2022-06），时限在 4.11.3 节，clean point 在 4.10.1 节，变更要先批准在 4.2 节。原文写 3D、5D、8D，指交到第几步。
 [^motherson]: [Motherson：Supplier Quality Manual (SMS-SQM-01)](https://suppliers.motherson.com/storage/supplier-expectations/metal-lighting-and-electronics/Supplier_Quality_Manual_(SMS-SQM-01).pdf)。
-[^m3]: [3M：Automotive Supplier Quality Manual](https://multimedia.3m.com/mws/media/2544781O/3m-automotive-supplier-quality-manual.pdf)，这份手册没有用 8D 这个词，管的是纠正措施。变更要先批准在 7.3.6 节。
+[^m3]: [3M：Automotive Supplier Quality Manual](https://multimedia.3m.com/mws/media/2544781O/3m-automotive-supplier-quality-manual.pdf)，链接打开是法文版，这份手册没有用 8D 这个词，管的是纠正措施。变更要先批准在 7.3.6 节。
 [^q1]: [Quality-One：8D](https://quality-one.com/8d/)，咨询公司的说明，不是标准。
 [^layer]: [ASQ：Stratification](https://asq.org/quality-resources/stratification)。画法和用法照它写。
 [^fish]: [ASQ：Fishbone Diagram](https://asq.org/quality-resources/fishbone)。六类是 Manpower、Machinery、Materials、Methods、Measurement、Mother Nature（环境）。

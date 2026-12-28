@@ -239,7 +239,7 @@ GR&R 只看**重复测、换人测时数字散不散**。整体偏了一截，�
 [^cp]: 样件、试生产、量产三份，和 Safe Launch 放在试生产、量产计划里，见 [Quality Magazine：AIAG 控制计划手册](https://qualitymag.com/articles/98156-the-aiag-control-plan-manual)；要先写好退出条件，常见是 90 天客户端没出问题，见 [AIAG 宣讲稿](https://www.aiag.org/docs/default-source/quality-/new-aiag-apqp-cp-what-you-need-to-know-to-be-ready.pdf)。都不是手册原文。
 [^ap]: 三档的要求，和文中几组分数各查到哪一档，见 [Relyence：FMEA 措施优先级](https://relyence.com/help/user-guide/fmea-ap.html)。这是软件商的说明；AIAG-VDA 手册收费，没有核对原文。文中用到四格：S 9–10、O 2–3、D 2–4 是低；S 7–8、O 6–7、D 2–4 是高；S 4–6、O 6–7、D 5–6 是中；S 4–6、O 4–5、D 5–6 是低。
 [^dqs]: 见 [DQS：AIAG-VDA SPC 手册第 1 版发布](https://www.dqsglobal.com/en/explore/blog/release-of-aiag-vda-spc-manual-1st-edition)：Cp、Cpk 只用于统计上稳定的过程，图上有特殊原因时用 Pp、Ppk。这是认证机构的文章，不是手册原文。
-[^limits]: 两种限不要混淆，见下面征求意见稿第 7.5 节；σ 指图上那个统计量的标准差，见 [NIST 手册 6.3.2](https://itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm)。
+[^limits]: 两种限不要混淆，见下面征求意见稿第 7.5 节；σ 指图上那个统计量的标准差，见 [NIST 手册 6.3.2](https://itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm)；均值要除以 √n，见 [6.3.2.1](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm)。
 [^rules]: 8 点见 [NIST 手册 6.3.2](https://itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm)：过程没变时，只看 3σ 平均约 371 点误报一次，再加另外三条规则就变成约 92 点一次；9 点见 [Minitab 帮助页](https://support.minitab.com/minitab/help-and-how-to/quality-and-process-improvement/control-charts/supporting-topics/basics/using-tests-for-special-causes/)；7 点见下面征求意见稿第 7.5 节。2026-12-22 查看。
 [^cap]: 两份公开的供应商手册就不同。[一份](https://vault.enerpac.com/m/1292da057532182f/original/Enerpac_Supplier_PPAP_Manual.pdf)：安全特性 1.67，其余 1.33，Cpk、Ppk 都行。[另一份](https://www.prestolite.com/wp-content/uploads/2024/01/Prestolite-Supplier-PPAP-Handbook-Rev-D.pdf)：量产前的首次研究 1.67，量产后看 Ppk ≥ 1.33。
 [^spc]: [AIAG-VDA SPC 征求意见稿](https://vda-qmc.de/wp-content/uploads/2026/01/AIAG-VDA-SPC-Yellow-Volume.pdf)：7.2 节（Cpk 和 Ppk 用同一公式，区别是过程稳不稳）、7.8.2.5 节（Cwk，以及 AIAG 第 2 版把它叫 Cpk）。手册 2026 年 7 月发布，见 [VDA 新闻稿](https://www.vda.de/en/press/press-releases/2026/230701_PM_International_cooperation_for_enhanced_quality_VDA_and_AIAG_publish_joint_standard)。
@@ -251,6 +251,6 @@ GR&R 只看**重复测、换人测时数字散不散**。整体偏了一截，�
 [^limit]: 两种样品的区别、有效期和复核，见 [PCBSync: Golden Sample](https://pcbsync.com/golden-sample-electronics/)；双方签认、至少每年更新，见 [IPQC 的说明](https://www.ipqcco.com/blog/what-is-limit-sample-thorough-explanation-of-necessity-creation-method-and-operation-points)。
 [^trace]: 校准和计量溯源的定义，见 [NIST 的说明](https://www.nist.gov/metrology/metrological-traceability-frequently-asked-questions-and-nist-policy)。
 [^seven]: [ASQ：Seven Basic Quality Tools](https://asq.org/quality-resources/seven-basic-quality-tools)。
-[^why]: [The problem with '5 whys'（BMJ Quality & Safety, 2016）](https://qualitysafety.bmj.com/content/early/2016/09/02/bmjqs-2016-005849.full)
+[^why]: [The problem with '5 whys'（Card，BMJ Quality & Safety，2017）](https://qualitysafety.bmj.com/content/early/2016/09/02/bmjqs-2016-005849.full)
 [^doe]: NIST 手册的提醒是先检查量具、留意实验中的过程漂移，见 [What are the steps of DOE?](https://itl.nist.gov/div898/handbook/pri/section1/pri13.htm)
 [^z14]: 和美军标的关系见 [ASTM 文章](https://www.astm.org/news/preservation-of-the-military-standards-for-acceptance-sampling)；连续批和转移规则见 [ASQ 商店的 Z1.4 页](https://asq.org/quality-press/display-item?item=T1164)；算例的查表结果（字码 K、125 件、收 2 退 3）见 [AQL Chart](https://aqlchart.com/)，正式检验以合同写明的标准原表为准。

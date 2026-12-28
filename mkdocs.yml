@@ -388,4 +388,6 @@ nav:
       - 全部题目: quiz/all.md
   - 关于本项目:
       - about.md
+      - 参考与致谢: references.md
+      - 每页的出处: sources.md
       - English site: https://yokoten.app/en/
