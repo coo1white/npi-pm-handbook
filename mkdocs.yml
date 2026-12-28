@@ -218,6 +218,7 @@ nav:
           - 7. 结案与复盘: hardware/tutorial/07-closeout.md
       - 操作指南:
           - hardware/how-to/index.md
+          - 商务 PM：客户提一件事，三步接住: hardware/how-to/business-pm.md
           - 读懂 RFQ，一处都不漏: hardware/how-to/read-rfq.md
           - 算出报价，交接给项目: hardware/how-to/quote-and-handover.md
           - 做 DFM/DFA 检讨: hardware/how-to/dfm-dfa-review.md
@@ -364,6 +365,10 @@ nav:
       - 现场异常:
           - 产线刚停，通知客户: english/line-stop-notice.md
       - 客户沟通:
+          - 客户要报价，周五就要：英文怎么谈: english/business-quote.md
+          - 客户要降价 10%：英文怎么谈: english/business-price-down.md
+          - 客户要提前两周交货：英文怎么谈: english/business-pull-in.md
+          - 客户说来料不良，还问谁赔：英文怎么谈: english/business-complaint.md
           - 客户提出疑虑，怎么回应: english/customer-concern-response.md
           - 良率掉了，用英文讲 FACA: english/yield-drop-faca-call.md
           - 客户随口要加功能，走变更: english/customer-change-request.md

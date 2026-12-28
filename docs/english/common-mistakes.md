@@ -28,6 +28,9 @@
 | *Please give me your feedback.*（其实要他决定） | *Please reply "A" or "B".* | *feedback* 是意见，不是决定。 | [写邮件催](follow-up-email.md) |
 | *They want to rise the price.* | *They want to raise the price.* | *raise* 后面接东西；*rise* 是自己涨：*Prices are rising.* | [供应商要涨价](supplier-price-increase.md) |
 | *The price will go up to 12%.* | *The price will go up by 12%, to RMB 28.* | 涨了多少用 *by*，涨到多少用 *to*。 | [供应商要涨价](supplier-price-increase.md) |
+| *We can cheap 5%.* | *We can take 5% off.* | *cheap* 是形容词，不能当动词；说产品 *cheap* 还有「质量差」的意思。 | [客户要降价](business-price-down.md) |
+| *We can advance the shipment.* | *We can ship earlier.* / *We can pull in the shipment.* | *advance* 听着别扭。行业里提前说 *pull in*，延后说 *push out*。 | [客户要提前交货](business-pull-in.md) |
+| *The price doesn't contain the box.* | *The price doesn't include the box.* | *contain* 是里面装着什么，价格包含什么用 *include*。 | [客户要报价](business-quote.md) |
 | *Ms. Lee is on site. He will send the photos.* | *Ms. Lee is on site. She'll send the photos.* | 「他」「她」读音一样，容易说混；拿不准就再说一次名字。 | [讲自己的工作](tell-your-work.md) |
 | *Tom has left.*（其实只是调走） | *Tom is moving to another project.* | 前一句像是离职了。 | [中途接手项目](take-over-a-project.md) |
 
@@ -51,6 +54,7 @@
 | *You promised two times!* | *We had two dates, and both were missed.* | *You promised* 是在指责人，说日期就够了。 | [用英文升级](escalate-an-issue.md) |
 | *That was Tom's promise, not mine.* | *Let me check what was agreed.* | 对客户来说，答应的是你们公司，不是个人。 | [中途接手项目](take-over-a-project.md) |
 | *We will responsible for this.* | *I'm handling this.* | 少了 *be*；补上也可能被听成认责任。 | [客户的上级打来](customer-escalates-to-you.md) |
+| *We will compensate you.* | *We'll send you a credit note for the sorting time, $300.* | *compensate* 没有范围，对方会当成什么都赔。写明是哪一笔、多少钱。 | [客户问谁赔](business-complaint.md) |
 | *I remind you to reply.* | *I'm following up on …* / *Just a reminder: we need your answer by Friday.* | 语法没错，但听起来像上级训人。 | [写邮件催](follow-up-email.md) |
 | *Please kindly reply.* | *Please reply by Wednesday.* | *please* 和 *kindly* 意思重复，留 *please*。 | [写邮件催](follow-up-email.md) |
 | *Dear Sir,* | *Hi Dana,* / *Hello,* | 知道名字就写名字；*Sir* 还猜了性别。 | [写邮件催](follow-up-email.md) |

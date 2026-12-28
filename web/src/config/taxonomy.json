@@ -74,6 +74,7 @@
    "rights": {"own": {"zh": "收数据，提改善方案", "en": "Collecting data and proposing improvements"}, "advise": {"zh": "亏本帮客户做 DOE，降价让多少", "en": "Running a DOE at a loss for the customer, and how far to lower the price"}, "approves": {"zh": "老板先点头，才答应客户", "en": "The boss agrees first, then you promise the customer"}, "written": {"zh": "同意的邮件，写明花多少、为什么", "en": "The mail that agrees, with the amount and the reason"}}},
   {"id": "6-people", "n": 6, "on": "all", "zh": "干系人与沟通", "en": "Stakeholders and communication", "d": "让不归你管的人按时做完，让客户和老板听得懂。", "den": "Get people who do not report to you to finish on time, and make sure the customer and your boss follow you.",
    "groups": [
+    {"id": "business", "zh": "商务 PM：和客户谈", "en": "Business PM: talks with the customer"},
     {"id": "drive", "zh": "推动别人", "en": "Get others to deliver"},
     {"id": "meet", "zh": "开会和汇报", "en": "Meetings and reports"},
     {"id": "english", "zh": "说英文", "en": "Speaking English"}
@@ -101,6 +102,9 @@
   {"id": "hardware/how-to/grey-areas.md", "chapter": "4-delivery", "zh": "认出灰色地带，保护好自己", "en": "Spot a gray area and protect yourself"},
   {"id": "hardware/how-to/price-down-brief.md", "chapter": "5-improvement", "zh": "客户要降价：讲清现状，请领导拍板", "en": "The customer wants a lower price: get a decision"},
   {"id": "core/how-to/get-others-to-deliver.md", "chapter": "6-people", "group": "drive", "zh": "让不归你管的人按时做完", "en": "Get people who don't report to you to deliver"},
+  {"id": "english/business-agreement.md", "chapter": "6-people", "group": "business", "zh": "客户寄来合作协议：英文怎么谈", "en": "The customer sends an agreement: how to talk about it"},
+  {"id": "english/business-end-of-life.md", "chapter": "6-people", "group": "business", "zh": "客户要停产，剩下的料谁付：英文怎么谈", "en": "The product ends: who pays for the parts left over?"},
+  {"id": "english/business-review.md", "chapter": "6-people", "group": "business", "zh": "客户开季度评审（QBR）：英文怎么讲", "en": "The quarterly business review: what to say"},
   {"id": "core/how-to/scope-statement.md", "chapter": "7-scope-schedule-cost", "zh": "写一份范围说明", "en": "Write a scope statement"},
   {"id": "core/how-to/risk-register.md", "chapter": "9-risk-change", "zh": "从第一天开始记风险", "en": "Start a risk register on day one"},
   {"id": "core/reference/decision-rights.md", "chapter": "9-risk-change", "zh": "什么 PM 能定，什么只能建议，什么要等人批", "en": "What a PM can decide, recommend, or must get approved"}

@@ -1,6 +1,6 @@
 ---
 source: english/common-mistakes.md
-source_sha: 99145383200b
+source_sha: 0062560b81d8
 ---
 
 # Common mistakes
@@ -33,6 +33,9 @@ To look up "how do I say this to a customer?", use the [word table for talking t
 | *Please give me your feedback.* (when you need a decision) | *Please reply "A" or "B".* | *Feedback* is an opinion, not a decision. | [Chase by email](follow-up-email.md) |
 | *They want to rise the price.* | *They want to raise the price.* | You *raise* something. *Rise* is what a price does by itself: *Prices are rising.* | [Supplier price increase](supplier-price-increase.md) |
 | *The price will go up to 12%.* | *The price will go up by 12%, to RMB 28.* | Use *by* for how much it goes up, and *to* for the new price. | [Supplier price increase](supplier-price-increase.md) |
+| *We can cheap 5%.* | *We can take 5% off.* | *Cheap* is an adjective, not a verb. A *cheap* product can also mean a poor one. | [The customer wants 10% off](business-price-down.md) |
+| *We can advance the shipment.* | *We can ship earlier.* / *We can pull in the shipment.* | *Advance* sounds odd here. Earlier is *pull in*, later is *push out*. | [The customer wants the goods earlier](business-pull-in.md) |
+| *The price doesn't contain the box.* | *The price doesn't include the box.* | A box *contains* things. A price *includes* things. | [The customer wants a quote](business-quote.md) |
 | *Ms. Lee is on site. He will send the photos.* | *Ms. Lee is on site. She'll send the photos.* | In Chinese, "he" and "she" sound the same, so they are easy to mix up. If you are not sure, say the name again. | [Talk about your own work](tell-your-work.md) |
 | *Tom has left.* (when Tom only moved to another project) | *Tom is moving to another project.* | The first one sounds as if Tom has left the company. | [Take over a project](take-over-a-project.md) |
 
@@ -56,6 +59,7 @@ To look up "how do I say this to a customer?", use the [word table for talking t
 | *You promised two times!* | *We had two dates, and both were missed.* | *You promised* blames the person. The dates are enough. | [Escalate in English](escalate-an-issue.md) |
 | *That was Tom's promise, not mine.* | *Let me check what was agreed.* | To the customer, your company made the promise, not one person. | [Take over a project](take-over-a-project.md) |
 | *We will responsible for this.* | *I'm handling this.* | The grammar needs *be*. Even with it, the sentence may be heard as accepting liability. | [The customer's boss calls](customer-escalates-to-you.md) |
+| *We will compensate you.* | *We'll send you a credit note for the sorting time, $300.* | *Compensate* has no limit, so they may think you will pay for everything. Name the item and the amount. | [Who pays for bad parts](business-complaint.md) |
 | *I remind you to reply.* | *I'm following up on …* / *Just a reminder: we need your answer by Friday.* | The grammar is fine, but it sounds like a boss telling off staff. | [Chase by email](follow-up-email.md) |
 | *Please kindly reply.* | *Please reply by Wednesday.* | *Please* and *kindly* say the same thing. Keep *please*. | [Chase by email](follow-up-email.md) |
 | *Dear Sir,* | *Hi Dana,* / *Hello,* | If you know the name, write it. *Sir* also guesses the person's gender. | [Chase by email](follow-up-email.md) |

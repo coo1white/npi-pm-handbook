@@ -23,6 +23,7 @@
 | R13 | 工程报表：进度计划、工程报表、FACA 报告熟练制作 | `core/reference/templates/`（全部）；`hardware/reference/templates/build-daily-report.md`；`hardware/reference/metrics.md`、`worked-examples.md` | `npi.tsv` | ✅ |
 | R18 | （来源：海外外派 NPI / 转产 PM 岗位 JD）产线转移（转产）与海外现场交付：基线冻结、拆机运输清关、复机对比验证、客户再认证、驻场与撤场移交 | `hardware/how-to/line-transfer.md`、`overseas-site-delivery.md`、`plan-spare-parts.md`；`hardware/reference/checklists/line-transfer.md`；`hardware/reference/templates/transfer-schedule.md`、`site-daily-report.md`；`hardware/cases/yield-drop-after-transfer.md`、`handover-after-site-exit.md`、`used-machine-import.md`；`hardware/tutorial/04-install-sat.md` | `npi.tsv` `pm.tsv` | ✅ |
 | R19 | （来源：维护者 2026-12-26 定的九章目录，第 4 章「持续交付」）交付与回款：从客户预测、备料、谈价、排产、排交付计划到签收、开票、收款，认出灰色地带 | `hardware/how-to/forecast-to-payment.md`、`plan-materials.md`、`price-review.md`、`plan-production.md`、`delivery-plan.md`、`receipt-to-payment.md`、`grey-areas.md` | （无） | ✅ |
+| R20 | （来源：商务 PM 岗位的常见要求，脱敏归纳）商务项目管理：做客户和公司之间的那一个口，谈报价、降价、交期、客诉，从报价管到回款；协议、停产、季度评审三个场景还没写 | `hardware/how-to/business-pm.md`；`english/business-quote.md`、`business-price-down.md`、`business-pull-in.md`、`business-complaint.md`；`hardware/how-to/price-down-brief.md`、`price-review.md`、`forecast-to-payment.md` | `english.tsv` | 🟡 |
 
 ## 软件线（来源：维护者用 AI 代理做软件产品的实践，脱敏）
 
