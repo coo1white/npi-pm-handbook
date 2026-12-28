@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/business-pm.md
-source_sha: a7d3c60a1ac5
+source_sha: acb3a2698f91
 description: "What a business PM does when the customer raises something: make it clear, find the right person, give one answer. Seven situations, who to turn to, who decides."
 ---
 
@@ -111,7 +111,7 @@ This differs by company. See [what a PM can decide](../../core/reference/decisio
     3. Contact the customer at that time anyway: what you know, what is missing, and the day and time of the next update. Do not wait for a result before you speak.
 
 ??? note "Sources, and what is this handbook's advice"
-    - The three steps, the seven situations, who to turn to and who decides are this handbook's own summary, not a standard. The split between EPM, OPM and business PM is one common way; companies differ. Splitting the business PM job into a customer side and a factory side is from experience, with no public source.
+    - The three steps, the seven situations, who to turn to and who decides are this handbook's own summary, not a standard. The split between EPM, OPM and business PM is one common way; companies differ. Splitting the business PM job into a customer side and a factory side also has no public source; use it only as a reference.
     - The pages linked here name their own sources.
     - This page is for reference only, to help you judge for yourself. It is not legal advice. A second AI has checked the numbers and the logic. There was no public source to compare it with, and no working PM has reviewed it yet.
 

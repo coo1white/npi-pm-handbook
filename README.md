@@ -71,7 +71,7 @@ cd .. && python scripts/audit.py # 提交前跑一次脱敏审计
 
 需求 → 设计 → 编写 → 检查 → 发布 → 维护，一条线走完，细节见 [CONTRIBUTING.md](CONTRIBUTING.md)：
 
-1. **需求**：每一章都要能对上 [`project/requirements.md`](project/requirements.md) 里的一条能力要求（硬件线的多数来自 3C 自动化 PM 岗位的典型 JD）。
+1. **需求**：每一章都要能对上 [`project/requirements.md`](project/requirements.md) 里的一条能力要求（硬件线的多数来自典型的项目经理岗位要求）。
 2. **设计**：结构和约定的改动先在 [`project/decisions.md`](project/decisions.md) 记一行。
 3. **编写**：从 `main` 拉分支（`content/xxx`、`fix/xxx`、`ci/xxx`、`docs/xxx`），一个 PR 一个主题。
 4. **检查**：CI 必须全绿：脱敏审计、卡组和题库、断链、翻译、新旧两个网站的构建、构建结果检查和测试，再在三种真的浏览器里跑一遍。

@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/yield-stuck-at-92.md
-source_sha: c2d8d060d76a
+source_sha: 8d4a7037c038
 ---
 
 # Yield stuck at 92%
@@ -10,6 +10,8 @@ source_sha: c2d8d060d76a
 ## Situation
 
 A line that assembles and inspects watch back covers was in its second week of ramp-up. For 5 days in a row, yield stayed at about 92%. The target was 98.5%. The customer asked about it at every morning meeting. The team had spent a week adjusting parameters. Sometimes yield got a little better, sometimes worse. People started to blame each other: the equipment team said the incoming material was bad, and the quality team said the equipment was not stable.
+
+(The situation and the numbers are rewritten or fictional.)
 
 ## Decision
 

@@ -2,11 +2,11 @@
 
 手册分三块：**共享内核**（`docs/core/`）、**硬件线**（`docs/hardware/`）、**软件线**（`docs/software/`）。两条线各有自己的需求来源；共享内核的页面被两条线的需求共同引用，不单独立需求。每条需求必须有页面覆盖。新增页面时在「覆盖页面」里登记路径（相对 `docs/`）；状态：✅ 已写、🟡 骨架/待充实、⬜ 未开始。
 
-## 硬件线（来源：岗位 JD）
+## 硬件线（来源：岗位要求）
 
-需求来源：3C 自动化设备商「PM（3C 设备）」岗位的典型 JD（2026-12，脱敏）。每条岗位要求或工作内容拆成一条能力需求 R*。2026-12 改版后页面路径已按新目录更新。
+需求来源：一份典型的制造业项目经理岗位要求。每条岗位要求或工作内容拆成一条能力需求 R*。2026-12 改版后页面路径已按新目录更新。
 
-| 编号 | 能力需求（来自 JD） | 覆盖页面 | 自测卡组 | 状态 |
+| 编号 | 能力需求（来自岗位要求） | 覆盖页面 | 自测卡组 | 状态 |
 |---|---|---|---|---|
 | R1 | 自动化产线 NPI 全流程，独立负责新项目从导入到量产落地：设备架线、调试、验证、试产、量产爬坡 | `hardware/tutorial/01-kickoff.md`…`07-closeout.md`；`hardware/explanation/npi-phases.md`；`core/explanation/stage-gates.md`；`hardware/how-to/run-buyoff-test.md`；`hardware/reference/checklists/buyoff.md`、`mp-readiness.md`；`hardware/reference/machine-safety.md`；`hardware/reference/templates/qa-list.md`、`compliance-matrix.md`、`buyoff-report.md`；`hardware/how-to/compile-ppap.md`；`hardware/heron/`（一个虚构项目的整套文件） | `npi.tsv` | ✅ |
 | R2 | 制定项目进度计划、管控节点、协调内外部资源，跟进落地与复盘 | `core/how-to/build-schedule.md`、`change-control.md`、`take-over-project.md`、`scope-statement.md`、`get-others-to-deliver.md`；`core/reference/decision-rights.md`；`core/reference/templates/schedule.md`、`weekly-report.md`、`change-request.md`；`hardware/tutorial/07-closeout.md`；`hardware/cases/ecn-mid-build.md` | `pm.tsv` | ✅ |
@@ -21,9 +21,9 @@
 | R11 | 产线操作培训、人员培训、沉淀项目经验 | `core/how-to/team-and-training.md`；`core/reference/templates/skill-matrix.md`；`hardware/tutorial/07-closeout.md`；`hardware/cases/` | `pm.tsv` | ✅ |
 | R12 | 小型团队统筹：日常管理、任务分配、进度复盘 | `core/how-to/team-and-training.md`；`core/reference/templates/skill-matrix.md`、`weekly-report.md`；`core/explanation/humans-and-agents.md` | `pm.tsv` | ✅ |
 | R13 | 工程报表：进度计划、工程报表、FACA 报告熟练制作 | `core/reference/templates/`（全部）；`hardware/reference/templates/build-daily-report.md`；`hardware/reference/metrics.md`、`worked-examples.md` | `npi.tsv` | ✅ |
-| R18 | （来源：海外外派 NPI / 转产 PM 岗位 JD）产线转移（转产）与海外现场交付：基线冻结、拆机运输清关、复机对比验证、客户再认证、驻场与撤场移交 | `hardware/how-to/line-transfer.md`、`overseas-site-delivery.md`、`plan-spare-parts.md`；`hardware/reference/checklists/line-transfer.md`；`hardware/reference/templates/transfer-schedule.md`、`site-daily-report.md`；`hardware/cases/yield-drop-after-transfer.md`、`handover-after-site-exit.md`、`used-machine-import.md`；`hardware/tutorial/04-install-sat.md` | `npi.tsv` `pm.tsv` | ✅ |
+| R18 | （来源：另一份岗位要求）产线转移（转产）与海外现场交付：基线冻结、拆机运输清关、复机对比验证、客户再认证、驻场与撤场移交 | `hardware/how-to/line-transfer.md`、`overseas-site-delivery.md`、`plan-spare-parts.md`；`hardware/reference/checklists/line-transfer.md`；`hardware/reference/templates/transfer-schedule.md`、`site-daily-report.md`；`hardware/cases/yield-drop-after-transfer.md`、`handover-after-site-exit.md`、`used-machine-import.md`；`hardware/tutorial/04-install-sat.md` | `npi.tsv` `pm.tsv` | ✅ |
 | R19 | （来源：维护者 2026-12-26 定的九章目录，第 4 章「持续交付」）交付与回款：从客户预测、备料、谈价、排产、排交付计划到签收、开票、收款，认出灰色地带 | `hardware/how-to/forecast-to-payment.md`、`plan-materials.md`、`price-review.md`、`plan-production.md`、`delivery-plan.md`、`receipt-to-payment.md`、`grey-areas.md` | （无） | ✅ |
-| R20 | （来源：商务 PM 岗位的常见要求，脱敏归纳）商务项目管理：做客户和公司之间的那一个口，谈报价、降价、交期、客诉，从报价管到回款；协议、停产、季度评审三个场景还没写 | `hardware/how-to/business-pm.md`；`english/business-quote.md`、`business-price-down.md`、`business-pull-in.md`、`business-complaint.md`；`hardware/how-to/price-down-brief.md`、`price-review.md`、`forecast-to-payment.md` | `english.tsv` | 🟡 |
+| R20 | （来源：商务 PM 岗位的常见要求，归纳而成）商务项目管理：做客户和公司之间的那一个口，谈报价、降价、交期、客诉，从报价管到回款；协议、停产、季度评审三个场景还没写 | `hardware/how-to/business-pm.md`；`english/business-quote.md`、`business-price-down.md`、`business-pull-in.md`、`business-complaint.md`；`hardware/how-to/price-down-brief.md`、`price-review.md`、`forecast-to-payment.md` | `english.tsv` | 🟡 |
 
 ## 软件线（来源：维护者用 AI 代理做软件产品的实践，脱敏）
 
@@ -46,7 +46,7 @@
 
 | 编号 | 需求 | 覆盖 | 状态 |
 |---|---|---|---|
-| R14 | 题库开源化：把维护者的 50 题题库搬进仓库，个人信息改写为通用题，继续扩充 | `questions/`（其中 49 道来自原题，其余是新出的；总题数不写在这里，`python scripts/qb/build.py` 会数；网站首页的数不含软件题）；练习「面试怎么答」；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
+| R14 | 题库开源化：把原有的 50 题题库搬进仓库，全部写成通用题，继续扩充 | `questions/`（其中 49 道来自原题，其余是新出的；总题数不写在这里，`python scripts/qb/build.py` 会数；网站首页的数不含软件题）；练习「面试怎么答」；参考「质量工具速查」「SMT 与测试站速查」「物料与变更管理速查」「行业标准速查」；扩展「AI 服务器」 | ✅ |
 | R15 | 用户在线做题，免费、免注册 | 练习「在线做题与复习」：按维度/难度/题型筛选、随机 10 题、错题本、即时解析和面试官追问、回链到手册章节、每个主题最近一次答对几题（六个主题，不含软件题） | ✅ |
 | R16 | 不装软件也能间隔复习 | 「今日复习」：题库 + 自测卡用 FSRS 排程，每天新卡数可调，连续学习天数，记录导出导入；练习「入职前 4 周每日练习」 | ✅ |
 | R17 | 题目质量可追踪 | 每题带「待校验 / AI 已核对 / 已校验」状态；issue 模板「题目勘误 / 出题」 | ✅ 新增的题先标「待校验」，没写过它的 AI 独立核对后标「AI 已核对」，从业者或维护者看过才标「已校验」。q001–q118 原来标「已校验」，其实只有 AI 核对过，2026-12-26 改成「AI 已核对」；现在没有一道题是「已校验」，**还没有从业者看过**；现在是哪种看每道题的 `status` |

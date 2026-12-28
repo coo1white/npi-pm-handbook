@@ -1,6 +1,6 @@
 ---
 source: index.md
-source_sha: 5b78fa81dcd4
+source_sha: c24794151b57
 ---
 
 # Yokoten (English)

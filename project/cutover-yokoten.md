@@ -66,4 +66,4 @@ yokoten.app 原来是 yokoten 项目（已归档）的落地页，跑在 Cloudfl
 
 - **npi-pm-handbook 改成 loopbook**：网页和 git 地址 GitHub 会自动跳；yokoten.app 不受影响。但旧的 `coo1white.github.io/npi-pm-handbook/` 地址不会再跳（GitHub 文档写明项目网址是唯一不跳的）。要保住它，得另建一个叫 npi-pm-handbook 的小仓库只放跳转页。
 - **yokoten-labs/yokoten 改名**：仓库已归档，要先取消归档；对手册没有任何帮助。
-- **yokoten-labs 组织改名**：组织下还有在用的 carrysheet 和 motta，它们的链接和 CI 都会受影响；旧组织名释放后可能被别人注册，那时旧链接就断了。不建议。
+- **yokoten-labs 组织改名**：组织下还有别的在用的仓库，它们的链接和 CI 都会受影响；旧组织名释放后可能被别人注册，那时旧链接就断了。不建议。
