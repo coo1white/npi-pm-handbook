@@ -26,7 +26,7 @@ Falcon 线（虚构项目）在试产。问题清单（MIL, Master Issue List）
 |---|---|---|
 | 说现象和数据 | *The feeder at station 1 jams about three times an hour. UPH is down to 520.* | 客户 |
 | 定严重度 | *We rate this as a B item. Do you agree?* | 客户 |
-| 报负责人和日期 | *Li from our equipment team owns it. It's due on Thursday.* | 客户 |
+| 报负责人和日期 | *Leo from our equipment team owns it. It's due on Thursday.* | 客户 |
 | 没人认领时 | ⭐ *Who can own this one? I need one name and one date.* | 团队 |
 
 ### 3. 逾期：原因、新日期、要什么支持
@@ -63,9 +63,9 @@ Falcon 线（虚构项目）在试产。问题清单（MIL, Master Issue List）
 
 | 想表达 | 英文 |
 |---|---|
-| 换个时间单独谈，马上约好 | *That's a good point, but it needs more time. Let's take it offline. I'll set up a call with you and Li at 2 pm today.* |
+| 换个时间单独谈，马上约好 | *That's a good point, but it needs more time. Let's take it offline. I'll set up a call with you and Leo at 2 pm today.* |
 | 回到清单 | *Back to the list. The next item is MIL-041.* |
-| 复述：谁、做什么、什么时候 | *To recap: Li will fix the feeder by Thursday. The counter goes live tomorrow. You'll confirm the night shift by noon.* |
+| 复述：谁、做什么、什么时候 | *To recap: Leo will fix the feeder by Thursday. The counter goes live tomorrow. You'll confirm the night shift by noon.* |
 | 查漏、会后 | *Did I miss anything? I'll send the updated list within 10 minutes.* |
 
 ## 示范对话
@@ -76,11 +76,11 @@ Falcon 线（虚构项目）在试产。问题清单（MIL, Master Issue List）
 
 > **PM:** **Let's get started. We have 21 open items, up from 18 last time. Two are late. We'll cover new items and late items. We have nothing to close today.**
 >
-> **PM:** **First, a new one. The feeder at station 1 jams about three times an hour, and UPH is down to 520. It's a B item. Li from our equipment team owns it, and it's due on Thursday.**
+> **PM:** **First, a new one. The feeder at station 1 jams about three times an hour, and UPH is down to 520. It's a B item. Leo from our equipment team owns it, and it's due on Thursday.**
 >
 > **Customer:** Maybe it's the tray. Actually, I have some questions about the whole tray design.
 >
-> **PM:** **That's a good point, but it needs more time. Let's take it offline. I'll set up a call with you and Li at 2 pm today. Back to the list. Next is MIL-041, the torque failures at station 2. This one is late. It was due on August 21.**
+> **PM:** **That's a good point, but it needs more time. Let's take it offline. I'll set up a call with you and Leo at 2 pm today. Back to the list. Next is MIL-041, the torque failures at station 2. This one is late. It was due on August 21.**
 >
 > **Customer:** What happened?
 >
@@ -92,7 +92,7 @@ Falcon 线（虚构项目）在试产。问题清单（MIL, Master Issue List）
 >
 > **Customer:** OK, I'll check.
 >
-> **PM:** **Thanks. To recap: Li will fix the feeder by Thursday. The counter goes live tomorrow. You'll confirm the night shift by noon. Did I miss anything?**
+> **PM:** **Thanks. To recap: Leo will fix the feeder by Thursday. The counter goes live tomorrow. You'll confirm the night shift by noon. Did I miss anything?**
 
 ### 周五，8 月 28 日：申请关闭，客户不同意
 
