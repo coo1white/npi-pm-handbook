@@ -60,7 +60,7 @@ Yokoten 是写给硬件制造**项目经理**的开源手册。它按一个项�
 ```bash
 pip install -r requirements.txt
 cd web && npm ci
-npm run dev                  # 边改边看
+npm run dev                  # 开发者模式：打开 http://localhost:4321/，改了自己刷新
 npm run build && npm run check   # 和 CI 一样：做出 web/dist/，再跑全部检查
 cd .. && python scripts/audit.py # 提交前跑一次脱敏审计
 ```

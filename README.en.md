@@ -66,7 +66,7 @@ You need Node 22.23.4 or later and Python 3.12 or later.
 ```bash
 pip install -r requirements.txt
 cd web && npm ci
-npm run dev                            # preview while you edit; the English site is under /en/
+npm run dev                            # developer mode: opens http://localhost:4321/, reloads as you edit
 npm run build && npm run check         # what CI runs
 ```
 

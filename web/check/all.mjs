@@ -15,6 +15,8 @@ const jobs = [
   run('像读者一样点', 'node', ['--test', 'check/reader.test.mjs']),
   run('问答框和搜索怎么比词', 'node', ['--test', 'check/words.test.mjs']),
   run('窄手机上九章的图不出屏幕', 'node', ['--test', 'check/narrow.test.mjs']),
+  run('正式版里没有开发者模式', 'node', ['--test', 'check/release.test.mjs']),
+  run('开发者模式打得开，只在本机', 'node', ['--test', 'check/dev.test.mjs']),
   run('打开时下载什么、搜索第一条、长图和甘特图', 'node', ['--test', 'check/first-load.test.mjs']),
   run('每一页一秒内打开', 'node', ['--test', 'check/speed.test.mjs']),
   // 这份测试在 tests/quiz/，那里不一定装过 jsdom；告诉它用 web/node_modules 里的这一份

@@ -72,7 +72,7 @@ export function checkSystemCss(css, where, all = css) {
       if (!isValue && !isFace && (/#[0-9a-f]{3,8}\b|\b(rgb|hsl|hwb|lab|lch|oklch|oklab|color)a?\(/i.test(bare) || (/^(background|color|border|outline|fill|stroke|box-shadow|text-decoration|caret|accent)/.test(k) && /\b(white|black|red|blue|green|gr[ae]y|yellow|orange|purple|pink|brown)\b/i.test(bare)))) fail('colour by name', say);
       if (!isValue) for (const [, n] of v.matchAll(/(?<![\w.-])(\d*\.?\d+)px/g)) if (![0, 1, 2].includes(+n)) fail('size by name', say);
       for (const [, n, rest] of v.matchAll(/var\(--([\w-]+)\s*([,)])/g)) if (!names.has(n) && rest !== ',' && !FROM_PAGE.includes(n)) fail('every name is defined', `--${n}`);
-      if (isFace || k.startsWith('--')) { if (isFace && k === 'src' && !/^url\("?\/fonts\/ibm-plex-(sans|mono)-[456]00\.woff2"?\)( format\("?woff2"?\))?$/.test(v)) fail('our two fonts only', say); continue; }
+      if (isFace || k.startsWith('--')) { if (isFace && k === 'src' && !/^url\("?\/fonts\/ibm-plex-(sans|mono)-[456]00\.woff2"?\)( ?format\("?woff2"?\))?$/.test(v)) fail('our two fonts only', say); continue; }
       if (k === 'font-size' && !/^(var\(--size-[\w-]+\)|min\(var\(--size-display\),\s*12vw\)|inherit|0)$/.test(v)) fail('type by name', say);
       if (k === 'font-weight' && !/^(var\(--weight-[\w-]+\)|inherit)$/.test(v)) fail('type by name', say);
       if (k === 'font' && !/^(inherit|400 var\(--size-[\w-]+\)\/var\(--leading-[\w-]+\) var\(--font-[\w-]+\))$/.test(v)) fail('type by name', say);

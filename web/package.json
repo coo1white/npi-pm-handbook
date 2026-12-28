@@ -10,7 +10,7 @@
     "speech": "node speech/get.mjs",
     "build": "npm run read && npm run speech && npm run tokens && astro build && pagefind --site dist",
     "check": "node check/all.mjs",
-    "dev": "npm run read && npm run speech && npm run tokens && astro dev"
+    "dev": "node dev/start.mjs"
   },
   "dependencies": {
     "astro": "7.5.3",
