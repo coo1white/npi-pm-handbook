@@ -119,15 +119,15 @@ The sheet `Plan` in the downloaded file uses these 8 formulas. They are written 
 
 A fictional project: 2,400 desk lamps have to ship on April 12, 2027. Only weekends are excluded. If the predecessor check is empty everywhere, nothing is wrong. The data date is 2027-03-04.
 
-**How to read it**: the lampshades were due on March 2 and are now expected on March 4, so their variance is 2. Every critical task behind them moves by the same 2 days, down to packing. The buffer had 5 days and has 3 left, so the ship date still holds: variance 0. The new LED driver has 2 days of float, so it is not the first thing to worry about.
+**How to read it**: the lamp bases were due on March 2 and are now expected on March 4, so their variance is 2. Every critical task behind them moves by the same 2 days, down to packing. The buffer had 5 days and has 3 left, so the ship date still holds: variance 0. The new LED driver has 2 days of float, so it is not the first thing to worry about.
 
 | ID | Phase | Task | Owner | Predecessors | Duration | Earliest start | Earliest finish | Latest finish | Float | Baseline date | Forecast date | Actual date | Variance | Status | Predecessor check |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A | Parts | Lampshades, 2,400 units | Mei, Purchasing | | 9 | 0 | 9 | 9 | 0 | 2027-03-02 | 2027-03-04 | | 2 | Critical | |
+| A | Parts | Lamp bases, 2,400 units | Mei, Purchasing | | 9 | 0 | 9 | 9 | 0 | 2027-03-02 | 2027-03-04 | | 2 | Critical | |
 | B | Parts | Find the cause of the flicker | Ana, Quality | | 5 | 0 | 5 | 7 | 2 | 2027-02-26 | 2027-02-26 | 2027-02-26 | 0 | Done | |
 | C | Parts | New LED driver after the flicker issue | Leo, Engineering | B | 8 | 5 | 13 | 15 | 2 | 2027-03-10 | 2027-03-10 | | 0 | Has float | |
-| D | Parts | Incoming inspection of the lampshades | Ana, Quality | A | 3 | 9 | 12 | 12 | 0 | 2027-03-05 | 2027-03-09 | | 2 | Critical | |
-| E | Parts | Paint and cure the lampshades | Dan, Production | D | 3 | 12 | 15 | 15 | 0 | 2027-03-10 | 2027-03-12 | | 2 | Critical | |
+| D | Parts | Incoming inspection of the lamp bases | Ana, Quality | A | 3 | 9 | 12 | 12 | 0 | 2027-03-05 | 2027-03-09 | | 2 | Critical | |
+| E | Parts | Paint and cure the lamp bases | Dan, Production | D | 3 | 12 | 15 | 15 | 0 | 2027-03-10 | 2027-03-12 | | 2 | Critical | |
 | F | Pilot build | Pilot build, 50 units | Dan, Production | C,E | 3 | 15 | 18 | 18 | 0 | 2027-03-15 | 2027-03-17 | | 2 | Critical | |
 | G | Pilot build | Drop test and burn-in | Ana, Quality | F | 4 | 18 | 22 | 22 | 0 | 2027-03-19 | 2027-03-23 | | 2 | Critical | |
 | H | Pilot build | Customer approves the golden sample | Robin, Customer | G | 1 | 22 | 23 | 23 | 0 | 2027-03-22 | 2027-03-24 | | 2 | Critical | |
@@ -146,7 +146,7 @@ A fictional project: 2,400 desk lamps have to ship on April 12, 2027. Only weeke
 4. When you use up buffer, change the duration of the buffer row to **the days that are left**.
 5. Look at the variance and the float in the row with the fixed date.
 
-**Try it once**: the lampshades come another 5 working days later. Change the duration of A from 9 to 14, and of K from 3 to 0 (the buffer is used up). The ship row (L) should now show: float −2, forecast date 2027-04-14, variance 2, status "Late".
+**Try it once**: the lamp bases come another 5 working days later. Change the duration of A from 9 to 14, and of K from 3 to 0 (the buffer is used up). The ship row (L) should now show: float −2, forecast date 2027-04-14, variance 2, status "Late".
 
 The status column is only for the team, to follow single tasks. The green, yellow or red you report to the customer is based on the milestones and the buffer. For how to choose, see [Weekly report template](weekly-report.md).
 

@@ -1,4 +1,4 @@
-"""首页四张模板卡片上的数，从 Excel 模板的例子里读出来，不手抄。
+"""首页第一屏的台账和四张模板卡片，都从 Excel 的例子里读出来，不手抄。
 
     python scripts/home_files.py                    打印 JSON
     python scripts/home_files.py --write FILE       写进文件
@@ -150,8 +150,46 @@ def read_line(lang):
     return {"rows": rows}
 
 
+TRACKER_ROWS = 4  # 第一屏看得到的行数，最后一行渐隐
+WEEK = 7
+
+
+def read_tracker(lang):
+    """近期待办：逾期的、7 天内到期的、没写日期的，和台账网页的算法一样"""
+    book = open_book("project-book-example", lang)
+    today = date(2027, 3, 4)
+    tables = []
+    for sheet in book[1:7]:
+        names = [str(cell.value).split("\n")[0] for cell in sheet[1]]
+
+        def find(name, names=names):
+            return next((i for i, text in enumerate(names) if text == name or text.endswith(" " + name)), None)
+
+        tables.append((sheet.title, find, [row for row in sheet.iter_rows(min_row=2, values_only=True) if row[2]]))
+    people = {}
+    _, find, rows = tables[4]
+    for row in rows:
+        department = str(row[find("Department")])
+        people[row[find("Name")]] = department.split(" ")[0] if lang == "zh" else department
+    areas, todo = [], []
+    for title, find, rows in [tables[0], tables[1], tables[2], tables[3], tables[5]]:
+        opened = 0
+        for row in rows:
+            state = row[find("Status")] if find("Status") is not None else row[find("Decision")]
+            is_open = not re.search(r"(Closed|Approved|Rejected)$", str(state))
+            opened += is_open
+            due = as_date(row[find("Due date")])
+            if find("Next step") is not None and is_open and not str(state).endswith("In force") and (due is None or (due - today).days <= WEEK):
+                who = row[find("Who to ask")] or row[find("Owner")]
+                todo.append({"id": row[0], "item": row[2], "next": row[find("Next step")], "who": who, "dept": people[who], "due": day(due), "days": (due - today).days})
+        areas.append([title.split(" ")[0] if lang == "zh" else title, opened])
+    todo.sort(key=lambda item: item["due"])
+    return {"today": day(today), "needs_action": len(todo), "overdue": sum(item["days"] < 0 for item in todo),
+            "areas": areas, "rows": todo[:TRACKER_ROWS], "ids": [item["id"] for item in todo]}
+
+
 def read_all():
-    return {lang: {"plan": read_plan(lang), "mil": read_issues(lang), "fat": read_checks(lang), "line": read_line(lang)}
+    return {lang: {"tracker": read_tracker(lang), "plan": read_plan(lang), "mil": read_issues(lang), "fat": read_checks(lang), "line": read_line(lang)}
             for lang in ("en", "zh")}
 
 

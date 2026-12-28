@@ -1,0 +1,2 @@
+/* 首页第一屏的照片。放在样式里，手机上不下载。出处和许可见 static/pictures/README.md */
+@media screen and (min-width:768px){.home-first{background-image:url("/pictures/rail.webp")}}

@@ -1,0 +1,18 @@
+---
+// 每一页 <head> 里的字：标题、说明、两种语言的网址、分享卡片。旧版面（layouts/Base.astro）和新版面（layouts/SystemBase.astro）共用
+import { NAME, SITE } from '../lib/site'; import type { Lang } from '../lib/data';
+const { lang, title, desc, path, alt, home, hide, md } = Astro.props as { lang: Lang; title: string; desc: string; path: string; alt?: string; home?: boolean; hide?: boolean; md?: string };
+const other = lang === 'zh' ? 'en' : 'zh', zhUrl = lang === 'zh' ? path : alt, enUrl = lang === 'en' ? path : alt;
+// 浏览器标签和搜索结果里带网站名，分享卡片里不带
+const name = NAME, LOCALE = { zh: 'zh_CN', en: 'en_US' };
+---
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{home ? title : `${title} - ${name}`}</title>
+<meta name="description" content={desc} />
+{hide && <meta name="robots" content="noindex" />}
+{md && <link rel="alternate" type="text/markdown" href={md} />}
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Page list for AI agents" />
+{path && <Fragment><link rel="canonical" href={SITE + path} />
+{zhUrl && enUrl && <Fragment><link rel="alternate" hreflang="zh" href={SITE + zhUrl} /><link rel="alternate" hreflang="en" href={SITE + enUrl} /><link rel="alternate" hreflang="x-default" href={SITE + enUrl} /></Fragment>}
+<meta property="og:site_name" content={name} /><meta property="og:type" content={home ? 'website' : 'article'} /><meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:url" content={SITE + path} />
+<meta property="og:locale" content={LOCALE[lang]} />{alt && <meta property="og:locale:alternate" content={LOCALE[other]} />}<meta name="twitter:card" content="summary" /></Fragment>}
