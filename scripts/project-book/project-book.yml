@@ -1,18 +1,20 @@
-# 一个项目一本账 / One project, one book
+# 项目台账 / Project tracker (the files are still called project-book)
 # The only source. Excel, CSV, Markdown and the web page are all made from this file.
 #
-# Permanent IDs: a table, column, list value or figure keeps its ID for good. The ID is the English
-# name in lower case with underscores, so every form shows it: "单价 Unit price" is unit_price.
-# To change a Chinese name, change zh. Never change en or id; add a new one and mark the old one retired.
+# Permanent IDs: a table, column, list value or figure keeps its ID and its en for good. The ID is en in
+# lower case with underscores: "单价 Unit price" is unit_price.
+# show: the English name people see, where it is not en any more. Money is shown as Costs, its ID stays money.
+# was:  Chinese names of earlier versions. Files saved with them, or with en, still open.
+# To change a name, change zh or show, and add the old zh to was. Never change en or an ID.
 # term: the ID of the word in the handbook's terms/ folder.
 version: 1
-title: {zh: 一个项目一本账, en: One project one book}
+title: {zh: 项目台账, en: Project tracker}
 rule:
-  zh: 一个数字、一个日期只写在一处，别处写它的编号。一处改了，在「变更」写一行，把五栏都查一遍。
-  en: "Write each number and each date in one place; elsewhere give its ID. When one changes, add a line under Changes and check all five parts."
+  zh: 每个数字、每个日期只写在一处，别处写它的编号。一处改了，在「变更」加一行，再把五类都查一遍。
+  en: "Write each number and each date in one place; elsewhere give its ID. When one changes, add a line under Changes and check all five areas."
 warning:
-  zh: 这本账里有成本和利润，只在公司内部用。公司和客户的资料只放公司自己的系统。
-  en: This book holds costs and margins, so keep it inside the company. Company and customer data belongs in the company's own systems only.
+  zh: 台账里有成本和利润，只在公司内部用。公司和客户的资料只放公司自己的系统。
+  en: The tracker holds costs and margins, so keep it inside your company. Store company and customer data only in your company’s own systems.
 rows: 200
 
 lists:
@@ -32,54 +34,70 @@ lists:
     us: {en: Us, zh: 我方}
     customer: {en: Customer, zh: 客户}
     supplier: {en: Supplier, zh: 供应商}
-    not_agreed: {en: Not agreed, zh: 还没说定}
+    not_agreed: {en: Not agreed, show: TBD, zh: 待确认, was: [还没说定]}
   written:
     "yes": {en: "Yes", zh: 有}
     "no": {en: "No", zh: 没有}
   decision:
     pending: {en: Pending, zh: 待定}
-    approved: {en: Approved, zh: 同意}
-    rejected: {en: Rejected, zh: 不同意}
+    approved: {en: Approved, zh: 批准, was: [同意]}
+    rejected: {en: Rejected, zh: 不批准, was: [不同意]}
     on_hold: {en: On hold, zh: 暂缓}
   people_type:
     our_company: {en: Our company, zh: 我方}
     customer: {en: Customer, zh: 客户}
     supplier: {en: Supplier, zh: 供应商}
+  department:  # other names are allowed. The colors of the web page stand in view.js
+    production: {en: Production, zh: 生产}
+    quality: {en: Quality, zh: 品质}
+    engineering: {en: Engineering, zh: 工程}
+    pm: {en: PM}
+    purchasing: {en: Purchasing, zh: 采购}
+    planning: {en: Planning, zh: 计划}
+    logistics: {en: Logistics, zh: 物流}
+    finance: {en: Finance, zh: 财务}
+    legal: {en: Legal, zh: 法务}
+    customer_service: {en: Customer service, zh: 客服}
+    management: {en: Management, zh: 管理层}
+    customer: {en: Customer, zh: 客户}
+    supplier: {en: Supplier, zh: 供应商}
   # For each type: due = what "Due date" means, who = who gives you the content, page = where the handbook explains it
   money_type:
-    quotation: {en: Quotation, zh: 报价, note: {zh: 现在有效的单价，不含税。数量写报价时说定的每月台数；预测变了先不改，重新报价以后才改, en: "The price in force, without tax. Quantity is the monthly volume behind the price. Don't change it when the forecast moves, only after a new quotation"}, due: {zh: 报价有效到哪天，或哪天再审价, en: Valid until, or the next price review}, who: {zh: 商务 PM，领导批, en: "Business PM, approved by management"}, page: hardware/how-to/quote-and-handover.md}
+    quotation: {en: Quotation, zh: 报价, note: {zh: 现在有效的单价，不含税。数量写报价时约定的每月台数；预测变了先不改，重新报价以后才改, en: "The price in force, without tax. Quantity is the monthly volume behind the price. Don't change it when the forecast moves, only after a new quotation"}, due: {zh: 报价有效到哪天，或哪天再审价, en: Valid until, or the next price review}, who: {zh: 商务 PM，管理层批准, en: "Business PM, approved by management"}, page: hardware/how-to/quote-and-handover.md}
     cost: {en: Cost, zh: 成本, note: {zh: 每台现在的成本，不含税。数量和报价那行一样, en: "Today's cost per unit, without tax. Same quantity as the quotation line"}, due: {zh: 财务哪天更新, en: The day finance updates it}, who: {zh: 财务, en: Finance}, page: hardware/how-to/cost-down.md}
-    price_reduction: {en: Price reduction, zh: 降价, note: {zh: 客户要的新单价，不含税。领导批准、客户书面同意，到生效那天再改报价那行，这行关闭, en: "The new price the customer wants, without tax. After approval and the customer's written yes, change the quotation line on the day it starts, and close this one"}, due: {zh: 答应客户哪天答复, en: The day you promised an answer}, who: {zh: 商务 PM, en: Business PM}, page: hardware/how-to/price-down-brief.md}
+    price_reduction: {en: Price reduction, zh: 降价, note: {zh: 客户要求的新单价，不含税。管理层批准、客户书面确认后，到生效那天再改报价那行，这行关闭, en: "The new price the customer wants, without tax. Once management and the customer have approved it in writing, change the quotation line on the day it starts, and close this one"}, due: {zh: 答应客户的答复日期, en: The day you promised an answer}, who: {zh: 商务 PM, en: Business PM}, page: hardware/how-to/price-down-brief.md}
     one_time_cost: {en: One-time cost, zh: 一次性费用, term: non_recurring_engineering, note: {zh: 模具、治具、测试程序这类只付一次的, en: "Tooling, fixtures, test programs: paid once"}, due: {zh: 哪天付, en: Payment day}, who: {zh: 工程, en: Engineering}, page: hardware/how-to/quote-and-handover.md}
-    extra_cost: {en: Extra cost, zh: 额外费用, term: premium_freight, note: {zh: 加急运费、加班、返工这类报价里没有的, en: "Express freight, overtime, rework: anything not in the quotation"}, due: {zh: 哪天说定谁出, en: The day it is agreed who pays}, who: {zh: 花钱的那个部门，领导批, en: "The team that spends it, approved by management"}, page: hardware/how-to/business-pm.md}
-    invoice: {en: Invoice, zh: 发票, term: invoice, note: {zh: 开出去、钱还没到的，写客户要付的数。到账才关闭。先收到一部分，就拆成两行。冲减写负数, en: "Sent, not yet paid: the amount the customer has to pay. Close it when the money arrives. Part paid? Make it two lines. A credit note is a negative quantity"}, due: {zh: 下一次去问的日子。到期日写在「付款到期日」，不改, en: The next day you ask. The due day itself goes under Payment due and never changes}, who: {zh: 财务, en: Finance}, page: hardware/how-to/receipt-to-payment.md}
-    excess_and_obsolete: {en: Excess and obsolete, zh: 多余料和呆滞料, term: excess_and_obsolete, note: {zh: 用不上的料，写数量和单价, en: "Parts you can't use, with quantity and unit price"}, due: {zh: 哪天和客户谈定, en: The day to settle it with the customer}, who: {zh: 物控、采购, en: "Material control, purchasing"}, page: hardware/how-to/plan-materials.md}
+    extra_cost: {en: Extra cost, zh: 额外费用, term: premium_freight, note: {zh: 加急运费、加班、返工这类报价里没有的, en: "Expedited freight, overtime, rework: anything not in the quotation"}, due: {zh: 哪天确认费用由谁承担, en: The day to settle who pays}, who: {zh: 花钱的部门，管理层批准, en: "The team that spends it, approved by management"}, page: hardware/how-to/business-pm.md}
+    invoice: {en: Invoice, zh: 发票, term: invoice, note: {zh: 已开票、还没到账的，写客户要付的数。到账才关闭。先收到一部分，就拆成两行。贷项通知单写负数, en: "Sent, not yet paid: the amount the customer has to pay. Close it when the money arrives. Part paid? Make it two lines. A credit memo is a negative quantity"}, due: {zh: 下一次跟进的日期。到期日写在「付款到期日」，不改, en: The next day you follow up. The due date of the invoice goes under Payment due and never changes}, who: {zh: 财务, en: Finance}, page: hardware/how-to/receipt-to-payment.md}
+    excess_and_obsolete: {en: Excess and obsolete, zh: 多余料和呆滞料, term: excess_and_obsolete, note: {zh: 用不完的料，写数量和单价, en: "Parts you can't use, with quantity and unit price"}, due: {zh: 哪天和客户谈好, en: The day to settle it with the customer}, who: {zh: 物控、采购, en: "Material control, purchasing"}, page: hardware/how-to/plan-materials.md}
   agreements_type:
     contract_clause: {en: Contract clause, zh: 协议条款, note: {zh: 牵涉到钱、交期、责任的那几条。评审中的新协议，每条和报价不一样的写一行, en: "Clauses about money, dates or liability. For a new agreement under review: one line for each clause that differs from the quotation"}, due: {zh: 评审中的写哪天评审完；签好的选「生效中」，可以空着, en: "Under review: finished by. Signed: set In force, and leave it empty"}, who: {zh: 法务、商务 PM, en: "Legal, business PM"}, page: hardware/how-to/business-pm.md}
-    assumption: {en: Assumption, zh: 报价假设, term: assumption, note: {zh: 报价按什么算的，变了就能重谈, en: "What the price is based on. If it changes, you can talk again"}, due: {zh: 哪天再核对, en: Next check}, who: {zh: 商务 PM, en: Business PM}, page: hardware/how-to/quote-and-handover.md}
+    assumption: {en: Assumption, zh: 报价假设, term: assumption, note: {zh: 报价按什么前提算的，变了就能重新谈价, en: "What the price is based on. If it changes, you can reopen the price"}, due: {zh: 哪天再核对, en: Next check}, who: {zh: 商务 PM, en: Business PM}, page: hardware/how-to/quote-and-handover.md}
     exclusion: {en: Exclusion, zh: 不含项, term: exclusion, note: {zh: 报价里不包含什么, en: What the price does not include}, due: {zh: 哪天再核对, en: Next check}, who: {zh: 商务 PM, en: Business PM}, page: hardware/how-to/quote-and-handover.md}
     material_authorization: {en: Material authorization, zh: 备料授权, term: material_authorization, note: {zh: 客户书面同意先买的料，写料号和数量, en: "Material the customer agreed in writing that you may buy early: part number and quantity"}, due: {zh: 哪天要续签, en: Renew by}, who: {zh: 采购、物控, en: "Purchasing, material control"}, page: hardware/how-to/plan-materials.md}
-    spoken_change: {en: Spoken change, zh: 口头改的, note: {zh: 电话里、会上改的。拿到书面的，把「书面」改成有, en: "Changed in a call or a meeting. When you have it in writing, set Written to Yes"}, due: {zh: 哪天前要到书面的, en: In writing by}, who: {zh: 商务 PM, en: Business PM}, page: core/how-to/change-control.md}
+    spoken_change: {en: Spoken change, show: Verbal change, zh: 口头变更, was: [口头改的], note: {zh: 电话里、会上改的。拿到书面确认后，把「书面」改成有, en: "Changed in a call or a meeting. When you have it in writing, set Written to Yes"}, due: {zh: 哪天前要拿到书面确认, en: In writing by}, who: {zh: 商务 PM, en: Business PM}, page: core/how-to/change-control.md}
   delivery_type:
-    forecast: {en: Forecast, zh: 预测, term: forecast, note: {zh: 一个月一行，写整月的数，已经下的订单也算在里面。数量变了，改数字，再写一行变更；还没书面的，状态选「等答复」, en: "One line a month, for the whole month, orders included. When the number moves, change it and add a change line. Not in writing yet? Status is Waiting"}, due: {zh: 哪天客户给新预测, en: The day of the next forecast}, who: {zh: 客户的计划，我方计划, en: "The customer's planner, our planning"}, page: hardware/how-to/forecast-to-payment.md}
-    purchase_order: {en: Purchase order, zh: 订单, term: purchase_order, note: {zh: 一个交期一行，分两批就写两行。计划还没确认的，状态选「等答复」, en: "One line for each ship date; two lots are two lines. Status is Waiting until planning confirms"}, due: {zh: 我们答应的发货日, en: The ship date we promised}, who: {zh: 计划, en: Planning}, page: hardware/how-to/delivery-plan.md}
+    forecast: {en: Forecast, zh: 预测, term: forecast, note: {zh: 一个月一行，写整月的数，已经下的订单也算在里面。数量变了，改数字，再加一行变更；还没有书面确认的，状态选「等答复」, en: "One line a month, for the whole month, orders included. When the number moves, change it and add a change line. Not in writing yet? Status is Waiting"}, due: {zh: 哪天客户给新预测, en: The day of the next forecast}, who: {zh: 客户的计划，我方计划, en: "The customer's planner, our planning"}, page: hardware/how-to/forecast-to-payment.md}
+    purchase_order: {en: Purchase order, zh: 订单, term: purchase_order, note: {zh: 一个交期一行，分两批就写两行。计划还没确认的，状态选「等答复」, en: "One line for each ship date; two lots are two lines. Status is Waiting until planning confirms"}, due: {zh: 我们答应的出货日期, en: The ship date we promised}, who: {zh: 计划, en: Planning}, page: hardware/how-to/delivery-plan.md}
     last_time_buy: {en: Last time buy, zh: 最后一次购买, term: last_time_buy, note: {zh: 停产前客户最后下的那一单, en: The customer's final order before the product ends}, due: {zh: 最晚下单日, en: Last day to order}, who: {zh: 商务 PM、采购, en: "Business PM, purchasing"}, page: hardware/how-to/business-pm.md}
-    end_of_life: {en: End of life, zh: 停产, term: end_of_life, note: {zh: 数量写停产前还要交多少，不算最后一次购买, en: "Quantity is what is still to be delivered before the end, without the last time buy"}, due: {zh: 最后一次发货, en: Last shipment}, who: {zh: 商务 PM, en: Business PM}, page: hardware/how-to/business-pm.md}
+    end_of_life: {en: End of life, zh: 停产, term: end_of_life, note: {zh: 数量写停产前还要交多少，不算最后一次购买, en: "Quantity is what is still to be delivered before the end, without the last time buy"}, due: {zh: 最后一次出货, en: Last shipment}, who: {zh: 商务 PM, en: Business PM}, page: hardware/how-to/business-pm.md}
   customer_type:
-    request: {en: Request, zh: 诉求, note: {zh: 客户要什么，为什么。降价直接记在「钱」, en: "What they want and why. A price reduction goes straight under Money"}, due: {zh: 答应客户哪天答复, en: The day you promised an answer}, who: {zh: 商务 PM, en: Business PM}, page: hardware/how-to/business-pm.md}
-    complaint: {en: Complaint, zh: 投诉, note: {zh: 只写哪一批、几件、影响。查因和对策在 8D 或 MIL 里，这里写编号, en: "Only the lot, how many and the effect. Cause and actions stay in the 8D or the MIL; write its number here"}, due: {zh: 下一次答复客户, en: Next answer to the customer}, who: {zh: 质量, en: Quality}, page: core/how-to/run-8d.md}
+    request: {en: Request, zh: 诉求, note: {zh: 客户要什么，为什么。降价直接记在「费用」, en: "What they want and why. A price reduction goes straight under Costs"}, due: {zh: 答应客户的答复日期, en: The day you promised an answer}, who: {zh: 商务 PM, en: Business PM}, page: hardware/how-to/business-pm.md}
+    complaint: {en: Complaint, zh: 投诉, note: {zh: 只写哪一批、几件、影响。查因和对策在 8D 或 MIL 里，这里写编号, en: "Only the lot, how many and the effect. Cause and actions stay in the 8D or the MIL; write its number here"}, due: {zh: 下一次答复客户, en: Next answer to the customer}, who: {zh: 品质, en: Quality}, page: core/how-to/run-8d.md}
     satisfaction_score: {en: Satisfaction score, zh: 满意度评分, note: {zh: 客户打的分，一项一行，写明哪个季度。新的分数来了，旧的关闭。要改善的事写成 QBR 行动项, en: "The customer's score, one line for each item, with the quarter. Close the old one when a new score comes. What you will improve goes under QBR action"}, due: {zh: 下一次评分, en: Next score}, who: {zh: 客户给，商务 PM 记, en: "The customer gives it, the business PM writes it down"}, page: hardware/how-to/business-pm.md}
     qbr_action: {en: QBR action, zh: QBR 行动项, note: {zh: 季度评审（QBR）上答应的事, en: What you promised in the quarterly business review (QBR)}, due: {zh: 答应哪天做完, en: The day you promised}, who: {zh: 商务 PM, en: Business PM}, page: hardware/how-to/business-pm.md}
 
 # width: Excel column width. kind: id, text, long, list, person, date, number, price, amount, days
 shared:
-  id: {en: ID, zh: 编号, kind: id, width: 9, required: true, who: {zh: 写这一行的人, en: Whoever adds the line}, note: {zh: 这一行的编号，往下接着编，不改也不重用, en: "The number of the line. Count on, never change or reuse one"}}
-  type: {en: Type, zh: 类别, kind: list, width: 22, zh_more: 10, required: true, who: {zh: 写这一行的人, en: Whoever adds the line}, note: {zh: 从下拉里选, en: Pick from the list}}
-  item: {en: Item, zh: 内容, kind: long, width: 44, required: true, who: {zh: 写这一行的人, en: Whoever adds the line}, note: {zh: 一句话说清是什么事；要跟的，写上下一步, en: "What it is, in one sentence; if it is open, also the next step"}}
-  owner: {en: Owner, zh: 负责人, term: directly_responsible_individual, kind: person, width: 12, who: {zh: 商务 PM, en: Business PM}, note: {zh: 一个人，名字先写进「人」, en: "One person, listed under People first"}}
-  due_date: {en: Due date, zh: 下一个日期, kind: date, width: 13, who: {zh: 负责人, en: Owner}, note: {zh: 哪天要有结果，哪天再问，或哪天复查。每个类别的意思见「类别」那一张, en: "The next day something must be ready, or you ask or check again. The Types sheet says what it means for each type"}}
-  days_overdue: {en: Days overdue, zh: 晚了几天, kind: days, width: 11, calc: true, who: {zh: 自动算, en: Calculated}, note: {zh: 没关闭，又过了下一个日期, en: "Not closed, and past the due date"}}
-  status: {en: Status, zh: 状态, kind: list, width: 12, zh_more: 6, required: true, who: {zh: 负责人, en: Owner}, note: {zh: 进行中：在我们手上。等答复：在别人手上。生效中：说定了，不用跟。已关闭：做完，也查过真的好了, en: "Open: with us. Waiting: with someone else. In force: agreed, nothing to chase. Closed: done, and checked that it worked"}}
+  id: {en: ID, zh: 编号, kind: id, width: 9, required: true, who: {zh: 写这一行的人, en: Whoever adds the line}, note: {zh: 这一行的编号，往下接着编，不改也不重用, en: "The number of the line. Count on; never change or reuse one"}}
+  type: {en: Type, zh: 类型, was: [类别], kind: list, width: 22, zh_more: 10, required: true, who: {zh: 写这一行的人, en: Whoever adds the line}, note: {zh: 从下拉里选, en: Pick from the list}}
+  item: {en: Item, zh: 事项, was: [内容], kind: long, width: 44, required: true, who: {zh: 写这一行的人, en: Whoever adds the line}, note: {zh: 一句话说清是什么事、现在怎么样, en: "What it is and where it stands, in one sentence"}}
+  next_step: {en: Next step, zh: 下一步, kind: long, width: 40, who: {zh: 负责人, en: Owner}, note: {zh: 写清一样东西、一个人，比如「跟 Ken 要到料日期」。生效中和已关闭的不用写, en: "Name a thing and a person: Get the parts date from Ken. Not needed for lines in force or closed"}}
+  owner: {en: Owner, zh: 负责人, term: directly_responsible_individual, kind: person, width: 12, who: {zh: 商务 PM, en: Business PM}, note: {zh: 一个人，名字先写进「联系人」, en: "One person, listed under Contacts first"}}
+  who_to_ask: {en: Who to ask, zh: 找谁, kind: person, width: 12, who: {zh: 负责人, en: Owner}, note: {zh: 今天要找的人。就是负责人的话，空着, en: "The person to ask today. Leave it empty if that is the owner"}}
+  due_date: {en: Due date, zh: 截止日期, was: [下一个日期], kind: date, width: 13, who: {zh: 负责人, en: Owner}, note: {zh: 哪天要有结果，哪天再跟进，或哪天复查。每种类型的意思见「类型」那一张, en: "The day something must be ready, or the day you follow up. The Types sheet says what it means for each type"}}
+  days_overdue: {en: Days overdue, zh: 逾期天数, was: [晚了几天], kind: days, width: 11, calc: true, who: {zh: 自动算, en: Calculated}, note: {zh: 未关闭，又过了截止日期, en: "Not closed, and past the due date"}}
+  status: {en: Status, zh: 状态, kind: list, width: 12, zh_more: 6, required: true, who: {zh: 负责人, en: Owner}, note: {zh: 进行中：在我们手上。等答复：在别人手上。生效中：已经定了，不用跟。已关闭：做完，也确认过效果, en: "Open: with us. Waiting: with someone else. In force: agreed, nothing to follow up. Closed: done, and checked that it worked"}}
   source: {en: Source, zh: 依据, kind: text, width: 28, who: {zh: 写这一行的人, en: Whoever adds the line}, note: {zh: 文件名、版本、第几条，或哪天的邮件, en: "Document, version and clause, or the date of the email"}}
 
 parts: [money, agreements, delivery, customer, people]
@@ -90,43 +108,51 @@ project:
   fields:
     project_name: {en: Project name, zh: 项目名, kind: text}
     customer_name: {en: Customer name, zh: 客户, kind: text}
-    project_manager: {en: Project manager, zh: 负责的 PM, term: project_manager, kind: text}
+    project_manager: {en: Project manager, zh: 项目经理, was: [负责的 PM], term: project_manager, kind: text}
     currency: {en: Currency, zh: 币种, kind: list, list: currency, note: {zh: 总览只加这个币种的金额, en: The overview adds up this currency only}}
-    as_of: {en: As of, zh: 算到哪天, kind: date, note: {zh: 空着就用今天, en: Leave it empty to use today}}
+    as_of: {en: As of, show: Today, zh: 今天, was: [算到哪天], kind: date, note: {zh: 空着就用当天的日期, en: "Leave it empty to use the real date"}}
 
 tables:
   money:
     en: Money
-    zh: 钱
+    show: Costs
+    zh: 费用
+    was: [钱]
     prefix: M
-    question: {zh: "谁出钱？多花多少？", en: "Who pays? How much more?"}
+    question: {zh: "费用由谁承担？多花多少？", en: "Who pays? How much more?"}
     fields:
       id: shared
       type: {shared: true, list: money_type}
       item: shared
-      quantity: {en: Quantity, zh: 数量, kind: number, width: 11, who: {zh: 见「类别」那一张, en: See the Types sheet}, note: {zh: 报价和成本写每月多少台，其余写这一笔的数量, en: "Units per month for quotation and cost; otherwise the quantity of this line"}}
-      unit_price: {en: Unit price, zh: 单价, kind: price, width: 12, who: {zh: 见「类别」那一张, en: See the Types sheet}, note: {zh: 一整笔的钱，数量写 1。报价、成本、降价写不含税的, en: "For one lump sum, set quantity to 1. Quotation, cost and price reduction are without tax"}}
-      currency: {en: Currency, zh: 币种, kind: list, list: currency, open: true, width: 9, who: {zh: 财务, en: Finance}, note: {zh: "三个字母的代码，人民币写 CNY。空着，这一行就不算进总览", en: "Three-letter code. If it is empty, the overview leaves this line out"}}
+      next_step: shared
+      quantity: {en: Quantity, zh: 数量, kind: number, width: 11, who: {zh: 见「类型」那一张, en: See the Types sheet}, note: {zh: 报价和成本写每月多少台，其余写这一笔的数量, en: "Units per month for quotation and cost; otherwise the quantity of this line"}}
+      unit_price: {en: Unit price, zh: 单价, kind: price, width: 12, who: {zh: 见「类型」那一张, en: See the Types sheet}, note: {zh: 一整笔的费用，数量写 1。报价、成本、降价写不含税的, en: "For one lump sum, set quantity to 1. Quotation, cost and price reduction are without tax"}}
+      currency: {en: Currency, zh: 币种, kind: list, list: currency, open: true, width: 9, who: {zh: 财务, en: Finance}, note: {zh: "三个字母的代码，美元写 USD。空着，这一行就不算进总览", en: "Three-letter code. If it is empty, the overview leaves this line out"}}
       amount: {en: Amount, zh: 金额, kind: amount, width: 15, calc: true, who: {zh: 自动算, en: Calculated}, note: {zh: 数量 × 单价, en: Quantity × unit price}}
-      payer: {en: Payer, zh: 谁出钱, kind: list, list: payer, width: 14, zh_more: 8, who: {zh: 商务 PM，领导定, en: "Business PM; management decides"}, note: {zh: 报价、成本、降价不用填。两边分摊就写成两行, en: "Not needed for quotation, cost and price reduction. If it is shared, write two lines"}}
-      payment_due: {en: Payment due, zh: 付款到期日, kind: date, width: 12, who: {zh: 财务, en: Finance}, note: {zh: 只有发票要填。客户改口也不改这一格, en: "Invoices only. It stays, even when the customer names a new day"}}
+      payer: {en: Payer, show: Who pays, zh: 费用由谁承担, was: [谁出钱], kind: list, list: payer, width: 14, zh_more: 8, who: {zh: 商务 PM，管理层决定, en: "Business PM; management decides"}, note: {zh: 报价、成本、降价不用填。两边分摊就写成两行, en: "Not needed for quotation, cost and price reduction. If it is shared, write two lines"}}
+      payment_due: {en: Payment due, zh: 付款到期日, kind: date, width: 12, who: {zh: 财务, en: Finance}, note: {zh: 只有发票要填。客户说了新日期，这一格也不改, en: "Invoices only. It stays, even when the customer names a new date"}}
       owner: shared
+      who_to_ask: shared
       due_date: shared
       days_overdue: shared
       status: shared
       source: shared
   agreements:
     en: Agreements
-    zh: 约定
+    show: Contract terms
+    zh: 合同条款
+    was: [约定]
     prefix: A
-    question: {zh: "协议和报价单怎么写？有没有书面的？", en: "What do the contract and the quotation say? Is it in writing?"}
+    question: {zh: "合同和报价单怎么写？有没有书面确认？", en: "What do the contract and the quotation say? Is it in writing?"}
     fields:
       id: shared
       type: {shared: true, list: agreements_type}
       item: shared
+      next_step: shared
       written: {en: Written, zh: 书面, kind: list, list: written, width: 11, who: {zh: 商务 PM, en: Business PM}, note: {zh: 有没有邮件、签字或系统审批, en: "Is there an email, a signature or a system approval?"}}
       valid_until: {en: Valid until, zh: 有效到, kind: date, width: 13, who: {zh: 法务、商务 PM, en: "Legal, business PM"}, note: {zh: 哪天失效。没有期限就空着, en: The day it ends. Empty if it has no end}}
       owner: shared
+      who_to_ask: shared
       due_date: shared
       days_overdue: shared
       status: shared
@@ -135,17 +161,19 @@ tables:
     en: Delivery
     zh: 交付
     prefix: D
-    question: {zh: "哪天、多少台？料和产线跟得上吗？", en: "Which day, how many? Can parts and the line keep up?"}
+    question: {zh: "哪天、多少台？料和产线跟得上吗？", en: "What date, how many? Can parts and the line keep up?"}
     fields:
       id: shared
       type: {shared: true, list: delivery_type}
       item: shared
+      next_step: shared
       order_no: {en: Order no, zh: 订单号, kind: text, width: 13, who: {zh: 商务 PM, en: Business PM}, note: {zh: 客户的订单号和行号, en: The customer's order and line number}}
       quantity: {en: Quantity, zh: 数量, kind: number, width: 11, who: {zh: 计划, en: Planning}, note: {zh: 这一天要交的数量, en: The quantity for this date}}
-      shipped_quantity: {en: Shipped quantity, zh: 已发数量, kind: number, width: 11, who: {zh: 物流, en: Logistics}, note: {zh: 已经出货的, en: Already shipped}}
-      open_quantity: {en: Open quantity, zh: 还差多少, kind: number, width: 11, calc: true, who: {zh: 自动算, en: Calculated}, note: {zh: 数量 − 已发数量，只算没关闭的订单, en: "Quantity minus shipped, for orders not closed"}}
-      customer_date: {en: Customer date, zh: 客户要的日期, kind: date, width: 13, who: {zh: 客户的计划, en: The customer's planner}, note: {zh: 客户想要哪天。和我们答应的日期分开写, en: "The day the customer wants. Kept apart from the day we promised"}}
+      shipped_quantity: {en: Shipped quantity, zh: 已出货数量, was: [已发数量], kind: number, width: 11, who: {zh: 物流, en: Logistics}, note: {zh: 已经出货的, en: Already shipped}}
+      open_quantity: {en: Open quantity, zh: 未出货数量, was: [还差多少], kind: number, width: 11, calc: true, who: {zh: 自动算, en: Calculated}, note: {zh: 数量 − 已出货数量，只算未关闭的订单, en: "Quantity minus shipped, for orders not closed"}}
+      customer_date: {en: Customer date, zh: 客户要求日期, was: [客户要的日期], kind: date, width: 13, who: {zh: 客户的计划, en: The customer's planner}, note: {zh: 客户要哪天。和我们答应的日期分开写, en: "The date the customer wants. Kept apart from the date we promised"}}
       owner: shared
+      who_to_ask: shared
       due_date: shared
       days_overdue: shared
       status: shared
@@ -159,27 +187,32 @@ tables:
       id: shared
       type: {shared: true, list: customer_type}
       item: shared
+      next_step: shared
       received_date: {en: Received date, zh: 收到日期, kind: date, width: 13, who: {zh: 商务 PM, en: Business PM}, note: {zh: 客户哪天提的，或哪天打的分, en: "The day they raised it, or scored it"}}
       score: {en: Score, zh: 得分, kind: number, width: 9, who: {zh: 客户, en: The customer}, note: {zh: 只有评分要填，用客户自己的分制, en: "Scores only, on the customer's own scale"}}
       target_score: {en: Target score, zh: 目标分, kind: number, width: 9, who: {zh: 客户, en: The customer}, note: {zh: 客户要求的最低分, en: The lowest score the customer accepts}}
       owner: shared
+      who_to_ask: shared
       due_date: shared
       days_overdue: shared
       status: shared
       source: shared
   people:
     en: People
-    zh: 人
+    show: Contacts
+    zh: 联系人
+    was: [人]
     prefix: P
-    question: {zh: "找谁？谁拍板？哪天答复？", en: "Who to ask? Who decides? By which day?"}
+    question: {zh: "找谁？谁批准？哪天答复？", en: "Who to ask? Who decides? By when?"}
     fields:
       id: shared
       type: {shared: true, list: people_type}
       name: {en: Name, zh: 姓名, kind: text, width: 14, required: true, who: {zh: 商务 PM, en: Business PM}, note: {zh: 别的表的「负责人」从这里选, en: The Owner list in the other tables comes from here}}
-      covers: {en: Covers, zh: 管什么, kind: long, width: 36, required: true, who: {zh: 商务 PM, en: Business PM}, note: {zh: 哪几件事找这个人, en: What to ask this person about}}
-      decides: {en: Decides, zh: 能拍板什么, kind: long, width: 36, who: {zh: 商务 PM，向本人问清, en: "Business PM, after asking them"}, note: {zh: 不能拍板就空着, en: Empty if they can't decide anything}}
-      reply_days: {en: Reply days, zh: 几天答复, kind: number, width: 10, who: {zh: 本人, en: The person}, note: {zh: 说好的工作日天数, en: The working days you agreed}}
-      backup: {en: Backup, zh: 不在时找谁, kind: person, width: 14, who: {zh: 本人, en: The person}, note: {zh: 请假时谁接, en: Who takes over when they are away}}
+      department: {en: Department, zh: 部门, kind: list, list: department, open: true, width: 14, zh_more: 8, who: {zh: 商务 PM, en: Business PM}, note: {zh: 待办里写在名字旁边。客户和供应商的人可以空着, en: "Stands beside the name in the work list. May stay empty for people at the customer or a supplier"}}
+      covers: {en: Covers, zh: 负责范围, was: [管什么], kind: long, width: 36, required: true, who: {zh: 商务 PM, en: Business PM}, note: {zh: 哪几件事找这个人, en: What to ask this person about}}
+      decides: {en: Decides, zh: 决定权限, was: [能拍板什么], kind: long, width: 36, who: {zh: 商务 PM，向本人问清, en: "Business PM, after asking them"}, note: {zh: 自己能决定什么。没有就空着, en: Empty if they can't decide anything}}
+      reply_days: {en: Reply days, zh: 答复天数, was: [几天答复], kind: number, width: 10, who: {zh: 本人, en: The person}, note: {zh: 说好的工作日天数, en: The working days you agreed}}
+      backup: {en: Backup, zh: 代理人, was: [不在时找谁], kind: person, width: 14, who: {zh: 本人, en: The person}, note: {zh: 请假时谁接, en: Who takes over when they are away}}
   changes:
     en: Changes
     zh: 变更
@@ -187,46 +220,46 @@ tables:
     fields:
       id: shared
       change_date: {en: Change date, zh: 日期, kind: date, width: 13, required: true, who: {zh: 发现的人, en: Whoever notices}, note: {zh: 哪天知道的, en: The day you learned about it}}
-      record_id: {en: Record ID, zh: 改的是哪行, kind: text, width: 12, required: true, who: {zh: 发现的人, en: Whoever notices}, note: {zh: 五栏里那一行的编号。几行就用空格隔开, en: "The ID of the line that changed. Several: put a space between them"}}
-      item: {shared: true, zh: 改了什么, width: 34, note: {zh: 一句话说清改了什么, en: "What changed, in one sentence"}}
-      old_value: {en: Old value, zh: 原来, kind: text, width: 20, required: true, who: {zh: 发现的人, en: Whoever notices}, note: {zh: 改之前的数字或日期, en: The number or date before}}
-      new_value: {en: New value, zh: 改成, kind: text, width: 20, required: true, who: {zh: 发现的人, en: Whoever notices}, note: {zh: 改之后的, en: And after}}
-      requested_by: {en: Requested by, zh: 谁提的, kind: person, width: 12, who: {zh: 发现的人, en: Whoever notices}, note: {zh: 谁提的，常常决定谁出钱, en: Who asked often decides who pays}}
-      money: {en: Money, zh: 钱, kind: long, width: 26, check: true, who: {zh: 商务 PM，问财务, en: "Business PM, with finance"}, note: {zh: 谁出钱？多花多少？没有影响写「无」，还没问到就空着, en: "Who pays, how much more? Write None if nothing changes; leave it empty until you have asked"}}
-      agreements: {en: Agreements, zh: 约定, kind: long, width: 26, check: true, who: {zh: 商务 PM，问法务, en: "Business PM, with legal"}, note: {zh: "协议和报价单怎么写？有没有书面的？", en: "What do contract and quotation say? Is it in writing?"}}
-      delivery: {en: Delivery, zh: 交付, kind: long, width: 26, check: true, who: {zh: 商务 PM，问计划, en: "Business PM, with planning"}, note: {zh: "哪天、多少台？料和产线跟得上吗？", en: "Which day, how many? Parts and line?"}}
+      record_id: {en: Record ID, zh: 对应编号, was: [改的是哪行], kind: text, width: 12, required: true, who: {zh: 发现的人, en: Whoever notices}, note: {zh: 五类里那一行的编号。几行就用空格隔开, en: "The ID of the line that changed. Several: put a space between them"}}
+      item: {shared: true, zh: 变更内容, was: [改了什么, 内容], width: 34, note: {zh: 一句话说清改了什么, en: "What changed, in one sentence"}}
+      old_value: {en: Old value, show: Before, zh: 变更前, was: [原来], kind: text, width: 20, required: true, who: {zh: 发现的人, en: Whoever notices}, note: {zh: 改之前的数字或日期, en: The number or date before}}
+      new_value: {en: New value, show: After, zh: 变更后, was: [改成], kind: text, width: 20, required: true, who: {zh: 发现的人, en: Whoever notices}, note: {zh: 改之后的数字或日期, en: The number or date after}}
+      requested_by: {en: Requested by, zh: 提出人, was: [谁提的], kind: person, width: 12, who: {zh: 发现的人, en: Whoever notices}, note: {zh: 谁提出，常常决定费用由谁承担, en: Who asked often decides who pays}}
+      money: {en: Money, show: Costs, zh: 费用, was: [钱], kind: long, width: 26, check: true, who: {zh: 商务 PM，问财务, en: "Business PM, with finance"}, note: {zh: 费用由谁承担？多花多少？没有影响写「无」，还没问到就空着, en: "Who pays, how much more? Write None if nothing changes; leave it empty until you have asked"}}
+      agreements: {en: Agreements, show: Contract terms, zh: 合同条款, was: [约定], kind: long, width: 26, check: true, who: {zh: 商务 PM，问法务, en: "Business PM, with legal"}, note: {zh: "合同和报价单怎么写？有没有书面确认？", en: "What do contract and quotation say? Is it in writing?"}}
+      delivery: {en: Delivery, zh: 交付, kind: long, width: 26, check: true, who: {zh: 商务 PM，问计划, en: "Business PM, with planning"}, note: {zh: "哪天、多少台？料和产线跟得上吗？", en: "What date, how many? Parts and line?"}}
       customer: {en: Customer, zh: 客户, kind: long, width: 26, check: true, who: {zh: 商务 PM，问客户, en: "Business PM, with the customer"}, note: {zh: "客户为什么要？最少要到什么？", en: "Why, and what is the least they need?"}}
-      people: {en: People, zh: 人, kind: long, width: 26, check: true, who: {zh: 商务 PM, en: Business PM}, note: {zh: "找谁？谁拍板？要通知谁？", en: "Who to ask, who decides, who to tell?"}}
-      still_to_check: {en: Still to check, zh: 还没查, kind: text, width: 16, calc: true, who: {zh: 自动算, en: Calculated}, note: {zh: 五栏里还空着的。全空掉这一格才算查完, en: "The parts still empty. When this is empty, the check is done"}}
-      owner: {shared: true, zh: 谁在跟, note: {zh: 查完五栏、要到决定的那个人, en: The person who gets the five parts checked and the decision made}}
-      due_date: {shared: true, zh: 哪天前定, note: {zh: 最晚哪天要拍板, en: The last day to decide}}
-      decided_by: {en: Decided by, zh: 谁拍板, kind: person, width: 12, who: {zh: 商务 PM, en: Business PM}, note: {zh: 有权定的那个人, en: The person with the authority}}
-      decided_date: {en: Decided date, zh: 哪天定的, kind: date, width: 13, who: {zh: 商务 PM, en: Business PM}, note: {zh: 我方内部拍板的那天, en: The day our side decided}}
-      decision: {en: Decision, zh: 结论, kind: list, list: decision, width: 12, zh_more: 7, required: true, who: {zh: 拍板的人, en: Whoever decides}, note: {zh: 我方内部的结论，没定之前选「待定」。客户同不同意，看「约定」, en: "Our own decision; Pending until it is made. Whether the customer agrees stands under Agreements"}}
+      people: {en: People, show: Contacts, zh: 联系人, was: [人], kind: long, width: 26, check: true, who: {zh: 商务 PM, en: Business PM}, note: {zh: "找谁？谁批准？要通知谁？", en: "Who to ask, who decides, who to tell?"}}
+      still_to_check: {en: Still to check, zh: 待查, was: [还没查], kind: text, width: 16, calc: true, who: {zh: 自动算, en: Calculated}, note: {zh: 五类里还空着的。这一格空了才算查完, en: "The areas still empty. When this is empty, the check is done"}}
+      owner: {shared: true, was: [谁在跟], note: {zh: 查完五类、拿到决定的那个人, en: The person who gets the five areas checked and the decision made}}
+      due_date: {shared: true, was: [哪天前定, 下一个日期], note: {zh: 最晚哪天要决定, en: The last day to decide}}
+      decided_by: {en: Decided by, zh: 批准人, was: [谁拍板], kind: person, width: 12, who: {zh: 商务 PM, en: Business PM}, note: {zh: 有权定的那个人, en: The person with the authority}}
+      decided_date: {en: Decided date, zh: 决定日期, was: [哪天定的], kind: date, width: 13, who: {zh: 商务 PM, en: Business PM}, note: {zh: 我方内部决定的那天, en: The day our side decided}}
+      decision: {en: Decision, zh: 决定, was: [结论], kind: list, list: decision, width: 12, zh_more: 7, required: true, who: {zh: 批准人, en: Whoever decides}, note: {zh: 我方内部的决定，没定之前选「待定」。客户同不同意，看「合同条款」, en: "Our own decision; Pending until it is made. Whether the customer agrees stands under Contract terms"}}
 
 # The overview. Worked out twice: by Excel (build.py) and by the web page (book.js); the test compares them.
 figures:
   quoted_revenue: {part: money, en: Quoted revenue, zh: 报价月收入, kind: amount, note: {zh: 按「报价」那几行算，不跟预测变, en: "Uses the quotation lines, not the forecast"}}
   quoted_margin: {part: money, en: Quoted margin, zh: 报价月利润, term: margin, kind: amount, note: {zh: 报价月收入 − 「成本」那几行, en: Quoted revenue minus the cost lines}}
   margin_rate: {part: money, en: Margin rate, zh: 利润率, kind: percent, note: {zh: 报价月利润 ÷ 报价月收入, en: Quoted margin ÷ quoted revenue}}
-  cost_quantity_gap: {part: money, en: Cost quantity gap, zh: 报价和成本差几台, kind: number, alert: true, note: {zh: 不是 0，上面的利润就不对, en: "If this is not 0, the margin above is wrong"}}
+  cost_quantity_gap: {part: money, en: Cost quantity gap, zh: 报价和成本的数量差, kind: number, alert: true, note: {zh: 不是 0，上面的利润就不对, en: "If this is not 0, the margin above is wrong"}}
   receivables: {part: money, en: Receivables, zh: 应收账款, term: accounts_receivable, kind: amount, note: {zh: 发票开了，钱还没到, en: "Invoiced, not yet paid"}}
-  receivables_overdue: {part: money, en: Receivables overdue, zh: 逾期没收到的, kind: amount, alert: true, note: {zh: 过了付款到期日。先查三张单子对不对得上, en: "Do order, receipt and invoice match?"}}
-  payer_not_agreed: {part: money, en: Payer not agreed, zh: 谁出钱还没说定, kind: amount, alert: true, note: {zh: 拖得越久，越难谈, en: "The later you raise it, the harder it gets"}}
-  no_currency: {part: money, en: No currency, zh: 没写币种的行, kind: count, alert: true, note: {zh: 这几行没算进来，补上币种, en: "These lines are not counted. Add the currency"}}
-  other_currency_lines: {part: money, en: Other currency lines, zh: 别的币种有几行, kind: count, note: {zh: 不算在上面的金额里，去「钱」看, en: "Not in the amounts above; look under Money"}}
-  not_in_writing: {part: agreements, en: Not in writing, zh: 没有书面的约定, kind: count, alert: true, note: {zh: 口头的，今天补邮件；没签的，先评审, en: "Spoken: confirm today. Unsigned: review first"}}
-  ending_in_30_days: {part: agreements, en: Ending in 30 days, zh: 30 天内到期的约定, kind: count, alert: true, note: {zh: 问清续不续, en: Ask whether to renew}}
-  quantity_to_ship: {part: delivery, en: Quantity to ship, zh: 订单还差多少没发, kind: number, note: {zh: 没关闭的订单, en: Orders that are not closed}}
-  later_than_wanted: {part: delivery, en: Later than wanted, zh: 比客户要的晚, kind: count, alert: true, note: {zh: "有几行订单，客户知道吗？", en: "Order lines. Does the customer know?"}}
-  open_complaints: {part: customer, en: Open complaints, zh: 没关闭的投诉, kind: count, alert: true, note: {zh: "每一件都有下一次答复的日期吗？", en: "Does each one have a next answer date?"}}
+  receivables_overdue: {part: money, en: Receivables overdue, zh: 逾期应收款, kind: amount, alert: true, note: {zh: 过了付款到期日。先查订单、收货单、发票三张单据对不对得上, en: "Do the order, the goods receipt, and the invoice match?"}}
+  payer_not_agreed: {part: money, en: Payer not agreed, show: "Who pays: TBD", zh: 费用承担方待确认, kind: amount, alert: true, note: {zh: 拖得越久，越难谈, en: "The later you raise it, the harder it gets"}}
+  no_currency: {part: money, en: No currency, zh: 未写币种的行, kind: count, alert: true, note: {zh: 这几行没算进来，补上币种, en: "These lines are not counted. Add the currency"}}
+  other_currency_lines: {part: money, en: Other currency lines, zh: 其他币种的行, kind: count, note: {zh: 不算在上面的金额里，去「费用」看, en: "Not in the amounts above; look under Costs"}}
+  not_in_writing: {part: agreements, en: Not in writing, show: Verbal only or unsigned, zh: 待书面确认, kind: count, alert: true, note: {zh: 口头的，今天请对方邮件确认；没签的，先评审, en: "Verbal: get it in writing today. Unsigned: review it first"}}
+  ending_in_30_days: {part: agreements, en: Ending in 30 days, zh: 30 天内到期的条款, kind: count, alert: true, note: {zh: 问清续不续, en: Ask whether to renew}}
+  quantity_to_ship: {part: delivery, en: Quantity to ship, zh: 订单未出货数量, kind: number, note: {zh: 未关闭的订单, en: Orders that are not closed}}
+  later_than_wanted: {part: delivery, en: Later than wanted, show: Later than requested, zh: 晚于客户要求日期, kind: count, alert: true, note: {zh: "有几行订单，客户知道吗？", en: "Order lines. Does the customer know?"}}
+  open_complaints: {part: customer, en: Open complaints, zh: 未关闭的投诉, kind: count, alert: true, note: {zh: "每一件都有下次答复客户的日期吗？", en: "Does each have a date for the next answer?"}}
   scores_below_target: {part: customer, en: Scores below target, zh: 低于目标的评分, kind: count, alert: true, note: {zh: QBR 之前先准备好这几项, en: Prepare these before the QBR}}
-  people_without_backup: {part: people, en: People without backup, zh: 没有替补的人, kind: count, note: {zh: 只数我方的人, en: Our own people only}}
-  changes_pending: {part: changes, en: Changes pending, zh: 等拍板的变更, kind: count, alert: true, note: {zh: 没拍板之前，不答应客户, en: Promise nothing before it is decided}}
-  changes_to_check: {part: changes, en: Changes to check, zh: 没查完的变更, kind: count, alert: true, note: {zh: 五栏里还有空的, en: At least one of the five parts is still empty}}
+  people_without_backup: {part: people, en: People without backup, show: No backup named, zh: 没有代理人, kind: count, note: {zh: 只数我方的人, en: Our own people only}}
+  changes_pending: {part: changes, en: Changes pending, zh: 待批准的变更, kind: count, alert: true, note: {zh: 批准之前，不答应客户, en: Promise nothing before it is decided}}
+  changes_to_check: {part: changes, en: Changes to check, zh: 还没查完的变更, kind: count, alert: true, note: {zh: 五类里还有空的, en: At least one of the five areas is still empty}}
 week:
-  open_lines: {en: Open lines, zh: 没关闭}
-  overdue_lines: {en: Overdue lines, zh: 晚了}
-  next_7_days: {en: Next 7 days, zh: 7 天内到期}
-  no_owner: {en: No owner, zh: 没写负责人}
-  no_date: {en: No date, zh: 没写日期}
+  open_lines: {en: Open lines, show: Open, zh: 未关闭}
+  overdue_lines: {en: Overdue lines, show: Overdue, zh: 逾期}
+  next_7_days: {en: Next 7 days, show: Due in 7 days, zh: 7 天内到期}
+  no_owner: {en: No owner, zh: 未写负责人}
+  no_date: {en: No date, zh: 未写日期}

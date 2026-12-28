@@ -310,7 +310,7 @@
 
 ## 第 6 章 干系人与沟通 { #s-6-people }
 
-??? note "一个项目一本账：一处改了，查另外四处：1 个来源"
+??? note "项目台账：一处改了，查另外四处：1 个来源"
     [打开这一页](hardware/how-to/project-book.md)
 
     - [Import data into Notion](https://www.notion.com/help/import-data-into-notion)，notion.com：「CSV、Notion：公式不会再算；下拉要在 Notion 里把那一列设成『选择』。再导入一次，是加新的行，不是更新旧的」

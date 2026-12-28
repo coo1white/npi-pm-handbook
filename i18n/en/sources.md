@@ -1,6 +1,6 @@
 ---
 source: sources.md
-source_sha: 1f0dd00e8475
+source_sha: 5b8fb1882a17
 ---
 
 # Sources by page
@@ -308,7 +308,7 @@ If a link is dead or does not match, [tell us](https://github.com/coo1white/yoko
 
 ## Chapter 6. Stakeholders and communication { #s-6-people }
 
-??? note "One project, one book: when one part changes, check the other four: 1 source"
+??? note "Project tracker: when one area changes, check the other four: 1 source"
     [Open the page](hardware/how-to/project-book.md)
 
     - [Import data into Notion](https://www.notion.com/help/import-data-into-notion), notion.com: "CSV, Notion: Formulas no longer calculate. In Notion, set list columns to Select. Importing again adds new rows; it doesn't update the old ones"

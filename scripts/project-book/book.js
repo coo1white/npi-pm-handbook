@@ -1,5 +1,5 @@
-// 一个项目一本账：读和写四种格式。网页里跑的就是这一份，测试也跑这一份。
-// One project, one book: reads and writes the four forms. The web page runs this file, and so does the test.
+// 项目台账：读和写四种格式。网页里跑的就是这一份，测试也跑这一份。
+// Project tracker: reads and writes the four forms. The web page runs this file, and so does the test.
 // No library. MODEL and LAYOUT come from build.py; the blank workbooks come in as bytes.
 function makeBook(MODEL, LAYOUT, BLANK, env) {
   const { DOMParser } = env;
@@ -7,13 +7,14 @@ function makeBook(MODEL, LAYOUT, BLANK, env) {
   const TABLES = Object.keys(MODEL.tables), PARTS = MODEL.parts, LANGS = ['zh', 'en'], WEEK = ['money', 'agreements', 'delivery', 'customer', 'changes'];
 
   /* ---------- names ---------- */
-  const label = (d, lang) => (lang === 'zh' && d.zh ? d.zh + ' ' + d.en : d.en);
-  const short = (d, lang) => (lang === 'zh' && d.zh) || d.en;
+  const shown = (d) => d.show || d.en; // en never changes, because the ID comes from it; show is the word people see
+  const label = (d, lang) => (lang === 'zh' && d.zh ? d.zh + ' ' + shown(d) : shown(d));
+  const short = (d, lang) => (lang === 'zh' && d.zh) || shown(d);
   // A name is recognised by its English end, so both languages and any spacing work
   const key = (s) => String(s ?? '').replace(/[^\x20-\x7e]+/g, ' ').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
   const fields = (t) => (t === 'project' ? MODEL.project.fields : MODEL.tables[t].fields);
-  /** which of these names is meant: the whole name in either language, the Chinese alone, or the English end */
-  const find = (defs, raw) => { const s = String(raw ?? '').replace(/\s+/g, ' ').trim(), k = key(s), all = Object.keys(defs); return all.find((x) => defs[x].zh && (s === defs[x].zh + ' ' + defs[x].en || s === defs[x].zh)) ?? all.find((x) => x.toLowerCase() === k); };
+  /** which of these names is meant: the whole name in either language, the Chinese alone, the English end, or a name from an earlier version (en, was) */
+  const find = (defs, raw) => { const s = String(raw ?? '').replace(/\s+/g, ' ').trim(), k = key(s), all = Object.keys(defs); return all.find((x) => defs[x].zh && (s === label(defs[x], 'zh') || s === defs[x].zh)) ?? all.find((x) => x.toLowerCase() === k || (k && defs[x].show && key(defs[x].show) === k)) ?? all.find((x) => defs[x].was?.some((w) => s === w || s === w + ' ' + defs[x].en || s === w + ' ' + shown(defs[x]))); };
   const listOf = (f) => (f.list ? MODEL.lists[f.list] : null);
   const fromList = (f, raw) => (listOf(f) && find(listOf(f), raw)) ?? raw;
   const isNumber = (f) => ['number', 'price', 'amount', 'days', 'count', 'percent'].includes(f.kind);
@@ -87,9 +88,11 @@ function makeBook(MODEL, LAYOUT, BLANK, env) {
       people_without_backup: T.people.filter((r) => r.type === 'our_company' && r.name !== '' && r.backup === '').length,
       changes_pending: T.changes.filter((r) => r.item !== '' && r.decision === 'pending').length, changes_to_check: T.changes.filter((r) => r.item !== '' && r.still_to_check !== '').length,
     };
-    const week = {}, waits = (r) => ['', 'pending', 'on_hold'].includes(r.decision);
-    for (const t of WEEK) { const L = t === 'changes' ? T.changes.filter((r) => r.item !== '' && waits(r)) : live(t); week[t] = { open_lines: L.length, overdue_lines: L.filter((r) => isDate(r.due_date) && r.due_date < asOf).length, next_7_days: L.filter((r) => within(r.due_date, 7)).length, no_owner: L.filter((r) => r.owner === '').length, no_date: L.filter((r) => r.due_date === '' && r.status !== 'in_force').length }; }
-    return { asOf, tables: T, figures, week };
+    const week = {}, waits = (r) => ['', 'pending', 'on_hold'].includes(r.decision), openOf = (t) => (t === 'changes' ? T.changes.filter((r) => r.item !== '' && waits(r)) : live(t));
+    for (const t of WEEK) { const L = openOf(t); week[t] = { open_lines: L.length, overdue_lines: L.filter((r) => isDate(r.due_date) && r.due_date < asOf).length, next_7_days: L.filter((r) => within(r.due_date, 7)).length, no_owner: L.filter((r) => r.owner === '').length, no_date: L.filter((r) => r.due_date === '' && r.status !== 'in_force').length }; }
+    // Needs action: overdue first, most days first, then what is due in the next 7 days, then lines without a date. Lines of one day keep the order of the areas
+    const action = WEEK.flatMap((t) => openOf(t).filter((r) => (isDate(r.due_date) ? daysBetween(asOf, r.due_date) <= 7 : r.status !== 'in_force')).map((r) => ({ ...r, table: t }))).sort((x, y) => { const a = isDate(x.due_date) ? x.due_date : '9', b = isDate(y.due_date) ? y.due_date : '9'; return a < b ? -1 : a > b ? 1 : 0; });
+    return { asOf, tables: T, figures, week, action };
   };
 
   /** what a person should look at: numbers used twice, names and lines that don't exist, lines without what they need */
@@ -121,8 +124,8 @@ function makeBook(MODEL, LAYOUT, BLANK, env) {
   const mdRow = (cells) => '| ' + cells.join(' | ') + ' |';
   const mdSplit = (l) => { const out = []; let c = ''; for (let i = 0; i < l.length; i++) { if (l[i] === '\\' && i + 1 < l.length) { c += l[i] + l[++i]; } else if (l[i] === '|') { out.push(c); c = ''; } else c += l[i]; } out.push(c); if (out[0].trim() === '') out.shift(); if (out.length && out[out.length - 1].trim() === '') out.pop(); return out.map(mdBack); };
   const SAY = {
-    zh: { field: '项 Field', value: '值 Value', calc: '自动算的列（不用填，也不用改）：', id: '每一行的编号不改，也不重用。日期写成 2027-03-04。', lists: '下拉里能选的 Lists', column: '列 Column', values: '可以填的值 Values', overview: '总览 Overview', asof: '算到', open: '，也可以写别的代码', file: '一个项目一本账' },
-    en: { field: 'Field', value: 'Value', calc: 'Calculated columns (don\'t fill in or edit): ', id: 'The ID of a line never changes and is never reused. Dates look like 2027-03-04.', lists: 'Lists', column: 'Column', values: 'Values', overview: 'Overview', asof: 'As of', open: ', or any other code', file: 'project-book' },
+    zh: { field: '项 Field', value: '值 Value', calc: '自动算的列（不用填，也不用改）：', id: '每一行的编号不改，也不重用。日期写成 2027-03-04。', lists: '下拉里能选的 Lists', column: '列 Column', values: '可以填的值 Values', overview: '总览 Overview', asof: '今天按', open: '，也可以写别的', file: '项目台账' },
+    en: { field: 'Field', value: 'Value', calc: 'Calculated columns (don\'t fill in or edit): ', id: 'The ID of a line never changes and is never reused. Write dates as 2027-03-04.', lists: 'Lists', column: 'Column', values: 'Values', overview: 'Overview', asof: 'Today is', open: ', or any other', file: 'project-tracker' },
   };
   const figureText = (f, v) => (v === '' ? '' : f.kind === 'percent' ? (v * 100).toFixed(1) + '%' : String(v));
   const writeMarkdown = (b, day) => {
