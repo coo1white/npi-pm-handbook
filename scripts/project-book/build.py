@@ -3,13 +3,15 @@
 python build.py            → ../downloads/  (Excel, web page, Markdown, CSV in Chinese and English)
 Needs Python with PyYAML and XlsxWriter, and Node for book.js. Readers need none of these.
 """
-import base64, json, pathlib, subprocess, sys
+import base64, json, os, pathlib, re, subprocess, sys
 import yaml, xlsxwriter
 from xlsxwriter.utility import xl_col_to_name as col, xl_rowcol_to_cell as ref
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / 'downloads'
 WORK = HERE / '.build'
+# The site's address is written once, in mkdocs.yml of the repository. PROJECT_BOOK_SITE is for a copy outside it
+SITE = os.environ.get('PROJECT_BOOK_SITE') or next(re.search(r'^site_url:\s*[\'"]?(https://[^\'"\s]+)', f.read_text('utf-8'), re.M)[1] for d in HERE.parents if (f := d / 'mkdocs.yml').exists())
 INK, MUTED, LINE, TINT, CALC, BLUE, BAD, PALE = '#111113', '#5d5d66', '#d4d4d8', '#edf2fd', '#f4f4f5', '#2456cf', '#c32f18', '#fdecea'
 
 
@@ -48,7 +50,7 @@ SAY = {
         'cols_title': '每一列是什么', 'cols': ['固定编号', '中文名', '英文名', '填什么', '谁填', '例子', '手册术语编号'],
         'types_sheet': '类别 Types', 'fields': '字段 Fields', 'lists': '下拉 Lists', 'overview': '总览 Overview', 'calc': '自动算', 'who': '谁填：', 'no_typing': '这一格自动算，不用填。', 'inside': '内部资料，里面有成本和利润，不要发给公司以外的人',
         'intro': '固定编号不变：Excel、Notion、Markdown、网页里用的是同一个名字。英文名改成小写加下划线，就是编号。',
-        'site': 'https://yokoten.app/', 'made': '通用模板，来自 yokoten.app。AI 写的，另一个 AI 核对过。',
+        'site': SITE, 'made': '通用模板，来自 Yokoten 手册。AI 写的，另一个 AI 核对过。',
         'bad_date': '写成日期，比如 2027-03-04', 'bad_number': '这里只能写数字', 'bad_list': '从下拉里选', 'bad_person': '这个名字还没写进「人」。先去那里加一行，下拉里就有了。', 'bad_currency': '一般写三个字母的代码，比如 CNY、USD。'},
     'en': {
         'item': 'Item', 'fill': 'Fill in here', 'week': 'This week', 'part': 'Part', 'figures': 'Figures to look at', 'asof': 'Date used as today', 'how': 'Once a week',
@@ -63,13 +65,13 @@ SAY = {
         'cols_title': 'What each column is', 'cols': ['Permanent ID', 'Chinese name', 'English name', 'What to fill in', 'Who fills it in', 'Example', 'Handbook term ID'],
         'types_sheet': 'Types', 'fields': 'Fields', 'lists': 'Lists', 'overview': 'Overview', 'calc': 'Calculated', 'who': 'Filled in by: ', 'no_typing': 'This cell is calculated. Leave it as it is.', 'inside': 'Internal: holds costs and margins. Do not send outside the company',
         'intro': 'A permanent ID never changes: Excel, Notion, Markdown and the web page use the same names. The ID is the English name in lower case with underscores.',
-        'site': 'https://yokoten.app/en/', 'made': 'A general template from yokoten.app. Written by AI, checked by another AI.',
+        'site': SITE + 'en/', 'made': 'A general template from the Yokoten handbook. Written by AI, checked by another AI.',
         'bad_date': 'Write a date, such as 2027-03-04', 'bad_number': 'Numbers only', 'bad_list': 'Pick from the list', 'bad_person': 'This name is not under People yet. Add a line there first, and it will be in the list.', 'bad_currency': 'Usually a three-letter code, such as CNY or USD.'}}
 
 
 def page_url(page, lang):
     p = page.removesuffix('.md')
-    return ('https://yokoten.app/en/' if lang == 'en' else 'https://yokoten.app/') + p + '/'
+    return (SITE + 'en/' if lang == 'en' else SITE) + p + '/'
 
 
 def workbook(m, lang, path, example):
