@@ -1,0 +1,11 @@
+id: quarterly_business_review
+label: QBR
+en: Quarterly business review
+abbr: QBR
+zh: 季度业务评审
+also_zh: [季度评审, 客户评审]
+category: project
+status: common
+def_zh: 客户和供应商每季度一次，看交付、质量、成本的分数，定下改善和负责人
+def_en: A meeting each quarter where customer and supplier go through the scores for delivery, quality and cost, and agree on improvements and owners
+added: '2026-12-28'

@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/index.md
-source_sha: 07c25ed1a120
+source_sha: 4c97b56555a7
 ---
 
 # Templates
@@ -16,6 +16,7 @@ Each template goes with a how-to guide. Read the guide first, then fill in the t
 | Template | Used for | Guide that goes with it |
 |---|---|---|
 | [MIL (master issue list)](mil.md) | The main ledger for all issues; includes an Excel file to download, in English, and completed examples | [Run a MIL meeting and drive issues to closure](../../how-to/run-mil.md) |
+| [One project, one book](../../../hardware/how-to/project-book.md) (hardware line) | Business PM: money, agreements, delivery, customer and people in one place; download as Excel, with a page that converts to CSV and Markdown, with a filled-in example | On that page |
 | [Change request](change-request.md) | A change to scope, requirements, design, dates or acceptance criteria; includes a change log and one completed example each for hardware and software | [Manage a change](../../how-to/change-control.md) |
 | [FACA report](faca.md) | A failure analysis and corrective action report for the customer; includes one full completed example | [Write a FACA report](../../how-to/write-faca.md) |
 | [Project schedule](schedule.md) | Works out the earliest and latest dates, the float and the variance; includes an Excel file to download, in English, and a completed example | [Build a project schedule](../../how-to/build-schedule.md) |

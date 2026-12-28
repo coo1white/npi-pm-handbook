@@ -1,0 +1,10 @@
+id: quotation
+label: Quotation
+en: Quotation
+zh: 报价
+also_zh: [报价单]
+category: project
+status: common
+def_zh: 卖方书面写明的价格，加上包含什么、不包含什么、按什么假设算、有效到哪天
+def_en: The seller's written price, with what it includes, what it leaves out, what it assumes, and how long it is valid
+added: '2026-12-28'

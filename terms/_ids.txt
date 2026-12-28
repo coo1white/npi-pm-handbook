@@ -418,3 +418,6 @@ master_production_schedule
 time_fence
 price_review
 purchase_price_variance
+quotation
+complaint
+quarterly_business_review

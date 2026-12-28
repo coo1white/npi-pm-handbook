@@ -231,7 +231,7 @@ class Site:
     def __init__(self, folder: pathlib.Path, base: str) -> None:
         self.folder, self.base = folder, base
         self.files = {f.relative_to(folder).as_posix() for f in folder.rglob("*") if f.is_file()}
-        self.pages = {f: Page((folder / f).read_text(encoding="utf-8")) for f in sorted(self.files) if f.endswith(".html")}
+        self.pages = {f: Page((folder / f).read_text(encoding="utf-8")) for f in sorted(self.files) if f.endswith(".html") and not f.startswith("assets/")}  # assets/ 里的网页是给人下载的
         found = {plain: masked for page in self.pages.values() for plain, masked in page.code_headings.items() if plain}
         self.code_headings = dict(sorted(found.items(), key=lambda kv: -len(kv[0])))   # 长的先换，免得被短标题截断
 

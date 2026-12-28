@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/business-pm.md
-source_sha: 1375216a7807
+source_sha: a7d3c60a1ac5
 description: "What a business PM does when the customer raises something: make it clear, find the right person, give one answer. Seven situations, who to turn to, who decides."
 ---
 
@@ -119,4 +119,5 @@ This differs by company. See [what a PM can decide](../../core/reference/decisio
 
 Copy the "who to turn to" table and write a real name from your company in each row. If you can't fill a row, ask someone today.
 
+- Keep money, agreements, delivery, customer and people in one place, so nothing is missed: [one project, one book](project-book.md)
 - Practice the hardest one first: [the customer wants 10% off](../../english/business-price-down.md)

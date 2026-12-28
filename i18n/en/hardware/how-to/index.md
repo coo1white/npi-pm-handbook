@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/index.md
-source_sha: 74f8dcb1b532
+source_sha: 6164edfdffb0
 ---
 
 # How-to guides (hardware NPI line)
@@ -12,6 +12,7 @@ How to do one thing: **steps only**. This section covers work that is specific t
 | I want to… | Read this page | Matching template / checklist |
 |---|---|---|
 | Talk with the customer about a quotation, a lower price, an earlier delivery or a complaint | [Business PM: three steps](business-pm.md) | — |
+| Keep money, agreements, delivery, customer and people of one project together | [One project, one book](project-book.md) | [Excel template](/assets/downloads/project-book-en.xlsx) |
 | Review a product's manufacturability | [Do a DFM/DFA review](dfm-dfa-review.md) | [Technical design review](../reference/checklists/tech-review.md) |
 | Work out costs and find savings | [Do cost analysis and cost-down](cost-down.md) | — |
 | Let the customer's price follow a material price | [Price review](price-review.md) | — |

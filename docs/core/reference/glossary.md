@@ -79,6 +79,7 @@
 | <span id="codeowners"></span>CODEOWNERS | —（也叫 Code owner） | 代码负责人清单 | 写着哪个文件归谁管；仓库规则打开后，改到这些文件要负责人批准才能合<br><small>`codeowners` · 出处：[GitHub glossary](https://docs.github.com/articles/github-glossary)</small> | 软件 |
 | <span id="git_commit"></span>Commit | — | 提交 | 存一次改动，写明改了什么<br><small>`git_commit` · 出处：[GitHub glossary](https://docs.github.com/articles/github-glossary)</small> | 软件 |
 | <span id="common_cause"></span>Common cause | —（也叫 Random cause） | 普通原因（一般原因） | 过程本来就有的小波动；要减小它得改过程，光盯操作员没用<br><small>`common_cause` · 出处：[ASQ](https://asq.org/quality-resources/quality-glossary)</small> | 质量 |
+| <span id="complaint"></span>Complaint | —（也叫 Customer complaint） | 投诉（客诉、客户投诉） | 客户对产品、服务或处理投诉的过程表示不满，并等着答复<br><small>`complaint` · 出处：[ISO 9000](https://www.iso.org/standard/45481.html)</small> | 质量 |
 | <span id="seal_compression_ratio"></span>Compression ratio (seal) | — | 压缩率（密封圈） | 密封圈被压掉的厚度 ÷ 原来的线径。压少了会漏，压多了难装、容易坏<br><small>`seal_compression_ratio` · 通行叫法</small> | 质量 |
 | <span id="concession"></span>Concession (Waiver) | Concession | 让步（让步接收、特采） | **做完或到货后**才发现不合格，客户书面同意照收这一批；有的公司和偏离许可合成一种单子<br><small>`concession` · 出处：[ISO 9000](https://www.iso.org/standard/45481.html)</small> | 质量 |
 | <span id="conditional_exit"></span>Conditional exit | — | 有条件放行 | 带着遗留问题过阶段门；每项要有临时措施、负责人、关闭日期、关闭标准和书面风险接受。本手册的叫法；Stage-Gate 的四种结论 Go、Kill、Hold、Recycle 里没有它<br><small>`conditional_exit` · 本手册的叫法</small> | 项目 |
@@ -316,9 +317,11 @@
 | <span id="punch_list"></span>Punch list | — | 遗留项清单 | 验收后还没关的问题；每项要有负责人、关闭日期、关闭标准<br><small>`punch_list` · 通行叫法</small> | 项目 |
 | <span id="planned_value"></span>PV | Planned value | 计划价值 | 按计划，到今天该做完的活在预算里值多少钱<br><small>`planned_value` · 出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)</small> | 项目 |
 | <span id="production_validation_test"></span>PVT | Production Validation Test | 生产验证测试阶段 | 用量产的设备、人和工艺小批做，证明能稳定生产；对应软件的发布候选<br><small>`production_validation_test` · 通行叫法，见 [Formlabs](https://formlabs.com/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/)、[Instrumental](https://instrumental.com/?p=505)</small> | 项目 |
+| <span id="quarterly_business_review"></span>QBR | Quarterly business review | 季度业务评审（季度评审、客户评审） | 客户和供应商每季度一次，看交付、质量、成本的分数，定下改善和负责人<br><small>`quarterly_business_review` · 通行叫法</small> | 项目 |
 | <span id="quad_flat_no_lead"></span>QFN | Quad flat no-lead | 方形扁平无引脚封装 | 主要焊点在芯片底下的封装，外观看不到，要靠 X 光查；侧面没爬锡不等于焊接不良<br><small>`quad_flat_no_lead` · 通行叫法</small> | 产线 |
 | <span id="quality_management_system"></span>QMS | Quality management system | 质量管理体系 | 公司管质量的一整套规定、文件和人；ISO 9001、IATF 16949 审的就是它<br><small>`quality_management_system` · 出处：[ISO 9000](https://www.iso.org/standard/45481.html)</small> | 质量 |
 | <span id="quality_gate"></span>Quality gate | — | 质量门 | 不合格就不让往下走的检查点；产线是检测站，软件是 CI<br><small>`quality_gate` · 通行叫法</small> | 质量 |
+| <span id="quotation"></span>Quotation | — | 报价（报价单） | 卖方书面写明的价格，加上包含什么、不包含什么、按什么假设算、有效到哪天<br><small>`quotation` · 通行叫法</small> | 项目 |
 | <span id="run_at_rate"></span>R@R | Run at rate（也叫 Run@Rate） | 节拍生产（按节拍试生产） | 量产前按报价的速度实跑一段时间，看产能和良率够不够<br><small>`run_at_rate` · 通行叫法，见 [Adient](https://www.adient.com/wp-content/uploads/2022/10/Adient-Global-Supplier-Standards-Manual-–-Quality-Chapter.pdf)</small> | 质量 |
 | <span id="raci_matrix"></span>RACI | Responsible, accountable, consulted, informed（也叫 RACI matrix；Responsibility assignment matrix (RAM)） | 责任分配矩阵（RACI 矩阵） | 每件事写清谁做（R）、谁拍板担责（A，只能一个）、先问谁（C）、事后告诉谁（I）<br><small>`raci_matrix` · 出处：[PMI Lexicon 4.0](https://www.pmi.org/standards/lexicon)</small> | 项目 |
 | <span id="ramp_up"></span>Ramp-up | — | 爬坡 | 从开始量产到达到计划产能的那段时间，每周盯 UPH、良率、OEE<br><small>`ramp_up` · 通行叫法</small> | 项目 |

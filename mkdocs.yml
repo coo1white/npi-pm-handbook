@@ -219,6 +219,7 @@ nav:
       - 操作指南:
           - hardware/how-to/index.md
           - 商务 PM：客户提一件事，三步接住: hardware/how-to/business-pm.md
+          - 一个项目一本账：一处改了，查另外四处: hardware/how-to/project-book.md
           - 读懂 RFQ，一处都不漏: hardware/how-to/read-rfq.md
           - 算出报价，交接给项目: hardware/how-to/quote-and-handover.md
           - 做 DFM/DFA 检讨: hardware/how-to/dfm-dfa-review.md
