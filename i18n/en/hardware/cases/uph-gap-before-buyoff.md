@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/uph-gap-before-buyoff.md
-source_sha: 1ed9b472bdb0
+source_sha: 45103ae7aabf
 ---
 
 # A UPH gap one week before acceptance
@@ -10,6 +10,8 @@ source_sha: 1ed9b472bdb0
 ## Situation
 
 At an overseas site, SAT (site acceptance test) was 7 days away. The contract required a measured UPH (units per hour) of at least 600 over 4 consecutive hours. The line was stable at 540. At the bottleneck station, dispensing, the CT (cycle time) was 5.9 s. The customer's PVT (Production Validation Test) build started on the third day after SAT. If SAT failed, the customer would have to add a manual line at short notice. The customer's production line manager spoke only English and wanted a progress update every afternoon.
+
+(The situation and the numbers are rewritten or fictional.)
 
 ## Decision
 

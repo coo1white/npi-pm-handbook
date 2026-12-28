@@ -1,8 +1,8 @@
 id: q094
-source_sha: fcc8cddd0f06
+source_sha: 536c9eed4825
 source_answer: [A]
 stem: >-
-  A line has been moved from China to a factory in Vietnam, and the original line has already stopped. After the
+  A line has been moved to an overseas factory, and the original line has already stopped. After the
   restart, FPY on a small batch is 3 points lower than on the original line. Requalification is in two weeks, and the
   stock built in advance will last only 18 days. What do you do first?
 options:
@@ -18,5 +18,5 @@ explanation: >-
   delay, requalification is 28 days away, and supply will break in between. A delay is the last resort. D decides
   without evidence that the people are not skilled enough, and waiting a week to look uses up half of the two weeks.
 followup: >-
-  Suppose the comparison shows that humidity in the workshop is 25 percentage points higher than in China. How do you
+  Suppose the comparison shows that humidity in the workshop is 25 percentage points higher than in the original factory. How do you
   prove that it is causing the defects?

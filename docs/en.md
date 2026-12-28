@@ -21,14 +21,14 @@ Yokoten is an open, free handbook for project managers (PMs). It has a shared PM
 
 ## How it is built
 
-- **Requirements first.** The hardware requirements come from typical PM job descriptions in 3C automation. The software requirements come from the maintainer's own practice with AI agents. [`project/requirements.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/requirements.md) maps each requirement to its pages and lists what is planned next.
+- **Requirements first.** The hardware requirements come from typical PM job descriptions. The software requirements come from the maintainer's own practice with AI agents. [`project/requirements.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/requirements.md) maps each requirement to its pages and lists what is planned next.
 - **Checks on every change.** Each pull request runs an anonymization audit (no real customer, contract-manufacturer or project names), flashcard, question-bank and link checks, a translation check (out-of-date pages only give a reminder), and strict builds of the Chinese and English sites.
 - **Decisions on record.** Structural choices are logged in [`project/decisions.md`](https://github.com/coo1white/npi-pm-handbook/blob/main/project/decisions.md).
 - **Honest numbers.** Case figures are fictional or rewritten; rules of thumb are labeled; public sources are linked.
 
 ## Who maintains it
 
-Started and maintained by [@coo1white](https://github.com/coo1white), a project manager for NPI and line-transfer projects on 3C automation lines. Issues and pull requests are welcome on [GitHub](https://github.com/coo1white/npi-pm-handbook), in English or Chinese.
+Started and maintained by [@coo1white](https://github.com/coo1white). Some of the content comes from real work experience and is anonymized. Issues and pull requests are welcome on [GitHub](https://github.com/coo1white/npi-pm-handbook), in English or Chinese.
 
 ## License
 

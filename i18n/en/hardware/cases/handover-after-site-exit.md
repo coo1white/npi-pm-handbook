@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/handover-after-site-exit.md
-source_sha: cf8c9e5d43fe
+source_sha: fec0b9b3dcf2
 ---
 
 # The on-site team left, and the line stopped
@@ -10,6 +10,8 @@ source_sha: cf8c9e5d43fe
 ## Situation
 
 An assembly line passed acceptance at an overseas customer's factory. After three weeks of ramp-up, OEE (overall equipment effectiveness) reached its target. Head office asked the 4 people on site to come home and support the next project. On the fifth day after they left, a robot arm raised an alarm on the night shift. The local technician could not handle it. The line stopped for 6 hours, until an engineer at home logged in remotely and got it running again. The customer's production line manager emailed the PM (project manager) and the PM's boss: *We were told the team was ready.*
+
+(The situation and the numbers are rewritten or fictional.)
 
 ## Decision
 

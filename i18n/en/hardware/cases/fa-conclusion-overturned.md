@@ -1,6 +1,6 @@
 ---
 source: hardware/cases/fa-conclusion-overturned.md
-source_sha: d550b43cfb56
+source_sha: fa4fb1716b17
 ---
 
 # An FA conclusion is overturned
@@ -10,6 +10,8 @@ source_sha: d550b43cfb56
 ## Situation
 
 During PVT (Production Validation Test), the customer reported missing screws in a batch of products: 18 out of 3,000 parts (0.6%). The on-site engineer gave a conclusion the same day: "The operator did not place the part fully in position, so the machine drove the screw into nothing." The FACA (failure analysis and corrective action) draft was already written. The action was "more training". The PM (project manager) had to send the report to the customer the next morning.
+
+(The situation and the numbers are rewritten or fictional.)
 
 ## Decision
 
