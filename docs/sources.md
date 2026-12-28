@@ -463,7 +463,7 @@
     - [Wikipedia: Five whys](https://en.wikipedia.org/wiki/Five_whys)，en.wikipedia.org：5 Whys 的四条局限；补法是手册自己的建议
     - [Card 2017, BMJ Quality & Safety](https://qualitysafety.bmj.com/content/early/2016/09/02/bmjqs-2016-005849.full)，qualitysafety.bmj.com：四条局限里的第一条和第四条
 
-??? note "谁说了算：停、放行、超差能不能用：11 个来源"
+??? note "谁说了算：停、放行、特采：11 个来源"
     [打开这一页](hardware/reference/quality-decisions.md)
 
     - [IATF：ISO/TS 16949:2009 和 IATF 16949:2016 对照表，放在 DNV 网站上](https://www.dnv.com/siteassets/images/pdf-documents/iatf-2009-to-2016-comparison-matrix.pdf)，dnv.com：「IATF 16949 要求：负责产品符合要求的人，必须有权停止发货、停止生产；每个班次都要有人负责」；「返工到完全合格的，客户有要求时才要批准」

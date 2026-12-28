@@ -4,8 +4,8 @@ import Shell from './Shell.astro'; import Hero from './Hero.astro'; import Card 
 import { CHAPTERS, T, L, base, items, kind, later, blurb, outline, question, type Lang } from '../lib/data';
 const { lang, which } = Astro.props as { lang: Lang; which: 'projects' | 'toolbox' }; const b = base(lang), ks = ['模板', '检查表', '速查', '案例'];
 const list = items(lang, (t) => ks.includes(t.kind)), wait = later(lang, (t) => ks.includes(t.kind)), sets = T.projects.map((p) => ({ ...p, all: outline(lang, 'beside:' + p.id) })), open = sets.every((p) => p.all.every((i) => i.state === 'ready')), n = (k: string) => list.filter((i) => i.tag.kind === k).length;
-const h = { projects: L(lang, '跟一个项目，从头走到尾', 'Follow one project from start to finish'), toolbox: L(lang, '工具箱', 'Toolbox') }[which];
-const em = { projects: L(lang, '从头走到尾', 'from start to finish'), toolbox: L(lang, '工具箱', 'Toolbox') }[which];
+const h = { projects: L(lang, '跟一个项目，从头走到尾', 'Follow one project from start to finish'), toolbox: L(lang, '工具', 'Tools') }[which];
+const em = { projects: L(lang, '从头走到尾', 'from start to finish'), toolbox: L(lang, '工具', 'Tools') }[which];
 const d = {
   projects: L(lang, open ? '两个虚构的硬件项目，从立项走到量产和复盘，每一步的文件都能打开看。' : '两个虚构的硬件项目，从立项走到量产和复盘。', open ? 'Two made-up hardware projects, from kickoff to mass production and review, with every document open to read.' : 'Two made-up hardware projects, from kickoff to mass production and review.'),
   toolbox: L(lang, '模板、检查表、速查和案例放在一起，按类型或章筛选。', 'Templates, checklists, quick references and cases in one place. Filter by type or chapter.'),
@@ -19,7 +19,7 @@ const d = {
     <div><b>{L(lang, '章', 'Chapter')}</b><p><button data-set="chapter=" aria-pressed="true">{L(lang, '全部', 'All')}</button>{CHAPTERS.map((c) => <button data-set={'chapter=' + c.id} aria-pressed="false">{c.n}. {L(lang, c.zh, c.en)}</button>)}</p></div>
     <p class="count"><span><span data-count>{list.length}</span>{L(lang, ' 份', ' items')}</span><a class="link" href={b + 'terms/'}>{L(lang, '术语索引：每个专业词一个固定编号和出处', 'Term index: one fixed ID and a source for every term')}</a></p>
   </div>
-  {ks.map((k) => <section class="group" data-group id={k === '案例' ? 'cases' : undefined}><h2>{kind(lang, k)}</h2><ul class="cards">{list.filter((i) => i.tag.kind === k).map((i) => <li data-row data-kind={k} data-chapter={[i.tag.chapter, ...(i.tag.also || [])].join('|')}><Card url={i.url} t={i.t} d={blurb(lang, i.id)} /></li>)}</ul></section>)}
+  {ks.map((k) => <section class="group" data-group id={{ 模板: 'templates', 检查表: 'checklists', 案例: 'cases' }[k]}><h2>{kind(lang, k)}</h2><ul class="cards">{list.filter((i) => i.tag.kind === k).map((i) => <li data-row data-kind={k} data-chapter={[i.tag.chapter, ...(i.tag.also || [])].join('|')}><Card url={i.url} t={i.t} d={blurb(lang, i.id)} /></li>)}</ul></section>)}
   <Later lang={lang} list={wait} /></Fragment>}
   </div>
 </Shell>

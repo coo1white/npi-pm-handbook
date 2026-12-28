@@ -246,7 +246,7 @@ nav:
           - hardware/reference/index.md
           - 指标速查: hardware/reference/metrics.md
           - 质量这边都有谁: hardware/reference/quality-roles.md
-          - 谁说了算：停、放行、超差能不能用: hardware/reference/quality-decisions.md
+          - 谁说了算：停、放行、特采: hardware/reference/quality-decisions.md
           - 质量工具速查: hardware/reference/quality-tools.md
           - 质量算例（AOI 一致性、DOE）: hardware/reference/worked-examples.md
           - SMT 与测试站速查: hardware/reference/smt-inspection.md

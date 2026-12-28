@@ -25,16 +25,15 @@ BUFFER_ROW = "K"
 # 不合格的放最前，其余按这个次序
 CHECK_ROWS = ["P5", "P2", "P3", "P4", "S", "P6", "D"]
 CHECK_COLUMNS = {"en": "ABFGHI", "zh": "ABHIJK"}
-RESULT_WORDS = {"过 Pass": "合格", "没过 Fail": "不合格", "没测 Not tested": "没测"}
 # 卡片上的指标名、第几张工作表、哪一格、怎么写
 LINE_ROWS = [
     ("UPH now", "现在每小时良品", 1, "C14", "count"),
     ("UPH target", "目标", 1, "C5", "count"),
     ("Cycle time now", "现在的节拍（CT）", 1, "C9", "seconds"),
     ("Max cycle time to hit target", "目标节拍", 1, "C13", "seconds"),
-    ("To cut", "还要缩短", 1, "C16", "seconds"),
+    ("Cycle time to cut", "还要缩短", 1, "C16", "seconds"),
     ("OEE", "OEE", 1, "C19", "percent"),
-    ("Rolled yield (RTY)", "直通率（RTY）", 2, "G17", "percent"),
+    ("Rolled throughput yield (RTY)", "直通率（RTY）", 2, "G17", "percent"),
 ]
 
 
@@ -106,12 +105,12 @@ def read_issues(lang):
         due, closed = as_date(row[11] or row[10]), as_date(row[18])
         is_open = row[13] not in ("Closed", "Won't Fix")
         rows.append({
-            "id": row[0], "issue": short_issue(row[3]), "station": row[2], "owner": row[9],
-            "due": day(due), "status": row[13], "closed": None if is_open else day(closed),
+            "id": row[0], "issue": short_issue(row[3]), "owner": row[9],
+            "due": day(due), "closed": None if is_open else day(closed),
             "late_days": max(0, (today - due).days) if is_open else 0,
         })
     rows.sort(key=lambda item: (item["closed"] is not None, item["due"]))
-    return {"today": day(today), "rows": rows}
+    return {"rows": rows}
 
 
 def written(value, number_format):
@@ -132,7 +131,7 @@ def read_checks(lang):
             "id": cell(number).value, "check": cell(check).value, "rule": cell(rule).value,
             "target": written(cell(target).value, cell(target).number_format) if is_measured else "",
             "actual": written(cell(actual).value, cell(actual).number_format),
-            "result": RESULT_WORDS.get(cell(result).value, cell(result).value),
+            "result": cell(result).value.split(" ")[0],
         }
     return {"rows": [rows[key] for key in CHECK_ROWS]}
 
@@ -147,7 +146,7 @@ def read_line(lang):
             text = f"{value * 100:.1f}".removesuffix(".0") + "%"
         else:
             text = f"{value:.1f} {seconds}" if kind == "seconds" else f"{value:g}"
-        rows.append({"metric": english if lang == "en" else chinese, "value": text})
+        rows.append({"cell": cell, "metric": english if lang == "en" else chinese, "value": text})
     return {"rows": rows}
 
 
@@ -158,7 +157,7 @@ WEEK = 7
 def read_tracker(lang):
     """近期待办：逾期的、7 天内到期的、没写日期的，和台账网页的算法一样"""
     book = open_book("project-book-example", lang)
-    today = date(2027, 3, 4)
+    today = as_date(book[0]["C12"].value)  # 「总览」里的「今天按哪天算」
     tables = []
     for sheet in book[1:7]:
         names = [str(cell.value).split("\n")[0] for cell in sheet[1]]
@@ -182,11 +181,11 @@ def read_tracker(lang):
             due = as_date(row[find("Due date")])
             if find("Next step") is not None and is_open and not str(state).endswith("In force") and (due is None or (due - today).days <= WEEK):
                 who = row[find("Who to ask")] or row[find("Owner")]
-                todo.append({"id": row[0], "item": row[2], "next": row[find("Next step")], "who": who, "dept": people[who], "due": day(due), "days": (due - today).days})
+                todo.append({"id": row[0], "item": row[2], "next": row[find("Next step")], "who": who, "dept": people[who], "due": day(due), "days": (due - today).days if due else None})
         areas.append([title.split(" ")[0] if lang == "zh" else title, opened])
-    todo.sort(key=lambda item: item["due"])
-    return {"today": day(today), "needs_action": len(todo), "overdue": sum(item["days"] < 0 for item in todo),
-            "areas": areas, "rows": todo[:TRACKER_ROWS], "ids": [item["id"] for item in todo]}
+    todo.sort(key=lambda item: item["due"] or "9999")
+    return {"needs_action": len(todo), "overdue": sum((item["days"] or 0) < 0 for item in todo),
+            "areas": areas, "rows": todo[:TRACKER_ROWS]}
 
 
 def read_all():

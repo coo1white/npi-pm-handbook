@@ -1,7 +1,8 @@
 ---
-// 深浅色和语言。这一页没有另一种语言时，直说去的是首页
-import { L, base, type Lang } from '../lib/data'; import Icon from './Icon.astro';
+// 深浅色和语言。语言和大公司的网站一样：地球图标加现在的语言，点开是每种语言用自己的字写的名字。这一页没有另一种语言时，直说去的是首页
+import { L, homeUrl, type Lang } from '../lib/data'; import Icon from './Icon.astro';
 const { lang, alt } = Astro.props as { lang: Lang; alt?: string };
+const list = ([['en', 'English', 'English home'], ['zh', '简体中文', '中文首页']] as const).map(([l, name, home]) => ({ l, isNow: l === lang, t: l === lang || alt ? name : home, u: l === lang ? '#main' : alt || homeUrl(l) }));
 ---
 <button class="theme" type="button" data-theme-toggle aria-label={L(lang, '换成深色或浅色', 'Switch between light and dark')}><span><Icon n="sun" s={18} /></span><span><Icon n="moon" s={18} /></span></button>
-<a class="language" href={alt || base(lang === 'zh' ? 'en' : 'zh')} lang={lang === 'zh' ? 'en' : 'zh'} data-lang-to={lang === 'zh' ? 'en' : 'zh'}><Icon n="globe" s={18} />{alt ? (lang === 'zh' ? 'English' : '中文') : (lang === 'zh' ? 'English home' : '中文首页')}</a>
+<details class="lang-menu"><summary><span class="unseen">{L(lang, '语言：', 'Language: ')}</span><Icon n="globe" s={18} />{L(lang, '简体中文', 'English')}<Icon n="down" s={16} /></summary><ul>{list.map((x) => <li><a href={x.u} lang={x.l} hreflang={x.l} data-lang-to={x.l} aria-current={x.isNow ? 'true' : undefined}>{x.t}</a></li>)}</ul></details>

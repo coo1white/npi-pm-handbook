@@ -45,7 +45,7 @@ test('间距只用表里那几档；让开前面的号可以，只准在左右',
   for (const x of ['margin-top: 24px', 'padding: 12px 20px 12px 56px', 'padding-left: 100px', 'margin: 0 calc(50% - 480px)', 'padding: 64px max(48px, calc((100vw - var(--content)) / 2)) 48px', 'margin: 0 -1px -1px 0', 'padding: 2px 0', 'gap: 8px 32px !important']) assert.ok(!off(x), x);
 });
 test('标题的蓝字：只有一个词的，整个是蓝的', () => {
-  for (const [u, em] of [['/toolbox/', '工具箱'], ['/en/toolbox/', 'Toolbox']]) assert.match(read(u), new RegExp(`<h1><em>${em}</em></h1>`), u);
+  for (const [u, em] of [['/toolbox/', '工具'], ['/en/toolbox/', 'Tools']]) assert.match(read(u), new RegExp(`<h1><em>${em}</em></h1>`), u);
 });
 test('时间线都不按比例，图下面都写明', () => {
   for (const u of ['hardware/how-to/plan-materials/', 'hardware/how-to/delivery-plan/', 'hardware/how-to/line-down-response/']) for (const l of ['', 'en/']) { assert.equal((read('/' + l + u).match(/data-kind="timeline"[^]*?<figcaption>[^]*?<\/figcaption>/)[0].match(/比例|to scale/gi) || []).length, 1, l + u); assert.deepEqual(page(l + u, (h) => h.replace(/(按|照)?比例|to scale/gi, '')), ['a timeline says that it is not to scale'], l + u); }

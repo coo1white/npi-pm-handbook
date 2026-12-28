@@ -18,6 +18,8 @@
   $$('[data-lang-to]').forEach((a) => a.addEventListener('click', () => keep(a.dataset.langTo)));
   if (lb && !lang0 && (navigator.language || '').toLowerCase().startsWith('zh') !== zh) lb.hidden = false;
   if (lb) $('[data-lb-x]').addEventListener('click', () => { lb.hidden = true; keep(zh ? 'zh' : 'en'); });
+  // 旧版面的语言菜单：按 Esc、点别处就收起来。新版面的由 behaviour.js 管
+  if (!$('.site-head')) { const shut = (keep) => $$('details.lang-menu[open]').forEach((d) => { if (d !== keep) d.open = false; }); document.addEventListener('click', (e) => shut(e.target.closest('details.lang-menu'))); addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); }); }
   // 手机菜单
   const menu = $('#menu');
   $$('[data-menu]').forEach((b) => b.addEventListener('click', () => menu && menu.showModal()));
@@ -32,7 +34,7 @@
   // 全角的字母和标点当普通的比；一个字换一个字，标出来的位置才对得上
   const fold = (s) => [...s].map((c) => { const n = c.normalize('NFKC').toLowerCase(); return n.length === c.length ? n : c; }).join('');
   const open = async (v) => {
-    if (!dlg.open) dlg.showModal(); if (typeof v === 'string') q.value = v; q.focus();
+    if (fresh && $('dialog.drawer[open]')) $('dialog.drawer[open]').close(); if (!dlg.open) dlg.showModal(); // 先关菜单，再开搜索，关掉搜索时光标才回得去 if (typeof v === 'string') q.value = v; q.focus();
     bad = lost = false; run();
     if (!idx) { try { idx = await fetch(BASE + 'titles.json?v=' + (R.dataset.v || '')).then((r) => { if (!r.ok) throw r.status; return r.json(); }); } catch { bad = true; } run(); }
     if (full === undefined) { full = null; try { full = await import(new URL(ROOT + 'pagefind/pagefind.js', location.href)); await full.init(); } catch { full = undefined; lost = true; } run(); }
@@ -52,7 +54,8 @@
   const hit = (s, Y) => { const low = fold(s), W = way(s, Y) || Y[0]; let out = '', at = 0; for (;;) { let i = -1, n = 0; for (const w of W) { const k = find(low, w, at); if (k && (i < 0 || k[0] < i)) [i, n] = k; } if (i < 0) return out + esc(s.slice(at)); out += esc(s.slice(at, i)) + '<mark>' + esc(s.slice(i, i + n)) + '</mark>'; at = i + n; } };
   const has = (s, Y) => !!way(s, Y);
   // 新版面里一组结果是一个 group，小标题是它的名字；没有结果时是一句话
-  const show = (html) => { let n = 0; res.innerHTML = !fresh ? html : html.split(/(?=<h3>)/).map((part) => { const [, t = '', body = part] = part.match(/^<h3>([^]*?)<\/h3>([^]*)$/) || []; return !body ? `<div class="search-say"><p class="search-title">${t}</p></div>` : `<div role="group" aria-labelledby="sg${n}"><div class="search-group" id="sg${n++}">${t}</div>${body.replace(/<a /g, '<a class="hit" role="option" tabindex="-1" ')}</div>`; }).join(''); };
+  const starts = fresh ? res.innerHTML : ''; // 还没打字时的四个去处
+  const show = (html) => { let n = 0; const at = fresh && $('[aria-selected=true]', res), keep = at && at.getAttribute('href'); res.innerHTML = !fresh ? html : !html ? starts : html.split(/(?=<h3>)/).map((part) => { const [, t = '', body = part] = part.match(/^<h3>([^]*?)<\/h3>([^]*)$/) || []; return !body ? `<div class="search-say"><p class="search-title">${t}</p></div>` : `<div role="group" aria-labelledby="sg${n}"><div class="search-group" id="sg${n++}">${t}</div>${body.replace(/<a /g, '<a class="hit" role="option" tabindex="-1" ')}</div>`; }).join(''); const same = keep && $$('.hit', res).find((a) => a.getAttribute('href') === keep); if (same) same.setAttribute('aria-selected', 'true'); };
   const msg = (s, b = '') => show(`<h3>${s}</h3>${b}`);
   const askLink = (v) => `<a href="${esc(abs(zh ? '/ask/' : '/en/ask/'))}#q=${encodeURIComponent(v)}"><b>${zh ? '拿这句话去问手册' : 'Ask the handbook this question'}</b></a>`;
   const row = (u, t, k, w, sub) => `<a href="${esc(abs(u))}"><b>${hit(t, w)}</b><i>${esc(k)}</i>${sub ? `<span>${sub}</span>` : ''}</a>`;
@@ -99,7 +102,7 @@
   if (dlg) {
     q.addEventListener('input', run);
     q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !typing(e)) { e.preventDefault(); const a = $('[aria-selected=true]', res) || $('a', res); if (a) a.click(); } });
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); if (e.target.closest('a')) dlg.close(); });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg && !fresh) dlg.close(); if (e.target.closest('a')) dlg.close(); });
     $$('[data-search]').forEach((b) => b.addEventListener('click', () => open(b.dataset.search || undefined)));
     addEventListener('keydown', (e) => { if ((e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); open(); } });
   }

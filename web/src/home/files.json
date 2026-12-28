@@ -1,7 +1,6 @@
 {
   "en": {
     "tracker": {
-      "today": "2027-03-04",
       "needs_action": 6,
       "overdue": 1,
       "areas": [
@@ -63,14 +62,6 @@
           "due": "2027-03-05",
           "days": 1
         }
-      ],
-      "ids": [
-        "D-002",
-        "M-004",
-        "M-006",
-        "A-006",
-        "C-002",
-        "C-005"
       ]
     },
     "plan": {
@@ -79,7 +70,7 @@
       "rows": [
         {
           "id": "A",
-          "task": "Lamp bases, 2,400 units",
+          "task": "Lamp bases, 500 units",
           "who": "Mei",
           "dept": "Purchasing",
           "start": "2027-02-22",
@@ -91,7 +82,7 @@
         },
         {
           "id": "C",
-          "task": "New LED driver after the flicker issue",
+          "task": "Final LED driver",
           "who": "Leo",
           "dept": "Engineering",
           "start": "2027-03-01",
@@ -115,7 +106,7 @@
         },
         {
           "id": "I",
-          "task": "Assembly, 2,400 units",
+          "task": "Assembly, 500 units",
           "who": "Dan",
           "dept": "Production",
           "start": "2027-03-25",
@@ -142,7 +133,7 @@
         },
         {
           "id": "L",
-          "task": "Ship to the customer",
+          "task": "Ship the first lot",
           "who": "Ken",
           "dept": "Planning",
           "start": "2027-04-12",
@@ -155,55 +146,44 @@
       ]
     },
     "mil": {
-      "today": "2026-08-28",
       "rows": [
         {
           "id": "MIL-048",
           "issue": "Jams 3 times an hour; UPH down to 520",
-          "station": "ST1 loading",
           "owner": "Leo",
           "due": "2026-08-27",
-          "status": "In Progress",
           "closed": null,
           "late_days": 1
         },
         {
           "id": "MIL-041",
           "issue": "Torque failures 1.2%, mostly on the night shift",
-          "station": "ST2 screw fastening",
           "owner": "Chen",
           "due": "2026-08-31",
-          "status": "Verifying",
           "closed": null,
           "late_days": 0
         },
         {
           "id": "MIL-036",
           "issue": "Pick-up failures 0.8%",
-          "station": "ST1 loading",
           "owner": "Mei",
           "due": "2026-09-02",
-          "status": "Reopened",
           "closed": null,
           "late_days": 0
         },
         {
           "id": "MIL-053",
           "issue": "Scratch inside the fixture",
-          "station": "ST2 screw fastening",
           "owner": "Mei",
           "due": "2026-09-04",
-          "status": "Open",
           "closed": null,
           "late_days": 0
         },
         {
           "id": "MIL-038",
           "issue": "Check sheet has no line for torque calibration",
-          "station": "ST2 screw fastening",
           "owner": "Ana",
           "due": "2026-08-28",
-          "status": "Closed",
           "closed": "2026-08-27",
           "late_days": 0
         }
@@ -272,31 +252,38 @@
     "line": {
       "rows": [
         {
+          "cell": "C14",
           "metric": "UPH now",
           "value": "510"
         },
         {
+          "cell": "C5",
           "metric": "UPH target",
           "value": "600"
         },
         {
+          "cell": "C9",
           "metric": "Cycle time now",
           "value": "6.0 s"
         },
         {
+          "cell": "C13",
           "metric": "Max cycle time to hit target",
           "value": "5.1 s"
         },
         {
-          "metric": "To cut",
+          "cell": "C16",
+          "metric": "Cycle time to cut",
           "value": "0.9 s"
         },
         {
+          "cell": "C19",
           "metric": "OEE",
           "value": "85%"
         },
         {
-          "metric": "Rolled yield (RTY)",
+          "cell": "G17",
+          "metric": "Rolled throughput yield (RTY)",
           "value": "98.6%"
         }
       ]
@@ -304,7 +291,6 @@
   },
   "zh": {
     "tracker": {
-      "today": "2027-03-04",
       "needs_action": 6,
       "overdue": 1,
       "areas": [
@@ -366,14 +352,6 @@
           "due": "2027-03-05",
           "days": 1
         }
-      ],
-      "ids": [
-        "D-002",
-        "M-004",
-        "M-006",
-        "A-006",
-        "C-002",
-        "C-005"
       ]
     },
     "plan": {
@@ -382,7 +360,7 @@
       "rows": [
         {
           "id": "A",
-          "task": "灯座到料，2,400 个",
+          "task": "灯座到料，500 个",
           "who": "Mei",
           "dept": "采购",
           "start": "2027-02-22",
@@ -394,7 +372,7 @@
         },
         {
           "id": "C",
-          "task": "灯闪问题后换 LED 驱动",
+          "task": "LED 驱动定稿",
           "who": "Leo",
           "dept": "工程",
           "start": "2027-03-01",
@@ -418,7 +396,7 @@
         },
         {
           "id": "I",
-          "task": "组装 2,400 台",
+          "task": "组装 500 台",
           "who": "Dan",
           "dept": "生产",
           "start": "2027-03-25",
@@ -445,7 +423,7 @@
         },
         {
           "id": "L",
-          "task": "给客户出货",
+          "task": "首批出货",
           "who": "Ken",
           "dept": "计划",
           "start": "2027-04-12",
@@ -458,55 +436,44 @@
       ]
     },
     "mil": {
-      "today": "2026-08-28",
       "rows": [
         {
           "id": "MIL-048",
           "issue": "每小时卡料 3 次，UPH 掉到 520",
-          "station": "ST1 上料",
           "owner": "Leo",
           "due": "2026-08-27",
-          "status": "In Progress",
           "closed": null,
           "late_days": 1
         },
         {
           "id": "MIL-041",
           "issue": "扭力不合格 1.2%，集中在夜班",
-          "station": "ST2 锁螺丝",
           "owner": "Chen",
           "due": "2026-08-31",
-          "status": "Verifying",
           "closed": null,
           "late_days": 0
         },
         {
           "id": "MIL-036",
           "issue": "取料失败 0.8%",
-          "station": "ST1 上料",
           "owner": "Mei",
           "due": "2026-09-02",
-          "status": "Reopened",
           "closed": null,
           "late_days": 0
         },
         {
           "id": "MIL-053",
           "issue": "治具内侧划伤",
-          "station": "ST2 锁螺丝",
           "owner": "Mei",
           "due": "2026-09-04",
-          "status": "Open",
           "closed": null,
           "late_days": 0
         },
         {
           "id": "MIL-038",
           "issue": "点检表里没有扭力校准这一项",
-          "station": "ST2 锁螺丝",
           "owner": "Ana",
           "due": "2026-08-28",
-          "status": "Closed",
           "closed": "2026-08-27",
           "late_days": 0
         }
@@ -575,30 +542,37 @@
     "line": {
       "rows": [
         {
+          "cell": "C14",
           "metric": "现在每小时良品",
           "value": "510"
         },
         {
+          "cell": "C5",
           "metric": "目标",
           "value": "600"
         },
         {
+          "cell": "C9",
           "metric": "现在的节拍（CT）",
           "value": "6.0 秒"
         },
         {
+          "cell": "C13",
           "metric": "目标节拍",
           "value": "5.1 秒"
         },
         {
+          "cell": "C16",
           "metric": "还要缩短",
           "value": "0.9 秒"
         },
         {
+          "cell": "C19",
           "metric": "OEE",
           "value": "85%"
         },
         {
+          "cell": "G17",
           "metric": "直通率（RTY）",
           "value": "98.6%"
         }

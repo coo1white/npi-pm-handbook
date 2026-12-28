@@ -1,6 +1,6 @@
 ---
 source: sources.md
-source_sha: 5b8fb1882a17
+source_sha: 09f2729c5a50
 ---
 
 # Sources by page
@@ -24,9 +24,9 @@ If a link is dead or does not match, [tell us](https://github.com/coo1white/yoko
 | [Chapter 4. Delivery and payment](#s-4-delivery) | 11 | 2 |
 | [Chapter 5. Continuous improvement](#s-5-improvement) | 2 | 0 |
 | [Chapter 6. Stakeholders and communication](#s-6-people) | 7 | 12 |
-| [Chapter 7. Scope, schedule and cost](#s-7-scope-schedule-cost) | 3 | 3 |
+| [Chapter 7. Scope, schedule, and cost](#s-7-scope-schedule-cost) | 3 | 3 |
 | [Chapter 8. Quality and issues](#s-8-quality-issues) | 11 | 8 |
-| [Chapter 9. Risk, change and decision rights](#s-9-risk-change) | 4 | 4 |
+| [Chapter 9. Risk, change, and decision rights](#s-9-risk-change) | 4 | 4 |
 | [Project Falcon (made up)](#s-falcon) | 7 | 1 |
 | [Project Heron (made up)](#s-heron) | 0 | 19 |
 | [Case list, practice and templates](#s-rest) | 2 | 3 |
@@ -379,7 +379,7 @@ If a link is dead or does not match, [tell us](https://github.com/coo1white/yoko
 | [Word table for talking to customers: say what they will understand](english/customer-word-table.md) | The handbook's own summary, no public source |
 | [Common mistakes](english/common-mistakes.md) | The handbook's own summary, no public source |
 
-## Chapter 7. Scope, schedule and cost { #s-7-scope-schedule-cost }
+## Chapter 7. Scope, schedule, and cost { #s-7-scope-schedule-cost }
 
 ??? note "Write a scope statement: 4 sources"
     [Open the page](core/how-to/scope-statement.md)
@@ -568,7 +568,7 @@ If a link is dead or does not match, [tell us](https://github.com/coo1white/yoko
 | [The customer raises a concern: explain the fix, or buy time](english/customer-concern-response.md) | Made-up teaching example |
 | [Work with the quality team: what to bring, and when](hardware/how-to/work-with-quality.md) | The handbook's own summary, no public source |
 
-## Chapter 9. Risk, change and decision rights { #s-9-risk-change }
+## Chapter 9. Risk, change, and decision rights { #s-9-risk-change }
 
 ??? note "Start a risk register on day one: 5 sources"
     [Open the page](core/how-to/risk-register.md)

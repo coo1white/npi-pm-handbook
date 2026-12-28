@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/materials-and-changes.md
-source_sha: 72ea0f0fa87d
+source_sha: 45748838041c
 description: "What to do first when a drawing changes, a part must be replaced, a part is discontinued, parts are short, or incoming material fails, and who approves it."
 ---
 

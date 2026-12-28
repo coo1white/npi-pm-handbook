@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/schedule.md
-source_sha: 8656d90dec11
+source_sha: f367a6cc6238
 ---
 
 # Project schedule template
@@ -11,7 +11,7 @@ PM = project manager.
 
 **[Download the Excel template](/assets/downloads/schedule-template-en.xlsx)**: in English, so you can send it to the customer. The formulas are already in it, and it prints on A4 (`Holidays` in portrait, the other sheets in landscape). For your Chinese team, there is a [Chinese version](/assets/downloads/schedule-template.xlsx) with the same rules and formulas.
 
-1. Look at the sheet `Plan`. It holds the [desk lamp example](#example) below. Change one duration and see what moves.
+1. Look at the sheet `Plan`. It holds the [wall lamp example](#example) below. Change one duration and see what moves.
 2. Enter the days without work in `Holidays`; see [How to enter long holidays](#holidays). If there are none, leave it empty.
 3. In `Blank`, enter the start date in B1, the fixed date in B2 and the data date in B4. Then fill in the light yellow cells from row 7 down; see [How to fill in each column](#columns). Gray cells are formulas; leave them alone. There is room for 30 tasks.
 4. If the last column, Predecessor check, is empty everywhere, and there is no purple message to the right of B1–B4, there is no wrong entry. Then read your dates once more: the sheet cannot tell that May 11 was typed as November 5. After that, update it every week with [these steps](#weekly).
@@ -22,7 +22,7 @@ Zero float is orange, "Late" is red, and wrong entries are purple. If you see `#
 
 ## Build it yourself (backup)
 
-Use this section only if the downloaded file does not open, or if you want to move the plan to an online sheet. The formulas use Excel functions. An online sheet works only if it has functions with the same names. First set up the desk lamp example. When your numbers match, put in your own tasks.
+Use this section only if the downloaded file does not open, or if you want to move the plan to an online sheet. The formulas use Excel functions. An online sheet works only if it has functions with the same names. First set up the wall lamp example. When your numbers match, put in your own tasks.
 
 **1. Create two worksheets** named exactly `Plan` and `Holidays`; the formulas use these names. In `Holidays`, write a heading in A1, then one date per cell from A2 down. Leave them empty for now.
 
@@ -115,26 +115,26 @@ The sheet `Plan` in the downloaded file uses these 8 formulas. They are written 
 - **If you work six days a week**: replace `WORKDAY(a,b,holidays)` with `WORKDAY.INTL(a,b,11,holidays)`, and `NETWORKDAYS` with `NETWORKDAYS.INTL` in the same way. 11 means only Sunday is off. Change the whole sheet and B3 together.
 - **It supports only "the next task starts when the previous one is finished".** For overlaps or waiting days, split the task, or put the waiting time in a row of its own.
 
-## Completed example: desk lamp, April lot { #example }
+## Completed example: new wall lamp, first lot { #example }
 
-A fictional project: 2,400 desk lamps have to ship on April 12, 2027. Only weekends are excluded. If the predecessor check is empty everywhere, nothing is wrong. The data date is 2027-03-04.
+A fictional project: the first 500 units of a new wall lamp have to ship on April 12, 2027. Only weekends are excluded. If the predecessor check is empty everywhere, nothing is wrong. The data date is 2027-03-04.
 
-**How to read it**: the lamp bases were due on March 2 and are now expected on March 4, so their variance is 2. Every critical task behind them moves by the same 2 days, down to packing. The buffer had 5 days and has 3 left, so the ship date still holds: variance 0. The new LED driver has 2 days of float, so it is not the first thing to worry about.
+**How to read it**: the lamp bases were due on March 2 and are now expected on March 4, so their variance is 2. Every critical task behind them moves by the same 2 days, down to packing. The buffer had 5 days and has 3 left, so the ship date still holds: variance 0. The final LED driver has 2 days of float, so it is not the first thing to worry about.
 
 | ID | Phase | Task | Owner | Predecessors | Duration | Earliest start | Earliest finish | Latest finish | Float | Baseline date | Forecast date | Actual date | Variance | Status | Predecessor check |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A | Parts | Lamp bases, 2,400 units | Mei, Purchasing | | 9 | 0 | 9 | 9 | 0 | 2027-03-02 | 2027-03-04 | | 2 | Critical | |
-| B | Parts | Find the cause of the flicker | Ana, Quality | | 5 | 0 | 5 | 7 | 2 | 2027-02-26 | 2027-02-26 | 2027-02-26 | 0 | Done | |
-| C | Parts | New LED driver after the flicker issue | Leo, Engineering | B | 8 | 5 | 13 | 15 | 2 | 2027-03-10 | 2027-03-10 | | 0 | Has float | |
+| A | Parts | Lamp bases, 500 units | Mei, Purchasing | | 9 | 0 | 9 | 9 | 0 | 2027-03-02 | 2027-03-04 | | 2 | Critical | |
+| B | Parts | Test the LED driver samples | Ana, Quality | | 5 | 0 | 5 | 7 | 2 | 2027-02-26 | 2027-02-26 | 2027-02-26 | 0 | Done | |
+| C | Parts | Final LED driver | Leo, Engineering | B | 8 | 5 | 13 | 15 | 2 | 2027-03-10 | 2027-03-10 | | 0 | Has float | |
 | D | Parts | Incoming inspection of the lamp bases | Ana, Quality | A | 3 | 9 | 12 | 12 | 0 | 2027-03-05 | 2027-03-09 | | 2 | Critical | |
 | E | Parts | Paint and cure the lamp bases | Dan, Production | D | 3 | 12 | 15 | 15 | 0 | 2027-03-10 | 2027-03-12 | | 2 | Critical | |
 | F | Pilot build | Pilot build, 50 units | Dan, Production | C,E | 3 | 15 | 18 | 18 | 0 | 2027-03-15 | 2027-03-17 | | 2 | Critical | |
 | G | Pilot build | Drop test and burn-in | Ana, Quality | F | 4 | 18 | 22 | 22 | 0 | 2027-03-19 | 2027-03-23 | | 2 | Critical | |
 | H | Pilot build | Customer approves the golden sample | Robin, Customer | G | 1 | 22 | 23 | 23 | 0 | 2027-03-22 | 2027-03-24 | | 2 | Critical | |
-| I | Production | Assembly, 2,400 units | Dan, Production | H | 7 | 23 | 30 | 30 | 0 | 2027-03-31 | 2027-04-02 | | 2 | Critical | |
+| I | Production | Assembly, 500 units | Dan, Production | H | 7 | 23 | 30 | 30 | 0 | 2027-03-31 | 2027-04-02 | | 2 | Critical | |
 | J | Production | Final inspection and packing | Ana, Quality | I | 2 | 30 | 32 | 32 | 0 | 2027-04-02 | 2027-04-06 | | 2 | Critical | |
 | K | Shipping | Buffer, 3 of 5 days left | Jo, PM | J | 3 | 32 | 35 | 35 | 0 | 2027-04-09 | 2027-04-09 | | 0 | Critical | |
-| L | Shipping | Ship to the customer | Ken, Planning | K | 1 | 35 | 36 | 36 | 0 | 2027-04-12 | 2027-04-12 | | 0 | Critical | |
+| L | Shipping | Ship the first lot | Ken, Planning | K | 1 | 35 | 36 | 36 | 0 | 2027-04-12 | 2027-04-12 | | 0 | Critical | |
 
 **Check three cells by hand**: earliest start of F = max(13, 15) = 15; latest finish of C = 18 − 3 = 15; float of C = 15 − 13 = 2. If they do not match, look at column P first. Then check that each formula is in the cell named in its heading.
 
@@ -157,4 +157,4 @@ The status column is only for the team, to follow single tasks. The green, yello
 - **If one supplier is closed for longer**: the sheet has only one list of holidays, so add the extra days to that supplier's duration.
 - **It does not recognize make-up working days on weekends**: the formulas still treat them as days off, so the result comes out too late. Once a supplier confirms in writing that they will work those days, subtract them from the duration in that row.
 
-**Example**: move the desk lamp plan to start date 2027-01-25 and fixed date 2027-03-15, and clear M8 (the actual date). In `Holidays`, enter 2027-02-05 to 02-13, of which 6 are weekdays. B3 goes from 36 to 30, the float of the ship row goes from 0 to −6, and its forecast date goes from 03-15 to 03-23. This does not count the two make-up Sundays. For how to look up a holiday and plan for it early, see "Plan long holidays separately" in [Build a project schedule](../../how-to/build-schedule.md).
+**Example**: move the wall lamp plan to start date 2027-01-25 and fixed date 2027-03-15, and clear M8 (the actual date). In `Holidays`, enter 2027-02-05 to 02-13, of which 6 are weekdays. B3 goes from 36 to 30, the float of the ship row goes from 0 to −6, and its forecast date goes from 03-15 to 03-23. This does not count the two make-up Sundays. For how to look up a holiday and plan for it early, see "Plan long holidays separately" in [Build a project schedule](../../how-to/build-schedule.md).

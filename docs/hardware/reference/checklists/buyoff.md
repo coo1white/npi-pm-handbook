@@ -2,7 +2,7 @@
 
 FAT 在设备商工厂做，SAT 在客户现场做，检查项基本相同，标「SAT」的只在现场做。
 
-**[下载 Excel 版](../../../assets/downloads/buyoff-checklist.xlsx)**：中英两列，填实测自动判过没过，没过的进遗留项，最后一页汇总能不能签。A4 横向可打印，附 Falcon 例子。只给英文客户看的，下载[英文版](../../../assets/downloads/buyoff-checklist-en.xlsx)，全是英文，检查项和规则一样。
+**[下载 Excel 版](../../../assets/downloads/buyoff-checklist.xlsx)**：中英两列，填实测自动判合格或不合格，不合格的进遗留项，最后一页汇总能不能签。A4 横向可打印，附 Falcon 例子。只给英文客户看的，下载[英文版](../../../assets/downloads/buyoff-checklist-en.xlsx)，全是英文，检查项和规则一样。
 
 **怎么用**：
 

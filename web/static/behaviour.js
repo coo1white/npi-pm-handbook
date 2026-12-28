@@ -73,6 +73,8 @@
     box.setAttribute('aria-activedescendant', options[at].id)
     if (step) options[at].scrollIntoView({ block: 'nearest' })
   }
+  /* the command key has its own sign */
+  if (/^(Mac|iP)/.test(navigator.platform || '')) all('.search-keys .key-cap').forEach(function (cap) { if (cap.textContent === 'Ctrl') cap.textContent = '⌘' })
   all('dialog.search-window').forEach(function (win) {
     var body = win.querySelector('.search-body')
     if (win.dataset.ready || !body) return
@@ -247,7 +249,7 @@
   })
 
   page.addEventListener('keydown', function (event) {
-    if (event.isComposing) return
+    if (event.isComposing || event.keyCode === 229) return /* choosing characters with an input method; old Safari says it only with 229 */
     var isSearch = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k'
     if (isSearch && showSearch()) return event.preventDefault()
     if (event.key === 'Escape') return openMenus().forEach(function (menu) { menu.open = false; menu.querySelector('summary').focus() })
