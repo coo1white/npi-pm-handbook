@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/mil.md
-source_sha: 36cb94b678db
+source_sha: 02e1ace0cb74
 ---
 
 # MIL (master issue list) template
@@ -34,7 +34,7 @@ The sheet looks for these words, so write them as shown (upper or lower case doe
 
 ## Column definitions
 
-In an online sheet, create these columns yourself. "Cover in the meeting", "Watch" and the error column are formulas in the Excel file. Your own sheet does not have them, so check overdue and stuck issues by eye. The example is one issue from the first week of the pilot build on Falcon line L1 (illustrative). For how to set the severity and when an issue can close, see [Run a MIL meeting and drive issues to closure](../../how-to/run-mil.md).
+In an online sheet, create these columns yourself. "Cover in the meeting", "Watch" and the error column are formulas in the Excel file. Your own sheet does not have them, so check overdue and stuck issues by eye. The example is one issue from the first week of the trial run on Falcon line L1 (illustrative). For how to set the severity and when an issue can close, see [Run a MIL meeting and drive issues to closure](../../how-to/run-mil.md).
 
 | Column | Notes | Example |
 |---|---|---|
@@ -47,7 +47,7 @@ In an online sheet, create these columns yourself. "Cover in the meeting", "Watc
 | Containment | Temporary action | All units that failed the torque check re-fastened by hand |
 | Root Cause | Write TBD if not known yet | Screwdriver bit wear; no bit-life control |
 | Corrective Action | Permanent action | Add a bit-life counter; forced change at 20,000 cycles |
-| Owner | One person | Chen |
+| Owner | One person | Dan |
 | Original Due | The date set the first time; it never changes after that | 2026-08-21 |
 | Current Due | If the date moves, change only this field. If it has not moved, you can leave it empty; the original due date then counts | 2026-08-31 |
 | Due Changes | How many times, and the latest reason | 1 (waiting for the bit-life counter program) |

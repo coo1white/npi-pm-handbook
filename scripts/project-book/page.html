@@ -25,7 +25,7 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit}button
 .skip{position:absolute;left:var(--gutter);top:calc((var(--header) - var(--tap))/2);z-index:30;display:flex;align-items:center;min-height:var(--tap);padding:0 var(--space-16);border-radius:var(--corner-control);background:var(--fill);color:var(--on-fill);font-size:var(--size-small);font-weight:var(--weight-strong);text-decoration:none;clip-path:inset(50%)}.skip:focus{clip-path:none}
 .site-head{position:sticky;top:0;z-index:20;height:var(--header);border-bottom:1px solid var(--line);background:var(--bg)}
 .site-head>.wrap{display:flex;align-items:center;height:100%}
-.word-mark{display:flex;flex:none;align-items:center;min-height:var(--tap);font-size:var(--size-heading);line-height:var(--leading-row);font-weight:var(--weight-strong);letter-spacing:var(--tracking-title)}
+.word-mark{display:flex;flex:none;align-items:center;min-height:var(--tap);font-size:var(--size-heading);line-height:var(--leading-row);font-weight:var(--weight-strong);letter-spacing:var(--tracking-title);text-decoration:none}
 .head-tools{display:flex;align-items:center;margin-left:auto;margin-right:calc(-1*var(--space-12))}
 .head-item{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--space-12);border-radius:var(--corner-control);color:var(--muted);font-size:var(--size-small);line-height:var(--leading-row);text-decoration:none;white-space:nowrap;transition:color var(--time-fast)}
 .head-item>.icon,.btn>.icon{margin-right:var(--space-8)}.head-item:hover{color:var(--ink)}
@@ -142,7 +142,7 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit}button
 </head>
 <body>
 <a class="skip" href="#book">{{skip}}</a>
-<header class="site-head"><div class="wrap"><span class="word-mark">Yokoten</span><div class="head-tools"><!--lang-->{{other}}<!--/lang--></div></div></header>
+<header class="site-head"><div class="wrap"><a class="word-mark" href="{{home}}">Yokoten</a><div class="head-tools"><!--lang-->{{other}}<!--/lang--></div></div></header>
 <main class="wrap tool-page">
 <div class="tool-head"><div class="page-head"><h1 class="t-title">{{title}}</h1><p class="t-lead">{{lead}}</p></div>
 <div class="tool-get"><div class="actions"><input class="visually-hidden" type="file" id="file" multiple accept=".xlsx,.csv,.md,.html,.htm,.zip,.txt"><label class="btn main" for="file"><span class="nowrap">{{open}}</span></label><button class="btn" type="button" data-save="xlsx"><span class="nowrap">{{save_xlsx}}</span></button></div>

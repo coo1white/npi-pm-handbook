@@ -15,6 +15,9 @@ rule:
 warning:
   zh: 台账里有成本和利润，只在公司内部用。公司和客户的资料只放公司自己的系统。
   en: The tracker holds costs and margins, so keep it inside your company. Store company and customer data only in your company’s own systems.
+overdue:
+  zh: 逾期按跟进日期算，不按发票到期日。
+  en: Overdue counts follow-up dates, not invoice due dates.
 rows: 200
 
 lists:

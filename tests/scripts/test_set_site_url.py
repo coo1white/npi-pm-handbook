@@ -90,5 +90,7 @@ class SetUrl(Sandbox):
         url = re.search(r"^site_url:\s*['\"]?https://([^/\s]+)", (REPO / "mkdocs.yml").read_text(encoding="utf-8"), re.M).group(1)
         files = [p for d in ("overrides", "docs/assets", "scripts", ".github") for p in (REPO / d).rglob("*") if p.is_file() and "__pycache__" not in p.parts]
         self.assertTrue(files)
-        found = [str(p.relative_to(REPO)) for p in files if url.encode() in p.read_bytes() and p.name != "set_site_url.py"]
+        # 这两页的网址是 scripts/project-book/build.py 从 mkdocs.yml 读来写进去的，换网址后重新生成
+        made = {"project-book.html", "project-book-en.html"}
+        found = [str(p.relative_to(REPO)) for p in files if url.encode() in p.read_bytes() and p.name not in made | {"set_site_url.py"}]
         self.assertEqual(found, [])

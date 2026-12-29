@@ -10,6 +10,7 @@ web/（线上的网站）不改，要手动改：web/src/lib/site.ts 的 SITE、
 只改这些文件：mkdocs.yml、mkdocs.en.yml、README.md、README.en.md、docs/**/*.md、i18n/en/**/*.md。
 robots.txt、sitemap、404 页、canonical 不用改：overrides/ 和 scripts/seo_hook.py 从 site_url 和 extra.alternate 算出来。
 CHANGELOG.md 和 project/ 是历史记录，不改。
+项目台账的 Excel 和网页里也有网址：换完再跑一次 python scripts/project-book/build.py。
 旧地址从 mkdocs.yml 的 site_url 读，所以改完再跑一次不会重复改。
 """
 from __future__ import annotations

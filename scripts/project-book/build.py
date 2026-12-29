@@ -185,6 +185,7 @@ def workbook(m, lang, path, example):
     n = r2 + 1
     for i, s in enumerate(S['steps']):
         o.merge_range(n, 5, n + 1, 10, f'{i + 1}. {s}', fmt(text_wrap=True, valign='vcenter')); n += 2
+    o.merge_range(n, 5, n, 10, m['overdue'][lang], fmt(valign='vcenter'))
     o.merge_range(n + 1, 5, n + 2, 10, S['legend'], fmt(text_wrap=True, font_color=MUTED, valign='vcenter'))
     o.merge_range(n + 3, 5, n + 3, 10, S['made'], fmt(font_color=MUTED))
 
@@ -292,4 +293,4 @@ if __name__ == '__main__':
         layout[lang] = workbook(m, lang, WORK / f'blank-{lang}.xlsx', first(lang)); pack_tight(WORK / f'blank-{lang}.xlsx')
     same = {k: v for k, v in layout['zh'].items()}; assert same == layout['en'], 'the two languages must have the same cells'
     (WORK / 'layout.json').write_text(json.dumps(same), 'utf-8')
-    sys.exit(subprocess.run(['node', str(HERE / 'make.js')]).returncode)
+    sys.exit(subprocess.run(['node', str(HERE / 'make.js')], env={**os.environ, 'PROJECT_BOOK_SITE': SITE}).returncode)

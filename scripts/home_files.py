@@ -30,7 +30,7 @@ LINE_ROWS = [
     ("UPH now", "现在每小时良品", 1, "C14", "count"),
     ("UPH target", "目标", 1, "C5", "count"),
     ("Cycle time now", "现在的节拍（CT）", 1, "C9", "seconds"),
-    ("Max cycle time to hit target", "目标节拍", 1, "C13", "seconds"),
+    ("Max cycle time to hit target", "CT 上限（要达标）", 1, "C13", "seconds"),
     ("Cycle time to cut", "还要缩短", 1, "C16", "seconds"),
     ("OEE", "OEE", 1, "C19", "percent"),
     ("Rolled throughput yield (RTY)", "直通率（RTY）", 2, "G17", "percent"),

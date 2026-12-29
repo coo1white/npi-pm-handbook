@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/project-book.md
-source_sha: 90293ef147e8
+source_sha: 9c8b86597f16
 description: "Track costs, contract terms, delivery, customer issues, and contacts of a project in one place, each with a next step and a due date. With a worked example and an Excel template."
 ---
 
@@ -48,7 +48,7 @@ Last, add one line under Changes: before and after, who asked, what you found in
 
 ## How to use it every week
 
-1. **Look at what is overdue.** For each line past its date and not closed, settle a next step and a new due date with the owner. The payment due date of an invoice never changes; write separately when you will follow up.
+1. **Look at what is overdue.** For each line past its date and not closed, settle a next step and a new due date with the owner. Overdue counts follow-up dates, not invoice due dates. The payment due date of an invoice never changes; write separately when you will follow up.
 2. **Look at changes that are not fully checked.** Ask about the empty area today.
 3. **Look at who pays: TBD, and at what is verbal only.** Both get harder to settle the longer you wait.
 4. **When something is done, check that it worked.** Only then set it to Closed, and don't delete it. If it didn't work, or it comes back, use the same line: set it to Open again, with a next step and a new due date.

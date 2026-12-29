@@ -4,6 +4,8 @@ const { makeBook } = require('./book.js'), { makeView } = require('./view.js');
 const W = path.join(__dirname, '.build'), OUT = path.join(__dirname, '..', 'downloads'), ROOT = path.join(__dirname, '..', '..'), json = (f) => JSON.parse(fs.readFileSync(path.join(W, f), 'utf8'));
 const model = json('model.json'), layout = json('layout.json'), example = json('example.json');
 const blank = Object.fromEntries(['zh', 'en'].map((l) => [l, new Uint8Array(fs.readFileSync(path.join(W, `blank-${l}.xlsx`)))]));
+// The word at the top leads to the home page of the site: English at its address, Chinese under zh/
+const HOME = { en: process.env.PROJECT_BOOK_SITE, zh: process.env.PROJECT_BOOK_SITE + 'zh/' };
 const MADE = { zh: '通用模板，来自 Yokoten 手册。AI 写的，另一个 AI 核对过。', en: 'A general template from the Yokoten handbook. Written by AI, checked by another AI.' };
 const TEXT = {
   zh: { lang: 'zh-Hans', skip: '跳到正文', title: '项目台账', lead: '费用、合同条款、交付、客户的事都在一张表里，每件写明下一步和日期。', open: '打开我的文件', save_xlsx: '下载 Excel', save_as: '也可以存成', save_csv: 'CSV（给 Notion）', save_md: 'Markdown', save_html: '网页', local: '文件只在你这台设备上打开，不上传。', made: MADE.zh,
@@ -34,7 +36,7 @@ for (const defs of [...Object.values(slim.lists), slim.project.fields, ...Object
     const dir = path.join(OUT, `project-book-example-csv${end}`); fs.mkdirSync(dir, { recursive: true }); for (const [n, d] of Object.entries(B.writeCsv(b))) fs.writeFileSync(path.join(dir, n), d);
     const X = TEXT[lang], data = `const DATA = ${JSON.stringify({ model: slim, layout, signs: SIGNS, blank: { zh: pack(blank.zh), en: pack(blank.en) }, fonts: lang === 'zh' ? { 400: fonts[400], 600: fonts[600] } : fonts, say: X.say }).replace(/</g, '\\u003c')};`;
     const other = lang === 'en' ? ['project-book.html', 'zh-Hans', '简体中文'] : ['project-book-en.html', 'en', 'English'], globe = V.icon('M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17');
-    const parts = { ...X, values: read('values.css').trim(), other: `<a class="head-item" href="${other[0]}" hreflang="${other[1]}" lang="${other[1]}">${globe}${other[2]}</a>`, warning: model.warning[lang], book: V.render(b), script: `${data}\n${js}\n${app}`.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--') };
+    const parts = { ...X, home: HOME[lang], values: read('values.css').trim(), other: `<a class="head-item" href="${other[0]}" hreflang="${other[1]}" lang="${other[1]}">${globe}${other[2]}</a>`, warning: model.warning[lang], book: V.render(b), script: `${data}\n${js}\n${app}`.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--') };
     put(`project-book${end}.html`, shell.replace(/\{\{(\w+)\}\}/g, (_, k) => parts[k]));
   }
   // what readers download: Excel and the web page, in both languages

@@ -131,7 +131,7 @@ function makeBook(MODEL, LAYOUT, BLANK, env) {
   const writeMarkdown = (b, day) => {
     const L = b.lang, S = SAY[L], c = compute(b, day), o = [], calc = [];
     for (const t of TABLES) for (const [k, f] of Object.entries(fields(t))) if (f.calc) calc.push(`${short(MODEL.tables[t], L)} / ${short(f, L)}`);
-    o.push('# ' + label(MODEL.title, L), '', '> ' + MODEL.rule[L], '>', '> ' + MODEL.warning[L], '', `- ${S.id}`, `- ${S.calc}${calc.join(L === 'zh' ? '、' : ', ')}`, '');
+    o.push('# ' + label(MODEL.title, L), '', '> ' + MODEL.rule[L], '>', '> ' + MODEL.warning[L], '>', '> ' + MODEL.overdue[L], '', `- ${S.id}`, `- ${S.calc}${calc.join(L === 'zh' ? '、' : ', ')}`, '');
     o.push('## ' + label(MODEL.project, L), '', mdRow([S.field, S.value]), mdRow(['---', '---']));
     for (const [k, f] of Object.entries(fields('project'))) o.push(mdRow([label(f, L), mdCell(print(f, b.project[k], L))]));
     for (const t of TABLES) { const F = Object.entries(fields(t)); o.push('', '## ' + label(MODEL.tables[t], L), '', mdRow(F.map(([, f]) => label(f, L))), mdRow(F.map(([, f]) => (isNumber(f) ? '---:' : '---')))); for (const r of c.tables[t]) o.push(mdRow(F.map(([k, f]) => mdCell(print(f, r[k], L))))); }

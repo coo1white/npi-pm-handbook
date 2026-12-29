@@ -33,7 +33,7 @@
 | Containment 临时对策 | | 扭力不合格品全部人工重锁 |
 | Root Cause 根因 | 未确定写 TBD | 批头磨损，无寿命管控 |
 | Corrective Action 永久对策 | | 加批头寿命计数，2 万次强制更换 |
-| Owner 负责人 | 一个人 | Chen |
+| Owner 负责人 | 一个人 | Dan |
 | Original Due 原计划日 | 第一次定的日期，之后不改 | 2026-08-21 |
 | Current Due 当前计划日 | 改期只改这一格。没改期可以空着，按原计划日算 | 2026-08-31 |
 | Due Changes 改期次数 | 次数 + 最近一次的理由 | 1（等寿命计数程序） |

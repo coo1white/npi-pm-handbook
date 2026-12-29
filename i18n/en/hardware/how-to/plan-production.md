@@ -1,6 +1,6 @@
 ---
 source: hardware/how-to/plan-production.md
-source_sha: fc2cca91c870
+source_sha: eec29e9ad00e
 ---
 
 # Plan production: can we make it in time?
@@ -97,14 +97,14 @@ Every company is different. See [what a PM can decide](../../core/reference/deci
 
     | Option | How | At the end of week 7 | Extra cost |
     |---|---|---|---|
-    | A Move work, plus Saturdays | Use the 16 free hours, and five Saturdays in weeks 3 to 7 for another 40 hours: 56 hours in total. Week 8 needs its Saturday too, and HR must confirm all six first | 1,600 lamps short. The free hours and the Saturday of week 8 just cover them | RMB 30,000 |
-    | B Move work, plus a night shift for two weeks | Move the 4 extra hours of week 5 to week 4, and 12 hours from week 7 to week 6. With a night shift, weeks 6 and 7 have 80 hours each and need 68 and 80 | All done | RMB 50,000 |
+    | A Move work, plus Saturdays | Use the 16 free hours, and five Saturdays in weeks 3 to 7 for another 40 hours: 56 hours in total. Week 8 needs its Saturday too, and HR must confirm all six first | 1,600 lamps short. The free hours and the Saturday of week 8 just cover them | $30,000 |
+    | B Move work, plus a night shift for two weeks | Move the 4 extra hours of week 5 to week 4, and 12 hours from week 7 to week 6. With a night shift, weeks 6 and 7 have 80 hours each and need 68 and 80 | All done | $50,000 |
 
     A second line takes 12 weeks, which is too late. A night shift takes 4 weeks to hire and train. It is needed in week 6, so the latest day to decide is Friday of week 1.
 
-    The PM answers the customer that day: "Weeks 1 to 4 work with your quantities. Weeks 5, 6 and 7 are above our normal capacity, by 400, 1,600 and 5,200 lamps. You will have a firm answer by Friday. How many do you need in week 7, at the least?" Week 5 is only a little over, but nobody has checked yet if the parts can come early, so the PM doesn't promise it either. The customer has a promotion and needs all 8,400. The PM recommends B. On Thursday, management approves the RMB 50,000, HR confirms that the night shift is legal, and material control confirms that the parts can come a week early. On Friday, the PM confirms it to the customer in writing.
+    The PM answers the customer that day: "Weeks 1 to 4 work with your quantities. Weeks 5, 6 and 7 are above our normal capacity, by 400, 1,600 and 5,200 lamps. You will have a firm answer by Friday. How many do you need in week 7, at the least?" Week 5 is only a little over, but nobody has checked yet if the parts can come early, so the PM doesn't promise it either. The customer has a promotion and needs all 8,400. The PM recommends B. On Thursday, management approves the $50,000, HR confirms that the night shift is legal, and material control confirms that the parts can come a week early. On Friday, the PM confirms it to the customer in writing.
 
-    If 6,800 lamps in week 7 had been enough, option A would have saved RMB 20,000.
+    If 6,800 lamps in week 7 had been enough, option A would have saved $20,000.
 
 ??? note "What can go wrong"
     | What you see | What to do |
