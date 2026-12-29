@@ -10,7 +10,7 @@ description: "English for running a 15-minute issue-list (MIL) meeting with the 
 
 ## Situation
 
-The Falcon line (a fictional project) is in its pilot build. There are 21 open issues on the MIL (master issue list). Every day, Customer A's PM (project manager) and quality engineer go through it with you online (they are in your time zone), and you have only 15 minutes. You are the PM, and you run the meeting in English. All numbers are illustrative and match the examples in [Run a MIL meeting and drive issues to closure](../core/how-to/run-mil.md) and the [MIL template](../core/reference/templates/mil.md).
+The Falcon line (a fictional project) is in its trial run. There are 21 open issues on the MIL (master issue list). Every day, Customer A's PM (project manager) and quality engineer go through it with you online (they are in your time zone), and you have only 15 minutes. You are the PM, and you run the meeting in English. All numbers are illustrative and match the examples in [Run a MIL meeting and drive issues to closure](../core/how-to/run-mil.md) and the [MIL template](../core/reference/templates/mil.md).
 
 ## Goals
 

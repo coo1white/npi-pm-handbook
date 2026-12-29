@@ -3,7 +3,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 import { DIST } from './site.mjs'; import mode from '../dev/mode.mjs';
 /** 每一样是什么，和怎么认出来。教程里会写 localhost 当例子，所以只看能打开、能加载的地方 */
 const LOCAL = String.raw`(localhost|127\.\d|0\.0\.0\.0|\[::1\]|192\.168\.|10\.\d+\.\d|172\.(1[6-9]|2\d|3[01])\.)`;
-const LEFT = [['小牌子', /data-dev-mode|dataset\.devMode/], ['开发者模式的网址', /\/__dev\//], ['Astro、Vite 的开发程序', /\/@(vite|id|fs)\/|astro-dev-toolbar|astro:scripts|import\.meta\.hot/], ['没打包的源文件', /((src|href)=["']?|import\s*\(?["']|from\s*["'])\/(src|dev|node_modules)\//], ['本机地址', new RegExp(String.raw`((src|href|action|content)=["']?|<loc>|url\(["']?)(https?:|wss?:)?\/\/${LOCAL}`)], ['这台电脑上的文件夹', /(["'(=]|file:\/\/)(\/(home|Users|tmp|root|workspace)\/[\w.-]+\/|[A-Z]:[\\/]{1,2}Users[\\/])/]];
+const LEFT = [['小牌子', /data-dev-mode|dataset\.devMode/], ['开发者模式的网址', /\/__dev\//], ['Astro、Vite 的开发程序', /\/@(vite|id|fs)\/|astro-dev-toolbar|astro:scripts|import\.meta\.hot/], ['没打包的源文件', /((src|href)=["']?|import\s*\(?["']|from\s*["'])\/(src|dev|node_modules)\//], ['本机地址', new RegExp(String.raw`((src|href|action|content)=["']?|<loc>|url\(["']?|\]\(|[Ss]itemap: |"url":\s*"|srcset=["']?)(https?:|wss?:)?\/\/${LOCAL}`)], ['这台电脑上的文件夹', /(["'(=]|file:\/\/)(\/(home|Users|tmp|root|workspace)\/[\w.-]+\/|[A-Z]:[\\/]{1,2}Users[\\/])/]];
 /** 脚本里连本机的地址也不行。文章里写 http://localhost:3000 当例子可以 */
 const IN_SCRIPT = new RegExp(String.raw`["'\x60](https?|wss?):\/\/${LOCAL}`);
 export const left = (text, script) => [...LEFT.filter(([, re]) => re.test(text)).map(([name]) => name), ...(script && IN_SCRIPT.test(text) ? ['脚本连本机'] : [])];

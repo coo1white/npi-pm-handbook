@@ -102,6 +102,8 @@
   };
   if (dlg) {
     q.addEventListener('input', run);
+    // 有的浏览器按第一下 Esc 只清空搜索框，这里一下就关
+    q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !typing(e) && !e.defaultPrevented) { e.preventDefault(); dlg.close(); } });
     q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !typing(e)) { e.preventDefault(); const a = $('[aria-selected=true]', res) || $('a', res); if (a) a.click(); } });
     dlg.addEventListener('click', (e) => { if (e.target === dlg && !fresh) dlg.close(); if (e.target.closest('a')) dlg.close(); });
     $$('[data-search]').forEach((b) => b.addEventListener('click', () => open(b.dataset.search || undefined)));

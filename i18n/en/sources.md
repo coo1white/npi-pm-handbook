@@ -1,13 +1,13 @@
 ---
 source: sources.md
-source_sha: 7af87b817882
+source_sha: c447202be5bb
 ---
 
 # Sources by page
 
 What each page draws on, and beside which sentence. Open any link to check. 63 pages have public sources and 63 do not.
 
-They use 270 different links. AI opened them on 2026-12-29 and compared them with the Chinese text. 9 of them block programs (8 on dictionary.cambridge.org, 1 on pmi.org), so AI has not seen their text; they are marked. Some were stored copies, not the page of that day.
+They use 270 different links. AI opened them from 2026-12-28 to 2026-12-29 and compared them with the Chinese text. 9 of them block programs (8 on dictionary.cambridge.org, 1 on pmi.org), so AI has not seen their text; they are marked. Some were stored copies, not the page of that day.
 
 - **Words in quotation marks** are the handbook's own sentences; the source stands next to them on the page. Long ones are cut short. Where a sentence has several sources, some support only part of it; in most cases the footnote on that page says which part.
 - **Pages without a public source** say so: a made-up teaching example, or the handbook's own summary.

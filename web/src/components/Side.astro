@@ -7,7 +7,7 @@ const groups = [...PARTS(lang).map((p) => ({ t: p.t, rows: p.list.map((c) => ({ 
 const sets = (k: string) => (k.startsWith('beside:') ? [{ t: '', list: outline(lang, k) }] : grouped(lang, k)).map((g) => ({ ...g, list: g.list.filter((i) => i.state === 'ready') })).filter((g) => g.list.length);
 const waiting = (k: string) => [...outline(lang, k).filter((i) => i.state !== 'ready').sort((a, b) => +(a.state === 'unwritten') - +(b.state === 'unwritten')), ...openSteps(lang, k).map((t) => ({ id: '', t, state: 'unwritten' as const }))];
 ---
-{all && <nav aria-label={L(lang, '全站', 'Site')}><ul>{ALSO(lang).map((n) => <li><a href={n.u} aria-current={sec === n.id ? 'page' : undefined}>{n.t}</a></li>)}</ul></nav>}
+{all && <nav aria-label={L(lang, '全站', 'Site')}><ul>{ALSO(lang).map((n) => <li><a href={n.u} aria-current={sec !== n.id ? undefined : now || id ? 'true' : 'page'}>{n.t}</a></li>)}</ul></nav>}
 <nav aria-label={L(lang, '九章和附录', 'Chapters and appendix')}>{groups.map((g) => <Fragment><b class="group">{g.t}</b><ul>{g.rows.map((r) => { const open = now === r.id; return <li><a href={r.u} class:list={{ num: r.n }} aria-current={!open ? undefined : id ? 'true' : 'page'}>{r.n > 0 && <i>{r.n}</i>}{r.t}</a>
   {open && id && sets(r.id).map((s) => <Fragment>{s.t && <b class="sub">{s.t}</b>}<ul>{s.list.map((i) => <li><a href={i.url} aria-current={i.id === id ? 'page' : undefined}>{i.t}</a></li>)}</ul></Fragment>)}
   {open && id && <Later lang={lang} list={waiting(r.id)} id={id} />}</li>; })}</ul></Fragment>)}</nav>
