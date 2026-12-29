@@ -20,4 +20,6 @@ const zh: typeof en = {
 };
 // 答案里当大字用的句子：scripts/home_fonts.py 照着它们留字
 for (const c of [en, zh]) c.heads = [c.say.ask, c.say.lost[0], c.say.hide[0], c.say.off[0]].join('');
+/** 五句示例各是哪一件（topics.json 的编号）：读者没打字就提交，或者照着打，直接给这一张，不用猜 */
+export const EXAMPLE_CARDS = [28, 49, 25, 4, 42];
 export const COPY = { en, zh };

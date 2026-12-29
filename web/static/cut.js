@@ -14,7 +14,7 @@
     if (document.fonts && document.fonts.load) document.fonts.load(lang === 'zh' ? '600 40px Song' : '500 40px "Read Answers"', lang === 'zh' ? '手册' : 'a').catch(() => {});
     const [way, guard, table, data] = await Promise.all([import(f.way + more), import(f.guard + more), get(f.table), get(`/way/cards-${lang}.json?v=${R.dataset.v}`)]), check = guard.guard(data.hide, lang), { find } = way.open(table, lang);
     /** 一句话 → 要画的那一屏 */
-    return { cards: data.cards, look: (text) => { const stop = check(text); if (stop) return { kind: stop }; const { kind, topics } = find(text), list = topics.filter((t) => data.cards[t]); return kind === 'page' && list.length ? { kind, card: list[0] } : kind === 'ask' && list.length ? { kind, list } : { kind: 'lost' }; } };
+    return { cards: data.cards, look: (text) => { const same = W.examples.indexOf(text), stop = check(text); if (same >= 0) return { kind: 'page', card: W.cards[same] }; if (stop) return { kind: stop }; const { kind, topics } = find(text), list = topics.filter((t) => data.cards[t]); return kind === 'page' && list.length ? { kind, card: list[0] } : kind === 'ask' && list.length ? { kind, list } : { kind: 'lost' }; } };
   };
   const ready = () => (kit ||= load().catch((e) => { kit = null; throw e; })), early = () => { ready().catch(() => {}); };
   input.addEventListener('focus', early); input.addEventListener('input', early);

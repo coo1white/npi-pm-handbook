@@ -1,5 +1,5 @@
 // 带路：把读者打的一句话对到一件事上。全在读者自己的浏览器里算，什么都不发出去。
-// 数字表由 web/way/teach.py 从 web/way/lines/ 的句子练出来；这里的拆字方法要和它一字不差。
+// 数字表是从两万多句自己编的话练出来的（练的句子和程序没放进仓库）；这里的拆字方法要和练的时候一字不差，改了就要重练。
 const stem = (word) => {
   if (word.length < 4 || /\d/.test(word)) return word;
   let w = word.replace(/'s$|'$/, "").replace(/ies$/, "y").replace(/([^aious])s$/, "$1");
@@ -22,10 +22,13 @@ export function pieces(text, lang) {
   return out;
 }
 
+const MARKS = "0123456789+-*/=.";
+/** 最后一格是「手册里没有的事」：它分走把握，但不当答案给出去 */
 export function open(table, lang) {
-  const at = new Map(), topics = table.topics, cells = Uint8Array.from(atob(table.cells), (c) => c.charCodeAt(0));
+  const at = new Map(), topics = table.topics, cells = table.cells;
   table.pieces.split("\n").forEach((p, i) => at.set(p, i));
-  const cell = (row, t) => { const k = row * topics + t, b = cells[k >> 1]; return ((k & 1 ? b >> 4 : b & 15) - 8) * table.steps[row]; };
+  // 一格一个记号，十六种，都不是字母，免得碰巧拼出谁的名字
+  const cell = (row, t) => (MARKS.indexOf(cells[row * topics + t]) - 8) * table.steps[row];
   /** 每件事的把握，从大到小；known = 认得多少 */
   function rank(text) {
     const count = new Map();
@@ -35,7 +38,7 @@ export function open(table, lang) {
     const score = table.start.slice();
     for (const [row, v] of parts) for (let t = 0; t < topics; t++) score[t] += (v / Math.sqrt(size)) * cell(row, t);
     const top = Math.max(...score), e = score.map((x) => Math.exp((x - top) * table.sharp)), sum = e.reduce((a, b) => a + b, 0);
-    return { known: count.size, list: e.map((x, t) => ({ t, p: x / sum })).sort((a, b) => b.p - a.p) };
+    return { known: count.size, list: e.map((x, t) => ({ t, p: x / sum })).slice(0, -1).sort((a, b) => b.p - a.p) };
   }
   /** 有把握就给一件事；没把握就反问，最多五件；一个字都不认得就直说 */
   function find(text) {
