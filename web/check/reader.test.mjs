@@ -1,22 +1,32 @@
 // 像读者一样点：搜索、问手册、深浅色、换语言、先选再看、复制整页、流程图、做题、开口练
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { pathToFileURL } from 'node:url';
 import { rules } from '../design/tokens.mjs'; import { DIST, ORIGIN, PLACES, READY, STATES, data, file, isOff, open, pages, read, realMermaid, stateAt, tax, until, wait, written } from './site.mjs';
+// 首页是新样子，别的页是旧样子：页头、菜单、搜索框各有两份，两份都要点。NEW、OLD 是每种样子拿来试的页
+const NEW = { zh: '/zh/', en: '/' }, OLD = { zh: '/chapters/', en: '/en/chapters/' }, LOOKS = [NEW, OLD];
 const type = (a, el, v) => { el.value = v; el.dispatchEvent(new a.w.Event('input', { bubbles: true })); };
 
-for (const [url, extra] of [['/', []], ['/zh/', []], ['/core/how-to/run-mil/', []], ['/en/toolbox/', []], ['/quiz/', ['/assets/quiz.js', '/quiz/questions.json']], ['/scenes/no-capacity/', ['/say.js']], ['/nope/', []]])
+for (const [url, extra] of [['/', ['/behaviour.js']], ['/zh/', ['/behaviour.js']], ['/chapters/', []], ['/en/chapters/', []], ['/core/how-to/run-mil/', []], ['/en/toolbox/', []], ['/quiz/', ['/assets/quiz.js', '/quiz/questions.json']], ['/scenes/no-capacity/', ['/say.js']], ['/nope/', []]])
   test(`打开 ${url}：不请求外站，只下载这一页用得到的`, async () => {
     const a = await open(url, { store: { 'yokoten:lang': 'en' } }); await wait(40);
     assert.deepEqual(a.errors, []); assert.deepEqual(a.requests.filter((r) => !/^\/(_astro\/.*\.css|app\.js|icon\.svg)$/.test(r)).sort(), extra.sort()); a.close();
   });
-test('第一个链接能跳过菜单，落在正文上', async () => { for (const u of ['/', '/quiz/', '/en/terms/', '/nope/']) { const a = await open(u), s = a.$('a[href]'); assert.ok(s.classList.contains('skip')); assert.equal(a.$(s.getAttribute('href')).tagName, 'MAIN'); a.close(); } });
-test('深浅色：点一下就换，下次还记得', async () => {
-  const a = await open('/zh/'); assert.equal(a.d.documentElement.dataset.theme, 'light'); a.$('[data-theme-toggle]').click();
-  assert.equal(a.d.documentElement.dataset.theme, 'dark'); assert.equal(a.w.localStorage.getItem('yokoten:theme'), 'dark'); a.close();
-  const b = await open('/zh/', { store: { 'yokoten:theme': 'dark' } }); assert.equal(b.d.documentElement.dataset.theme, 'dark'); b.close();
+test('第一个链接能跳过菜单，落在正文上', async () => { for (const u of ['/', '/zh/', '/chapters/', '/quiz/', '/en/terms/', '/nope/']) { const a = await open(u), s = a.$('a[href]'); assert.ok(s.classList.contains('skip')); assert.equal(a.$(s.getAttribute('href')).tagName, 'MAIN'); a.close(); } });
+test('深浅色：点一下就换，下次还记得；首页页头和菜单里的两个按钮说的是同一件事', async () => {
+  for (const [u, button] of [[OLD.zh, '.top [data-theme-toggle]'], [NEW.zh, '.site-head .theme'], [NEW.zh, '.drawer .theme']]) {
+    const a = await open(u); assert.equal(a.d.documentElement.dataset.theme, 'light'); a.$(button).click();
+    assert.equal(a.d.documentElement.dataset.theme, 'dark', button); assert.equal(a.w.localStorage.getItem('yokoten:theme'), 'dark'); if (u === NEW.zh) assert.deepEqual(a.$$('.theme').map((b) => b.getAttribute('aria-pressed')), ['true', 'true']); assert.deepEqual(a.errors, []); a.close();
+    const b = await open(u, { store: { 'yokoten:theme': 'dark' } }); assert.equal(b.d.documentElement.dataset.theme, 'dark'); b.close();
+  }
 });
 test('换语言：指到同一页的译文；浏览器是另一种语言时提一句，关掉就不再提', async () => {
-  const a = await open('/core/how-to/run-mil/', { language: 'en-US' }); assert.equal(a.$('[data-lang-to]').getAttribute('href'), '/en/core/how-to/run-mil/'); assert.equal(a.$('[data-lb]').hidden, false); a.$('[data-lb-x]').click(); assert.equal(a.$('[data-lb]').hidden, true); a.close();
+  const a = await open('/core/how-to/run-mil/', { language: 'en-US' }); assert.equal(a.$('.top [data-lang-to="en"]').getAttribute('href'), '/en/core/how-to/run-mil/'); assert.equal(a.$('[data-lb]').hidden, false); a.$('[data-lb-x]').click(); assert.equal(a.$('[data-lb]').hidden, true); a.close();
   const b = await open('/core/how-to/run-mil/', { language: 'en-US', store: { 'yokoten:lang': 'zh' } }); assert.equal(b.$('[data-lb]').hidden, true); b.close();
+});
+test('语言菜单：两种语言都列着，现在这种亮着；选了就记住，下次不会被带去另一种', async () => {
+  for (const [u, head, to] of [[NEW.zh, '.site-head', NEW], [OLD.zh, '.top', OLD]]) {
+    const a = await open(u), l = a.$$(`${head} .lang-menu [data-lang-to]`); assert.deepEqual(l.map((x) => x.dataset.langTo).sort(), ['en', 'zh'], u); assert.equal(l.find((x) => x.dataset.langTo === 'en').getAttribute('href'), to.en); assert.deepEqual(l.filter((x) => x.getAttribute('aria-current')).map((x) => x.dataset.langTo), ['zh'], u);
+    l.find((x) => x.dataset.langTo === 'en').click(); assert.equal(a.w.localStorage.getItem('yokoten:lang'), 'en'); assert.deepEqual(a.errors, []); a.close();
+  }
 });
 test('旧名字下存过的设置：打开页面就搬到新名字下；新名字下已经有的不盖掉，别的不动', async () => {
   const a = await open('/core/how-to/run-mil/', { language: 'en-US', store: { 'loopbook:theme': 'dark', 'loopbook:lang': 'zh', 'loopbook:say:no-reply': '写了一半的回答', 'loopbook:whisper': '1', 'yokoten:whisper': '0', 'npi-pm-handbook:quiz:v1': '{}' } });
@@ -26,13 +36,16 @@ test('旧名字下存过的设置：打开页面就搬到新名字下；新名�
 });
 test('旧名字的设置在每一页都会搬；浏览器不让存东西时也不出错', async () => {
   assert.deepEqual(pages().filter(([, h]) => !h.includes("o='loopbook:'")).map(([u]) => u), []);
-  const a = await open('/zh/', { before: (w) => { Object.defineProperty(w, 'localStorage', { get() { throw new Error('禁用了'); } }); } }); assert.deepEqual(a.errors, []); a.close();
+  for (const { zh } of LOOKS) { const a = await open(zh, { before: (w) => { Object.defineProperty(w, 'localStorage', { get() { throw new Error('禁用了'); } }); } }); assert.deepEqual(a.errors, []); a.close(); }
 });
 test('做题页：旧网址的 #锚点不在会重画的那一块里', async () => { for (const [u, id] of [['/quiz/', '_1'], ['/en/quiz/', 'online-quiz-and-review']]) { const a = await open(u), e = a.d.getElementById(id); assert.ok(e && !a.$('#quiz-app').contains(e), u); a.close(); } });
 test('手机菜单能打开和关上', async () => { const a = await open('/en/chapters/7-scope-schedule-cost/'); a.$('[data-menu]').click(); assert.ok(a.$('#menu').open); a.$('#menu [data-close]').click(); assert.ok(!a.$('#menu').open); a.close(); });
+test('首页的手机菜单能打开和关上；从菜单里开搜索，菜单自己收起来；九章都在菜单里', async () => {
+  for (const u of Object.values(NEW)) { const a = await open(u), menu = a.$('dialog.drawer'); a.$('.open-menu').click(); assert.ok(menu.open); a.$('.drawer-head button').click(); assert.ok(!menu.open); a.$('.open-menu').click(); a.$('.drawer-places button').click(); assert.ok(a.$('#sr').open && !menu.open); a.$('.search-box button').click(); assert.ok(!a.$('#sr').open); assert.equal(menu.querySelectorAll('a[href*="/chapters/"] .n').length, 9); assert.deepEqual(a.errors, []); a.close(); }
+});
 
-for (const [url, q, want] of [['/zh/', '不回我', /follow-up/], ['/zh/', '良率', /yield|abnormality/], ['/zh/', 'MIL', /run-mil|mil\//], ['/', 'yield', /yield|abnormality/], ['/', 'schedule', /schedule/]])
-  test(`搜索「${q}」，第一条合理`, { skip: !written(url === '/' ? 'en' : 'zh', want) && '那一页还没写好' }, async () => {
+for (const [url, q, want] of [['/zh/', '不回我', /follow-up/], ['/zh/', '良率', /yield|abnormality/], ['/zh/', 'MIL', /run-mil|mil\//], ['/', 'yield', /yield|abnormality/], ['/', 'schedule', /schedule/], [OLD.zh, '良率', /yield|abnormality/], [OLD.en, 'schedule', /schedule/]])
+  test(`搜索「${q}」，第一条合理 ${url}`, { skip: !written([NEW.en, OLD.en].includes(url) ? 'en' : 'zh', want) && '那一页还没写好' }, async () => {
     const a = await open(url, { store: { 'yokoten:lang': 'en' } }); a.$('[data-search]').click(); type(a, a.$('#sq'), q);
     const first = await until('搜索结果', () => a.$('#sres a')); assert.match(first.href, want); assert.ok(file(new URL(first.href).pathname), first.href); a.close();
   });
@@ -63,18 +76,20 @@ test('问手册：答案旁边的核对标记和日期，跟那一页自己写�
     const b = await open(`${u}#q=${encodeURIComponent(zh ? '收到客诉，8D 怎么走到结案' : 'How do I take a complaint through 8D')}`); await until('答复', () => b.$('.hits .rv')); const li = b.$$('.hits li').find((x) => /run-8d/.test(x.querySelector('.src').href)); assert.match(li.querySelector('.rv').textContent, /\d{4}-\d\d-\d\d$/); b.close();
   }
 });
-test('首页的问答框带着问题去问答页', async () => { const a = await open('/zh/'); assert.equal(a.$('[data-ask]').dataset.to, '/ask/'); a.close(); });
+test('问答框只在问手册那一页；首页按一下就到那一页', async () => {
+  for (const [l, ask] of [['zh', '/ask/'], ['en', '/en/ask/']]) { const a = await open(ask); assert.equal(a.$$('main [data-ask]').length, 1); assert.equal(a.$('[data-ask]').dataset.to, ask); a.close(); const b = await open(NEW[l]); assert.ok(b.$(`footer a[href="${ask}"]`), l); assert.equal(b.$$('[data-ask]').length, 0); b.close(); }
+});
 
 test('案例：选之前看不到答案，选了才亮出来', async () => { const a = await open('/hardware/cases/yield-stuck-at-92/'), o = a.$('.opts'); assert.ok(!o.classList.contains('done')); o.children[0].click(); assert.ok(o.classList.contains('done')); assert.equal(a.$$('.opts .right').length, 1); assert.match(a.$('.opts .right').textContent, /✓ 这样更好/); assert.match(o.children[0].textContent, /✗ 你选的/); a.close(); });
 test('复制整页：标题、小标题、表格、网址都在，没有按钮上的字', async () => {
   let copied = ''; const a = await open('/core/how-to/run-mil/', { before: (w) => Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async (x) => { copied = x; } }, configurable: true }) });
   a.$('[data-copy-page]').click(); await wait(30); assert.match(copied, /^# 开 MIL/); assert.match(copied, /\n## MIL 必备字段/); assert.match(copied, /\n\| --- \|/); assert.match(copied, /CC BY-SA/); assert.ok(!/复制整页|#\n/.test(copied)); assert.equal(a.$('[data-copy-page]').textContent, '已复制'); a.close();
 });
-test('九章：首页的图、左边菜单和章页是同样的九个名字、同样的先后，每个都打得开', async () => {
-  for (const [h, b] of [['/zh/', '/'], ['/', '/en/']]) { const a = await open(h), c = await open(b + 'chapters/8-quality-issues/'), name = (x) => x.textContent.replace(/^\s*\d\s*/, '').trim(), l = a.$$('.route a'); assert.equal(l.length, 9); assert.deepEqual(l.map(name), c.$$('aside.side a.num').map(name)); for (const x of l) { const p = new URL(x.href).pathname; assert.ok(file(p), p); assert.ok(fs.readFileSync(file(p), 'utf8').includes(`<h1>${x.querySelector('b').innerHTML}</h1>`), p); } a.close(); c.close(); }
+test('九章：九章页的图、首页的两列、左边菜单和章页是同样的九个名字、同样的先后，每个都打得开', async () => {
+  for (const [l, b] of [['zh', '/'], ['en', '/en/']]) { const a = await open(OLD[l]), home = await open(NEW[l]), mine = home.$$('main .chapter-name'); assert.deepEqual(mine.map((x) => x.textContent), tax.chapters.map((x) => x[l])); assert.deepEqual(mine.map((x) => x.closest('a').getAttribute('href')), a.$$('.route a').map((x) => x.getAttribute('href'))); assert.deepEqual(home.$$('main .chapter-n').map((x) => +x.textContent), [1, 2, 3, 4, 5, 6, 7, 8, 9]); home.close(); const c = await open(b + 'chapters/8-quality-issues/'), name = (x) => x.textContent.replace(/^\s*\d\s*/, '').trim(), links = a.$$('.route a'); assert.equal(links.length, 9); assert.deepEqual(links.map(name), c.$$('aside.side a.num').map(name)); for (const x of links) { const p = new URL(x.href).pathname; assert.ok(file(p), p); assert.ok(fs.readFileSync(file(p), 'utf8').includes(`<h1>${x.querySelector('b').innerHTML}</h1>`), p); } a.close(); c.close(); }
 });
 test('九章的图：键盘一个名字停一次；读屏软件听得到先后、同时、客户信任和两条往回的路，llms.txt 最前面是同样的话', async () => {
-  for (const [u, l] of [['/zh/', 'zh'], ['/', 'en']]) {
+  for (const [l, u] of Object.entries(OLD)) {
     const a = await open(u), r = a.$('.route'), say = r.querySelector('p.unseen').textContent, name = (c) => `${c.n} ${c[l]}`, at = tax.chapters.slice(0, 5).map((c) => say.indexOf(name(c)));
     assert.equal(r.querySelectorAll('a, button, [tabindex]').length, 9); assert.equal(r.querySelectorAll('svg a').length, 0); for (const x of r.querySelectorAll('svg, .trust, .same, .back')) assert.equal(x.getAttribute('aria-hidden'), 'true');
     assert.ok(at.every((n, i) => n >= 0 && (!i || n > at[i - 1])), say); assert.match(say, l === 'zh' ? /4 [^，]+和 5 [^，]+同时进行/ : /4 [^,.]+ and 5 [^,.]+ run at the same time/); assert.match(say, l === 'zh' ? /客户信任/ : /customer trust/); for (const x of tax.back[l]) assert.ok(say.includes(x), x);
@@ -104,7 +119,7 @@ test('九章：步骤表里，写好的页给链接，修订中的写名字和�
 test('修订中的页：标题下面一句话说明，正文都在，不进搜索；写好的页没有这句话', () => {
   for (const x of STATES.filter((p) => p.state !== 'off')) { const h = read(x.url), note = h.includes(`<p class="revising">${REVISING[x.l]}</p>`); assert.equal(note, x.state === 'revising', x.url); if (note) { assert.ok(!/data-pagefind-body/.test(h), x.url); assert.ok(!/noindex/.test(h), x.url); assert.ok(h.indexOf('class="revising"') > h.indexOf('</h1>') && h.indexOf('class="revising"') < h.search(/<article|<div class="scene"/), x.url); } }
 });
-test('网站自己推荐的链接只去写好的页：首页、九章、工具箱、跟项目、术语、菜单、接着用、上一页下一页、搜索的目录', async () => {
+test('网站自己推荐的链接只去写好的页：首页、九章和那里的情况、工具箱、跟项目、术语、菜单、接着用、上一页下一页、搜索的目录', async () => {
   // 解释里写着的链接（.df）是正文，不算
   const bad = [], look = (u, h) => { for (const [, to] of h.matchAll(/<a [^>]*?href="([^"#?]+)/g)) if (stateAt(to) === 'revising') bad.push(`${u} → ${to}`); };
   const part = (h, re) => [...h.matchAll(re)].map((m) => m[0]).join('');
@@ -123,8 +138,8 @@ test('目录页的单子：没写好的页是灰字「修订中」，不能点�
     assert.equal(entries(art).filter((y) => stateAt(y.getAttribute('href')) === 'ready').length, all.filter(([s]) => s === 'ready').length, x.url); a.close();
   }
 });
-test('案例有几个：首页写的数，就是案例目录里能点的那几个', async () => {
-  for (const [l, home] of [['zh', '/zh/'], ['en', '/']]) { const a = await open(home), b = await open(`${root(l)}hardware/cases/`), n = b.$$('article td a').filter((x) => /\/cases\/./.test(x.getAttribute('href'))).length, mine = STATES.filter((x) => x.l === l && x.tag.kind === '案例' && x.state !== 'off'); assert.equal(n, mine.filter((x) => x.state === 'ready').length); assert.equal(b.$$('article td .wait').length, mine.length - n); assert.equal(parseInt(a.$('.appendix a[href$="#cases"] small').textContent, 10), n); a.close(); b.close(); }
+test('案例有几个：九章页的附录写的数，就是案例目录里能点的那几个', async () => {
+  for (const [l, place] of Object.entries(OLD)) { const a = await open(place), b = await open(`${root(l)}hardware/cases/`), n = b.$$('article td a').filter((x) => /\/cases\/./.test(x.getAttribute('href'))).length, mine = STATES.filter((x) => x.l === l && x.tag.kind === '案例' && x.state !== 'off'); assert.equal(n, mine.filter((x) => x.state === 'ready').length); assert.equal(b.$$('article td .wait').length, mine.length - n); assert.equal(parseInt(a.$('.appendix a[href$="#cases"] small').textContent, 10), n); a.close(); b.close(); }
 });
 test('修订中的页，上一页下一页去最近的写好的页', () => { for (const x of STATES.filter((p) => p.state === 'revising')) for (const u of turn(x.url)) if (u) assert.equal(stateAt(u), 'ready', x.url); });
 test('ready.json：每个编号都是真的页，每种语言只写 true 或 false，没有译文的不能写 true', () => {
@@ -135,8 +150,8 @@ test('计划要写的页到齐没有', (t) => { const less = ['zh', 'en'].flatMa
 test('成套的文件按号排：教程首页在第 1 步前面，Heron 从立项书排到复盘', () => {
   for (const k of ['falcon', 'heron']) { const set = STATES.filter((x) => x.l === 'zh' && x.tag.chapter === 'beside:' + k && x.state === 'ready').sort((x, y) => x.tag.order - y.tag.order).map((x) => x.url); assert.equal(PLACES.find((p) => p.chapter === 'beside:' + k && p.order === 0).kind, '项目入口'); for (const [i, u] of set.entries()) assert.deepEqual(turn(u), [set[i - 1], set[i + 1]], u); }
 });
-test('首页的情况：点开先看做什么；「先做」里有写好的页时，第一条不是英文句子页；一页都没写好的情况不出现', async () => {
-  for (const [u, l] of [['/zh/', 'zh'], ['/', 'en']]) { const ok = (id) => STATES.some((x) => x.l === l && x.id === id && x.state === 'ready'), want = tax.situations.filter((s) => !s.off && (ok(`scenes/${s.scene}.md`) || [...s.do, ...s.say, ...s.case].some(ok))), a = await open(u), rows = a.$$('.now details'); assert.deepEqual(rows.map((x) => x.querySelector('summary').textContent), want.map((s) => s[l]));
+test('九章页上的情况：点开先看做什么；「先做」里有写好的页时，第一条不是英文句子页；一页都没写好的情况不出现', async () => {
+  for (const [l, u] of Object.entries(OLD)) { const ok = (id) => STATES.some((x) => x.l === l && x.id === id && x.state === 'ready'), want = tax.situations.filter((s) => !s.off && (ok(`scenes/${s.scene}.md`) || [...s.do, ...s.say, ...s.case].some(ok))), a = await open(u), rows = a.$$('.now details'); assert.deepEqual(rows.map((x) => x.querySelector('summary').textContent), want.map((s) => s[l]));
     for (const [i, x] of rows.entries()) { assert.ok(x.querySelector('a')); if (want[i].do.some(ok)) { const first = x.querySelector('dl a'); assert.equal(new URL(first.href).pathname, STATES.find((p) => p.l === l && p.id === want[i].do.find(ok)).url); assert.ok(!/\/english\//.test(first.href), first.href); } } a.close(); }
 });
 test('工具箱：按章筛', async () => { const a = await open('/toolbox/'); a.$('[data-set="chapter=3-approval"]').click(); const l = a.$$('[data-row]').filter((x) => !x.hidden); assert.equal(l.length, STATES.filter((x) => x.l === 'zh' && x.state === 'ready' && ['模板', '检查表', '速查', '案例'].includes(x.tag.kind) && [x.tag.chapter, ...(x.tag.also || [])].includes('3-approval')).length); assert.ok(l.every((x) => x.dataset.chapter.includes('3-approval'))); a.close(); });
@@ -148,27 +163,33 @@ test('场景练习：说的话能存、能带着复制给自己的 AI，软件�
 });
 
 // 浏览器测试查出来的几处，改好后留在这里守着
-for (const [url, q, want] of [['/zh/', '供应商 延期', /./], ['/zh/', '良率 下降', /./], ['/zh/', '试产 良率', /./], ['/zh/', 'ＦＡＴ', /fat/], ['/', 'supplier late', /./]])
-  test(`搜索「${q}」：几个词用空格隔开、全角字母，都找得到`, async () => { const a = await open(url, { store: { 'yokoten:lang': 'en' } }); a.$('[data-search]').click(); type(a, a.$('#sq'), q); const l = await until('搜索结果', () => a.$$('#sres a').length && a.$$('#sres a')); assert.ok(l.some((x) => want.test(x.href)), l.map((x) => x.href).join()); a.close(); });
-test('搜索：用拼音选字时按 Enter 不会跳走', async () => {
-  const a = await open('/zh/'); a.$('[data-search]').click(); type(a, a.$('#sq'), '良率'); const l = await until('搜索结果', () => a.$('#sres a')); let went = 0; l.addEventListener('click', (e) => { e.preventDefault(); went++; });
+for (const [url, q, want] of [['/zh/', '供应商 延期', /./], ['/zh/', '良率 下降', /./], ['/zh/', '试产 良率', /./], ['/zh/', 'ＦＡＴ', /fat/], ['/', 'supplier late', /./], [OLD.zh, 'ＦＡＴ', /fat/], [OLD.en, 'supplier late', /./]])
+  test(`搜索「${q}」：几个词用空格隔开、全角字母，都找得到 ${url}`, async () => { const a = await open(url, { store: { 'yokoten:lang': 'en' } }); a.$('[data-search]').click(); type(a, a.$('#sq'), q); const l = await until('搜索结果', () => a.$$('#sres a').length && a.$$('#sres a')); assert.ok(l.some((x) => want.test(x.href)), l.map((x) => x.href).join()); a.close(); });
+for (const { zh } of LOOKS) test(`搜索：用拼音选字时按 Enter 不会跳走 ${zh}`, async () => {
+  const a = await open(zh); a.$('[data-search]').click(); type(a, a.$('#sq'), '良率'); const l = await until('搜索结果', () => a.$('#sres a')); let went = 0; l.addEventListener('click', (e) => { e.preventDefault(); went++; });
   const press = (o) => a.$('#sq').dispatchEvent(new a.w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...o })); press({ isComposing: true }); press({ keyCode: 229 }); assert.equal(went, 0); press({}); assert.equal(went, 1); a.close();
 });
-test('搜索：目录还没下载完说正在加载，下载失败说没加载出来，不说「没找到」；关掉再开会重试', async () => {
-  const a = await open('/zh/'), real = a.w.fetch; let fail; a.w.fetch = () => new Promise((_, no) => { fail = no; });
+for (const { zh } of LOOKS) test(`搜索：目录还没下载完说正在加载，下载失败说没加载出来，不说「没找到」；关掉再开会重试 ${zh}`, async () => {
+  const a = await open(zh), real = a.w.fetch; let fail; a.w.fetch = () => new Promise((_, no) => { fail = no; });
   a.$('[data-search]').click(); type(a, a.$('#sq'), 'CPK'); assert.match(a.$('#sres').textContent, /正在加载/); fail(new Error('断网')); await until('报错', () => /没加载出来/.test(a.$('#sres').textContent));
   a.w.fetch = real; a.$('#sr').close(); a.$('[data-search]').click(); type(a, a.$('#sq'), 'CPK'); await until('重试后的结果', () => a.$('#sres a')); a.close();
 });
-test('搜索：哪都没有的话，请读者拿这句话去问手册', async () => { const a = await open('/zh/'); a.$('[data-search]').click(); type(a, a.$('#sq'), '红烧肉怎么做才香'); const l = await until('去问手册', () => a.$('#sres a')); assert.match(decodeURIComponent(l.href), /\/ask\/#q=红烧肉/); a.close(); });
+for (const [u, q, want] of [[NEW.zh, '红烧肉怎么做才香', /\.test\/ask\/#q=红烧肉/], [NEW.en, 'pasta', /\/en\/ask\/#q=pasta/], [OLD.zh, '红烧肉怎么做才香', /\.test\/ask\/#q=红烧肉/]]) test(`搜索：哪都没有的话，请读者拿这句话去问手册 ${u}`, async () => { const a = await open(u, { store: { 'yokoten:lang': 'en' } }); a.$('[data-search]').click(); type(a, a.$('#sq'), q); const l = await until('去问手册', () => a.$('#sres a')); assert.match(decodeURIComponent(l.href), want); a.close(); });
+test('首页的搜索框：方向键选一条，读屏听得到选中的是哪条，Enter 打开选中的', async () => {
+  const a = await open(NEW.zh), box = a.$('#sq'), press = (key) => box.dispatchEvent(new a.w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })), at = () => a.$$('#sres [role=option]').findIndex((x) => x.getAttribute('aria-selected') === 'true');
+  a.$('[data-search]').click(); assert.equal(a.d.activeElement, box); type(a, box, '良率'); await until('选中第一条', () => a.$$('#sres [role=option]').length > 1 && at() === 0); await wait(120); assert.ok(a.$$('#sres [role=group]').every((g) => a.d.getElementById(g.getAttribute('aria-labelledby'))?.textContent.trim()));
+  press('ArrowDown'); assert.equal(at(), 1); assert.equal(a.d.getElementById(box.getAttribute('aria-activedescendant')).getAttribute('aria-selected'), 'true'); press('ArrowUp'); press('ArrowUp'); assert.equal(at(), a.$$('#sres [role=option]').length - 1); press('ArrowDown'); press('ArrowDown'); assert.equal(at(), 1);
+  let went = ''; a.d.addEventListener('click', (e) => { const l = e.target.closest('#sres a'); if (l) { e.preventDefault(); went = l.getAttribute('href'); } }); const want = a.$$('#sres [role=option]')[1].getAttribute('href'); press('Enter'); assert.equal(went, want); assert.deepEqual(a.errors, []); a.close();
+});
 test('开口练：快点两下录音，只开一次麦克风', async () => {
   let n = 0, ok; const stream = { getTracks: () => [{ stop() {} }] };
   const a = await open('/scenes/no-capacity/', { before: (w) => { Object.defineProperty(w.navigator, 'mediaDevices', { value: { getUserMedia: () => { n++; return new Promise((r) => { ok = () => r(stream); }); } }, configurable: true }); w.MediaRecorder = class { constructor() { this.state = 'inactive'; } start() { this.state = 'recording'; } stop() { this.state = 'inactive'; } }; } });
   const b = a.$('[data-rec]'); b.click(); b.dispatchEvent(new a.w.Event('click')); await wait(20); assert.equal(n, 1); ok(); await until('正在录', () => /2:00/.test(a.$('[data-clock]').textContent)); assert.equal(b.disabled, false); b.click(); a.close();
 });
-test('没有译文的页，语言按钮直说去的是首页', async () => { const a = await open('/hardware/how-to/compile-ppap/'); assert.equal(a.$('[data-lang-to]').textContent, 'English home'); a.close(); });
+test('没有译文的页，语言菜单里另一种语言去首页，而且直说去的是首页', async () => { const a = await open('/hardware/how-to/compile-ppap/'), l = a.$$('.top [data-lang-to="en"], #menu [data-lang-to="en"]'); assert.ok(l.length >= 2); for (const x of l) { assert.equal(x.getAttribute('href'), NEW.en); assert.match(`${x.textContent} ${x.getAttribute('aria-label') || ''} ${x.title}`, /English home/); } a.close(); });
 
-test('搜索：标题里有全角标点，原样输入也找得到', async () => { const a = await open('/zh/'); a.$('[data-search]').click(); const t = JSON.parse(fs.readFileSync(DIST + '/titles.json')).find((x) => !x.a && !x.g && /[：，？]/.test(x.t)); type(a, a.$('#sq'), t.t); const l = await until('搜索结果', () => a.$('#sres a')); assert.equal(new URL(l.href).pathname, t.u); a.close(); });
-test('搜索：正文搜索没加载出来，直说，不说「没找到」', async () => { const a = await open('/zh/'); a.$('[data-search]').click(); type(a, a.$('#sq'), '红烧肉怎么做才香'); await until('说明', () => /正文搜索没加载出来/.test(a.$('#sres').textContent)); a.close(); });
+for (const { zh } of LOOKS) test(`搜索：标题里有全角标点，原样输入也找得到 ${zh}`, async () => { const a = await open(zh); a.$('[data-search]').click(); const t = JSON.parse(fs.readFileSync(DIST + '/titles.json')).find((x) => !x.a && !x.g && /[：，？]/.test(x.t)); type(a, a.$('#sq'), t.t); const l = await until('搜索结果', () => a.$('#sres a')); assert.equal(new URL(l.href).pathname, t.u); a.close(); });
+for (const { zh } of LOOKS) test(`搜索：正文搜索没加载出来，直说，不说「没找到」 ${zh}`, async () => { const a = await open(zh); a.$('[data-search]').click(); type(a, a.$('#sq'), '红烧肉怎么做才香'); await until('说明', () => /正文搜索没加载出来/.test(a.$('#sres').textContent)); a.close(); });
 test('开口练：转到一半删掉录音，旧的字不会再冒出来；按后退回来还能再转', async () => {
   const workers = [], stream = { getTracks: () => [{ stop() {} }] };
   const a = await open('/scenes/no-capacity/', { before: (w) => {
@@ -206,10 +227,10 @@ for (const u of Object.keys(ASK)) test(`十个真实问题：${u} 每一题都�
   assert.deepEqual(NOT[u].filter((q) => pages(q).length), []); a.close();
 });
 
-test('英文搜索：正文里没有打进去的词，就说没找到，不拿不相干的页凑数', async () => {
+for (const { en: u } of [{ en: '/en/' }, OLD]) test(`英文搜索：正文里没有打进去的词，就说没找到，不拿不相干的页凑数 ${u}`, async () => {
   const hit = (title, content) => ({ data: async () => ({ url: '/en/x/', meta: { title }, content, excerpt: content }) });
   for (const [q, texts, n] of [['pasta', ['a part of the plan', 'pack and pass'], 0], ['blockchain', ['this blocks the line'], 0], ['containments', ['the containment action holds', 'a contract'], 1]]) {
-    const a = await open('/en/', { before: (w) => { w.pagefindStub = { init: async () => {}, search: async () => ({ results: texts.map((t) => hit('Page', t)) }) }; } });
+    const a = await open(u, { before: (w) => { w.pagefindStub = { init: async () => {}, search: async () => ({ results: texts.map((t) => hit('Page', t)) }) }; } });
     a.$('[data-search]').click(); type(a, a.$('#sq'), q); await wait(400); assert.equal(a.$$('#sres a').filter((x) => /\/en\/x\//.test(x.href)).length, n, q); if (!n) assert.match(a.$('#sres').textContent, /Nothing found/); a.close();
   }
 });
@@ -222,3 +243,10 @@ for (const [u, l] of [['/en/ask/', 'en'], ['/ask/', 'zh']]) test(`问手册：�
   for (const q of qs) { const f = a.w.__ask.answer(d, q); assert.equal(f.hits.map(url).filter((x) => stateAt(x) === 'revising').join(), '', q); if (f.all.length && stateAt(url(f.all[0])) !== 'revising') assert.equal(url(f.hits[0]), url(f.all[0]), q); if (f.soon) none ||= q; } a.close();
   if (none) { const b = await open(`${u}#q=${encodeURIComponent(none)}`); await until('答复', () => b.$('[data-ans] h2')); const box = b.$('[data-ans]'); assert.match(box.textContent, l === 'zh' ? /没在手册里找到.*还在修订/ : /couldn't find this.*still being revised/); assert.equal(box.querySelectorAll('blockquote').length, 0); assert.equal(box.querySelectorAll('.near a').length, 9); b.close(); }
 });
+for (const { zh } of LOOKS) test(`搜索：按 /、按 Ctrl+K、点按钮，光标都落在框里 ${zh}`, async () => {
+  for (const how of ['/', 'k', 'click']) { const a = await open(zh); if (how === 'click') a.$('[data-search]').click(); else a.d.body.dispatchEvent(new a.w.KeyboardEvent('keydown', { key: how, ctrlKey: how === 'k', bubbles: true, cancelable: true })); assert.ok(a.$('#sr').open, how); assert.equal(a.d.activeElement, a.$('#sq'), how); assert.deepEqual(a.errors, []); a.close(); }
+});
+for (const { en } of LOOKS) test(`搜索：框里有字时，按一次 Esc 就关上 ${en}`, async () => { const a = await open(en); a.$('[data-search]').click(); type(a, a.$('#sq'), 'yield'); const e = new a.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }); a.$('#sq').dispatchEvent(e); assert.ok(!a.$('#sr').open && e.defaultPrevented); a.close(); });
+test('旧版面的语言菜单：按 Esc 收起来，光标回到按钮上', async () => { const a = await open(OLD.en), m = a.$('.top .lang-menu'), l = m.querySelector('a'); m.open = true; l.focus(); l.dispatchEvent(new a.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); assert.ok(!m.open); assert.equal(a.d.activeElement, m.querySelector('summary')); a.close(); });
+test('手机菜单里，「就是这一页」只有一行', () => { const bad = pages().filter(([, h]) => ((h.match(/<dialog[^>]*id="menu"[\s\S]*?<\/dialog>/) || [''])[0].match(/aria-current="page"/g) || []).length > 1).map(([u]) => u); assert.deepEqual(bad, []); });
+for (const { en } of LOOKS) test(`搜索：关上后光标还留在搜索框里（Safari），再按 / 照样打开；在别的框里打 / 不打开 ${en}`, async () => { const a = await open(en), press = (el) => el.dispatchEvent(new a.w.KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true })); press(a.d.body); assert.ok(a.$('#sr').open); a.$('#sr').close(); a.$('#sq').focus(); assert.equal(a.d.activeElement, a.$('#sq')); press(a.$('#sq')); assert.ok(a.$('#sr').open); a.$('#sr').close(); const box = a.d.createElement('input'); a.d.body.append(box); box.focus(); press(box); assert.ok(!a.$('#sr').open); a.close(); });

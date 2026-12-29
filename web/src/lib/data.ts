@@ -56,7 +56,7 @@ export const CHAPTERS = tax.chapters as Chapter[];
 export const chapter = (id?: string) => CHAPTERS.find((c) => c.id === id);
 export const chapterUrl = (l: Lang, id: string) => `${base(l)}chapters/${id}/`;
 /** 九章分两组，菜单和首页的图用同样的字 */
-export const PARTS = (l: Lang) => [{ on: 'path', t: L(l, '路上的五段', 'Five parts of the path') }, { on: 'all', t: L(l, '整条路都用的', 'Used all the way') }].map((p) => ({ ...p, list: CHAPTERS.filter((c) => c.on === p.on) }));
+export const PARTS = (l: Lang) => [{ on: 'path', t: L(l, '按顺序', 'In order') }, { on: 'all', t: L(l, '贯穿全程', 'Throughout') }].map((p) => ({ ...p, list: CHAPTERS.filter((c) => c.on === p.on) }));
 /** 首页那张图说的话，写成字：给读屏软件，也放在 llms.txt 最前面。先后、哪两段同时、为什么往回走，都和图上一样 */
 export const ROUTE = (l: Lang) => {
   const [road, all] = PARTS(l).map((p) => p.list.map((c) => `${c.n} ${L(l, c.zh, c.en)}`)), won = CHAPTERS.find((c) => c.n === 5)!.steps!.at(-1)!, back = T.back[l].join(L(l, '', ' '));

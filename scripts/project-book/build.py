@@ -1,9 +1,10 @@
-"""一个项目一本账：从 project-book.yml 做出所有格式。 Makes every form from project-book.yml.
+"""项目台账：从 project-book.yml 做出所有格式。 Project tracker: makes every form from project-book.yml.
 
-python build.py            → ../downloads/  (Excel, web page, Markdown, CSV in Chinese and English)
+python build.py            → ../downloads/  (Excel, web page, Markdown, CSV in Chinese and English);
+                             the Excel files and web pages also go to docs/assets/downloads/ of the repository
 Needs Python with PyYAML and XlsxWriter, and Node for book.js. Readers need none of these.
 """
-import base64, json, os, pathlib, re, subprocess, sys
+import json, os, pathlib, re, subprocess, sys, zipfile
 import yaml, xlsxwriter
 from xlsxwriter.utility import xl_col_to_name as col, xl_rowcol_to_cell as ref
 
@@ -12,7 +13,7 @@ OUT = HERE.parent / 'downloads'
 WORK = HERE / '.build'
 # The site's address is written once, in mkdocs.yml of the repository. PROJECT_BOOK_SITE is for a copy outside it
 SITE = os.environ.get('PROJECT_BOOK_SITE') or next(re.search(r'^site_url:\s*[\'"]?(https://[^\'"\s]+)', f.read_text('utf-8'), re.M)[1] for d in HERE.parents if (f := d / 'mkdocs.yml').exists())
-INK, MUTED, LINE, TINT, CALC, BLUE, BAD, PALE = '#111113', '#5d5d66', '#d4d4d8', '#edf2fd', '#f4f4f5', '#2456cf', '#c32f18', '#fdecea'
+INK, MUTED, LINE, TINT, CALC, BLUE, BAD, PALE = '#111113', '#55555e', '#d9d9dd', '#edf2fd', '#f7f7f8', '#2456cf', '#c32f18', '#fdf3f1'  # the colors of the site
 
 
 def load():
@@ -25,48 +26,58 @@ def load():
                 t['fields'][k] = {**m['shared'][k], **{a: b for a, b in f.items() if a != 'shared'}}
             if k == 'status':
                 t['fields'][k]['list'] = 'status'
+    for where, defs in [('tables', m['tables']), ('project', m['project']['fields']), *m['lists'].items(), *((t, T['fields']) for t, T in m['tables'].items())]:
+        seen = {}  # one name may mean one thing only, or a file of an earlier version is read wrongly
+        for k, d in defs.items():
+            for n in {k.lower(), re.sub(r'[^a-z0-9]+', '_', shown(d).lower()), *([d['zh']] if d.get('zh') else []), *d.get('was', [])}:
+                assert seen.setdefault(n, k) == k, f'{where}: "{n}" means both {seen[n]} and {k}'
     return m
 
 
+def shown(d):
+    """the English name people see. en itself never changes, because the ID comes from it"""
+    return d.get('show') or d['en']
+
+
 def label(d, lang):
-    return f"{d['zh']} {d['en']}" if lang == 'zh' and d.get('zh') else d['en']
+    return f"{d['zh']} {shown(d)}" if lang == 'zh' and d.get('zh') else shown(d)
 
 
 def short(d, lang):
-    return d.get('zh') if lang == 'zh' and d.get('zh') else d['en']
+    return d.get('zh') if lang == 'zh' and d.get('zh') else shown(d)
 
 
 SAY = {
     'zh': {
-        'item': '项', 'fill': '填这里', 'week': '这一周', 'part': '栏', 'figures': '要看的数字', 'asof': '今天按哪天算', 'how': '每周过一次',
-        'steps': ['先看右上角「晚了」：到那一栏，在表头筛「晚了几天」，一条一条去问，再写下一个日期。',
-                  '再看「没查完的变更」：到「变更」，把淡红的空格补上。没有影响写「无」，还没问到就空着。',
-                  '有事变了：先改那一行的数字，再到「变更」写一行，五栏都查一遍。',
-                  '新的事：到那一栏，接着最后一行往下填，编号已经编好。',
-                  '做完先查真的好了没有。好了选「已关闭」，不删行；没好，或后来又出，改回「进行中」，写下一个日期。',
-                  '点一下表头，会说这一列填什么。要打印，先在「内容」那一列筛掉空白。'],
+        'item': '项', 'fill': '填这里', 'week': '汇总', 'part': '类别', 'figures': '要看的数字', 'asof': '今天按哪天算', 'how': '每周过一次',
+        'steps': ['先看「逾期」：到那一张表，在表头筛「逾期天数」，一条一条跟负责人确认，再写下一步和新的截止日期。',
+                  '再看「还没查完的变更」：到「变更」，把淡红的空格补上。没有影响写「无」，还没问到就空着。',
+                  '有变化：先改那一行的数字，再到「变更」加一行，五类都查一遍。',
+                  '新的事项：到那一张表，接着最后一行往下填，编号已经编好。',
+                  '做完先确认效果。解决了选「已关闭」，不删行；没解决，或又出现，改回「进行中」，写新的截止日期。',
+                  '点一下表头，会说这一列填什么。要打印，先在「事项」那一列筛掉空白。'],
         'legend': '白格自己填。灰格自动算，不要改。淡红格还缺东西。',
-        'types_title': '每个类别写什么', 'types': ['栏', '类别', '写什么', '「下一个日期」是哪天', '谁给', '手册哪一页'],
+        'types_title': '每种类型写什么', 'types': ['类别', '类型', '写什么', '「截止日期」是哪天', '谁提供', '手册哪一页'],
         'cols_title': '每一列是什么', 'cols': ['固定编号', '中文名', '英文名', '填什么', '谁填', '例子', '手册术语编号'],
-        'types_sheet': '类别 Types', 'fields': '字段 Fields', 'lists': '下拉 Lists', 'overview': '总览 Overview', 'calc': '自动算', 'who': '谁填：', 'no_typing': '这一格自动算，不用填。', 'inside': '内部资料，里面有成本和利润，不要发给公司以外的人',
-        'intro': '固定编号不变：Excel、Notion、Markdown、网页里用的是同一个名字。英文名改成小写加下划线，就是编号。',
+        'types_sheet': '类型 Types', 'fields': '字段 Fields', 'lists': '下拉 Lists', 'overview': '总览 Overview', 'calc': '自动算', 'who': '谁填：', 'no_typing': '这一格自动算，不用填。', 'inside': '内部资料，里面有成本和利润，不要发给公司以外的人',
+        'intro': '固定编号不变：Excel、Notion、Markdown、网页里用的是同一个编号。显示的名字以后可能会改，旧文件照样能打开。',
         'site': SITE, 'made': '通用模板，来自 Yokoten 手册。AI 写的，另一个 AI 核对过。',
-        'bad_date': '写成日期，比如 2027-03-04', 'bad_number': '这里只能写数字', 'bad_list': '从下拉里选', 'bad_person': '这个名字还没写进「人」。先去那里加一行，下拉里就有了。', 'bad_currency': '一般写三个字母的代码，比如 CNY、USD。'},
+        'bad_date': '写成日期，比如 2027-03-04', 'bad_number': '这里只能写数字', 'bad_list': '从下拉里选', 'bad_person': '这个名字还没写进「联系人」。先去那里加一行，下拉里就有了。', 'bad_currency': '一般写三个字母的代码，比如 USD、CNY。', 'bad_open': '下拉里没有这一个。确定就这么写的话，选「是」。'},
     'en': {
-        'item': 'Item', 'fill': 'Fill in here', 'week': 'This week', 'part': 'Part', 'figures': 'Figures to look at', 'asof': 'Date used as today', 'how': 'Once a week',
-        'steps': ['Start with Overdue lines, top right. Open that part, filter Days overdue, and ask about each line and write the next date.',
-                  'Then look at Changes to check. Open Changes and fill the pale red cells. Write None if nothing changes; leave it empty until you have asked.',
-                  'Something changed? Correct the line first. Then add a line under Changes and check all five parts.',
-                  'Something new? Open its part and use the next empty line. The ID is already there.',
-                  'Done? Check that it worked, then set Closed and keep the line. Not fixed, or back again? Set Open and write the next date.',
+        'item': 'Item', 'fill': 'Fill in here', 'week': 'Summary', 'part': 'Area', 'figures': 'Figures to look at', 'asof': 'Date used as today', 'how': 'Once a week',
+        'steps': ['Start with Overdue, top right. Open that sheet, filter Days overdue, and settle a next step and a new due date with each owner.',
+                  'Then look at Changes to check. Open Changes and fill in the pale red cells. Write None if nothing changes; leave it empty until you have asked.',
+                  'Something changed? Correct the line first. Then add a line under Changes and check all five areas.',
+                  'Something new? Open its sheet and use the next empty line. The ID is already there.',
+                  'Done? Check that it worked, then set Closed and keep the line. Not fixed, or back again? Set Open and write a new due date.',
                   'Click a column header to see what goes in. Before you print, filter out the blanks in Item.'],
-        'legend': 'White cells: fill in. Grey cells: calculated, leave them. Pale red cells: something is missing.',
-        'types_title': 'What to write for each type', 'types': ['Part', 'Type', 'What to write', 'What Due date means', 'Who gives it', 'Handbook page'],
+        'legend': 'White cells: fill in. Gray cells: calculated, leave them. Pale red cells: something is missing.',
+        'types_title': 'What to write for each type', 'types': ['Area', 'Type', 'What to write', 'What Due date means', 'Who gives it', 'Handbook page'],
         'cols_title': 'What each column is', 'cols': ['Permanent ID', 'Chinese name', 'English name', 'What to fill in', 'Who fills it in', 'Example', 'Handbook term ID'],
         'types_sheet': 'Types', 'fields': 'Fields', 'lists': 'Lists', 'overview': 'Overview', 'calc': 'Calculated', 'who': 'Filled in by: ', 'no_typing': 'This cell is calculated. Leave it as it is.', 'inside': 'Internal: holds costs and margins. Do not send outside the company',
-        'intro': 'A permanent ID never changes: Excel, Notion, Markdown and the web page use the same names. The ID is the English name in lower case with underscores.',
+        'intro': 'A permanent ID never changes: Excel, Notion, Markdown and the web page share it. The name you see may change later; older files still open.',
         'site': SITE + 'en/', 'made': 'A general template from the Yokoten handbook. Written by AI, checked by another AI.',
-        'bad_date': 'Write a date, such as 2027-03-04', 'bad_number': 'Numbers only', 'bad_list': 'Pick from the list', 'bad_person': 'This name is not under People yet. Add a line there first, and it will be in the list.', 'bad_currency': 'Usually a three-letter code, such as CNY or USD.'}}
+        'bad_date': 'Write a date, such as 2027-03-04', 'bad_number': 'Numbers only', 'bad_list': 'Pick from the list', 'bad_person': 'This name is not under Contacts yet. Add a line there first, and it will be in the list.', 'bad_currency': 'Usually a three-letter code, such as USD or CNY.', 'bad_open': 'This is not in the list. If you want to keep it, choose Yes.'}}
 
 
 def page_url(page, lang):
@@ -89,7 +100,7 @@ def workbook(m, lang, path, example):
     q = lambda k: "'" + names[k] + "'!"
     L = lambda lst, v: label(m['lists'][lst][v], lang)
     # A cell matches a list value when it starts with its Chinese name, so "已关闭" pasted from another sheet counts like "已关闭 Closed"
-    val = lambda lst, v: m['lists'][lst][v].get('zh') if lang == 'zh' and m['lists'][lst][v].get('zh') else m['lists'][lst][v]['en']
+    val = lambda lst, v: short(m['lists'][lst][v], lang)
     crit = lambda lst, v: f'"{val(lst, v)}{"*" if lang == "zh" else ""}"'
     closed = f'"<>{crit("status", "closed")[1:]}'
     is_ = lambda cell, lst, v: f'(LEFT({cell},{len(val(lst, v))})="{val(lst, v)}")' if lang == 'zh' else f'({cell}="{val(lst, v)}")'
@@ -111,7 +122,7 @@ def workbook(m, lang, path, example):
     # ---------- the overview ----------
     o = ws['overview']; o.hide_gridlines(2); o.set_landscape(); o.set_paper(9); o.fit_to_pages(1, 1); o.set_margins(.4, .4, .5, .6); o.set_footer('&L&8' + S['inside'])
     for i, w in enumerate([2, 34, 22, 46, 3, 20, 14, 15, 15, 15, 13]): o.set_column(i, i, w)
-    o.set_row(0, 30); o.write('B1', label(m['title'], lang) if lang == 'zh' else 'One project, one book', fmt(font_size=18, bold=True, valign='vcenter'))
+    o.set_row(0, 30); o.write('B1', label(m['title'], lang), fmt(font_size=18, bold=True, valign='vcenter'))
     o.set_row(1, 18); o.write('B2', m['rule'][lang], fmt(font_color=INK)); o.write('B3', m['warning'][lang], fmt(font_color=BAD))
     head = fmt(font_size=12, bold=True, font_color=BLUE, valign='vcenter'); th = fmt(bold=True, bg_color=TINT, border=1, border_color=LINE, text_wrap=True, indent=1)
     r = 4; o.write(r, 1, label(m['project'], lang), head); o.set_row(r, 24); o.write(r + 1, 1, S['item'], th); o.write(r + 1, 2, S['fill'], th)
@@ -174,6 +185,7 @@ def workbook(m, lang, path, example):
     n = r2 + 1
     for i, s in enumerate(S['steps']):
         o.merge_range(n, 5, n + 1, 10, f'{i + 1}. {s}', fmt(text_wrap=True, valign='vcenter')); n += 2
+    o.merge_range(n, 5, n, 10, m['overdue'][lang], fmt(valign='vcenter'))
     o.merge_range(n + 1, 5, n + 2, 10, S['legend'], fmt(text_wrap=True, font_color=MUTED, valign='vcenter'))
     o.merge_range(n + 3, 5, n + 3, 10, S['made'], fmt(font_color=MUTED))
 
@@ -195,7 +207,7 @@ def workbook(m, lang, path, example):
                     p = '&'.join(f'IF({g(x)}="","{short(m["tables"][x], lang)} ","")' for x in m['parts']); s.write_formula(j + 1, i, f'=IF({g("item")}&{g("record_id")}="","",TRIM({p}))', cell, '')
                 else: s.write_blank(j + 1, i, None, cell)
             v = None
-            if f['kind'] == 'list' or k == 'status': v = {'validate': 'list', 'source': lists[f['list']], **({'error_type': 'warning', 'error_message': S['bad_currency']} if f.get('open') else {'error_message': S['bad_list']})}
+            if f['kind'] == 'list' or k == 'status': v = {'validate': 'list', 'source': lists[f['list']], **({'error_type': 'warning', 'error_message': S['bad_currency' if f['list'] == 'currency' else 'bad_open']} if f.get('open') else {'error_message': S['bad_list']})}
             elif f['kind'] == 'person': v = {'validate': 'list', 'source': people, 'error_type': 'warning', 'error_message': S['bad_person']}
             elif f['kind'] == 'date': v = {'validate': 'date', 'criteria': '>=', 'value': __import__('datetime').date(2000, 1, 1), 'error_message': S['bad_date']}
             elif f['kind'] in ('number', 'price') : v = {'validate': 'decimal', 'criteria': '>=', 'value': -1e12, 'error_message': S['bad_number']}
@@ -209,6 +221,7 @@ def workbook(m, lang, path, example):
         for k, f in F.items():
             if f.get('required') and k != 'id': cf(k, f'=AND(${W[main]}2<>"",{W[k]}2="")' if k != main else f'=AND(${W[main]}2="",${W["type"] if "type" in W else W["record_id"]}2<>"")', bg_color=PALE)
             if f.get('check'): cf(k, f'=AND(${W["item"]}2<>"",{W[k]}2="")', bg_color=PALE)
+        if 'next_step' in F: cf('next_step', f'=AND(${W["item"]}2<>"",{W["next_step"]}2="",NOT{is_(W["status"] + "2", "status", "closed")},NOT{is_(W["status"] + "2", "status", "in_force")})', bg_color=PALE)
         if 'days_overdue' in F: cf('days_overdue', f'=AND(ISNUMBER({W["days_overdue"]}2),{W["days_overdue"]}2>0)', font_color=BAD, bold=True)
         if t == 'money': cf('payer', '=' + is_(f'{W["payer"]}2', 'payer', 'not_agreed'), font_color=BAD, bold=True)
         if t == 'agreements': cf('written', '=' + is_(f'{W["written"]}2', 'written', 'no'), font_color=BAD, bold=True)
@@ -241,7 +254,7 @@ def workbook(m, lang, path, example):
     for t, T in [('project', m['project']), *m['tables'].items()]:
         for k, f in T['fields'].items():
             ex = example.get(t, {}).get(k, ''); who = f.get('who', {}).get(lang, 'PM' if t == 'project' else '')
-            row = [f'{t}.{k}', f.get('zh', f['en']), f['en'], (f.get('note') or {}).get(lang, ''), who, ex, f.get('term', '')]
+            row = [f'{t}.{k}', f.get('zh', shown(f)), shown(f), (f.get('note') or {}).get(lang, ''), who, ex, f.get('term', '')]
             for i, v in enumerate(row): s.write_string(r, i, str(v), cell)
             s.set_row(r, 17 * max(lines(v, w) for v, w in zip(row, [24, 24, 24, 48, 26, 34, 28]))); r += 1
     wb.set_properties({'title': label(m['title'], lang), 'author': '', 'company': '', 'comments': '', 'created': __import__('datetime').datetime(2026, 12, 28)})
@@ -249,9 +262,20 @@ def workbook(m, lang, path, example):
     return layout
 
 
+def pack_tight(path):
+    """the same workbook, packed as small as it gets: both languages lie inside every web page"""
+    with zipfile.ZipFile(path) as z: files = [(i, z.read(i)) for i in z.infolist()]
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for i, data in files: z.writestr(zipfile.ZipInfo(i.filename, (1980, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED, 9)
+
+
 if __name__ == '__main__':
     m = load(); WORK.mkdir(exist_ok=True); OUT.mkdir(exist_ok=True)
     ex = yaml.safe_load((HERE / 'example.yml').read_text('utf-8'))
+    for t, T in [('project', m['project']), *m['tables'].items()]:  # a comma without quotes cuts a text in YAML: 9,600 would become 9
+        for r in [ex[t]] if t == 'project' else ex[t]:
+            wrong = [k for k in r if k not in T['fields']] + [f'{k}: {v}' for k, v in r.items() if isinstance(v, dict) and set(v) != {'zh', 'en'}]
+            assert not wrong, f"example.yml, {t} {r.get('id', '')}: {wrong}"
     (WORK / 'model.json').write_text(json.dumps(m, ensure_ascii=False), 'utf-8'); (WORK / 'example.json').write_text(json.dumps(ex, ensure_ascii=False, default=str), 'utf-8')
     def first(lang):
         """one example value for each column, from the filled-in project"""
@@ -262,10 +286,11 @@ if __name__ == '__main__':
                 v = next((pick(r[k]) for r in ex[t] if r.get(k) not in (None, '')), '')
                 if f.get('list') and v != '': v = label(m['lists'][f['list']].get(v, {'en': v}), lang)
                 if f.get('calc'): v = SAY[lang]['calc']
-                out[t][k] = f'{v}'
+                out[t][k] = str(v)
         return out
     layout = {}
-    for lang in ('zh', 'en'): layout[lang] = workbook(m, lang, WORK / f'blank-{lang}.xlsx', first(lang))
+    for lang in ('zh', 'en'):
+        layout[lang] = workbook(m, lang, WORK / f'blank-{lang}.xlsx', first(lang)); pack_tight(WORK / f'blank-{lang}.xlsx')
     same = {k: v for k, v in layout['zh'].items()}; assert same == layout['en'], 'the two languages must have the same cells'
     (WORK / 'layout.json').write_text(json.dumps(same), 'utf-8')
-    sys.exit(subprocess.run(['node', str(HERE / 'make.js')]).returncode)
+    sys.exit(subprocess.run(['node', str(HERE / 'make.js')], env={**os.environ, 'PROJECT_BOOK_SITE': SITE}).returncode)

@@ -27,11 +27,16 @@ const slug = (u) => u.split('/').filter(Boolean).join('-');
 const arrive = async (page, where) => { await expect(page).toHaveURL((u) => (where instanceof RegExp ? where.test(u.pathname) : u.pathname === where)); await page.waitForLoadState('load'); };
 const speak = (page, lang) => page.addInitScript((l) => localStorage.setItem('yokoten:lang', l), lang);
 const openMenu = async (page) => { await page.locator('.top [data-menu]').click(); await expect(page.locator('#menu')).toBeVisible(); };
-// 深浅色和换语言的按钮：电脑上在顶栏，手机上在菜单里
+// 首页（<body class="page">）是新样子，别的页是旧样子：页头、菜单、搜索框各有两份。LOOKS：每种语言拿来试的页，先新后旧
+const isHome = (page) => page.locator('body').evaluate((e) => e.classList.contains('page')), LOOKS = { en: ['/', '/en/toolbox/'], zh: ['/zh/', '/toolbox/'] };
+const openDrawer = async (page) => { await page.locator('.site-head .open-menu').click(); await expect(page.locator('dialog.drawer')).toBeVisible(); };
+// 换语言：打开地球菜单，选一种。首页的一直在页头里；别的页，电脑上在顶栏，手机上在菜单里
+const toLanguage = async (page, lang) => { const home = await isHome(page); if (!home && isPhone(page)) await openMenu(page); const menu = page.locator(home ? '.site-head .lang-menu' : isPhone(page) ? '#menu .lang-menu' : '.top .lang-menu'); await menu.locator('summary').click(); await menu.locator(`[data-lang-to="${lang}"]`).click(); };
+// 旧页头里深浅色的按钮：电脑上在顶栏，手机上在菜单里
 const tool = async (page, what) => { if (!isPhone(page)) return page.locator(`.top .tools ${what}`); await openMenu(page); return page.locator(`#menu .tools ${what}`); };
 const flip = async (page) => { await (await tool(page, '[data-theme-toggle]')).click(); if (isPhone(page)) await page.locator('#menu [data-close]').click(); };
 const search = async (page, words) => {
-  if (isPhone(page)) await page.locator('.top .square[data-search]').click(); else await page.keyboard.press('/');
+  if (!isPhone(page)) await page.keyboard.press('/'); else if (await isHome(page)) { await openDrawer(page); await page.locator('.drawer-places button').click(); await expect(page.locator('dialog.drawer')).toBeHidden(); } else await page.locator('.top .square[data-search]').click();
   await expect(page.locator('#sr')).toBeVisible(); await page.locator('#sq').fill(words);
 };
 const hrefs = (list) => list.evaluateAll((l) => l.map((a) => a.getAttribute('href')));
@@ -48,22 +53,26 @@ const background = (page) => page.evaluate(() => getComputedStyle(document.body)
 
 /* ---------- 搜索 ---------- */
 test.describe('搜索', () => {
-  for (const [lang, home, word, inText] of [['en', '/', 'yield', 'In the text'], ['zh', '/zh/', '良率', '正文里有']])
-    test(`找得到，点了打得开（${lang}）`, async ({ page }, info) => {
-      await page.goto(home); await search(page, word); await expect(page.locator('#sres')).toContainText(inText); await shot(page, info, `search-${lang}`);
+  for (const [lang, word, inText] of [['en', 'yield', 'In the text'], ['zh', '良率', '正文里有']]) for (const from of LOOKS[lang])
+    test(`找得到，点了打得开（${lang}）${from}`, async ({ page }, info) => {
+      await speak(page, lang); await page.goto(from); await search(page, word); await expect(page.locator('#sres')).toContainText(inText); await shot(page, info, `search-${lang}-${slug(from) || 'home'}`);
       const first = page.locator('#sres a').first(), to = new URL(await first.getAttribute('href'), 'http://x').pathname; await first.click(); await arrive(page, to); await expect(page.locator('main h1')).toBeVisible();
     });
 });
 test.describe('搜索：细节', () => {
   onlyComputer();
-  test('输入法选字时按 Enter，不会跳走', async ({ page }) => {
-    await page.goto('/zh/'); await search(page, '良率'); await expect(page.locator('#sres a').first()).toBeVisible();
+  for (const from of LOOKS.zh) test(`输入法选字时按 Enter，不会跳走 ${from}`, async ({ page }) => {
+    await page.goto(from); await search(page, '良率'); await expect(page.locator('#sres a').first()).toBeVisible();
     await imeEnter(page.locator('#sq'), true); await imeEnter(page.locator('#sq'), false);
-    await page.waitForTimeout(500); await expect(page.locator('#sr')).toBeVisible(); expect(new URL(page.url()).pathname).toBe('/zh/'); // 要证明「没发生」，只能等一会儿
+    await page.waitForTimeout(500); await expect(page.locator('#sr')).toBeVisible(); expect(new URL(page.url()).pathname).toBe(from); // 要证明「没发生」，只能等一会儿
   });
   test('两个中文词用空格隔开也找得到', async ({ page }) => { await page.goto('/zh/'); await search(page, '供应商 延期'); await expect(page.locator('#sres')).toContainText('正文里有'); });
-  test('没加载出来就直说，不说「没找到」', async ({ page }) => {
-    await page.route(/titles\.json|\/pagefind\//, (r) => r.abort()); await page.goto('/'); await search(page, 'yield');
+  test('首页的搜索框：方向键选，Enter 打开选中的那一条，Escape 关上', async ({ page }) => {
+    await page.goto('/'); await search(page, 'yield'); await expect(page.locator('#sres')).toContainText('In the text'); const chosen = page.locator('#sres [aria-selected=true]'), all = page.locator('#sres [role=option]'); await expect(chosen).toHaveCount(1); await page.keyboard.press('ArrowDown'); await expect(all.nth(1)).toHaveAttribute('aria-selected', 'true'); await expect(chosen).toHaveCount(1); await expect(page.locator('#sq')).toBeFocused();
+    await page.keyboard.press('Escape'); await expect(page.locator('#sr')).toBeHidden(); await search(page, 'yield'); await expect(page.locator('#sres')).toContainText('In the text'); await page.keyboard.press('ArrowDown'); const to = new URL(await chosen.getAttribute('href'), 'http://x').pathname; await page.keyboard.press('Enter'); await arrive(page, to);
+  });
+  for (const from of LOOKS.en) test(`没加载出来就直说，不说「没找到」 ${from}`, async ({ page }) => {
+    await page.route(/titles\.json|\/pagefind\//, (r) => r.abort()); await page.goto(from); await search(page, 'yield');
     await expect(page.locator('#sres')).toContainText("Search couldn't load"); await expect(page.locator('#sres')).not.toContainText('Nothing found');
   });
   for (const word of ['release', 'line transfer'])
@@ -73,15 +82,15 @@ test.describe('搜索：细节', () => {
 
 /* ---------- 问手册 ---------- */
 for (const [lang, home, ask, q] of [['en', '/', '/en/ask/', 'how do I run a MIL meeting'], ['zh', '/zh/', '/ask/', '怎么开 MIL 会']])
-  test(`问手册：打字、按 Enter、给出写好的页（${lang}）`, async ({ page }, info) => {
-    await page.goto(home); const box = page.locator('main [data-ask] textarea'); await box.fill(q); await box.press('Enter'); await arrive(page, ask);
+  test(`问手册：从首页过去，打字、按 Enter、给出写好的页（${lang}）`, async ({ page }, info) => {
+    await speak(page, lang); await page.goto(home); await page.locator(`footer a[href="${ask}"]`).click(); await arrive(page, ask); const box = page.locator('main [data-ask] textarea'); await box.fill(q); await box.press('Enter');
     await expect(page.locator('[data-ans] a.src[href*="run-mil"]').first()).toBeVisible(); await shot(page, info, `ask-${lang}`); expect((await hrefs(page.locator('[data-ans] a.src'))).filter(notReady)).toEqual([]);
   });
 test.describe('问手册：细节', () => {
   onlyComputer();
   test('输入法选字时按 Enter，不会发出去', async ({ page }) => {
-    await page.goto('/zh/'); const box = page.locator('main [data-ask] textarea'); await box.fill('mil'); await imeEnter(box, true); await imeEnter(box, false);
-    await page.waitForTimeout(500); expect(new URL(page.url()).pathname).toBe('/zh/'); await expect(box).toHaveValue('mil');
+    await page.goto('/ask/'); const box = page.locator('main [data-ask] textarea'); await box.fill('mil'); await imeEnter(box, true); await imeEnter(box, false);
+    await page.waitForTimeout(500); expect(new URL(page.url()).hash).toBe(''); await expect(page.locator('[data-ans]')).toBeEmpty(); await expect(box).toHaveValue('mil'); await box.press('Enter'); await expect(page.locator('[data-ans] h2').first()).toBeVisible(); // 真的按 Enter 才发出去
   });
   for (const [ask, q, say, word] of [['/en/ask/', 'how do I move a line to Vietnam', 'still being revised', 'line transfer'], ['/ask/', '转产怎么做', '还在修订', '转产']]) {
     const to = ask.replace('ask/', 'hardware/how-to/line-transfer/');
@@ -93,12 +102,30 @@ test.describe('问手册：细节', () => {
   test('答不了的问题，直说没找到', async ({ page }) => { await page.goto('/en/ask/#q=' + encodeURIComponent('best pasta recipe')); await expect(page.locator('[data-ans] h2')).toContainText("couldn't find this"); });
 });
 
-/* ---------- 首页的图、九章 ---------- */
+/* ---------- 首页 ---------- */
 for (const [lang, home, base] of [['en', '/', '/en/'], ['zh', '/zh/', '/']]) {
-  test(`首页的图：只用键盘也能选九章，停在哪看得见（${lang}）`, async ({ page, browserName }, info) => {
-    await speak(page, lang); await page.goto(home); const links = page.locator('main .route a'); await expect(links).toHaveCount(9);
-    // 从图前面的那个按钮开始按 Tab。Safari 默认不让 Tab 停在链接上，由读者自己打开，所以那里直接把焦点放过去
-    await page.locator('main .hero .ask button').focus();
+  test(`首页：打开就看得到标题、按钮和逾期的那一行；照片只有电脑下载（${lang}）`, async ({ page }, info) => {
+    const got = []; page.on('request', (r) => got.push(new URL(r.url()).pathname)); await speak(page, lang); await page.goto(home); await page.evaluate(() => document.fonts.ready); await shot(page, info, `home-first-${lang}`);
+    const main = page.locator('main .btn.main').first(); await expect(page.locator('main h1')).toBeInViewport(); await expect(main).toBeInViewport({ ratio: 1 }); await expect(main).toHaveAttribute('href', /\/project-book(-en)?\.html$/); if (!isPhone(page)) await expect(page.locator('main .work-lead')).toBeInViewport(); expect(got.includes('/pictures/rail.webp')).toBe(!isPhone(page));
+    // 页头在黑底上是黑的，过了第一屏变白
+    await expect(page.locator('.site-head')).toHaveClass(/on-black/); await page.locator('#book').scrollIntoViewIfNeeded(); await expect(page.locator('.site-head')).not.toHaveClass(/on-black/); await main.click(); await arrive(page, /\/project-book(-en)?\.html$/);
+  });
+  test(`首页：窄屏幕上不左右滑，字不小（${lang}）`, async ({ page }, info) => {
+    test.skip(!isPhone(page), '只有手机才有的事'); await speak(page, lang); const { width, height } = page.viewportSize();
+    for (const w of [width, 320]) { await page.setViewportSize({ width: w, height }); await page.goto(home); await page.evaluate(() => document.fonts.ready); expect(await slides(page), `${w} 宽`).toBeLessThanOrEqual(1); expect(await page.locator('main, header, footer').locator('p, h1, h2, h3, h4, a, small, td, th, dd').evaluateAll((l) => l.filter((e) => e.checkVisibility() && parseFloat(getComputedStyle(e).fontSize) < 13).map((e) => e.textContent.trim().slice(0, 30)))).toEqual([]); await page.locator('#files').scrollIntoViewIfNeeded(); await shot(page, info, `home-${w}-${lang}`); }
+  });
+}
+test('首页：深浅色点一下就换，刷新后还在', async ({ page }, info) => {
+  await page.emulateMedia({ colorScheme: 'light' }); await page.goto('/'); const html = page.locator('html'); await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.locator('.open-menu').isVisible() ? (await openDrawer(page), await page.locator('.drawer .theme').click()) : await page.locator('.site-head .theme').click(); await expect(html).toHaveAttribute('data-theme', 'dark'); await page.reload(); await expect(html).toHaveAttribute('data-theme', 'dark'); await shot(page, info, 'home-dark');
+});
+
+/* ---------- 九章页的图、九章 ---------- */
+for (const [lang, home, base, map] of [['en', '/', '/en/', '/en/chapters/'], ['zh', '/zh/', '/', '/chapters/']]) {
+  test(`九章的图：只用键盘也能选九章，停在哪看得见（${lang}）`, async ({ page, browserName }, info) => {
+    await speak(page, lang); await page.goto(map); const links = page.locator('main .route a'); await expect(links).toHaveCount(9);
+    // 从图前面能停的最后一样开始按 Tab。Safari 默认不让 Tab 停在链接上，由读者自己打开，所以那里直接把焦点放过去
+    await page.evaluate(() => { const all = [...document.querySelectorAll('a[href], button, summary, input, textarea, select')].filter((e) => e.checkVisibility() && !e.closest('dialog, [inert], details:not([open]) > :not(summary)')); all[all.findIndex((e) => e.closest('.route')) - 1].focus(); });
     for (let i = 0; i < 9; i++) {
       const a = links.nth(i); if (browserName === 'webkit') await a.focus(); else await page.keyboard.press('Tab');
       await expect(a).toBeFocused(); await expect(a).toBeInViewport(); await expect(a).toHaveAttribute('href', new RegExp(`^${base}chapters/${i + 1}-`));
@@ -108,25 +135,25 @@ for (const [lang, home, base] of [['en', '/', '/en/'], ['zh', '/zh/', '/']]) {
     }
     await page.keyboard.press('Enter'); await arrive(page, new RegExp(`^${base}chapters/9-`));
   });
-  test(`首页的图：每个框里的名字都露全（${lang}）`, async ({ page }) => {
-    await speak(page, lang); await page.goto(home); await page.evaluate(() => document.fonts.ready);
+  test(`九章的图：每个框里的名字都露全（${lang}）`, async ({ page }) => {
+    await speak(page, lang); await page.goto(map); await page.evaluate(() => document.fonts.ready);
     expect(await page.locator('main .route a').evaluateAll((l) => l.filter((a) => { const b = a.querySelector('b'), x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); return y.right > x.right + 1 || y.bottom > x.bottom + 1 || b.scrollWidth > b.clientWidth + 1; }).map((a) => a.textContent.trim()))).toEqual([]);
   });
   test.describe('手机', () => {
     onlyPhone();
     // 图比正文那一栏宽，伸进左右的留白里。360 宽的屏幕上伸出去过；320 是最窄的手机，也是电脑上放大到 400% 的宽度
-    test(`首页的图：整张都在屏幕里，在正中，不左右滑（${lang}）`, async ({ page }, info) => {
+    test(`九章的图：整张都在屏幕里，在正中，不左右滑（${lang}）`, async ({ page }, info) => {
       await speak(page, lang); const { width, height } = page.viewportSize();
       for (const w of [width, 320]) {
-        await page.setViewportSize({ width: w, height }); await page.goto(home); await page.evaluate(() => document.fonts.ready); expect(await slides(page), `${w} 宽`).toBeLessThanOrEqual(1);
+        await page.setViewportSize({ width: w, height }); await page.goto(map); await page.evaluate(() => document.fonts.ready); expect(await slides(page), `${w} 宽`).toBeLessThanOrEqual(1);
         const [route, ...rest] = await page.locator('main .route, main .route li, main .route p:not(.unseen), main .route svg:visible').evaluateAll((l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.right]; }));
         expect([route, ...rest].filter(([a, b]) => a < -1 || b > w + 1), `${w} 宽`).toEqual([]); expect(Math.abs(route[0] - (w - route[1]))).toBeLessThanOrEqual(1);
         await page.locator('main .route').scrollIntoViewIfNeeded(); await shot(page, info, `route-${w}-${lang}`);
       }
     });
   });
-  test(`九章：从首页进第 4 章，再从菜单去第 5 章（${lang}）`, async ({ page }, info) => {
-    await speak(page, lang); await page.goto(home); await page.locator('main .route a').nth(3).click(); await arrive(page, new RegExp(`^${base}chapters/4-`));
+  for (const [from, list] of [[home, 'main .chapters a'], [map, 'main .route a']]) test(`九章：从 ${from} 进第 4 章，再从菜单去第 5 章（${lang}）`, async ({ page }, info) => {
+    await speak(page, lang); await page.goto(from); await expect(page.locator(list)).toHaveCount(9); await page.locator(list).nth(3).click(); await arrive(page, new RegExp(`^${base}chapters/4-`));
     if (isPhone(page)) await openMenu(page); const menu = page.locator(isPhone(page) ? '#menu' : 'aside.side'); await expect(menu.locator('a.num')).toHaveCount(9); await expect(menu.locator('a.num[aria-current]')).toHaveCount(1); await shot(page, info, `menu-${lang}`);
     await menu.locator('a.num').nth(4).click(); await arrive(page, new RegExp(`^${base}chapters/5-`));
   });
@@ -208,26 +235,30 @@ test('开口练：快点两下录音，只开一个麦克风，停了就关掉',
 test.describe('手机菜单', () => {
   onlyPhone();
   test('打开、按 Escape 关、按叉关、点了去那一页', async ({ page }, info) => {
-    const menu = page.locator('#menu'); await page.goto('/'); await openMenu(page); await shot(page, info, 'menu'); await page.keyboard.press('Escape'); await expect(menu).toBeHidden();
+    const menu = page.locator('#menu'); await page.goto('/en/chapters/'); await openMenu(page); await shot(page, info, 'menu'); await page.keyboard.press('Escape'); await expect(menu).toBeHidden();
     await openMenu(page); await menu.locator('[data-close]').click(); await expect(menu).toBeHidden(); await openMenu(page); await menu.getByRole('link', { name: 'Templates', exact: true }).click(); await arrive(page, '/en/toolbox/');
   });
+  test('首页的菜单：打开、按 Escape 关、按叉关、点了去那一页', async ({ page }, info) => {
+    const menu = page.locator('dialog.drawer'); await page.goto('/'); await openDrawer(page); await shot(page, info, 'home-menu'); await page.keyboard.press('Escape'); await expect(menu).toBeHidden();
+    await openDrawer(page); await menu.locator('.drawer-head button').click(); await expect(menu).toBeHidden(); await openDrawer(page); expect(await menu.locator('a, button').evaluateAll((l) => l.filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 39.5).map((e) => e.textContent.trim()))).toEqual([]); await menu.getByRole('link', { name: 'Tools', exact: true }).click(); await arrive(page, '/en/toolbox/');
+  });
   test('手指按的东西都不小于 40 像素高', async ({ page }) => {
-    const bad = []; for (const u of ['/en/', '/zh/', '/en/core/how-to/run-mil/', '/en/quiz/', '/en/ask/', '/en/toolbox/', '/en/terms/', '/terms/', '/en/chapters/4-delivery/', SCENES[1]]) {
+    const bad = []; for (const u of ['/en/', '/zh/', '/en/chapters/', '/chapters/', '/en/core/how-to/run-mil/', '/en/quiz/', '/en/ask/', '/en/toolbox/', '/en/terms/', '/terms/', '/en/chapters/4-delivery/', SCENES[1]]) {
       await page.goto(u); if (u.includes('quiz')) await expect(page.locator('.qz-doors')).toBeVisible();
-      bad.push(...await page.locator('button, select, summary, .logo, main nav a, main .meta a, footer a').evaluateAll((l, at) => l.filter((e) => e.checkVisibility() && !e.closest('dialog') && e.getBoundingClientRect().height < 39.5).map((e) => `${at} ${e.textContent.trim().slice(0, 30)} ${Math.round(e.getBoundingClientRect().height)}`), u));
+      bad.push(...await page.locator('button, select, summary, .logo, .word-mark, .btn, .link.more, main nav a, main .chapters a, main .meta a, footer a').evaluateAll((l, at) => l.filter((e) => e.checkVisibility() && !e.closest('dialog') && e.getBoundingClientRect().height < 39.5).map((e) => `${at} ${e.textContent.trim().slice(0, 30)} ${Math.round(e.getBoundingClientRect().height)}`), u));
     } expect(bad).toEqual([]);
   });
 });
-test.describe('电脑顶栏', () => { onlyComputer(); test('点了去那一页', async ({ page }) => { await page.goto('/'); await page.locator('.top nav').getByRole('link', { name: 'Toolbox' }).click(); await arrive(page, '/en/toolbox/'); }); });
+test.describe('电脑顶栏', () => { onlyComputer(); for (const [from, nav] of [['/', '.site-head .places'], ['/en/quiz/', '.top nav']]) test(`三个去处，点了去那一页，那里亮着的就是它 ${from}`, async ({ page }) => { for (const [name, to] of [['Tools', '/en/toolbox/'], ['Handbook', '/en/chapters/'], ['Examples', '/en/projects/']]) { await page.goto(from); await expect(page.locator(`${nav} a`)).toHaveCount(3); await page.locator(nav).getByRole('link', { name, exact: true }).click(); await arrive(page, to); await expect(page.locator('.top nav a[aria-current]')).toHaveText(name); } }); });
 test('深浅色：先跟设备，点一下就换，刷新后还记得', async ({ page }, info) => {
   await page.emulateMedia({ colorScheme: 'dark' }); await page.goto('/en/core/how-to/run-mil/'); await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark'); await shot(page, info, 'dark');
   await flip(page); await page.reload(); await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
-test('语言：按一下，到同一页的另一种语言', async ({ page }) => { await page.goto('/en/core/how-to/run-mil/'); await (await tool(page, '[data-lang-to]')).click(); await arrive(page, '/core/how-to/run-mil/'); await expect(page.locator('html')).toHaveAttribute('lang', 'zh'); });
+test('语言：按一下，到同一页的另一种语言', async ({ page }) => { await page.goto('/en/core/how-to/run-mil/'); await toLanguage(page, 'zh'); await arrive(page, '/core/how-to/run-mil/'); await expect(page.locator('html')).toHaveAttribute('lang', 'zh'); });
 test.describe('中文浏览器', () => {
   test.use({ locale: 'zh-CN' });
   test('语言：打开网站先到中文首页，换成英文就留在英文', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'commit' }); await arrive(page, '/zh/'); await (await tool(page, '[data-lang-to]')).click(); await arrive(page, '/');
+    await page.goto('/', { waitUntil: 'commit' }); await arrive(page, '/zh/'); await toLanguage(page, 'en'); await arrive(page, '/');
     await page.waitForTimeout(500); expect(new URL(page.url()).pathname).toBe('/'); await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 });
@@ -283,12 +314,12 @@ test.describe('案例和翻页', () => {
 /* ---------- 键盘 ---------- */
 test.describe('键盘', () => {
   onlyComputer();
-  for (const u of ['/en/core/how-to/run-mil/', '/en/core/explanation/stage-gates/']) test(`按 Tab：先出现「跳到正文」，之后停在哪都看得见 ${u}`, async ({ page, browserName }) => {
+  for (const u of ['/', '/en/chapters/', '/en/core/how-to/run-mil/', '/en/core/explanation/stage-gates/']) test(`按 Tab：先出现「跳到正文」，之后停在哪都看得见 ${u}`, async ({ page, browserName }) => {
     test.skip(browserName === 'webkit', 'Safari 默认不让 Tab 停在链接上，由读者自己打开'); test.setTimeout(120_000); await page.goto(u); await page.keyboard.press('Tab'); await expect(page.locator('.skip')).toBeFocused();
     const lost = []; let inMain = 0;
     for (let i = 0; i < 400; i++) {
       await page.keyboard.press('Tab');
-      const x = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body || e.matches('html, .skip')) return 'end'; const s = getComputedStyle(e), r = e.getBoundingClientRect(); return { main: !!e.closest('main'), lost: (s.outlineStyle === 'none' && !e.closest('.ask')) || +s.opacity === 0 || !r.width ? e.outerHTML.slice(0, 90) : '' }; });
+      const x = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body || e.matches('html, .skip')) return 'end'; const s = getComputedStyle(e), r = e.getBoundingClientRect(), around = (e.matches('.tool-card .link') ? ['', '::after'] : ['']).some((x) => { const y = getComputedStyle(e, x || null); return y.outlineStyle !== 'none' && parseFloat(y.outlineWidth) >= 2; }) /* 卡片的框画在 ::after 上，围住整张卡 */; return { main: !!e.closest('main'), lost: (!around && !e.closest('.ask')) || +s.opacity === 0 || !r.width ? e.outerHTML.slice(0, 90) : '' }; });
       if (x === 'end') break; inMain += x.main; if (x.lost) lost.push(x.lost);
     } expect(lost).toEqual([]); expect(inMain).toBeGreaterThan(5);
   });

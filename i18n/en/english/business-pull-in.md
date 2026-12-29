@@ -1,6 +1,6 @@
 ---
 source: english/business-pull-in.md
-source_sha: 599eccc64f58
+source_sha: e0fe45bd397a
 description: "English for a customer who wants the goods two weeks earlier: ask for the minimum, check the line and the parts, then give dates, quantities and the cost."
 ---
 
@@ -57,21 +57,21 @@ The third question matters most. "Everything earlier" is often not possible, but
 |---|---|
 | The customer | *I'll check the line and the parts today. You'll have a clear answer by noon on Wednesday, March 3.* |
 | A colleague | *The customer wants 2,400 lamps two weeks earlier. How many can we build, inspect and pack by March 26 without moving weeks 1 and 2?* |
-| Your manager | *We can ship 1,600 early with no overtime. All 2,400 would cost RMB 9,000 more. The customer says 1,600 is enough for the promotion, so I recommend two deliveries. The second truck costs RMB 2,000. Can I ask the customer to cover it?* |
+| Your manager | *We can ship 1,600 early with no overtime. All 2,400 would cost $9,000 more. The customer says 1,600 is enough for the promotion, so I recommend two deliveries. The second truck costs $2,000. Can I ask the customer to cover it?* |
 
 ## 3 Give one clear answer
 
 | Option | Shipped on March 29 | Extra cost | How |
 |---|---|---|---|
-| A Two deliveries | 1,600; the other 800 ship on April 5 | One more truck, RMB 2,000 | The open hours in weeks 3, 4 and 5 |
-| B Everything early | 2,400 | RMB 9,000: express freight 3,000, and 8 hours on a Saturday 6,000 | Lampshades arrive on March 19, overtime on Saturday, March 20 |
+| A Two deliveries | 1,600; the other 800 ship on April 5 | One more truck, $2,000 | The open hours in weeks 3, 4 and 5 |
+| B Everything early | 2,400 | $9,000: expedited freight $3,000, and 8 hours on a Saturday $6,000 | Lampshades arrive on March 19, overtime on Saturday, March 20 |
 
 The customer needs 1,600 for the promotion. Management chooses A and asks the customer to pay for the second truck. Say it in this order: **how many on which day → when the rest comes → what it costs and who pays → what we need from you.**
 
 | What you want to say | English |
 |---|---|
 | How many, which day | *We can ship 1,600 units on March 29 and the other 800 on April 5. That's one week earlier than planned for the rest.* |
-| Money | *The second truck costs RMB 2,000. Because the change came from your side, we'd ask you to cover it.* |
+| Money | *The second truck costs $2,000. Because the change came from your side, we'd ask you to cover it.* |
 | What we need from them | *Please update the purchase order with both dates by 5 pm on Friday. We'll start once we have it.* |
 | The last day to decide | *If we get it later than Friday, I can't hold the March 29 date, because the parts have to be here by March 12.* |
 
@@ -79,7 +79,7 @@ The customer needs 1,600 for the promotion. Management chooses A and asks the cu
 
 | They say | You answer | Key point |
 |---|---|---|
-| *I need all 2,400. No excuses.* | *We can do all 2,400 on March 29 with express parts and one Saturday shift. That costs RMB 9,000 more. If you can cover it, I'll ask my boss for a yes today.* | If it can be done for money, name the cost. Do not say "impossible" |
+| *I need all 2,400. No excuses.* | *We can do all 2,400 on March 29 with express parts and one Saturday shift. That costs $9,000 more. If you can cover it, I'll ask my boss for a yes today.* | If it can be done for money, name the cost. Do not say "impossible" |
 | *Can't you just move another customer?* | *I can't move another customer's order. What I can do is ask planning for the open hours we still have.* | Another customer's order is not yours to offer |
 | *Can you guarantee March 29?* | *I can commit to March 29 for the 1,600 if two things happen: the updated order by Friday, and the parts here by March 12. I'll update you on the parts every Monday.* | Promise the conditions and the updates, not an empty "guarantee" |
 
@@ -115,7 +115,7 @@ Wednesday, March 3, the second call:
 >
 > **Robin:** Why not all of them?
 >
-> **PM:** **The parts for the last 800 come in later. We could rush them and add a Saturday shift, but that costs RMB 9,000 more. Two deliveries cost RMB 2,000, for the second truck.**
+> **PM:** **The parts for the last 800 come in later. We could rush them and add a Saturday shift, but that costs $9,000 more. Two deliveries cost $2,000, for the second truck.**
 >
 > **Robin:** Two deliveries are fine. Who pays the 2,000?
 >
@@ -138,7 +138,7 @@ Wednesday, March 3, the second call:
 > | Monday, March 29 | 1,600 |
 > | Monday, April 5 | 800 |
 >
-> The second truck costs RMB 2,000. Please confirm that you'll cover it, and update the purchase order with both dates **by 5 pm on Friday, March 5**. Until we have the updated order, the ship date stays April 12.
+> The second truck costs $2,000. Please confirm that you'll cover it, and update the purchase order with both dates **by 5 pm on Friday, March 5**. Until we have the updated order, the ship date stays April 12.
 >
 > I'll send you an update on the parts every Monday.
 >

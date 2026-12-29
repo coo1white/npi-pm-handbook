@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/checklists/buyoff.md
-source_sha: 3e3b26df7598
+source_sha: a70dfbfe8c53
 description: "FAT/SAT acceptance checklist for automation equipment. Agree on times, quantities and targets with the customer first; every item needs evidence."
 ---
 

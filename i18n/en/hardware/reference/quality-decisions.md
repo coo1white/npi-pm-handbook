@@ -1,6 +1,6 @@
 ---
 source: hardware/reference/quality-decisions.md
-source_sha: 7ba303bf0dc7
+source_sha: 8a1d23b7bb86
 ---
 
 # Who decides: stop, release, or use as is

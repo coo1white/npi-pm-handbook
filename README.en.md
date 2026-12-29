@@ -5,7 +5,7 @@
 Yokoten is an open, free handbook for **project managers** (PMs) in hardware manufacturing. It follows a project from beginning to end, in nine chapters:
 
 - **Five stages:** RFQ and quotation, new product introduction (NPI), production approval, delivery and payment, continuous improvement. A round done well earns the customer's trust, and that brings the next project.
-- **Four things that never stop:** stakeholders and communication; scope, schedule and cost; quality and issues; risk, change and decision rights.
+- **Four things that never stop:** stakeholders and communication; scope, schedule, and cost; quality and issues; risk, change, and decision rights.
 
 It is written one chapter at a time. The menu shows every page: one that isn't ready says "Being revised", and one that doesn't exist yet says "Not written yet".
 
@@ -66,7 +66,7 @@ You need Node 22.23.4 or later and Python 3.12 or later.
 ```bash
 pip install -r requirements.txt
 cd web && npm ci
-npm run dev                            # preview while you edit; the English site is under /en/
+npm run dev                            # developer mode: http://localhost:4321/, reloads as you edit
 npm run build && npm run check         # what CI runs
 ```
 

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { SITE } from './src/lib/site.ts';
+import developerMode from './dev/mode.mjs';
 
 /** 以前搬过家的旧网址，每个写一页跳转，保留 #锚点。名单在仓库根目录的 mkdocs.yml，加上 src/config/taxonomy.json 的 moved（/skills/ 下面的），只增不删 */
 const redirects = {
@@ -50,7 +51,7 @@ export default defineConfig({
   outDir: './dist',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'never' },
-  integrations: [redirects, dataMark],
+  integrations: [redirects, dataMark, developerMode],
   devToolbar: { enabled: false },
   // 样式照旧浏览器也认得的写法输出。不写这一行，宽度规则会变成 (width<=1023px)，Safari 16.4、Chrome 104 以前的不认，手机上会出来电脑的版面；pages.test.mjs 看着
   vite: { build: { cssTarget: ['chrome90', 'edge90', 'firefox90', 'safari14'] } },

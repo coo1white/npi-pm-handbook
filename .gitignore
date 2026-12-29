@@ -25,3 +25,7 @@ private/
 docs/quiz/all.md
 docs/quiz/questions.json
 docs/practice/decks/question-bank.tsv
+# scripts/project-book/build.py 的中间结果；给读者下载的那几个会抄进 docs/assets/downloads/
+scripts/downloads/
+scripts/project-book/.build/
+scripts/test-result*.txt

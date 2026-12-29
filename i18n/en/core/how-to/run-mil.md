@@ -1,6 +1,6 @@
 ---
 source: core/how-to/run-mil.md
-source_sha: 47c3994620eb
+source_sha: b596828b375e
 ---
 
 # Run a MIL meeting and drive issues to closure
@@ -56,8 +56,8 @@ A morning meeting during the trial run of the Falcon line (a fictional project).
 | Minutes | What happens | What it sounds like |
 |---|---|---|
 | 0–1 | The PM gives the numbers | "21 open, up from 18 yesterday; 3 are new. 1 is class A, 2 are overdue." |
-| 1–6 | 3 new issues | "ST1 loading jams 3 times an hour, and UPH is down to 520. Equipment, class B, Li owns it, by Thursday." |
-| 6–11 | 2 overdue issues | Zhang: "The counter for screwdriver bit life isn't live yet. We're waiting for the program."<br>PM: "The original date was August 21. We're moving it to the 31st, and that counts as 1 due-date change. Who do you need help from?"<br>Zhang: "The software team is giving us the program today." |
+| 1–6 | 3 new issues | "ST1 loading jams 3 times an hour, and UPH is down to 520. Equipment, class B, Leo owns it, by Thursday." |
+| 6–11 | 2 overdue issues | Dan: "The counter for screwdriver bit life isn't live yet. We're waiting for the program."<br>PM: "The original date was August 21. We're moving it to the 31st, and that counts as 1 due-date change. Who do you need help from?"<br>Dan: "The software team is giving us the program today." |
 | 11–14 | 1 request to close | Owner: "The fixture is fixed. We ran 100 units with no problems."<br>PM: "This one is class A, and the rate was 0.6% before the action, so we need 5,000 units over 3 days. Keep running. We won't close it yet." |
 | 14–15 | The PM repeats the actions | "Three actions: who, what, by when." |
 

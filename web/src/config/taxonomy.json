@@ -79,7 +79,7 @@
     {"id": "meet", "zh": "开会和汇报", "en": "Meetings and reports"},
     {"id": "english", "zh": "说英文", "en": "Speaking English"}
    ]},
-  {"id": "7-scope-schedule-cost", "n": 7, "on": "all", "zh": "范围、进度与成本", "en": "Scope, schedule and cost", "d": "说好做什么、哪天完、花多少，每周对一次。", "den": "Agree on what to do, when it ends and what it costs, and check every week."},
+  {"id": "7-scope-schedule-cost", "n": 7, "on": "all", "zh": "范围、进度与成本", "en": "Scope, schedule, and cost", "d": "说好做什么、哪天完、花多少，每周对一次。", "den": "Agree on what to do, when it ends and what it costs, and check every week."},
   {"id": "8-quality-issues", "n": 8, "on": "all", "zh": "质量与问题", "en": "Quality and issues", "d": "谁能停、谁能放行；坏了怎么止血、查因、关掉。", "den": "Who can stop and who can release; how to contain a problem, find the cause and close it.",
    "groups": [
     {"id": "open", "zh": "问题清单", "en": "Issue list"},
@@ -88,7 +88,7 @@
     {"id": "who", "zh": "谁能放行", "en": "Who can release"},
     {"id": "look", "zh": "干活时查", "en": "Look it up"}
    ]},
-  {"id": "9-risk-change", "n": 9, "on": "all", "zh": "风险、变更与拍板", "en": "Risk, change and decision rights", "d": "早点看出来，说出去；什么 PM 能定，什么要等谁点头。", "den": "See it early and say so; know what the PM can decide and what waits for whom."}
+  {"id": "9-risk-change", "n": 9, "on": "all", "zh": "风险、变更与拍板", "en": "Risk, change, and decision rights", "d": "早点看出来，说出去；什么 PM 能定，什么要等谁点头。", "den": "See it early and say so; know what the PM can decide and what waits for whom."}
  ],
  "planned": [
   {"id": "hardware/how-to/read-rfq.md", "chapter": "1-rfq", "zh": "读懂 RFQ，一处都不漏", "en": "Read an RFQ so nothing is missed"},

@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
 import pathlib
 import posixpath
 import re
@@ -28,7 +29,9 @@ from markdown.treeprocessors import Treeprocessor
 
 WEB = pathlib.Path(__file__).resolve().parent.parent
 ROOT = WEB.parent
-DATA, PUBLIC = WEB / ".data", WEB / ".public"
+# 平时写进 web/；开发者模式改了字重新读时，先写到别处（READ_INTO），读成了再换，读的时候页面照样能看
+OUT = pathlib.Path(os.environ.get("READ_INTO") or WEB)
+DATA, PUBLIC = OUT / ".data", OUT / ".public"
 
 # scripts/ 里的程序是给 MkDocs 写的钩子，这里只用其中的函数，不装 MkDocs 也能跑。
 # 装了就用真的：假的留在 sys.modules 里，同一个进程里后面的测试就 import 不到真的 mkdocs.config
@@ -397,7 +400,7 @@ def check_places(sites: dict) -> None:
 def main() -> int:
     for folder in (DATA, PUBLIC):   # 都是这个程序自己生成的
         shutil.rmtree(folder, ignore_errors=True)
-        folder.mkdir()
+        folder.mkdir(parents=True)
     shutil.copytree(WEB / "static", PUBLIC, dirs_exist_ok=True)
     dates = seo_hook.content_dates()
     sites = {lang: read_site(lang, dates) for lang in LANGS}

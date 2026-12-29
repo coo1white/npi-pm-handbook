@@ -1,6 +1,6 @@
 ---
 source: english/mil-review-meeting.md
-source_sha: ca87a58ccf84
+source_sha: 04c4699f93f2
 description: "English for running a 15-minute issue-list (MIL) meeting with the customer: new, late and ready-to-close items, with phrases and two conversations."
 ---
 
@@ -32,7 +32,7 @@ The Falcon line (a fictional project) is in its trial run. There are 21 open iss
 |---|---|---|
 | What you see, with data | *The feeder at station 1 jams about three times an hour. UPH is down to 520.* | Customer |
 | Set the severity | *We rate this as a B item. Do you agree?* | Customer |
-| Give the owner and the date | *Li from our equipment team owns it. It's due on Thursday.* | Customer |
+| Give the owner and the date | *Leo from our equipment team owns it. It's due on Thursday.* | Customer |
 | When nobody takes it | ⭐ *Who can own this one? I need one name and one date.* | Team |
 
 UPH = units per hour.
@@ -71,9 +71,9 @@ Do not argue. Turn "I'm not comfortable" into a condition you can write down: ac
 
 | What you want to say | English |
 |---|---|
-| Move it to a separate call, and set the time now | *That's a good point, but it needs more time. Let's take it offline. I'll set up a call with you and Li at 2 pm today.* |
+| Move it to a separate call, and set the time now | *That's a good point, but it needs more time. Let's take it offline. I'll set up a call with you and Leo at 2 pm today.* |
 | Go back to the list | *Back to the list. The next item is MIL-041.* |
-| Repeat: who, what, by when | *To recap: Li will fix the feeder by Thursday. The counter goes live tomorrow. You'll confirm the night shift by noon.* |
+| Repeat: who, what, by when | *To recap: Leo will fix the feeder by Thursday. The counter goes live tomorrow. You'll confirm the night shift by noon.* |
 | Check for gaps; what happens next | *Did I miss anything? I'll send the updated list within 10 minutes.* |
 
 ## Example conversation
@@ -84,11 +84,11 @@ The same issue, MIL-041: on Monday it is late, and on Friday you ask to close it
 
 > **PM:** **Let's get started. We have 21 open items, up from 18 last time. Two are late. We'll cover new items and late items. We have nothing to close today.**
 >
-> **PM:** **First, a new one. The feeder at station 1 jams about three times an hour, and UPH is down to 520. It's a B item. Li from our equipment team owns it, and it's due on Thursday.**
+> **PM:** **First, a new one. The feeder at station 1 jams about three times an hour, and UPH is down to 520. It's a B item. Leo from our equipment team owns it, and it's due on Thursday.**
 >
 > **Customer:** Maybe it's the tray. Actually, I have some questions about the whole tray design.
 >
-> **PM:** **That's a good point, but it needs more time. Let's take it offline. I'll set up a call with you and Li at 2 pm today. Back to the list. Next is MIL-041, the torque failures at station 2. This one is late. It was due on August 21.**
+> **PM:** **That's a good point, but it needs more time. Let's take it offline. I'll set up a call with you and Leo at 2 pm today. Back to the list. Next is MIL-041, the torque failures at station 2. This one is late. It was due on August 21.**
 >
 > **Customer:** What happened?
 >
@@ -100,7 +100,7 @@ The same issue, MIL-041: on Monday it is late, and on Friday you ask to close it
 >
 > **Customer:** OK, I'll check.
 >
-> **PM:** **Thanks. To recap: Li will fix the feeder by Thursday. The counter goes live tomorrow. You'll confirm the night shift by noon. Did I miss anything?**
+> **PM:** **Thanks. To recap: Leo will fix the feeder by Thursday. The counter goes live tomorrow. You'll confirm the night shift by noon. Did I miss anything?**
 
 ### Friday, August 28: you ask to close it, and the customer does not agree
 

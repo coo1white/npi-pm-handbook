@@ -113,7 +113,7 @@ nav:
       - How-to:
           - hardware/how-to/index.md
           - "Business PM: three steps for anything the customer raises": hardware/how-to/business-pm.md
-          - "One project, one book: when one part changes, check the other four": hardware/how-to/project-book.md
+          - "Project tracker: when one area changes, check the other four": hardware/how-to/project-book.md
           - Read an RFQ so nothing is missed: hardware/how-to/read-rfq.md
           - Price the job and hand it over: hardware/how-to/quote-and-handover.md
           - Do a DFM/DFA review: hardware/how-to/dfm-dfa-review.md

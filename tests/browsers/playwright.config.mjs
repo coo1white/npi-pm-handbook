@@ -16,8 +16,8 @@ export default defineConfig({
     { name: 'firefox-computer', use: { ...devices['Desktop Firefox'], viewport: computer, ...foxMic } },
     { name: 'safari-computer', use: { ...devices['Desktop Safari'], viewport: computer } },
     { name: 'chrome-phone', use: { ...devices['Pixel 7'], ...chromeMic } },
-    // 很多安卓手机只有 360 宽。只跑和宽窄有关的：菜单、首页的图、修订中的页、案例目录、8D、每一页
-    { name: 'chrome-small-phone', use: { ...devices['Pixel 7'], viewport: { width: 360, height: 740 }, screen: { width: 360, height: 740 } }, grep: /手机菜单|首页的图|修订中|8D：|每一页：/ },
+    // 很多安卓手机只有 360 宽。只跑和宽窄有关的：菜单、首页、九章的图、修订中的页、案例目录、8D、每一页
+    { name: 'chrome-small-phone', use: { ...devices['Pixel 7'], viewport: { width: 360, height: 740 }, screen: { width: 360, height: 740 } }, grep: /手机菜单|首页：|九章的图|修订中|8D：|每一页：/ },
     // Firefox 不能假装成手机（没有 isMobile），只把窗口收窄
     { name: 'firefox-phone', use: { ...devices['Desktop Firefox'], viewport: { width: 390, height: 844 }, ...foxMic } },
     // 用 Safari 的手机：大小和触摸屏直接写数

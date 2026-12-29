@@ -1,6 +1,6 @@
 ---
 source: core/reference/templates/mil.md
-source_sha: 68039a5a809f
+source_sha: 02e1ace0cb74
 ---
 
 # MIL (master issue list) template
@@ -41,24 +41,24 @@ In an online sheet, create these columns yourself. "Cover in the meeting", "Watc
 | ID | Unique number, never reused | MIL-041 |
 | Date Found | | 2026-08-18 |
 | Station | | ST2 screw fastening |
-| Description | What you see + data; no guesses. If the issue came back, add "recurrence 1" and the date at the end; the recurrence count is taken from this | Torque NG rate 1.2% (24/2,000), mostly on the night shift |
+| Description | What you see + data; no guesses. If the issue came back, add "recurrence 1" and the date at the end; the recurrence count is taken from this | Torque failures 1.2% (24/2,000), mostly on the night shift |
 | Category | Equipment / incoming material / process / software / operator method / environment | Equipment |
 | Severity | A: line stop, safety risk (a missing safety label counts too) or escape / B: yield or UPH suffers / C: other | B |
 | Containment | Temporary action | All units that failed the torque check re-fastened by hand |
 | Root Cause | Write TBD if not known yet | Screwdriver bit wear; no bit-life control |
 | Corrective Action | Permanent action | Add a bit-life counter; forced change at 20,000 cycles |
-| Owner | One person | Zhang (engineer) |
+| Owner | One person | Dan |
 | Original Due | The date set the first time; it never changes after that | 2026-08-21 |
 | Current Due | If the date moves, change only this field. If it has not moved, you can leave it empty; the original due date then counts | 2026-08-31 |
 | Due Changes | How many times, and the latest reason | 1 (waiting for the bit-life counter program) |
 | Status | Open / In Progress / Verifying / Closed / Reopened / Won't Fix | Verifying |
 | Last Progress | Change it only for new data, a new root cause or an action put in place; "we're following up" does not count. If it is empty, the days are counted from the date found, and the issue is marked for escalation when the time is up | 2026-08-28 |
-| Evidence | Closure evidence: verification data or a link to a report + which documents were updated; when you close it, add who checked the evidence and agreed, and the date | 6,000 units over 3 days after the action, 0 NG, night shift included, bit used up to its 20,000-cycle limit (target ≤ 0.1%, so at least 3,000 units); SOP and routine check sheet updated |
+| Evidence | Closure evidence: verification data or a link to a report + which documents were updated; when you close it, add who checked the evidence and agreed, and the date | 6,000 units over 3 days after the action, 0 failures, night shift included, bit used up to its 20,000-cycle limit (target ≤ 0.1%, so at least 3,000 units); SOP and routine check sheet updated |
 | Customer Confirmed | Y / N / N/A (not applicable) | N |
 | Risk Acceptance | Only if you carry it through a gate or will not fix it: risk, who agreed, date, valid until. If you carry it through a gate, add the closure criteria; if you will not fix it, add when to reopen it. The sheet only looks for the words risk, agreed and valid until, plus closure criteria or reopen; a person has to check that the content is right | — |
 | Closed Date | Fill it in on the same day you change the status to Closed. Do not enter a planned date in advance; the average days to close is calculated from it. If it is missing, or it is there but the status was not changed, the sheet says so. Leave it empty for Won't Fix. For a reopened issue, clear it after the meeting has covered it | — |
 
-NG = no good (a failed unit). UPH = units per hour. SOP = standard operating procedure. FAT / SAT = factory / site acceptance test. Cpk = process capability index.
+UPH = units per hour. SOP = standard operating procedure. FAT / SAT = factory / site acceptance test. Cpk = process capability index.
 
 What a completed "Risk Acceptance" looks like (for two other issues; illustrative):
 

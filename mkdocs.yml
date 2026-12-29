@@ -219,7 +219,7 @@ nav:
       - 操作指南:
           - hardware/how-to/index.md
           - 商务 PM：客户提一件事，三步接住: hardware/how-to/business-pm.md
-          - 一个项目一本账：一处改了，查另外四处: hardware/how-to/project-book.md
+          - 项目台账：一处改了，查另外四处: hardware/how-to/project-book.md
           - 读懂 RFQ，一处都不漏: hardware/how-to/read-rfq.md
           - 算出报价，交接给项目: hardware/how-to/quote-and-handover.md
           - 做 DFM/DFA 检讨: hardware/how-to/dfm-dfa-review.md
@@ -246,7 +246,7 @@ nav:
           - hardware/reference/index.md
           - 指标速查: hardware/reference/metrics.md
           - 质量这边都有谁: hardware/reference/quality-roles.md
-          - 谁说了算：停、放行、超差能不能用: hardware/reference/quality-decisions.md
+          - 谁说了算：停、放行、特采: hardware/reference/quality-decisions.md
           - 质量工具速查: hardware/reference/quality-tools.md
           - 质量算例（AOI 一致性、DOE）: hardware/reference/worked-examples.md
           - SMT 与测试站速查: hardware/reference/smt-inspection.md

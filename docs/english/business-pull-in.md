@@ -55,21 +55,21 @@ description: "客户要提前两周交货，用英文怎么问出最少要多少
 |---|---|
 | 客户 | *I'll check the line and the parts today. You'll have a clear answer by noon on Wednesday, March 3.* |
 | 内部同事 | *The customer wants 2,400 lamps two weeks earlier. How many can we build, inspect and pack by March 26 without moving weeks 1 and 2?* |
-| 领导 | *We can ship 1,600 early with no overtime. All 2,400 would cost RMB 9,000 more. The customer says 1,600 is enough for the promotion, so I recommend two deliveries. The second truck costs RMB 2,000. Can I ask the customer to cover it?* |
+| 领导 | *We can ship 1,600 early with no overtime. All 2,400 would cost $9,000 more. The customer says 1,600 is enough for the promotion, so I recommend two deliveries. The second truck costs $2,000. Can I ask the customer to cover it?* |
 
 ## 3 给一个明确的答复
 
 | 办法 | 3 月 29 日发多少 | 多花 | 靠什么 |
 |---|---|---|---|
-| A 分两批 | 1,600 台，剩下 800 台 4 月 5 日发 | 多一趟车，2,000 元 | 第 3、4、5 周的空档 |
-| B 全部提前 | 2,400 台 | 9,000 元：加急运费 3,000，周六加班 8 小时 6,000 | 灯罩 3 月 19 日到，20 日周六加班 |
+| A 分两批 | 1,600 台，剩下 800 台 4 月 5 日发 | 多一趟车，2,000 美元 | 第 3、4、5 周的空档 |
+| B 全部提前 | 2,400 台 | 9,000 美元：加急运费 3,000 美元，周六加班 8 小时 6,000 美元 | 灯罩 3 月 19 日到，20 日周六加班 |
 
 客户说促销要 1,600 台。领导选 A，多的一趟车请客户出。顺序是：**哪天到多少 → 剩下的哪天到 → 多花多少，谁出 → 要对方做什么。**
 
 | 想表达 | 英文 |
 |---|---|
 | 哪天多少 | *We can ship 1,600 units on March 29 and the other 800 on April 5. That's one week earlier than planned for the rest.* |
-| 钱 | *The second truck costs RMB 2,000. Because the change came from your side, we'd ask you to cover it.* |
+| 钱 | *The second truck costs $2,000. Because the change came from your side, we'd ask you to cover it.* |
 | 要对方做什么 | *Please update the purchase order with both dates by 5 pm on Friday. We'll start once we have it.* |
 | 最晚哪天定 | *If we get it later than Friday, I can't hold the March 29 date, because the parts have to be here by March 12.* |
 
@@ -77,7 +77,7 @@ description: "客户要提前两周交货，用英文怎么问出最少要多少
 
 | 对方说 | 你答 | 要点 |
 |---|---|---|
-| *I need all 2,400. No excuses.* | *We can do all 2,400 on March 29 with express parts and one Saturday shift. That costs RMB 9,000 more. If you can cover it, I'll ask my boss for a yes today.* | 做得到但要花钱的，说清价钱，不说「不可能」 |
+| *I need all 2,400. No excuses.* | *We can do all 2,400 on March 29 with express parts and one Saturday shift. That costs $9,000 more. If you can cover it, I'll ask my boss for a yes today.* | 做得到但要花钱的，说清价钱，不说「不可能」 |
 | *Can't you just move another customer?* | *I can't move another customer's order. What I can do is ask planning for the open hours we still have.* | 别的客户的订单不能拿来谈 |
 | *Can you guarantee March 29?* | *I can commit to March 29 for the 1,600 if two things happen: the updated order by Friday, and the parts here by March 12. I'll update you on the parts every Monday.* | 答应的是条件和更新，不说空的「保证」 |
 
@@ -113,7 +113,7 @@ description: "客户要提前两周交货，用英文怎么问出最少要多少
 >
 > **Robin:** Why not all of them?
 >
-> **PM:** **The parts for the last 800 come in later. We could rush them and add a Saturday shift, but that costs RMB 9,000 more. Two deliveries cost RMB 2,000, for the second truck.**
+> **PM:** **The parts for the last 800 come in later. We could rush them and add a Saturday shift, but that costs $9,000 more. Two deliveries cost $2,000, for the second truck.**
 >
 > **Robin:** Two deliveries are fine. Who pays the 2,000?
 >
@@ -136,7 +136,7 @@ description: "客户要提前两周交货，用英文怎么问出最少要多少
 > | Monday, March 29 | 1,600 |
 > | Monday, April 5 | 800 |
 >
-> The second truck costs RMB 2,000. Please confirm that you'll cover it, and update the purchase order with both dates **by 5 pm on Friday, March 5**. Until we have the updated order, the ship date stays April 12.
+> The second truck costs $2,000. Please confirm that you'll cover it, and update the purchase order with both dates **by 5 pm on Friday, March 5**. Until we have the updated order, the ship date stays April 12.
 >
 > I'll send you an update on the parts every Monday.
 >

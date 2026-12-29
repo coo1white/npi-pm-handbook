@@ -1,11 +1,11 @@
 id: q213
-source_sha: 54639b0857a2
+source_sha: cb6cbc2f8671
 source_answer: [C]
-stem: 'The customer wants an order of 2,400 units two weeks earlier. You have checked: at no overtime or express cost, 1,600 can ship that day and the rest one week later. Everything early costs RMB 9,000 more. The customer said that the promotion that day needs at least 1,600. What is the best next step?'
+stem: 'The customer wants an order of 2,400 units two weeks earlier. You have checked: at no overtime or express cost, 1,600 can ship that day and the rest one week later. Everything early costs $9,000 more. The customer said that the promotion that day needs at least 1,600. What is the best next step?'
 options:
-  A: 'Tell the customer "all 2,400 will be early", arrange express parts and overtime now, and tell management about the RMB 9,000 at the end of the month'
+  A: 'Tell the customer "all 2,400 will be early", arrange express parts and overtime now, and tell management about the $9,000 at the end of the month'
   B: 'Tell the customer "two weeks is too tight, we can''t do it", and ask them to keep the original date, so that you don''t promise and then miss it'
   C: 'Ask management to decide on two deliveries and who pays for the second truck, then answer: 1,600 that day, 800 one week later'
   D: 'Ask planning to move another customer''s order back by one week, use those hours for this order, and ship all 2,400 together'
 explanation: 'C is right. The customer needs at least 1,600 that day, so two deliveries are enough, and they cost the least. Because money is involved, management decides first, and then you write down how many units ship on which day. A spends the company''s money without approval. B: you can do part of it, so "we can''t" closes a door that was open. D: another customer''s order is not yours to trade, and planning decides on the schedule.'
-followup: 'The customer says: "I need 2,400, not one less." How do you bring up the RMB 9,000?'
+followup: 'The customer says: "I need 2,400, not one less." How do you bring up the $9,000?'

@@ -1,6 +1,6 @@
 ---
 source: english/buyoff-meeting.md
-source_sha: 000cf5eaacbd
+source_sha: dd580f2727b9
 description: "English for FAT day: report the results item by item, handle a dispute about the test method, and get a signature with conditions. Phrases and a conversation."
 ---
 
@@ -79,7 +79,7 @@ Order: how far off it is → the cause and the fix → owner, date and closure c
 |---|---|
 | Bring it up | ⭐ *Could you sign today, with one open item?* |
 | The cause and the fix | *The nozzle is worn. A new one arrives on Monday.* |
-| Owner and date | *Li from our equipment team owns it. It's due on Wednesday, July 29.* |
+| Owner and date | *Leo from our equipment team owns it. It's due on Wednesday, July 29.* |
 | Closure criteria | *We'll close it when the Cpk is at least 1.33 on 50 real parts, and you confirm by email.* |
 | What happens until then (temporary action) | *Until then, the dispensing station stays in our factory.* |
 | If it still fails | *If it still doesn't pass, we won't ship that station on July 31. I'll call you the same day.* |
@@ -120,11 +120,11 @@ Your lines are in **bold**. Safety, GR&R (gage repeatability and reproducibility
 >
 > **Customer:** Fine. But I can't sign with a failed item. How do I know the line won't ship with this problem?
 >
-> **PM:** **It won't. The dispensing station stays here until you confirm the new data. Li owns the item, and it's due on Wednesday, July 29. If I put that in the report, could you sign today?**
+> **PM:** **It won't. The dispensing station stays here until you confirm the new data. Leo owns the item, and it's due on Wednesday, July 29. If I put that in the report, could you sign today?**
 >
 > **Customer:** Yes, if it's in writing. (Reads the wording in the report and signs.)
 >
-> **PM:** **Thank you. To recap: the FAT is signed with one open item, the glue width Cpk. You'll send 50 parts by noon on Tuesday. Li will close the item by Wednesday. The scanner is a separate change request, and you'll have our answer by noon on Tuesday. Did I miss anything?**
+> **PM:** **Thank you. To recap: the FAT is signed with one open item, the glue width Cpk. You'll send 50 parts by noon on Tuesday. Leo will close the item by Wednesday. The scanner is a separate change request, and you'll have our answer by noon on Tuesday. Did I miss anything?**
 
 Close the meeting as in the last paragraph: the result → who does what by when → the change listed separately. Send out the signed report the same day.
 
@@ -139,7 +139,7 @@ What you agreed out loud has to be in the report before the signature. Fill it i
 > | Open item | Glue width Cpk is 1.21 (50 parts). The target is 1.33. |
 > | Risk | If the Cpk stays low, the glue width may go out of spec in production |
 > | Action | Replace the nozzle and run 50 more real parts |
-> | Owner | Li, Equipment Maker T |
+> | Owner | Leo, Equipment Maker T |
 > | Due date | Wednesday, July 29 |
 > | Closure criteria | Cpk ≥ 1.33 on 50 real parts, and Customer A confirms by email |
 > | Until closed | The dispensing station does not ship |

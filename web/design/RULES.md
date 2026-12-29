@@ -4,6 +4,8 @@ White page, thin borders, one blue, two fonts, eight sizes. Every page looks lik
 
 This file is the one source for how the handbook site looks. The site reads its colours, sizes and spaces from the tables below, `design/check.mjs` reads the same tables and fails a page that breaks a rule a machine can check, except the known cases listed there as `KNOWN`, and `design/system.mjs` turns this file into the design system page. Status: first version, 2026-12-26. A change here needs the maintainer's yes.
 
+**The home page doesn't follow this file.** Since 2026-12-28 it uses the second design system: values in `src/styles/system/values.css`, parts next to it, rules in `design/system-check.mjs`, one bad example for each rule in `check/system-check.test.mjs`. A page says which system it uses by `<body class="page">`. Every other page keeps every rule below, until it moves over.
+
 ## 1. Six rules
 
 1. **One title on a page.** A page people land on uses `display`. A page people read uses `title`.
@@ -24,7 +26,7 @@ Use a colour by its name, never by its number. Each name has one meaning.
 | edge | #11111314 | #fafafa24 | The thin border of a card |
 | line | #e4e4e7 | #2a2a2e | Lines that separate: table rows, the header, the menu |
 | control | #81818c | #75757f | Edges of things people type in or choose |
-| tint | #edf2fd | #0f1830 | The only ground colour: the row you are on, table heads, code, the result, the road in the home page picture |
+| tint | #edf2fd | #0f1830 | The only ground colour: the row you are on, table heads, code, the result, the road in the picture of the nine chapters |
 | ink | #111113 | #fafafa | Text, and the border of the second button |
 | muted | #5d5d66 | #a1a1aa | Second-level text: the line under a title, labels, hints |
 | accent | #2456cf | #92b0ff | The one blue: the main button, where you are, the line under a link |
@@ -63,8 +65,8 @@ The font files sit in `/fonts/` on our own site, with their licence (SIL Open Fo
 
 | Style | Computer | Phone | Line height | Weight | Use it for |
 |---|---|---|---|---|---|
-| display | 56px | 36px | 1.15 | 500 | Title of a page people land on: home, ask, practice, the lists |
-| title | 40px | 30px | 1.25 | 500 | Title of a page people read; section titles on the home page |
+| display | 56px | 36px | 1.15 | 500 | Title of a page people land on: chapters, ask, practice, the lists |
+| title | 40px | 30px | 1.25 | 500 | Title of a page people read; section titles on the chapters page |
 | section | 24px | 24px | 1.35 | 600 | Second-level heading inside a page, card group, a question in the quiz |
 | heading | 20px | 20px | 1.4 | 600 | Third-level heading, a group of pages in a chapter, right or wrong in the quiz; on a phone also the question |
 | lead | 19px | 17px | 1.6 | 400 | The line under a title, `muted`, at most 680px wide |
@@ -121,9 +123,9 @@ The page changes at three widths: under 768px type and space take the phone step
 
 ## 5. The frame of a page
 
-**Header**, on every page: the name, the five places (ask, chapters, projects, toolbox, practice), search, light or dark, language, with one thin line below. On a computer, a page to read has its search box at the top of the menu instead. On a phone: the name, search and a menu button.
+**Header**, on every page: the name, the three places (Tools, Handbook, Examples), search, light or dark, a language menu, with one thin line below. The place this page belongs to is marked: the question box and practice belong to Handbook. The language menu lists both languages; when a page has no translation, it says that the other one leads to the home page. On a computer, a page to read has its search box at the top of the menu instead. On a phone: the name, search and a menu button.
 
-**A page people land on** (home, ask, projects, toolbox, the term index, practice): no menu on the left. The title is centred, with one word in blue, then the lead, then the thing to do. The practice page has its own start screen, described below. Section titles on the home page have one word in blue too. A title of one word is blue as a whole.
+**A page people land on** (the nine chapters, ask, projects, toolbox, the term index, practice): no menu on the left. The title is centred, with one word in blue, then the lead, then the thing to do. The practice page has its own start screen, described below. Section titles on the chapters page have one word in blue too. A title of one word is blue as a whole.
 
 **A page people read** (a handbook page, a scene, a chapter, a project): menu on the left, text in the middle, contents list on the right. In this order:
 
@@ -164,13 +166,13 @@ Each kind of thing has one look on every page, so the reader learns it once.
 | Menu row | 15px, corner 8. A chapter is muted, a page you can open is ink. The row you are on: tint behind, blue text |
 | Contents list | A thin line on the left. The part you are reading: blue line, blue text |
 | Question box | A card with a shadow, 17px text, the blue button inside it |
-| Search window | A floating card. Results are rows with thin lines. First the situation from the home page that fits, then the pages that explain the word, the glossary entry with that name among them, then the pages that use it. The two made-up projects, the cases and the exercises come last, under their own heading |
+| Search window | A floating card. Results are rows with thin lines. First the situation from the chapters page that fits, then the pages that explain the word, the glossary entry with that name among them, then the pages that use it. The two made-up projects, the cases and the exercises come last, under their own heading |
 | Result | Tint, corner 14, the word "Result" in blue |
 | Key sentence | A light blue marker behind the words. Only a whole bold sentence gets it, from its first word to its full stop, never a part of a sentence, a label or a term. At most one in a section, and none before the first section when the result is there |
 | Label in the text | "Published sources:", "Handbook advice:" at the start of a paragraph: 500, `muted`. A label that comes back in every section never looks like a heading |
 | Excerpt | Words to put in a report. Folded at the end of its step; the line says "In the report" and which step. Open: the text in `body`, 24px in from the left |
 | Note | No box: a thin line above and below, 15px `muted`, the title in ink. A `warning` looks the same: its title says what to watch. Only a real `danger` gets a box, with a red border: someone gets hurt, a law or a contract is broken, or data is lost |
-| Folded part | One 15px/500 line: the words on the left, a plus sign at the right end, a minus sign when it is open. A thin line above and below. The same on every page, with two exceptions in size only: a situation on the home page is 17px, because that line is what people came to read, and the line that holds pages that are not ready is 400 and `muted`, because nothing in it opens. Inside, the distances are the same as outside. Never a fold inside a fold |
+| Folded part | One 15px/500 line: the words on the left, a plus sign at the right end, a minus sign when it is open. A thin line above and below. The same on every page, with two exceptions in size only: a situation on the chapters page is 17px, because that line is what people came to read, and the line that holds pages that are not ready is 400 and `muted`, because nothing in it opens. Inside, the distances are the same as outside. Never a fold inside a fold |
 | Footnote | 15px `muted`, links with a 1px line. The way back is the word "Back", not an arrow |
 | Quote | A 2px line on the left, normal text colour |
 | One page report | One row for each step, a thin line between rows, at least 52px high. A 32px circle with the code, circles joined by a thin line; the name 600; what runs beside is a block on the tint at the right, 92px wide |
@@ -381,7 +383,7 @@ Every new diagram is made by `src/figures/`, from the numbers below. Older pages
 1. Words use `caption`; names of steps and bones use `small`. Nothing smaller, also on a phone.
 2. Lines use `pen`. Blue has one job in each diagram, and the line under the diagram says which. An arrow follows the table of signs. In the dark, a bar filled with blue is drawn at 75%, so it doesn't glare and the word on it still reads.
 3. A result is one word under the line it belongs to, so it reads without colour and without a legend.
-4. A diagram is drawn 704px wide, and again 342px wide for a phone or for a place beside text. It is never shrunk, and no other width is used. The picture of the nine chapters on the home page is drawn 960 wide, 358 wide under 1024px and on paper, and 320 wide on a screen narrower than 358px, with the same letters. Its names are links in HTML.
+4. A diagram is drawn 704px wide, and again 342px wide for a phone or for a place beside text. It is never shrunk, and no other width is used. The picture of the nine chapters is drawn 960 wide, 358 wide under 1024px and on paper, and 320 wide on a screen narrower than 358px, with the same letters. Its names are links in HTML.
 5. A diagram that is open on the page is at most 460px high on a computer and 560px on a phone, so the whole of it is on one screen. A higher one is split in two, or folded behind a plus sign.
 6. Every diagram on the open page has a number; one behind a plus sign has only its name. Each has one line under it and a full description in words for screen readers and AI agents.
 7. A general form has no numbers. An example uses only numbers from the page. A cause without evidence is never written as confirmed.
@@ -413,7 +415,7 @@ This is a rule for the whole site, not for one page.
 For people:
 
 - From the home page, a new reader reaches the answer to a common question in at most 3 presses.
-- The home page offers the question box first, then the nine chapters, then real situations in the reader's own words.
+- The home page shows the tools first, then the nine chapters. The chapters page adds real situations in the reader's own words. The question box has its own page, and every page links to it.
 - The menu, the contents list and the page title use the same words.
 - Headings go down one level at a time. Search and the question box can be reached from every page.
 - The question box says how sure it is: "What the handbook says", "These pages may help", or "I couldn't find this" with a way on. It never dresses up a weak match as an answer.

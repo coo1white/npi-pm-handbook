@@ -31,6 +31,7 @@
   "hardware/reference/templates/site-daily-report.md": {"zh": true, "en": true},
   "hardware/how-to/compile-ppap.md": {"zh": true, "en": false},
   "hardware/how-to/run-buyoff-test.md": {"zh": true, "en": true},
+  "hardware/reference/checklists/buyoff.md": {"zh": true, "en": true},
   "hardware/reference/templates/buyoff-report.md": {"zh": true, "en": true},
   "english/buyoff-meeting.md": {"zh": true, "en": true},
   "hardware/reference/checklists/mp-readiness.md": {"zh": true, "en": true},

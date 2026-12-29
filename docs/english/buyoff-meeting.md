@@ -73,7 +73,7 @@ Falcon 线（虚构项目）做出厂验收测试（FAT, Factory Acceptance Test
 |---|---|
 | 提出来 | ⭐ *Could you sign today, with one open item?* |
 | 原因和对策 | *The nozzle is worn. A new one arrives on Monday.* |
-| 负责人和日期 | *Li from our equipment team owns it. It's due on Wednesday, July 29.* |
+| 负责人和日期 | *Leo from our equipment team owns it. It's due on Wednesday, July 29.* |
 | 关闭标准 | *We'll close it when the Cpk is at least 1.33 on 50 real parts, and you confirm by email.* |
 | 没关之前怎么办（临时措施） | *Until then, the dispensing station stays in our factory.* |
 | 要是还不过 | *If it still doesn't pass, we won't ship that station on July 31. I'll call you the same day.* |
@@ -114,11 +114,11 @@ Falcon 线（虚构项目）做出厂验收测试（FAT, Factory Acceptance Test
 >
 > **Customer:** Fine. But I can't sign with a failed item. How do I know the line won't ship with this problem?
 >
-> **PM:** **It won't. The dispensing station stays here until you confirm the new data. Li owns the item, and it's due on Wednesday, July 29. If I put that in the report, could you sign today?**
+> **PM:** **It won't. The dispensing station stays here until you confirm the new data. Leo owns the item, and it's due on Wednesday, July 29. If I put that in the report, could you sign today?**
 >
 > **Customer:** Yes, if it's in writing.（看过报告上的措辞，签字）
 >
-> **PM:** **Thank you. To recap: the FAT is signed with one open item, the glue width Cpk. You'll send 50 parts by noon on Tuesday. Li will close the item by Wednesday. The scanner is a separate change request, and you'll have our answer by noon on Tuesday. Did I miss anything?**
+> **PM:** **Thank you. To recap: the FAT is signed with one open item, the glue width Cpk. You'll send 50 parts by noon on Tuesday. Leo will close the item by Wednesday. The scanner is a separate change request, and you'll have our answer by noon on Tuesday. Did I miss anything?**
 
 收尾照最后一段说：结论 → 谁、做什么、什么时候 → 变更单独列。签好的报告当天发出。
 
@@ -133,7 +133,7 @@ Falcon 线（虚构项目）做出厂验收测试（FAT, Factory Acceptance Test
 > | Open item | Glue width Cpk is 1.21 (50 parts). The target is 1.33. |
 > | Risk | If the Cpk stays low, the glue width may go out of spec in production |
 > | Action | Replace the nozzle and run 50 more real parts |
-> | Owner | Li, Equipment Maker T |
+> | Owner | Leo, Equipment Maker T |
 > | Due date | Wednesday, July 29 |
 > | Closure criteria | Cpk ≥ 1.33 on 50 real parts, and Customer A confirms by email |
 > | Until closed | The dispensing station does not ship |

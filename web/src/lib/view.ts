@@ -1,15 +1,17 @@
 import * as cheerio from 'cheerio';
-import { chapter, chapterUrl, item, items, kind, site, terms, RV, reviewOf, off, homeUrl, T, page, tagOf, stateOf, STATE, L, base, type Lang, type Page, type Tag } from './data';
+import { CHAPTERS, chapter, chapterUrl, item, items, kind, site, terms, RV, reviewOf, off, homeUrl, T, page, tagOf, stateOf, STATE, L, base, type Lang, type Page, type Tag } from './data';
 import { enhance, LAYOUTS, type Out } from './enhance';
 export const NAV = (l: Lang) => [
-  { id: 'home', t: L(l, '首页', 'Home'), u: homeUrl(l) },
-  { id: 'ask', t: L(l, '问手册', 'Ask'), u: base(l) + 'ask/' },
-  { id: 'chapters', t: L(l, '九章', 'Chapters'), u: base(l) + 'chapters/' },
-  { id: 'projects', t: L(l, '跟项目', 'Projects'), u: base(l) + 'projects/' },
-  { id: 'toolbox', t: L(l, '工具箱', 'Toolbox'), u: base(l) + 'toolbox/' },
-  { id: 'quiz', t: L(l, '练习', 'Practice'), u: base(l) + 'quiz/' },
+  { id: 'toolbox', t: L(l, '工具', 'Tools'), u: base(l) + 'toolbox/' },
+  { id: 'chapters', t: L(l, '手册', 'Handbook'), u: base(l) + 'chapters/' },
+  { id: 'projects', t: L(l, '示例', 'Examples'), u: base(l) + 'projects/' },
 ];
-/** 页头里亮哪一个去处 */
+/** 手机菜单最上面的去处：页头在手机上收起来的三个也在这里 */
+export const ALSO = (l: Lang) => [{ id: 'home', t: L(l, '首页', 'Home'), u: homeUrl(l) }, ...NAV(l), { id: 'ask', t: L(l, '问手册', 'Ask the handbook'), u: base(l) + 'ask/' }];
+/** 首页和新页头的菜单用的九章 */
+export const chapterList = (l: Lang) => CHAPTERS.map((c) => ({ n: c.n, id: c.id, on: c.on, name: L(l, c.zh, c.en), url: chapterUrl(l, c.id) }));
+/** 页头里亮哪一个去处。三个去处和首页一样：工具、手册、示例。练习、问手册、术语算在手册里 */
+export const placeOf = (sec?: string) => ({ ask: 'chapters', quiz: 'chapters', terms: 'chapters' } as Record<string, string>)[sec || ''] || sec || '';
 export const sectionOf = (t?: Tag) => (chapter(t?.chapter) ? 'chapters' : ({ 'beside:falcon': 'projects', 'beside:heron': 'projects', 'beside:toolbox': 'toolbox', 'beside:cases': 'toolbox', 'beside:practice': 'quiz' } as Record<string, string>)[t?.chapter || ''] || '');
 /** 附录：不在九章里的六个入口。菜单和首页最后一排共用 */
 export const BESIDE = (l: Lang) => { const n = (...ks: string[]) => items(l, (t) => ks.includes(t.kind)).length, c = site[l].counts;

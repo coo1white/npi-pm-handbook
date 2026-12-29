@@ -1,12 +1,12 @@
 {
  "id": "project-book", "kind": "boxes", "mark": "made-up",
  "boxes": [
-  {"title": {"zh": "钱", "en": "Money"}, "text": {"zh": "谁出钱？多花多少？", "en": "Who pays? How much more?"}, "example": {"zh": "多一趟车，2,000 元", "en": "A second truck, RMB 2,000"}},
-  {"title": {"zh": "约定", "en": "Agreements"}, "text": {"zh": "协议怎么写？有没有书面的？", "en": "What does it say? Is it in writing?"}, "example": {"zh": "谁提出谁出，但客户还没书面同意", "en": "Whoever asks pays, but no written yes yet"}},
+  {"title": {"zh": "费用", "en": "Costs"}, "text": {"zh": "费用由谁承担？多花多少？", "en": "Who pays? How much more?"}, "example": {"zh": "加一趟车，2,000 美元", "en": "A second truck, $2,000"}},
+  {"title": {"zh": "合同条款", "en": "Contract terms"}, "text": {"zh": "合同怎么写？有没有书面确认？", "en": "What does it say? Is it in writing?"}, "example": {"zh": "谁提出谁承担，但客户还没书面确认", "en": "Whoever asks pays, but verbal only so far"}},
   {"title": {"zh": "客户", "en": "Customer"}, "text": {"zh": "为什么要？最少要多少？", "en": "Why? What is the least they need?"}, "example": {"zh": "促销提前，最少 1,600 台", "en": "A promotion moved up: at least 1,600"}},
-  {"title": {"zh": "人", "en": "People"}, "text": {"zh": "找谁？谁拍板？", "en": "Who to ask? Who decides?"}, "example": {"zh": "计划排产，领导批钱", "en": "Planning schedules, management approves the cost"}}],
- "below": {"zh": "改了一处，交付：2,400 台要提前两周。查上面四处。", "en": "One part changed, Delivery: 2,400 units two weeks earlier. Check the four above."},
+  {"title": {"zh": "联系人", "en": "Contacts"}, "text": {"zh": "找谁？谁批准？", "en": "Who to ask? Who decides?"}, "example": {"zh": "计划排产，管理层批准费用", "en": "Planning schedules, management approves the cost"}}],
+ "below": {"zh": "改了一处，交付：2,400 台要提前两周。查上面四处。", "en": "One area changed, Delivery: 2,400 units two weeks earlier. Check the four above."},
  "alt": {
-  "zh": "四个并排的框，下面压着一条。下面那条是改了的一处：交付，2,400 台要提前两周，查上面四处。钱：谁出钱，多花多少；例子是多一趟车，2,000 元。约定：协议怎么写，有没有书面的；例子是谁提出谁出，但客户还没书面同意。客户：为什么要，最少要多少；例子是促销提前，最少 1,600 台。人：找谁，谁拍板；例子是计划排产，领导批钱。",
-  "en": "Four boxes side by side over one bar. The bar is the part that changed: Delivery, 2,400 units two weeks earlier; check the four above. Money: who pays, how much more; here a second truck, RMB 2,000. Agreements: what does it say, is it in writing; here whoever asks pays, but there is no written yes yet. Customer: why, and what is the least they need; here a promotion moved up, at least 1,600. People: who to ask, who decides; here planning schedules and management approves the cost."}
+  "zh": "四个并排的框，下面压着一条。下面那条是改了的一处：交付，2,400 台要提前两周，查上面四处。费用：由谁承担，多花多少；例子是加一趟车，2,000 美元。合同条款：合同怎么写，有没有书面确认；例子是谁提出谁承担，但客户还没书面确认。客户：为什么要，最少要多少；例子是促销提前，最少 1,600 台。联系人：找谁，谁批准；例子是计划排产，管理层批准费用。",
+  "en": "Four boxes side by side over one bar. The bar is the area that changed: Delivery, 2,400 units two weeks earlier; check the four above. Costs: who pays, how much more; here a second truck, $2,000. Contract terms: what does it say, is it in writing; here whoever asks pays, but it is verbal only so far. Customer: why, and what is the least they need; here a promotion moved up, at least 1,600. Contacts: who to ask, who decides; here planning schedules and management approves the cost."}
 }

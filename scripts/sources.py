@@ -56,7 +56,7 @@ def plain(text: str) -> str:
     text = LINK.sub(r"\1", text)
     text = MARK.sub("", re.sub(r"\[((?:[^\[\]])*)\]\([^)]*\)", r"\1", text))
     text = re.sub(r"<[^>]+>|\{[^}]*\}", "", text)
-    return " ".join(re.sub(r"[*`]|^\s*(?:[-+>#]+|\d+\.|- \[.\]|\[.\])\s+", "", text).split())
+    return " ".join(re.sub(r"[*`]|^\s*(?:- \[.\]|[-+>#]+|\d+\.|\[.\])\s+", "", text).split())
 
 
 def sentence(line: str, at: int, lang: str, head: bool = False) -> str:
@@ -205,6 +205,7 @@ def build(lang: str) -> str:
         table.append(f"| [{names[k]}](#s-{gid}) | {len(cited)} | {len(none)} |")
         body.append(f"## {names[k]} {{ #s-{gid} }}\n\n" + "\n\n".join(cited + (["| " + L("没有公开来源的页", "Page without a public source") + " | " + L("是哪一类", "What it is") + " |\n|---|---|\n" + "\n".join(none)] if none else [])))
     dates = sorted(c["date"] for u, c in data["checks"].items() if u in urls)
+    when = L(" 到 ", " to ").join(sorted({dates[0], dates[-1]}))
     unread = [u for u in urls if data["checks"].get(u, {}).get("state") == "unread"]
     sites = collections.Counter(re.sub(r"^https?://(?:www\.)?([^/]+).*", r"\1", u) for u in unread)
     which = L("，", ", ").join(L(f"{s} {n} 条", f"{n} on {s}") for s, n in sites.most_common())
@@ -212,7 +213,7 @@ def build(lang: str) -> str:
 
 每一页参考了什么，写在哪一句旁边，都可以点开查。一共 {total['cited']} 页有公开来源，{total['none']} 页没有。
 
-用到 {len(urls)} 个不同的链接。AI 在 {dates[-1]} 打开核对，其中 {len(unread)} 条不让程序读（{which}），没看到正文，已经标出来；有的读的是存档，不是当天的网页。
+用到 {len(urls)} 个不同的链接。AI 在 {when} 打开核对，其中 {len(unread)} 条不让程序读（{which}），没看到正文，已经标出来；有的读的是存档，不是当天的网页。
 
 - **引号里的话**是手册自己的句子，来源写在它旁边。长句截短了，全文看那一页。一句话旁边有几个来源的，有的只支持其中一部分，各管哪一点，多数写在那一页的脚注里。
 - **没有公开来源的页**如实写：是编的教学例子，还是手册自己的归纳。
@@ -227,7 +228,7 @@ def build(lang: str) -> str:
 
 What each page draws on, and beside which sentence. Open any link to check. {total['cited']} pages have public sources and {total['none']} do not.
 
-They use {len(urls)} different links. AI opened them on {dates[-1]} and compared them with the Chinese text. {len(unread)} of them block programs ({which}), so AI has not seen their text; they are marked. Some were stored copies, not the page of that day.
+They use {len(urls)} different links. AI opened them {'on' if dates[0] == dates[-1] else 'from'} {when} and compared them with the Chinese text. {len(unread)} of them block programs ({which}), so AI has not seen their text; they are marked. Some were stored copies, not the page of that day.
 
 - **Words in quotation marks** are the handbook's own sentences; the source stands next to them on the page. Long ones are cut short. Where a sentence has several sources, some support only part of it; in most cases the footnote on that page says which part.
 - **Pages without a public source** say so: a made-up teaching example, or the handbook's own summary.
