@@ -136,7 +136,7 @@ export function checkSystemPage(html, where, css) {
   // 写在元素上的只有位置，按比例。报读屏的那一行（behaviour.js 加的）多一个 top: 0；首页第一屏多一个 --below，是 cut.js 量出来的答案的高
   for (const e of body) if (e.a.style !== undefined && !e.a.style.split(';').filter((x) => x.trim()).every((x) => /^\s*(left|right|width):\s*\d+(\.\d+)?%\s*$/.test(x) || (e.a.role === 'status' && /^\s*top:\s*0(px)?\s*$/.test(x)) || (has(e, 'home-first') && /^\s*--below:\s*\d+px\s*$/.test(x)))) fail('no colours or sizes inside a page', `${e.tag}.${e.a.class} ${e.a.style}`);
   const ids = every.flatMap((e) => (e.a.id ? [e.a.id] : [])); for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) < i))) fail('an id stands once', id);
-  for (const e of every) for (const k of ['aria-labelledby', 'aria-controls']) for (const id of (e.a[k] || '').split(/\s+/).filter(Boolean)) if (!ids.includes(id)) fail('a name points to something', `${k}="${id}"`);
+  for (const e of every) for (const k of ['aria-labelledby', 'aria-controls', 'aria-describedby']) for (const id of (e.a[k] || '').split(/\s+/).filter(Boolean)) if (!ids.includes(id)) fail('a name points to something', `${k}="${id}"`);
   for (const e of every) if (e.tag === 'button' && !e.a.type) fail('a button has a type', short(e));
   // 图里的东西不能按：读屏听不到的，键盘也不能停在上面
   for (const e of every) if (canPress(e) && hiddenAbove(e) && !above(e, (x) => x.a.inert !== undefined)) fail('nothing to press in a hidden picture', `${e.tag} ${short(e)}`);
@@ -157,8 +157,8 @@ export function checkSystemPage(html, where, css) {
     const first = parts[0], one = (test) => all(first, test).length === 1, answered = has(first, 'is-answered'), box = all(first, (e) => e.tag === 'input')[0], form = above(box, (e) => e.tag === 'form'), label = all(first, (e) => e.tag === 'label' && box && e.a.for === box.a.id)[0], send = form && all(form, (e) => e.tag === 'button' && e.a.type === 'submit')[0];
     if (parts.length !== 1 || main.kids.filter((e) => typeof e !== 'string').length !== 1) fail('one screen', 'the home page is one section');
     if (!has(first, 'home-first') || !one((e) => e.tag === 'h1') || !one((e) => e.tag === 'input') || !label || !short(label) || !send?.a['aria-label']) fail('the first screen', 'one title, one text field with its question, and a button with a name');
-    // 打的字不出这台设备：没有名字的框，没有去处的表单，浏览器想发也没东西发
-    if (form && (form.a.action !== undefined || form.a.method !== undefined || all(form, (e) => e.a.name !== undefined).length)) fail('what you type stays here', 'the form has an address, or the field has a name');
+    // 打的字不出这台设备：框没有名字，浏览器想发也没东西发。表单只许去整本手册：脚本没来的时候，按箭头还有地方去
+    if (form && (form.a.action !== (lang === 'zh' ? '/chapters/' : '/en/chapters/') || form.a.method !== undefined || all(form, (e) => e.a.name !== undefined).length)) fail('what you type stays here', 'the form goes only to the whole handbook, and the field has no name');
     const goes = all(first, (e) => e.tag === 'a' && e.a['data-lang-to'] === undefined && e.a['data-home'] === undefined && !above(e, (x) => x.tag === 'noscript')); if (!answered) { if (!goes.some((e) => /(^|\/)chapters\/$/.test(e.a.href || ''))) fail('the first screen', 'a way to the whole handbook without typing'); if (goes.length > LIMITS.links) fail('at most three links', goes.length); const n = count(words(first, true), lang); if (n > LIMITS.words[lang]) fail('few words on the home page', `${n}, at most ${LIMITS.words[lang]}`); }
     // 只有一张照片，是衬底，不说话：读屏听不到，手机有手机的一份，新旧浏览器各有各的
     const photos = every.filter((e) => ['img', 'video', 'iframe'].includes(e.tag)), photo = photos[0], sources = photo ? all(photo.up, (e) => e.tag === 'source') : [];

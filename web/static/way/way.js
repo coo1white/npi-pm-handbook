@@ -29,7 +29,7 @@ export function open(table, lang) {
   table.pieces.split("\n").forEach((p, i) => at.set(p, i));
   // 一格一个记号，十六种，都不是字母，免得碰巧拼出谁的名字
   const cell = (row, t) => (MARKS.indexOf(cells[row * topics + t]) - 8) * table.steps[row];
-  /** 每件事的把握，从大到小；known = 认得多少 */
+  /** 每件事的把握，从大到小；known 认得多少，other 是「手册里没有」的把握 */
   function rank(text) {
     const count = new Map();
     for (const p of pieces(text, lang)) if (at.has(p)) count.set(at.get(p), (count.get(at.get(p)) || 0) + 1);
@@ -38,12 +38,12 @@ export function open(table, lang) {
     const score = table.start.slice();
     for (const [row, v] of parts) for (let t = 0; t < topics; t++) score[t] += (v / Math.sqrt(size)) * cell(row, t);
     const top = Math.max(...score), e = score.map((x) => Math.exp((x - top) * table.sharp)), sum = e.reduce((a, b) => a + b, 0);
-    return { known: count.size, list: e.map((x, t) => ({ t, p: x / sum })).slice(0, -1).sort((a, b) => b.p - a.p) };
+    return { known: count.size, other: e[topics - 1] / sum, list: e.map((x, t) => ({ t, p: x / sum })).slice(0, -1).sort((a, b) => b.p - a.p) };
   }
-  /** 有把握就给一件事；没把握就反问，最多五件；一个字都不认得就直说 */
+  /** 有把握就给一件事；没把握就反问，最多五件；一个字都不认得、或者更像手册没有的事，就直说 */
   function find(text) {
-    const { known, list } = rank(text);
-    if (!known) return { kind: "lost", topics: [] };
+    const { known, other, list } = rank(text);
+    if (!known || other > 2 * list[0].p) return { kind: "lost", topics: [] };
     if (list[0].p >= table.sure) return { kind: "page", topics: [list[0].t] };
     return { kind: "ask", topics: list.slice(0, 5).map((x) => x.t) };
   }

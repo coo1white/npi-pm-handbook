@@ -45,7 +45,7 @@ flowchart LR
 |---|---|
 | `read/` | 把 Markdown、题库、术语读成数据。正文一个字不改，小标题的 `#锚点` 和旧网站一样。例外只有「全部题目」：软件题去掉，锚点留着 |
 | `design/` | 外观规则 `RULES.md`，数据放在哪、有哪些字段（`DATA.md`），中文的设计规范（`system/`），和检查有没有守规则的程序。颜色、字号只在那张表里改。`drawn.mjs` 列着脚本画出来的每个画面（做题、搜索、问手册、录音、流程图），`check.mjs` 和存好的页一起查；加了新脚本或新画面，要在那里加一行。首页用的是第二版设计系统，规则在 `system-check.mjs`，别的页还守 `RULES.md` |
-| `src/home/`、`src/styles/system/`、`static/cut.js`、`static/way/` | 首页：一个问题，答案在原地出来。结构（`page.ts`）、字（`words.ts`）、63 张答案卡（`topics.json`，由 `src/lib/cards.ts` 换成真的网址，做成 `/way/cards-语言.json`；没有那一页、那一节，网站搭不起来；那一页还在修订，卡上只给第一步，写好了自己出链接）、样子（`cut.css`）。`cut.js` 管打字、答案、后退和火花；`way/` 把一句话对到一张卡：`way.js` 是算法，`zh.json`、`en.json` 是练好的数字表，`guard.js` 先挡下手册不教、不管的事。全在读者自己的浏览器里算，打开首页时不下载，读者点进输入框或空闲两秒以后才去拿 |
+| `src/home/`、`src/styles/system/`、`static/cut.js`、`static/way/` | 首页：一个问题，答案在原地出来。结构（`page.ts`）、字（`words.ts`）、63 张答案卡（`topics.json`，由 `src/lib/cards.ts` 换成真的网址，做成 `/way/cards-语言.json`；没有那一页、那一节，网站搭不起来；那一页还在修订，卡上只给第一步，写好了自己出链接）、样子（`cut.css`）。有人受伤、着火，或者说不想活的，`danger.ts` 先认出来，直接给电话，不下载、断网也行；`cut.js` 管打字、答案、后退和火花；`way/` 把一句话对到一张卡：`way.js` 是算法，`zh.json`、`en.json` 是练好的数字表，`guard.js` 先挡下手册不教、不管的事。全在读者自己的浏览器里算，打开首页时不下载，读者点进输入框或空闲两秒以后才去拿 |
 | `src/config/` | 每一页在哪一章、回答哪个问题（`pages.json`），九章、附录和九章页上的情况（`taxonomy.json`），AI 对照公开资料核对过没有（`review.json`），写好没有（`ready.json`），问答框认得的词（`scope-words.json`；`hide` 那一段是怎么瞒、怎么给好处、怎么改记录的说法，问到只给「认出灰色地带」那一页，例题在 `check/ask-hide.json`） |
 | `src/config/spoken.json` | 大多数内容页平时会怎么问，中英文一般各七句，AI 写的，只给「问手册」找页用，不显示。去掉「怎么、多少、how、who」这些字以后最好还剩两个词，只剩一个常用词的会到处乱撞。例题在 `check/ask-everyday.json` |
 | `src/content/scenes/` | 场景练习，一个文件一个 |
@@ -62,6 +62,7 @@ flowchart LR
 
 - **加一页**：照旧写 `docs/` 和 `i18n/en/`，在 `mkdocs.yml` 和 `mkdocs.en.yml` 的导航里加一行，再在 `src/config/pages.json` 里写它在哪一章、回答哪一个问题、是哪一类。没进导航、没在 `pages.json` 登记，`npm run build` 会停下来说；没写回答哪个问题，`npm run check` 会说。写好了，在 `src/config/ready.json` 里加一行，中文、英文分开写 `true`；不加就一直显示「修订中」：菜单里收在最后一行，灰字，不能点；搜索和「问手册」不给读者看。想让「问手册」更容易找到它，再在 `src/config/spoken.json` 里写几句大家平时会怎么问（不会显示在页面上）。
 - **改首页的字、答案卡**：字在 `src/home/words.ts`，卡在 `src/home/topics.json`，编号和数字表对应，不能换先后。改了大字或第一步，跑 `python scripts/home_fonts.py 字体包的文件夹`，不然有的字会掉回系统字体；忘了跑，`npm run check` 会说缺哪几个字。
+- **改「有人出事」的认法**（`src/home/danger.ts`）：先在 `check/danger.json` 加句子，再改规则；宁可多认，不能漏。电话号码改之前先查官方来源。
 - **换首页的照片**：`python scripts/home_picture.py 修好的原图.jpg`，几种大小一次做完；出处写在 `static/pictures/spark.txt`。
 - **加一个场景练习**：在 `src/content/scenes/` 加一个 JSON 文件，中英文都写在里面。写好了，在 `src/config/ready.json` 里加一行 `scenes/名字.md`；不加就显示「修订中」。
 - **AI 对照公开资料核对过一页**：`python read/approve.py zh,en "对照了什么" 页面路径`。第一个参数是核对过的那种语言（两种都核对过写 `zh,en`），没核对过的那种不会跟着变。网站上写「AI 对照公开资料核对过」和日期。以后那一页一改，日期还在，`npm run check` 会提醒再核对一次。真的逐条核对过才能跑；这不表示有人审过。

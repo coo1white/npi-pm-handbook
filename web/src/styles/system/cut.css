@@ -14,13 +14,13 @@
 --shape:1.9019;--cut-wide:calc(1.26*max(100vw,var(--cut-screen)*var(--shape)));--cut-high:calc(var(--cut-wide)/var(--shape));--phone-from:0;--phone-part:1;
 --cut-x:65.5vw;--cut-x-later:80vw;--cut-y:calc(min(0px,max(var(--cut-screen) - var(--cut-high),.66*var(--cut-screen) - .6006*var(--cut-high))) + .6006*var(--cut-high));
 /* 时间 */
---time-slide:1.4s;--time-glow:2.6s;--time-caret:1.1s;--time-eg:.6s;--ease-slide:cubic-bezier(.3,0,.1,1);
+--time-slide:1.4s;--time-glow:2.5s;--time-caret:1.1s;--time-eg:.6s;--ease-slide:cubic-bezier(.3,0,.1,1);
 /* 光和暗：都是 #0c0908 的深浅 */
 --cut-shade:linear-gradient(to right,#0c0908c7,#0c090885 34%,#0c090800 60%),linear-gradient(to bottom,#0c09089e,#0c09084d 34%,#0c090800 48%),linear-gradient(to top,#0c090880,#0c090800 30%);
 --cut-shade-later:linear-gradient(to bottom,#0c0908b3,#0c090800 16%),linear-gradient(to top,#0c0908e0,#0c090880 34%,#0c090800 60%),linear-gradient(to right,#0c0908db,#0c0908a8 40%,#0c09080d 74%);
 --cut-mask:linear-gradient(to right,transparent,#000 14%);
 --cut-hot-light:radial-gradient(circle,#ffe2b4f2,#ffb05680 7%,#ff8c3229 24%,#ff822800 60%);
---cut-line:linear-gradient(to right,#ffe2be80,#ffb869 60%,#fff3dc);
+--cut-line-on:linear-gradient(to right,#ffcf94,#fff3dc);--cut-line:linear-gradient(to right,#ffe2be80,#ffb869 60%,#fff3dc);
 }
 @supports (height:1svh){:root{--cut-screen:max(100svh,600px)}}
 [lang="en"]{--size-cut:min(6.2vw,calc(.118*var(--cut-screen)));--leading-cut:1;--tracking-cut:-.035em;--weight-cut:500;--cut-who-gap:30px;--leading-cut-answer:1.26}
@@ -36,11 +36,12 @@
 .home-shade{background:var(--cut-shade)}.home-shade.is-later{background:var(--cut-shade-later);opacity:0}
 .home-hot,.home-sparks,.home-line{position:absolute;left:0;top:0}
 .home-hot{width:0;height:0;transform:translate(var(--x),var(--y))}
-.home-hot::before{content:"";position:absolute;left:calc(-.5*var(--cut-hot));top:calc(-.5*var(--cut-hot));width:var(--cut-hot);height:var(--cut-hot);border-radius:50%;background:var(--cut-hot-light);mix-blend-mode:screen;animation:home-hot var(--time-glow) ease-in-out infinite alternate}
+.home-hot::before{content:"";position:absolute;left:calc(-.5*var(--cut-hot));top:calc(-.5*var(--cut-hot));width:var(--cut-hot);height:var(--cut-hot);border-radius:50%;background:var(--cut-hot-light);mix-blend-mode:screen;transform:scale(1.05);animation:home-hot var(--time-glow) ease-in-out 2 alternate-reverse}
+/* 光闪两下，五秒，停在亮的那一头；读者点进输入框就停（cut.js） */
+.is-calm .home-hot::before,.is-calm .home-caret{animation:none}
 @keyframes home-hot{0%{opacity:.72;transform:scale(.94)}40%{opacity:.95}60%{opacity:.8}100%{opacity:1;transform:scale(1.05)}}
 .home-sparks{width:var(--cut-sparks-wide);height:var(--cut-sparks-high);transform:translate(calc(var(--x) - .5*var(--cut-sparks-wide)),calc(var(--y) - var(--cut-sparks-up)));mix-blend-mode:screen}
 .home-line{--thick:2px;height:var(--thick);width:calc(var(--x) - var(--cut-gutter));background:var(--cut-line);transform:translate(var(--cut-gutter),calc(var(--y) - var(--thick)))}
-.home-first:has(#home-q:focus) .home-line{--thick:calc(var(--space-12)/4)}
 /* 页头 */
 .home-top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;height:var(--cut-head);padding:0 var(--cut-gutter)}
 .home-name{display:flex;align-items:center;min-height:var(--space-48);font-size:var(--size-cut-name);line-height:var(--leading-text);font-weight:var(--weight-strong);letter-spacing:var(--tracking-cut-name)}
@@ -56,6 +57,8 @@
 html:not(.js) .home-ask{display:none}
 .home-ask label{display:block;height:var(--cut-label);font-size:var(--size-cut-ask);line-height:var(--leading-cut-text);font-weight:var(--weight-cut-text);color:var(--cut-ask)}
 .home-field{position:relative;display:flex;align-items:center;height:var(--cut-field);padding-right:var(--cut-field-end)}
+/* 写字的时候：整条线亮起来，粗一点。画在这一行自己身上，不用 :has，旧的 Firefox 也看得到 */
+.home-field:focus-within::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--space-12)/4);background:var(--cut-line-on);pointer-events:none}
 .home-field input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:0;background:none;-webkit-appearance:none;appearance:none;font-size:var(--size-cut-field);line-height:var(--leading-cut-field);font-weight:var(--weight-cut-text);caret-color:var(--cut-glow)}
 .home-field button{flex:none;display:grid;place-items:center;width:var(--cut-arrow-size);height:var(--cut-arrow-size);margin:0;padding:0;border:var(--cut-ring) solid var(--cut-spark);border-radius:50%;background:none;color:var(--cut-arrow);cursor:pointer;transition:background-color var(--time-open),color var(--time-open)}
 .home-field button .icon{width:calc(var(--space-20) + 2px);height:calc(var(--space-20) + 2px)}
@@ -74,16 +77,19 @@ html:not(.js) .home-ask{display:none}
 html:not(.js) .home-more{display:none}
 /* 答完以后：照片滑到右边，线还在，从火花一直到答案左边，读者说的话在线上面，第一步在线下面。--below 是脚本量出来的答案有多高：答案越高，火花越往上让，窗口矮也放得下 */
 .home-first.is-answered{--x:var(--cut-x-later);--y:max(var(--cut-highest),min(var(--cut-y),calc(var(--cut-screen) - var(--cut-end) - var(--cut-gap) - var(--below,0px))))}
-.is-answered>:is(.home-say,.home-ask,.home-more),.is-answered .home-sparks{display:none}
+.is-answered>:is(.home-ask,.home-more),.is-answered .home-sparks,.is-answered .home-who{display:none}
+/* 大标题眼睛看不到了，读屏还找得到：这一页一直有一个 h1 */
+.home-first.is-answered>.home-say{left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .is-answered .home-hot{opacity:.4}.is-answered .home-shade{opacity:0}.is-answered .home-shade.is-later{opacity:1}
 .is-moving .home-pic,.is-moving .home-hot,.is-moving .home-line{transition:transform var(--time-slide) var(--ease-slide),width var(--time-slide) var(--ease-slide),opacity var(--time-slide)}.is-moving .home-shade{transition:opacity var(--time-slide)}
 .is-moving.is-answered .home-answer{animation:home-eg var(--time-eg) ease-out}
 .home-answer{position:relative;z-index:3;margin-top:calc(-1*var(--cut-head));padding:calc(var(--y) + var(--cut-gap)) var(--cut-gutter) var(--cut-end)}
 .home-below{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cut-gap);max-width:var(--cut-answer-wide)}
-.home-heard{position:absolute;left:var(--cut-gutter);bottom:calc(100% - var(--y) + var(--cut-more));max-width:calc(.7*var(--x));font-size:var(--size-cut-heard);line-height:var(--leading-cut-text);color:var(--cut-ask);overflow-wrap:anywhere}
+.home-heard{position:absolute;left:var(--cut-gutter);bottom:calc(100% - var(--y) + var(--cut-more));max-width:calc(.7*var(--x));font-size:var(--size-cut-heard);line-height:var(--leading-cut-text);color:var(--cut-ask);word-break:break-word;overflow-wrap:anywhere}
 .home-below h2{font-family:var(--font-cut-answer);font-size:var(--size-cut-answer);line-height:var(--leading-cut-answer);font-weight:var(--weight-cut);text-wrap:pretty;outline:0}
 .home-below h2>span{display:inline-block}
 .home-then{max-width:var(--cut-then);font-size:var(--size-body);line-height:var(--leading-cut-text);text-wrap:pretty}
+.home-then a{color:var(--cut-ask);text-decoration:underline;text-underline-offset:.2em;font-weight:var(--weight-strong);white-space:nowrap;padding:var(--space-4) 0}
 .home-later{margin-top:calc(-1*var(--space-16));font-size:var(--size-small);line-height:var(--leading-cut-text);color:var(--cut-soft)}
 .home-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) calc(var(--space-20) + var(--space-8))}
 .home-go{display:inline-flex;align-items:center;min-height:var(--cut-go-high);padding:0 calc(var(--space-20) + var(--space-8));border:var(--cut-ring) solid var(--cut-spark);border-radius:var(--corner-full);color:var(--cut-go);font-size:var(--size-body);font-weight:var(--weight-strong);transition:background-color var(--time-open),color var(--time-open)}

@@ -61,7 +61,7 @@ test('首页：只有一屏，一句大字，一个问题，一条不打字也�
   for (const [l, many] of [['en', 'word '.repeat(40)], ['zh', '字'.repeat(70)]]) assert.deepEqual(page('<p class="home-who">', '<p class="home-who">' + many, l), ['few words on the home page'], l);
   assert.deepEqual(page('<p class="home-who">', '<p class="home-who">Coming soon. '), ['no promises on the home page']);
 });
-test('首页：打的字发不出去', () => { for (const [from, to] of [['<form ', '<form action="/ask/" '], ['<form ', '<form method="post" '], ['<input id="home-q"', '<input name="q" id="home-q"']]) assert.deepEqual(page(from, to), ['what you type stays here'], to); });
+test('首页：打的字发不出去', () => { for (const [from, to] of [['<form ', '<form action="/ask/" '], [' action="/en/chapters/"', ''], [' action="/en/chapters/"', ' action="/en/chapters/?q=1"'], ['<form ', '<form method="post" '], ['<input id="home-q"', '<input name="q" id="home-q"']]) assert.deepEqual(page(from, to), ['what you type stays here'], to); });
 test('首页：只有一张照片，是衬底，手机和电脑、新旧浏览器各有各的', () => {
   for (const [from, to] of [[' alt=""', ' alt="A laser"'], [' aria-hidden="true"><picture', '><picture'], [/<picture[^]*?<\/picture>/, ''], ['<p class="home-who">', '<img src="/a.webp" alt=""><p class="home-who">'], [/<source type="image\/avif" media[^>]*>/, ''], [/<source type="image\/webp" srcset[^>]*>/, ''], [' sizes="max(126vw, 240vh)"', '']]) assert.deepEqual(page(from, to), ['one photo'], String(from));
 });

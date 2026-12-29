@@ -22,7 +22,7 @@ const REPO = 'https://github.com/coo1white/yokoten';
 /** 页脚、首页要去的地方，都是网站上已经有的网址 */
 export const places = (lang: Lang) => { const base = lang === 'zh' ? '/' : '/en/', x = lang === 'zh' ? '' : '-en', files = '/assets/downloads/';
   return { home: lang === 'zh' ? '/zh/' : '/', handbook: base + 'chapters/', tracker: `${files}project-book${x}.html`, trackerExcel: `${files}project-book${x}.xlsx`,
-    project: base + 'hardware/how-to/project-book/', templates: base + 'toolbox/#templates', checklists: base + 'toolbox/#checklists', metrics: base + 'hardware/reference/metrics/', ask: base + 'ask/', terms: base + 'terms/', english: base + 'english/', practice: base + 'quiz/', samples: base + 'projects/', cases: base + 'toolbox/#cases', about: base + 'about/', sources: base + 'references/',
+    project: base + 'hardware/how-to/project-book/', templates: base + 'toolbox/#templates', checklists: base + 'toolbox/#checklists', metrics: base + 'hardware/reference/metrics/', line: base + 'hardware/how-to/handle-line-abnormality/', ask: base + 'ask/', terms: base + 'terms/', english: base + 'english/', practice: base + 'quiz/', samples: base + 'projects/', cases: base + 'toolbox/#cases', about: base + 'about/', sources: base + 'references/',
     agents: '/llms.txt', github: REPO, mistake: REPO + '/issues/new?template=content.md' }; };
 
 const LANGUAGES = [['en', 'en', 'English'], ['zh', 'zh-Hans', '简体中文']] as const;

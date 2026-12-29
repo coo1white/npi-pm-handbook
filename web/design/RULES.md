@@ -415,7 +415,7 @@ This is a rule for the whole site, not for one page.
 For people:
 
 - From the home page, a new reader reaches the answer to a common question in at most 3 presses.
-- The home page starts with what the reader just heard: at most nine lines, each with a first step, a tool, and the words to say, and each on a finished page. Then templates, the five project stages, and pages for a new PM. Then the tracker. The chapters page has more situations. The question box has its own page, and every page links to it.
+- The home page asks one question: where are you stuck? The reader types one line, and the first step appears in the same place, with who decides, a tool, and the words to say. When it isn't sure, it asks back once, with at most five choices. When someone is hurt, or talks about suicide, it says who to call before anything else, also offline. Everything else is on the chapters page, one press away. The question box has its own page, and every page links to it.
 - The menu, the contents list and the page title use the same words.
 - Headings go down one level at a time. Search and the question box can be reached from every page.
 - The question box says how sure it is: "What the handbook says", "These pages may help", or "I couldn't find this" with a way on. It never dresses up a weak match as an answer.

@@ -118,6 +118,10 @@ for (const [lang, home, base] of [['en', '/', '/en/'], ['zh', '/zh/', '/']]) {
     await box.fill(said[lang]); await page.locator('.home-field button').click(); await answered(page); await page.goBack(); await whole(); await box.press('Enter'); await answered(page); await page.keyboard.press('Escape'); await whole(); await box.press('Enter'); await answered(page); await page.locator('.home-again').click(); await whole();
   });
   test(`首页：断网时直说没连上，给整本手册（${lang}）`, async ({ page }) => { test.skip(isPhone(page), '和宽窄无关'); await speak(page, lang); await page.route(/\/way\//, (r) => r.abort()); await page.goto(home); const box = page.locator('#home-q'); await box.fill(said[lang]); await box.press('Enter'); await answered(page); await expect(page.locator('.home-below h2')).toContainText(lang === 'en' ? 'connect' : '没连上'); await expect(page.locator('.home-go')).toHaveAttribute('href', `${base}chapters/`); });
+  test(`首页：有人受伤，断网也马上说打急救电话（${lang}）`, async ({ page }, info) => {
+    await speak(page, lang); await page.route(/\/way\//, (r) => r.abort()); await page.goto(home); const box = page.locator('#home-q'); await box.fill(lang === 'en' ? 'An operator lost a finger in the press' : '工人手被机器夹断了'); await box.press('Enter'); await answered(page);
+    await expect(page.locator('.home-below h2')).toContainText(lang === 'en' ? 'Call your emergency number' : '急救'); await expect(page.locator('.home-below h2')).toBeFocused(); await expect(page.locator('.home-row a')).toHaveAttribute('href', `${base}hardware/how-to/handle-line-abnormality/`); await shot(page, info, `home-hurt-${lang}`);
+  });
   test.describe('没有脚本', () => {
     test.use({ javaScriptEnabled: false });
     test(`首页：不用脚本也有路走（${lang}）`, async ({ page }) => { test.skip(isPhone(page), '和宽窄无关'); await page.goto(home); await expect(page.locator('main h1')).toBeVisible(); await expect(page.locator('.home-ask')).toBeHidden(); await page.locator('.home-open').click(); await arrive(page, `${base}chapters/`); });

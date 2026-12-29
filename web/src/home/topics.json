@@ -64,7 +64,7 @@
   "page": "core/explanation/stage-gates.md",
   "ask": {
    "zh": "能不能进下一个阶段",
-   "en": "Are we ready for the next phase?"
+   "en": "Can we move to the next phase?"
   },
   "first": {
    "zh": "写三行：下一道门的退出标准是什么、谁拍板、哪天开。",
@@ -87,10 +87,10 @@
   },
   "tool": {
    "text": {
-    "zh": "技术方案检讨检查表",
-    "en": "Technical design review checklist"
+    "zh": "量产准备度检查表",
+    "en": "Mass-production readiness checklist"
    },
-   "page": "hardware/reference/checklists/tech-review.md"
+   "page": "hardware/reference/checklists/mp-readiness.md"
   },
   "say": null
  },
@@ -124,7 +124,7 @@
   "page": "core/how-to/change-control.md",
   "ask": {
    "zh": "客户要改规格或加功能",
-   "en": "The customer wants to change something"
+   "en": "The customer wants a change"
   },
   "first": {
    "zh": "复述一遍，说好什么时候答复。",
@@ -228,7 +228,7 @@
   "page": "scenes/no-reply.md",
   "ask": {
    "zh": "消息都看了，就是不回我",
-   "en": "Someone reads my messages but won’t reply"
+   "en": "They’ve read it but won’t reply"
   },
   "first": {
    "zh": "别发第三条消息，走过去或打电话，问是卡住了还是没排上。",
@@ -252,7 +252,7 @@
   "page": "core/how-to/mass-production-risk-report.md",
   "ask": {
    "zh": "快量产了，不知敢不敢开",
-   "en": "Are we ready for mass production?"
+   "en": "Mass production soon: are we ready?"
   },
   "first": {
    "zh": "把没关的问题、验收遗留项、不稳的指标抄出来，列成风险。",
@@ -295,7 +295,7 @@
   },
   "then": {
    "zh": "找一个人盯住它，先问过本人。当天发给该知道的人，写上你建议怎么办、哪天前要回复。",
-   "en": "Name one person to watch it, and ask them first. Send it the same day to the people who need to know, with your suggestion and a date."
+   "en": "Name one person to watch it, and ask them first. The same day, send it to the people who need to know, with what you suggest and when you need a reply."
   },
   "who": {
    "text": {
@@ -386,7 +386,7 @@
   "page": "core/how-to/run-mil.md",
   "ask": {
    "zh": "问题一大堆，会开了也没用",
-   "en": "Too many issues, and meetings don’t help"
+   "en": "Too many issues, useless meetings"
   },
   "first": {
    "zh": "给每条问题定严重度、一个负责人、一个日期，急的排前面。",
@@ -434,7 +434,7 @@
   },
   "then": {
    "zh": "再写明哪些不做、由谁做，怎样才算做完。客户和你的领导都书面批准同一版，才算定。",
-   "en": "Then write what you won’t do and who does it, and how both sides will know it’s finished. It’s settled only when both sides approve the same version in writing."
+   "en": "Then write what you won’t do and who does it, and how both sides will know it’s finished. It’s settled only when the customer and your management approve the same version in writing."
   },
   "who": {
    "text": {
@@ -460,7 +460,7 @@
   "page": "core/how-to/supplier-price-hike.md",
   "ask": {
    "zh": "供应商要涨价，不签就停发",
-   "en": "The supplier wants more, or won’t ship"
+   "en": "Pay more, or the supplier won’t ship"
   },
   "first": {
    "zh": "不答应也不威胁，只问涨多少、从哪张订单开始、凭什么。",
@@ -500,7 +500,7 @@
   "page": "core/how-to/take-over-project.md",
   "ask": {
    "zh": "中途接手别人的项目",
-   "en": "I’m taking over someone else’s project"
+   "en": "I’m taking over a project midway"
   },
   "first": {
    "zh": "先别动计划，去看证据；没看到证据的，都算「未核实」。",
@@ -532,7 +532,7 @@
   },
   "then": {
    "zh": "在设备上教：边做边讲，再让对方做，错了当场改。实操考过、签了字，才放单独操作。",
-   "en": "Teach at the machine: show it and explain it, then let them try and correct them on the spot. Only people who pass a hands-on test may work alone."
+   "en": "Teach at the machine: show it and explain it, then let them try, and correct them on the spot. Only people who pass a signed hands-on test may work alone."
   },
   "who": null,
   "tool": {
@@ -610,7 +610,7 @@
   "page": "core/reference/templates/retrospective.md",
   "ask": {
    "zh": "项目做完了，要复盘",
-   "en": "The project is done; time to review it"
+   "en": "I need to run a project review"
   },
   "first": {
    "zh": "打开表，先填目标和实际的数字，每个都写上来源，再开会。",
@@ -618,7 +618,7 @@
   },
   "then": {
    "zh": "没达标的，写流程缺了什么，不写谁的错。下次怎么做，写成一个动作、一个人、哪天前。",
-   "en": "For each miss, write what the process was missing, not who’s at fault. “Next time” is one action, one person, and a date."
+   "en": "For each miss, write what the process was missing, not who’s at fault. Under “Next time,” write one action, one person, and a date."
   },
   "who": null,
   "tool": {
@@ -665,7 +665,7 @@
   "page": "english/business-complaint.md",
   "ask": {
    "zh": "客户问，坏件的钱谁出",
-   "en": "The customer asks who pays for bad parts"
+   "en": "Who pays for the bad parts?"
   },
   "first": {
    "zh": "先问三样：哪一批、几件不良、现在停没停线。",
@@ -673,7 +673,7 @@
   },
   "then": {
    "zh": "质量一小时内先挡住货。赔多少另约时间答复，不当场答应，也不推责任。",
-   "en": "Have quality stop the bad parts within the hour. Give a separate time for the cost answer; don’t agree to pay on the spot, and don’t push the blame away."
+   "en": "Have quality stop the bad parts within the hour. Give a separate time for the cost answer. Don’t agree to pay on the spot, and don’t blame anyone else."
   },
   "who": {
    "text": {
@@ -769,7 +769,7 @@
   "page": "english/customer-escalates-to-you.md",
   "ask": {
    "zh": "客户的上级打来发火",
-   "en": "The customer’s boss calls, very angry"
+   "en": "The customer’s boss is furious"
   },
   "first": {
    "zh": "前一两分钟只听、只记，让对方把话说完。",
@@ -799,7 +799,7 @@
   "page": "hardware/how-to/handle-line-abnormality.md",
   "ask": {
    "zh": "我们的产线停了，或出不良",
-   "en": "Our own line just stopped"
+   "en": "Our line is down or making bad parts"
   },
   "first": {
    "zh": "先确认没人受伤，再把上次确认合格以后做的全部隔离。",
@@ -843,8 +843,8 @@
    "en": "Write down the time of the call, and get someone who can act to reply."
   },
   "then": {
-   "zh": "先让客户能安全地生产：换料、挑选或装备件。可疑的零件全部扣住、先停发。不承认责任，也不答应赔偿。",
-   "en": "Get them running safely again: swap or sort the parts, or fit a spare. Hold every suspect part and stop shipping. Don’t accept liability or agree to pay."
+   "zh": "先让客户能安全地生产：换料、挑选或装备件，别绕过安全防护。零件有问题，就把可疑的全部扣住、停发。不承认责任，也不答应赔偿。",
+   "en": "Get them running safely again: swap or sort the parts, or fit a spare. Never bypass a guard. If the parts are the problem, hold every suspect one and stop shipping. Don’t accept liability or agree to pay."
   },
   "who": {
    "text": {
@@ -973,12 +973,12 @@
    "en": "Output is below target"
   },
   "first": {
-   "zh": "把差的产量换成每件要省几秒，再拆到瓶颈、等料、小停机。",
-   "en": "Turn the gap into seconds per part, then split it: the bottleneck, loading, and minor stops."
+   "zh": "把差的产量换成每件要省几秒，再拆开：瓶颈、等料、小停机。",
+   "en": "Turn the gap into seconds per part, then split it: the bottleneck, waiting for material, and minor stops."
   },
   "then": {
-   "zh": "当天告诉客户差多少、为什么、怎么追。再说好最晚哪天，追不上就通知对方准备后手。",
-   "en": "Tell the customer the same day: the gap, the causes, and your plan to catch up. Agree on the latest day you’ll warn them to start their backup."
+   "zh": "手册案例里的做法：当天就告诉客户差多少、为什么、怎么追，再说好最晚哪天报信，追不上，客户还来得及准备后手。",
+   "en": "What worked in our example: tell the customer the same day what the gap is, why, and how you’ll close it. Set a latest day to warn them, so they still have time for a backup."
   },
   "who": null,
   "tool": null,
@@ -1001,8 +1001,8 @@
    "en": "Photograph the nameplate on every machine you want to move; don’t trust the year in the asset list."
   },
   "then": {
-   "zh": "把照片和五个问题发给当地报关代理，拿到书面答复，再定哪台搬、哪台重做。",
-   "en": "Send the photos and the five questions to a local customs broker. Get the answers in writing before you decide what to move and what to build again."
+   "zh": "照片发给进口国的报关代理，书面问五件事：按整线还是单台进，机龄超不超，要不要检验，永久还是暂时进口，谁是进口方。拿到答复再定搬哪台。",
+   "en": "Send the photos to a customs broker in the destination country. Ask in writing: one line or separate machines, age limits, inspection, permanent or temporary import, and who the importer is. Decide what to move after they answer."
   },
   "who": null,
   "tool": {
@@ -1019,7 +1019,7 @@
   "page": "hardware/how-to/line-transfer.md",
   "ask": {
    "zh": "产线要搬到别的工厂",
-   "en": "We’re moving a line to another factory"
+   "en": "We’re moving a line to a new factory"
   },
   "first": {
    "zh": "逐台列清单，每项标上整机搬、重新做，还是当地采购。",
@@ -1054,15 +1054,15 @@
   "page": "hardware/cases/yield-stuck-at-92.md",
   "ask": {
    "zh": "良率卡住了，调参数没用",
-   "en": "Yield is stuck, and tuning doesn’t help"
+   "en": "Yield won’t move, whatever we tune"
   },
   "first": {
    "zh": "停下别再调，把不良按工站、类型、班次、物料批次拆开。",
    "en": "Stop tuning, and break the rejects down by station, defect type, shift, and material batch."
   },
   "then": {
-   "zh": "再请人工复判，把误判和真不良分开算。良率不收敛，先怀疑数据，再怀疑设备。",
-   "en": "Then have people recheck the rejects, and count false rejects and real defects separately. Doubt the data first, then the equipment."
+   "zh": "机器判的不良，请人工复判，误判和真不良分开算。手册的案例里，最多的那类不良有七成是误判。先怀疑数据，再怀疑设备。",
+   "en": "If a machine rejects the parts, have people recheck them, and count false rejects and real defects separately. In our example, 70% of the top reject type was good. Doubt the data first, then the equipment."
   },
   "who": null,
   "tool": null,
@@ -1078,7 +1078,7 @@
   "page": "hardware/how-to/cost-down.md",
   "ask": {
    "zh": "项目超支，成本要降下来",
-   "en": "We’re over budget"
+   "en": "We’re over budget and must cut costs"
   },
   "first": {
    "zh": "拿报价时的成本表当基线，重算做完总共要花多少。",
@@ -1140,8 +1140,8 @@
    "en": "I’m moving to AI server projects"
   },
   "first": {
-   "zh": "先和客户对清：做到哪一级，交付什么，测到哪一步。",
-   "en": "Agree with the customer on the level (L6, L10, L11), what’s delivered, and how far it’s tested."
+   "zh": "先跟客户对清：L6、L10 还是 L11，交什么，测到哪步。",
+   "en": "Agree with the customer on the level (L6, L10, or L11), the deliverables, and the test scope."
   },
   "then": {
    "zh": "再问下一代是哪款，测试线的电和冷却按下一代算。报数字之前，按当期的厂商规格再核一遍。",
@@ -1159,12 +1159,12 @@
    "en": "I need an FMEA or a control plan"
   },
   "first": {
-   "zh": "先看总表，找到能回答你手上这个问题的工具。",
-   "en": "Start with the overview table and find the tool that answers your question."
+   "zh": "先做 PFMEA，找出每道工序哪里会出错，控制计划照着它写。",
+   "en": "Start with the PFMEA: find what could go wrong at each step, then write the control plan."
   },
   "then": {
-   "zh": "只查判定线，看那一节的表就够。PFMEA、控制计划、SOP 改了一个，另外两个也查一遍。",
-   "en": "If you only need the acceptance limits, the table in that section is enough. If you change the PFMEA, the control plan, or the SOP, check the other two."
+   "zh": "给每条打严重度、发生度、探测度三个分，分数要有证据，安全项尤其要。PFMEA、控制计划、SOP 改了一个，另外两个也查一遍。",
+   "en": "Score each one for severity, occurrence, and detection, and back the scores with evidence, above all on safety. If you change the PFMEA, the control plan, or the SOP, check the other two."
   },
   "who": null,
   "tool": {
@@ -1253,7 +1253,7 @@
   "page": "hardware/how-to/business-pm.md",
   "ask": {
    "zh": "客户提了件事，不知找谁",
-   "en": "The customer wants something; who do I ask?"
+   "en": "Who handles this customer request?"
   },
   "first": {
    "zh": "先复述一遍，再问三件事：要什么、哪天要、为什么。",
@@ -1288,11 +1288,11 @@
   },
   "first": {
    "zh": "先请客户书面确认：交哪个等级，用哪批件证明，指标多少。",
-   "en": "Get the customer to confirm in writing: the submission level, how many units, and the Ppk they need."
+   "en": "Get the customer to confirm in writing: the submission level, which build is the proof, and the targets."
   },
   "then": {
-   "zh": "再列一张清单，一行一份资料，写上谁做、谁审、哪天截止。你只汇总，数据不自己算、不自己改。",
-   "en": "Then list all 18 elements with their document, version, and status. Say openly which items aren’t finished when you submit."
+   "zh": "再把客户要的资料列成清单，一行一份，写上谁做、哪一版、到哪一步。没做完的，提交时直说。你只汇总，数据不自己算、不自己改。",
+   "en": "Then list every document the customer wants, one per line, with its owner, version, and status. Say openly what isn’t finished when you submit. You collect the data; you don’t calculate it or change it."
   },
   "who": {
    "text": {
@@ -1317,7 +1317,7 @@
   "page": "english/buyoff-meeting.md",
   "ask": {
    "zh": "验收没过，客户不肯签",
-   "en": "The customer won’t sign the acceptance"
+   "en": "The customer won’t sign off"
   },
   "first": {
    "zh": "一项一项过：目标多少、实测多少、过没过。",
@@ -1357,7 +1357,7 @@
   "page": "hardware/how-to/forecast-to-payment.md",
   "ask": {
    "zh": "手上的订单卡在哪，说不清",
-   "en": "I can’t tell where my orders are stuck"
+   "en": "Where are my orders stuck?"
   },
   "first": {
    "zh": "列出没做完的订单，写上到哪一步、在谁手上、下一个日期。",
@@ -1429,7 +1429,7 @@
   "page": "hardware/how-to/grey-areas.md",
   "ask": {
    "zh": "有人送礼，或催我跳过一步",
-   "en": "A gift or a shortcut feels wrong"
+   "en": "A gift, or pressure to skip a step"
   },
   "first": {
    "zh": "先不答应、不签字、不收、不付，说要先看公司的规定。",
@@ -1466,7 +1466,7 @@
   "page": "hardware/how-to/overseas-site-delivery.md",
   "ask": {
    "zh": "要派人去海外现场",
-   "en": "We’re sending people to an overseas site"
+   "en": "We’re sending a team overseas"
   },
   "first": {
    "zh": "出发前确认五样：人、证件、货、现场条件、后方支持。",
@@ -1491,7 +1491,7 @@
   "page": "hardware/how-to/plan-production.md",
   "ask": {
    "zh": "客户加量，产线做得完吗",
-   "en": "Can the line build this many in time?"
+   "en": "Can the line make this many in time?"
   },
   "first": {
    "zh": "把数量换成要的小时，再和每周能做的小时比。",
@@ -1503,8 +1503,8 @@
   },
   "who": {
    "text": {
-    "zh": "排产表：计划定。多花的钱：领导定",
-    "en": "The schedule: planning. The extra cost: management"
+    "zh": "排产表：计划定。加班合不合法：人事确认。多花的钱：领导定",
+    "en": "The schedule: planning. Whether overtime is legal: HR. The extra cost: management"
    },
    "page": "hardware/how-to/plan-production.md",
    "part": {
@@ -1525,7 +1525,7 @@
   "page": "hardware/how-to/plan-spare-parts.md",
   "ask": {
    "zh": "备件不知道该备多少",
-   "en": "How many spare parts should we stock?"
+   "en": "How many spare parts do we need?"
   },
   "first": {
    "zh": "从物料清单逐项问两句：坏了会怎样，一天内拿不拿得到。",
@@ -1581,11 +1581,11 @@
   "page": "hardware/how-to/price-review.md",
   "ask": {
    "zh": "料价涨了，客户还付旧价",
-   "en": "Material costs rose, but our price didn’t"
+   "en": "Material is up, but our price isn’t"
   },
   "first": {
    "zh": "请采购要一份书面的：涨多少、哪天起、按下单还是到货算。",
-   "en": "Have purchasing get it in writing: how much, from which day, and by order or arrival."
+   "en": "Have purchasing get it in writing: how much, from which day, and by order date or arrival date."
   },
   "then": {
    "zh": "再算旧料哪天用完、客户的新价哪天起。新价晚了，中间要垫多少钱，算出来早点说。",
@@ -1860,15 +1860,15 @@
   "page": "hardware/reference/materials-and-changes.md",
   "ask": {
    "zh": "来料不合格，或者要换料",
-   "en": "Incoming parts failed, or we need a substitute"
+   "en": "Bad incoming parts, or a substitute"
   },
   "first": {
    "zh": "整批隔离，已经上线的也找出来，再开物料评审会（MRB）。",
    "en": "Put the whole lot on hold, find what’s already on the line, and call the review board (MRB)."
   },
   "then": {
-   "zh": "不要再抽一次，抽到合格就放行。要换料，先逐项比对规格书，同时报给客户，拿到书面批准再上线。",
-   "en": "Don’t sample again until it passes. For a substitute, compare the datasheets item by item, tell the customer at the same time, and get written approval before you use it."
+   "zh": "别反复抽样、抽到合格为止。要换料，先逐项比对规格书，同时告诉客户，拿到书面批准再上线。",
+   "en": "Don’t keep sampling until the lot passes. For a substitute, compare the datasheets item by item, tell the customer at the same time, and get written approval before you use it."
   },
   "who": {
    "text": {
@@ -1937,7 +1937,7 @@
   "page": "hardware/reference/smt-inspection.md",
   "ask": {
    "zh": "不良该在哪一站查出来",
-   "en": "Which station should catch this defect?"
+   "en": "Where should this defect be caught?"
   },
   "first": {
    "zh": "查表：每一站能查到什么、查不到什么，找出该拦住它的那站。",
@@ -1956,7 +1956,7 @@
   "page": "hardware/reference/standards.md",
   "ask": {
    "zh": "该按哪个标准、哪一版",
-   "en": "Which standard applies, and which edition?"
+   "en": "Which standard, and which edition?"
   },
   "first": {
    "zh": "看合同写的是哪一版，再看现行的是哪一版。",
