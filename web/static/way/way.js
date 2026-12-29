@@ -40,12 +40,12 @@ export function open(table, lang) {
     const top = Math.max(...score), e = score.map((x) => Math.exp((x - top) * table.sharp)), sum = e.reduce((a, b) => a + b, 0);
     return { known: count.size, other: e[topics - 1] / sum, list: e.map((x, t) => ({ t, p: x / sum })).slice(0, -1).sort((a, b) => b.p - a.p) };
   }
-  /** 有把握就给一件事；没把握就反问，最多五件；一个字都不认得、或者更像手册没有的事，就直说 */
+  /** 有把握就给一件事；没把握就反问，两到五件，差得远的不列；一个字都不认得、或者更像手册没有的事，就直说 */
   function find(text) {
     const { known, other, list } = rank(text);
     if (!known || other > 2 * list[0].p) return { kind: "lost", topics: [] };
     if (list[0].p >= table.sure) return { kind: "page", topics: [list[0].t] };
-    return { kind: "ask", topics: list.slice(0, 5).map((x) => x.t) };
+    return { kind: "ask", topics: list.slice(0, 5).filter((x, i) => i < 2 || x.p > list[0].p / 100).map((x) => x.t) };
   }
   return { rank, find };
 }

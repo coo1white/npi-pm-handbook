@@ -664,8 +664,8 @@
   "id": 21,
   "page": "english/business-complaint.md",
   "ask": {
-   "zh": "客户要我们赔坏件的钱",
-   "en": "They want us to pay for bad parts"
+   "zh": "坏件、返工的钱谁出",
+   "en": "Who pays for bad parts or rework?"
   },
   "first": {
    "zh": "先问三样：哪一批、几件不良、现在停没停线。",
@@ -1316,8 +1316,8 @@
   "id": 42,
   "page": "english/buyoff-meeting.md",
   "ask": {
-   "zh": "验收没过，客户不肯签",
-   "en": "The customer won’t sign off"
+   "zh": "快验收了，或客户不肯签",
+   "en": "FAT is coming, or they won’t sign"
   },
   "first": {
    "zh": "一项一项过：目标多少、实测多少、过没过。",
