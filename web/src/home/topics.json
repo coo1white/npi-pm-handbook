@@ -776,8 +776,8 @@
    "en": "For the first minute or two, only listen and take notes, and let them finish."
   },
   "then": {
-   "zh": "先复述对方受的影响，再道歉，最后讲今天、24 小时内、每天各做什么。一提到赔偿，电话里不再多认，先问法务。",
-   "en": "Repeat the impact, then apologize, then give the plan: today, within 24 hours, and every day. If they mention compensation, admit nothing more on the phone; ask your legal team first."
+   "zh": "先复述对方受的影响，再道歉，最后讲今天、24 小时内、每天各做什么。一提到赔偿，电话里先不谈，先问法务。",
+   "en": "Repeat the impact, then apologize, then give the plan: today, within 24 hours, and every day. If they mention compensation, don’t discuss it on the phone; say you’ll check with legal first."
   },
   "who": null,
   "tool": {
@@ -1053,12 +1053,12 @@
   "id": 33,
   "page": "hardware/cases/yield-stuck-at-92.md",
   "ask": {
-   "zh": "良率卡住了，调参数没用",
-   "en": "Yield won’t move, whatever we tune"
+   "zh": "良率掉了，或一直上不去",
+   "en": "Yield dropped, or won’t go up"
   },
   "first": {
-   "zh": "停下别再调，把不良按工站、类型、班次、物料批次拆开。",
-   "en": "Stop tuning, and break the rejects down by station, defect type, shift, and material batch."
+   "zh": "先别调参数，把不良按工站、类型、班次、物料批次拆开。",
+   "en": "Don’t tune anything yet. Break the rejects down by station, defect type, shift, and material batch."
   },
   "then": {
    "zh": "机器判的不良，请人工复判，误判和真不良分开算。手册的案例里，最多的那类不良有七成是误判。先怀疑数据，再怀疑设备。",
@@ -1324,8 +1324,8 @@
    "en": "Go through every item: target, measured, pass or fail."
   },
   "then": {
-   "zh": "对结果有争议，就打开说好的测试方法。只有一项没过，就请客户带一条遗留项先签。",
-   "en": "If they dispute a result, open the test method you agreed on. If one item failed, ask them to sign with one open item."
+   "zh": "对结果有争议，就打开说好的测试方法。只有一项没过，又不是安全或法规问题，就请客户带一条遗留项先签。",
+   "en": "If they dispute a result, open the test method you agreed on. If one item failed, and it isn’t safety or legal, ask them to sign with one open item."
   },
   "who": {
    "text": {
@@ -1399,7 +1399,7 @@
    "en": "Check your own side: is it past due, and did the right person get a correct invoice?"
   },
   "then": {
-   "zh": "再找对不上的那张单子：订单、收货单，还是发票。没人回，就一封比一封硬地催。",
+   "zh": "再找对不上的那张单子：订单、收货单，还是发票。没人回，就按约定再催，语气一次比一次正式。",
    "en": "Then find what doesn’t match: order, receipt, or invoice. No answer? Follow up, firmer each time."
   },
   "who": {

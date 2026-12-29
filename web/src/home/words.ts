@@ -7,8 +7,8 @@ const en = {
     wait: 'Looking it up…', done: 'Here is an answer.', heard: 'You said: ', see: 'See every step', later: 'The full page on this is still being revised.', again: 'Ask about something else', who: 'Who decides', tool: 'Tool', words: 'Words to use', number: 'number', open: 'Open the handbook',
     ask: 'Which of these is it?', none: 'None of these',
     lost: ['The handbook has no page on this yet.', 'Try other words, or open the whole handbook.'], hide: ['The handbook won’t help with this.', 'It doesn’t explain how to hide something or change a record. Stop, write down the facts, and report it.'], off: ['Couldn’t connect. Open the handbook for now.', 'Or try again in a moment.'],
-    // 有人出事（danger.ts 认出来的）：不下载也看得到。号码和网址由 cut.js 做成链接；988、12356、findahelpline.com 查过官方来源，改之前再查一遍
-    hurt: ['Get people safe first. Call your emergency number now.', 'Then tell the person responsible for safety. The report and the schedule can wait.'], safety: 'What to do on the line',
+    // 有人出事（danger.ts 认出来的）：不下载也看得到。号码和网址由 cut.js 做成链接；911、988、12356、findahelpline.com 查过官方来源，改之前再查一遍
+    hurt: ['Get people safe first. Call your emergency number now.', 'In the US, call 911. Then tell the person responsible for safety. The report and the schedule can wait.'], safety: 'What to do on the line',
     self: ['I’m really glad you typed that. Please talk to someone now.', 'In the US, call or text 988, any time. Elsewhere, findahelpline.com lists free lines by country. If you may be in danger right now, call your emergency number, or stay with someone you trust. If it’s a colleague, stay with them and call together.'] },
   heads: '',
 };
@@ -19,7 +19,7 @@ const zh: typeof en = {
     wait: '正在翻手册……', done: '答案出来了。', heard: '你说：', see: '看每一步', later: '讲这件事的那一页还在修订。', again: '换一件事', who: '谁拍板', tool: '用什么', words: '英文怎么说', number: '这个降幅', open: '打开整本手册',
     ask: '你说的是哪一件？', none: '都不是',
     lost: ['手册里还没有这一页。', '换个说法再试，或者打开整本手册。'], hide: ['这件事手册不教。', '怎么瞒、怎么改记录，手册都不写。先停下来，记下事实，报上去。'], off: ['没连上，先打开整本手册。', '网络好了，再试一次。'],
-    hurt: ['先救人，马上打急救或火警电话。', '中国大陆：急救 120，火警 119。然后通知负责安全的人，报告和进度都可以等。'], safety: '产线上接着怎么做',
+    hurt: ['先让人离开危险，马上打急救或火警电话。', '中国大陆：急救 120，火警 119。有人触电，先断电再碰人；有气体，别冲进去，也别碰开关。然后通知负责安全的人，报告和进度都可以等。'], safety: '产线上接着怎么做',
     self: ['谢谢你把这句话打出来。现在就找个人说说话。', '中国大陆可以打 12356，全国统一的心理援助热线。别的地方在 findahelpline.com 按国家找免费热线。如果现在有危险，先打急救电话，或者去一个你信得过的人身边。如果是同事，陪着他，一起打。'] },
   heads: '',
 };

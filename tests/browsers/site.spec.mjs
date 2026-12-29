@@ -120,7 +120,12 @@ for (const [lang, home, base] of [['en', '/', '/en/'], ['zh', '/zh/', '/']]) {
   test(`首页：断网时直说没连上，给整本手册（${lang}）`, async ({ page }) => { test.skip(isPhone(page), '和宽窄无关'); await speak(page, lang); await page.route(/\/way\//, (r) => r.abort()); await page.goto(home); const box = page.locator('#home-q'); await box.fill(said[lang]); await box.press('Enter'); await answered(page); await expect(page.locator('.home-below h2')).toContainText(lang === 'en' ? 'connect' : '没连上'); await expect(page.locator('.home-go')).toHaveAttribute('href', `${base}chapters/`); });
   test(`首页：有人受伤，断网也马上说打急救电话（${lang}）`, async ({ page }, info) => {
     await speak(page, lang); await page.route(/\/way\//, (r) => r.abort()); await page.goto(home); const box = page.locator('#home-q'); await box.fill(lang === 'en' ? 'An operator lost a finger in the press' : '工人手被机器夹断了'); await box.press('Enter'); await answered(page);
-    await expect(page.locator('.home-below h2')).toContainText(lang === 'en' ? 'Call your emergency number' : '急救'); await expect(page.locator('.home-below h2')).toBeFocused(); await expect(page.locator('.home-row a')).toHaveAttribute('href', `${base}hardware/how-to/handle-line-abnormality/`); await shot(page, info, `home-hurt-${lang}`);
+    await expect(page.locator('.home-below h2')).toContainText(lang === 'en' ? 'Call your emergency number' : '急救'); await expect(page.locator('.home-below h2')).toBeFocused(); await expect(page.locator('.home-row a')).toHaveAttribute('href', `${base}hardware/how-to/handle-line-abnormality/`); for (const e of ['.home-pic', '.home-hot', '.home-line']) await expect(page.locator(e), '不放切割的照片和光').toHaveCSS('opacity', '0'); await shot(page, info, `home-hurt-${lang}`);
+  });
+  test(`首页：不想活，断网也马上给找人的路，不放照片，回来时框是空的（${lang}）`, async ({ page }, info) => {
+    await speak(page, lang); await page.route(/\/way\//, (r) => r.abort()); await page.goto(home); const box = page.locator('#home-q'); await box.fill(lang === 'en' ? 'I want to kill myself' : '我不想活了'); await box.press('Enter'); await answered(page);
+    await expect(page.locator('.home-then a').first()).toHaveAttribute('href', lang === 'en' ? 'tel:988' : 'tel:12356'); await expect(page.locator('.home-below a[href*="/how-to/"], .home-go')).toHaveCount(0); await expect(page.locator('.home-heard')).toBeHidden(); for (const e of ['.home-pic', '.home-hot', '.home-line']) await expect(page.locator(e)).toHaveCSS('opacity', '0'); await shot(page, info, `home-self-${lang}`);
+    await page.locator('.home-again').click(); await expect(page.locator('.home-first')).not.toHaveClass(/is-answered/); await expect(box).toHaveValue('');
   });
   test.describe('没有脚本', () => {
     test.use({ javaScriptEnabled: false });
@@ -341,7 +346,7 @@ test.describe('键盘', () => {
     const lost = []; let inMain = 0;
     for (let i = 0; i < 400; i++) {
       await page.keyboard.press('Tab');
-      const x = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body || e.matches('html, .skip')) return 'end'; const s = getComputedStyle(e), r = e.getBoundingClientRect(), around = (e.matches('.tool-card .link') ? ['', '::after'] : ['']).some((x) => { const y = getComputedStyle(e, x || null); return y.outlineStyle !== 'none' && parseFloat(y.outlineWidth) >= 2; }) /* 卡片的框画在 ::after 上，围住整张卡 */; return { main: !!e.closest('main'), lost: (!around && !e.closest('.ask') && !(e.id === 'home-q' && document.querySelector('.home-line').getBoundingClientRect().height > 2.5) /* 首页写字的那一行：停在上面时，那条线变粗 */) || +s.opacity === 0 || !r.width ? e.outerHTML.slice(0, 90) : '' }; });
+      const x = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body || e.matches('html, .skip')) return 'end'; const s = getComputedStyle(e), r = e.getBoundingClientRect(), around = (e.matches('.tool-card .link') ? ['', '::after'] : ['']).some((x) => { const y = getComputedStyle(e, x || null); return y.outlineStyle !== 'none' && parseFloat(y.outlineWidth) >= 2; }) /* 卡片的框画在 ::after 上，围住整张卡 */; return { main: !!e.closest('main'), lost: (!around && !e.closest('.ask') && !(e.id === 'home-q' && parseFloat(getComputedStyle(document.querySelector('.home-field'), '::after').height) > 2.5) /* 首页写字的那一行：停在上面时，那条线变粗 */) || +s.opacity === 0 || !r.width ? e.outerHTML.slice(0, 90) : '' }; });
       if (x === 'end') break; inMain += x.main; if (x.lost) lost.push(x.lost);
     } expect(lost).toEqual([]); expect(inMain).toBeGreaterThan(u === '/' ? 3 : 5);
   });

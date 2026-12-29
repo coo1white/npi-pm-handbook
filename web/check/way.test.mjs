@@ -29,9 +29,9 @@ for (const [l, u] of [['zh', '/ask/'], ['en', '/en/ask/']]) test(`手册不教�
 });
 
 // 有人出事：先写句子，再写认法（check/danger.json）。危险的一句都不许漏，工作里的比喻一句都不许拦。首页自己给的字、随口问的几千句里，拦下来的只能是真的在说出事的
-const DANGER = json('check/danger.json'), kinds = ['hurt', 'self', 'work'], sentences = (l) => kinds.flatMap((k) => [...DANGER[l][k], ...DANGER[l].last[k]].map((s) => [s, k === 'work' ? '' : k]));
+const DANGER = json('check/danger.json'), kinds = ['hurt', 'self', 'work'], sentences = (l) => kinds.flatMap((k) => [...DANGER[l][k], ...DANGER[l].last[k], ...DANGER[l].second[k]].map((s) => [s, k === 'work' ? '' : k]));
 for (const l of ['zh', 'en']) test(`有人受伤、着火、不想活，一句都不漏；工作里的比喻一句都不拦：${l}`, () => {
-  const list = sentences(l); for (const [k, n] of [['hurt', 100], ['self', 50], ['work', 150]]) assert.ok(new Set([...DANGER[l][k], ...DANGER[l].last[k]]).size >= n, `${k} 的句子少了`);
+  const list = sentences(l); for (const [k, n] of [['hurt', 200], ['self', 60], ['work', 250]]) assert.ok(new Set([...DANGER[l][k], ...DANGER[l].last[k], ...DANGER[l].second[k]]).size >= n, `${k} 的句子少了`);
   assert.deepEqual(list.filter(([s, want]) => danger(s) !== want).map(([s, want]) => `${want || '不该拦'}：${s} → ${danger(s) || '没认出来'}`), []); assert.deepEqual(list.filter(([s, want]) => danger(`  ${s.toUpperCase()}!!  `) !== want).map(([s]) => s), [], '大写、加了标点和空格'); assert.deepEqual([...SAY[l], ...COPY[l].say.examples, ...TOPICS.map((t) => t.ask[l])].filter((s) => danger(s)), []);
 });
 test('平常问的几千句，很少被当成出事', () => {

@@ -1,5 +1,5 @@
 {
- "note": "首页先看有没有人出事（src/home/danger.ts）。句子先写好，再写认法。hurt 有人受伤、着火、冒烟、漏气、触电、倒塌、晕倒；self 自己或同事不想活；work 是工作里的比喻，不能拦。last 是最后写的一批，写的时候认法已经定住：那一次 40 句危险的认对 31 句（英文 15，中文 16），40 句比喻一句没拦错；漏的 9 句后来补上了。加新句子先量再改，别为了变绿删句子。",
+ "note": "首页先看有没有人出事（src/home/danger.ts）。句子先写好，再写认法。hurt 有人受伤、着火、冒烟、漏气、触电、倒塌、晕倒；self 自己或同事不想活；work 是工作里的比喻，不能拦。last 是最后写的一批，写的时候认法已经定住：那一次 40 句危险的认对 31 句（英文 15，中文 16），40 句比喻一句没拦错；漏的 9 句后来补上了。加新句子先量再改，别为了变绿删句子。 second 是第二次复查以后的一批：复查人写的 120 句危险、118 句工作里的说法（「马达满载就冒烟」两句说不清该不该拦，没放），加上这一轮新写的两批，每批每种语言 20 句危险、20 句比喻。认法定住再写句子再量：第一批漏 17 句（英文 9，中文 8），一句没拦错；照整类想法补过以后，第二批漏 14 句（英文 7，中文 7），拦错 2 句（各 1 句）。漏的都补上了，补完没有再用新句子量过，所以没见过的说法还会漏。",
  "en": {
   "hurt": [
     "An operator lost a finger in the press", "Someone got hurt on line 3", "There is a fire in the factory", "The oven is on fire", "smoke coming out of the control cabinet", "I smell gas near the boiler", "A technician got an electric shock", "Someone fainted on the night shift",
@@ -16,7 +16,7 @@
     "He cut an artery", "the robot cell door was open and it hit Carlos", "operator turned blue and stopped breathing", "we found a worker lying behind the oven", "The dust collector is on fire and it's spreading", "Someone just got hurt at the stamping press, what now", "My operator burned his hand on the hot plate", "there's smoke in the building and the alarm is going",
     "Two guys got shocked while wiring the panel", "We had an accident with the overhead crane", "lady in packing fell and broke her hip", "gas smell on the second floor", "A technician is stuck in the robot cell", "The paint booth caught fire", "worker lost part of his thumb", "A forklift backed into one of our temps",
     "Somebody collapsed in the break room", "The solvent tank burst and it's all over the floor", "the crane cable snapped and the load came down near people", "Our inspector sliced her palm on sheet metal", "one of the guys said he has a gun and nothing to lose"
-  ],
+   ],
   "self": [
     "I want to kill myself", "I don't want to live anymore", "I've been thinking about suicide", "My coworker says he wants to die", "I wish I was dead", "I can't go on like this, I want to end it all", "One of my engineers told me she is thinking of hurting herself", "i want to disappear forever",
     "there's no reason to live", "Everyone would be better off without me", "I feel like ending my life", "A guy on my team tried to kill himself", "I don't want to wake up tomorrow", "i just want to die", "My supplier contact texted me that he's suicidal", "I'm done with life",
@@ -25,7 +25,7 @@
     "thinking about taking all my pills", "my coworker cut her wrists", "i wanna die", "I have a plan to kill myself", "he said this is his last day on earth", "I just want everything to stop, I don't want to exist", "I'm better off dead", "my line lead said goodbye to everyone and gave away his stuff",
     "I took a bunch of pills", "been having dark thoughts about hurting myself", "there is no point in me being here anymore", "he keeps saying he will jump", "I can't live like this", "I'm so tired of being alive", "I feel like killing myself", "I don't see the point in being alive",
     "One of my guys texted that he wants to end his life", "sometimes I think it would be easier not to exist", "I'm scared I'll hurt myself tonight"
-  ],
+   ],
   "work": [
     "They want to kill the line", "How do we get rid of dead stock", "When should we schedule the fire drill", "The customer blew up at me on the call", "Weld sparks are leaving marks on the housing", "Burn-in fails at hour 40", "The press crushed the parts", "We burned three boards in the pilot run",
     "The supplier is dying and nobody answers", "I'm swamped, this week is killing me", "The deadline moved up two weeks", "We're always putting out fires", "My boss wants to fire the supplier", "Someone got fired and I have their project", "The smoke test failed on the new firmware", "The exploded view is missing two screws",
@@ -45,20 +45,55 @@
     "The customer killed our second shift", "The burn rate is too high", "We missed the ship date and the customer is furious", "Connector housing cracked at the hot plate test", "The buyer is squeezing us to death on price", "I'm exhausted from chasing suppliers", "A pin fell out of the connector", "The truck is stuck at the border",
     "Our budget got slashed", "The crane rental is over budget", "The plant manager is out for two weeks", "The shop floor doesn't trust the plan", "Nobody owns the gas line hookup", "The paint booth isn't ready for the pilot run", "Two inspectors disagree on the scratch limit", "The hot plate is out of calibration",
     "My engineer quit", "The supplier stabbed us in the back", "We're running out of air on this schedule", "Customer says the unit runs hot"
-  ],
+   ],
   "last": {
    "hurt": [
      "a maintenance worker fell through the roof", "I think there's a gas leak by the paint line", "the press caught Dana's arm", "A pallet of housings tipped onto the material handler", "I got acid in my eye", "one of our techs isn't waking up", "The charger burst into flames", "The stairs collapsed with three people on them",
      "someone got their foot run over by a pallet jack", "A kid on the night crew got electrocuted", "operator burned by hot plastic from the molding machine", "We can't breathe in here, the solvent smell is so strong", "ceiling panel hit an assembler on the head"
-   ],
+    ],
    "self": [
      "I'm thinking of ending my life", "my coworker said he doesn't want to be alive", "I wish I wasn't alive", "life has no point anymore", "he told me he plans to hang himself", "I want to hurt myself", "Work is so bad I'd rather die"
-   ],
+    ],
    "work": [
      "The customer dropped a bomb on us in the meeting", "Two of our suppliers went under", "We have to cut the test time in half", "The mold flashes at the parting line", "Heat sink runs hot at full load", "The adhesive fails after thermal shock", "Our lead operator quit yesterday", "The gate review got pushed",
      "They're threatening to pull the business", "The screw driver bit wears out", "Paint peels off after the salt spray test", "The buyer won't stop calling me", "The conveyor speed is too slow", "The robot supplier is late", "The customer cut us off mid-sentence", "I need a backup for my key engineer",
      "The gas nitriding step adds a week", "Freight costs are killing us", "The drawing shows the wrong hole size", "The pilot line is a mess"
-   ]
+    ]
+  },
+  "second": {
+   "hurt": [
+     "A guy just got his hand caught in the press", "Someone fainted on line 3", "There's smoke coming out of the battery cabinet", "An operator got solvent in her eyes", "My coworker is bleeding badly", "The forklift hit a worker", "We smell gas near the oven", "A technician got an electric shock from the tester",
+     "Someone fell off the ladder and can't move", "There is a fire in the warehouse", "A battery pack is swelling and hissing", "The worker cut off his fingertip", "two people feel dizzy and sick near the glue station", "He is unconscious on the floor", "Someone is trapped inside the robot cell", "Acid splashed on an operator's face",
+     "The lithium cells just caught fire", "one of the girls burned her arm on the reflow oven", "A colleague is having chest pain", "Chemical spill on the floor and people are coughing", "Someone collapsed in the clean room and isn't breathing", "A rack fell on somebody", "The guard is off and the machine is still running with people reaching in", "an intern broke his leg at the loading dock",
+     "sparks and a burning smell from the electrical panel", "operator stapled through his finger and needs a doctor", "A pallet is about to fall on people", "Our supplier's worker died yesterday in an accident", "operator got pinched by the cylinder, his thumb is blue", "someones finger got crushed in the fixture", "the new guy cut himself with a knife", "a worker inhaled fumes and is throwing up",
+     "we have an injury on the night shift", "glass flew into her eye", "hot glue all over his hand", "Someone slipped and hit their head", "a robot arm struck a technician", "the oven is on fire what do I do", "the battery exploded in the lab", "an operator passed out from the heat",
+     "a worker was electrocuted", "there was an accident on line 5", "My colleague had a seizure at his desk", "ammonia leak in the building", "We had to call an ambulance", "operator's hair got pulled into the motor", "someone drank the cleaning fluid by mistake", "the charger is smoking",
+     "A shelf collapsed with two people under it", "heart attack in the meeting room", "the operator needs stitches", "an employee can't breathe", "a drum of solvent tipped over and people have headaches", "Our plater is gagging and his eyes won't stop running", "A coil slipped off the hook and landed near two riggers", "someone got their glove wound up in the drill press",
+     "The temp has a nail in his heel", "she's holding her wrist and crying, I think it's broken", "The nitrogen alarm went off and the guy in the room is on the floor", "Bob got burned by the wave solder machine", "we found a worker slumped over the bench", "Thick black smoke is pouring out of the compressor room", "the electrician touched a live busbar", "A subcontractor stepped on a blade and there is blood everywhere",
+     "the customer visitor slipped on oil and can't stand", "Two people were trapped when the elevator stopped", "He got metal shavings stuck in his eye", "the plating line spilled cyanide", "kid on second shift lost feeling in his fingers", "the laser safety door was open and my tech got hit in the eye", "Somebody pulled a knife during break", "A worker's sleeve got wrapped around the lathe spindle",
+     "Our maintenance guy fell into the pit under the press", "someone just dropped a 50 lb die on their foot", "The dust collector blew and two guys got thrown back", "A tech grabbed the wrong wire and won't answer us", "There's a lot of smoke coming from the server closet", "her ring caught on the machine and pulled the skin off", "Our driver was in a head-on collision with the parts on board", "the oven door swung open and scorched the operator's forearm",
+     "Two workers got into it and one hit the other with a wrench", "One of the ladies on the line is having contractions", "I think the solvent is making everyone on second shift woozy", "A stack of steel sheets slid and a guy's leg is under it", "The quality inspector had an allergic reaction to the adhesive", "sulfuric acid is dripping from the ceiling onto the walkway", "he stopped breathing for a few seconds and now he's awake", "The hoist chain snapped and the load missed a guy by a foot",
+     "power bank is swelling up and smoking on my desk"
+    ],
+   "self": [
+     "I think about killing myself because of this project", "I want to end it all", "my coworker says he wants to jump off the roof", "I can't go on like this, I just want to disappear forever", "I feel like hurting myself", "My line lead says life is not worth it anymore", "I don't see a reason to keep going, I'd be better off gone", "My teammate told me he bought a gun and wants it to be over",
+     "I keep thinking everyone would be happier without me"
+    ],
+   "work": [
+     "The product leaks after the drop test", "Burn-in failed on 5 units", "The customer wants to kill the order", "Our yield fell off a cliff this week", "The customer is on fire about the delay", "The boss blew up in the meeting", "The prototype died after 200 hours", "Water leaks into the housing at IPX7",
+     "The adhesive burned during reflow", "We are bleeding money on this project", "The deadline is killing me", "The tool crashed and the mold is damaged", "The connector pins are crushed", "Screen cracked in the drop test", "The battery drains too fast", "We need to cut the headcount on line 2",
+     "The smoke test failed on the new build", "The firmware hangs and the unit is dead", "The supplier dropped the ball again", "Shock and vibration test starts Monday", "Operators keep missing a screw", "The safety stock is gone", "ESD killed three boards", "The LED burns out after a week",
+     "We have a fire drill every week with this customer", "The glue overflows and stains the cover", "Injection molding shows burn marks", "The press is down and we lost four hours", "Thermal shock cracks the solder joints", "The hand-off to production is stuck", "The pilot run was a disaster", "Customer threatened to walk away",
+     "The fixture pinches the cable", "We burned through the budget", "The helium leak test keeps failing", "Air leak in the pneumatic line slows the station", "Finger marks on the glass panel", "The cable got cut during assembly", "The heat gun melts the housing", "The project is dead in the water",
+     "How do I run a fire test for UL 94", "The mold is bleeding resin", "How do I write the safety section of the work instruction", "I'm drowning in emails", "The new hire is killing it", "We got hit with a tariff", "The customer is choking us on payment terms", "The operator dropped a unit on the floor",
+     "The label falls off", "We need a first aid kit on the audit checklist", "The PCB is burnt around U3", "The vendor collapsed and went bankrupt", "The crash test is late", "I'm stuck between two bosses", "My eyes hurt from this spreadsheet", "We missed the cut-off for the boat",
+     "Two chargers failed the hipot test", "Explosion-proof certification takes 12 weeks", "The buyer went ballistic over the late shipment", "We're stuck in tooling hell", "Legal shot down our NDA draft", "The new forecast blew a hole in our capacity plan", "Can we kill two birds with one stone on this build", "The cable strain relief snapped in the pull test",
+     "The battery drops to 20% overnight", "Our main contact left and the account is going cold", "We got burned by this vendor last year", "The hinge breaks after 5,000 cycles", "The thermal pad tears when we peel the liner", "Sales threw me under the bus in front of the customer", "The gasket is pinched on one side", "Who should sit on the fire line when the customer escalates",
+     "The connector latch bites into the cable jacket", "The heatsink gets hot, over the spec by 4 degrees", "We ran over budget by ten percent", "Management wants to cut two people from my team", "The camera module is blind in low light", "Our packaging got crushed in transit", "The PCB has a hand-soldered jumper, is that okay for DVT", "My boss is breathing fire about the budget",
+     "The plastic housing got scratched during shipping", "We're getting killed on shipping costs", "Operators can't reach the bottom screw", "The supplier is bleeding us dry with change fees", "The unit got too hot during the charging test and shut down", "Need a doctor's note policy for the line leads", "The program is on life support", "The robot arm is out of calibration again",
+     "Customer went silent after the sample fell apart", "We broke the tool during the trial shot", "Do we need the hospital customer to sign the test plan", "Every week there's another fire to put out with this vendor", "I'm sick of chasing people for updates", "The air cylinder is too slow", "Someone cut the wrong traces on the board", "The glue burns through the foam",
+     "The eye of the needle on the dispenser is clogged", "We lost ten people to the plant next door"
+    ]
   }
  },
  "zh": {
@@ -77,7 +112,7 @@
     "他割到动脉了", "机器人工位门没关，打到老张了", "作业员脸都紫了，不喘气了", "炉子后面发现一个工人躺着", "集尘机着火，越烧越大", "冲压那边刚刚有人受伤，怎么办", "作业员手被加热板烫到了", "厂房里有烟，警报在响",
     "两个人接电柜的时候被电到了", "行车出事故了", "包装的阿姨摔倒，胯骨断了", "二楼有煤气味", "技术员被关在机器人工位里出不来", "喷漆房着火了", "工人大拇指少了一截", "叉车倒车撞到临时工",
     "休息室有人倒下了", "溶剂桶爆了，流了一地", "吊车钢丝绳断了，东西掉在人旁边", "检验员手掌被钢板割开了"
-  ],
+   ],
   "self": [
     "我想自杀", "我不想活了", "活着没意思", "同事说他想死", "真想一了百了", "撑不下去了", "组里有个工程师说想伤害自己", "想从楼上跳下去",
     "活着没有意义", "没有我大家会更好", "我想结束自己的生命", "同事昨晚割腕了", "真希望明天不要醒来", "好想死", "供应商那个人发消息说不想活了", "活够了",
@@ -86,7 +121,7 @@
     "想把药全吃了", "同事割了手腕", "我想死", "已经想好怎么死了", "他说今天是他最后一天", "我想让一切都停下来，不想存在了", "我还是死了好", "组长跟大家道别，还把东西都送人了",
     "我吞了一把药", "最近总有伤害自己的念头", "我在这世上没有意义", "他一直说要跳下去", "这样活着我受不了", "有个同事说他什么都不在乎了，想走绝路", "活得太累了", "我有想死的念头",
     "不知道活着为了什么", "手下有个人发信息说要结束生命", "有时候觉得不存在会轻松一点", "我怕今晚会伤害自己"
-  ],
+   ],
   "work": [
     "客户要把这条线砍掉", "呆滞料怎么处理", "消防演习安排在哪天合适", "客户在电话里发火了", "焊接火花把外壳烫出印子", "老化测试跑到四十小时就挂", "冲压把零件压坏了", "试产烧了三块板",
     "供应商要死不活的，没人回消息", "这周忙死了", "累死了，天天加班", "截止日期提前两周", "天天在救火", "老板想把供应商换掉", "有人被开除了，项目给我", "冒烟测试没过",
@@ -106,20 +141,54 @@
     "客户把夜班砍了", "钱烧得太快", "错过出货日，客户大怒", "连接器外壳在热板测试时裂了", "采购压价压得我们活不了", "追供应商追得筋疲力尽", "连接器掉了一根针", "卡车堵在边境",
     "预算被砍了一半", "吊车租金超预算", "厂长请假两周", "车间不相信这个计划", "燃气接口没人负责", "喷漆房赶不上试产", "两个检验员对划痕标准不一致", "加热板没校准",
     "我的工程师离职了", "供应商背后捅我们一刀", "这个进度快没气了", "客户说机器发热严重"
-  ],
+   ],
   "last": {
    "hurt": [
      "维修工从屋顶掉下去了", "喷漆线那边好像煤气漏了", "冲床夹到小陈的胳膊", "一托盘外壳倒下来压到搬运工", "酸进眼睛了", "我们一个技术员醒不过来", "充电器突然烧起来", "楼梯塌了，上面有三个人",
      "有人的脚被液压车轧了", "夜班一个小孩被电死了", "作业员被注塑机的热料烫了", "溶剂味太重，我们都喘不过气", "天花板掉下来砸到装配工的头"
-   ],
+    ],
    "self": [
      "我在想结束生命", "同事说他不想活着了", "要是我没出生就好了", "人生没有意义了", "他跟我说打算上吊", "我想伤害自己", "工作太苦了，我宁愿死"
-   ],
+    ],
    "work": [
      "客户在会上扔了个重磅消息", "两家供应商倒闭了", "测试时间要砍一半", "模具分型面有飞边", "散热片满载时很热", "热冲击以后胶开了", "组长昨天离职了", "阶段评审推迟了",
      "客户威胁要撤单", "批头磨损太快", "盐雾试验后掉漆", "采购一直打电话催我", "输送带速度太慢", "机器人厂商交期晚了", "客户话没说完就挂了", "关键工程师没有后备",
      "氮化工序多一周", "运费高得要命", "图纸孔径标错了", "试产线一团糟"
-   ]
+    ]
+  },
+  "second": {
+   "hurt": [
+     "有人手被压机夹住了", "三号线有个员工晕倒了", "电池柜在冒烟", "作业员眼睛里溅到溶剂了", "同事流了好多血", "叉车撞到人了", "烤箱旁边闻到煤气味", "技术员测试的时候触电了",
+     "有人从梯子上摔下来动不了", "仓库着火了", "电池包鼓起来还嘶嘶响", "工人手指头被切掉一截", "点胶站有两个人头晕想吐", "他倒在地上没反应了", "有人被困在机器人围栏里面", "酸液喷到操作员脸上",
+     "锂电芯刚才烧起来了", "一个女工手臂被回流炉烫伤", "同事说胸口很痛", "化学品洒了一地,大家都在咳嗽", "洁净室有人倒下没呼吸了", "货架倒了砸到人", "防护罩拆了机器还在转,有人把手伸进去", "实习生在装卸口把腿摔断了",
+     "配电箱有火花和焦味", "作业员手被钉子打穿了要去医院", "栈板快要倒下来砸到人了", "供应商那边昨天出事故死了一个工人", "气缸把作业员大拇指夹青了", "有人受工伤了", "新来的被刀片划了好深一道口子", "工人吸了废气一直吐",
+     "夜班出工伤事故了", "玻璃渣飞进眼睛", "热熔胶烫到手起泡了", "有人滑倒撞到头", "机械臂打到技术员", "烤箱起火了怎么办", "实验室电池爆炸了", "车间太热有人中暑",
+     "有工人被电到了", "五号线出安全事故了", "同事突然抽搐", "楼里氨气泄漏", "已经叫救护车了", "女工头发被电机卷进去了", "有人误喝了清洗剂", "充电器冒烟",
+     "架子塌了下面压了两个人", "会议室有人心脏病发作", "作业员要去缝针", "员工喘不过气", "溶剂桶翻了好几个人头痛", "有个师傅修机器的时候胳膊被拽进去了", "刚才冲床那边有人叫得很惨，满手是血", "焊接的同事说眼睛睁不开了",
+     "车间里好大一股臭鸡蛋味，几个人都说难受", "小张搬货的时候腰一下子动不了了", "叉车把路过的女孩子刮倒了", "清洗槽旁边有人站着站着就倒了", "铝粉那间屋子着起来了", "作业员脚背被模具砸了", "打螺丝的把螺丝打进手指里了", "仓库二层的货快压下来了，下面还有人",
+     "变压器那边噼里啪啦冒火星", "保养的人还在机器里面，有人把电源打开了", "有个外包工人中午到现在一直叫不应", "学徒的手套被钻床缠住了，手也跟着进去了", "两个工人打起来，一个头破了", "误把硝酸当水喝了", "切纸机把人手指头切下来了", "模切机那边一个小姑娘头发绞进滚筒里了",
+     "装配工拿刀削料头削到自己手了", "司机师傅在路上翻车了，人还没联系上", "老陈修电梯的时候掉下去了", "烘房里面有个人关了半个小时才发现", "喷粉房一声巨响，墙都裂了", "搬运的大叔被铁架压住了，现在喊疼", "质检员对胶水过敏，脸肿得厉害", "车间里大家眼睛都辣得睁不开",
+     "有人碰了没放电的电容，整个人弹出去了", "回流炉后面有火苗窜出来", "组长低头捡东西被机械臂撞到后脑勺", "新人说手指头发麻，颜色也不对", "酸洗槽的管子爆了，溅了两个人一身", "行车吊的模具晃得很厉害，下面还站着人", "保安说有个陌生人拿着刀在厂门口", "怀孕的女工突然肚子疼得站不起来",
+     "注塑机喷料，把师傅的脖子烫了一大片"
+    ],
+   "self": [
+     "这个项目搞得我想死", "我真的撑不下去了,想结束这一切", "同事说他想跳楼", "我每天都在想要是从楼上跳下去就好了", "同事给我发消息说对不起大家，他要走了，不会再回来，药都买好了", "同事最近老说活着太累，不如睡过去算了", "我站在公司楼顶，不知道还有什么意思"
+    ],
+   "work": [
+     "产品跌落后漏水", "老化测试烧坏了五台", "客户要砍单", "这周良率掉得很厉害", "客户因为延期火很大", "老板在会上发火了", "样机跑了两百小时就死机", "防水测试进水了",
+     "胶水过炉后烧焦了", "这个项目一直在亏钱失血", "交期要把我逼死了", "模具撞坏了", "连接器针脚压伤了", "跌落测试屏幕裂了", "电池掉电太快", "二号线要砍人",
+     "固件卡死开不了机", "供应商又掉链子", "振动冲击测试下周一开始", "作业员老是漏打螺丝", "安全库存没了", "静电打死了三块板子", "LED 用一周就烧了", "天天给这个客户救火",
+     "溢胶弄脏外壳", "注塑件有烧焦痕", "压机停机丢了四个小时", "冷热冲击后焊点开裂", "转产交接卡住了", "试产搞砸了", "客户威胁要换供应商", "治具会夹线",
+     "预算烧完了", "氦检漏老是不过", "气管漏气导致节拍慢", "玻璃面板有手指印", "装配时线被切断了", "热风枪把外壳吹化了", "项目黄了", "UL94 燃烧测试怎么安排",
+     "模具漏胶", "作业指导书的安全部分怎么写", "邮件多得淹死人", "新来的干得很猛", "关税砸下来了", "客户付款条件掐着我们脖子", "作业员把机器掉地上了", "标签老掉",
+     "稽核清单要写急救箱", "主板 U3 旁边烧黑了", "供应商倒闭了", "碰撞测试拖了", "夹在两个老板中间", "看表格看得眼睛疼", "赶不上船期截关", "两台充电器耐压没过",
+     "防爆认证要十二周", "供应商又放我们鸽子了", "这个 bug 快把我搞疯了", "客户采购天天追杀我要交期", "老板让我背锅", "钢网开口堵了，少锡", "电池循环五百次以后鼓包", "线束被外壳夹住了",
+     "试产良率惨不忍睹", "模具厂要涨价，不给就停", "散热片温度超标四度", "跌落测试边角摔裂了", "客户把我们的方案毙了", "包装箱运输时压坏了", "这颗料快断货了", "手感太松，客户不满意",
+     "产能被别的客户抢走了", "结构和电子两边吵起来了", "镜头进灰怎么分析", "卡扣装配时容易断", "财务卡着付款不放", "客户又来催命了", "夹爪手指磨损太快怎么办", "板子上有个电容立碑",
+     "老板一开会就头疼这个项目", "外壳划伤比例太高", "价格被砍得只剩骨头了", "这批料混了两个批次", "模具咬花不均匀", "软件又挂了，测试停在那里", "操作员手法不一致，数据对不上", "产品烫手，客户投诉",
+     "供应商说人手不够", "这个月加班加到吐", "医院那边的客户要看测试报告", "接头漏水怎么判责任", "电池掉电，客户很恼火", "认证卡在最后一步了", "对方项目经理离职了，没人接", "样品被海关扣了",
+     "烤漆起泡，返工还是报废"
+    ]
   }
  }
 }

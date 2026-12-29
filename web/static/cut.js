@@ -49,7 +49,7 @@
   // 卡上写的是 10%，读者说的可能是别的数，也可能没说。英文那一格在中文页上也只用英文
   const number = (text, said, word = W.number) => { const own = said.match(/(\d+(?:\.\d+)?)\s*[%％]/); return own ? text.replace('10%', `${own[1]}%`) : text.replace(/这 10% ?|10%/, word); };
   // 自己写的句子里的电话和网址，做成按得下去的链接
-  const linked = (text) => text.split(/(findahelpline\.com|\b(?:988|12356|120|119)\b)/).map((x, i) => { if (i % 2 === 0) return x; const a = link('', x, /^\d/.test(x) ? `tel:${x}` : `https://${x}`); a.rel = 'noreferrer'; return a; });
+  const linked = (text) => text.split(/(findahelpline\.com|\b(?:911|988|12356|120|119)\b)/).map((x, i) => { if (i % 2 === 0) return x; const a = link('', x, /^\d/.test(x) ? `tel:${x}` : `https://${x}`); a.rel = 'noreferrer'; return a; });
   const again = () => press('home-again', W.again, leave), open = () => el('div', 'home-row', '', link('home-go', W.open, W.book), again());
   const VIEWS = {
     page: ({ card }, kit, said) => { const c = kit.cards[card], cells = ['who', 'tool', 'say'].filter((k) => c[k]).map((k) => { const say = k === 'say', b = el('b', '', say ? `“${number(c[k][0], said, 'number')}”` : `${c[k][0]} →`), a = link('', '', c[k][1]); if (say) b.lang = 'en'; a.append(el('small', '', W[say ? 'words' : k]), b); return a; });
@@ -63,8 +63,8 @@
   };
   const measure = () => { if (answered()) first.style.setProperty('--below', `${below.offsetHeight}px`); };
   let quiet; const move = (yes) => { first.classList.add('is-moving'); clearTimeout(quiet); quiet = setTimeout(() => first.classList.remove('is-moving'), 1500); first.classList.toggle('is-answered', yes); out.hidden = !yes; wake(); };
-  const show = ({ view, kit, said }) => { heard.replaceChildren(W.heard, el('bdi', '', said)); heard.hidden = view.kind === 'self'; /* 那句话不再摆到他眼前 */ below.replaceChildren(...VIEWS[view.kind](view, kit, said)); first.classList.toggle('is-plain', view.kind === 'self' || view.kind === 'hurt'); /* 有人出事，不放那张切割的照片 */ move(true); measure(); scrollTo(0, 0); status.textContent = ''; if (view.kind === 'page') status.textContent = W.done; /* 别的屏，焦点到了标题上，读屏自己会念 */ $('h2', below).focus({ preventScroll: true }); };
-  const ask = () => { if (!answered()) return; first.classList.remove('is-plain'); move(false); status.textContent = ''; scrollTo(0, 0); input.focus({ preventScroll: true }); input.select(); };
+  const show = ({ view, kit, said }) => { heard.replaceChildren(W.heard, el('bdi', '', said)); heard.hidden = view.kind === 'self'; /* 那句话不再摆到他眼前 */ below.replaceChildren(...VIEWS[view.kind](view, kit, said)); first.classList.toggle('is-plain', view.kind === 'self' || view.kind === 'hurt'); /* 有人出事，不放那张切割的照片，也不放那条光 */ move(true); measure(); scrollTo(0, 0); status.textContent = ''; if (view.kind === 'page') status.textContent = W.done; /* 别的屏，焦点到了标题上，读屏自己会念 */ $('h2', below).focus({ preventScroll: true }); };
+  const ask = () => { if (!answered()) return; if (heard.hidden) { input.value = ''; typed(); } /* 不想活的那一句，回来时也不再摆出来 */ first.classList.remove('is-plain'); move(false); status.textContent = ''; scrollTo(0, 0); input.focus({ preventScroll: true }); input.select(); };
 
   /* ---- 前进后退：每出一屏记一步，网址只加 #answer，读者打的字不写进去 ---- */
   let views = [null], step = 0, said = '', now;

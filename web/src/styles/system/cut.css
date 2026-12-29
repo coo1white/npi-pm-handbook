@@ -81,7 +81,7 @@ html:not(.js) .home-more{display:none}
 /* 大标题眼睛看不到了，读屏还找得到：这一页一直有一个 h1 */
 .home-first.is-answered>.home-say{left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .is-answered .home-hot{opacity:.4}.is-answered .home-shade{opacity:0}.is-answered .home-shade.is-later{opacity:1}
-.is-plain :is(.home-pic,.home-hot){opacity:0}
+.is-plain :is(.home-pic,.home-hot,.home-line){opacity:0}
 .is-moving .home-pic,.is-moving .home-hot,.is-moving .home-line{transition:transform var(--time-slide) var(--ease-slide),width var(--time-slide) var(--ease-slide),opacity var(--time-slide)}.is-moving .home-shade{transition:opacity var(--time-slide)}
 .is-moving.is-answered .home-answer{animation:home-eg var(--time-eg) ease-out}
 .home-answer{position:relative;z-index:3;margin-top:calc(-1*var(--cut-head));padding:calc(var(--y) + var(--cut-gap)) var(--cut-gutter) var(--cut-end)}
