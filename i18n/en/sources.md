@@ -1,13 +1,13 @@
 ---
 source: sources.md
-source_sha: 09f2729c5a50
+source_sha: 7af87b817882
 ---
 
 # Sources by page
 
-What each page draws on, and beside which sentence. Open any link to check. 62 pages have public sources and 63 do not.
+What each page draws on, and beside which sentence. Open any link to check. 63 pages have public sources and 63 do not.
 
-They use 267 different links. AI opened them on 2026-12-28 and compared them with the Chinese text. 9 of them block programs (8 on dictionary.cambridge.org, 1 on pmi.org), so AI has not seen their text; they are marked. Some were stored copies, not the page of that day.
+They use 270 different links. AI opened them on 2026-12-29 and compared them with the Chinese text. 9 of them block programs (8 on dictionary.cambridge.org, 1 on pmi.org), so AI has not seen their text; they are marked. Some were stored copies, not the page of that day.
 
 - **Words in quotation marks** are the handbook's own sentences; the source stands next to them on the page. Long ones are cut short. Where a sentence has several sources, some support only part of it; in most cases the footnote on that page says which part.
 - **Pages without a public source** say so: a made-up teaching example, or the handbook's own summary.
@@ -20,7 +20,7 @@ If a link is dead or does not match, [tell us](https://github.com/coo1white/yoko
 |---|---|---|
 | [Chapter 1. RFQ and quotation](#s-1-rfq) | 3 | 2 |
 | [Chapter 2. New product introduction (NPI)](#s-2-npi) | 10 | 5 |
-| [Chapter 3. Production approval](#s-3-approval) | 2 | 4 |
+| [Chapter 3. Production approval](#s-3-approval) | 3 | 4 |
 | [Chapter 4. Delivery and payment](#s-4-delivery) | 11 | 2 |
 | [Chapter 5. Continuous improvement](#s-5-improvement) | 2 | 0 |
 | [Chapter 6. Stakeholders and communication](#s-6-people) | 7 | 12 |
@@ -153,6 +153,15 @@ If a link is dead or does not match, [tell us](https://github.com/coo1white/yoko
     - [Packaging World: Roadmap for a Successful Factory Acceptance Test](https://www.packworld.com/home/article/13363910/roadmap-for-a-successful-factory-acceptance-test), packworld.com: "For example, one FAT guide for packaging machines recommends dry cycling (running without product) for at least 24 hours, and stating separately how…"
     - [OEE.com: Six Big Losses](https://www.oee.com/oee-six-big-losses/), oee.com: what counts as a small stop: well under 5 minutes, no maintenance staff, and you set the limit
     - [OEE.com: Calculating OEE](https://www.oee.com/calculating-oee/), oee.com: "The formula is the usual one"
+
+??? note "FAT/SAT acceptance checklist: 5 sources"
+    [Open the page](hardware/reference/checklists/buyoff.md)
+
+    - [Control.com: How to Perform a Site Acceptance Test](https://control.com/technical-articles/how-to-perform-a-site-acceptance-test/), control.com: "Power, air, temperature, humidity, material and network on site also differ from the factory. Only the SAT can test these"
+    - [European Commission page on machinery](https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en), single-market-economy.ec.europa.eu: "Which regulation applies is confirmed in writing: from 2027-01-20, equipment placed on the EU market for the first time follows the Machinery…"
+    - [IBF's summary of the amendments](https://www.ibf-solutions.com/en/seminars-and-news/news/amendments-for-the-machinery-regulation-eu-2023/1230), ibf-solutions.com: "Which regulation applies is confirmed in writing: from 2027-01-20, equipment placed on the EU market for the first time follows the Machinery…"
+    - [(EU) 2023/1230](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1230), eur-lex.europa.eu: "When several machines are connected and controlled as one unit, the whole line also counts as one machine"; "The manufacturer has delivered everything: technical documentation (with the risk assessment), declaration of conformity (in the form the applicable…"
+    - [summary by the European Agency for Safety and Health at Work](https://osha.europa.eu/en/legislation/directive/regulation-20231230eu-machinery), osha.europa.eu: "The manufacturer has delivered everything: technical documentation (with the risk assessment), declaration of conformity (in the form the applicable…"
 
 ??? note "Mass-production readiness checklist: 4 sources"
     [Open the page](hardware/reference/checklists/mp-readiness.md)
@@ -610,7 +619,7 @@ If a link is dead or does not match, [tell us](https://github.com/coo1white/yoko
 
     - [Control.com: How to Perform a Factory Acceptance Test](https://control.com/technical-articles/how-to-perform-a-factory-acceptance-test/), control.com: "If these are not written down at kickoff, an argument at acceptance is likely. The acceptance protocol is based on the requirement specification, and…"
     - [PMI blog on RACI (July 2026)](https://www.pmi.org/blog/stakeholder-management-raci), pmi.org: "Set up the basic project files: the project master schedule (milestone level), the MIL (master issue list), the contact list, the RACI (for each…"
-    - [requirements verification matrix in Appendix D of the NASA Systems Engineering Handbook](https://www.nasa.gov/reference/appendix-d-requirements-verification-matrix), nasa.gov: "[ ] Line-by-line reply to the ERS (Compliance Matrix: for each line, write 'comply / partially comply / do not comply + explanation + how to verify'…"
+    - [requirements verification matrix in Appendix D of the NASA Systems Engineering Handbook](https://www.nasa.gov/reference/appendix-d-requirements-verification-matrix), nasa.gov: "Line-by-line reply to the ERS (Compliance Matrix: for each line, write 'comply / partially comply / do not comply + explanation + how to verify', and…"
 
 ??? note "Design review and DFM: 1 source"
     [Open the page](hardware/tutorial/02-design-review.md)

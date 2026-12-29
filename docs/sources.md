@@ -1,8 +1,8 @@
 # 每页的出处
 
-每一页参考了什么，写在哪一句旁边，都可以点开查。一共 63 页有公开来源，63 页没有。
+每一页参考了什么，写在哪一句旁边，都可以点开查。一共 64 页有公开来源，63 页没有。
 
-用到 270 个不同的链接。AI 在 2026-12-28 打开核对，其中 9 条不让程序读（dictionary.cambridge.org 8 条，pmi.org 1 条），没看到正文，已经标出来；有的读的是存档，不是当天的网页。
+用到 273 个不同的链接。AI 在 2026-12-29 打开核对，其中 9 条不让程序读（dictionary.cambridge.org 8 条，pmi.org 1 条），没看到正文，已经标出来；有的读的是存档，不是当天的网页。
 
 - **引号里的话**是手册自己的句子，来源写在它旁边。长句截短了，全文看那一页。一句话旁边有几个来源的，有的只支持其中一部分，各管哪一点，多数写在那一页的脚注里。
 - **没有公开来源的页**如实写：是编的教学例子，还是手册自己的归纳。
@@ -15,7 +15,7 @@
 |---|---|---|
 | [第 1 章 拿下项目](#s-1-rfq) | 3 | 2 |
 | [第 2 章 做出来](#s-2-npi) | 10 | 5 |
-| [第 3 章 拿到批准](#s-3-approval) | 3 | 4 |
+| [第 3 章 拿到批准](#s-3-approval) | 4 | 4 |
 | [第 4 章 持续交付](#s-4-delivery) | 11 | 2 |
 | [第 5 章 持续优化](#s-5-improvement) | 2 | 0 |
 | [第 6 章 干系人与沟通](#s-6-people) | 7 | 12 |
@@ -155,6 +155,15 @@
     - [Packaging World：成功的 FAT 路线图](https://www.packworld.com/home/article/13363910/roadmap-for-a-successful-factory-acceptance-test)，packworld.com：「例如一份包装设备的 FAT 指南建议不带料空跑至少 24 小时，带料跑多少件、多快另外写明」
     - [OEE.com：Six Big Losses](https://www.oee.com/oee-six-big-losses/)，oee.com：小停机怎么算：远短于 5 分钟，不用叫维修，界限自己定
     - [OEE.com：Calculating OEE](https://www.oee.com/calculating-oee/)，oee.com：「公式用通行的那一套」
+
+??? note "FAT/SAT 验收检查表：5 个来源"
+    [打开这一页](hardware/reference/checklists/buyoff.md)
+
+    - [Control.com: How to Perform a Site Acceptance Test](https://control.com/technical-articles/how-to-perform-a-site-acceptance-test/)，control.com：「拆装和运输会让零件损坏、水平和对位跑掉；现场的电、气、温湿度、物料和网络也和厂内不一样，只有 SAT 测得到」
+    - [欧盟委员会机械页面](https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en)，single-market-economy.ec.europa.eu：「适用哪部法规已书面确认：2027-01-20 起首次投放欧盟市场的，按机械法规 (EU) 2023/1230；之前投放的…」
+    - [IBF 的修订汇总](https://www.ibf-solutions.com/en/seminars-and-news/news/amendments-for-the-machinery-regulation-eu-2023/1230)，ibf-solutions.com：「适用哪部法规已书面确认：2027-01-20 起首次投放欧盟市场的，按机械法规 (EU) 2023/1230；之前投放的…」
+    - [(EU) 2023/1230](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1230)，eur-lex.europa.eu：「几台设备连起来、作为一个整体控制的，整条线也算一台机械，不能只收各单机的文件」；「制造商已交齐：技术文件（含风险评估）、符合性声明（格式按适用的那部法规）、CE 标志、说明书（用所在成员国规定的语言）」
+    - [欧盟职业安全健康局的法规摘要](https://osha.europa.eu/en/legislation/directive/regulation-20231230eu-machinery)，osha.europa.eu：「制造商已交齐：技术文件（含风险评估）、符合性声明（格式按适用的那部法规）、CE 标志、说明书（用所在成员国规定的语言）」
 
 ??? note "量产准备度检查表：4 个来源"
     [打开这一页](hardware/reference/checklists/mp-readiness.md)
@@ -612,7 +621,7 @@
 
     - [Control.com：怎么做 FAT](https://control.com/technical-articles/how-to-perform-a-factory-acceptance-test/)，control.com：「验收方案本来就是从需求规格来的，而且要在测试前先批准」
     - [PMI 博客：RACI（2026-07）](https://www.pmi.org/blog/stakeholder-management-raci)，pmi.org：「建项目基础文件：项目主计划（里程碑级）、MIL（问题总清单）、联系人清单、RACI（每件事谁做、谁拍板、先问谁、事后告诉谁…」
-    - [附录 D 的需求验证矩阵](https://www.nasa.gov/reference/appendix-d-requirements-verification-matrix)，nasa.gov：「[ ] ERS 逐条回复（Compliance Matrix：每条写『满足 / 部分满足 / 不满足 + 说明 + 怎么验』…」
+    - [附录 D 的需求验证矩阵](https://www.nasa.gov/reference/appendix-d-requirements-verification-matrix)，nasa.gov：「ERS 逐条回复（Compliance Matrix：每条写『满足 / 部分满足 / 不满足 + 说明 + 怎么验』…」
 
 ??? note "方案检讨与 DFM：1 个来源"
     [打开这一页](hardware/tutorial/02-design-review.md)

@@ -56,7 +56,7 @@ def plain(text: str) -> str:
     text = LINK.sub(r"\1", text)
     text = MARK.sub("", re.sub(r"\[((?:[^\[\]])*)\]\([^)]*\)", r"\1", text))
     text = re.sub(r"<[^>]+>|\{[^}]*\}", "", text)
-    return " ".join(re.sub(r"[*`]|^\s*(?:[-+>#]+|\d+\.|- \[.\]|\[.\])\s+", "", text).split())
+    return " ".join(re.sub(r"[*`]|^\s*(?:- \[.\]|[-+>#]+|\d+\.|\[.\])\s+", "", text).split())
 
 
 def sentence(line: str, at: int, lang: str, head: bool = False) -> str:
