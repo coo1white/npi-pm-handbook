@@ -32,7 +32,7 @@
   const dlg = $('#sr'), q = $('#sq'), res = $('#sres'), fresh = dlg && dlg.matches('.search-window'); // fresh：新版面的搜索框（home/parts.ts），上下键和选中由 behaviour.js 管
   let idx, full, bad, lost, turn = 0;
   // 全角的字母和标点当普通的比；一个字换一个字，标出来的位置才对得上
-  const fold = (s) => [...s].map((c) => { const n = c.normalize('NFKC').toLowerCase(); return n.length === c.length ? n : c; }).join('');
+  const fold = (s) => [...s].map((c) => { const n = c.normalize('NFKC').toLowerCase().replace(/[‘’]/, "'"); return n.length === c.length ? n : c; }).join('');
   const open = async (v) => {
     // 先关菜单，再开搜索，关掉搜索时光标才回得去
     if (fresh && $('dialog.drawer[open]')) $('dialog.drawer[open]').close(); if (!dlg.open) dlg.showModal(); if (typeof v === 'string') q.value = v; q.focus();
@@ -60,6 +60,7 @@
   const msg = (s, b = '') => show(`<h3>${s}</h3>${b}`);
   const askLink = (v) => `<a href="${esc(abs(zh ? '/ask/' : '/en/ask/'))}#q=${encodeURIComponent(v)}"><b>${zh ? '拿这句话去问手册' : 'Ask the handbook this question'}</b></a>`;
   const row = (u, t, k, w, sub) => `<a href="${esc(abs(u))}"><b>${hit(t, w)}</b><i>${esc(k)}</i>${sub ? `<span>${sub}</span>` : ''}</a>`;
+  // 首页的那几句话还有别的说法（s）：打的字里有它就算，从词头比起，late 不会找到 template；= 开头的要一字不差；有 n 里的词（供应商）就不是客户说的那一句
   const run = async () => {
     const v = fold(q.value).trim(), w = ways(v.split(/\s+/)), me = ++turn;
     if (!v) { show(''); return; }
@@ -71,7 +72,7 @@
     const term = exact || (book && /^[\u4e00-\u9fff]{2,}$/.test(key) && book.w.filter((x) => x.slice(2).some((n) => n.startsWith(key))).sort((x, y) => x[1].length - y[1].length)[0]);
     // 首页的情况最先给。例外：打的正好是一个术语，那个情况又通到虚构项目（项目经理 → Falcon 线的教程），就放到最后的例子里，先看讲它的页
     const tale = new Set(idx.filter((p) => p.r > 1).map((p) => p.u));
-    for (const p of idx.filter((p) => p.a)) if (has(p.t, w) || v.includes(fold(p.t))) { const to = exact && tale.has(p.u) ? E : S; if (to.length < 5 && once(p.u)) to.push(row(p.u, p.t, p.k, w, esc(p.p))); }
+    for (const p of idx.filter((p) => p.a)) if (has(p.t, w) || v.includes(fold(p.t)) || !(p.n || []).some((x) => v.includes(x)) && (p.s || []).some((x) => (x[0] === '=' ? v === fold(x.slice(1)) : find(v, fold(x), 0, 1)))) { const to = exact && tale.has(p.u) ? E : S; if (to.length < 5 && once(p.u)) to.push(row(p.u, p.t, p.k, w, esc(p.p))); }
     for (const p of idx.filter((p) => !p.a && !p.g && !seen.has(p.u))) {
       if (has(p.t, w)) { const to = p.r > 1 ? E : A; if (to.length < 8 && once(p.u)) to.push(row(p.u, p.t, p.k, w)); if (to === A && !p.r) A.told = 1; }
       else { const h = p.h.find((x) => has(p.t + ' ' + x[1], w)), to = p.r > 1 ? E : B; if (h && to.length < 8 && once(p.u)) to.push(row(p.u + '#' + h[0], h[1], p.k, w, esc(p.t))); }

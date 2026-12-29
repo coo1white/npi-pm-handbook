@@ -19,7 +19,7 @@ test('旧名字：大小写、中文名、Markdown 和 JSON 里都抓得到；�
 test('首页用新设计系统，别的页都用旧的；搜索和问手册，首页也要有', () => {
   assert.ok(css && SYSTEM); for (const u of ['', 'zh/', 'en/']) assert.deepEqual(page(u), [], u);
   assert.ok(page('zh/', (h) => h.replace('<body class="page"', '<body class="land"')).includes('two kinds of page')); assert.ok(page('chapters/', (h) => h.replace('<body class="land"', '<body class="page"')).includes('two kinds of page')); assert.deepEqual(page('chapters/', (h) => h.replace('<body class="land"', '<body class="read"')).includes('two kinds of page'), true);
-  assert.ok(page('zh/', (h) => h.replaceAll('home-first', 'home-part')).includes('two kinds of page')); assert.deepEqual(page('zh/', (h) => h.replace(/ data-search/g, '')), ['search on every page']); assert.deepEqual(page('zh/', (h) => h.replaceAll('href="/ask/"', 'href="/zh/"')), ['question box from every page']);
+  assert.ok(page('zh/', (h) => h.replaceAll('home-first', 'home-part')).includes('two kinds of page')); assert.deepEqual(page('zh/', (h) => h.replace(/ data-search/g, '')), ['search on every page', 'the first screen']); assert.deepEqual(page('zh/', (h) => h.replaceAll('href="/ask/"', 'href="/zh/"')), ['question box from every page']);
 });
 test('落地页的页头亮着自己属于的那个去处：没亮、亮错、亮两个都不行；语言菜单里亮着的不算', () => {
   for (const u of ['toolbox/', 'chapters/', 'ask/', 'quiz/', 'projects/', 'en/ask/', 'en/quiz/']) assert.ok(!page(u).includes('where you are'), u); const nav = (f) => page('toolbox/', (h) => h.replace(/(<header class="top">[^]*?<nav)([^]*?)(<\/nav>)/, (_, a, b, c) => a + f(b) + c));

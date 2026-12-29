@@ -415,7 +415,7 @@ This is a rule for the whole site, not for one page.
 For people:
 
 - From the home page, a new reader reaches the answer to a common question in at most 3 presses.
-- The home page shows the tools first, then the nine chapters. The chapters page adds real situations in the reader's own words. The question box has its own page, and every page links to it.
+- The home page starts with what the reader just heard: at most nine lines, each with a first step, a tool, and the words to say, and each on a finished page. Then templates, the five project stages, and pages for a new PM. Then the tracker. The chapters page has more situations. The question box has its own page, and every page links to it.
 - The menu, the contents list and the page title use the same words.
 - Headings go down one level at a time. Search and the question box can be reached from every page.
 - The question box says how sure it is: "What the handbook says", "These pages may help", or "I couldn't find this" with a way on. It never dresses up a weak match as an answer.

@@ -57,7 +57,7 @@ Correct the paper that is wrong. Don't change a correct invoice to fit a wrong r
 **Finance and sales usually chase it. In some companies the PM does part of it.**
 
 1. **Check your own side first.** Was the invoice correct, and did the right person get it? The customer won't always tell you.[^icaew]
-2. **Ask one question**: "Which paper doesn't match, who can fix it, and by when?"
+2. **Ask one question**: "Which document doesn't match, who can fix it, and by when?"
 3. **Bring what only the project has**: the signed POD, the latest order, and the status of the quality issue that blocks payment.
 
 No answer? Send a [follow-up email](../../english/follow-up-email.md).

@@ -391,9 +391,28 @@
  ],
  "asks": [
   [
+   "周报怎么写",
+   "How to write a weekly report",
+   "core/reference/templates/weekly-report.md"
+  ],
+  [
+   "会议纪要怎么写",
+   "How to write meeting minutes",
+   "core/reference/templates/meeting-minutes.md"
+  ],
+  [
    "不回我",
    "No reply",
-   "english/follow-up-email.md"
+   "english/follow-up-email.md",
+   ["已读不回", "没回音", "没人回", "不理我"],
+   ["not answering", "no answer", "won't reply", "ignoring me", "no response"]
+  ],
+  [
+   "良率掉了",
+   "Yield dropped",
+   "hardware/how-to/handle-line-abnormality.md",
+   ["良率下降", "良率低", "良率变差"],
+   ["yield is down", "low yield", "yield loss"]
   ],
   [
    "一直不回消息",
@@ -413,7 +432,9 @@
   [
    "要晚了，怎么跟客户说",
    "How to tell the customer we are late",
-   "english/report-a-delay.md"
+   "english/report-a-delay.md",
+   ["项目延期", "要延期", "赶不上", "交不了货"],
+   ["project late", "project is late", "running late", "behind schedule", "we're late"]
   ],
   [
    "供应商涨价，不签就停货",

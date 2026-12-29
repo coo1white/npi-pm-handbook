@@ -70,11 +70,11 @@ class Check(unittest.TestCase):
 
     def test_a_changed_figure_is_found(self):
         def change(data):
-            data["zh"]["line"]["rows"][0]["value"] = "999"
+            data["zh"]["tracker"]["overdue"] = 999
             data["en"]["tracker"]["rows"].pop()
         code, out = self.run_check(change)
         self.assertEqual(code, 1)
-        self.assertIn("zh.line.rows[0].value：文件里是 '999'", out)
+        self.assertIn("zh.tracker.overdue：文件里是 999", out)
         self.assertIn("en.tracker.rows", out)
 
 

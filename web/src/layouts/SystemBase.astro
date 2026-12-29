@@ -1,6 +1,6 @@
 ---
 // 用新设计系统的页面（设计系统第 2 版）。现在只有首页；别的页一批一批搬过来，搬完就删掉 Base.astro
-import '../styles/system/values.css'; import '../styles/system/parts.css'; import '../styles/system/home.css';
+import '../styles/system/values.css'; import '../styles/system/parts.css';
 import Meta from '../components/Meta.astro'; import { asset } from '../lib/asset';
 import { base, type Lang } from '../lib/data'; import { chapterList } from '../lib/view';
 import { WORDS, drawer, footer, header, search, type Around } from '../home/parts';
@@ -14,7 +14,6 @@ const around: Around = { lang, place, other: alt, isHome: home, chapters: chapte
   <Meta lang={lang} title={title} desc={desc} path={path} alt={alt} home={home} />
   <link rel="icon" href="/icon.svg" />
   {['400', '500', '600'].map((w) => <link rel="preload" href={`/fonts/ibm-plex-sans-${w}.woff2`} as="font" type="font/woff2" crossorigin />)}
-  {home && <link rel="preload" href="/pictures/rail.webp" as="image" type="image/webp" media="(min-width: 768px)" />}
   {/* 旧名字存过的设置搬到新名字下，只搬一次 */}<script is:inline>try{var o='loopbook:',S=localStorage,K=Object.keys(S),i;for(i=0;i<K.length;i++)if(K[i].indexOf(o)===0){var n='yokoten:'+K[i].slice(o.length);if(S.getItem(n)===null)S.setItem(n,S.getItem(K[i]));S.removeItem(K[i])}}catch(e){}</script>
   {Astro.url.pathname === '/' && <script is:inline>try{var l=localStorage.getItem('yokoten:lang');if(l==='zh'||(!l&&/^zh/i.test(navigator.language||'')))location.replace('/zh/'+location.hash)}catch(e){}</script>}
   <script is:inline>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('yokoten:theme')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>

@@ -104,15 +104,33 @@ test.describe('问手册：细节', () => {
 
 /* ---------- 首页 ---------- */
 for (const [lang, home, base] of [['en', '/', '/en/'], ['zh', '/zh/', '/']]) {
-  test(`首页：打开就看得到标题、按钮和逾期的那一行；照片只有电脑下载（${lang}）`, async ({ page }, info) => {
-    const got = []; page.on('request', (r) => got.push(new URL(r.url()).pathname)); await speak(page, lang); await page.goto(home); await page.evaluate(() => document.fonts.ready); await shot(page, info, `home-first-${lang}`);
-    const main = page.locator('main .btn.main').first(); await expect(page.locator('main h1')).toBeInViewport(); await expect(main).toBeInViewport({ ratio: 1 }); await expect(main).toHaveAttribute('href', /\/project-book(-en)?\.html$/); if (!isPhone(page)) await expect(page.locator('main .work-lead')).toBeInViewport(); expect(got.includes('/pictures/rail.webp')).toBe(!isPhone(page));
-    // 页头在黑底上是黑的，过了第一屏变白
-    await expect(page.locator('.site-head')).toHaveClass(/on-black/); await page.locator('#book').scrollIntoViewIfNeeded(); await expect(page.locator('.site-head')).not.toHaveClass(/on-black/); await main.click(); await arrive(page, /\/project-book(-en)?\.html$/);
+  test(`首页：打开就看得到标题和刚听到的那几句话；点一句，答案就在眼前（${lang}）`, async ({ page }, info) => {
+    await speak(page, lang); await page.goto(home); await page.evaluate(() => document.fonts.ready); await shot(page, info, `home-first-${lang}`);
+    const lines = page.locator('.case-line'), open = page.locator('.case-answer:visible'); await expect(page.locator('main h1')).toBeInViewport(); await expect(lines).toHaveCount(9); await expect(lines.first()).toBeInViewport({ ratio: 1 });
+    // 电脑上九句和搜索框一眼看完，第一句开着；手机上先都收着
+    if (!isPhone(page)) { await expect(lines.last()).toBeInViewport({ ratio: 1 }); await expect(page.locator('.case-find')).toBeInViewport({ ratio: 1 }); } await expect(open).toHaveCount(isPhone(page) ? 0 : 1);
+    const heights = () => lines.evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().height))), before = await heights();
+    for (const id of ['price-cut', 'not-paid']) { await page.locator(`#${id} .case-line`).click(); await expect(open).toHaveCount(1); await expect(open).toHaveAttribute('id', `${id}-answer`); await expect(open.locator('.case-do')).toBeInViewport({ ratio: 1 }); expect(await heights(), '换一句，左边的单子不能动').toEqual(before); expect(new URL(page.url()).hash).toBe('#' + id); }
+    await shot(page, info, `home-answer-${lang}`);
+    // 页头在黑底上是黑的，过了黑底变白
+    await page.evaluate(() => scrollTo(0, 0)); await expect(page.locator('.site-head')).toHaveClass(/on-black/); await page.locator('#tracker').scrollIntoViewIfNeeded(); await expect(page.locator('.site-head')).not.toHaveClass(/on-black/);
+    await open.locator('.btn.main').click(); await arrive(page, /\/receipt-to-payment\//);
+  });
+  test(`首页：别人发来的网址，开的是那一句；再点别的，只开一个（${lang}）`, async ({ page }) => {
+    await speak(page, lang); await page.goto(home + '#price-cut'); const open = page.locator('.case-answer:visible'); await expect(open).toHaveCount(1); await expect(open).toHaveAttribute('id', 'price-cut-answer'); await expect(page.locator('#price-cut .case-line')).toBeInViewport();
+    await page.locator('#line-down .case-line').click(); await expect(open).toHaveCount(1); await expect(open).toHaveAttribute('id', 'line-down-answer'); if (isPhone(page)) { await page.locator('#line-down .case-line').click(); await expect(open).toHaveCount(0); }
+  });
+  test(`首页：键盘也能选（${lang}）`, async ({ page, browserName }) => {
+    test.skip(isPhone(page), '和宽窄无关'); await speak(page, lang); await page.goto(home); const line = page.locator('#line-down .case-line'); await line.focus(); await page.keyboard.press('Enter'); await expect(page.locator('.case-answer:visible')).toHaveAttribute('id', 'line-down-answer'); await expect(line).toBeFocused();
+    if (browserName !== 'webkit') { await page.keyboard.press('Tab'); await expect(page.locator('#line-down-answer .btn.main')).toBeFocused(); }
+  });
+  test.describe('没有脚本', () => {
+    test.use({ javaScriptEnabled: false });
+    test(`首页：不用脚本也能选（${lang}）`, async ({ page }) => { test.skip(isPhone(page), '和宽窄无关'); await page.goto(home); const open = page.locator('.case-answer:visible'); await expect(open).toHaveCount(1); await page.locator('#rfq .case-line').click(); await expect(open).toHaveCount(1); await expect(open).toHaveAttribute('id', 'rfq-answer'); });
   });
   test(`首页：窄屏幕上不左右滑，字不小（${lang}）`, async ({ page }, info) => {
     test.skip(!isPhone(page), '只有手机才有的事'); await speak(page, lang); const { width, height } = page.viewportSize();
-    for (const w of [width, 320]) { await page.setViewportSize({ width: w, height }); await page.goto(home); await page.evaluate(() => document.fonts.ready); expect(await slides(page), `${w} 宽`).toBeLessThanOrEqual(1); expect(await page.locator('main, header, footer').locator('p, h1, h2, h3, h4, a, small, td, th, dd').evaluateAll((l) => l.filter((e) => e.checkVisibility() && parseFloat(getComputedStyle(e).fontSize) < 13).map((e) => e.textContent.trim().slice(0, 30)))).toEqual([]); await page.locator('#files').scrollIntoViewIfNeeded(); await shot(page, info, `home-${w}-${lang}`); }
+    for (const w of [width, 320]) { await page.setViewportSize({ width: w, height }); await page.goto(home); await page.evaluate(() => document.fonts.ready); expect(await slides(page), `${w} 宽`).toBeLessThanOrEqual(1); expect(await page.locator('main, header, footer').locator('p, h1, h2, h3, h4, a, small, td, th, dd').evaluateAll((l) => l.filter((e) => e.checkVisibility() && parseFloat(getComputedStyle(e).fontSize) < 13).map((e) => e.textContent.trim().slice(0, 30)))).toEqual([]); await page.locator('#else').scrollIntoViewIfNeeded(); await shot(page, info, `home-${w}-${lang}`); }
   });
 }
 test('首页：深浅色点一下就换，刷新后还在', async ({ page }, info) => {
@@ -152,8 +170,8 @@ for (const [lang, home, base, map] of [['en', '/', '/en/', '/en/chapters/'], ['z
       }
     });
   });
-  for (const [from, list] of [[home, 'main .chapters a'], [map, 'main .route a']]) test(`九章：从 ${from} 进第 4 章，再从菜单去第 5 章（${lang}）`, async ({ page }, info) => {
-    await speak(page, lang); await page.goto(from); await expect(page.locator(list)).toHaveCount(9); await page.locator(list).nth(3).click(); await arrive(page, new RegExp(`^${base}chapters/4-`));
+  for (const [from, list, many] of [[home, 'main .way-list li a[href*="/chapters/"]', 5], [map, 'main .route a', 9]]) test(`九章：从 ${from} 进第 4 章，再从菜单去第 5 章（${lang}）`, async ({ page }, info) => {
+    await speak(page, lang); await page.goto(from); await expect(page.locator(list)).toHaveCount(many); await page.locator(list).nth(3).click(); await arrive(page, new RegExp(`^${base}chapters/4-`));
     if (isPhone(page)) await openMenu(page); const menu = page.locator(isPhone(page) ? '#menu' : 'aside.side'); await expect(menu.locator('a.num')).toHaveCount(9); await expect(menu.locator('a.num[aria-current]')).toHaveCount(1); await shot(page, info, `menu-${lang}`);
     await menu.locator('a.num').nth(4).click(); await arrive(page, new RegExp(`^${base}chapters/5-`));
   });
