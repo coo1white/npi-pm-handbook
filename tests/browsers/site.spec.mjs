@@ -319,7 +319,7 @@ test.describe('键盘', () => {
     const lost = []; let inMain = 0;
     for (let i = 0; i < 400; i++) {
       await page.keyboard.press('Tab');
-      const x = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body || e.matches('html, .skip')) return 'end'; const s = getComputedStyle(e), r = e.getBoundingClientRect(), around = ['', '::before', '::after'].some((x) => { const y = getComputedStyle(e, x || null); return y.outlineStyle !== 'none' && parseFloat(y.outlineWidth) >= 2; }) /* 卡片的框画在 ::after 上，围住整张卡 */; return { main: !!e.closest('main'), lost: (!around && !e.closest('.ask')) || +s.opacity === 0 || !r.width ? e.outerHTML.slice(0, 90) : '' }; });
+      const x = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body || e.matches('html, .skip')) return 'end'; const s = getComputedStyle(e), r = e.getBoundingClientRect(), around = (e.matches('.tool-card .link, .work-item') ? ['', '::after'] : ['']).some((x) => { const y = getComputedStyle(e, x || null); return y.outlineStyle !== 'none' && parseFloat(y.outlineWidth) >= 2; }) /* 卡片的框画在 ::after 上，围住整张卡 */; return { main: !!e.closest('main'), lost: (!around && !e.closest('.ask')) || +s.opacity === 0 || !r.width ? e.outerHTML.slice(0, 90) : '' }; });
       if (x === 'end') break; inMain += x.main; if (x.lost) lost.push(x.lost);
     } expect(lost).toEqual([]); expect(inMain).toBeGreaterThan(5);
   });

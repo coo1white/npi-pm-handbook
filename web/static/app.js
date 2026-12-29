@@ -19,7 +19,7 @@
   if (lb && !lang0 && (navigator.language || '').toLowerCase().startsWith('zh') !== zh) lb.hidden = false;
   if (lb) $('[data-lb-x]').addEventListener('click', () => { lb.hidden = true; keep(zh ? 'zh' : 'en'); });
   // 旧版面的语言菜单：按 Esc、点别处就收起来。新版面的由 behaviour.js 管
-  if (!$('.site-head')) { const shut = (keep) => $$('details.lang-menu[open]').forEach((d) => { if (d !== keep) d.open = false; }); document.addEventListener('click', (e) => shut(e.target.closest('details.lang-menu'))); addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); }); }
+  if (!$('.site-head')) { const shut = (keep) => $$('details.lang-menu[open]').forEach((d) => { if (d !== keep) d.open = false; }); document.addEventListener('click', (e) => shut(e.target.closest('details.lang-menu'))); addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const m = e.target.closest && e.target.closest('details.lang-menu[open]'); shut(); if (m) m.querySelector('summary').focus(); }); }
   // 手机菜单
   const menu = $('#menu');
   $$('[data-menu]').forEach((b) => b.addEventListener('click', () => menu && menu.showModal()));
@@ -34,7 +34,8 @@
   // 全角的字母和标点当普通的比；一个字换一个字，标出来的位置才对得上
   const fold = (s) => [...s].map((c) => { const n = c.normalize('NFKC').toLowerCase(); return n.length === c.length ? n : c; }).join('');
   const open = async (v) => {
-    if (fresh && $('dialog.drawer[open]')) $('dialog.drawer[open]').close(); if (!dlg.open) dlg.showModal(); // 先关菜单，再开搜索，关掉搜索时光标才回得去 if (typeof v === 'string') q.value = v; q.focus();
+    // 先关菜单，再开搜索，关掉搜索时光标才回得去
+    if (fresh && $('dialog.drawer[open]')) $('dialog.drawer[open]').close(); if (!dlg.open) dlg.showModal(); if (typeof v === 'string') q.value = v; q.focus();
     bad = lost = false; run();
     if (!idx) { try { idx = await fetch(BASE + 'titles.json?v=' + (R.dataset.v || '')).then((r) => { if (!r.ok) throw r.status; return r.json(); }); } catch { bad = true; } run(); }
     if (full === undefined) { full = null; try { full = await import(new URL(ROOT + 'pagefind/pagefind.js', location.href)); await full.init(); } catch { full = undefined; lost = true; } run(); }

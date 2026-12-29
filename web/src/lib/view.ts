@@ -6,8 +6,8 @@ export const NAV = (l: Lang) => [
   { id: 'chapters', t: L(l, '手册', 'Handbook'), u: base(l) + 'chapters/' },
   { id: 'projects', t: L(l, '示例', 'Examples'), u: base(l) + 'projects/' },
 ];
-/** 手机菜单最上面的两个去处 */
-export const ALSO = (l: Lang) => [{ id: 'home', t: L(l, '首页', 'Home'), u: homeUrl(l) }, { id: 'ask', t: L(l, '问手册', 'Ask the handbook'), u: base(l) + 'ask/' }];
+/** 手机菜单最上面的去处：页头在手机上收起来的三个也在这里 */
+export const ALSO = (l: Lang) => [{ id: 'home', t: L(l, '首页', 'Home'), u: homeUrl(l) }, ...NAV(l), { id: 'ask', t: L(l, '问手册', 'Ask the handbook'), u: base(l) + 'ask/' }];
 /** 首页和新页头的菜单用的九章 */
 export const chapterList = (l: Lang) => CHAPTERS.map((c) => ({ n: c.n, id: c.id, on: c.on, name: L(l, c.zh, c.en), url: chapterUrl(l, c.id) }));
 /** 页头里亮哪一个去处。三个去处和首页一样：工具、手册、示例。练习、问手册、术语算在手册里 */

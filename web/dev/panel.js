@@ -9,7 +9,7 @@ summary{padding:4px 10px;cursor:pointer}p{margin:0;padding:0 10px 6px}dl{display
 @media print{details{display:none}}</style><details><summary>${say.name}</summary><p>${say.note}</p><dl></dl></details>`;
 const list = root.querySelector('dl'), show = async () => {
   const at = await (await fetch('/__dev/page?url=' + encodeURIComponent(location.pathname))).json();
-  const rows = [[say.source, at.source], [say.state, at.state], [say.checked, at.checkedByAI || say.none], [say.size, `${innerWidth} × ${innerHeight}`], [say.links, document.querySelectorAll('a[href]').length], [say.errors, errors || say.none]];
+  const rows = [[say.source, at.source], [say.state, at.state || say.none], [say.checked, at.checkedByAI || say.none], [say.size, `${innerWidth} × ${innerHeight}`], [say.links, document.querySelectorAll('a[href]').length], [say.errors, errors || say.none]];
   list.replaceChildren(...rows.flatMap(([k, v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; return [dt, dd]; }));
 };
 addEventListener('error', () => { errors++; if (root.querySelector('details').open) show(); }); addEventListener('resize', () => { if (root.querySelector('details').open) show(); });

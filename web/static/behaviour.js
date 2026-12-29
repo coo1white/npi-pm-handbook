@@ -252,6 +252,9 @@
     if (event.isComposing || event.keyCode === 229) return /* choosing characters with an input method; old Safari says it only with 229 */
     var isSearch = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k'
     if (isSearch && showSearch()) return event.preventDefault()
+    /* some browsers only empty a search box on the first Esc: here it closes the window at once, as the key's label says */
+    var searching = event.key === 'Escape' && near(event, 'dialog.search-window[open]')
+    if (searching) { event.preventDefault(); return searching.close() }
     if (event.key === 'Escape') return openMenus().forEach(function (menu) { menu.open = false; menu.querySelector('summary').focus() })
     var box = near(event, '.search-window [role=combobox]'), tab = near(event, '[role=tab]')
     if (tab) return moveTab(event, tab)

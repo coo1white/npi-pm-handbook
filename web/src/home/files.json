@@ -56,7 +56,7 @@
         {
           "id": "A-006",
           "item": "Split shipment, 1,600 on Mar 29 and 800 on Apr 5",
-          "next": "Get Robin to confirm dates and quantities by email",
+          "next": "Get Robin to confirm by email, and Lee to update the order with both dates",
           "who": "Robin",
           "dept": "Customer",
           "due": "2027-03-05",
@@ -158,7 +158,7 @@
         {
           "id": "MIL-041",
           "issue": "Torque failures 1.2%, mostly on the night shift",
-          "owner": "Chen",
+          "owner": "Dan",
           "due": "2026-08-31",
           "closed": null,
           "late_days": 0
@@ -166,7 +166,7 @@
         {
           "id": "MIL-036",
           "issue": "Pick-up failures 0.8%",
-          "owner": "Mei",
+          "owner": "Max",
           "due": "2026-09-02",
           "closed": null,
           "late_days": 0
@@ -174,7 +174,7 @@
         {
           "id": "MIL-053",
           "issue": "Scratch inside the fixture",
-          "owner": "Mei",
+          "owner": "Max",
           "due": "2026-09-04",
           "closed": null,
           "late_days": 0
@@ -193,7 +193,7 @@
       "rows": [
         {
           "id": "P5",
-          "check": "Glue width, Cpk",
+          "check": "Cpk 2: glue width",
           "rule": "≥",
           "target": "1.33",
           "actual": "1.21",
@@ -201,7 +201,7 @@
         },
         {
           "id": "P2",
-          "check": "UPH",
+          "check": "UPH (good parts)",
           "rule": "≥",
           "target": "600",
           "actual": "608",
@@ -209,7 +209,7 @@
         },
         {
           "id": "P3",
-          "check": "Yield, first pass",
+          "check": "Yield (first pass)",
           "rule": "≥",
           "target": "99.0%",
           "actual": "99.2%",
@@ -217,7 +217,7 @@
         },
         {
           "id": "P4",
-          "check": "Screw torque, Cpk",
+          "check": "Cpk 1: screw torque",
           "rule": "≥",
           "target": "1.33",
           "actual": "1.52",
@@ -346,7 +346,7 @@
         {
           "id": "A-006",
           "item": "分批交货：3 月 29 日 1,600 台，4 月 5 日 800 台",
-          "next": "请 Robin 回邮件确认日期和数量",
+          "next": "请 Robin 回邮件确认，请 Lee 更新订单，写明两个日期",
           "who": "Robin",
           "dept": "客户",
           "due": "2027-03-05",
@@ -448,7 +448,7 @@
         {
           "id": "MIL-041",
           "issue": "扭力不合格 1.2%，集中在夜班",
-          "owner": "Chen",
+          "owner": "Dan",
           "due": "2026-08-31",
           "closed": null,
           "late_days": 0
@@ -456,7 +456,7 @@
         {
           "id": "MIL-036",
           "issue": "取料失败 0.8%",
-          "owner": "Mei",
+          "owner": "Max",
           "due": "2026-09-02",
           "closed": null,
           "late_days": 0
@@ -464,14 +464,14 @@
         {
           "id": "MIL-053",
           "issue": "治具内侧划伤",
-          "owner": "Mei",
+          "owner": "Max",
           "due": "2026-09-04",
           "closed": null,
           "late_days": 0
         },
         {
           "id": "MIL-038",
-          "issue": "点检表里没有扭力校准这一项",
+          "issue": "点检表里没有扭力校准项",
           "owner": "Ana",
           "due": "2026-08-28",
           "closed": "2026-08-27",
@@ -483,7 +483,7 @@
       "rows": [
         {
           "id": "P5",
-          "check": "胶宽 Cpk",
+          "check": "Cpk 2：胶宽",
           "rule": "≥",
           "target": "1.33",
           "actual": "1.21",
@@ -507,7 +507,7 @@
         },
         {
           "id": "P4",
-          "check": "锁付扭力 Cpk",
+          "check": "Cpk 1：锁付扭力",
           "rule": "≥",
           "target": "1.33",
           "actual": "1.52",
@@ -558,7 +558,7 @@
         },
         {
           "cell": "C13",
-          "metric": "目标节拍",
+          "metric": "CT 上限（要达标）",
           "value": "5.1 秒"
         },
         {
