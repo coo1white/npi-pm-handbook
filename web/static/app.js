@@ -107,7 +107,10 @@
     q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !typing(e)) { e.preventDefault(); const a = $('[aria-selected=true]', res) || $('a', res); if (a) a.click(); } });
     dlg.addEventListener('click', (e) => { if (e.target === dlg && !fresh) dlg.close(); if (e.target.closest('a')) dlg.close(); });
     $$('[data-search]').forEach((b) => b.addEventListener('click', () => open(b.dataset.search || undefined)));
-    addEventListener('keydown', (e) => { if ((e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); open(); } });
+    // Safari 关上搜索后，光标还留在看不见的搜索框里：那不算正在打字，再按 / 照样打开，按 Enter 也不会跳走
+    dlg.addEventListener('close', () => { if (dlg.contains(document.activeElement)) document.activeElement.blur(); });
+    const writing = () => { const at = document.activeElement; return /INPUT|SELECT|TEXTAREA/.test(at.tagName) && !at.closest('dialog:not([open])'); };
+    addEventListener('keydown', (e) => { if ((e.key === '/' && !writing()) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); open(); } });
   }
   // 先选再看
   $$('.opts').forEach((o) => {
