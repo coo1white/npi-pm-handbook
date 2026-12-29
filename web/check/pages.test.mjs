@@ -125,13 +125,13 @@ test('宽度规则用旧手机也认得的写法：max-width、min-width，不�
 // 更新以后十分钟内，浏览器里可能还是旧文件。网址带内容指纹，旧脚本就配不上新页面
 const finger = (...b) => { const h = createHash('sha256'); b.forEach((x) => h.update(x)); return h.digest('hex').slice(0, 10); };
 test('每个脚本和题库的网址都带内容指纹，指纹对得上文件', () => {
-  const bad = new Set(), mark = finger(...['/titles.json', '/ask.json', '/en/titles.json', '/en/ask.json'].map((p) => fs.readFileSync(file(p))));
+  const bad = new Set(), mark = finger(...['/titles.json', '/ask.json', '/en/titles.json', '/en/ask.json', '/way/cards-zh.json', '/way/cards-en.json'].map((p) => fs.readFileSync(file(p))));
   for (const [u, h] of [...pages(), ['/404.html', read('/404.html')]]) {
     if (h.match(/<html[^>]* data-v="([^"]*)"/)?.[1] !== mark) bad.add(`${u} 的 data-v`);
-    const wants = [...h.matchAll(/<script\b[^>]* src="([^"]+)"/g), ...h.matchAll(/ data-(?:src|fsrs)="([^"]+)"/g), ...h.matchAll(/<link\b[^>]*href="([^"]+)"[^>]* as="(?:fetch|script)"/g)].map((m) => m[1]);
+    const wants = [...h.matchAll(/<script\b[^>]* src="([^"]+)"/g), ...h.matchAll(/ data-(?:src|fsrs|way|guard|table)="([^"]+)"/g), ...h.matchAll(/<link\b[^>]*href="([^"]+)"[^>]* as="(?:fetch|script)"/g)].map((m) => m[1]);
     if (!wants.length) bad.add(`${u} 没有脚本`);
     for (const x of wants) { const f = file(new URL(x, ORIGIN + u).pathname); if (!f || new URL(x, ORIGIN + u).search !== '?v=' + finger(fs.readFileSync(f))) bad.add(`${u} 要的 ${x}`); }
   }
   assert.deepEqual([...bad], []);
-  for (const f of ['app.js', 'ask.js']) for (const m of read('/' + f).matchAll(/fetch\([^)]*\.json[^)]*/g)) assert.match(m[0], /\?v=/, `${f} 取数据没带指纹`);
+  for (const f of ['app.js', 'ask.js', 'cut.js']) for (const m of read('/' + f).matchAll(/(?:fetch|get)\([^)]*\.json[^)]*/g)) assert.match(m[0], /\?v=/, `${f} 取数据没带指纹`);
 });

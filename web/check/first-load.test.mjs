@@ -10,8 +10,7 @@ for (const u of ['/', '/chapters/', '/en/quiz/', '/quiz/all/', '/en/quiz/all/', 
 });
 const A = STATES.find((x) => x.l === 'zh' && x.state === 'ready' && /^\d-/.test(x.tag.chapter)); // 随便一页写好的，拿它的标题来搜
 const key = (o) => (a) => a.d.body.dispatchEvent(new a.w.KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...o }));
-// 首页的搜索框是新样子，别的页是旧样子，两个都试
-for (const u of ['/zh/', '/chapters/']) for (const [name, act] of [['点放大镜', (a) => a.$('[data-search]').click()], ['按 /', key({ key: '/' })], ['按 Ctrl+K', key({ key: 'k', ctrlKey: true })]]) test(`${name}：打开搜索，这时才下载目录，只下载一次；下载完之前打的字不丢 ${u}`, async () => {
+for (const u of ['/chapters/', '/core/how-to/run-mil/']) for (const [name, act] of [['点放大镜', (a) => a.$('[data-search]').click()], ['按 /', key({ key: '/' })], ['按 Ctrl+K', key({ key: 'k', ctrlKey: true })]]) test(`${name}：打开搜索，这时才下载目录，只下载一次；下载完之前打的字不丢 ${u}`, async () => {
   const a = await open(u); assert.equal(count(a, /titles\.json/), 0); act(a); type(a, A.title); await until('搜索结果', () => a.$$('#sres a').some((x) => new URL(x.href).pathname === A.url));
   a.$('#sr').close(); act(a); await wait(40); assert.equal(count(a, /titles\.json/), 1); a.close();
 });
@@ -24,8 +23,8 @@ const engine = async (lang) => {
   const p = await import(pathToFileURL(DIST + '/pagefind/pagefind.js').href + '?first-' + lang); await p.options({ basePath: ORIGIN + '/pagefind/', baseUrl: '/' }); await p.init(); return p;
 };
 // [词, 第一条该是哪页]。没写哪页的，第一条的标题里要有这个词。那几页都还没写好的词先跳过，写好了自动又查
-const FIRST = { zh: ['/zh/', [['FPY', /line-transfer|glossary|metrics|yield/], ['WBS', /glossary|build-schedule/], ['良率'], ['首件', /glossary|line-transfer|sop/], ['FAT'], ['SAT'], ['启动会'], ['怎么读'], ['每日练习'], ['风险报告']]],
-  en: ['/', [['FPY', /line-transfer|glossary|metrics|yield/], ['SAT'], ['stage gate', /stage-gates/], ['Ishikawa', /quality-tools|root-cause|glossary/], ['GR&R', /msa|quality-tools|metrics|glossary/], ['kick off', /kickoff|qa-list/]]] };
+const FIRST = { zh: ['/chapters/', [['FPY', /line-transfer|glossary|metrics|yield/], ['WBS', /glossary|build-schedule/], ['良率'], ['首件', /glossary|line-transfer|sop/], ['FAT'], ['SAT'], ['启动会'], ['怎么读'], ['每日练习'], ['风险报告']]],
+  en: ['/en/chapters/', [['FPY', /line-transfer|glossary|metrics|yield/], ['SAT'], ['stage gate', /stage-gates/], ['Ishikawa', /quality-tools|root-cause|glossary/], ['GR&R', /msa|quality-tools|metrics|glossary/], ['kick off', /kickoff|qa-list/]]] };
 for (const [lang, [u, list]] of Object.entries(FIRST)) test(`搜索（标题加正文），第一条合理：${lang}`, async () => {
   const p = await engine(lang), a = await open(u, { ...NEWCOMER, before: (w) => { w.pagefindStub = { init: async () => {}, search: (q) => p.search(q) }; } }); a.$('[data-search]').click(); const bad = [], can = ([q, want]) => (want ? written(lang, want) : STATES.some((x) => x.l === lang && x.state === 'ready' && x.title.toLowerCase().includes(q.toLowerCase()))); assert.ok(list.filter(can).length, '一个词都没得查');
   for (const [q, want] of list.filter(can)) { type(a, q); await until(`搜「${q}」`, () => a.$('#sres a')); await wait(120); const t = a.$('#sres a'); if (!(want ? want.test(t.href) : t.querySelector('b').textContent.toLowerCase().includes(q.toLowerCase()))) bad.push(`${q}：${t.textContent.slice(0, 40)} ${t.href}`); }
@@ -33,9 +32,9 @@ for (const [lang, [u, list]] of Object.entries(FIRST)) test(`搜索（标题加�
   if (lang === 'zh') { const from = process.cpuUsage(); type(a, '客户说这周的良率又掉了而且产线停了两次我们要在周五之前给出临时对策'.repeat(3)); await until('很长的一句话', () => a.$('#sres a')); const ms = Math.round(process.cpuUsage(from).user / 1000); assert.ok(ms < 3000, `算了 ${ms} 毫秒`); /* 算的是这次搜索自己用掉的时间，不是钟上的：几项检查一起跑、机器忙的时候也准 */ }
   a.close(); await p.destroy?.();
 });
-// 打一个术语，第一条是讲它的页（术语表、速查、怎么做、为什么、检查表）或者拿来用的，不是虚构项目、案例、练习。看的是全部术语，隔几个抽一个，「项目经理」每次都查（首页有一个情况带着这个词，通到虚构项目）；不为哪个词开例外
+// 打一个术语，第一条是讲它的页（术语表、速查、怎么做、为什么、检查表）或者拿来用的，不是虚构项目、案例、练习。看的是全部术语，隔几个抽一个，「项目经理」每次都查（九章页有一个情况带着这个词，通到虚构项目）；不为哪个词开例外
 for (const lang of ['zh', 'en']) test(`搜一个术语，第一条不是编出来的例子：${lang}`, async () => {
-  const p = await engine(lang), a = await open(lang === 'zh' ? '/zh/' : '/', { ...NEWCOMER, before: (w) => { w.pagefindStub = { init: async () => {}, search: (q) => p.search(q) }; } }); a.$('[data-search]').click(); type(a, 'x'); await until('目录', () => !/loading|加载/.test(a.$('#sres').textContent));
+  const p = await engine(lang), a = await open(lang === 'zh' ? '/chapters/' : '/en/chapters/', { ...NEWCOMER, before: (w) => { w.pagefindStub = { init: async () => {}, search: (q) => p.search(q) }; } }); a.$('[data-search]').click(); type(a, 'x'); await until('目录', () => !/loading|加载/.test(a.$('#sres').textContent));
   const made = new Set(STATES.filter((x) => /^beside:(heron|falcon)$/.test(x.tag.chapter) || ['案例', '练习'].includes(x.tag.kind)).map((x) => x.url)), all = data('terms').filter((t) => t.cat !== '软件'), some = all.filter((t, i) => i % 9 === 0 || t.id === 'project_manager').flatMap((t) => [t.ab, t[lang]].filter(Boolean)), bad = []; assert.ok(made.size > 30 && some.length > 40);
   for (const q of some) { type(a, q); const t = await until(`搜「${q}」`, () => a.$('#sres a')); if (made.has(new URL(t.href).pathname)) bad.push(`${q}：${t.href}`); } await wait(200); assert.deepEqual(bad, []); a.close(); await p.destroy?.();
 });

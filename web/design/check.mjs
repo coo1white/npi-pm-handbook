@@ -1,5 +1,5 @@
 // 检查做好的网站守不守 RULES.md：存好的每一页，和打开以后才由脚本画出来的画面（design/drawn.mjs）。用法：node design/check.mjs dist目录；有一条不过就退出码 1，约 20 秒。
-import fs from 'node:fs'; import path from 'node:path'; import { load } from 'cheerio'; import { rules, css as tokenCss, pen as tokenPen, SITE, TALL } from './tokens.mjs'; import { byClass, checkSystemCss, checkSystemPage, checkValues, isSystemPage, parse, ratio, sheets } from './system-check.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { load } from 'cheerio'; import { rules, css as tokenCss, pen as tokenPen, SITE, TALL } from './tokens.mjs'; import { byClass, checkCut, checkSystemCss, checkSystemPage, checkValues, isSystemPage, parse, ratio, sheets } from './system-check.mjs';
 // 两套设计：<body class="page"> 的页（首页）用新的，那几条在 system-check.mjs；别的页和它们的样式还守 RULES.md，一条不少。
 const R = rules();
 export const bad = [];
@@ -95,7 +95,7 @@ export function checkPage(h, where, url = where, marks = new Set(), system = '')
   if (!isSystemPage(h)) for (const m of h.matchAll(/\sstyle="([^"]*)"/g)) if (/#[0-9a-f]{3}|color|font|background|border|px/i.test(m[1])) fail('no colours or sizes inside a page', where, m[1].slice(0, 80)); // 新页面上这一条更严，见 system-check.mjs
   if (/<style[\s>]/.test(h)) fail('no colours or sizes inside a page', where, '<style>');
   for (const m of h.matchAll(/<(?:script|img|iframe|source|video|audio)[^>]*\ssrc="((?:https?:)?\/\/[^"]+)"|<link[^>]*rel="(?:stylesheet|preload|icon)"[^>]*href="((?:https?:)?\/\/[^"]+)"/g)) fail('no outside files, fonts or pictures', where, m[1] || m[2]);
-  for (const m of body.matchAll(/<img[^>]*>/g)) fail('no decorative pictures', where, m[0].slice(0, 80));
+  if (!isSystemPage(h)) for (const m of body.matchAll(/<img[^>]*>/g)) fail('no decorative pictures', where, m[0].slice(0, 80)); // 首页那一张照片，规矩在 system-check.mjs 的 one photo
   // 图只有两种宽：电脑上 704，手机上和放在文字旁边的 342（RULES.md 第 8 节），别的宽度会被缩放，字就不是表里的字号了
   for (const [fig] of body.matchAll(/<figure class="fig[\s\S]*?<\/figure>/g)) for (const m of fig.matchAll(/<svg[^>]*\sviewBox="([\d.-]+) ([\d.-]+) ([\d.]+) /g)) if (![704, 342].includes(+m[3])) fail('two widths for a diagram', where, `${(fig.match(/id="([^"]+)"/) || [])[1]} is ${m[3]} wide`);
   // 打开就看得到的图：电脑上、手机上各最高多少（第 8 节）。折起来的不管
@@ -118,7 +118,7 @@ export function checkPage(h, where, url = where, marks = new Set(), system = '')
   { const N = { ok: /^(绿|green)/i, ink: /^(黄|yellow)/i, bad: /^(红|red)/i }; for (const [, svg, rest] of body.matchAll(/<span class="mk"[^>]*>(<svg[\s\S]*?<\/svg>)([\s\S]{0,200})/g)) { const c = (svg.match(/class="s-(ok|ink|bad)" d="M12 3\.500a/) || [])[1]; if (c && !N[c].test(rest.replace(/<span class="unseen"[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim())) { fail('a ring has its colour word', where, rest.replace(/<[^>]*>?/g, '').trim().slice(0, 40)); break; } } }
   // 表格不能被压成一条：表格和它外面那层的类名，不能和小记号的类名撞上
   for (const m of body.matchAll(/<(?:table|div)[^>]*class="([^"]*)"/g)) if (m[0].startsWith('<table') || /\btb\b/.test(m[1])) for (const c of m[1].split(/\s+/)) if (marks.has(c)) fail('a table is never squeezed', where, `.${c} is also a small mark`);
-  if (!/data-search/.test(h)) fail('search on every page', where, 'missing');
+  if (!isSystemPage(h) && !/data-search/.test(h)) fail('search on every page', where, 'missing'); // 首页没有搜索框：那一屏只问一句话（维护者 2026-12-29 定）
   if (!/href="[^"]*(\/|\/index\.html)?ask\/(index\.html)?"/.test(h)) fail('question box from every page', where, 'missing');
   if (isSystemPage(h) !== HOME.test(url)) fail('two kinds of page', where, isSystemPage(h) ? 'only the home page uses the new system' : 'the home page uses the new system');
   if (isSystemPage(h)) { if (!byClass(parse(h), 'home-first').length) fail('two kinds of page', where, 'a home page without its first screen'); bad.push(...checkSystemPage(h, where, system)); return true; }
@@ -203,7 +203,7 @@ if (process.argv[1] === import.meta.filename) {
   walk(root); for (const f of old.files) { checkCss(f.text, f.name); c++; } for (const f of system.files) { bad.push(...checkSystemCss(f.text, f.name, system.css)); c++; }
   if (!system.files.length) fail('two kinds of page', 'dist/_astro', 'no style sheet of the new system');
   // 新样式的原文也查：打包以后注释、写法会变，数值表只在原文里认得出
-  { const own = fs.readdirSync(path.join(WEB, 'src/styles/system')).filter((f) => f.endsWith('.css')).map((f) => [f, src('src/styles/system/' + f)]), all = own.map(([, t]) => t).join('\n'); for (const [f, t] of own) bad.push(...checkSystemCss(t, f, all)); bad.push(...checkValues(src('src/styles/system/values.css'))); }
+  { const own = fs.readdirSync(path.join(WEB, 'src/styles/system')).filter((f) => f.endsWith('.css')).map((f) => [f, src('src/styles/system/' + f)]), all = own.map(([, t]) => t).join('\n'); for (const [f, t] of own) bad.push(...checkSystemCss(t, f, all)); bad.push(...checkValues(src('src/styles/system/values.css')), ...checkCut(src('src/styles/system/cut.css'))); }
   for (const f of fs.readdirSync(root, { recursive: true })) if (/\.(html|md|txt|js|mjs|json|xml|svg)$/.test(f)) checkName(fs.readFileSync(path.join(root, f), 'utf8'), f);
   if (!CARRY) fail('old name', 'Base.astro', 'the script that carries over the old settings is gone, or it changed: update CARRY');
   if (src('src/styles/tokens.css') !== tokenCss()) fail('one source', 'tokens.css', 'does not match RULES.md; run node design/tokens.mjs');
@@ -219,9 +219,9 @@ if (process.argv[1] === import.meta.filename) {
     const h = '<!DOCTYPE html>' + d.documentElement.outerHTML; checkPage(h, s.name, s.url.slice(1).split('#')[0], undefined, system.css); checkName(h, s.name);
   }
   // 每个页面脚本都要有画面：新加一个脚本，就得在 drawn.mjs 里加它画的画面；脚本里写到的类名，样式表里都要有。
-  // behaviour.js 只在新页面上跑，看新样式；别的看旧样式。app.js 两种页都用：给新搜索框画的那几个类名（FRESH）看新样式，其余的旧样式里一个不能少
-  const scripts = [...fs.readdirSync(path.join(WEB, 'static')).filter((f) => f.endsWith('.js')).map((f) => '/' + f), '/assets/quiz.js'], has = classesIn(old.css), fresh = classesIn(system.css), FRESH = /^(hit$|search-)/;
-  for (const f of scripts) { if (!ran.has(f)) fail('every script has a screen', f, 'no state in design/drawn.mjs opens it'); for (const k of classesOf(src(f === '/assets/quiz.js' ? '../docs' + f : 'static' + f))) if (!(f === '/behaviour.js' || (f === '/app.js' && FRESH.test(k)) ? fresh : has).has(k)) fail('class without a style', f, '.' + k); }
+  // behaviour.js、cut.js 只在首页上跑，看新样式；别的看旧样式
+  const scripts = [...fs.readdirSync(path.join(WEB, 'static')).filter((f) => f.endsWith('.js')).map((f) => '/' + f), '/assets/quiz.js'], has = classesIn(old.css), fresh = classesIn(system.css);
+  for (const f of scripts) { if (!ran.has(f)) fail('every script has a screen', f, 'no state in design/drawn.mjs opens it'); for (const k of classesOf(src(f === '/assets/quiz.js' ? '../docs' + f : 'static' + f))) if (!(['/behaviour.js', '/cut.js'].includes(f) ? fresh : has).has(k)) fail('class without a style', f, '.' + k); }
 
   const known = KNOWN.map((k) => [k, bad.filter((b) => b.rule === k[0] && k[1].test(b.where) && k[2].test(b.what))]), real = bad.filter((b) => !known.some(([, l]) => l.includes(b)));
   const by = {}; for (const b of real) (by[b.rule] ||= []).push(b);

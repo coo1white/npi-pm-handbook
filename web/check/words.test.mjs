@@ -62,7 +62,7 @@ const WORDS = [
 ];
 const search = async (q, texts, where) => {
   const url = (i) => `/en/x${i}/`, page = (t, i) => ({ data: async () => ({ url: url(i), meta: { title: 'Page' }, content: t, excerpt: t }) });
-  const a = await open('/en/', { before: (w) => {
+  const a = await open('/en/chapters/', { before: (w) => {
     const real = w.fetch; w.fetch = async (u) => (/titles\.json/.test(u) ? new Response(JSON.stringify(where === '标题' ? texts.map((t, i) => ({ t, u: url(i), k: '', h: [] })) : [])) : real(u));
     w.pagefindStub = { init: async () => {}, search: async () => ({ results: where === '正文' ? texts.map((t, i) => ({ id: i, ...page(t, i) })) : [] }) };
   } });
@@ -77,7 +77,7 @@ for (const where of ['标题', '正文']) test(`搜索怎么比词：${where}`, 
   }
 });
 test('搜索：一个网址只出现一次；问手册：同一句话不说两遍，表格不念成竖线', async () => {
-  const a = await open('/zh/'); a.$('[data-search]').click(); const e = a.$('#sq');
+  const a = await open('/chapters/'); a.$('[data-search]').click(); const e = a.$('#sq');
   for (const q of ['良率', 'MIL', '涨价', '风险']) { e.value = q; e.dispatchEvent(new a.w.Event('input', { bubbles: true })); await until('搜索结果', () => a.$('#sres a')); await wait(60); const u = a.$$('#sres a').map((x) => x.href.split('#')[0]); assert.deepEqual(u, [...new Set(u)], q); }
   a.close();
   for (const u of ['/ask/', '/en/ask/']) {

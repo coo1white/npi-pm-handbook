@@ -18,8 +18,8 @@
   $$('[data-lang-to]').forEach((a) => a.addEventListener('click', () => keep(a.dataset.langTo)));
   if (lb && !lang0 && (navigator.language || '').toLowerCase().startsWith('zh') !== zh) lb.hidden = false;
   if (lb) $('[data-lb-x]').addEventListener('click', () => { lb.hidden = true; keep(zh ? 'zh' : 'en'); });
-  // 旧版面的语言菜单：按 Esc、点别处就收起来。新版面的由 behaviour.js 管
-  if (!$('.site-head')) { const shut = (keep) => $$('details.lang-menu[open]').forEach((d) => { if (d !== keep) d.open = false; }); document.addEventListener('click', (e) => shut(e.target.closest('details.lang-menu'))); addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const m = e.target.closest && e.target.closest('details.lang-menu[open]'); shut(); if (m) m.querySelector('summary').focus(); }); }
+  // 语言菜单：按 Esc、点别处就收起来。首页的由 behaviour.js 管
+  { const shut = (keep) => $$('details.lang-menu[open]').forEach((d) => { if (d !== keep) d.open = false; }); document.addEventListener('click', (e) => shut(e.target.closest('details.lang-menu'))); addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const m = e.target.closest && e.target.closest('details.lang-menu[open]'); shut(); if (m) m.querySelector('summary').focus(); }); }
   // 手机菜单
   const menu = $('#menu');
   $$('[data-menu]').forEach((b) => b.addEventListener('click', () => menu && menu.showModal()));
@@ -29,13 +29,12 @@
   // 首页的问答框：带着问题去问答页
   $$('[data-ask]').forEach((f) => { const t = f.elements.q; t.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !typing(e)) { e.preventDefault(); f.requestSubmit ? f.requestSubmit() : f.querySelector('button').click(); } }); if (!$('[data-ans]')) f.addEventListener('submit', (e) => { e.preventDefault(); if (t.value.trim()) location.href = abs(f.dataset.to) + '#q=' + encodeURIComponent(t.value.trim()); else t.focus(); }); });
   // 搜索：先在标题和小标题里找（整词匹配，中文不用分词），再用全文索引补
-  const dlg = $('#sr'), q = $('#sq'), res = $('#sres'), fresh = dlg && dlg.matches('.search-window'); // fresh：新版面的搜索框（home/parts.ts），上下键和选中由 behaviour.js 管
+  const dlg = $('#sr'), q = $('#sq'), res = $('#sres');
   let idx, full, bad, lost, turn = 0;
   // 全角的字母和标点当普通的比；一个字换一个字，标出来的位置才对得上
-  const fold = (s) => [...s].map((c) => { const n = c.normalize('NFKC').toLowerCase(); return n.length === c.length ? n : c; }).join('');
+  const fold = (s) => [...s].map((c) => { const n = c.normalize('NFKC').toLowerCase().replace(/[‘’]/, "'"); return n.length === c.length ? n : c; }).join('');
   const open = async (v) => {
-    // 先关菜单，再开搜索，关掉搜索时光标才回得去
-    if (fresh && $('dialog.drawer[open]')) $('dialog.drawer[open]').close(); if (!dlg.open) dlg.showModal(); if (typeof v === 'string') q.value = v; q.focus();
+    if (!dlg.open) dlg.showModal(); if (typeof v === 'string') q.value = v; q.focus();
     bad = lost = false; run();
     if (!idx) { try { idx = await fetch(BASE + 'titles.json?v=' + (R.dataset.v || '')).then((r) => { if (!r.ok) throw r.status; return r.json(); }); } catch { bad = true; } run(); }
     if (full === undefined) { full = null; try { full = await import(new URL(ROOT + 'pagefind/pagefind.js', location.href)); await full.init(); } catch { full = undefined; lost = true; } run(); }
@@ -54,12 +53,11 @@
   const way = (s, Y) => { const low = fold(s); return Y.find((W) => W.every((w) => find(low, w))); };
   const hit = (s, Y) => { const low = fold(s), W = way(s, Y) || Y[0]; let out = '', at = 0; for (;;) { let i = -1, n = 0; for (const w of W) { const k = find(low, w, at); if (k && (i < 0 || k[0] < i)) [i, n] = k; } if (i < 0) return out + esc(s.slice(at)); out += esc(s.slice(at, i)) + '<mark>' + esc(s.slice(i, i + n)) + '</mark>'; at = i + n; } };
   const has = (s, Y) => !!way(s, Y);
-  // 新版面里一组结果是一个 group，小标题是它的名字；没有结果时是一句话
-  const starts = fresh ? res.innerHTML : ''; // 还没打字时的四个去处
-  const show = (html) => { let n = 0; const at = fresh && $('[aria-selected=true]', res), keep = at && at.getAttribute('href'); res.innerHTML = !fresh ? html : !html ? starts : html.split(/(?=<h3>)/).map((part) => { const [, t = '', body = part] = part.match(/^<h3>([^]*?)<\/h3>([^]*)$/) || []; return !body ? `<div class="search-say"><p class="search-title">${t}</p></div>` : `<div role="group" aria-labelledby="sg${n}"><div class="search-group" id="sg${n++}">${t}</div>${body.replace(/<a /g, '<a class="hit" role="option" tabindex="-1" ')}</div>`; }).join(''); const same = keep && $$('.hit', res).find((a) => a.getAttribute('href') === keep); if (same) same.setAttribute('aria-selected', 'true'); };
+  const show = (html) => { res.innerHTML = html; };
   const msg = (s, b = '') => show(`<h3>${s}</h3>${b}`);
   const askLink = (v) => `<a href="${esc(abs(zh ? '/ask/' : '/en/ask/'))}#q=${encodeURIComponent(v)}"><b>${zh ? '拿这句话去问手册' : 'Ask the handbook this question'}</b></a>`;
   const row = (u, t, k, w, sub) => `<a href="${esc(abs(u))}"><b>${hit(t, w)}</b><i>${esc(k)}</i>${sub ? `<span>${sub}</span>` : ''}</a>`;
+  // heard.ts 的那几句话还有别的说法（s）：打的字里有它就算，从词头比起，late 不会找到 template；= 开头的要一字不差；有 n 里的词（供应商）就不是客户说的那一句
   const run = async () => {
     const v = fold(q.value).trim(), w = ways(v.split(/\s+/)), me = ++turn;
     if (!v) { show(''); return; }
@@ -71,7 +69,7 @@
     const term = exact || (book && /^[\u4e00-\u9fff]{2,}$/.test(key) && book.w.filter((x) => x.slice(2).some((n) => n.startsWith(key))).sort((x, y) => x[1].length - y[1].length)[0]);
     // 首页的情况最先给。例外：打的正好是一个术语，那个情况又通到虚构项目（项目经理 → Falcon 线的教程），就放到最后的例子里，先看讲它的页
     const tale = new Set(idx.filter((p) => p.r > 1).map((p) => p.u));
-    for (const p of idx.filter((p) => p.a)) if (has(p.t, w) || v.includes(fold(p.t))) { const to = exact && tale.has(p.u) ? E : S; if (to.length < 5 && once(p.u)) to.push(row(p.u, p.t, p.k, w, esc(p.p))); }
+    for (const p of idx.filter((p) => p.a)) if (has(p.t, w) || v.includes(fold(p.t)) || !(p.n || []).some((x) => v.includes(x)) && (p.s || []).some((x) => (x[0] === '=' ? v === fold(x.slice(1)) : find(v, fold(x), 0, 1)))) { const to = exact && tale.has(p.u) ? E : S; if (to.length < 5 && once(p.u)) to.push(row(p.u, p.t, p.k, w, esc(p.p))); }
     for (const p of idx.filter((p) => !p.a && !p.g && !seen.has(p.u))) {
       if (has(p.t, w)) { const to = p.r > 1 ? E : A; if (to.length < 8 && once(p.u)) to.push(row(p.u, p.t, p.k, w)); if (to === A && !p.r) A.told = 1; }
       else { const h = p.h.find((x) => has(p.t + ' ' + x[1], w)), to = p.r > 1 ? E : B; if (h && to.length < 8 && once(p.u)) to.push(row(p.u + '#' + h[0], h[1], p.k, w, esc(p.t))); }
@@ -103,9 +101,9 @@
   if (dlg) {
     q.addEventListener('input', run);
     // 有的浏览器按第一下 Esc 只清空搜索框，这里一下就关
-    q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !typing(e) && !e.defaultPrevented) { e.preventDefault(); dlg.close(); } });
-    q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !typing(e)) { e.preventDefault(); const a = $('[aria-selected=true]', res) || $('a', res); if (a) a.click(); } });
-    dlg.addEventListener('click', (e) => { if (e.target === dlg && !fresh) dlg.close(); if (e.target.closest('a')) dlg.close(); });
+    q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !typing(e)) { e.preventDefault(); dlg.close(); } });
+    q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !typing(e)) { e.preventDefault(); const a = $('a', res); if (a) a.click(); } });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); if (e.target.closest('a')) dlg.close(); });
     $$('[data-search]').forEach((b) => b.addEventListener('click', () => open(b.dataset.search || undefined)));
     // Safari 关上搜索后，光标还留在看不见的搜索框里：那不算正在打字，再按 / 照样打开，按 Enter 也不会跳走
     dlg.addEventListener('close', () => { if (dlg.contains(document.activeElement)) document.activeElement.blur(); });

@@ -1,17 +1,16 @@
 // 新设计系统的检查（design/system-check.mjs）自己也要有人查：每一条规则塞一个坏例子，看它抓不抓得到；好的例子不能误报。
 // 不开网站也能跑：样式读 src/styles/system/，页面用 home/*.ts 现画
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-import { checkSystemCss, checkSystemPage, checkValues, classesIn, count, PHOTO, rulesOf, sheets } from '../design/system-check.mjs';
-import { drawer, footer, header, search } from '../src/home/parts.ts'; import { homePage } from '../src/home/page.ts';
-const WEB = path.join(import.meta.dirname, '..'), src = (f) => fs.readFileSync(path.join(WEB, 'src', f), 'utf8'), FILES = fs.readdirSync(path.join(WEB, 'src/styles/system')).filter((f) => f.endsWith('.css')), VALUES = src('styles/system/values.css'), CSS = FILES.map((f) => src('styles/system/' + f)).join('\n');
-const tax = JSON.parse(src('config/taxonomy.json'));
+import { checkCut, checkSystemCss, checkSystemPage, checkValues, classesIn, count, rulesOf, sheets } from '../design/system-check.mjs';
+import { footer } from '../src/home/parts.ts'; import { homePage } from '../src/home/page.ts';
+const WEB = path.join(import.meta.dirname, '..'), src = (f) => fs.readFileSync(path.join(WEB, 'src', f), 'utf8'), FILES = fs.readdirSync(path.join(WEB, 'src/styles/system')).filter((f) => f.endsWith('.css')), VALUES = src('styles/system/values.css'), CUT = src('styles/system/cut.css'), CSS = FILES.map((f) => src('styles/system/' + f)).join('\n');
 /** 首页，和 layouts/SystemBase.astro 拼出来的一样，少了 <head> */
-const home = (lang) => { const chapters = tax.chapters.map((x) => ({ n: x.n, id: x.id, on: x.on, name: x[lang], url: `${lang === 'zh' ? '/' : '/en/'}chapters/${x.id}/` })), a = { lang, isHome: true, other: lang === 'zh' ? '/' : '/zh/', chapters }; return `<!doctype html><html lang="${lang}"><head></head><body class="page"><a class="skip" href="#main">x</a>${header(a)}<main id="main">${homePage(lang, chapters)}</main>${footer(a)}${drawer(a)}${search(lang)}</body></html>`; };
+const home = (lang) => `<!doctype html><html lang="${lang}"><head></head><body class="page"><a class="skip" href="#main">x</a><main id="main">${homePage(lang, { way: '/way/way.js', guard: '/way/guard.js', table: `/way/${lang}.json` })}</main>${footer(lang)}</body></html>`;
 const PAGE = { en: home('en'), zh: home('zh') }, seen = new Set(), rules = (list) => { const l = [...new Set(list.map((b) => b.rule))]; l.forEach((r) => seen.add(r)); return l; };
 const css = (text) => rules(checkSystemCss(text, '试', CSS + text)), page = (from, to, lang = 'en', sheet = CSS) => { const h = typeof from === 'function' ? from(PAGE[lang]) : PAGE[lang].replace(from, to); assert.notEqual(h, PAGE[lang], `坏例子没有改到页面：${from}`); return rules(checkSystemPage(h, '试', sheet)); };
 
 test('现在的样式和两种语言的首页都守规则', () => {
-  assert.ok(FILES.length >= 3); for (const f of FILES) assert.deepEqual(checkSystemCss(src('styles/system/' + f), f, CSS), []); assert.deepEqual(checkValues(VALUES), []);
+  assert.ok(FILES.length >= 2); for (const f of FILES) assert.deepEqual(checkSystemCss(src('styles/system/' + f), f, CSS), []); assert.deepEqual(checkValues(VALUES), []); assert.deepEqual(checkCut(CUT), []);
   for (const l of ['en', 'zh']) assert.deepEqual(checkSystemPage(PAGE[l], l, CSS), []);
 });
 test('样式：颜色、尺寸、字号、圆角、时间都按名字写', () => {
@@ -24,11 +23,9 @@ test('样式：渐变只用来淡出，影子只有一种，不切字，不用�
   for (const [x, rule] of [['background:linear-gradient(to right,var(--accent),#92b0ff)', 'a gradient only fades to the ground'], ['background:radial-gradient(transparent,var(--card))', 'a gradient only fades to the ground'], ['box-shadow:0 1px 2px var(--line)', 'shadow by name'], ['text-overflow:ellipsis', 'text cut off'], ['-webkit-line-clamp:2', 'text cut off'], ['text-transform:uppercase', 'no all-capitals']]) assert.ok(css(`.a{${x}}`).includes(rule), x);
   for (const x of ['background:linear-gradient(to bottom,transparent,var(--card) 88%)', 'background:linear-gradient(#0000, var(--card))', 'box-shadow:var(--shadow-float)', 'box-shadow:inset 0 0 0 1px var(--accent)', 'box-shadow:none', 'text-transform:none']) assert.deepEqual(css(`.a{${x}}`), [], x);
 });
-test('样式：只有一张照片，手机上不下载；字体只有自己的两种；换版面只在四个宽度；纸上用电脑的版面', () => {
-  const wide = '@media screen and (min-width:768px)', photo = `background-image:url("${PHOTO}")`; assert.deepEqual(css(`${wide}{.home-first{${photo}}}`), []); assert.deepEqual(css(`${wide}{.home-first{background-image:url(${PHOTO})}}`), []);
-  assert.deepEqual(css(`.home-first{${photo}}`), ['a phone doesn’t load the photo']); assert.deepEqual(css(`@media screen and (max-width:767px){.home-first{${photo}}}`), ['a phone doesn’t load the photo']);
-  for (const x of [`${wide}{.home-end{${photo}}}`, `${wide}{.home-first{background-image:url(/pictures/two.webp)}}`, '.a{background:url(https://example.com/a.png)}', '@import "/a.css";']) assert.deepEqual(css(x), ['no other files or pictures'], x);
-  assert.deepEqual(css('@font-face{font-family:"X";src:url("https://fonts.example.com/x.woff2") format("woff2")}'), ['our two fonts only']);
+test('样式：不放图片；字体只有自己的两种；换版面只在四个宽度；纸上用电脑的版面', () => {
+  for (const x of ['@media screen and (min-width:768px){.home-words{background-image:url("/pictures/a.webp")}}', '.a{background:url(https://example.com/a.png)}', '@import "/a.css";']) assert.deepEqual(css(x), ['no other files or pictures'], x);
+  for (const x of ['https://fonts.example.com/x.woff2', '/fonts/other-400.woff2', '/fonts/song-700.woff2']) assert.deepEqual(css(`@font-face{font-family:"X";src:url("${x}") format("woff2")}`), ['our two fonts only'], x); assert.deepEqual(css('.a{font-family:var(--font-cut)}'), ['our two fonts only']); // 首页大字的字体，别处不能用
   assert.deepEqual(css('@media screen and (max-width:900px){.a{margin:0}}'), ['the layout changes at four widths']); assert.deepEqual(css('@media screen and (min-width:1279px){.a{margin:0}}'), ['the layout changes at four widths']); assert.deepEqual(css('@media screen and (min-width:1280px){.a{margin:0}}'), []);
   assert.deepEqual(css('@media (max-width:767px){.a{margin:0}}'), ['paper keeps the computer layout']);
 });
@@ -38,32 +35,35 @@ test('数值表：对比度不够、几份深色浅色对不上，都抓得到',
   assert.ok(values(/--muted:#55555e/, '--muted:#99999e').includes('contrast')); assert.ok(values(/--dept-quality:#ffd43b/, '--dept-quality:#4a4a52').includes('contrast')); assert.ok(values(/--on-black-muted:#c8c8cc/, '--gone:#c8c8cc').includes('contrast'));
   assert.deepEqual(values(/(prefers-color-scheme:dark[^]*?--bg:)#17171a/, '$1#17171b'), ['two themes']); assert.deepEqual(values(/(@media print[^]*?--line:)#e4e4e8/, '$1#e4e4e9'), ['two themes']); assert.deepEqual(values(/@media screen and \(prefers-color-scheme:dark\)\{[^]*$/, ''), ['two themes']);
 });
+test('首页自己的颜色：字不够清楚，或者少了一个，都抓得到', () => { for (const [from, to] of [['--cut-ghost:#a99d8d', '--cut-ghost:#5d554b'], ['--cut-soft:#c4b8a8', '--gone:#c4b8a8'], ['--cut-on-spark:#1a120b', '--cut-on-spark:#8a7a60']]) { const t = CUT.replace(from, to); assert.notEqual(t, CUT); assert.deepEqual(rules(checkCut(t)), ['contrast'], to); } });
 test('页面：没有样子的类名、写死的样子、重复的编号、指空的名字、没写类型的按钮', () => {
-  assert.deepEqual(page('class="home-end', 'class="nope home-end'), ['class without a style']); for (const x of ['color:red', 'left:12px', 'left:3%;margin:0', '--cut:3%']) assert.deepEqual(page('class="t-display"', `class="t-display" style="${x}"`), ['no colours or sizes inside a page'], x);
-  assert.deepEqual(page('</main>', '</main><p class="visually-hidden" role="status" style="top: 0px;"></p>'), []); assert.deepEqual(page('</main>', '</main><p class="muted" style="top: 0px;"></p>'), ['no colours or sizes inside a page']);
-  assert.deepEqual(page('class="tool-cards', 'id="book" class="tool-cards'), ['an id stands once']); assert.deepEqual(page('aria-controls="sres"', 'aria-controls="gone"'), ['a name points to something']); assert.deepEqual(page('type="button" data-search', 'data-search'), ['a button has a type']);
+  const at = '<div class="home-say">', add = (x) => page(at, x + at);
+  assert.deepEqual(page(at, '<div class="nope home-say">'), ['class without a style']); for (const x of ['color:red', 'left:12px', 'left:3%;margin:0', '--cut:3%', '--below:12px']) assert.deepEqual(page(at, `<div class="home-say" style="${x}">`), ['no colours or sizes inside a page'], x);
+  assert.deepEqual(page('<section class="home-first', '<section style="--below: 412px;" class="home-first'), []); assert.deepEqual(page('<section class="home-first', '<section style="--below: 412px; top: 3px" class="home-first'), ['no colours or sizes inside a page']);
+  assert.deepEqual(page('</section>', '</section><p class="visually-hidden" role="status" style="top: 0px;"></p>').filter((x) => x !== 'one screen'), []);
+  assert.deepEqual(add('<p id="home-q"></p>'), ['an id stands once']); assert.deepEqual(add('<p aria-controls="gone"></p>'), ['a name points to something']); assert.deepEqual(add('<button></button>'), ['a button has a type']);
 });
 test('页面：图里的东西按不到，图说的话有字，颜色旁边有它的词', () => {
-  assert.deepEqual(page('<div class="tool-card-view" aria-hidden="true" inert>', '<div class="tool-card-view" aria-hidden="true">'), ['a window on a page is a picture']); assert.ok(page(/(<div class="tool-card-view"[^>]*?) aria-hidden="true"/, '$1').includes('a window on a page is a picture'));
-  assert.ok(page('<div class="window" aria-hidden="true" inert>', '<div class="window">').includes('a window on a page is a picture'));
-  assert.ok(page((h) => h.replace('<div class="window" aria-hidden="true" inert>', '<div class="window" aria-hidden="true">').replace('<a class="work-item">', '<a class="work-item" href="/">')).includes('nothing to press in a hidden picture'));
-  assert.ok(page(/<figcaption class="visually-hidden">The sample[^<]*<\/figcaption>/, '').includes('a hidden picture is told in words'));
-  assert.deepEqual(page(/(<span class="dept dept-purchasing">)Planning/, '$1'), ['a colour has its word']); assert.deepEqual(page(/(<b class="bad-word">)Fail/, '$1'), ['a colour has its word']); assert.deepEqual(page(/(<\/svg>)Pass/, '$1'), ['a colour has its word']);
-  assert.deepEqual(page('<p class="decision-why">', '<table class="table"><thead><tr><th>A</th></tr></thead></table><p class="decision-why">'), ['a heading names its column']);
+  const at = '<div class="home-say">', add = (x) => page(at, x + at);
+  assert.deepEqual(add('<div class="tool-card-view"></div>'), ['a window on a page is a picture']); assert.deepEqual(add('<div aria-hidden="true"><button type="button"></button></div>'), ['nothing to press in a hidden picture']); assert.deepEqual(add('<div aria-hidden="true" inert><button type="button"></button></div>'), []);
+  assert.deepEqual(add('<figure><div aria-hidden="true">x</div></figure>'), ['a hidden picture is told in words']); assert.deepEqual(add('<figure><figcaption>x</figcaption><div aria-hidden="true">x</div></figure>'), []);
+  for (const x of ['<b class="bad-word"></b>', '<span class="dept dept-quality"></span>', '<span class="state"><svg></svg></span>']) assert.deepEqual(add(x), ['a colour has its word'], x);
+  assert.deepEqual(add('<table class="table"><thead><tr><th>A</th></tr></thead></table>'), ['a heading names its column']);
 });
-test('页面：每一段最多一个实心按钮，都通到同一步；换个类名也算', () => {
-  assert.deepEqual(page('<a class="btn" href', '<a class="btn main" href'), ['one main button in each part', 'every main button is the same step']);
-  assert.deepEqual(page('<a class="btn small"', '<a class="btn main small"'), ['one main button in each part']); // 页头的那个
-  assert.deepEqual(page('<a class="btn" href', '<a class="new" href', 'en', CSS + '.new{background:var(--accent)}'), ['one main button in each part', 'every main button is the same step']);
-  assert.deepEqual(page((h) => h.replace(/(class="home-end[^]*?class="btn main" href=")[^"]*/, '$1/en/toolbox/')), ['every main button is the same step']);
+test('页面：每一段最多一个实心按钮，页脚里一个都没有；换个类名也算', () => {
+  const at = '<div class="home-say">', two = (cls) => [1, 2].map(() => `<button type="button" class="${cls}"></button>`).join('') + at; assert.deepEqual(page(at, two('btn main')), ['one main button in each part']); assert.deepEqual(page(at, two('new'), 'en', CSS + '.new{background:var(--accent)}'), ['one main button in each part']);
+  assert.deepEqual(page('<p class="foot-name">', '<a class="btn main" href="/">x</a><p class="foot-name">'), ['one main button in each part']);
 });
-test('首页：每一段有名字，链接不超过 20 个，字数、第一屏的四行、每张卡片一个去处', () => {
-  assert.deepEqual(page('<h1 class="t-display">', '<p class="t-display">'), ['the first screen']); assert.deepEqual(page(' aria-labelledby="ai"', ''), ['one named section for each part']); assert.deepEqual(page('</section></main>', '</section><p>x</p></main>'), ['one named section for each part']);
-  assert.deepEqual(page('<p class="decision-why">', '<p class="decision-why"><a href="/en/ask/">x</a>'), ['at most 20 links']);
-  for (const [l, first, files, title, end] of [['en', 'two more words', 'one', 'word '.repeat(40), 'four more words here now'], ['zh', '又多了几个字', '多', '字'.repeat(60), '又多了几个字']]) for (const [at, more] of [['<p class="t-small">', first], ['<h3 class="tool-card-title">', files], [/<h2 class="t-title home-title" id="book">/, title], [/<h2 class="t-title" id="end">/, end]]) assert.deepEqual(page((h) => h.replace(at, (x) => x + more + ' '), 0, l), ['few words on the home page'], `${l} ${at}`);
-  assert.deepEqual(page('<p class="work-next">', '<p class="work-next">five more words in here '), ['few words on the home page']); assert.deepEqual(page('work-row work-lead', 'work-row'), ['the first window']); assert.deepEqual(page(/<li class="work-row work-fades">[^]*?<\/li>/, ''), ['the first window']);
-  assert.deepEqual(page(/<span class="visually-hidden">: Project schedule<\/span>/, ''), ['one stop on each card']); assert.deepEqual(page(/<a href="[^"]*projects\/">Examples<\/a>/, '$&<a href="/en/quiz/">Practice</a>'), ['three places']);
-  assert.deepEqual(page('Decide by 5:00', 'Coming soon. Decide by 5:00'), ['no promises on the home page']); assert.deepEqual(page('<p class="decision-why">', '<img src="/pictures/rail.webp" alt="x"><p class="decision-why">'), ['no other files or pictures']);
+test('首页：只有一屏，一句大字，一个问题，一条不打字也能走的路，字数有上限', () => {
+  assert.deepEqual(page('</section></main>', '</section><section></section></main>'), ['one screen']); assert.deepEqual(page('</section></main>', '</section><p>x</p></main>'), ['one screen']);
+  for (const [from, to] of [[/<h1>[^]*?<\/h1>/, ''], ['</h1>', '</h1><h1>x</h1>'], ['<label for="home-q">', '<label for="other">'], [/<label for="home-q">[^<]*/, '<label for="home-q">'], [' aria-label="Show me the first step"', ''], ['href="/en/chapters/">Or', 'href="/en/ask/">Or']]) assert.deepEqual(page(from, to), ['the first screen'], String(from));
+  assert.deepEqual(page('<p class="home-more">', '<p class="home-more">' + '<a href="/en/ask/">x</a>'.repeat(3)), ['at most three links']);
+  for (const [l, many] of [['en', 'word '.repeat(40)], ['zh', '字'.repeat(70)]]) assert.deepEqual(page('<p class="home-who">', '<p class="home-who">' + many, l), ['few words on the home page'], l);
+  assert.deepEqual(page('<p class="home-who">', '<p class="home-who">Coming soon. '), ['no promises on the home page']);
+});
+test('首页：打的字发不出去', () => { for (const [from, to] of [['<form ', '<form action="/ask/" '], [' action="/en/chapters/"', ''], [' action="/en/chapters/"', ' action="/en/chapters/?q=1"'], ['<form ', '<form method="post" '], ['<input id="home-q"', '<input name="q" id="home-q"']]) assert.deepEqual(page(from, to), ['what you type stays here'], to); });
+test('首页：只有一张照片，是衬底，手机和电脑、新旧浏览器各有各的', () => {
+  for (const [from, to] of [[' alt=""', ' alt="A laser"'], [' aria-hidden="true"><picture', '><picture'], [/<picture[^]*?<\/picture>/, ''], ['<p class="home-who">', '<img src="/a.webp" alt=""><p class="home-who">'], [/<source type="image\/avif" media[^>]*>/, ''], [/<source type="image\/webp" srcset[^>]*>/, ''], [' sizes="max(126vw, 240vh)"', '']]) assert.deepEqual(page(from, to), ['one photo'], String(from));
 });
 test('字怎么数：英文数词，中文数汉字，夹着的英文词和数字一个算一个', () => { assert.equal(count('Free, no sign-up. — 3 of 4', 'en'), 6); assert.equal(count('公式写好的 Excel 模板，1,600 台', 'zh'), 11); });
 test('打包好的样式也读得懂：套在 @media 里的、压成一行的', () => { const l = rulesOf('@charset "utf-8";.a{b:c;d:url(x;y)}@media screen and (max-width:767px){.e,.f .g{h:i}}@font-face{j:k}'); assert.deepEqual(l.map((r) => [r.media, r.selector, r.body]), [['', '.a', [['b', 'c'], ['d', 'url(x;y)']]], ['@media screen and (max-width:767px)', '.e,.f .g', [['h', 'i']]], ['', '@font-face', [['j', 'k']]]]); assert.deepEqual([...classesIn('.a:hover .b-c,.d{e:f}')], ['a', 'b-c', 'd']); });

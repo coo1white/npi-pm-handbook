@@ -4,7 +4,7 @@ White page, thin borders, one blue, two fonts, eight sizes. Every page looks lik
 
 This file is the one source for how the handbook site looks. The site reads its colours, sizes and spaces from the tables below, `design/check.mjs` reads the same tables and fails a page that breaks a rule a machine can check, except the known cases listed there as `KNOWN`, and `design/system.mjs` turns this file into the design system page. Status: first version, 2026-12-26. A change here needs the maintainer's yes.
 
-**The home page doesn't follow this file.** Since 2026-12-28 it uses the second design system: values in `src/styles/system/values.css`, parts next to it, rules in `design/system-check.mjs`, one bad example for each rule in `check/system-check.test.mjs`. A page says which system it uses by `<body class="page">`. Every other page keeps every rule below, until it moves over.
+**The home page doesn't follow this file.** Since 2026-12-28 it uses the second design system: values in `src/styles/system/values.css`, parts next to it, what only the home page has (its warm black, its two serif fonts, the one photo) in `src/styles/system/cut.css`, rules in `design/system-check.mjs`, one bad example for each rule in `check/system-check.test.mjs`. A page says which system it uses by `<body class="page">`. Every other page keeps every rule below, until it moves over.
 
 ## 1. Six rules
 
@@ -415,7 +415,7 @@ This is a rule for the whole site, not for one page.
 For people:
 
 - From the home page, a new reader reaches the answer to a common question in at most 3 presses.
-- The home page shows the tools first, then the nine chapters. The chapters page adds real situations in the reader's own words. The question box has its own page, and every page links to it.
+- The home page asks one question: where are you stuck? The reader types one line, and the first step appears in the same place, with who decides, a tool, and the words to say. When it isn't sure, it asks back once, with at most five choices. When someone is hurt, or talks about suicide, it says who to call before anything else, also offline. Everything else is on the chapters page, one press away. The question box has its own page, and every page links to it.
 - The menu, the contents list and the page title use the same words.
 - Headings go down one level at a time. Search and the question box can be reached from every page.
 - The question box says how sure it is: "What the handbook says", "These pages may help", or "I couldn't find this" with a way on. It never dresses up a weak match as an answer.

@@ -1,32 +1,30 @@
 ---
 // 用新设计系统的页面（设计系统第 2 版）。现在只有首页；别的页一批一批搬过来，搬完就删掉 Base.astro
-import '../styles/system/values.css'; import '../styles/system/parts.css'; import '../styles/system/home.css';
+import '../styles/system/values.css'; import '../styles/system/parts.css'; import '../styles/system/cut-fonts.css'; import '../styles/system/cut.css';
 import Meta from '../components/Meta.astro'; import { asset } from '../lib/asset';
-import { base, type Lang } from '../lib/data'; import { chapterList } from '../lib/view';
-import { WORDS, drawer, footer, header, search, type Around } from '../home/parts';
-interface Props { lang: Lang; title: string; desc: string; path: string; alt?: string; home?: boolean; place?: 0 | 1 | 2 }
-const { lang, title, desc, path, alt, home, place } = Astro.props;
-const around: Around = { lang, place, other: alt, isHome: home, chapters: chapterList(lang) };
+import { base, type Lang } from '../lib/data';
+import { WORDS, footer } from '../home/parts';
+interface Props { lang: Lang; title: string; desc: string; path: string; alt?: string }
+const { lang, title, desc, path, alt } = Astro.props;
+/** 打开就看得到的字：大字的小包、正文的三种粗细。答案里的大字用到时才下载 */
+const fonts = [lang === 'zh' ? 'song-600-home' : 'newsreader-500-home', ...['400', '500', '600'].map((w) => `ibm-plex-sans-${w}`)];
 ---
 <!doctype html>
-<html lang={lang} data-root="/" data-base={base(lang)} data-v="0000000000">
+{/* 首页一直是深色的：不看系统，也不看读者存的那个设置，更不改它，离开首页还是原来的 */}<html lang={lang} data-theme="dark" data-root="/" data-base={base(lang)} data-v="0000000000">
 <head>
-  <Meta lang={lang} title={title} desc={desc} path={path} alt={alt} home={home} />
+  <Meta lang={lang} title={title} desc={desc} path={path} alt={alt} home />
+  <meta name="theme-color" content="#0c0a09" />
   <link rel="icon" href="/icon.svg" />
-  {['400', '500', '600'].map((w) => <link rel="preload" href={`/fonts/ibm-plex-sans-${w}.woff2`} as="font" type="font/woff2" crossorigin />)}
-  {home && <link rel="preload" href="/pictures/rail.webp" as="image" type="image/webp" media="(min-width: 768px)" />}
+  {fonts.map((f) => <link rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin />)}
   {/* 旧名字存过的设置搬到新名字下，只搬一次 */}<script is:inline>try{var o='loopbook:',S=localStorage,K=Object.keys(S),i;for(i=0;i<K.length;i++)if(K[i].indexOf(o)===0){var n='yokoten:'+K[i].slice(o.length);if(S.getItem(n)===null)S.setItem(n,S.getItem(K[i]));S.removeItem(K[i])}}catch(e){}</script>
   {Astro.url.pathname === '/' && <script is:inline>try{var l=localStorage.getItem('yokoten:lang');if(l==='zh'||(!l&&/^zh/i.test(navigator.language||'')))location.replace('/zh/'+location.hash)}catch(e){}</script>}
-  <script is:inline>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('yokoten:theme')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
+  <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page">
   <a class="skip" href="#main">{WORDS[lang].skip}</a>
-  <Fragment set:html={header(around)} />
   <main id="main"><slot /></main>
-  <Fragment set:html={footer(around)} />
-  <Fragment set:html={drawer(around)} />
-  <Fragment set:html={search(lang)} />
+  <Fragment set:html={footer(lang)} />
+  <script is:inline src={asset('/cut.js')} defer></script>
   <script is:inline src={asset('/behaviour.js')} defer></script>
-  <script is:inline src={asset('/app.js')} defer></script>
 </body>
 </html>

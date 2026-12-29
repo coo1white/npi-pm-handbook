@@ -32,13 +32,13 @@ const redirects = {
   },
 };
 
-/** 搜索和问手册的两份数据是和页面一起建出来的，建的时候还不知道内容。建完以后算出指纹，写进每一页的 data-v，app.js、ask.js 取数据时带上。为什么要指纹，见 src/lib/asset.ts */
+/** 搜索、问手册和首页答案卡的数据是和页面一起建出来的，建的时候还不知道内容。建完以后算出指纹，写进每一页的 data-v，app.js、ask.js、cut.js 取数据时带上。为什么要指纹，见 src/lib/asset.ts */
 const dataMark = {
   name: 'data-mark',
   hooks: {
     'astro:build:done': ({ dir }) => {
       const at = (p) => path.join(dir.pathname, p), hash = createHash('sha256');
-      for (const f of ['titles.json', 'ask.json', 'en/titles.json', 'en/ask.json']) hash.update(fs.readFileSync(at(f)));
+      for (const f of ['titles.json', 'ask.json', 'en/titles.json', 'en/ask.json', 'way/cards-zh.json', 'way/cards-en.json']) hash.update(fs.readFileSync(at(f)));
       const mark = hash.digest('hex').slice(0, 10);
       for (const f of fs.readdirSync(dir.pathname, { recursive: true })) if (f.endsWith('.html')) { const h = fs.readFileSync(at(f), 'utf8'); if (h.includes('data-v="0000000000"')) fs.writeFileSync(at(f), h.replace('data-v="0000000000"', `data-v="${mark}"`)); }
     },
