@@ -123,8 +123,8 @@
   "id": 4,
   "page": "core/how-to/change-control.md",
   "ask": {
-   "zh": "客户要改规格或加功能",
-   "en": "The customer wants a change"
+   "zh": "图纸或规格又要改",
+   "en": "The design or spec is changing"
   },
   "first": {
    "zh": "复述一遍，说好什么时候答复。",
@@ -193,8 +193,8 @@
   "id": 6,
   "page": "core/how-to/get-others-to-deliver.md",
   "ask": {
-   "zh": "别的部门推不动，说没人手",
-   "en": "Another team says they have no time"
+   "zh": "别的部门推不动",
+   "en": "Another team won’t deliver"
   },
   "first": {
    "zh": "用一句话写清：要谁、哪天前、给什么，没有它会耽误什么。",
@@ -315,8 +315,8 @@
   "id": 10,
   "page": "core/how-to/run-8d.md",
   "ask": {
-   "zh": "客户收到坏件，今天就要答复",
-   "en": "The customer got bad parts"
+   "zh": "客户投诉坏件，要 8D",
+   "en": "Bad parts at the customer: 8D due"
   },
   "first": {
    "zh": "一小时内先回客户，同时停止出货。",
@@ -355,8 +355,8 @@
   "id": 11,
   "page": "core/how-to/write-faca.md",
   "ask": {
-   "zh": "要给客户写失效分析报告",
-   "en": "I have to write a failure report"
+   "zh": "要写失效分析（FACA）",
+   "en": "I have to write a FACA report"
   },
   "first": {
    "zh": "先写问题描述和围堵，写完就先发一版，别等根因查清。",
@@ -385,8 +385,8 @@
   "id": 12,
   "page": "core/how-to/run-mil.md",
   "ask": {
-   "zh": "问题一大堆，会开了也没用",
-   "en": "Too many issues, useless meetings"
+   "zh": "问题一大堆，没人认领",
+   "en": "Open issues, and nobody owns them"
   },
   "first": {
    "zh": "给每条问题定严重度、一个负责人、一个日期，急的排前面。",
@@ -548,8 +548,8 @@
   "id": 17,
   "page": "core/reference/decision-rights.md",
   "ask": {
-   "zh": "这件事我能不能自己定",
-   "en": "Can I decide this myself?"
+   "zh": "这件事该谁拍板",
+   "en": "Whose call is this?"
   },
   "first": {
    "zh": "查表看它归哪一格：自己定、提建议，还是等别人批。",
@@ -664,8 +664,8 @@
   "id": 21,
   "page": "english/business-complaint.md",
   "ask": {
-   "zh": "客户问，坏件的钱谁出",
-   "en": "Who pays for the bad parts?"
+   "zh": "客户要我们赔坏件的钱",
+   "en": "They want us to pay for bad parts"
   },
   "first": {
    "zh": "先问三样：哪一批、几件不良、现在停没停线。",
@@ -905,8 +905,8 @@
   "id": 28,
   "page": "english/supplier-delay.md",
   "ask": {
-   "zh": "供应商说，料要晚到",
-   "en": "The supplier says parts will be late"
+   "zh": "料要晚到，或快断料了",
+   "en": "Parts are late or running out"
   },
   "first": {
    "zh": "让供应商书面确认新日期，再算出产线哪天断料。",
@@ -1077,8 +1077,8 @@
   "id": 34,
   "page": "hardware/how-to/cost-down.md",
   "ask": {
-   "zh": "项目超支，成本要降下来",
-   "en": "We’re over budget and must cut costs"
+   "zh": "要把成本降下来",
+   "en": "We have to cut costs"
   },
   "first": {
    "zh": "拿报价时的成本表当基线，重算做完总共要花多少。",
@@ -1118,7 +1118,7 @@
   "page": "hardware/explanation/npi-phases.md",
   "ask": {
    "zh": "第一次带新产品，从哪开始",
-   "en": "I’m new to NPI. Where do I start?"
+   "en": "New to NPI. Where do I start?"
   },
   "first": {
    "zh": "跟客户要他们的阶段定义和退出条件，别拿上一家的套。",
@@ -1180,8 +1180,8 @@
   "id": 38,
   "page": "hardware/how-to/dfm-dfa-review.md",
   "ask": {
-   "zh": "产品不好做，想让客户改设计",
-   "en": "The design is hard to build"
+   "zh": "图纸做不出来，想改设计",
+   "en": "This design can’t be built well"
   },
   "first": {
    "zh": "逐道工序过，每个问题记下位置、影响、建议和严重度。",
@@ -1283,8 +1283,8 @@
   "id": 41,
   "page": "hardware/how-to/compile-ppap.md",
   "ask": {
-   "zh": "要汇总 PPAP 资料给客户",
-   "en": "I have to put the PPAP together"
+   "zh": "PPAP 资料要交给客户",
+   "en": "The customer needs our PPAP"
   },
   "first": {
    "zh": "先请客户书面确认：交哪个等级，用哪批件证明，指标多少。",
@@ -1391,8 +1391,8 @@
   "id": 44,
   "page": "hardware/how-to/receipt-to-payment.md",
   "ask": {
-   "zh": "货交了，客户还没付款",
-   "en": "The customer hasn’t paid us"
+   "zh": "货款没到，或少付了",
+   "en": "Not paid, or paid short"
   },
   "first": {
    "zh": "先查自己这边：到期没有，发票对不对，送没送到该收的人手上。",
@@ -1490,8 +1490,8 @@
   "id": 47,
   "page": "hardware/how-to/plan-production.md",
   "ask": {
-   "zh": "客户加量，产线做得完吗",
-   "en": "Can the line make this many in time?"
+   "zh": "量变了，产线做得完吗",
+   "en": "The volume changed. Can we build it?"
   },
   "first": {
    "zh": "把数量换成要的小时，再和每周能做的小时比。",
@@ -1655,8 +1655,8 @@
   "id": 52,
   "page": "hardware/how-to/quote-and-handover.md",
   "ask": {
-   "zh": "要算一份报价",
-   "en": "I have to work out our price"
+   "zh": "这个报价该怎么定",
+   "en": "What should we quote?"
   },
   "first": {
    "zh": "把报价拆成几块，每块找一个负责人出数字。",
@@ -1695,8 +1695,8 @@
   "id": 53,
   "page": "hardware/how-to/read-rfq.md",
   "ask": {
-   "zh": "刚收到客户的询价",
-   "en": "We just got an RFQ"
+   "zh": "刚收到询价，或图纸不全",
+   "en": "A new RFQ, or a rough drawing"
   },
   "first": {
    "zh": "每份文件登记版本和日期，再把缺口一条条列出来。",
@@ -1896,8 +1896,8 @@
   "id": 59,
   "page": "hardware/reference/quality-decisions.md",
   "ask": {
-   "zh": "质量不放行，货出不去",
-   "en": "Quality won’t release the lot"
+   "zh": "不合格的货，能不能放行",
+   "en": "Can we ship it as it is?"
   },
   "first": {
    "zh": "先问：要看到什么，才能放行？",

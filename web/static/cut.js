@@ -63,8 +63,8 @@
   };
   const measure = () => { if (answered()) first.style.setProperty('--below', `${below.offsetHeight}px`); };
   let quiet; const move = (yes) => { first.classList.add('is-moving'); clearTimeout(quiet); quiet = setTimeout(() => first.classList.remove('is-moving'), 1500); first.classList.toggle('is-answered', yes); out.hidden = !yes; wake(); };
-  const show = ({ view, kit, said }) => { heard.replaceChildren(W.heard, el('bdi', '', said)); heard.hidden = view.kind === 'self'; /* 那句话不再摆到他眼前 */ below.replaceChildren(...VIEWS[view.kind](view, kit, said)); move(true); measure(); scrollTo(0, 0); status.textContent = ''; if (view.kind === 'page') status.textContent = W.done; /* 别的屏，焦点到了标题上，读屏自己会念 */ $('h2', below).focus({ preventScroll: true }); };
-  const ask = () => { if (!answered()) return; move(false); status.textContent = ''; scrollTo(0, 0); input.focus({ preventScroll: true }); input.select(); };
+  const show = ({ view, kit, said }) => { heard.replaceChildren(W.heard, el('bdi', '', said)); heard.hidden = view.kind === 'self'; /* 那句话不再摆到他眼前 */ below.replaceChildren(...VIEWS[view.kind](view, kit, said)); first.classList.toggle('is-plain', view.kind === 'self' || view.kind === 'hurt'); /* 有人出事，不放那张切割的照片 */ move(true); measure(); scrollTo(0, 0); status.textContent = ''; if (view.kind === 'page') status.textContent = W.done; /* 别的屏，焦点到了标题上，读屏自己会念 */ $('h2', below).focus({ preventScroll: true }); };
+  const ask = () => { if (!answered()) return; first.classList.remove('is-plain'); move(false); status.textContent = ''; scrollTo(0, 0); input.focus({ preventScroll: true }); input.select(); };
 
   /* ---- 前进后退：每出一屏记一步，网址只加 #answer，读者打的字不写进去 ---- */
   let views = [null], step = 0, said = '', now;
