@@ -286,33 +286,6 @@
     head.classList.toggle('on-black', seen[seen.length - 1].isIntersecting)
   }, { rootMargin: '-64px 0px 0px' }).observe(first)
 
-  /* What you just heard: one answer at a time. On a computer it stands beside the list, so one is always open;
-     on a phone it stands under its line, and a second press closes it. The address follows, so an answer can be sent to someone. */
-  var cases = all('.case')
-  if (cases.length) {
-    var narrow = matchMedia('(max-width: 767px)')
-    cases.forEach(function (one) { one.querySelector('.case-line').setAttribute('aria-controls', one.id + '-answer') })
-    page.querySelector('.cases').classList.add('is-live') /* from here on the class decides, not the address: replaceState does not move :target */
-    var openCase = function (chosen) {
-      var shown = chosen || (narrow.matches ? null : cases[0])
-      cases.forEach(function (one) { one.classList.toggle('is-open', one === shown); one.querySelector('.case-line').setAttribute('aria-expanded', one === shown) })
-    }
-    var caseInAddress = function () { var target = byHash(location.hash); return target && target.classList.contains('case') ? target : null }
-    page.addEventListener('click', function (event) {
-      var line = near(event, '.case-line')
-      if (!line || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return
-      event.preventDefault()
-      var one = line.closest('.case'), isClosing = narrow.matches && one.classList.contains('is-open'), was = line.getBoundingClientRect().top
-      openCase(isClosing ? null : one)
-      scrollBy(0, line.getBoundingClientRect().top - was) /* the answer above it closed: the line stays under the finger */
-      if (narrow.matches && !isClosing && one.querySelector('.case-do').getBoundingClientRect().bottom > innerHeight) line.scrollIntoView() /* the first step would open below the screen */
-      history.replaceState(null, '', isClosing ? location.pathname + location.search : '#' + one.id)
-    })
-    narrow.addEventListener('change', function () { openCase(cases.find(function (one) { return one.classList.contains('is-open') })) })
-    addEventListener('hashchange', function () { if (caseInAddress()) openCase(caseInAddress()) })
-    openCase(caseInAddress())
-  }
-
   /* A link to something inside a folded part opens it, and goes there: some browsers have given up by then. */
   function openTarget() {
     var target = byHash(location.hash), isOpened = false

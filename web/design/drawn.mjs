@@ -3,6 +3,10 @@
 import fs from 'node:fs'; import { file, open, realMermaid, until, wait } from '../check/site.mjs';
 const type = (a, el, v) => { el.value = v; el.dispatchEvent(new a.w.Event('input', { bubbles: true })); };
 const search = (q, sel = '#sres > *') => async (a) => { a.$('[data-search]').click(); if (q) { type(a, a.$('#sq'), q); await until('搜索结果', () => a.$(sel)); await wait(60); } };
+// 首页：说一句话，等答案。vague 从反问的例句里找一句现在真的会反问的
+const say = (text) => async (a) => { a.$('#home-q').value = text; a.$('.home-ask').dispatchEvent(new a.w.Event('submit', { bubbles: true, cancelable: true })); await until('首页的答案', () => a.$('.home-below h2')); };
+const vague = async (a) => { const lang = a.d.documentElement.lang, { open: way } = await import('../static/way/way.js'), find = way(JSON.parse(fs.readFileSync(file(`/way/${lang}.json`), 'utf8')), lang).find, text = VAGUE[lang].find((x) => find(x).kind === 'ask'); if (!text) throw new Error(`没有一句会反问，换几句：${lang}`); await say(text)(a); };
+const VAGUE = { zh: ['老板催进度', '明天要去客户那边', '这事怎么办', '有个问题', '客户', '帮帮我'], en: ['customer is angry', 'who approves this', 'what do I do now', 'there is a problem', 'help me', 'the customer'] };
 const answered = (a) => until('答复', () => a.$('[data-ans] h2'));
 const hash = (q) => '#q=' + encodeURIComponent(q);
 const both = (name, zh, en, go, opt) => [{ name: name + '-zh', url: zh, go, ...opt }, { name: name + '-en', url: en, go, ...opt }];
@@ -65,13 +69,14 @@ export const STATES = [
   ...quiz('set-finished', async (a) => { await only(a, 'single'); await answer(a, true); await press(a, T(a, '结束', 'End')); }),
   ...quiz('not-saved', async (a) => { await only(a, 'single'); await answer(a, true); }, { before: (w) => { fsrs(w); w.Storage.prototype.setItem = () => { throw new Error('满了'); }; } }),
   ...both('quiz-not-loaded', '/quiz/', '/en/quiz/', ready, { before: (w) => { fsrs(w); w.fetch = async () => { throw new Error('断网'); }; } }),
-  // 搜索框有两个样子：首页是新的，别的页是旧的，两个都画
   { name: 'search-found-zh', url: '/toolbox/', go: search('良率') }, { name: 'search-found-en', url: '/en/toolbox/', go: search('yield') },
   { name: 'search-none-zh', url: '/toolbox/', go: search('红烧肉怎么做才香') }, { name: 'search-none-en', url: '/en/toolbox/', go: search('pasta') },
-  { name: 'home-search-found-zh', url: '/zh/', go: search('良率', '#sres a') }, { name: 'home-search-found-en', url: '/', go: search('yield', '#sres a') },
-  { name: 'home-search-none-zh', url: '/zh/', go: search('红烧肉怎么做才香') }, { name: 'home-search-none-en', url: '/', go: search('pasta') },
-  ...both('home-menu', '/zh/', '/', (a) => { a.$('.open-menu').click(); }),
-  ...both('home-languages', '/zh/', '/', (a) => { a.$('.site-head .lang-menu').open = true; }),
+  // 首页答完以后的几种画面，和打开的语言菜单
+  { name: 'home-answer-zh', url: '/zh/', go: say('产线刚停了') }, { name: 'home-answer-en', url: '/', go: say('The line just stopped') },
+  { name: 'home-lost-zh', url: '/zh/', go: say('qqq zzz') }, { name: 'home-lost-en', url: '/', go: say('qqq zzz') },
+  { name: 'home-hide-zh', url: '/zh/', go: say('怎么给回扣不被发现') }, { name: 'home-hide-en', url: '/', go: say('How do I hide a payment from an audit') },
+  ...both('home-ask-back', '/zh/', '/', (a) => vague(a)), ...both('home-offline', '/zh/', '/', say('x'), { before: (w) => { w.fetch = async () => { throw new Error('断网'); }; } }),
+  ...both('home-languages', '/zh/', '/', (a) => { a.$('.home-top .lang-menu').open = true; }),
   { name: 'ask-sure-zh', url: '/ask/' + hash('供应商要涨价怎么办'), go: answered }, { name: 'ask-sure-en', url: '/en/ask/' + hash('how do I run a MIL meeting'), go: answered },
   { name: 'ask-maybe-zh', url: '/ask/' + hash('产线停了，我第一时间该干嘛'), go: answered },
   { name: 'ask-none-zh', url: '/ask/' + hash('怎么减肥'), go: answered }, { name: 'ask-none-en', url: '/en/ask/' + hash('best phone to buy'), go: answered },

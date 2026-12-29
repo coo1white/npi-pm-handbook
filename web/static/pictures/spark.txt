@@ -1,0 +1,6 @@
+spark-*.avif, spark-*.webp, spark-phone-*.avif, spark-phone-*.webp, spark.jpg
+
+Photo: "A close up of a machine cutting a piece of metal" by Cemrecan Yurtman, Unsplash, January 29, 2025.
+https://unsplash.com/photos/a-close-up-of-a-machine-cutting-a-piece-of-metal-d0-dqCkmnuk
+Unsplash License: free to use, no credit needed. We cropped it, darkened it, and took out small things in the background so that the words on it are easy to read.
+Made with scripts/home_picture.py.

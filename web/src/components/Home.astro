@@ -1,12 +1,8 @@
 ---
-// 首页。三段的结构在 home/page.ts，那九句话在 home/cases.ts，字在 home/words.ts，数在 home/files.json（从 Excel 的例子里读）
+// 首页。结构在 home/page.ts，字在 home/words.ts，答案卡在 home/topics.json（lib/cards.ts 把它做成 /way/cards-语言.json）
 import SystemBase from '../layouts/SystemBase.astro'; import { homePage } from '../home/page'; import { COPY } from '../home/words';
-import type { Find } from '../home/cases';
-import { homeUrl, page, ready, type Lang, type Toc } from '../lib/data'; import { chapterList } from '../lib/view';
+import { asset } from '../lib/asset'; import { homeUrl, type Lang } from '../lib/data';
 const { lang } = Astro.props as { lang: Lang };
-const flat = (toc: Toc[]): Toc[] => toc.flatMap((x) => [x, ...flat(x.c)]), plain = (t: string) => t.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/[’']/g, '').trim();
-/** 手册里的一页，或者其中一节 → 网址。没写好、找不到那一节，就不让网站搭起来 */
-const find: Find = ({ page: id, part }) => { const p = page(lang, id); if (!p || !ready(lang, id)) throw new Error(`首页要的这一页没有，或者没写好：${lang} ${id}`); if (!part) return p.url;
-  const at = flat(p.toc).find((x) => plain(x.t) === plain(part[lang])); if (!at) throw new Error(`首页要的这一节没有：${p.url} ${part[lang]}`); return `${p.url}#${at.id}`; };
+const files = { way: asset('/way/way.js'), guard: asset('/way/guard.js'), table: asset(`/way/${lang}.json`) };
 ---
-<SystemBase lang={lang} home title={COPY[lang].title} desc={COPY[lang].desc} path={homeUrl(lang)} alt={homeUrl(lang === 'zh' ? 'en' : 'zh')}><Fragment set:html={homePage(lang, chapterList(lang), find)} /></SystemBase>
+<SystemBase lang={lang} title={COPY[lang].title} desc={COPY[lang].desc} path={homeUrl(lang)} alt={homeUrl(lang === 'zh' ? 'en' : 'zh')}><Fragment set:html={homePage(lang, files)} /></SystemBase>

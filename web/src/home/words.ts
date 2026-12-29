@@ -1,28 +1,23 @@
-// 首页的字。英文是底稿，中文照行内说法另写，不是逐句翻译。那九句话在 cases.ts；台账里的人名、数字、日期从 files.json 来，files.json 由 scripts/home_files.py 从 Excel 的例子里读
-export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const day = (iso: string) => { const [, m, d] = iso.split('-').map(Number); return [m, d]; };
+// 首页的字。英文是底稿，中文照行内说法另写，不是逐句翻译。答案卡的字在 topics.json
 const en = {
-  title: 'Yokoten: the toolkit for hardware PMs', desc: 'Always know your next step. Pick what you just heard: parts late, line down, price too high. Get the first step, the tool to use, and the words to say. For hardware project managers. Free, no sign-up.',
-  who: 'The free toolkit for hardware PMs.', h1: ['Always know', 'your next step.'], sub: ['Pick what you just heard.', 'Get the first step, the tool to use, and the words to say.'],
-  date: (iso: string) => { const [m, d] = day(iso); return `${MONTHS[m - 1]} ${d}`; }, month: (m: number) => MONTHS[m - 1], comma: ', ', colon: ': ',
-  overdue: (n: number) => `${n} ${n === 1 ? 'day' : 'days'} overdue`, inDays: (n: number) => (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`),
-  tracker: { name: 'Project tracker', sample: 'Sample project. All data is fictional.', items: 'Items', areas: 'Areas', todo: 'Needs action', late: 'Overdue', next: 'Next: ', say: (item: string, late: string, next: string) => `The sample project in the tracker. First line: ${item}, ${late}. Next: ${next}.` },
-  else: { h: 'Looking for something else?',
-    templates: 'Templates', templateList: [['core/reference/templates/weekly-report.md', 'Weekly report'], ['core/reference/templates/meeting-minutes.md', 'Meeting minutes'], ['core/reference/templates/mil.md', 'Issue list (MIL)'], ['core/reference/templates/schedule.md', 'Project schedule'], ['hardware/reference/templates/sop.md', 'Work instruction (SOP)']] as [string, string][], templateAll: 'See all templates',
-    stages: 'Your project stage', stageSay: ['read, price, quote', 'to pilot run', 'PPAP, FAT, SAT', 'parts, shipping, payment', 'lower cost, faster line'], stageAll: 'See the whole handbook',
-    start: 'New PM or new project', startList: [['hardware/tutorial/index.md', 'Walk through one project, start to finish'], ['core/how-to/take-over-project.md', 'Take over a project midway'], ['core/reference/decision-rights.md', 'What you can decide, and what you can’t'], ['core/how-to/get-others-to-deliver.md', 'Get other teams to deliver']] as [string, string][], startAll: 'See more situations' },
-  own: { h: 'Project tracker: your own open items in one place.', say: 'An Excel file you fill in. Open it on this site to see what’s late and who to ask. No sign-up, and the file stays on your device.', get: 'Get the blank Excel', open: 'See a filled sample' },
+  title: 'Yokoten: the free handbook for hardware PMs', desc: 'Always know your next step. Say where you’re stuck and see what to do first, who decides, which tool to use, and what to say. A free handbook for hardware project managers.',
+  who: 'Free handbook for hardware project managers.', h1: ['Always know', 'your next step.'], ask: 'Where are you stuck right now?', go: 'Show me the first step', book: 'Or open the whole handbook', open: 'Open the whole handbook', note: 'What you type stays on this device.',
+  /** 脚本要用的字，写在页面里给它读 */
+  say: { eg: 'e.g. ', examples: ['My supplier is a week late', 'The customer wants a 10% discount', 'The line just stopped', 'They want to change one small thing', 'The test failed and they won’t sign'],
+    wait: 'Looking it up…', done: 'Here is an answer.', heard: 'You said: ', see: 'See every step', later: 'The full page on this is still being revised.', again: 'Ask about something else', who: 'Who decides', tool: 'Tool', words: 'Words to use', number: 'number', open: 'Open the handbook',
+    ask: 'Which of these is it?', none: 'None of these',
+    lost: ['The handbook has no page on this yet.', 'Try other words, or open the whole handbook.'], hide: ['The handbook won’t help with this.', 'It doesn’t explain how to hide something or change a record. Stop, write down the facts, and report it.'], off: ['Couldn’t connect. Open the handbook for now.', 'Or try again in a moment.'] },
+  heads: '',
 };
 const zh: typeof en = {
-  title: 'Yokoten：硬件项目经理的工具箱', desc: '每个岔路口，都知道下一步怎么走。点一句你刚听到的话：零件晚到、产线停了、客户要降价，马上看到第一步做什么、用什么、英文怎么说。给硬件制造的项目经理用。免费，不用注册。',
-  who: '硬件项目经理的工具箱，免费。', h1: ['每个岔路口，', '都知道下一步怎么走。'], sub: ['点一句你刚听到的话，', '看第一步做什么、用什么、英文怎么说。'],
-  date: (iso) => { const [m, d] = day(iso); return `${m} 月 ${d} 日`; }, month: (m) => `${m} 月`, comma: '，', colon: '：',
-  overdue: (n) => `逾期 ${n} 天`, inDays: (n) => (n === 0 ? '今天' : n === 1 ? '明天' : `还有 ${n} 天`),
-  tracker: { name: '项目台账', sample: '示例项目，数据都是虚构的', items: '事项', areas: '类别', todo: '近期待办', late: '逾期', next: '下一步：', say: (item, late, next) => `台账里的示例项目。第一条：${item}，${late}。下一步：${next}。` },
-  else: { h: '想找别的？',
-    templates: '模板', templateList: [['core/reference/templates/weekly-report.md', '周报'], ['core/reference/templates/meeting-minutes.md', '会议纪要'], ['core/reference/templates/mil.md', '问题清单（MIL）'], ['core/reference/templates/schedule.md', '项目计划表'], ['hardware/reference/templates/sop.md', '作业指导书（SOP）']], templateAll: '看全部模板',
-    stages: '按项目阶段看', stageSay: ['读 RFQ、报价', '从启动到试产', 'PPAP、FAT/SAT 验收', '备料、出货、收款', '降本、提效率'], stageAll: '看整本手册',
-    start: '刚当 PM，或刚接项目', startList: [['hardware/tutorial/index.md', '跟着一个项目从头走到尾'], ['core/how-to/take-over-project.md', '中途接手一个项目'], ['core/reference/decision-rights.md', '哪些事你能定，哪些不能'], ['core/how-to/get-others-to-deliver.md', '让别的部门按时做完']], startAll: '看更多情况' },
-  own: { h: '项目台账：自己的未关事项，一处看全。', say: '一份 Excel，你自己填。在本站打开它，就看到哪件逾期、该找谁。不用注册，文件不上传。', get: '下载空白 Excel', open: '看填好的示例' },
+  title: 'Yokoten：给硬件项目经理的免费手册', desc: '每个岔路口，都知道下一步怎么走。说一句你卡在哪，马上看到第一步做什么、谁拍板、用什么、英文怎么说。给硬件项目经理的手册，免费。',
+  who: '给硬件项目经理的手册，免费。', h1: ['每个岔路口，', '都知道下一步怎么走。'], ask: '你现在卡在哪一步？', go: '告诉我第一步', book: '或者，打开整本手册', open: '打开整本手册', note: '你打的字只留在这台设备上。',
+  say: { eg: '比如：', examples: ['供应商说零件要晚一周', '客户要降价 10%', '产线刚停了', '客户说顺手改个小地方', '验收没过，客户不签字'],
+    wait: '正在翻手册……', done: '答案出来了。', heard: '你说：', see: '看每一步', later: '讲这件事的那一页还在修订。', again: '换一件事', who: '谁拍板', tool: '用什么', words: '英文怎么说', number: '个降幅', open: '打开整本手册',
+    ask: '你说的是哪一件？', none: '都不是',
+    lost: ['手册里还没有这一页。', '换个说法再试，或者打开整本手册。'], hide: ['这件事手册不教。', '怎么瞒、怎么改记录，手册都不写。先停下来，记下事实，报上去。'], off: ['没连上，先打开整本手册。', '网络好了，再试一次。'] },
+  heads: '',
 };
+// 答案里当大字用的句子：scripts/home_fonts.py 照着它们留字
+for (const c of [en, zh]) c.heads = [c.say.ask, c.say.lost[0], c.say.hide[0], c.say.off[0]].join('');
 export const COPY = { en, zh };

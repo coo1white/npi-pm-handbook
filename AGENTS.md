@@ -13,7 +13,7 @@ npm run dev --prefix web                                 # 打开 http://localho
 - **查一页**：右下角「开发者模式」点开，写着这一页来自哪个文件、写好没有。AI 直接取 `/__dev/page?url=/core/how-to/run-mil/`；全部内容页的网址在 `/__dev/pages`。
 - **测试入口**：`npm run build --prefix web && npm run check --prefix web`，和 CI 一样；三种真的浏览器见 [tests/browsers/README.md](tests/browsers/README.md)。
 - **只用编的例子**：网站没有账号、密钥，也没有真实数据；测试时也不要放进去。只有这台电脑打得开，不能加 `--host`。
-- **不能碰**：不推送到 `main`（合并就是上线）；不改 `.github/`，要改先问维护者；`web/.data/`、`web/.public/`、`web/src/styles/tokens.css`、`web/src/home/files.json`、`docs/assets/downloads/project-book*` 是程序生成的，改它们的源文件。
+- **不能碰**：不推送到 `main`（合并就是上线）；不改 `.github/`，要改先问维护者；`web/.data/`、`web/.public/`、`web/src/styles/tokens.css`、`web/src/styles/system/cut-fonts.css`、`web/static/fonts/` 和 `web/static/pictures/` 里首页的字体和照片、`docs/assets/downloads/project-book*` 是程序生成的，改它们的源文件。
 - **正式版里没有它**：`web/check/release.test.mjs` 每次都查，漏进去一点就不能发布。
 
 ## 并行开发（AI 持续给 AI 派活）

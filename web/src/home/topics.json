@@ -1,0 +1,1992 @@
+[
+ {
+  "id": 0,
+  "page": "core/explanation/closed-loop.md",
+  "ask": {
+   "zh": "问题总是关不掉",
+   "en": "Our issues never really close"
+  },
+  "first": {
+   "zh": "拿一条关不掉的问题，查它卡在哪：没负责人，还是没验证。",
+   "en": "Take one issue that won’t close and find where it’s stuck: no owner, or not verified."
+  },
+  "then": {
+   "zh": "关之前问三句：根因和证据是什么，对策现在还在执行吗，明天换个人来，知道要这么做吗。",
+   "en": "Before you close it, ask: what’s the root cause and the proof, is the fix still being done today, and would a new person know to do it?"
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "问题清单（MIL）",
+    "en": "Issue list (MIL)"
+   },
+   "page": "core/reference/templates/mil.md"
+  },
+  "say": {
+   "text": "What do you need to see to close it?",
+   "exact": true,
+   "page": "english/mil-review-meeting.md",
+   "part": null
+  }
+ },
+ {
+  "id": 1,
+  "page": "core/explanation/root-cause-thinking.md",
+  "ask": {
+   "zh": "不确定这是不是真根因",
+   "en": "Is this really the root cause?"
+  },
+  "first": {
+   "zh": "试着去掉这个原因，看不良停不停；放回来，看不良回不回。",
+   "en": "Try removing the cause: see if the defect stops, and if it returns when you put it back."
+  },
+  "then": {
+   "zh": "再写两条链：为什么会发生，为什么没拦住。每层填一条证据，填不出就写「还没查」。",
+   "en": "Then write two chains: why it happened, and why it wasn’t stopped. Give each level one piece of evidence, or write “not checked yet.”"
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "FACA 报告",
+    "en": "FACA report"
+   },
+   "page": "core/reference/templates/faca.md"
+  },
+  "say": {
+   "text": "I’d rather give you a proven answer than a fast one.",
+   "exact": true,
+   "page": "english/customer-concern-response.md",
+   "part": null
+  }
+ },
+ {
+  "id": 2,
+  "page": "core/explanation/stage-gates.md",
+  "ask": {
+   "zh": "能不能进下一个阶段",
+   "en": "Are we ready for the next phase?"
+  },
+  "first": {
+   "zh": "写三行：下一道门的退出标准是什么、谁拍板、哪天开。",
+   "en": "Write three lines for your next gate: the exit criteria, who decides, and the date."
+  },
+  "then": {
+   "zh": "发给拍板的人确认。有问题没关还想过门，要这个人书面接受风险；人身安全和法规问题不能带。",
+   "en": "Send them to that person to confirm. To pass with an issue still open, get the risk accepted in writing. You can’t carry safety or regulatory issues forward."
+  },
+  "who": {
+   "text": {
+    "zh": "过不过门：只有一个决策人，硬件常是客户的产品负责人",
+    "en": "Passing the gate: one person, in hardware often the customer’s product owner"
+   },
+   "page": "core/explanation/stage-gates.md",
+   "part": {
+    "zh": "3. 决策人和结论",
+    "en": "3. The decision maker and the decision"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "技术方案检讨检查表",
+    "en": "Technical design review checklist"
+   },
+   "page": "hardware/reference/checklists/tech-review.md"
+  },
+  "say": null
+ },
+ {
+  "id": 3,
+  "page": "core/how-to/build-schedule.md",
+  "ask": {
+   "zh": "要排一份项目计划",
+   "en": "I need to build a project schedule"
+  },
+  "first": {
+   "zh": "写下客户定死的日期，从它往回数，算出每步最晚哪天开始。",
+   "en": "Write down the customer’s fixed date, then count back to the latest start for each step."
+  },
+  "then": {
+   "zh": "每个任务定一个负责人，工期由负责人或供应商来估，你别代填。再找出关键路径，先盯这条。",
+   "en": "Give each task one owner. The owner or the supplier estimates the time, not you. Then find the critical path and watch it most closely."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "项目计划表",
+    "en": "Project schedule"
+   },
+   "page": "core/reference/templates/schedule.md"
+  },
+  "say": null
+ },
+ {
+  "id": 4,
+  "page": "core/how-to/change-control.md",
+  "ask": {
+   "zh": "客户要改规格或加功能",
+   "en": "The customer wants to change something"
+  },
+  "first": {
+   "zh": "复述一遍，说好什么时候答复。",
+   "en": "Repeat it back, and say when you’ll answer."
+  },
+  "then": {
+   "zh": "评估费用、时间和风险。有权批的人书面同意了，才开始做。",
+   "en": "Check the cost, the timing, and the risk. Start only when the person who can approve it says yes in writing."
+  },
+  "who": {
+   "text": {
+    "zh": "有权的人书面批，现场口头说行不算",
+    "en": "The person with authority, in writing. A yes on the floor is not enough"
+   },
+   "page": "core/how-to/change-control.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "变更请求",
+    "en": "Change request"
+   },
+   "page": "core/reference/templates/change-request.md"
+  },
+  "say": {
+   "text": "I’ll get back to you on the cost, the timing, and the risk by noon tomorrow, our time.",
+   "exact": true,
+   "page": "english/customer-change-request.md",
+   "part": null
+  }
+ },
+ {
+  "id": 5,
+  "page": "core/how-to/english-customer-meeting.md",
+  "ask": {
+   "zh": "要用英文主持客户会议",
+   "en": "I have to run a meeting in English"
+  },
+  "first": {
+   "zh": "问清要定的事谁有权批，请对方到场，提前一天发议程。",
+   "en": "Find out who can approve the decision, invite them, and send the agenda a day ahead."
+  },
+  "then": {
+   "zh": "会后 2 小时内发纪要。花钱、改日期这类事单独列一节：没收到书面回复，不算同意。",
+   "en": "Send the minutes within 2 hours. Put anything about money or dates in its own section: no written reply means not approved."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "会议纪要",
+    "en": "Meeting minutes"
+   },
+   "page": "core/reference/templates/meeting-minutes.md"
+  },
+  "say": {
+   "text": "Could you type that in the chat, please?",
+   "exact": true,
+   "page": "core/how-to/english-customer-meeting.md",
+   "part": {
+    "zh": "听不懂、抢话、冷场",
+    "en": "When you don't understand, people talk at once, or nobody speaks"
+   }
+  }
+ },
+ {
+  "id": 6,
+  "page": "core/how-to/get-others-to-deliver.md",
+  "ask": {
+   "zh": "别的部门推不动，说没人手",
+   "en": "Another team says they have no time"
+  },
+  "first": {
+   "zh": "用一句话写清：要谁、哪天前、给什么，没有它会耽误什么。",
+   "en": "Say it in one sentence: what you need, from whom, by when, and what stops without it."
+  },
+  "then": {
+   "zh": "再当面或打电话问这个人：是有东西卡住了，还是没排在前面？",
+   "en": "Then ask that person, face to face or by phone: “Is something stopping this, or is it just not first on your list?”"
+  },
+  "who": {
+   "text": {
+    "zh": "手下人先做哪件：多半由对方的经理定",
+    "en": "What their people do first: their own manager, in most companies"
+   },
+   "page": "core/how-to/get-others-to-deliver.md",
+   "part": {
+    "zh": "谁能定什么",
+    "en": "Who decides what"
+   }
+  },
+  "tool": null,
+  "say": {
+   "text": "What’s making this hard on your side?",
+   "exact": true,
+   "page": "english/escalate-an-issue.md",
+   "part": null
+  }
+ },
+ {
+  "id": 7,
+  "page": "scenes/no-reply.md",
+  "ask": {
+   "zh": "消息都看了，就是不回我",
+   "en": "Someone reads my messages but won’t reply"
+  },
+  "first": {
+   "zh": "别发第三条消息，走过去或打电话，问是卡住了还是没排上。",
+   "en": "Don’t send a third message; go over or call, and ask if something is stopping it."
+  },
+  "then": {
+   "zh": "说清要什么、几点前要、晚一天会怎样。对方说「尽快」，就问到哪天几点。",
+   "en": "Say what you need, by when, and what each late day costs. If they say “soon,” ask for a day and a time."
+  },
+  "who": null,
+  "tool": null,
+  "say": {
+   "text": "We need one answer from you: A or B?",
+   "exact": true,
+   "page": "english/follow-up-email.md",
+   "part": null
+  }
+ },
+ {
+  "id": 8,
+  "page": "core/how-to/mass-production-risk-report.md",
+  "ask": {
+   "zh": "快量产了，不知敢不敢开",
+   "en": "Are we ready for mass production?"
+  },
+  "first": {
+   "zh": "把没关的问题、验收遗留项、不稳的指标抄出来，列成风险。",
+   "en": "List the risks from open issues, items left over from FAT and SAT, and unstable trial numbers."
+  },
+  "then": {
+   "zh": "每条按可能性和影响打分，写好预防和应急。前提先查：指标到没到这道门的目标，A 类问题关没关完。",
+   "en": "Score each one for likelihood and impact, and plan how to prevent it and what to do if it happens. First check that you hit this gate’s targets and closed every class A issue."
+  },
+  "who": {
+   "text": {
+    "zh": "带着风险量产：决策人书面接受，PM 不能替",
+    "en": "Accepting the risk: the decision maker, in writing, not the PM"
+   },
+   "page": "core/how-to/mass-production-risk-report.md",
+   "part": {
+    "zh": "怎么下结论，谁能接受风险",
+    "en": "How to conclude, and who can accept the risk"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "量产风险报告",
+    "en": "Mass-production risk report"
+   },
+   "page": "core/reference/templates/risk-report.md"
+  },
+  "say": null
+ },
+ {
+  "id": 9,
+  "page": "core/how-to/risk-register.md",
+  "ask": {
+   "zh": "项目刚开始，怕以后出事",
+   "en": "I want to catch risks early"
+  },
+  "first": {
+   "zh": "写一句风险：因为什么，可能发生什么，后果是什么。",
+   "en": "Write one risk in one sentence: the cause, what may happen, and the effect."
+  },
+  "then": {
+   "zh": "找一个人盯住它，先问过本人。当天发给该知道的人，写上你建议怎么办、哪天前要回复。",
+   "en": "Name one person to watch it, and ask them first. Send it the same day to the people who need to know, with your suggestion and a date."
+  },
+  "who": {
+   "text": {
+    "zh": "钱和价格：领导定。客户的设计：客户定",
+    "en": "Money and price: management. Their design: the customer"
+   },
+   "page": "core/how-to/risk-register.md",
+   "part": {
+    "zh": "谁能定什么",
+    "en": "Who decides what"
+   }
+  },
+  "tool": null,
+  "say": null
+ },
+ {
+  "id": 10,
+  "page": "core/how-to/run-8d.md",
+  "ask": {
+   "zh": "客户收到坏件，今天就要答复",
+   "en": "The customer got bad parts"
+  },
+  "first": {
+   "zh": "一小时内先回客户，同时停止出货。",
+   "en": "Answer within one hour, and stop the shipments."
+  },
+  "then": {
+   "zh": "说清正在做什么、下次几点更新。先不解释原因。",
+   "en": "Say what you’re doing and when the next update comes. Don’t explain the cause yet."
+  },
+  "who": {
+   "text": {
+    "zh": "对外怎么说：约定好的一个联系人，先和质量对好",
+    "en": "What we tell them: one agreed contact, after checking with quality"
+   },
+   "page": "hardware/reference/quality-decisions.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "FACA 报告",
+    "en": "FACA report"
+   },
+   "page": "core/reference/templates/faca.md"
+  },
+  "say": {
+   "text": "We’ve stopped shipments and we’re checking our stock now.",
+   "exact": true,
+   "page": "core/how-to/run-8d.md",
+   "part": {
+    "zh": "和客户说的话",
+    "en": "What to say to the customer"
+   }
+  }
+ },
+ {
+  "id": 11,
+  "page": "core/how-to/write-faca.md",
+  "ask": {
+   "zh": "要给客户写失效分析报告",
+   "en": "I have to write a failure report"
+  },
+  "first": {
+   "zh": "先写问题描述和围堵，写完就先发一版，别等根因查清。",
+   "en": "Write up the problem and the containment, then send that version before you know the root cause."
+  },
+  "then": {
+   "zh": "根因写「查找中」和哪天给结论。发之前，请品质核对数量，再请批准人点头。",
+   "en": "For the root cause, write “under investigation” and the date you’ll have an answer. Before you send it, have quality check the quantities and get the approver’s yes."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "FACA 报告",
+    "en": "FACA report"
+   },
+   "page": "core/reference/templates/faca.md"
+  },
+  "say": {
+   "text": "I don’t have the root cause yet, and I don’t want to guess.",
+   "exact": true,
+   "page": "english/customer-concern-response.md",
+   "part": null
+  }
+ },
+ {
+  "id": 12,
+  "page": "core/how-to/run-mil.md",
+  "ask": {
+   "zh": "问题一大堆，会开了也没用",
+   "en": "Too many issues, and meetings don’t help"
+  },
+  "first": {
+   "zh": "给每条问题定严重度、一个负责人、一个日期，急的排前面。",
+   "en": "Give every issue a severity, one owner, and one date, then sort by severity and overdue items."
+  },
+  "then": {
+   "zh": "会上只过三类：新增、逾期、申请关闭，正常推进的不念。会后 10 分钟内把清单发出去。",
+   "en": "In the meeting, cover only new, overdue, and ready-to-close issues. Send the updated list within 10 minutes after it ends."
+  },
+  "who": {
+   "text": {
+    "zh": "能不能关：没做这个对策的人看过证据，同意了才行",
+    "en": "Closing an issue: someone who didn’t work on the fix, after checking the evidence"
+   },
+   "page": "core/how-to/run-mil.md",
+   "part": {
+    "zh": "关闭标准",
+    "en": "When an issue can close"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "问题清单（MIL）",
+    "en": "Issue list (MIL)"
+   },
+   "page": "core/reference/templates/mil.md"
+  },
+  "say": {
+   "text": "I need one name and one date.",
+   "exact": true,
+   "page": "english/mil-review-meeting.md",
+   "part": null
+  }
+ },
+ {
+  "id": 13,
+  "page": "core/how-to/scope-statement.md",
+  "ask": {
+   "zh": "做什么、不做什么，说不清",
+   "en": "What’s in scope and what isn’t?"
+  },
+  "first": {
+   "zh": "把要交的东西一项项列出来、编上号，写东西，不写动作。",
+   "en": "List what you’ll deliver and number each item; write deliverables, not activities."
+  },
+  "then": {
+   "zh": "再写明哪些不做、由谁做，怎样才算做完。客户和你的领导都书面批准同一版，才算定。",
+   "en": "Then write what you won’t do and who does it, and how both sides will know it’s finished. It’s settled only when both sides approve the same version in writing."
+  },
+  "who": {
+   "text": {
+    "zh": "批范围：客户有权签字的人；多花钱、多担风险，还要你的领导",
+    "en": "The scope: the customer’s authorized person, plus your management if it adds cost or risk"
+   },
+   "page": "core/how-to/scope-statement.md",
+   "part": {
+    "zh": "谁能定什么",
+    "en": "Who decides what"
+   }
+  },
+  "tool": null,
+  "say": {
+   "text": "If it’s not on the list, it’s not in scope.",
+   "exact": true,
+   "page": "english/kickoff-meeting.md",
+   "part": null
+  }
+ },
+ {
+  "id": 14,
+  "page": "core/how-to/supplier-price-hike.md",
+  "ask": {
+   "zh": "供应商要涨价，不签就停发",
+   "en": "The supplier wants more, or won’t ship"
+  },
+  "first": {
+   "zh": "不答应也不威胁，只问涨多少、从哪张订单开始、凭什么。",
+   "en": "Don’t agree and don’t threaten; just ask how much, from which order, and why."
+  },
+  "then": {
+   "zh": "当天做四件事：叫上采购、翻合同、去现场点库存能撑几天、启动第二家。",
+   "en": "The same day, bring in purchasing, read the contract, count how many days your stock lasts, and start on a second source."
+  },
+  "who": {
+   "text": {
+    "zh": "新价格：采购谈和签；超出额度，财务或总经理批",
+    "en": "The new price: purchasing; above their limit, finance or the general manager"
+   },
+   "page": "core/how-to/supplier-price-hike.md",
+   "part": {
+    "zh": "谁有权同意",
+    "en": "Who has the authority to agree?"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "一页纸请示",
+    "en": "One-page decision request"
+   },
+   "page": "core/reference/decision-rights.md"
+  },
+  "say": {
+   "text": "I can’t agree to a new price on this call.",
+   "exact": true,
+   "page": "english/supplier-price-increase.md",
+   "part": null
+  }
+ },
+ {
+  "id": 15,
+  "page": "core/how-to/take-over-project.md",
+  "ask": {
+   "zh": "中途接手别人的项目",
+   "en": "I’m taking over someone else’s project"
+  },
+  "first": {
+   "zh": "先别动计划，去看证据；没看到证据的，都算「未核实」。",
+   "en": "Leave the plan alone and go look at the evidence; until you see it, it’s “not verified.”"
+  },
+  "then": {
+   "zh": "第 1 天开交接会、走一圈现场、拿到权限。第 1 周核对状态，先核关键路径上的，再核标了「已完成」的。",
+   "en": "On day 1, hold the handover meeting, walk the site, and get your access. In week 1, check the real status: the critical path first, then anything marked “done.”"
+  },
+  "who": null,
+  "tool": null,
+  "say": {
+   "text": "Before I say anything about the plan, what are your top three concerns right now?",
+   "exact": true,
+   "page": "english/take-over-a-project.md",
+   "part": null
+  }
+ },
+ {
+  "id": 16,
+  "page": "core/how-to/team-and-training.md",
+  "ask": {
+   "zh": "产线的人还不会，得教会",
+   "en": "I have to train people on the line"
+  },
+  "first": {
+   "zh": "填一张技能矩阵，看谁缺什么、哪个班缺人。",
+   "en": "Fill in a skill matrix to see who’s missing which skill, and which shift is short."
+  },
+  "then": {
+   "zh": "在设备上教：边做边讲，再让对方做，错了当场改。实操考过、签了字，才放单独操作。",
+   "en": "Teach at the machine: show it and explain it, then let them try and correct them on the spot. Only people who pass a hands-on test may work alone."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "技能矩阵",
+    "en": "Skill matrix"
+   },
+   "page": "core/reference/templates/skill-matrix.md"
+  },
+  "say": null
+ },
+ {
+  "id": 17,
+  "page": "core/reference/decision-rights.md",
+  "ask": {
+   "zh": "这件事我能不能自己定",
+   "en": "Can I decide this myself?"
+  },
+  "first": {
+   "zh": "查表看它归哪一格：自己定、提建议，还是等别人批。",
+   "en": "Check the table: is this yours to decide, to recommend, or for someone else to approve?"
+  },
+  "then": {
+   "zh": "能花多少钱、哪些日期能答应，去跟领导要一份书面的。没拿到之前，额度就当是 0。",
+   "en": "Get your spending limit and the dates you can promise from your manager in writing. Until you have an amount, treat it as zero."
+  },
+  "who": {
+   "text": {
+    "zh": "价格、接不接：领导定。客户的设计：客户批",
+    "en": "Price, and whether to take the job: management. Their design: the customer"
+   },
+   "page": "core/reference/decision-rights.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "一页纸请示",
+    "en": "One-page decision request"
+   },
+   "page": "core/reference/decision-rights.md"
+  },
+  "say": {
+   "text": "I need one decision from you today.",
+   "exact": true,
+   "page": "english/escalate-an-issue.md",
+   "part": null
+  }
+ },
+ {
+  "id": 18,
+  "page": "core/reference/english-phrases.md",
+  "ask": {
+   "zh": "跟客户说的英文，想不出来",
+   "en": "I can’t find the words in English"
+  },
+  "first": {
+   "zh": "按场景找那一句：开会、汇报进度、讲问题，换成你的内容。",
+   "en": "Find your situation, like a meeting, a progress update, or a problem, and use that sentence."
+  },
+  "then": {
+   "zh": "没听懂，别先说 yes 或 OK，对方会当成你同意了。要对方答复，说清哪天、几点、谁的时间。",
+   "en": "If you didn’t catch something, don’t say “yes” or “OK” first; they’ll think you agreed. When you need an answer, give the day, the time, and whose time zone."
+  },
+  "who": null,
+  "tool": null,
+  "say": {
+   "text": "Sorry, I didn’t catch that. Could you say it again, a bit more slowly?",
+   "exact": true,
+   "page": "core/reference/english-phrases.md",
+   "part": null
+  }
+ },
+ {
+  "id": 19,
+  "page": "core/reference/templates/retrospective.md",
+  "ask": {
+   "zh": "项目做完了，要复盘",
+   "en": "The project is done; time to review it"
+  },
+  "first": {
+   "zh": "打开表，先填目标和实际的数字，每个都写上来源，再开会。",
+   "en": "Open the form and fill in target and actual numbers, each with its source, before the meeting."
+  },
+  "then": {
+   "zh": "没达标的，写流程缺了什么，不写谁的错。下次怎么做，写成一个动作、一个人、哪天前。",
+   "en": "For each miss, write what the process was missing, not who’s at fault. “Next time” is one action, one person, and a date."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "项目复盘报告",
+    "en": "Project review report"
+   },
+   "page": "core/reference/templates/retrospective.md"
+  },
+  "say": null
+ },
+ {
+  "id": 20,
+  "page": "core/reference/templates/weekly-report.md",
+  "ask": {
+   "zh": "要给客户写周报",
+   "en": "I have to write a weekly report"
+  },
+  "first": {
+   "zh": "打开模板，先定绿、黄还是红，写一句为什么、缓冲还剩几天。",
+   "en": "Open the template and pick green, yellow, or red; say why, and how many buffer days are left."
+  },
+  "then": {
+   "zh": "该黄就报黄。要客户帮忙的，写清谁、做什么、哪天几点前、不做会怎样。",
+   "en": "If it’s yellow, report yellow. If you need help, write who, what, by what day and time, and what happens if it doesn’t get done."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "项目周报",
+    "en": "Weekly report"
+   },
+   "page": "core/reference/templates/weekly-report.md"
+  },
+  "say": {
+   "text": "SAT is still planned for August 14, but we have no buffer left.",
+   "exact": true,
+   "page": "core/how-to/english-customer-meeting.md",
+   "part": null
+  }
+ },
+ {
+  "id": 21,
+  "page": "english/business-complaint.md",
+  "ask": {
+   "zh": "客户问，坏件的钱谁出",
+   "en": "The customer asks who pays for bad parts"
+  },
+  "first": {
+   "zh": "先问三样：哪一批、几件不良、现在停没停线。",
+   "en": "Ask three things first: which lot, how many units, and is their line down right now?"
+  },
+  "then": {
+   "zh": "质量一小时内先挡住货。赔多少另约时间答复，不当场答应，也不推责任。",
+   "en": "Have quality stop the bad parts within the hour. Give a separate time for the cost answer; don’t agree to pay on the spot, and don’t push the blame away."
+  },
+  "who": {
+   "text": {
+    "zh": "赔多少：领导定",
+    "en": "How much to pay: management"
+   },
+   "page": "english/business-complaint.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "一页纸请示",
+    "en": "One-page decision request"
+   },
+   "page": "core/reference/decision-rights.md"
+  },
+  "say": {
+   "text": "How many units, which lot, and is your line down right now?",
+   "exact": true,
+   "page": "english/business-complaint.md",
+   "part": null
+  }
+ },
+ {
+  "id": 22,
+  "page": "english/business-pull-in.md",
+  "ask": {
+   "zh": "客户要提前交货",
+   "en": "The customer wants it earlier"
+  },
+  "first": {
+   "zh": "先问那天最少要多少，再问为什么要提前。",
+   "en": "Ask for the minimum they need on that date, and what’s driving the new date."
+  },
+  "then": {
+   "zh": "没查过产线和物料之前，不说「可以」，也不说「不可能」。说好哪天几点答复，再去问计划和采购。",
+   "en": "Until you’ve checked the line and the parts, don’t say yes and don’t say it’s impossible. Give a time for your answer, then ask planning and purchasing."
+  },
+  "who": {
+   "text": {
+    "zh": "排产：计划定。多花的钱：领导定",
+    "en": "The schedule: planning. The extra money: management"
+   },
+   "page": "english/business-pull-in.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "交付计划",
+    "en": "Delivery plan"
+   },
+   "page": "hardware/how-to/delivery-plan.md"
+  },
+  "say": {
+   "text": "What’s the minimum you need on that date?",
+   "exact": true,
+   "page": "english/business-pull-in.md",
+   "part": null
+  }
+ },
+ {
+  "id": 23,
+  "page": "english/kickoff-meeting.md",
+  "ask": {
+   "zh": "第一次和客户开启动会",
+   "en": "My first kickoff with the customer"
+  },
+  "first": {
+   "zh": "把要定的写成一页：范围、验收、日期、谁能批变更。",
+   "en": "Put everything to agree on one page: scope, acceptance, dates, and who approves changes."
+  },
+  "then": {
+   "zh": "会上逐行过，每行都要有结论：同意，或者谁在哪天几点前答复。听到新要求，不当场答应。",
+   "en": "Go through it line by line. Every line ends with “agreed,” or a name, a day, and a time. Don’t say yes on the spot to new requests."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "会议纪要",
+    "en": "Meeting minutes"
+   },
+   "page": "core/reference/templates/meeting-minutes.md"
+  },
+  "say": {
+   "text": "Who can approve a change to the cost or the dates?",
+   "exact": true,
+   "page": "english/kickoff-meeting.md",
+   "part": null
+  }
+ },
+ {
+  "id": 24,
+  "page": "english/customer-escalates-to-you.md",
+  "ask": {
+   "zh": "客户的上级打来发火",
+   "en": "The customer’s boss calls, very angry"
+  },
+  "first": {
+   "zh": "前一两分钟只听、只记，让对方把话说完。",
+   "en": "For the first minute or two, only listen and take notes, and let them finish."
+  },
+  "then": {
+   "zh": "先复述对方受的影响，再道歉，最后讲今天、24 小时内、每天各做什么。一提到赔偿，电话里不再多认，先问法务。",
+   "en": "Repeat the impact, then apologize, then give the plan: today, within 24 hours, and every day. If they mention compensation, admit nothing more on the phone; ask your legal team first."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "FACA 报告",
+    "en": "FACA report"
+   },
+   "page": "core/reference/templates/faca.md"
+  },
+  "say": {
+   "text": "I’m listening. Please go on.",
+   "exact": true,
+   "page": "english/customer-escalates-to-you.md",
+   "part": null
+  }
+ },
+ {
+  "id": 25,
+  "page": "hardware/how-to/handle-line-abnormality.md",
+  "ask": {
+   "zh": "我们的产线停了，或出不良",
+   "en": "Our own line just stopped"
+  },
+  "first": {
+   "zh": "先确认没人受伤，再把上次确认合格以后做的全部隔离。",
+   "en": "Make sure no one is hurt. Then hold everything made since the last good check."
+  },
+  "then": {
+   "zh": "30 分钟内通知客户：看到什么、影响多少、做了什么、下次几点更新。",
+   "en": "Tell the customer within 30 minutes: what you see, what’s affected, what you’ve done, and the next update time."
+  },
+  "who": {
+   "text": {
+    "zh": "恢复生产：质量和生产一起定",
+    "en": "Restart: quality and production, together"
+   },
+   "page": "hardware/reference/quality-decisions.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "FACA 报告",
+    "en": "FACA report"
+   },
+   "page": "core/reference/templates/faca.md"
+  },
+  "say": {
+   "text": "We don’t know the cause yet.",
+   "exact": true,
+   "page": "english/line-stop-notice.md",
+   "part": null
+  }
+ },
+ {
+  "id": 26,
+  "page": "hardware/how-to/line-down-response.md",
+  "ask": {
+   "zh": "客户的线停了，打来找我们",
+   "en": "The customer’s line is down"
+  },
+  "first": {
+   "zh": "记下来电时间，让能处理的人马上回话，自动回复不算。",
+   "en": "Write down the time of the call, and get someone who can act to reply."
+  },
+  "then": {
+   "zh": "先让客户能安全地生产：换料、挑选或装备件。可疑的零件全部扣住、先停发。不承认责任，也不答应赔偿。",
+   "en": "Get them running safely again: swap or sort the parts, or fit a spare. Hold every suspect part and stop shipping. Don’t accept liability or agree to pay."
+  },
+  "who": {
+   "text": {
+    "zh": "答应的每个时间，还有钱：领导或商务",
+    "en": "Every promised time, and the money: management or sales"
+   },
+   "page": "hardware/how-to/line-down-response.md",
+   "part": {
+    "zh": "谁能定什么",
+    "en": "Who decides what"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "FACA 报告",
+    "en": "FACA report"
+   },
+   "page": "core/reference/templates/faca.md"
+  },
+  "say": {
+   "text": "How many good parts do you need today to keep running?",
+   "exact": true,
+   "page": "english/business-complaint.md",
+   "part": null
+  }
+ },
+ {
+  "id": 27,
+  "page": "english/report-a-delay.md",
+  "ask": {
+   "zh": "我们自己要晚了，得告诉客户",
+   "en": "We’re going to miss our date"
+  },
+  "first": {
+   "zh": "先算缓冲够不够吃掉这次延误，不够就主动打给客户。",
+   "en": "Check if your buffer can absorb the delay; if it can’t, call the customer yourself."
+  },
+  "then": {
+   "zh": "一分钟内说完六件事：坏消息、一句原因、新日期、怎么追、对客户的影响、多久更新一次。没把握的新日期先不给，只说哪天能定。",
+   "en": "Say six things in one minute: the bad news, the reason, the new date, how you’re catching up, the impact on them, and how often you’ll update. Not sure of the new date? Just say when you’ll have it."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "交付计划",
+    "en": "Delivery plan"
+   },
+   "page": "hardware/how-to/delivery-plan.md"
+  },
+  "say": {
+   "text": "I’m calling with bad news: we won’t make the FAT date of July 22.",
+   "exact": true,
+   "page": "english/report-a-delay.md",
+   "part": null
+  }
+ },
+ {
+  "id": 28,
+  "page": "english/supplier-delay.md",
+  "ask": {
+   "zh": "供应商说，料要晚到",
+   "en": "The supplier says parts will be late"
+  },
+  "first": {
+   "zh": "让供应商书面确认新日期，再算出产线哪天断料。",
+   "en": "Get the new date in writing. Find the day your line runs out of parts."
+  },
+  "then": {
+   "zh": "接着问这周能先发多少件，加班或空运能不能更快。",
+   "en": "Then ask what can ship this week, and whether overtime or air freight would help."
+  },
+  "who": {
+   "text": {
+    "zh": "加急运费：领导或商务批",
+    "en": "Rush freight: your boss or the commercial lead"
+   },
+   "page": "core/reference/decision-rights.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "交付计划",
+    "en": "Delivery plan"
+   },
+   "page": "hardware/how-to/delivery-plan.md"
+  },
+  "say": {
+   "text": "Can you confirm the new delivery date in writing?",
+   "exact": true,
+   "page": "english/supplier-delay.md",
+   "part": {
+    "zh": "核心句型",
+    "en": "Key phrases"
+   }
+  }
+ },
+ {
+  "id": 29,
+  "page": "english/tell-your-work.md",
+  "ask": {
+   "zh": "用英文讲自己做的事，老卡住",
+   "en": "I freeze when I talk about my work"
+  },
+  "first": {
+   "zh": "先拆成短句：谁、做了什么、结果怎样，一件事一句英文。",
+   "en": "Break it into short sentences: who, did what, and the result, with one fact in each."
+  },
+  "then": {
+   "zh": "再挑一件真事连讲三遍：90 秒、60 秒、45 秒。第三遍录音，听完只改一处。",
+   "en": "Then tell one true story three times: 90 seconds, 60, then 45. Record the third one, listen to it, and fix just one thing."
+  },
+  "who": null,
+  "tool": null,
+  "say": {
+   "text": "We changed the fixture, and yield went up from 91% to 97%.",
+   "exact": true,
+   "page": "english/tell-your-work.md",
+   "part": null
+  }
+ },
+ {
+  "id": 30,
+  "page": "hardware/cases/uph-gap-before-buyoff.md",
+  "ask": {
+   "zh": "产量上不去，离目标差一截",
+   "en": "Output is below target"
+  },
+  "first": {
+   "zh": "把差的产量换成每件要省几秒，再拆到瓶颈、等料、小停机。",
+   "en": "Turn the gap into seconds per part, then split it: the bottleneck, loading, and minor stops."
+  },
+  "then": {
+   "zh": "当天告诉客户差多少、为什么、怎么追。再说好最晚哪天，追不上就通知对方准备后手。",
+   "en": "Tell the customer the same day: the gap, the causes, and your plan to catch up. Agree on the latest day you’ll warn them to start their backup."
+  },
+  "who": null,
+  "tool": null,
+  "say": {
+   "text": "UPH is currently 540 against a target of 600.",
+   "exact": true,
+   "page": "hardware/cases/uph-gap-before-buyoff.md",
+   "part": null
+  }
+ },
+ {
+  "id": 31,
+  "page": "hardware/cases/used-machine-import.md",
+  "ask": {
+   "zh": "旧设备要出国，怕进不了关",
+   "en": "Can our used machines clear customs?"
+  },
+  "first": {
+   "zh": "给每台要搬的设备拍铭牌，年份别信资产台账。",
+   "en": "Photograph the nameplate on every machine you want to move; don’t trust the year in the asset list."
+  },
+  "then": {
+   "zh": "把照片和五个问题发给当地报关代理，拿到书面答复，再定哪台搬、哪台重做。",
+   "en": "Send the photos and the five questions to a local customs broker. Get the answers in writing before you decide what to move and what to build again."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "转产检查表",
+    "en": "Line transfer checklist"
+   },
+   "page": "hardware/reference/checklists/line-transfer.md"
+  },
+  "say": null
+ },
+ {
+  "id": 32,
+  "page": "hardware/how-to/line-transfer.md",
+  "ask": {
+   "zh": "产线要搬到别的工厂",
+   "en": "We’re moving a line to another factory"
+  },
+  "first": {
+   "zh": "逐台列清单，每项标上整机搬、重新做，还是当地采购。",
+   "en": "List every machine, fixture, and spare part, and mark each one: move, build again, or buy locally."
+  },
+  "then": {
+   "zh": "先拿到客户书面同意，问清要重新验什么、要多少天、谁签字，再定停线日期。",
+   "en": "Get the customer’s written agreement first. Ask what they’ll recheck, how many days it takes, and who signs. Only then set the date to stop the line."
+  },
+  "who": {
+   "text": {
+    "zh": "换生产地点：客户书面同意",
+    "en": "Changing the production site: the customer, in writing"
+   },
+   "page": "hardware/how-to/line-transfer.md",
+   "part": {
+    "zh": "一、先把范围和节奏谈定",
+    "en": "1. First agree on the scope and the timing"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "转产检查表",
+    "en": "Line transfer checklist"
+   },
+   "page": "hardware/reference/checklists/line-transfer.md"
+  },
+  "say": null
+ },
+ {
+  "id": 33,
+  "page": "hardware/cases/yield-stuck-at-92.md",
+  "ask": {
+   "zh": "良率卡住了，调参数没用",
+   "en": "Yield is stuck, and tuning doesn’t help"
+  },
+  "first": {
+   "zh": "停下别再调，把不良按工站、类型、班次、物料批次拆开。",
+   "en": "Stop tuning, and break the rejects down by station, defect type, shift, and material batch."
+  },
+  "then": {
+   "zh": "再请人工复判，把误判和真不良分开算。良率不收敛，先怀疑数据，再怀疑设备。",
+   "en": "Then have people recheck the rejects, and count false rejects and real defects separately. Doubt the data first, then the equipment."
+  },
+  "who": null,
+  "tool": null,
+  "say": {
+   "text": "Here’s what we know so far.",
+   "exact": true,
+   "page": "english/customer-concern-response.md",
+   "part": null
+  }
+ },
+ {
+  "id": 34,
+  "page": "hardware/how-to/cost-down.md",
+  "ask": {
+   "zh": "项目超支，成本要降下来",
+   "en": "We’re over budget"
+  },
+  "first": {
+   "zh": "拿报价时的成本表当基线，重算做完总共要花多少。",
+   "en": "Take the cost breakdown from the quote as your baseline, and re-estimate the total at completion."
+  },
+  "then": {
+   "zh": "找出差得最多的三项。真超了，马上报给批预算的人，带上原因和可选的做法，请对方书面决定。",
+   "en": "Find the three biggest gaps. If you’re over, report it at once to the person who approves the budget, with the cause and the options, and get a written decision."
+  },
+  "who": {
+   "text": {
+    "zh": "超支怎么办：批预算的人书面定",
+    "en": "What to do about an overrun: whoever approves the budget, in writing"
+   },
+   "page": "hardware/how-to/cost-down.md",
+   "part": {
+    "zh": "步骤",
+    "en": "Steps"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "一页纸请示",
+    "en": "One-page decision request"
+   },
+   "page": "core/reference/decision-rights.md"
+  },
+  "say": {
+   "text": "I’ll bring you two options by 3 pm today.",
+   "exact": true,
+   "page": "english/escalate-an-issue.md",
+   "part": null
+  }
+ },
+ {
+  "id": 35,
+  "page": "hardware/explanation/npi-phases.md",
+  "ask": {
+   "zh": "第一次带新产品，从哪开始",
+   "en": "I’m new to NPI. Where do I start?"
+  },
+  "first": {
+   "zh": "跟客户要他们的阶段定义和退出条件，别拿上一家的套。",
+   "en": "Ask this customer for their own phase definitions and exit criteria; don’t reuse your last customer’s."
+  },
+  "then": {
+   "zh": "再问清每次试做多少台、哪天做。你的设备要赶在那之前就绪。",
+   "en": "Then ask how many units each build needs, and on what date. Your equipment has to be ready before that build."
+  },
+  "who": null,
+  "tool": null,
+  "say": null
+ },
+ {
+  "id": 36,
+  "page": "hardware/extension/ai-server.md",
+  "ask": {
+   "zh": "要接 AI 服务器的项目",
+   "en": "I’m moving to AI server projects"
+  },
+  "first": {
+   "zh": "先和客户对清：做到哪一级，交付什么，测到哪一步。",
+   "en": "Agree with the customer on the level (L6, L10, L11), what’s delivered, and how far it’s tested."
+  },
+  "then": {
+   "zh": "再问下一代是哪款，测试线的电和冷却按下一代算。报数字之前，按当期的厂商规格再核一遍。",
+   "en": "Then ask which model comes next, and size the test line’s power and cooling for it. Before you quote a number, check the current manufacturer specs again."
+  },
+  "who": null,
+  "tool": null,
+  "say": null
+ },
+ {
+  "id": 37,
+  "page": "hardware/reference/quality-tools.md",
+  "ask": {
+   "zh": "要做 FMEA 或控制计划",
+   "en": "I need an FMEA or a control plan"
+  },
+  "first": {
+   "zh": "先看总表，找到能回答你手上这个问题的工具。",
+   "en": "Start with the overview table and find the tool that answers your question."
+  },
+  "then": {
+   "zh": "只查判定线，看那一节的表就够。PFMEA、控制计划、SOP 改了一个，另外两个也查一遍。",
+   "en": "If you only need the acceptance limits, the table in that section is enough. If you change the PFMEA, the control plan, or the SOP, check the other two."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "控制计划（填好的例子）",
+    "en": "Control plan (filled example)"
+   },
+   "page": "hardware/heron/control-plan.md"
+  },
+  "say": null
+ },
+ {
+  "id": 38,
+  "page": "hardware/how-to/dfm-dfa-review.md",
+  "ask": {
+   "zh": "产品不好做，想让客户改设计",
+   "en": "The design is hard to build"
+  },
+  "first": {
+   "zh": "逐道工序过，每个问题记下位置、影响、建议和严重度。",
+   "en": "Go through each process step, and record the location, impact, suggestion, and severity of every issue."
+  },
+  "then": {
+   "zh": "先内部过一遍，再和客户逐条过，每条要一个决定：改设计；不改，设备侧想办法；或者不改，接受风险。",
+   "en": "Review it inside first, then item by item with the customer. Get one decision on each: change the design, let the equipment side find a way, or accept the risk."
+  },
+  "who": {
+   "text": {
+    "zh": "改不改设计：客户定",
+    "en": "Whether to change the design: the customer"
+   },
+   "page": "hardware/how-to/dfm-dfa-review.md",
+   "part": {
+    "zh": "评审会上谁做什么",
+    "en": "Who does what in the review meeting"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "DFM 报告（填好的例子）",
+    "en": "DFM report (filled example)"
+   },
+   "page": "hardware/heron/dfm.md"
+  },
+  "say": {
+   "text": "We have three issues, and we need a decision on each one today.",
+   "exact": true,
+   "page": "english/dfm-review.md",
+   "part": null
+  }
+ },
+ {
+  "id": 39,
+  "page": "hardware/tutorial/05-trial-run.md",
+  "ask": {
+   "zh": "要试产了，怎么准备",
+   "en": "The trial run is coming up"
+  },
+  "first": {
+   "zh": "和客户书面说定两样：什么情况停线，每周爬坡到多少。",
+   "en": "Agree on two things with the customer in writing: when to stop the line, and the ramp-up plan."
+  },
+  "then": {
+   "zh": "开始以后，当天晚上把产量、良率、不良、停机发给客户。不良先分四类：设备、来料、作业、误判。",
+   "en": "Once it starts, send output, yield, rejects, and downtime to the customer the same evening. Sort the rejects first: equipment, incoming material, operator, or false call."
+  },
+  "who": {
+   "text": {
+    "zh": "能不能开始量产：客户的决策人定",
+    "en": "Starting mass production: the customer’s decision maker"
+   },
+   "page": "hardware/tutorial/05-trial-run.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "试产 NG 日报",
+    "en": "Trial-run daily NG report"
+   },
+   "page": "hardware/reference/templates/build-daily-report.md"
+  },
+  "say": null
+ },
+ {
+  "id": 40,
+  "page": "hardware/how-to/business-pm.md",
+  "ask": {
+   "zh": "客户提了件事，不知找谁",
+   "en": "The customer wants something; who do I ask?"
+  },
+  "first": {
+   "zh": "先复述一遍，再问三件事：要什么、哪天要、为什么。",
+   "en": "Repeat it back first, then ask three things: what they need, by when, and why."
+  },
+  "then": {
+   "zh": "先别答应，也别说不行。一件事找一个负责人，要一个数字和一个日期，同时告诉客户哪天有答复。",
+   "en": "Don’t say yes yet, and don’t say no. Find one owner for each question, get one number and one date, and tell the customer when you’ll answer."
+  },
+  "who": {
+   "text": {
+    "zh": "降价、让步、接不接单：领导定",
+    "en": "Price cuts, concessions, taking the order: management"
+   },
+   "page": "hardware/how-to/business-pm.md",
+   "part": null
+  },
+  "tool": null,
+  "say": {
+   "text": "You’ll have an answer by noon on Friday, your time.",
+   "exact": true,
+   "page": "hardware/how-to/business-pm.md",
+   "part": null
+  }
+ },
+ {
+  "id": 41,
+  "page": "hardware/how-to/compile-ppap.md",
+  "ask": {
+   "zh": "要汇总 PPAP 资料给客户",
+   "en": "I have to put the PPAP together"
+  },
+  "first": {
+   "zh": "先请客户书面确认：交哪个等级，用哪批件证明，指标多少。",
+   "en": "Get the customer to confirm in writing: the submission level, how many units, and the Ppk they need."
+  },
+  "then": {
+   "zh": "再列一张清单，一行一份资料，写上谁做、谁审、哪天截止。你只汇总，数据不自己算、不自己改。",
+   "en": "Then list all 18 elements with their document, version, and status. Say openly which items aren’t finished when you submit."
+  },
+  "who": {
+   "text": {
+    "zh": "批不批：质量和客户",
+    "en": "Approval: quality and the customer"
+   },
+   "page": "core/reference/decision-rights.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "PPAP 18 项（填好的例子）",
+    "en": "PPAP package (filled example)"
+   },
+   "page": "hardware/heron/ppap.md"
+  },
+  "say": null,
+  "pageEn": "hardware/heron/ppap.md"
+ },
+ {
+  "id": 42,
+  "page": "english/buyoff-meeting.md",
+  "ask": {
+   "zh": "验收没过，客户不肯签",
+   "en": "The customer won’t sign the acceptance"
+  },
+  "first": {
+   "zh": "一项一项过：目标多少、实测多少、过没过。",
+   "en": "Go through every item: target, measured, pass or fail."
+  },
+  "then": {
+   "zh": "对结果有争议，就打开说好的测试方法。只有一项没过，就请客户带一条遗留项先签。",
+   "en": "If they dispute a result, open the test method you agreed on. If one item failed, ask them to sign with one open item."
+  },
+  "who": {
+   "text": {
+    "zh": "改验收标准：负责验收的一方，做的人不能自己批",
+    "en": "Changing the criteria: whoever accepts the work, not whoever did it"
+   },
+   "page": "core/how-to/change-control.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "FAT/SAT 检查表",
+    "en": "FAT/SAT checklist"
+   },
+   "page": "hardware/reference/checklists/buyoff.md"
+  },
+  "say": {
+   "text": "Could you sign today, with one open item?",
+   "exact": true,
+   "page": "english/buyoff-meeting.md",
+   "part": {
+    "zh": "核心句型",
+    "en": "Key phrases"
+   }
+  }
+ },
+ {
+  "id": 43,
+  "page": "hardware/how-to/forecast-to-payment.md",
+  "ask": {
+   "zh": "手上的订单卡在哪，说不清",
+   "en": "I can’t tell where my orders are stuck"
+  },
+  "first": {
+   "zh": "列出没做完的订单，写上到哪一步、在谁手上、下一个日期。",
+   "en": "List every open order with its stage, one name, and the next date."
+  },
+  "then": {
+   "zh": "从收款往回看到预测，每一步只问一句：下一个日期之前，有什么会让它停下来？",
+   "en": "Start at payment and go back to the forecast. At each stage, ask one question: “What could stop this before the next date?”"
+  },
+  "who": {
+   "text": {
+    "zh": "要花钱、要改承诺：领导定，或商务和客户谈定",
+    "en": "Spending money or changing a promise: management, or sales with the customer"
+   },
+   "page": "hardware/how-to/forecast-to-payment.md",
+   "part": {
+    "zh": "谁能定什么",
+    "en": "Who decides what"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "项目台账",
+    "en": "Project tracker"
+   },
+   "page": "hardware/how-to/project-book.md"
+  },
+  "say": null
+ },
+ {
+  "id": 44,
+  "page": "hardware/how-to/receipt-to-payment.md",
+  "ask": {
+   "zh": "货交了，客户还没付款",
+   "en": "The customer hasn’t paid us"
+  },
+  "first": {
+   "zh": "先查自己这边：到期没有，发票对不对，送没送到该收的人手上。",
+   "en": "Check your own side: is it past due, and did the right person get a correct invoice?"
+  },
+  "then": {
+   "zh": "再找对不上的那张单子：订单、收货单，还是发票。没人回，就一封比一封硬地催。",
+   "en": "Then find what doesn’t match: order, receipt, or invoice. No answer? Follow up, firmer each time."
+  },
+  "who": {
+   "text": {
+    "zh": "停止出货、改付款条件：领导定，PM 不能定",
+    "en": "Stopping shipments or changing terms: your boss, not the PM"
+   },
+   "page": "hardware/how-to/receipt-to-payment.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "项目台账",
+    "en": "Project tracker"
+   },
+   "page": "hardware/how-to/project-book.md"
+  },
+  "say": {
+   "text": "Which document doesn’t match, who can fix it, and by when?",
+   "exact": true,
+   "page": "hardware/how-to/receipt-to-payment.md",
+   "part": null
+  }
+ },
+ {
+  "id": 45,
+  "page": "hardware/how-to/grey-areas.md",
+  "ask": {
+   "zh": "有人送礼，或催我跳过一步",
+   "en": "A gift or a shortcut feels wrong"
+  },
+  "first": {
+   "zh": "先不答应、不签字、不收、不付，说要先看公司的规定。",
+   "en": "Don’t agree, sign, accept, or pay; say you need to check your company’s rules first."
+  },
+  "then": {
+   "zh": "当天写下事实：什么事、谁、哪天、哪份单据，再告诉领导，不用先找证据。领导也牵涉在里面，就找合规、法务或人事。",
+   "en": "The same day, write down the facts: what, who, when, and which document. Then tell your manager; you don’t need proof first. If your manager is involved, go to compliance, legal, or HR."
+  },
+  "who": {
+   "text": {
+    "zh": "有没有问题：合规或管理层定",
+    "en": "Whether something is wrong: compliance or management"
+   },
+   "page": "hardware/how-to/grey-areas.md",
+   "part": {
+    "zh": "谁能定什么",
+    "en": "Who decides what"
+   }
+  },
+  "tool": null,
+  "say": {
+   "text": "Thank you. I need to check our rules, and I’ll come back to you.",
+   "exact": true,
+   "page": "hardware/how-to/grey-areas.md",
+   "part": {
+    "zh": "2 停一下",
+    "en": "2 Stop"
+   }
+  }
+ },
+ {
+  "id": 46,
+  "page": "hardware/how-to/overseas-site-delivery.md",
+  "ask": {
+   "zh": "要派人去海外现场",
+   "en": "We’re sending people to an overseas site"
+  },
+  "first": {
+   "zh": "出发前确认五样：人、证件、货、现场条件、后方支持。",
+   "en": "Before anyone leaves, confirm five things: people, permits, goods, site conditions, and head-office support."
+  },
+  "then": {
+   "zh": "到了现场，问题当天进清单，每天发日报。现场和约定的不一样，当天书面告诉客户，不口头答应。",
+   "en": "On site, log every issue the same day and send a daily report. If the site doesn’t match what was agreed, tell the customer in writing that day, and make no verbal promises."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "现场日报",
+    "en": "Daily site report"
+   },
+   "page": "hardware/reference/templates/site-daily-report.md"
+  },
+  "say": null
+ },
+ {
+  "id": 47,
+  "page": "hardware/how-to/plan-production.md",
+  "ask": {
+   "zh": "客户加量，产线做得完吗",
+   "en": "Can the line build this many in time?"
+  },
+  "first": {
+   "zh": "把数量换成要的小时，再和每周能做的小时比。",
+   "en": "Turn the quantity into hours, then compare them with the hours you have each week."
+  },
+  "then": {
+   "zh": "超了就按顺序看四个办法：移到有空的周、加班、加一个班次、开第二条线。加班和班次没批下来，别说做得到。",
+   "en": "If it’s too much, go down four options in order: a free week, overtime, another shift, a second line. Overtime or a shift that isn’t approved yet isn’t a “yes, we can.”"
+  },
+  "who": {
+   "text": {
+    "zh": "排产表：计划定。多花的钱：领导定",
+    "en": "The schedule: planning. The extra cost: management"
+   },
+   "page": "hardware/how-to/plan-production.md",
+   "part": {
+    "zh": "谁能定什么",
+    "en": "Who decides what"
+   }
+  },
+  "tool": null,
+  "say": {
+   "text": "I’ll check the line and the parts today.",
+   "exact": true,
+   "page": "english/business-pull-in.md",
+   "part": null
+  }
+ },
+ {
+  "id": 48,
+  "page": "hardware/how-to/plan-spare-parts.md",
+  "ask": {
+   "zh": "备件不知道该备多少",
+   "en": "How many spare parts should we stock?"
+  },
+  "first": {
+   "zh": "从物料清单逐项问两句：坏了会怎样，一天内拿不拿得到。",
+   "en": "For each part, ask what happens if it breaks, and if you can get one within a day."
+  },
+  "then": {
+   "zh": "再分开算：易损件按寿命和交期算用量；传感器、电机、相机这类，按交期里可能坏几个算。",
+   "en": "Then calculate two ways: wear parts by their life and lead time; sensors, motors, and cameras by how many may fail during the lead time."
+  },
+  "who": null,
+  "tool": null,
+  "say": null
+ },
+ {
+  "id": 49,
+  "page": "hardware/how-to/price-down-brief.md",
+  "ask": {
+   "zh": "客户要我们降价",
+   "en": "The customer wants a lower price"
+  },
+  "first": {
+   "zh": "电话里先不答应，问清这 10% 是怎么来的。",
+   "en": "Don’t agree on the call. Ask what’s behind the 10%."
+  },
+  "then": {
+   "zh": "先看合同有没有写每年降价。再带着你的推荐去找领导拍板：让多少，换回什么。",
+   "en": "Check if the contract already promises a yearly cut. Then take management your recommendation: what you give, and what you get back."
+  },
+  "who": {
+   "text": {
+    "zh": "降多少：领导定",
+    "en": "Whether to give the cut: your boss"
+   },
+   "page": "hardware/how-to/price-down-brief.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "一页纸请示",
+    "en": "One-page decision request"
+   },
+   "page": "core/reference/decision-rights.md"
+  },
+  "say": {
+   "text": "What’s behind the 10%? Is it your target cost, your selling price, or another quote?",
+   "exact": true,
+   "page": "english/business-price-down.md",
+   "part": null
+  }
+ },
+ {
+  "id": 50,
+  "page": "hardware/how-to/price-review.md",
+  "ask": {
+   "zh": "料价涨了，客户还付旧价",
+   "en": "Material costs rose, but our price didn’t"
+  },
+  "first": {
+   "zh": "请采购要一份书面的：涨多少、哪天起、按下单还是到货算。",
+   "en": "Have purchasing get it in writing: how much, from which day, and by order or arrival."
+  },
+  "then": {
+   "zh": "再算旧料哪天用完、客户的新价哪天起。新价晚了，中间要垫多少钱，算出来早点说。",
+   "en": "Then work out when the old stock runs out and when the customer’s new price starts. If the price starts later, say early how much you’ll have to carry."
+  },
+  "who": {
+   "text": {
+    "zh": "给客户报什么新价、垫不垫：领导定",
+    "en": "The price you offer, and whether to carry the gap: management"
+   },
+   "page": "hardware/how-to/price-review.md",
+   "part": {
+    "zh": "谁能定什么",
+    "en": "Who decides what"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "一页纸请示",
+    "en": "One-page decision request"
+   },
+   "page": "core/reference/decision-rights.md"
+  },
+  "say": {
+   "text": "Please email me a cost breakdown today.",
+   "exact": true,
+   "page": "english/supplier-price-increase.md",
+   "part": null
+  }
+ },
+ {
+  "id": 51,
+  "page": "hardware/how-to/project-book.md",
+  "ask": {
+   "zh": "改了一处，怕漏了别的",
+   "en": "What else does this change affect?"
+  },
+  "first": {
+   "zh": "把五类都查一遍：费用、合同、交付、客户、联系人。",
+   "en": "Check all five areas: costs, contract terms, delivery, the customer, and contacts."
+  },
+  "then": {
+   "zh": "每一类都写查到什么：没影响写「无」，还没问到就空着。再写清谁批准、有没有书面确认。",
+   "en": "For each one, write what you found: “None” if nothing changes, blank if you haven’t asked yet. Then note who approved it, and whether it’s in writing."
+  },
+  "who": {
+   "text": {
+    "zh": "价格、额外费用：管理层定",
+    "en": "Price and extra cost: management"
+   },
+   "page": "hardware/how-to/project-book.md",
+   "part": {
+    "zh": "谁能定什么",
+    "en": "Who can decide what"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "项目台账",
+    "en": "Project tracker"
+   },
+   "page": "hardware/how-to/project-book.md"
+  },
+  "say": null
+ },
+ {
+  "id": 52,
+  "page": "hardware/how-to/quote-and-handover.md",
+  "ask": {
+   "zh": "要算一份报价",
+   "en": "I have to work out our price"
+  },
+  "first": {
+   "zh": "把报价拆成几块，每块找一个负责人出数字。",
+   "en": "Split the price into blocks, and get a number from one owner for each."
+  },
+  "then": {
+   "zh": "问清数字怎么来的、什么会让它变。再带一页纸请领导拍板：整份报价、最大的三个风险、假设、你的建议。",
+   "en": "Ask what each number is based on and what would change it. Then take management one page: the price, the three biggest risks, the assumptions, and your recommendation."
+  },
+  "who": {
+   "text": {
+    "zh": "价格、利润、报不报：领导定",
+    "en": "Price, profit, and whether to quote: management"
+   },
+   "page": "hardware/how-to/quote-and-handover.md",
+   "part": {
+    "zh": "谁能定什么",
+    "en": "Who decides what"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "一页纸请示",
+    "en": "One-page decision request"
+   },
+   "page": "core/reference/decision-rights.md"
+  },
+  "say": {
+   "text": "If we don’t hear back, we’ll quote on our assumptions and list them.",
+   "exact": true,
+   "page": "english/business-quote.md",
+   "part": null
+  }
+ },
+ {
+  "id": 53,
+  "page": "hardware/how-to/read-rfq.md",
+  "ask": {
+   "zh": "刚收到客户的询价",
+   "en": "We just got an RFQ"
+  },
+  "first": {
+   "zh": "每份文件登记版本和日期，再把缺口一条条列出来。",
+   "en": "List every file with its revision and date. Then list every gap."
+  },
+  "then": {
+   "zh": "每个缺口：问客户，写成假设，或者写明不含。安全、法规拿不准的，先找领导。",
+   "en": "For each gap: ask the customer, write down an assumption, or exclude it. Take safety and legal gaps to management first."
+  },
+  "who": {
+   "text": {
+    "zh": "报价单写什么、哪天发：领导或商务",
+    "en": "What the quote says and when it goes: your boss or the commercial lead"
+   },
+   "page": "hardware/how-to/read-rfq.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "Q&A 清单",
+    "en": "Q&A list"
+   },
+   "page": "hardware/reference/templates/qa-list.md"
+  },
+  "say": {
+   "text": "Before we quote, I have three questions that affect the price.",
+   "exact": true,
+   "page": "english/business-quote.md",
+   "part": null
+  }
+ },
+ {
+  "id": 54,
+  "page": "hardware/how-to/spot-weak-answers.md",
+  "ask": {
+   "zh": "对方说没问题，我不放心",
+   "en": "They say it’s fine, but I’m not sure"
+  },
+  "first": {
+   "zh": "问四句：多少件里坏几件，比哪个标准，怎么量的，什么变了。",
+   "en": "Ask four things: how many out of how many, which limit, how it was measured, and what changed."
+  },
+  "then": {
+   "zh": "还是站不住，就说清少了什么，约好几点补上。原因不要你来写，数字不要你来改。",
+   "en": "If it still sounds weak, say what’s missing and agree on a time to get it. Don’t write the cause or change the number yourself."
+  },
+  "who": null,
+  "tool": null,
+  "say": {
+   "text": "How many did you check, and how many did you find?",
+   "exact": true,
+   "page": "hardware/how-to/spot-weak-answers.md",
+   "part": {
+    "zh": "十种要再追一句的回答",
+    "en": "Ten answers to question"
+   }
+  }
+ },
+ {
+  "id": 55,
+  "page": "hardware/how-to/work-with-quality.md",
+  "ask": {
+   "zh": "什么时候找质量，带什么去",
+   "en": "When should I bring quality in?"
+  },
+  "first": {
+   "zh": "把进度表拿给质量看，问哪些检查没排时间。",
+   "en": "Show quality your schedule, and ask which checks have no time in it."
+  },
+  "then": {
+   "zh": "再把谁能停、谁放行写成人名，不写部门。每周和质量联系人碰 15 分钟，问最担心什么、要你给什么。",
+   "en": "Then agree on who can stop and who releases: names, not departments. Meet your quality contact for 15 minutes a week, and ask what worries them most and what they need from you."
+  },
+  "who": null,
+  "tool": {
+   "text": {
+    "zh": "放行申请",
+    "en": "Release request"
+   },
+   "page": "hardware/how-to/work-with-quality.md"
+  },
+  "say": {
+   "text": "What’s the limit, and how far over are we?",
+   "exact": true,
+   "page": "hardware/how-to/work-with-quality.md",
+   "part": {
+    "zh": "用英文怎么说",
+    "en": "Say it in English"
+   }
+  }
+ },
+ {
+  "id": 56,
+  "page": "hardware/how-to/write-sop.md",
+  "ask": {
+   "zh": "要写一份作业指导书",
+   "en": "I have to write a work instruction"
+  },
+  "first": {
+   "zh": "去现场看熟练工怎么做，记下每个动作和时间。",
+   "en": "Go watch a skilled operator do the job, and record every motion and its time."
+  },
+  "then": {
+   "zh": "一个动作写一步，标出质量和安全的关键点。再找一个没做过的人照着做，卡在哪里就改哪里。",
+   "en": "Write one motion per step, and mark the quality and safety key points. Then have someone who’s never done the job follow it, and fix the places where they get stuck."
+  },
+  "who": {
+   "text": {
+    "zh": "签核发布：工艺、品质、生产",
+    "en": "Sign-off: process, quality, and production"
+   },
+   "page": "hardware/how-to/write-sop.md",
+   "part": {
+    "zh": "步骤",
+    "en": "Steps"
+   }
+  },
+  "tool": {
+   "text": {
+    "zh": "作业指导书（SOP）",
+    "en": "Work instruction (SOP)"
+   },
+   "page": "hardware/reference/templates/sop.md"
+  },
+  "say": null
+ },
+ {
+  "id": 57,
+  "page": "hardware/reference/machine-safety.md",
+  "ask": {
+   "zh": "设备安全，验收时看什么",
+   "en": "How do I check machine safety?"
+  },
+  "first": {
+   "zh": "找厂里的安全工程师或 EHS，先问清再动手，拿不准就停。",
+   "en": "Ask your factory’s safety engineer or EHS before you act; if you’re not sure, stop."
+  },
+  "then": {
+   "zh": "再跟设备商要三份文件：风险评估报告、安全功能计算书、停机时间实测记录。三份的数字要对得上，对不上就交给安全工程师。",
+   "en": "Then ask the equipment maker for three documents: the risk assessment, the safety function calculation, and the measured stopping times. The numbers in all three must agree. If they don’t, take it to the safety engineer."
+  },
+  "who": {
+   "text": {
+    "zh": "安全结论：有资质的安全工程师签字",
+    "en": "The safety conclusion: signed by a qualified safety engineer"
+   },
+   "page": "hardware/reference/machine-safety.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "FAT/SAT 检查表",
+    "en": "FAT/SAT checklist"
+   },
+   "page": "hardware/reference/checklists/buyoff.md"
+  },
+  "say": null
+ },
+ {
+  "id": 58,
+  "page": "hardware/reference/materials-and-changes.md",
+  "ask": {
+   "zh": "来料不合格，或者要换料",
+   "en": "Incoming parts failed, or we need a substitute"
+  },
+  "first": {
+   "zh": "整批隔离，已经上线的也找出来，再开物料评审会（MRB）。",
+   "en": "Put the whole lot on hold, find what’s already on the line, and call the review board (MRB)."
+  },
+  "then": {
+   "zh": "不要再抽一次，抽到合格就放行。要换料，先逐项比对规格书，同时报给客户，拿到书面批准再上线。",
+   "en": "Don’t sample again until it passes. For a substitute, compare the datasheets item by item, tell the customer at the same time, and get written approval before you use it."
+  },
+  "who": {
+   "text": {
+    "zh": "超出客户规格的料：物料评审会，加客户书面同意",
+    "en": "Parts outside the customer’s spec: the MRB, plus the customer in writing"
+   },
+   "page": "hardware/reference/materials-and-changes.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "变更请求",
+    "en": "Change request"
+   },
+   "page": "core/reference/templates/change-request.md"
+  },
+  "say": {
+   "text": "Put these units on hold.",
+   "exact": true,
+   "page": "english/line-stop-notice.md",
+   "part": null
+  }
+ },
+ {
+  "id": 59,
+  "page": "hardware/reference/quality-decisions.md",
+  "ask": {
+   "zh": "质量不放行，货出不去",
+   "en": "Quality won’t release the lot"
+  },
+  "first": {
+   "zh": "先问：要看到什么，才能放行？",
+   "en": "Ask what they need to see to release it."
+  },
+  "then": {
+   "zh": "再提一个小一点的方案：全检挑选，或者只发记录上说得清的那一部分。",
+   "en": "Then offer something smaller: sort the lot, or ship only the part the records can clear."
+  },
+  "who": {
+   "text": {
+    "zh": "放行：写明名字的一个人，通常在质量部",
+    "en": "Release: one named person, usually in quality"
+   },
+   "page": "hardware/reference/quality-decisions.md",
+   "part": null
+  },
+  "tool": {
+   "text": {
+    "zh": "放行申请",
+    "en": "Release request"
+   },
+   "page": "hardware/how-to/work-with-quality.md"
+  },
+  "say": {
+   "text": "What would you need to see to release this lot?",
+   "exact": true,
+   "page": "hardware/how-to/work-with-quality.md",
+   "part": {
+    "zh": "用英文怎么说",
+    "en": "Say it in English"
+   }
+  }
+ },
+ {
+  "id": 60,
+  "page": "hardware/reference/smt-inspection.md",
+  "ask": {
+   "zh": "不良该在哪一站查出来",
+   "en": "Which station should catch this defect?"
+  },
+  "first": {
+   "zh": "查表：每一站能查到什么、查不到什么，找出该拦住它的那站。",
+   "en": "Check what each station can and can’t find, and pick the one that should catch it."
+  },
+  "then": {
+   "zh": "BGA 这类底部的焊点，AOI 照不到，要用 X 光（AXI）。X 光查不了电气功能，那要靠测试站。",
+   "en": "AOI can’t see joints under parts like a BGA; that takes X-ray (AXI). X-ray can’t check electrical function; that takes the test stations."
+  },
+  "who": null,
+  "tool": null,
+  "say": null
+ },
+ {
+  "id": 61,
+  "page": "hardware/reference/standards.md",
+  "ask": {
+   "zh": "该按哪个标准、哪一版",
+   "en": "Which standard applies, and which edition?"
+  },
+  "first": {
+   "zh": "看合同写的是哪一版，再看现行的是哪一版。",
+   "en": "Check which edition the contract names, then which edition is current."
+  },
+  "then": {
+   "zh": "合同没写版本和等级，开工前书面问清，比如「IPC-A-610J，Class 2」。合同写着旧版的，验收就按写明的那版。",
+   "en": "If the contract gives no revision or class, ask in writing before work starts, for example “IPC-A-610J, Class 2.” If it names an older edition, acceptance follows that one."
+  },
+  "who": null,
+  "tool": null,
+  "say": null
+ },
+ {
+  "id": 62,
+  "page": "terms.md",
+  "ask": {
+   "zh": "有个词或缩写看不懂",
+   "en": "I don’t know what this term means"
+  },
+  "first": {
+   "zh": "在索引里找这个词，中文、英文、缩写都列在一起。",
+   "en": "Find the term in the index, where the English, Chinese, and short forms are listed together."
+  },
+  "then": {
+   "zh": "每个词都有一句解释，下面连到手册里用到它的那几页。",
+   "en": "Each term has a one-line explanation, with links to the handbook pages that use it."
+  },
+  "who": null,
+  "tool": null,
+  "say": null
+ }
+]

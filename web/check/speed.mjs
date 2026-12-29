@@ -19,7 +19,7 @@ export function site(DIST) {
   const attr = (tag, k) => (tag.match(new RegExp(`\\s${k}="([^"]*)"`)) || [])[1];
   const imports = (u) => [...get(u).text.matchAll(/(?:from|import)\s*"(\.[^"]+)"/g)].map((m) => full(m[1], u));
   // 样式表里每种字体：文件、粗细、是不是等宽
-  const faces = (css) => [...get(css).text.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(([, b]) => ({ url: full(b.match(/url\(["']?([^"')]+)/)[1], css), mono: /Mono/.test(b), weight: +b.match(/font-weight:\s*(\d+)/)[1] }));
+  const faces = (css) => [...get(css).text.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(([, b]) => ({ url: full(b.match(/url\(["']?([^"')]+)/)[1], css), mono: /Mono/.test(b), weight: +b.match(/font-weight:\s*(\d+)/)[1], part: /unicode-range/.test(b) })).filter((f) => !f.part);
 
   // 样式表里的图片：这一页用到那个类名才算。手机上不下载的也算进来，按电脑上最多的情况算
   const pictures = (css, html) => rulesOf(get(css).text).filter((r) => !r.selector.startsWith('@')).flatMap((r) => r.body.flatMap(([, v]) => [...v.matchAll(/url\(["']?([^"')]+)/g)].map((m) => m[1])).filter((u) => !u.startsWith('data:') && r.selector.split(',').some((s) => [...classesIn(`${s}{}`)].every((c) => new RegExp(`class="([^"]* )?${c}[ "]`).test(html)))));
@@ -28,14 +28,17 @@ export function site(DIST) {
     const html = get(url).text, tags = html.replace(/<!--[\s\S]*?-->/g, '').match(/<(link|script|img|source|iframe|video|audio)\b[^>]*>/g) || [], list = new Map();
     const add = (u, after, rank, from = url) => { const p = full(u, from); if (!p) throw new Error(`${url} 要了站外的文件 ${u}`); const old = list.get(p); if (!old) list.set(p, { url: p, after, rank }); else if (!after.length) old.after = []; return p; };
     let css = []; const scripts = [];
+    // <picture>：浏览器只拿其中一份。按最多的情况算：电脑上，排在最前面的格式里最大的那一份；手机上另有小的
+    const inside = new Set(); for (const [box] of html.matchAll(/<picture\b[^]*?<\/picture>/g)) { const list = box.match(/<(?:source|img)\b[^>]*>/g), best = list.find((t) => /^<source/.test(t) && !attr(t, 'media')); for (const t of list) if (best || /^<source/.test(t)) inside.add(t); if (best) add(attr(best, 'srcset').split(',').map((x) => x.trim().split(/\s+/)).sort((a, b) => parseInt(b[1], 10) - parseInt(a[1], 10))[0][0], [], 5); }
     for (const t of tags) {
+      if (inside.has(t)) continue;
       const rel = attr(t, 'rel') || '', src = attr(t, 'src'), href = attr(t, 'href');
       if (/^<link/.test(t) && /(^| )(stylesheet)( |$)/.test(rel)) css.push(add(href, [], 1));
       else if (/^<link/.test(t) && /^(preload|modulepreload)$/.test(rel)) add(href, [], attr(t, 'as') === 'fetch' ? 4 : attr(t, 'as') === 'font' ? 2 : 3);
       else if (/^<script/.test(t) && src) scripts.push(add(src, [], 3));
       else if (src && attr(t, 'loading') !== 'lazy' && attr(t, 'preload') !== 'none') add(src, [], 5);
     }
-    // 字体：样式到了、开始排版才去要。三种粗细每页都有；等宽的看页面里有没有用到的地方
+    // 字体：样式到了、开始排版才去要。三种粗细每页都有；等宽的看页面里有没有用到的地方；写了 unicode-range 的，页面里有那些字才要，首页大字的那几份在 <head> 里写明先拿哪一份，不在这里猜
     const mono400 = /<(kbd|code|pre)\b|class="[^"]*\bmono\b/.test(html), mono500 = false; // 等宽的 500 只在做题、录音开始以后才用到
     for (const c of css) for (const f of faces(c)) if (!f.mono || (f.weight === 500 ? mono500 : mono400)) add(f.url, css, 2);
     for (const c of [...css]) for (const u of pictures(c, html)) add(u, [c], 5, c);

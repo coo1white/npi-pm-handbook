@@ -6,12 +6,14 @@ import fs from 'node:fs'; import path from 'node:path';
 
 /** 换版面的宽度：values.json 的 break */
 export const BREAK = [1279, 1023, 767, 374];
-/** 首页：最多几种情况；同时看得到几个通到别页的链接；字数，英文和中文；台账窗口里三行最多几个英文词 */
-export const LIMITS = { cases: 9, links: 24, window: 90, band: { en: 30, zh: 52 }, line: { en: 9, zh: 14 }, first: { en: 40, zh: 72 }, title: { en: 45, zh: 75 } };
+/** 首页第一屏：看得到的字最多几个，英文和中文；最多几个通到别页的链接（语言菜单里的不算） */
+export const LIMITS = { words: { en: 45, zh: 75 }, links: 3 };
 /** 这几个名字由页面写在用到它的那个元素上，样式里没有定义（空表的列、一页报告旁边那一栏）。用到它们的页还没搬过来 */
 const FROM_PAGE = ['cols', 'from', 'to'];
 /** 只有名字、没有样子的类：page 说的是哪一套设计，js 是脚本开着，work-list 是设计系统给那张单子起的名字 */
 const NAMES_ONLY = ['page', 'js', 'work-list'];
+/** 首页自己的颜色（styles/system/cut.css）：字压在那块暖黑上最少差多少；实心的时候，字压在火花色上。照片最亮的地方另外用出好的图量，这里查不了 */
+const CUT = [...['ink', 'soft', 'who', 'link', 'ghost', 'ask', 'spark', 'arrow', 'go'].map((x) => [x, 'ground']), ['on-spark', 'spark']];
 /** 字压在什么底上，最少差多少。照 tools/check.py */
 const WHITES = ['bg', 'card', 'panel', 'select', 'bad-soft'], PAIRS = [
   ['ink', [...WHITES, 'hover', 'key'], 4.5], ['muted', [...WHITES, 'hover'], 4.5], ['accent', ['bg', 'card', 'panel', 'select'], 4.5], ['bad', [...WHITES, 'hover'], 4.5],
@@ -55,6 +57,9 @@ export function checkValues(css, where = 'values.css') {
   return bad;
 }
 
+/** cut.css：首页字的颜色够不够清楚 */
+export function checkCut(css, where = 'cut.css') { const value = Object.fromEntries(rulesOf(css).filter((r) => r.selector === ':root').flatMap((r) => r.body)); return CUT.flatMap(([word, ground]) => { const [a, b] = [value['--cut-' + word], value['--cut-' + ground]], n = a && b ? ratio(a, b) : 0; return n >= 4.5 ? [] : [{ rule: 'contrast', where, what: `${word} on ${ground} is ${n.toFixed(2)}, needs 4.5` }]; }); }
+
 /** 底是实心的：黑底（深色时是白底）、黑屏上的白底、蓝底。从样式里找，不靠名字；返回最后那一段的类名 */
 const isGround = (names) => ([k, v]) => /^background(-color)?$/.test(k) && names.some((n) => v === `var(--${n})`);
 const last = (selector) => splitAt(selector.replace(/\s*[>+~]\s*/g, ' '), ' ').pop();
@@ -70,11 +75,11 @@ export function checkSystemCss(css, where, all = css) {
       if (!isValue && !isFace && (/#[0-9a-f]{3,8}\b|\b(rgb|hsl|hwb|lab|lch|oklch|oklab|color)a?\(/i.test(bare) || (/^(background|color|border|outline|fill|stroke|box-shadow|text-decoration|caret|accent)/.test(k) && /\b(white|black|red|blue|green|gr[ae]y|yellow|orange|purple|pink|brown)\b/i.test(bare)))) fail('colour by name', say);
       if (!isValue) for (const [, n] of v.matchAll(/(?<![\w.-])(\d*\.?\d+)px/g)) if (![0, 1, 2].includes(+n)) fail('size by name', say);
       for (const [, n, rest] of v.matchAll(/var\(--([\w-]+)\s*([,)])/g)) if (!names.has(n) && rest !== ',' && !FROM_PAGE.includes(n)) fail('every name is defined', `--${n}`);
-      if (isFace || k.startsWith('--')) { if (isFace && k === 'src' && !/^url\("?\/fonts\/ibm-plex-(sans|mono)-[456]00\.woff2"?\)( ?format\("?woff2"?\))?$/.test(v)) fail('our two fonts only', say); continue; }
+      if (isFace || k.startsWith('--')) { if (isFace && k === 'src' && !/^url\("?\/fonts\/(ibm-plex-(sans|mono)-[456]00|(song-600|newsreader-500)-(home|answers))\.woff2"?\)( ?format\("?woff2"?\))?$/.test(v)) fail('our two fonts only', say); continue; }
       if (k === 'font-size' && !/^(var\(--size-[\w-]+\)|min\(var\(--size-display\),\s*(12|8\.4)vw\)|inherit|0)$/.test(v)) fail('type by name', say);
       if (k === 'font-weight' && !/^(var\(--weight-[\w-]+\)|inherit)$/.test(v)) fail('type by name', say);
       if (k === 'font' && !/^(inherit|400 var\(--size-[\w-]+\)\/var\(--leading-[\w-]+\) var\(--font-[\w-]+\))$/.test(v)) fail('type by name', say);
-      if (k === 'font-family' && !/^(var\(--font-(sans|mono)\)|inherit)$/.test(v)) fail('our two fonts only', say);
+      if (k === 'font-family' && !(/^(var\(--font-(sans|mono)\)|inherit)$/.test(v) || (/^var\(--font-cut(-answer)?\)$/.test(v) && /^\.home-(say|below) h\d$/.test(selector))) /* 首页的大字另有两种，别处不用 */) fail('our two fonts only', say);
       if (k === 'line-height' && !/^(0|1|inherit|normal|var\(.+\)|calc\(.*var\(.+\))$/.test(v)) fail('type by name', say);
       if (k === 'letter-spacing' && !/^(0|inherit|normal|var\(--tracking-[\w-]+\))$/.test(v)) fail('type by name', say);
       if (/radius$/.test(k) && !v.replace(/calc\((var\(--corner-[\w-]+\)) - 1px\)/g, '$1').split(/[\s/]+/).every((x) => /^(0|[12]px|50%|inherit|var\(--corner-[\w-]+\))$/.test(x))) fail('corner by name', say);
@@ -128,43 +133,37 @@ export function checkSystemPage(html, where, css) {
   const hiddenAbove = (e) => above(e, (x) => x.a['aria-hidden'] === 'true'), body = every.filter((e) => above(e, (x) => x.tag === 'body'));
   // 每个类名都有样式
   for (const c of new Set(body.flatMap((e) => (e.a.class || '').split(/\s+/)))) if (c && !NAMES_ONLY.includes(c) && !styled.has(c)) fail('class without a style', '.' + c);
-  // 写在元素上的只有位置，按比例。报读屏的那一行（behaviour.js 加的）多一个 top: 0
-  for (const e of body) if (e.a.style !== undefined && !e.a.style.split(';').filter((x) => x.trim()).every((x) => /^\s*(left|right|width):\s*\d+(\.\d+)?%\s*$/.test(x) || (e.a.role === 'status' && /^\s*top:\s*0(px)?\s*$/.test(x)))) fail('no colours or sizes inside a page', `${e.tag}.${e.a.class} ${e.a.style}`);
+  // 写在元素上的只有位置，按比例。报读屏的那一行（behaviour.js 加的）多一个 top: 0；首页第一屏多一个 --below，是 cut.js 量出来的答案的高
+  for (const e of body) if (e.a.style !== undefined && !e.a.style.split(';').filter((x) => x.trim()).every((x) => /^\s*(left|right|width):\s*\d+(\.\d+)?%\s*$/.test(x) || (e.a.role === 'status' && /^\s*top:\s*0(px)?\s*$/.test(x)) || (has(e, 'home-first') && /^\s*--below:\s*\d+px\s*$/.test(x)))) fail('no colours or sizes inside a page', `${e.tag}.${e.a.class} ${e.a.style}`);
   const ids = every.flatMap((e) => (e.a.id ? [e.a.id] : [])); for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) < i))) fail('an id stands once', id);
   for (const e of every) for (const k of ['aria-labelledby', 'aria-controls']) for (const id of (e.a[k] || '').split(/\s+/).filter(Boolean)) if (!ids.includes(id)) fail('a name points to something', `${k}="${id}"`);
   for (const e of every) if (e.tag === 'button' && !e.a.type) fail('a button has a type', short(e));
   // 图里的东西不能按：读屏听不到的，键盘也不能停在上面
   for (const e of every) if (canPress(e) && hiddenAbove(e) && !above(e, (x) => x.a.inert !== undefined)) fail('nothing to press in a hidden picture', `${e.tag} ${short(e)}`);
-  for (const e of [...byClass(page, 'tool-card-view'), ...byClass(page, 'home-window').flatMap((x) => byClass(x, 'window'))]) if (e.a['aria-hidden'] !== 'true' || e.a.inert === undefined) fail('a window on a page is a picture', `${e.a.class}: needs aria-hidden="true" and inert`);
+  for (const e of byClass(page, 'tool-card-view')) if (e.a['aria-hidden'] !== 'true' || e.a.inert === undefined) fail('a window on a page is a picture', `${e.a.class}: needs aria-hidden="true" and inert`);
   for (const e of all(main, (x) => x.tag === 'figure')) if (all(e, (x) => x.a['aria-hidden'] === 'true' && x.tag !== 'svg').length && !all(e, (x) => x.tag === 'figcaption' && short(x)).length) fail('a hidden picture is told in words', e.a.class || 'figure');
   // 颜色不单独说话：红的、部门的颜色旁边一定有字；记号后面跟着它的词
   for (const e of body) { if (/(^|\s)(bad-word|dept|side-late)(\s|$)/.test(e.a.class || '') && !short(e)) fail('a colour has its word', '.' + e.a.class); if (has(e, 'state') && all(e, (x) => x.tag === 'svg').length && !words(e, true).trim()) fail('a colour has its word', 'a sign without a word'); }
   for (const e of all(main, (x) => x.tag === 'th')) if (!hiddenAbove(e) && !/^(col|row)(group)?$/.test(e.a.scope || '')) fail('a heading names its column', short(e));
-  // 每一段最多一个实心按钮；页头、页脚、窗口里一个都没有。首页一句话的答案自己算一段：同一时间只开一个
-  const solid = solidButtons(css), isSolid = (e) => ['a', 'button'].includes(e.tag) && !hiddenAbove(e) && solid.some(({ classes }) => has(e, ...classes)), parts = main.kids.filter((e) => e.tag === 'section'), answers = byClass(main, 'case-answer'), inAnswer = (e) => above(e, (x) => has(x, 'case-answer'));
-  for (const e of [...parts, ...answers]) { const l = all(e, isSolid).filter((x) => has(e, 'case-answer') || !inAnswer(x)); if (l.length > 1) fail('one main button in each part', l.map(short).join(' | ')); }
+  // 每一段最多一个实心按钮；页头、页脚、窗口里一个都没有
+  const solid = solidButtons(css), isSolid = (e) => ['a', 'button'].includes(e.tag) && !hiddenAbove(e) && solid.some(({ classes }) => has(e, ...classes)), parts = main.kids.filter((e) => e.tag === 'section');
+  for (const e of parts) { const l = all(e, isSolid); if (l.length > 1) fail('one main button in each part', l.map(short).join(' | ')); }
   for (const e of every.filter(isSolid)) if (!above(e, (x) => x.tag === 'main')) fail('one main button in each part', `${short(e)}: outside the page's own content`);
   if (byClass(page, 'home-first').length) home();
   return bad;
 
-  /** 只管首页：Home 那一页的说明 */
+  /** 只管首页：一屏，一句大字，一个问题，一张照片，一条不打字也能走的路 */
   function home() {
-    const [first, ...rest] = parts, limit = (what, e, most) => { const n = count(words(e, true), lang); if (n > most[lang]) fail('few words on the home page', `${what}: ${n}, at most ${most[lang]}`); }, goes = (e) => all(e, (x) => x.tag === 'a' && x.a.href !== undefined && !x.a.href.startsWith('#'));
-    if (!has(first, 'home-first') || !all(first, (e) => e.tag === 'h1').length || !byClass(first, 'cases').length) fail('the first screen', 'needs the title and what you just heard');
-    if (parts.length !== main.kids.filter((e) => typeof e !== 'string').length) fail('one named section for each part', 'something stands outside the sections');
-    for (const e of rest) { const h = all(e, (x) => x.tag === 'h2'); if (h.length !== 1 || !h[0].a.id || e.a['aria-labelledby'] !== h[0].a.id) fail('one named section for each part', e.a.class); }
-    // 同一时间只开一个答案，所以答案里的链接只算最多的那一个
-    const links = goes(main).filter((e) => !inAnswer(e)).length + Math.max(0, ...answers.map((e) => goes(e).length)); if (links > LIMITS.links) fail('at most 24 links at once', links);
-    // 一种情况：谁说的、说了什么、第一步、三个去处
-    const cases = byClass(first, 'case'); if (cases.length > LIMITS.cases) fail('nine cases at most', cases.length);
-    for (const e of cases) { const [line, who, said, answer, what] = ['case-line', 'case-who', 'case-said', 'case-answer', 'case-do'].map((n) => byClass(e, n)[0]); if (!e.a.id || line?.a.href !== '#' + e.a.id || !who || !short(who) || !said || !answer || !what || goes(answer).length !== 3) { fail('a case is complete', `${e.a.id}: who said it, the line, the first step, and three places to go`); continue; } limit(short(said), said, LIMITS.line); limit(short(what), byClass(answer, 'case-first')[0], LIMITS.first); }
-    if (!byClass(first, 'case-find').some((e) => e.a['data-search'] !== undefined)) fail('the first screen', 'a way out when the line is not on the list');
-    for (const e of byClass(first, 'home-words')) limit('first screen', e, LIMITS.band); for (const e of rest) for (const x of byClass(e, 'home-head')) limit(short(x), x, LIMITS.title);
-    const rows = byClass(main, 'work-row'); if (rows.length !== 4 || !has(rows[0], 'work-lead') || !byClass(rows[0], 'bad-word').length || !has(rows[3], 'work-fades')) fail('the tracker window', 'three rows and a fourth that fades, the late one first');
-    if (lang === 'en') { const n = rows.slice(0, 3).reduce((sum, e) => sum + count(words(e), 'en'), 0); if (n > LIMITS.window) fail('few words on the home page', `window: ${n}, at most ${LIMITS.window}`); }
-    const head = byClass(page, 'site-head')[0]; if (head && byClass(head, 'places').some((e) => all(e, (x) => x.tag === 'a').length !== 3)) fail('three places', 'in the header');
+    const first = parts[0], one = (test) => all(first, test).length === 1, answered = has(first, 'is-answered'), box = all(first, (e) => e.tag === 'input')[0], form = above(box, (e) => e.tag === 'form'), label = all(first, (e) => e.tag === 'label' && box && e.a.for === box.a.id)[0], send = form && all(form, (e) => e.tag === 'button' && e.a.type === 'submit')[0];
+    if (parts.length !== 1 || main.kids.filter((e) => typeof e !== 'string').length !== 1) fail('one screen', 'the home page is one section');
+    if (!has(first, 'home-first') || !one((e) => e.tag === 'h1') || !one((e) => e.tag === 'input') || !label || !short(label) || !send?.a['aria-label']) fail('the first screen', 'one title, one text field with its question, and a button with a name');
+    // 打的字不出这台设备：没有名字的框，没有去处的表单，浏览器想发也没东西发
+    if (form && (form.a.action !== undefined || form.a.method !== undefined || all(form, (e) => e.a.name !== undefined).length)) fail('what you type stays here', 'the form has an address, or the field has a name');
+    const goes = all(first, (e) => e.tag === 'a' && e.a['data-lang-to'] === undefined && e.a['data-home'] === undefined && !above(e, (x) => x.tag === 'noscript')); if (!answered) { if (!goes.some((e) => /(^|\/)chapters\/$/.test(e.a.href || ''))) fail('the first screen', 'a way to the whole handbook without typing'); if (goes.length > LIMITS.links) fail('at most three links', goes.length); const n = count(words(first, true), lang); if (n > LIMITS.words[lang]) fail('few words on the home page', `${n}, at most ${LIMITS.words[lang]}`); }
+    // 只有一张照片，是衬底，不说话：读屏听不到，手机有手机的一份，新旧浏览器各有各的
+    const photos = every.filter((e) => ['img', 'video', 'iframe'].includes(e.tag)), photo = photos[0], sources = photo ? all(photo.up, (e) => e.tag === 'source') : [];
+    if (photos.length !== 1 || !hiddenAbove(photo) || photo.a.alt !== '' || !above(photo, (e) => has(e, 'home-scene')) || !['image/avif', 'image/webp'].every((t) => [true, false].every((phone) => sources.some((e) => e.a.type === t && !!e.a.media === phone && e.a.srcset && e.a.sizes)))) fail('one photo', `${photos.length} in the page; it stands in the scene, has an empty alt, and comes as AVIF and WebP for phone and computer`);
     const said = words(main).match(/coming soon|\bworkspace\b|即将上线|敬请期待|工作台/i); if (said) fail('no promises on the home page', said[0]);
-    if (all(main, (e) => ['img', 'picture', 'video', 'iframe'].includes(e.tag)).length) fail('no other files or pictures', 'the home page has none');
   }
 }
 

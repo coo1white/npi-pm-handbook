@@ -4,7 +4,7 @@ White page, thin borders, one blue, two fonts, eight sizes. Every page looks lik
 
 This file is the one source for how the handbook site looks. The site reads its colours, sizes and spaces from the tables below, `design/check.mjs` reads the same tables and fails a page that breaks a rule a machine can check, except the known cases listed there as `KNOWN`, and `design/system.mjs` turns this file into the design system page. Status: first version, 2026-12-26. A change here needs the maintainer's yes.
 
-**The home page doesn't follow this file.** Since 2026-12-28 it uses the second design system: values in `src/styles/system/values.css`, parts next to it, rules in `design/system-check.mjs`, one bad example for each rule in `check/system-check.test.mjs`. A page says which system it uses by `<body class="page">`. Every other page keeps every rule below, until it moves over.
+**The home page doesn't follow this file.** Since 2026-12-28 it uses the second design system: values in `src/styles/system/values.css`, parts next to it, what only the home page has (its warm black, its two serif fonts, the one photo) in `src/styles/system/cut.css`, rules in `design/system-check.mjs`, one bad example for each rule in `check/system-check.test.mjs`. A page says which system it uses by `<body class="page">`. Every other page keeps every rule below, until it moves over.
 
 ## 1. Six rules
 

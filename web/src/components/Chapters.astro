@@ -1,8 +1,9 @@
 ---
-// 手册的总入口：九章连成一圈的图、每章一句话、现在遇到什么、附录。旧的「八项能力」也跳到这里
+// 手册的总入口：九章连成一圈的图、每章一句话、现在遇到什么、工具、附录。首页只问一句话，别的入口都从这里走。旧的「八项能力」也跳到这里
 import Shell from './Shell.astro'; import Hero from './Hero.astro'; import Title from './Title.astro'; import Path from './Path.astro'; import Situation from './Situation.astro';
-import { L, PARTS, base, chapterUrl, inside, situations, type Lang } from '../lib/data'; import { BESIDE } from '../lib/view';
+import { L, PARTS, base, chapterUrl, inside, situations, type Lang } from '../lib/data'; import { BESIDE } from '../lib/view'; import { places } from '../home/parts';
 const { lang } = Astro.props as { lang: Lang }; const u = (l: Lang) => `${base(l)}chapters/`, S = situations(lang).filter((s: any) => !s.off);
+const P = places(lang), tools = [[P.tracker, L(lang, '项目台账', 'Project tracker'), L(lang, '填好的示例，打开就能看', 'A filled sample you can open')], [P.trackerExcel, L(lang, '空白台账', 'Blank tracker'), L(lang, 'Excel，自己填', 'Excel, ready to fill in')], [P.templates, L(lang, '模板', 'Templates'), L(lang, '周报、纪要、问题清单', 'Weekly report, minutes, issue list')], [P.checklists, L(lang, '检查表', 'Checklists'), L(lang, '验收、量产、转产', 'Buyoff, ramp, line transfer')], [P.metrics, L(lang, '产线指标', 'Line metrics'), L(lang, '计算表和算法', 'Calculator and formulas')], [P.agents, L(lang, '给 AI 用', 'For AI agents'), L(lang, '全部页面的目录，纯文字', 'List of all pages, plain text')]];
 const ready = (n: number) => (!n ? L(lang, '修订中', 'Being revised') : L(lang, `${n} 页`, `${n} ${n > 1 ? 'pages' : 'page'}`));
 const sub = L(lang, '前五章跟着一个项目走，后四章整条路都用。', 'The first five follow a project. The other four are used all the way.');
 ---
@@ -10,5 +11,6 @@ const sub = L(lang, '前五章跟着一个项目走，后四章整条路都用�
   <section class="band first"><Hero h={L(lang, '九章', 'Nine chapters')} em={L(lang, '九章', 'Nine chapters')} sub={sub} /><Path lang={lang} /></section>
   <section class="band">{PARTS(lang).map((p) => <section class="part"><h2>{p.t}</h2><ul class="rows">{p.list.map((c) => <li><a href={chapterUrl(lang, c.id)}><b>{c.n}. {L(lang, c.zh, c.en)}</b><small>{L(lang, c.d, c.den)}</small><i>{ready(inside(lang, c.id).length)}</i></a></li>)}</ul></section>)}</section>
   {S.length > 0 && <section class="band"><h2 id="now"><Title t={L(lang, '现在遇到什么', 'What is happening now')} em={L(lang, '现在', 'now')} /></h2><div class="now">{S.map((s: any, n: number) => <Situation lang={lang} s={s} open={!n} />)}</div></section>}
+  <section class="band"><h2 id="tools"><Title t={L(lang, '工具', 'Tools')} em={L(lang, '工具', 'Tools')} /></h2><ul class="appendix">{tools.map(([u, t, d]) => <li><a href={u}><b>{t}</b><small>{d}</small></a></li>)}</ul></section>
   <section class="band"><h2><Title t={L(lang, '附录', 'Appendix')} em={L(lang, '附录', 'Appendix')} /></h2><ul class="appendix">{BESIDE(lang).map((x) => <li><a href={x.u}><b>{x.t}</b><small>{x.d}</small></a></li>)}</ul></section>
 </Shell>
